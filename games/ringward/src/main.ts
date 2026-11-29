@@ -7,6 +7,7 @@
  *                 Realtime connection exists (docs/game/hosting-and-interaction.md)
  * - ?autopilot    the shields play themselves, for demos and the OBS test
  * - ?guides       9:16 crop guides (also the G key)
+ * - ?fps          frame-rate meter (also the F key), to check the 60 fps target at 1080p
  */
 import {
   RAID_SLOTS,
@@ -42,6 +43,11 @@ let layout: Layout = computeLayout(window.innerWidth, window.innerHeight);
 let pointerAngle: number | null = null;
 let showGuides = params.has('guides');
 let autopilot = params.has('autopilot');
+let showFps = params.has('fps');
+/** Recent frame intervals and draw times in ms, for the meter. */
+const frameMs: number[] = [];
+const drawMs: number[] = [];
+const METER_FRAMES = 120;
 let best = readBest();
 let lastTime = performance.now();
 let endedAt = 0;
@@ -97,6 +103,8 @@ window.addEventListener('keydown', (e) => {
     showGuides = !showGuides;
   } else if (k === 'p') {
     autopilot = !autopilot;
+  } else if (k === 'f') {
+    showFps = !showFps;
   } else if (k === 'a' || k === 'd' || (!isDuo(game) && (k === 'arrowleft' || k === 'arrowright'))) {
     pointerAngle = null; // Keys take over P1 until the pointer moves again.
   }
@@ -128,9 +136,42 @@ function simulateViewers(dt: number): void {
   }
 }
 
+function pushSample(samples: number[], ms: number): void {
+  samples.push(ms);
+  if (samples.length > METER_FRAMES) samples.shift();
+}
+
+/**
+ * Top-left, outside the 9:16 column on a 16:9 screen: average fps, the slowest recent frame and
+ * the time spent updating and drawing. Under 16.7 ms a frame holds 60 fps.
+ */
+function drawFpsMeter(): void {
+  if (frameMs.length === 0) return;
+  const avg = frameMs.reduce((a, b) => a + b, 0) / frameMs.length;
+  const worst = Math.max(...frameMs);
+  const draw = drawMs.reduce((a, b) => a + b, 0) / Math.max(1, drawMs.length);
+  const lines = [
+    `${(1000 / avg).toFixed(0)} fps`,
+    `worst ${worst.toFixed(1)} ms`,
+    `draw ${draw.toFixed(1)} ms`,
+    `${canvas.width}×${canvas.height}`,
+  ];
+  ctx.save();
+  ctx.font = '600 13px ui-monospace, Consolas, monospace';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  ctx.fillRect(8, 8, 128, lines.length * 17 + 8);
+  ctx.fillStyle = avg > 17.5 ? '#FF7A6B' : '#B8F2C8';
+  lines.forEach((line, i) => ctx.fillText(line, 14, 13 + i * 17));
+  ctx.restore();
+}
+
 function frame(now: number): void {
+  pushSample(frameMs, now - lastTime);
   const dt = Math.min(MAX_STEP, (now - lastTime) / 1000);
   lastTime = now;
+  const workStart = performance.now();
 
   if (autopilot && game.phase !== 'playing' && now - endedAt > 2500) startRound(game);
   if (game.phase === 'playing') simulateViewers(dt);
@@ -143,6 +184,8 @@ function frame(now: number): void {
   }
 
   render(ctx, layout, game, { showGuides, best, autopilot, now: now / 1000 });
+  pushSample(drawMs, performance.now() - workStart);
+  if (showFps) drawFpsMeter();
   requestAnimationFrame(frame);
 }
 

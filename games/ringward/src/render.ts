@@ -293,15 +293,13 @@ export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: 
 }
 
 /**
- * Old-film finish over everything: a warm sepia wash, a vignette, grain, the odd scratch and a
- * gentle flicker. Kept light so the score, names and balls stay readable on a phone.
+ * Old-film finish over everything: a vignette, grain, the odd scratch and a gentle flicker. Kept
+ * light so the score, names and balls stay readable on a phone. The warm sepia wash is the
+ * `#film` layer in index.html (CSS mix-blend-mode: multiply): a full-screen 'multiply' fill on
+ * the canvas cost dropped frames at 1080p on a laptop iGPU (P2-GAME-02, Nov 29, 2026).
  */
 function drawOldFilm(ctx: CanvasRenderingContext2D, l: Layout, now: number): void {
   ctx.save();
-  ctx.globalCompositeOperation = 'multiply';
-  ctx.fillStyle = 'rgba(232,206,160,0.35)';
-  ctx.fillRect(0, 0, l.width, l.height);
-  ctx.globalCompositeOperation = 'source-over';
 
   const vignette = ctx.createRadialGradient(l.cx, l.cy, Math.min(l.width, l.height) * 0.35, l.cx, l.cy, Math.max(l.width, l.height) * 0.75);
   vignette.addColorStop(0, 'rgba(23,17,13,0)');
@@ -880,11 +878,14 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
     ctx.font = font(unit * 5.2, 500);
     const detail = viewersWon
       ? `Final bonk by ${shortName(game.coreBreaker ?? '')}`
-      : `Score ${game.score} · lasted ${formatTime(game.elapsed)}`;
+      : won && raiderCount > 0
+        ? `Score ${game.score} · beat ${raiderCount} thrower${raiderCount === 1 ? '' : 's'}`
+        : `Score ${game.score} · lasted ${formatTime(game.elapsed)}`;
     ctx.fillText(detail, cx, cy + r * 0.64, column * 0.92);
     ctx.fillStyle = VINTAGE.textSecondary;
     ctx.font = font(unit * 4.2, 500);
-    const stats = raiderCount > 0
+    // A raid win already names the score and throwers above, so it gets the player's stats.
+    const stats = raiderCount > 0 && !won
       ? `${game.blocks} blocked · ${raiderCount} throwers · score ${game.score}`
       : `${game.perfects} perfect · ${game.blocks} blocks · best ${o.best}`;
     ctx.fillText(stats, cx, cy + r * 0.81, column * 0.92);
