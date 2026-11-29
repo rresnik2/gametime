@@ -46,6 +46,7 @@ See [the repository deployment guide](../../README.md#deploying-ringward-to-verc
 | Click, Space, Enter | Start or restart |
 | G | Show the 9:16 crop guides (what survives in GameTime's vertical feed) |
 | P | Autopilot on/off |
+| F | Frame-rate meter on/off |
 
 URL options (combine with `&`):
 
@@ -55,6 +56,7 @@ URL options (combine with `&`):
 | `?viewers=20` | 20 simulated viewers raid (launch shards with their names) |
 | `?autopilot` | Shields play themselves and rounds restart; handy as an OBS browser source |
 | `?guides` | Start with the 9:16 crop guides on |
+| `?fps` | Start with the frame-rate meter on (fps, slowest recent frame, update + draw time, canvas size). The target is 60 fps in Chrome at 1080p, the OBS capture setup |
 
 In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, by })`.
 
@@ -64,7 +66,7 @@ In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, 
 |---|---|
 | `src/game.ts` | The rules: shards (cannonballs), the core (the fish), shields (solo and duo), viewer launches, scoring, win/lose. Neutral names, no DOM or network, so it's unit tested; the code-to-screen glossary is in the design doc |
 | `src/waves.ts` | The fixed wave table (tune difficulty here) |
-| `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish; the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
+| `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop, best score in `localStorage` |
 
 Plain Canvas + TypeScript with Vite; no game engine. It's kept out of the Expo app's lint,

@@ -190,6 +190,12 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   `SSL_CERT_FILE=/etc/ssl/cert.pem`). Set all three for the build command only.
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
+- **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
+  fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
+  in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
+  `games/ringward/index.html`). Caching full-screen gradients in offscreen canvases made it slower,
+  not faster. Measure frame rate with the page visible: a hidden Claude browser pane throttles to
+  30 fps, and Ringward's `?fps` meter shows it on screen.
 
 ---
 

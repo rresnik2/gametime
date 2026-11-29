@@ -16,7 +16,7 @@ has a deployable skeleton app that CI builds on every pull request.
 
 ---
 
-## Status (updated Nov 26, 2026)
+## Status (updated Nov 29, 2026)
 
 Update this list in the same PR as the work.
 
@@ -48,6 +48,7 @@ Update this list in the same PR as the work.
 - [ ] **D4 anonymous viewing:** decide (Reece); anonymous sign-ins are currently off
 - [ ] Game name: "Ringward" is the working title; Reece and Sudip pick a final name (proposals in [decision 009](docs/decisions/009-game-concept.md)). The `blocked:game-concept` label is off its 20 issues (Nov 17)
 - [ ] **Ringward hosting (#27, #36):** Vercel build settings are in the repo and GitHub CI publishes `ringward-dist`. Reece verifies the project's PR preview, production URL from `main`, and public Supabase variables in both environments.
+- [ ] **Ringward core loop (P2-GAME-02, #28):** the full loop, win/lose cards (a raid win names how many throwers were beaten) and the original theme are in. Measured Nov 29, 2026: a steady 60 fps at 1080p (1.25× scaling) in Chrome on an AMD Vega 10 laptop iGPU, solo, duo and FRENZY!, after moving the sepia wash into CSS. `?fps` (or F) shows a frame-rate meter. Left: check 60 fps on the OBS capture machine
 - [ ] Game (Sudip): stream the greybox through OBS into the app once to check it reads on a phone (exit criterion 8; needs the D1 spike) with a portrait OBS canvas. `?autopilot` makes it play itself for the test
 - [ ] Production games list (Sudip; production has none; the seed list is local-only)
 - [ ] **Proposed, in review:** a shared session engine for every game (optional host, players, viewers, AIs; one set of house rules) in `games/engine/`, tested on The Biosphere Realm (`?session` locally; headless end-to-end tests in CI) ([decision 014](docs/decisions/014-game-session-engine.md)). The project lead decides scope and whether Ringward moves onto it. The Biosphere Realm's source of truth is now this repo's copy, which Sudip reworked for streaming at Reece's request (Nov 22, 2026)

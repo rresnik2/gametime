@@ -9,10 +9,16 @@
     <style>
       html, body { margin: 0; height: 100%; background: #0B0B12; overflow: hidden; }
       canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; touch-action: none; }
+      /* The old-film sepia wash, blended by the compositor instead of a full-screen canvas fill. */
+      #film {
+        position: fixed; inset: 0; pointer-events: none;
+        background: rgba(232, 206, 160, 0.35); mix-blend-mode: multiply;
+      }
     </style>
   </head>
   <body>
     <canvas id="game" aria-label="Ringward game"></canvas>
+    <div id="film" aria-hidden="true"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
