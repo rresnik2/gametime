@@ -58,7 +58,7 @@ Update this list in the same PR as the work.
 - [ ] `docs/obs-setup.md` (Sudip)
 - [ ] Wireframes (Reece): draw the landscape card's "Full screen" button, the joined landscape view and the Go Live orientation picker (decision 011)
 - [ ] Clickable prototype of the core loop, tested with 3–5 classmates (§4A; Reece)
-- [ ] Sudip (on GitHub already) added to the `rresniks-team` Expo account and the GameTime Supabase org; raise required PR approvals to 1 (Reece)
+- [ ] Sudip (on GitHub already) added to the `rresniks-team` Expo account and the GameTime Supabase org (Reece). Required PR approvals raised to 1 on Nov 29, 2026
 
 ---
 

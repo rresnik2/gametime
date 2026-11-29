@@ -61,8 +61,9 @@ the notes: open a small `docs/…` PR for them.
 
 - **`main` is protected.** Work on a branch (`feat/…`, `fix/…`, `chore/…`, `docs/…`, `ci/…`),
   open a PR, and squash-merge it once both required checks pass:
-  "App (lint, typecheck, test, web build)" and "Database (migrations, seed, RLS tests)".
-  History is linear; don't merge-commit or force-push.
+  "App (lint, typecheck, test, web build)" and "Database (migrations, seed, RLS tests)",
+  and the other person has approved it (1 approval required since Nov 29, 2026). GitHub deletes
+  a PR's branch when it merges. History is linear; don't merge-commit or force-push.
 - **Before opening a PR:** `npm run lint`, `npm run typecheck`, `npm test`. If you touched
   `supabase/`, also `npm run db:reset`, `npm run db:test` and `npm run db:types` (CI fails if
   `src/lib/database.types.ts` is stale).
@@ -203,6 +204,10 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   scripts in `package.json` to `expo run:*`: revert that before committing. When typing with
   `adb shell input text`, Gboard's "Try out your stylus" sheet can capture the text; turn it off
   with `adb shell settings put secure stylus_handwriting_enabled 0` (Nov 29, 2026).
+- **A PR stacked on another PR's branch merges into that branch, not `main`.** #117 was based
+  on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
+  redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
+  to `main`; still check a PR's base is `main` before merging.
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
