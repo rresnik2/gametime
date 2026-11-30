@@ -17,6 +17,7 @@ import {
   passwordError,
   usernameError,
 } from '@/features/auth/validation';
+import { LegalLinks } from '@/features/legal/legal-links';
 import { getSupabase } from '@/lib/supabase';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
@@ -285,13 +286,7 @@ export default function SignUpScreen() {
             </View>
             <AppText style={styles.flex}>I agree to the Terms and Community Guidelines</AppText>
           </Pressable>
-          <Link href="/legal/terms" asChild>
-            <Pressable accessibilityRole="link" hitSlop={spacing.sm} style={styles.termsLink}>
-              <AppText variant="caption" color="primary">
-                Read the Terms and Community Guidelines
-              </AppText>
-            </Pressable>
-          </Link>
+          <LegalLinks style={styles.termsLinks} />
         </View>
 
         {problem?.field === 'form' ? (
@@ -336,7 +331,7 @@ const styles = StyleSheet.create({
   },
   checkboxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   tick: { color: colors.text },
-  termsLink: { minHeight: minTouchTarget, justifyContent: 'center', paddingLeft: 24 + spacing.md, alignSelf: 'flex-start' },
+  termsLinks: { paddingLeft: 24 + spacing.md },
   switchRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.xs },
   link: { minHeight: minTouchTarget, justifyContent: 'center' },
   centered: { flex: 1, padding: spacing.xl, gap: spacing.lg, justifyContent: 'center', alignItems: 'center' },

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { ScreenPlaceholder } from '@/components/ui/screen-placeholder';
 import { fetchOwnUsername } from '@/features/auth/api';
 import { useAuth } from '@/features/auth/session';
+import { LegalLinks } from '@/features/legal/legal-links';
 import { colors, spacing } from '@/theme/tokens';
 
 /**
@@ -49,6 +50,7 @@ export default function ProfileScreen() {
           <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
           <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
         </View>
+        <LegalLinks />
       </ScreenPlaceholder>
     );
   }
@@ -74,6 +76,7 @@ export default function ProfileScreen() {
           }}
         />
       </View>
+      <LegalLinks />
     </ScreenPlaceholder>
   );
 }
