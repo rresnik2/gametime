@@ -74,8 +74,8 @@ the notes: open a small `docs/…` PR for them.
   owns the game and the streaming backend (`games/`, `supabase/functions/`, the game's and the
   stream lifecycle's migrations). The `streams` table and the game's channel messages are the
   handoff points: change them in a PR the other person reviews. An issue's assignee is its owner.
-- **Backlog:** the tickets in `docs/backlog.md` are filed as GitHub issues #9–#90, #93–#94 and
-  #102–#107 (milestones "Phase 2/3/4: …", labels `ws:*`, `size:*`, `blocked:*`). **The issues are the source of truth**
+- **Backlog:** the tickets in `docs/backlog.md` are filed as GitHub issues #9–#90, #93–#94,
+  #102–#107 and #127–#132 (milestones "Phase 2/3/4: …", labels `ws:*`, `size:*`, `blocked:*`). **The issues are the source of truth**
   for owner and progress. To add a ticket, add it to the file in the same format, then run
   `scripts/create-backlog-issues.sh` (dry run, validates) and `--apply`, which files only the new
   IDs. Re-scoping or cutting a ticket: edit the file and the issue by hand; the script never edits.

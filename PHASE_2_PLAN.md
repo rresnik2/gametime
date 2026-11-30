@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 29, 2026)
+## Status (updated Nov 30, 2026)
 
 Update this list in the same PR as the work.
 
@@ -29,6 +29,9 @@ Update this list in the same PR as the work.
   sign-up; anonymous sign-ins stay off. `blocked:D4` is off #11 and #18; #18 is now only the
   favorites store and `migrateToProfile()`, and #19 takes the device's favorites as a parameter for
   signed-out callers
+- [x] **The Biosphere Realm's MVP scope** (Nov 30, 2026, [decision 018](docs/decisions/018-biosphere-mvp-scope.md)):
+  public build plus viewer omens, filed as Phase 3 tickets #127–#132 (8 points Sudip, 2 Reece);
+  Ringward keeps priority. Sudip confirms in review
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
@@ -40,14 +43,6 @@ Update this list in the same PR as the work.
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
   handles both (it shows "Check your email" when no session comes back). Pick one and fix
   whichever is wrong
-- [ ] **The Biosphere Realm's MVP scope** ([decision 017](docs/decisions/017-biosphere-in-mvp.md),
-  Reece and Sudip): it ships in the MVP alongside Ringward, but its tickets aren't filed. Proposed:
-  file them in Phase 3, since Sudip's Phase 2 is full and Ringward comes first. **A, minimal (3
-  points, Sudip):** public build and deploy, a production `games` row with `is_original = true`,
-  one OBS readability test. **B, with viewer omens (about 13 points, adds 8 Sudip + 2 Reece):** A,
-  plus the channel and Realtime policies, host sign-in, omens sent by an Edge Function (like
-  Ringward's #102–#107), and an Omen sheet in the app. The engine question (decision 014) stays
-  open either way
 
 **Not built, and not in any ticket yet**
 - "Forgot password?" on log-in. Small (Supabase `resetPasswordForEmail` plus a reset screen); not
