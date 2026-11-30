@@ -51,7 +51,7 @@ with s as (
 )
 insert into tst.fx select 'pending', id from s;
 
-insert into fx
+insert into tst.fx
 select 'other_game', id from public.streams
 where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live';
 
@@ -212,7 +212,7 @@ set local role authenticated;
 
 -- squadseeker sends on their own duo channel, which has no partner.
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000007", "role": "authenticated"}';
-select tst.send('ringward-duo:' || (select id from tst.fx where name = 'pending'));
+do $$ begin perform tst.send('ringward-duo:' || (select id from tst.fx where name = 'pending')); end $$;
 
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
 select lives_ok(
