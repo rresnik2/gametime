@@ -55,7 +55,7 @@ Update this list in the same PR as the work.
 - [ ] Game (Sudip): stream the greybox through OBS into the app once to check it reads on a phone (exit criterion 8; needs the D1 spike) with a portrait OBS canvas. `?autopilot` makes it play itself for the test
 - [ ] Production games list (Sudip; production has none; the seed list is local-only)
 - [ ] **Proposed, in review:** a shared session engine for every game (optional host, players, viewers, AIs; one set of house rules) in `games/engine/`, tested on The Biosphere Realm (`?session` locally; headless end-to-end tests in CI) ([decision 014](docs/decisions/014-game-session-engine.md)). The project lead decides scope and whether Ringward moves onto it; the answer on Nov 30, 2026 was "maybe". The Biosphere Realm's source of truth is now this repo's copy, which Sudip reworked for streaming at Reece's request (Nov 22, 2026)
-- [ ] `docs/obs-setup.md` (Sudip)
+- [ ] `docs/obs-setup.md` (Sudip): **drafted Nov 29, 2026**, provider-neutral, with the in-app guide copy, screenshot list and error copy for P3-DES-01 (#68). Left once D1 is decided: fill the ⛔ D1 placeholders (server URL format, final bitrate and keyframe check, maximum stream length, reconnect window) and take the screenshots
 - [ ] Wireframes (Reece): draw the landscape card's "Full screen" button, the joined landscape view and the Go Live orientation picker (decision 011)
 - [ ] Clickable prototype of the core loop, tested with 3–5 classmates (§4A; Reece)
 - [ ] Sudip (on GitHub already) added to the `rresniks-team` Expo account and the GameTime Supabase org (Reece). Required PR approvals raised to 1 on Nov 29, 2026
