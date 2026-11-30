@@ -141,6 +141,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"game_sessions": {
+                  Row: {
+                    "created_at": string,"host_id": string,"partner_id": string | null,"raids_enabled": boolean,"stream_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"host_id": string,"partner_id"?: string | null,"raids_enabled"?: boolean,"stream_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"host_id"?: string,"partner_id"?: string | null,"raids_enabled"?: boolean,"stream_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_sessions_host_id_fkey"
+      columns: ["host_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_sessions_partner_id_fkey"
+      columns: ["partner_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_sessions_stream_id_fkey"
+      columns: ["stream_id"]
+isOneToOne: true
+      referencedRelation: "streams"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"games": {
                   Row: {
                     "color": string,"cover_art_url": string | null,"created_at": string,"id": string,"is_original": boolean,"name": string,"slug": string
@@ -270,6 +302,9 @@ isOneToOne: false
             "can_stream":
 { Args: { "uid": string }; Returns: boolean
                            },
+"can_use_ringward_channel":
+{ Args: { "action": string,"topic": string,"uid": string }; Returns: boolean
+                           },
 "get_live_feed":
 { Args: { "page_size"?: number }; Returns: {
               "game_color": string,"game_id": string,"game_name": string,"playback_id": string,"playback_url": string,"started_at": string,"stream_id": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string,"viewer_count": number
@@ -277,6 +312,9 @@ isOneToOne: false
                            },
 "is_blocked_by":
 { Args: { "blocked": string,"blocker": string }; Returns: boolean
+                           },
+"ringward_topic_stream_id":
+{ Args: { "prefix": string,"topic": string }; Returns: string
                            }
           }
           Enums: {
