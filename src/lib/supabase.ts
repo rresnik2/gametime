@@ -11,6 +11,9 @@ const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 // During the static web export there is no `window`, so there is nowhere to keep a session.
 const isServer = Platform.OS === 'web' && typeof window === 'undefined';
 
+/** False when the EXPO_PUBLIC_SUPABASE_* variables are missing. */
+export const isSupabaseConfigured = !!url && !!key;
+
 let client: SupabaseClient<Database> | null = null;
 
 /** The shared Supabase client. Throws if the environment isn't configured (see .env.example). */
