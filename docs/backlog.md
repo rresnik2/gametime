@@ -82,8 +82,9 @@ streams on iOS, Android and web, and can sign up and see profiles.
 **Critical path:** P2-VID-01 → P2-VID-02 → P2-APP-04. The feed runs on seed streams the whole
 phase; real OBS streams arrive in Phase 3.
 
-**Cut first if behind:** P2-APP-09 web keyboard shortcuts, P2-GAME-05 second playtest round,
-P2-GAME-08 online duo (local keyboard duo stays).
+**Cut first if behind:** P2-GAME-05 second playtest round. P2-APP-07, P2-APP-09, P2-APP-10,
+P2-DATA-03, P2-DES-01, P2-DES-04 and P2-GAME-08 moved to Phase 3 on Nov 29, 2026
+([decision 016](decisions/016-phase-2-scope-cut.md)); they stay listed here under their IDs.
 
 ### App
 
@@ -155,6 +156,7 @@ streamer's avatar in the feed.
 - [ ] Signed-out users on the Profile tab see a sign-up / log-in prompt
 
 #### P2-APP-07 · Edit profile
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-06, P2-DATA-03 · **Blocked on:** —
 
 - [ ] Edit username, bio (≤ 160 chars) and favorite games; validation matches the database checks
@@ -173,6 +175,7 @@ offline followed streamers (design from Phase 1 wireframes).
 - [ ] Never shows a blank screen or a spinner that doesn't end
 
 #### P2-APP-09 · Web and tablet feed layout
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-04 · **Blocked on:** —
 
 At 768 px and wider the tabs are already a left sidebar; the stream centers in a frame with the
@@ -185,6 +188,7 @@ full-screen mode; tablets in the native app rotate like phones (P2-APP-10).
 - [ ] Right column reserved for chat, showing a placeholder until P3-APP-05
 
 #### P2-APP-10 · Join a landscape stream in landscape full screen
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** L · **Owner:** Reece · **Depends on:** P2-APP-04, P2-VID-01, P2-DATA-07 · **Blocked on:** —
 
 [Decision 011](decisions/011-stream-orientation.md): the feed is always vertical; joining a
@@ -224,6 +228,7 @@ streamer, matching favorite game, viewer count, and a boost for streamers with u
 - [ ] pgTAP tests cover ordering, both modes, blocks and the signed-out case
 
 #### P2-DATA-03 · Avatars storage bucket
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** S · **Owner:** Reece · **Depends on:** — · **Blocked on:** —
 
 - [ ] Public-read `avatars` bucket; users write only `avatars/<their id>/…` (storage RLS policies in a migration)
@@ -303,7 +308,7 @@ Only the visible card plays; the next one is ready before the swipe lands.
 - [ ] Only the on-screen stream plays audio/video; the next card is preloaded; off-screen players are released
 - [ ] Playback pauses when the app is backgrounded or the tab is hidden, and resumes on return
 - [ ] Time to first frame after a swipe measured on a mid-range Android, an iPhone and Chrome, and recorded in the PR
-- [ ] Joining a landscape stream (P2-APP-10) keeps the same player: no restart or rebuffer, time to landscape recorded in the PR
+- [ ] Joining a landscape stream (P2-APP-10) keeps the same player (moved to Phase 3 with P2-APP-10, decision 016): no restart or rebuffer, time to landscape recorded in the PR
 - [ ] Memory stays flat after swiping through 30 streams
 
 #### P2-VID-03 · Stream ended while watching
@@ -385,6 +390,7 @@ on audience size (already unit tested in the greybox).
 - [ ] A dev script sends launches as the service role against local Supabase, so the host can be tested without the app
 
 #### P2-GAME-08 · Online duo partner
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** L · **Owner:** Sudip · **Depends on:** P2-GAME-06 · **Blocked on:** —
 
 A friend joins from their own browser with the second shield. Host-authoritative: the partner
@@ -398,6 +404,7 @@ sends input, the host sends state.
 ### Design
 
 #### P2-DES-01 · High-fidelity: auth, onboarding, feed, profiles
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** Phase 1: approved wireframes · **Blocked on:** —
 
 Design stays one step ahead of the build. Phase 2 can start from approved low-fi wireframes.
@@ -423,6 +430,7 @@ Safety basics include terms of service.
 - [ ] Marked as a class-project draft, not reviewed by a lawyer
 
 #### P2-DES-04 · High-fidelity: Go Live, chat, Discover, safety
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-01 · **Blocked on:** —
 
 Ready before Phase 3 starts in week 6.

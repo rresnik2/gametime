@@ -5,7 +5,7 @@ viewer opens the app, picks games, lands in a live (seeded) stream, swipes betwe
 Android and web, and can sign up and see profiles.
 
 The tickets, with acceptance criteria, are in [docs/backlog.md](docs/backlog.md) → Phase 2 and the
-GitHub milestone "Phase 2: Watch the feed" (36 issues). **The issues are the source of truth for
+GitHub milestone "Phase 2: Watch the feed" (29 issues since the scope cut; 36 were filed). **The issues are the source of truth for
 owner and progress**; this file holds the order, the status summary and the risks. Phase 1's open
 items stay in [PHASE_1_PLAN.md](PHASE_1_PLAN.md) and are not tracked here.
 
@@ -23,13 +23,13 @@ Update this list in the same PR as the work.
   availability check) and birth date, terms checkbox, under-13 screen with no account, mapped
   errors, session kept across restarts; Profile tab's signed-out and signed-in states. Tested on
   web, the iOS Simulator and an Android emulator against local Supabase
+- [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
+  the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
 - (none)
 
 **Open questions for Reece**
-- [ ] **Scope cut** (proposed below, not decided): Reece's Phase 2 tickets total 45 points against
-  Sudip's 24, on top of Reece's Phase 1 leftovers
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
   handles both (it shows "Check your email" when no session comes back). Pick one and fix
@@ -56,11 +56,10 @@ Points: S = 1, M = 2, L = 4 (decision 015). Critical path: **P2-VID-01 → P2-AP
 | 4 (Dec 7–11) | **#12 P2-APP-04 live feed** (on `get_live_feed` first) · #19 P2-DATA-02 ranked feed · #26 P2-VID-03 stream ended · #10 P2-APP-02 age gate (date wheel, Go Live gates) · #11 + #18 onboarding, if D4 is decided |
 | 5 (Dec 14–18) | **#25 P2-VID-02 playback lifecycle** · #22 P2-DATA-05 + #33 P2-DES-02 + #16 P2-APP-08 cold-start states (the #1 product risk) · #21 P2-DATA-04 + #14 P2-APP-06 profiles · #13 P2-APP-05 For You / Following · #38 P2-OPS-03 app tests |
 
-That's 32 points (29 without onboarding). **Proposed to move to Phase 3, Reece decides** (13
-points): #93 P2-APP-10 landscape join (L; Ringward is portrait, so only OBS landscape games need
-it), #17 P2-APP-09 web/tablet layout (already "cut first"), #15 P2-APP-07 edit profile and #20
-P2-DATA-03 avatars bucket, #32 P2-DES-01 and #35 P2-DES-04 high-fidelity mockups (build from the
-approved wireframes and the tokens instead).
+That's 32 points (29 without onboarding). Moved to Phase 3 (13 points, [decision
+016](docs/decisions/016-phase-2-scope-cut.md)): #93 landscape join, #17 web/tablet layout, #15 edit
+profile, #20 avatars bucket, #32 and #35 high-fidelity mockups. Screens build from the approved
+wireframes and `src/theme/tokens.ts`.
 
 ### Sudip (game and streaming backend)
 
@@ -70,8 +69,8 @@ approved wireframes and the tokens instead).
 | 4 | #29 P2-GAME-03 round flow · #103 P2-GAME-06 host sign-in · #30 P2-GAME-04 readability through OBS into the app (needs D1 and #24) · start #23 P2-DATA-06 viewer counts (needs #24's player to join Presence) |
 | 5 | #104 P2-GAME-07 viewer raids · #23 P2-DATA-06 finished · #31 P2-GAME-05 playtest #1 |
 
-20 points plus the spike. **Proposed to move to Phase 3 or v2:** #105 P2-GAME-08 online duo (L,
-already "cut first"; local keyboard duo stays), as decision 015 suggests.
+20 points plus the spike. #105 P2-GAME-08 online duo moved to Phase 3 (decision 016); local
+keyboard duo stays.
 
 ### Handoffs between the two halves
 - #94 `streams.orientation` (Reece) changes the `streams` table: Sudip reviews.
@@ -83,7 +82,7 @@ already "cut first"; local keyboard duo stays), as decision 015 suggests.
 ---
 
 ## Risks
-- **Reece's load.** Even after the proposed cut, Reece has ~10 points a week plus Phase 1's D4,
+- **Reece's load.** Even after the cut (decision 016), Reece has ~10 points a week plus Phase 1's D4,
   wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
