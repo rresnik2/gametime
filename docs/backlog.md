@@ -224,7 +224,7 @@ streamer, matching favorite game, viewer count, and a boost for streamers with u
 - [ ] `get_feed(mode, cursor, page_size)` with modes `for_you` and `following`; stable pagination
 - [ ] Score weights are named constants in the function, documented in a comment
 - [ ] Excludes streams by users the caller has blocked and users who have blocked the caller (via `is_blocked_by`)
-- [ ] Works for signed-out callers (no follows/favorites: viewer count + small-streamer boost only)
+- [ ] Works for signed-out callers: no follows; favorite games come from the device (decision 004, local storage) as an optional `favorite_game_ids` parameter, plus viewer count and the small-streamer boost
 - [ ] pgTAP tests cover ordering, both modes, blocks and the signed-out case
 
 #### P2-DATA-03 · Avatars storage bucket

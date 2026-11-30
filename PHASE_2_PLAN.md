@@ -10,7 +10,8 @@ owner and progress**; this file holds the order, the status summary and the risk
 items stay in [PHASE_1_PLAN.md](PHASE_1_PLAN.md) and are not tracked here.
 
 Phase 2 started Nov 30, 2026 without waiting for the Phase 1 gate: the feed runs on seed streams
-the whole phase, so only Sudip's streaming spike (D1) and decision D4 reach into it.
+the whole phase, so only Sudip's streaming spike (D1) reaches into it. The Phase 1 gate demo is
+Fri Dec 4, 2026, inside week 3.
 
 ---
 
@@ -23,6 +24,11 @@ Update this list in the same PR as the work.
   availability check) and birth date, terms checkbox, under-13 screen with no account, mapped
   errors, session kept across restarts; Profile tab's signed-out and signed-in states. Tested on
   web, the iOS Simulator and an Android emulator against local Supabase
+- [x] **D4 decided** (Nov 30, 2026, Phase 1, [decision 004](docs/decisions/004-anonymous-viewing.md)):
+  local storage. Signed-out favorites stay on the device and are copied to `favorite_games` at
+  sign-up; anonymous sign-ins stay off. `blocked:D4` is off #11 and #18; #18 is now only the
+  favorites store and `migrateToProfile()`, and #19 takes the device's favorites as a parameter for
+  signed-out callers
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
@@ -34,9 +40,14 @@ Update this list in the same PR as the work.
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
   handles both (it shows "Check your email" when no session comes back). Pick one and fix
   whichever is wrong
-- [ ] **D4 anonymous viewing** (Phase 1 item, [decision 004](docs/decisions/004-anonymous-viewing.md))
-  blocks P2-APP-03 onboarding (#11) and P2-DATA-01 (#18). Needed by Dec 7 to keep onboarding in
-  this phase
+- [ ] **The Biosphere Realm's MVP scope** ([decision 017](docs/decisions/017-biosphere-in-mvp.md),
+  Reece and Sudip): it ships in the MVP alongside Ringward, but its tickets aren't filed. Proposed:
+  file them in Phase 3, since Sudip's Phase 2 is full and Ringward comes first. **A, minimal (3
+  points, Sudip):** public build and deploy, a production `games` row with `is_original = true`,
+  one OBS readability test. **B, with viewer omens (about 13 points, adds 8 Sudip + 2 Reece):** A,
+  plus the channel and Realtime policies, host sign-in, omens sent by an Edge Function (like
+  Ringward's #102–#107), and an Omen sheet in the app. The engine question (decision 014) stays
+  open either way
 
 **Not built, and not in any ticket yet**
 - "Forgot password?" on log-in. Small (Supabase `resetPasswordForEmail` plus a reset screen); not
@@ -53,10 +64,10 @@ Points: S = 1, M = 2, L = 4 (decision 015). Critical path: **P2-VID-01 → P2-AP
 | Week | Tickets |
 |---|---|
 | 3 (Nov 30–Dec 4) | ~~#9 P2-APP-01~~ · #34 P2-DES-03 terms and guidelines (replaces the `legal/terms` placeholder) · **#24 P2-VID-01 StreamPlayer** · #37 P2-OPS-02 dev build with `expo-video` (ask before EAS) · #94 P2-DATA-07 `streams.orientation` (Sudip reviews: it's the `streams` handoff) |
-| 4 (Dec 7–11) | **#12 P2-APP-04 live feed** (on `get_live_feed` first) · #19 P2-DATA-02 ranked feed · #26 P2-VID-03 stream ended · #10 P2-APP-02 age gate (date wheel, Go Live gates) · #11 + #18 onboarding, if D4 is decided |
+| 4 (Dec 7–11) | **#12 P2-APP-04 live feed** (on `get_live_feed` first) · #19 P2-DATA-02 ranked feed · #26 P2-VID-03 stream ended · #10 P2-APP-02 age gate (date wheel, Go Live gates) · #11 + #18 onboarding (D4: local favorites) |
 | 5 (Dec 14–18) | **#25 P2-VID-02 playback lifecycle** · #22 P2-DATA-05 + #33 P2-DES-02 + #16 P2-APP-08 cold-start states (the #1 product risk) · #21 P2-DATA-04 + #14 P2-APP-06 profiles · #13 P2-APP-05 For You / Following · #38 P2-OPS-03 app tests |
 
-That's 32 points (29 without onboarding). Moved to Phase 3 (13 points, [decision
+That's 32 points. Moved to Phase 3 (13 points, [decision
 016](docs/decisions/016-phase-2-scope-cut.md)): #93 landscape join, #17 web/tablet layout, #15 edit
 profile, #20 avatars bucket, #32 and #35 high-fidelity mockups. Screens build from the approved
 wireframes and `src/theme/tokens.ts`.
@@ -82,8 +93,8 @@ keyboard duo stays.
 ---
 
 ## Risks
-- **Reece's load.** Even after the cut (decision 016), Reece has ~10 points a week plus Phase 1's D4,
-  wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
+- **Reece's load.** Even after the cut (decision 016), Reece has ~10 points a week plus Phase 1's
+  gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
 - **New native modules** (`expo-video`) need a new development build; EAS build credits are
