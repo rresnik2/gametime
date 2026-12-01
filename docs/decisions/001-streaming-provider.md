@@ -59,9 +59,10 @@ Assumptions: ~125 broadcast hours (4 streamers × 3 h a week × 10 weeks, plus a
   EventBridge events, so a small rule must forward them to our webhook Edge Function.
 
 ## Decision
-Not made yet. On cost, IVS Basic fits the class budget and Mux doesn't without paying ~$175. Next:
-an account for one provider (IVS first, on cost), then OBS → ingest → `/spike` playback and the
-start/end events end to end.
+Not made yet. On cost, IVS Basic fits the class budget and Mux doesn't without paying ~$175. The
+AWS account is ready (Nov 30, 2026: `gametime-streaming` in us-west-2, decision
+[019](019-aws-account-for-streaming.md)). Next (Sudip): an IVS channel, OBS → ingest → `/spike`
+playback, and the start/end events end to end.
 
 ## Consequences
 The schema is already provider-agnostic: `stream_keys.provider` names the provider, and

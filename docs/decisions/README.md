@@ -22,6 +22,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [016](016-phase-2-scope-cut.md) | Phase 2 scope cut: seven tickets move to Phase 3 | Decided |
 | [017](017-biosphere-in-mvp.md) | The Biosphere Realm ships in the MVP alongside Ringward | Decided |
 | [018](018-biosphere-mvp-scope.md) | The Biosphere Realm's MVP scope: public build plus viewer omens | Decided |
+| [019](019-aws-account-for-streaming.md) | AWS account for the streaming spike: `gametime-streaming`, us-west-2 | Decided |
 
 ## Adding a record
 
