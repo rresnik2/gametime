@@ -98,6 +98,7 @@ the notes: open a small `docs/…` PR for them.
 | Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
 | Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
 | Database | Supabase project `ptswfeemhjkbmhgrjdqj` (us-west-1), GameTime org |
+| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in through IAM Identity Center's access portal; never the management account or root ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
 | App IDs | iOS bundle ID and Android package `com.rresnik2.gametime` |
 | Design tokens | `src/theme/tokens.ts` (from the product plan's Theming section): the app's palette, a work in progress and not strict. Games don't use it: each game has its own theme and palette |
 | Brand mark and logo | `assets/brand/mark.svg` (source of truth) and `logo.svg` (mark + wordmark, generated); previews in `docs/brand/` |
