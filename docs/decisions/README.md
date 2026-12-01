@@ -19,6 +19,8 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [013](013-jev-dev-tool.md) | Jev (TypeSafe) as a dev-time judgment tool, not in the app | Decided |
 | [014](014-game-session-engine.md) | A shared session engine for every game (host, players, viewers, AIs) | **Proposed** |
 | [015](015-team-and-ownership.md) | Team of two: Reece builds the app, Sudip builds the game and the streaming backend | Decided |
+| [016](016-phase-2-scope-cut.md) | Phase 2 scope cut: seven tickets move to Phase 3 | Decided |
+| [018](018-biosphere-mvp-scope.md) | The Biosphere Realm's MVP scope: public build plus viewer omens | Decided |
 
 ## Adding a record
 

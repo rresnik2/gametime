@@ -46,7 +46,7 @@ Phase 1, week 2:
   (Nov 22, 2026). Reassign on the issue first, then the file.
 - Reece still carries about twice Sudip's points. Look for cuts on the app side when Phase 2
   starts. Moving the online duo partner (P2-GAME-08, #105, size L) to v2 is an option on the game
-  side, not decided.
+  side; both were decided Nov 29, 2026 in [decision 016](016-phase-2-scope-cut.md).
 - Sudip hasn't worked in `games/ringward/` yet: start from [docs/game/design.md](../game/design.md),
   [hosting-and-interaction.md](../game/hosting-and-interaction.md) and the greybox.
 - Open: whether The Biosphere Realm also ships in the MVP. Shipping it would supersede decision
