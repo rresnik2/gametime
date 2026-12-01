@@ -4,7 +4,8 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams (iOS, Andr
 one Expo codebase). Read these first:
 
 - `GameTime — Product Plan.pdf`: the product plan (vision, MVP scope, roadmap)
-- [PHASE_1_PLAN.md](PHASE_1_PLAN.md): the current phase, with a **status** section at the top
+- [PHASE_2_PLAN.md](PHASE_2_PLAN.md): the current phase (Nov 30 – Dec 18, 2026): order of work, **status** and risks
+- [PHASE_1_PLAN.md](PHASE_1_PLAN.md): Phase 1, still open until its gate; its **status** section lists what's left
 - [docs/backlog.md](docs/backlog.md): Phases 2–4 tickets by phase and workstream, plus the v2 stretch list
 - [docs/decisions/](docs/decisions/): decisions already made, and why
 - [README.md](README.md): setup and commands
@@ -20,7 +21,7 @@ The handover notes are:
 | File | Holds |
 |---|---|
 | `AGENTS.md` (this file) | How we work, where things live, tooling pitfalls |
-| `PHASE_1_PLAN.md` → **Status** (later phases: that phase's plan file) | What's done and what's open |
+| `PHASE_2_PLAN.md` → **Status** (Phase 1's leftovers: `PHASE_1_PLAN.md`) | What's done and what's open |
 | `docs/decisions/NNN-short-name.md` | One record per decision: context, decision, why, consequences |
 | `README.md` | Setup and commands a human runs |
 
@@ -73,8 +74,8 @@ the notes: open a small `docs/…` PR for them.
   owns the game and the streaming backend (`games/`, `supabase/functions/`, the game's and the
   stream lifecycle's migrations). The `streams` table and the game's channel messages are the
   handoff points: change them in a PR the other person reviews. An issue's assignee is its owner.
-- **Backlog:** the tickets in `docs/backlog.md` are filed as GitHub issues #9–#90, #93–#94 and
-  #102–#107 (milestones "Phase 2/3/4: …", labels `ws:*`, `size:*`, `blocked:*`). **The issues are the source of truth**
+- **Backlog:** the tickets in `docs/backlog.md` are filed as GitHub issues #9–#90, #93–#94,
+  #102–#107 and #127–#132 (milestones "Phase 2/3/4: …", labels `ws:*`, `size:*`, `blocked:*`). **The issues are the source of truth**
   for owner and progress. To add a ticket, add it to the file in the same format, then run
   `scripts/create-backlog-issues.sh` (dry run, validates) and `--apply`, which files only the new
   IDs. Re-scoping or cutting a ticket: edit the file and the issue by hand; the script never edits.
@@ -105,7 +106,7 @@ the notes: open a small `docs/…` PR for them.
 | Game mockups | `docs/game/mockups/index.html`: mid-fidelity mockups of the three top game concepts (feed with overlay, game canvas, start/end, signature moments). Preview with the `game-mockups` config in `.claude/launch.json` (serves `docs/`; open `/game/mockups/`); `?real` = phones at 100%, `?zones` = app overlay outlined on each canvas, `?only=R1` = one frame. Review log: `docs/game/mockups/REVIEW.md` |
 | Supabase client | `getSupabase()` in `src/lib/supabase.ts` |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
-| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, standalone Vercel config in `games/ringward/vercel.json`, hosted project and URL pending). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
+| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
 | Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `games/engine/README.md`. Biosphere's adapter: `games/the-biosphere-realm/src/session.js` (local demo `src/session-local.js`, `?session&host&players=2&ai=2&viewers=40`). Tests: `npm run test:games` |
 | Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`); pick tracked in decision 009, multiplayer in 010 |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
@@ -188,6 +189,14 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   set (export `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8`), and "certificate verify failed" because
   Homebrew Ruby's CA bundle can't verify cdn.cocoapods.org (export
   `SSL_CERT_FILE=/etc/ssl/cert.pem`). Set all three for the build command only.
+- **Local Android builds (`npx expo run:android`) work without EAS** (first build about 10 min;
+  Android Studio's SDK is in `~/Library/Android/sdk`, emulator `Medium_Phone_API_37.0`). Set
+  `ANDROID_HOME=~/Library/Android/sdk` and `JAVA_HOME` to Android Studio's `Contents/jbr/Contents/Home`.
+  The emulator can't reach your Mac's `127.0.0.1`: run `adb reverse tcp:54321 tcp:54321` (local
+  Supabase) and `adb reverse tcp:8081 tcp:8081` (Metro). Prebuild rewrites the `android` and `ios`
+  scripts in `package.json` to `expo run:*`: revert that before committing. When typing with
+  `adb shell input text`, Gboard's "Try out your stylus" sheet can capture the text; turn it off
+  with `adb shell settings put secure stylus_handwriting_enabled 0` (Nov 29, 2026).
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if

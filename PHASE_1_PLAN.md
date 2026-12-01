@@ -16,7 +16,7 @@ has a deployable skeleton app that CI builds on every pull request.
 
 ---
 
-## Status (updated Nov 29, 2026)
+## Status (updated Nov 30, 2026)
 
 Update this list in the same PR as the work.
 
@@ -47,7 +47,7 @@ Update this list in the same PR as the work.
 - [ ] **D1 streaming provider:** spike Mux and IVS, OBS → playback on iOS/Android/web, webhook updates `streams.status` (exit criterion 1–2). **Playback half done Nov 17, 2026** with public HLS test streams in `/spike`: `expo-video` plays live HLS on iOS (simulator) and web (Chrome plays HLS natively; `hls.js` covers Firefox), with a cost estimate favouring IVS Basic ([decision 001](docs/decisions/001-streaming-provider.md)). Left: a provider account (Reece), then OBS ingest, start/end events, latency and Android (Sudip)
 - [ ] **D4 anonymous viewing:** decide (Reece); anonymous sign-ins are currently off
 - [ ] Game name: "Ringward" is the working title; Reece and Sudip pick a final name (proposals in [decision 009](docs/decisions/009-game-concept.md)). The `blocked:game-concept` label is off its 20 issues (Nov 17)
-- [ ] **Ringward hosting (#27, #36):** Vercel build settings are in the repo and GitHub CI publishes `ringward-dist`. Reece verifies the project's PR preview, production URL from `main`, and public Supabase variables in both environments.
+- [ ] **Ringward hosting (#27, #36):** its own Vercel project (Root Directory `games/ringward`), production at https://ringward-umber.vercel.app from `main`, checked loading on Nov 30, 2026. Left: confirm a PR that touches the game gets its own preview, and that `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are set as Config in Production and Preview before host sign-in (#103)
 - [ ] **Game sessions and Realtime channel policies (P2-DATA-08, #102):** `game_sessions` table and the `ringward:` / `ringward-duo:` channel policies, with pgTAP tests ([as built](docs/game/hosting-and-interaction.md)). Nov 29, 2026: written and checked in CI only (no local Docker); the CI database job now starts Realtime so `realtime.messages` exists
 - [ ] **Ringward core loop (P2-GAME-02, #28):** the full loop, win/lose cards (a raid win names how many throwers were beaten) and the original theme are in. Measured Nov 29, 2026: a steady 60 fps at 1080p (1.25× scaling) in Chrome on an AMD Vega 10 laptop iGPU, solo, duo and FRENZY!, after moving the sepia wash into CSS. `?fps` (or F) shows a frame-rate meter. Left: check 60 fps on the OBS capture machine
 - [ ] Game (Sudip): stream the greybox through OBS into the app once to check it reads on a phone (exit criterion 8; needs the D1 spike) with a portrait OBS canvas. `?autopilot` makes it play itself for the test
