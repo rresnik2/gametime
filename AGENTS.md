@@ -61,14 +61,15 @@ the notes: open a small `docs/…` PR for them.
 
 - **`main` is protected.** Work on a branch (`feat/…`, `fix/…`, `chore/…`, `docs/…`, `ci/…`),
   open a PR, and squash-merge it once both required checks pass:
-  "App (lint, typecheck, test, web build)" and "Database (migrations, seed, RLS tests)".
-  History is linear; don't merge-commit or force-push.
+  "App (lint, typecheck, test, web build)" and "Database (migrations, seed, RLS tests)",
+  and the other person has approved it (1 approval required since Nov 29, 2026). GitHub deletes
+  a PR's branch when it merges. History is linear; don't merge-commit or force-push.
 - **Before opening a PR:** `npm run lint`, `npm run typecheck`, `npm test`. If you touched
   `supabase/`, also `npm run db:reset`, `npm run db:test` and `npm run db:types` (CI fails if
   `src/lib/database.types.ts` is stale).
 - **Scope is frozen at the MVP column** of the product plan, plus decision 010 (viewer raids
-  and a duo mode in the original game). v2 work (Play with me, clips, squads,
-  push, mobile capture, a second game) goes in the "Stretch (v2)" list in `docs/backlog.md`, not in a PR.
+  and a duo mode in Ringward) and decision 017 (The Biosphere Realm ships too). v2 work (Play
+  with me, clips, squads, push, mobile capture, a third game) goes in the "Stretch (v2)" list in `docs/backlog.md`, not in a PR.
 - **Who owns what** ([decision 015](docs/decisions/015-team-and-ownership.md)): the team is
   Reece and Sudip. Reece owns the app (`src/`, the app's migrations, design, QA, release); Sudip
   owns the game and the streaming backend (`games/`, `supabase/functions/`, the game's and the
@@ -98,6 +99,7 @@ the notes: open a small `docs/…` PR for them.
 | Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
 | Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
 | Database | Supabase project `ptswfeemhjkbmhgrjdqj` (us-west-1), GameTime org |
+| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in through IAM Identity Center's access portal; never the management account or root ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
 | App IDs | iOS bundle ID and Android package `com.rresnik2.gametime` |
 | Design tokens | `src/theme/tokens.ts` (from the product plan's Theming section): the app's palette, a work in progress and not strict. Games don't use it: each game has its own theme and palette |
 | Brand mark and logo | `assets/brand/mark.svg` (source of truth) and `logo.svg` (mark + wordmark, generated); previews in `docs/brand/` |
@@ -105,6 +107,7 @@ the notes: open a small `docs/…` PR for them.
 | Wireframes | `docs/wireframes/index.html`: one self-contained page, every MVP screen by flow, plus open product questions. Preview with the `wireframes` config in `.claude/launch.json`; add `?real` to see phones at 100%. Review log: `docs/wireframes/REVIEW.md` |
 | Game mockups | `docs/game/mockups/index.html`: mid-fidelity mockups of the three top game concepts (feed with overlay, game canvas, start/end, signature moments). Preview with the `game-mockups` config in `.claude/launch.json` (serves `docs/`; open `/game/mockups/`); `?real` = phones at 100%, `?zones` = app overlay outlined on each canvas, `?only=R1` = one frame. Review log: `docs/game/mockups/REVIEW.md` |
 | Supabase client | `getSupabase()` in `src/lib/supabase.ts` |
+| Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
 | Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
 | Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `games/engine/README.md`. Biosphere's adapter: `games/the-biosphere-realm/src/session.js` (local demo `src/session-local.js`, `?session&host&players=2&ai=2&viewers=40`). Tests: `npm run test:games` |
@@ -164,6 +167,10 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   Ringward exposes its state as `window.ringward` in dev; step it from the console by importing
   `/src/game.ts` and calling `update()`. Vite's HMR adds `?t=` to module URLs, so that import
   can be a second copy of the module; that's fine, since the state object is shared.
+- **A new route fails `npm run typecheck` locally** ("not assignable to type … RelativePathString")
+  until the dev server has seen it: typed routes come from `.expo/types/router.d.ts`, which only
+  `npx expo start` regenerates. Start it (or open the page) and re-run. CI has no generated file,
+  so it types routes loosely and passes either way.
 - **`expo-doctor` rejects `eas-cli` as a project dependency;** scripts call `npx eas-cli@latest`.
 - **TypeScript 6** doesn't pick up global types automatically; `tsconfig.json` lists `"jest"`
   in `types`.
@@ -197,6 +204,10 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   scripts in `package.json` to `expo run:*`: revert that before committing. When typing with
   `adb shell input text`, Gboard's "Try out your stylus" sheet can capture the text; turn it off
   with `adb shell settings put secure stylus_handwriting_enabled 0` (Nov 29, 2026).
+- **A PR stacked on another PR's branch merges into that branch, not `main`.** #117 was based
+  on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
+  redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
+  to `main`; still check a PR's base is `main` before merging.
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if

@@ -16,7 +16,7 @@ for [decision 012](decisions/012-game-session-length.md).
 **Nov 17, 2026:** six tickets added for the game's networking ([decision 010](decisions/010-game-multiplayer-and-viewers.md)):
 P2-DATA-08 (#102), P2-GAME-06 (#103), P2-GAME-07 (#104), P2-GAME-08 (#105), P3-APP-15 (#106) and
 P3-DATA-07 (#107), filed Nov 17. Three filed tickets gained a criterion, and their issues were
-updated to match: #35 (P2-DES-04), #36 (P2-OPS-01) and #67 (P3-GAME-05). V2-12 "Viewer interaction in the game" is removed: decision 010 made it MVP.
+updated to match: #35 (P2-DES-04), #36 (P2-OPS-01) and #67 (P3-GAME-05). V2-12 "Viewer interaction in the game" is removed: decision 010 made it MVP. V2-11 "Second original game" is removed: decision 017 ships The Biosphere Realm in the MVP (Nov 30, 2026).
 
 **Nov 17, 2026:** the game is picked ([decision 009](decisions/009-game-concept.md)), so the 20
 tickets that were ⛔ GAME are unblocked, and the `blocked:game-concept` label was removed from
@@ -50,7 +50,7 @@ One to three lines of description.
   | Blocker | What's open | Where |
   |---|---|---|
   | **⛔ D1** | Streaming provider (Mux or IVS) | [001](decisions/001-streaming-provider.md) |
-  | **⛔ D4** | Anonymous viewing: Supabase anonymous sign-in or local storage | [004](decisions/004-anonymous-viewing.md) |
+  | ~~⛔ D4~~ | **Decided Nov 30, 2026:** favorites stay on the device until sign-up. No ticket is blocked on it any more | [004](decisions/004-anonymous-viewing.md) |
   | ~~⛔ GAME~~ | **Decided Nov 17, 2026:** Ringward, re-themed as fish in a barrel. No ticket is blocked on it any more | [009](decisions/009-game-concept.md) |
 
 - **Tags:** `safety` (report, block, chat filters, age gate, terms), `cold-start` (empty-feed
@@ -72,10 +72,10 @@ changes to existing tickets must be mirrored on the issue by hand.
 | 4. Polish and demo | 9–10 | 3 | 2 | 1 | 2 | 3 | 6 | **17** |
 | **Total** | | 28 | 17 | 8 | 15 | 9 | 13 | **90** |
 
-Plus 14 [Stretch (v2)](#stretch-v2) items, unscheduled. `scripts/create-backlog-issues.sh`
+Plus 13 [Stretch (v2)](#stretch-v2) items, unscheduled. `scripts/create-backlog-issues.sh`
 (dry run by default) prints these counts from the tickets below; rerun it after editing.
 
-Blocked tickets: ⛔ D1 × 7, ⛔ D4 × 3.
+Blocked tickets: ⛔ D1 × 7.
 
 ---
 
@@ -117,7 +117,7 @@ instead of showing a raw error.
 - [ ] Birth date is never shown on any public screen
 
 #### P2-APP-03 · Onboarding: pick your games, land in a stream
-- **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-01, P2-DATA-01 · **Blocked on:** ⛔ D4
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-01, P2-DATA-01 · **Blocked on:** —
 
 Flow 1: splash → pick 3+ favorite games → land directly in a live stream. Where favorites live
 before sign-up depends on D4.
@@ -212,13 +212,14 @@ feed. Phones and tablets both rotate.
 ### Backend / data
 
 #### P2-DATA-01 · Implement anonymous viewing (D4)
-- **Size:** S · **Owner:** Reece · **Depends on:** Phase 1: D4 decision · **Blocked on:** ⛔ D4
+- **Size:** S · **Owner:** Reece · **Depends on:** Phase 1: D4 decision · **Blocked on:** —
 
 Turn the D4 decision into config and code that P2-APP-03 builds on.
 
-- [ ] If anonymous sign-in: enabled in `supabase/config.toml` (local and `[remotes.production]`, checked with `config diff`), RLS tests prove anonymous users can't chat, follow, react, report or stream
-- [ ] If local storage: a small `favorites` store module with a `migrateToProfile()` called after sign-up
-- [ ] Decision record 004 updated to Decided
+D4 is decided: local storage ([decision 004](decisions/004-anonymous-viewing.md)). Anonymous sign-ins stay off.
+
+- [ ] A small `favorites` store module (AsyncStorage on native, local storage on web) with a `migrateToProfile()` called after sign-up, which writes the picks into `favorite_games`
+- [x] Decision record 004 updated to Decided
 
 #### P2-DATA-02 · MVP feed ranking RPC
 - **Size:** M · **Owner:** Reece · **Depends on:** — · **Blocked on:** —
@@ -592,7 +593,7 @@ The action rail's share button.
 - [ ] Changes apply to the next message without restarting the stream
 
 #### P3-APP-14 · Signed-out prompts and auth hand-off
-- **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-01, P2-APP-01 · **Blocked on:** ⛔ D4
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-01, P2-APP-01 · **Blocked on:** —
 
 Flow 1: sign-up is optional until you chat or follow.
 
@@ -1020,9 +1021,6 @@ Animated gifts on the action rail, no real money.
 
 #### V2-10 · Streamer stats
 Stats across streams: followers over time, average viewers, peak times.
-
-#### V2-11 · Second original game
-A second browser game built for streaming (decision 002 limits the MVP to one).
 
 #### V2-13 · Light mode
 The `#F7F7FB` light theme from the product plan.
