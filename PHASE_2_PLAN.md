@@ -36,7 +36,10 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
-- (none)
+- [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
+  marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
+  `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
+  (P3-APP-11) links them when it's built
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
@@ -45,6 +48,8 @@ Update this list in the same PR as the work.
   whichever is wrong
 
 **Not built, and not in any ticket yet**
+- A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
+  look" about enforcement, but there is no address or form). Needed before strangers use the app
 - "Forgot password?" on log-in. Small (Supabase `resetPasswordForEmail` plus a reset screen); not
   in the MVP column. Add a ticket if the team wants it before demo day
 
@@ -58,7 +63,7 @@ Points: S = 1, M = 2, L = 4 (decision 015). Critical path: **P2-VID-01 → P2-AP
 
 | Week | Tickets |
 |---|---|
-| 3 (Nov 30–Dec 4) | ~~#9 P2-APP-01~~ · #34 P2-DES-03 terms and guidelines (replaces the `legal/terms` placeholder) · **#24 P2-VID-01 StreamPlayer** · #37 P2-OPS-02 dev build with `expo-video` (ask before EAS) · #94 P2-DATA-07 `streams.orientation` (Sudip reviews: it's the `streams` handoff) |
+| 3 (Nov 30–Dec 4) | ~~#9 P2-APP-01~~ · #34 P2-DES-03 terms and guidelines (in review) · **#24 P2-VID-01 StreamPlayer** · #37 P2-OPS-02 dev build with `expo-video` (ask before EAS) · #94 P2-DATA-07 `streams.orientation` (Sudip reviews: it's the `streams` handoff) |
 | 4 (Dec 7–11) | **#12 P2-APP-04 live feed** (on `get_live_feed` first) · #19 P2-DATA-02 ranked feed · #26 P2-VID-03 stream ended · #10 P2-APP-02 age gate (date wheel, Go Live gates) · #11 + #18 onboarding (D4: local favorites) |
 | 5 (Dec 14–18) | **#25 P2-VID-02 playback lifecycle** · #22 P2-DATA-05 + #33 P2-DES-02 + #16 P2-APP-08 cold-start states (the #1 product risk) · #21 P2-DATA-04 + #14 P2-APP-06 profiles · #13 P2-APP-05 For You / Following · #38 P2-OPS-03 app tests |
 
