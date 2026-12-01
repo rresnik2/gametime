@@ -30,6 +30,18 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
 - **Who may send** (Realtime Authorization policies on `realtime.messages`, with RLS tests):
   raids topic: only the Edge Function (service role) sends launches, only the stream's owner
   sends raid events; duo topic: only the owner and the invited partner.
+- **As built (P2-DATA-08, Nov 29, 2026):** migration
+  `supabase/migrations/20261129000000_game_sessions_and_realtime.sql`, tests in
+  `supabase/tests/game_sessions.test.sql`. Broadcast only, private channels only:
+  | Topic | Receive | Send |
+  |---|---|---|
+  | `ringward:<stream_id>` | any signed-in user while the stream is live; the owner also while pending | the owner while pending or live |
+  | `ringward-duo:<stream_id>` | owner and `game_sessions.partner_id`, stream pending or live | same |
+
+  `game_sessions` (one row per stream of the original game): the host creates it for their own
+  pending or live stream and may change only `partner_id` and `raids_enabled`; anyone reads the
+  rows of live streams, and host and partner always read their own. Signed-in includes anonymous
+  sessions if D4 turns them on; P3-DATA-07 refuses them for launches.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces

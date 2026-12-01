@@ -211,6 +211,13 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   to `main`; still check a PR's base is `main` before merging.
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
+- **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if
+  `docker version` can't reach `dockerDesktopLinuxEngine` and `wsl --status` says virtualization
+  isn't enabled, turn on virtualization in the firmware and run `wsl --install --no-distribution`
+  (admin). Until then `db:reset`, `db:test` and `db:types` can't run locally; the CI "Database"
+  job runs them on every PR.
+- **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
+  is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in

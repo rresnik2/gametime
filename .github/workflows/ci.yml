@@ -41,8 +41,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Realtime stays on: its service creates realtime.messages, which the game's channel
+      # policies (P2-DATA-08) are written on and tested against.
       - name: Start Supabase (applies migrations and seed)
-        run: npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit,realtime
+        run: npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit
       - name: Lint schema
         run: npx supabase db lint --fail-on error
       - name: RLS tests
