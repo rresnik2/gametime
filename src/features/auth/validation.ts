@@ -1,0 +1,70 @@
+/**
+ * Sign-up and log-in field rules. They mirror the database (schema v1): usernames match
+ * `^[a-z0-9_]{3,20}$`, and `account_details` rejects anyone under 13 (decision 005).
+ */
+
+export const MIN_PASSWORD_LENGTH = 8;
+export const MINIMUM_AGE = 13;
+
+const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+// Deliberately loose: Supabase Auth has the final say on email addresses.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Usernames are stored in lower case, so normalise what the user types. */
+export function normalizeUsername(input: string): string {
+  return input.trim().replace(/^@/, '').toLowerCase();
+}
+
+export function usernameError(username: string): string | null {
+  if (!username) return 'Choose a username.';
+  if (username.length < 3) return 'At least 3 characters.';
+  if (username.length > 20) return 'At most 20 characters.';
+  if (!USERNAME_RE.test(username)) return 'Only letters, numbers and _.';
+  return null;
+}
+
+export function emailError(email: string): string | null {
+  if (!email.trim()) return 'Enter your email.';
+  if (!EMAIL_RE.test(email.trim())) return 'Enter a valid email address.';
+  return null;
+}
+
+export function passwordError(password: string): string | null {
+  if (password.length < MIN_PASSWORD_LENGTH) return `At least ${MIN_PASSWORD_LENGTH} characters.`;
+  return null;
+}
+
+export type BirthDateFields = { month: string; day: string; year: string };
+
+/** A calendar date as `YYYY-MM-DD`, or null if the fields don't make a real date. */
+export function parseBirthDate({ month, day, year }: BirthDateFields): string | null {
+  if (!/^\d{1,2}$/.test(month) || !/^\d{1,2}$/.test(day) || !/^\d{4}$/.test(year)) return null;
+  const m = Number(month);
+  const d = Number(day);
+  const y = Number(year);
+  if (m < 1 || m > 12 || d < 1 || y < 1900) return null;
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  if (d > daysInMonth) return null;
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/** Whole years between a `YYYY-MM-DD` birth date and `today` (local calendar date). */
+export function ageOn(birthDate: string, today: Date): number {
+  const [y, m, d] = birthDate.split('-').map(Number);
+  let age = today.getFullYear() - y;
+  const beforeBirthday = today.getMonth() + 1 < m || (today.getMonth() + 1 === m && today.getDate() < d);
+  if (beforeBirthday) age -= 1;
+  return age;
+}
+
+export function birthDateError(fields: BirthDateFields, today: Date): string | null {
+  if (!fields.month && !fields.day && !fields.year) return 'Enter your birth date.';
+  const date = parseBirthDate(fields);
+  if (!date) return 'Enter a real date (month, day, four-digit year).';
+  if (ageOn(date, today) < 0) return 'That date is in the future.';
+  return null;
+}
+
+export function isUnderMinimumAge(birthDate: string, today: Date): boolean {
+  return ageOn(birthDate, today) < MINIMUM_AGE;
+}

@@ -24,6 +24,11 @@ their issues (#27–#31, #36, #58, #63–#67, #80, #81, #102–#107) the same da
 on" field now reads "—". #63 (P3-GAME-01) was also updated to "the game's own theme and
 palette".
 
+**Nov 30, 2026:** six Phase 3 tickets for The Biosphere Realm's viewer omens and release
+([decision 018](decisions/018-biosphere-mvp-scope.md)): P3-APP-16 (#127, Reece), P3-DATA-08 (#128),
+P3-DATA-09 (#129), P3-GAME-06 (#130), P3-GAME-07 (#131) and P3-GAME-08 (#132), all Sudip's. P3-DATA-06
+(#58) now lists both original games. Owners now: Reece 60 tickets, Sudip 36.
+
 ## How to read a ticket
 
 ```
@@ -82,8 +87,9 @@ streams on iOS, Android and web, and can sign up and see profiles.
 **Critical path:** P2-VID-01 → P2-VID-02 → P2-APP-04. The feed runs on seed streams the whole
 phase; real OBS streams arrive in Phase 3.
 
-**Cut first if behind:** P2-APP-09 web keyboard shortcuts, P2-GAME-05 second playtest round,
-P2-GAME-08 online duo (local keyboard duo stays).
+**Cut first if behind:** P2-GAME-05 second playtest round. P2-APP-07, P2-APP-09, P2-APP-10,
+P2-DATA-03, P2-DES-01, P2-DES-04 and P2-GAME-08 moved to Phase 3 on Nov 29, 2026
+([decision 016](decisions/016-phase-2-scope-cut.md)); they stay listed here under their IDs.
 
 ### App
 
@@ -155,6 +161,7 @@ streamer's avatar in the feed.
 - [ ] Signed-out users on the Profile tab see a sign-up / log-in prompt
 
 #### P2-APP-07 · Edit profile
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-06, P2-DATA-03 · **Blocked on:** —
 
 - [ ] Edit username, bio (≤ 160 chars) and favorite games; validation matches the database checks
@@ -173,6 +180,7 @@ offline followed streamers (design from Phase 1 wireframes).
 - [ ] Never shows a blank screen or a spinner that doesn't end
 
 #### P2-APP-09 · Web and tablet feed layout
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-04 · **Blocked on:** —
 
 At 768 px and wider the tabs are already a left sidebar; the stream centers in a frame with the
@@ -185,6 +193,7 @@ full-screen mode; tablets in the native app rotate like phones (P2-APP-10).
 - [ ] Right column reserved for chat, showing a placeholder until P3-APP-05
 
 #### P2-APP-10 · Join a landscape stream in landscape full screen
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** L · **Owner:** Reece · **Depends on:** P2-APP-04, P2-VID-01, P2-DATA-07 · **Blocked on:** —
 
 [Decision 011](decisions/011-stream-orientation.md): the feed is always vertical; joining a
@@ -220,10 +229,11 @@ streamer, matching favorite game, viewer count, and a boost for streamers with u
 - [ ] `get_feed(mode, cursor, page_size)` with modes `for_you` and `following`; stable pagination
 - [ ] Score weights are named constants in the function, documented in a comment
 - [ ] Excludes streams by users the caller has blocked and users who have blocked the caller (via `is_blocked_by`)
-- [ ] Works for signed-out callers (no follows/favorites: viewer count + small-streamer boost only)
+- [ ] Works for signed-out callers: no follows; favorite games come from the device (decision 004, local storage) as an optional `favorite_game_ids` parameter, plus viewer count and the small-streamer boost
 - [ ] pgTAP tests cover ordering, both modes, blocks and the signed-out case
 
 #### P2-DATA-03 · Avatars storage bucket
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** S · **Owner:** Reece · **Depends on:** — · **Blocked on:** —
 
 - [ ] Public-read `avatars` bucket; users write only `avatars/<their id>/…` (storage RLS policies in a migration)
@@ -303,7 +313,7 @@ Only the visible card plays; the next one is ready before the swipe lands.
 - [ ] Only the on-screen stream plays audio/video; the next card is preloaded; off-screen players are released
 - [ ] Playback pauses when the app is backgrounded or the tab is hidden, and resumes on return
 - [ ] Time to first frame after a swipe measured on a mid-range Android, an iPhone and Chrome, and recorded in the PR
-- [ ] Joining a landscape stream (P2-APP-10) keeps the same player: no restart or rebuffer, time to landscape recorded in the PR
+- [ ] Joining a landscape stream (P2-APP-10) keeps the same player (moved to Phase 3 with P2-APP-10, decision 016): no restart or rebuffer, time to landscape recorded in the PR
 - [ ] Memory stays flat after swiping through 30 streams
 
 #### P2-VID-03 · Stream ended while watching
@@ -385,6 +395,7 @@ on audience size (already unit tested in the greybox).
 - [ ] A dev script sends launches as the service role against local Supabase, so the host can be tested without the app
 
 #### P2-GAME-08 · Online duo partner
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** L · **Owner:** Sudip · **Depends on:** P2-GAME-06 · **Blocked on:** —
 
 A friend joins from their own browser with the second shield. Host-authoritative: the partner
@@ -398,6 +409,7 @@ sends input, the host sends state.
 ### Design
 
 #### P2-DES-01 · High-fidelity: auth, onboarding, feed, profiles
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** Phase 1: approved wireframes · **Blocked on:** —
 
 Design stays one step ahead of the build. Phase 2 can start from approved low-fi wireframes.
@@ -423,6 +435,7 @@ Safety basics include terms of service.
 - [ ] Marked as a class-project draft, not reviewed by a lawyer
 
 #### P2-DES-04 · High-fidelity: Go Live, chat, Discover, safety
+> **Moved to Phase 3** (Nov 29, 2026, [decision 016](decisions/016-phase-2-scope-cut.md)).
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-01 · **Blocked on:** —
 
 Ready before Phase 3 starts in week 6.
@@ -598,6 +611,17 @@ stream shows the shard a few seconds later with the viewer's name on it.
 - [ ] Signed-out and anonymous viewers get the sign-in prompt (P3-APP-14); a viewer the streamer blocked sees a neutral "You can't raid this stream"
 - [ ] Works in the portrait feed and the joined landscape view ([decision 011](decisions/011-stream-orientation.md)); respects reduced motion
 
+#### P3-APP-16 · Omen button and sheet (The Biosphere Realm)
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-DATA-09, P3-APP-15, P3-APP-14 · **Blocked on:** —
+
+[decision 017](decisions/017-biosphere-in-mvp.md): viewers of The Biosphere Realm send omens from the stream, the way Ringward's viewers raid.
+Reuse the Raid sheet's pieces (P3-APP-15).
+
+- [ ] On streams of The Biosphere Realm with omens on, the action rail shows an Omen button (44 pt target, screen-reader label)
+- [ ] A bottom sheet lists the kingdoms and the omens the host allows (rain, harvest, festival, herd; lightning only with chaos on), both from the host's latest channel state, and shows the answer: sent, cooldown, "omens are off"
+- [ ] Signed-out viewers get the sign-in prompt (P3-APP-14); a viewer the streamer blocked sees a neutral "You can't send omens on this stream"
+- [ ] Respects reduced motion; nothing the viewer types reaches the stream
+
 ### Backend / data
 
 #### P3-DATA-01 · Stream lifecycle housekeeping
@@ -644,7 +668,7 @@ Reports are insert-only for users and reviewed by the team with the service role
 
 Production has no games; `supabase/seed.sql` is local-only and must never be pushed.
 
-- [ ] A migration (or a reviewed service-role script) inserts the production games list, including the original game with `is_original = true`, its color and cover art
+- [ ] A migration (or a reviewed service-role script) inserts the production games list, including both original games, Ringward and The Biosphere Realm ([decision 017](decisions/017-biosphere-in-mvp.md)), with `is_original = true`, their colors and cover art
 - [ ] Adds a `play_url` column for the original game's web build, if P3-APP-09 needs it
 - [ ] Verified on the hosted project with `--remote`
 
@@ -657,6 +681,27 @@ This function checks who they are and sends the launch for them.
 - [ ] Verifies the caller's session; anonymous sessions (D4) and signed-out callers are refused
 - [ ] Refuses when the stream isn't live, raids are off, or the streamer has blocked the viewer (`public.is_blocked_by()`); enforces the 4 s per-viewer cooldown and slots 0–11
 - [ ] Sends `{ slot, by }` on `ringward:<stream_id>` with the service role, where `by` is the viewer's username from `profiles` (any name in the request is ignored); returns sent or the refusal reason
+- [ ] Tests for each refusal and for a spoofed username
+
+#### P3-DATA-08 · The Biosphere Realm's session channel and Realtime policies
+- **Size:** M · **Owner:** Sudip · **Depends on:** P2-DATA-08 · **Blocked on:** — · **Tags:** safety
+
+[decision 017](decisions/017-biosphere-in-mvp.md): the same model as Ringward's (P2-DATA-08): the streamer's browser hosts, and the database
+decides who may send on the channel.
+
+- [ ] `game_sessions` covers The Biosphere Realm's streams, with `omens_enabled` (default on) and `chaos_enabled` (default off) that the streamer sets
+- [ ] Realtime Authorization on `biosphere:<stream_id>`: signed-in users receive, only the stream's owner sends (omens arrive through P3-DATA-09 with the service role)
+- [ ] pgTAP tests for every policy, including a stranger trying to send
+- [ ] `db:types` regenerated
+
+#### P3-DATA-09 · `biosphere-omen` Edge Function for viewer omens
+- **Size:** M · **Owner:** Sudip · **Depends on:** P3-DATA-08, P3-OPS-01 · **Blocked on:** — · **Tags:** safety
+
+Like `ringward-launch` (P3-DATA-07): viewers never broadcast omens themselves.
+
+- [ ] Verifies the caller's session; signed-out callers are refused
+- [ ] Refuses when the stream isn't live, omens are off, the omen is lightning and chaos is off, or the streamer has blocked the viewer (`public.is_blocked_by()`); enforces a per-viewer cooldown
+- [ ] Sends `{ kind, kingdom, by }` on `biosphere:<stream_id>` with the service role, where `by` is the viewer's username from `profiles`; the host still checks the kingdom against its own list
 - [ ] Tests for each refusal and for a spoofed username
 
 ### Video
@@ -727,6 +772,33 @@ Risk #2 mitigation: cap resolution and stream length.
 - [ ] A teammate streams the game through OBS and the app's Go Live flow; 3+ classmates watch on phones and play
 - [ ] The classmates raid from their phones and one round is played in online duo; the time from a tap to the shard showing on stream is noted
 - [ ] Findings in `docs/game/playtests.md`; must-fix items ticketed for Phase 4
+
+#### P3-GAME-06 · The Biosphere Realm: public build and deploy
+- **Size:** S · **Owner:** Sudip · **Depends on:** — · **Blocked on:** —
+
+[decision 017](decisions/017-biosphere-in-mvp.md): The Biosphere Realm ships in the MVP alongside Ringward. Ringward keeps priority.
+
+- [ ] A production URL for `games/the-biosphere-realm/` (it loads `../engine/gametime-engine.js`, so deploy `games/` or bundle the engine), recorded in `AGENTS.md`
+- [ ] CI runs `npm run test:games` when `games/the-biosphere-realm/` or `games/engine/` changes
+- [ ] Its production `games` row (P3-DATA-06) points at the URL
+
+#### P3-GAME-07 · The Biosphere Realm: stream readability through OBS
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-GAME-06, P3-VID-04 · **Blocked on:** —
+
+- [ ] Streamed through OBS into the app on a phone; a screenshot and notes on what was hard to read go in the PR
+- [ ] Someone who hasn't seen it can say what's happening after 5 seconds of joining mid-session (the status line), per [decision 012](decisions/012-game-session-length.md)
+- [ ] Fixes for anything unreadable
+
+#### P3-GAME-08 · The Biosphere Realm: host sign-in and viewer omens
+- **Size:** M · **Owner:** Sudip · **Depends on:** P3-GAME-06, P3-DATA-08 · **Blocked on:** —
+
+The game page hosts, as in P2-GAME-06 and P2-GAME-07, through its session adapter
+(`src/session.js`). Whether Ringward moves onto the shared engine stays open (decision 014).
+
+- [ ] Signs in with the streamer's GameTime account, finds their live stream, creates or reuses its `game_sessions` row and joins `biosphere:<stream_id>`; signed out or offline, the game plays as today
+- [ ] Every `omen` message goes through the adapter's checks; the viewer's name appears in the Chronicle only as the Edge Function sent it
+- [ ] Broadcasts the state the app's sheet needs (kingdoms, allowed omens, omens on/off) when it changes; the host panel's omen and chaos switches save to `game_sessions`
+- [ ] A dev script sends omens as the service role against local Supabase, so the host can be tested without the app
 
 ### Design
 
