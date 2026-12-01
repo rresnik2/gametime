@@ -5,9 +5,9 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | # | Decision | Status |
 |---|---|---|
 | [001](001-streaming-provider.md) | Streaming provider | **Open** |
-| [002](002-in-app-games.md) | Ship one original browser game in the MVP | Decided (round limit superseded by 012, viewer interaction by 010) |
+| [002](002-in-app-games.md) | Ship one original browser game in the MVP | Decided (round limit superseded by 012, viewer interaction by 010, one game by 017) |
 | [003](003-viewer-count.md) | Viewer counts from Realtime Presence | Decided |
-| [004](004-anonymous-viewing.md) | Watching without an account | **Open** |
+| [004](004-anonymous-viewing.md) | Watching without an account: favorites on the device until sign-up | Decided |
 | [005](005-age-gate.md) | Age gate: 13+ to use, 16+ to stream | Decided |
 | [006](006-stream-key-security.md) | Stream keys in an owner-only table | Decided |
 | [007](007-accounts-and-hosting.md) | Accounts, regions and app IDs | Decided |
@@ -20,6 +20,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [014](014-game-session-engine.md) | A shared session engine for every game (host, players, viewers, AIs) | **Proposed** |
 | [015](015-team-and-ownership.md) | Team of two: Reece builds the app, Sudip builds the game and the streaming backend | Decided |
 | [016](016-phase-2-scope-cut.md) | Phase 2 scope cut: seven tickets move to Phase 3 | Decided |
+| [017](017-biosphere-in-mvp.md) | The Biosphere Realm ships in the MVP alongside Ringward | Decided |
 | [018](018-biosphere-mvp-scope.md) | The Biosphere Realm's MVP scope: public build plus viewer omens | Decided |
 
 ## Adding a record

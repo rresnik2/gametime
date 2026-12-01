@@ -1,8 +1,10 @@
 # 002. Ship one original browser game in the MVP
 
 - **Status:** Decided. The 1–3 minute round limit is superseded by
-  [decision 012](012-game-session-length.md), and "viewer interaction is v2" by
-  [decision 010](010-game-multiplayer-and-viewers.md); the rest stands.
+  [decision 012](012-game-session-length.md), "viewer interaction is v2" by
+  [decision 010](010-game-multiplayer-and-viewers.md), and "exactly one game" by
+  [decision 017](017-biosphere-in-mvp.md) (Ringward and The Biosphere Realm both ship); the rest
+  stands.
 - **Date:** Nov 15, 2026
 - **Decided by:** Reece (project lead)
 

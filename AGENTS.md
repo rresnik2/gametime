@@ -67,8 +67,8 @@ the notes: open a small `docs/…` PR for them.
   `supabase/`, also `npm run db:reset`, `npm run db:test` and `npm run db:types` (CI fails if
   `src/lib/database.types.ts` is stale).
 - **Scope is frozen at the MVP column** of the product plan, plus decision 010 (viewer raids
-  and a duo mode in the original game). v2 work (Play with me, clips, squads,
-  push, mobile capture, a second game) goes in the "Stretch (v2)" list in `docs/backlog.md`, not in a PR.
+  and a duo mode in Ringward) and decision 017 (The Biosphere Realm ships too). v2 work (Play
+  with me, clips, squads, push, mobile capture, a third game) goes in the "Stretch (v2)" list in `docs/backlog.md`, not in a PR.
 - **Who owns what** ([decision 015](docs/decisions/015-team-and-ownership.md)): the team is
   Reece and Sudip. Reece owns the app (`src/`, the app's migrations, design, QA, release); Sudip
   owns the game and the streaming backend (`games/`, `supabase/functions/`, the game's and the
