@@ -139,7 +139,10 @@ function shortName(name: string): string {
 
 export interface RenderOptions {
   showGuides: boolean;
+  /** Best score this session (session.ts). */
   best: number;
+  /** The round that just ended beat the session's best. */
+  newBest: boolean;
   autopilot: boolean;
   now: number;
 }
@@ -866,8 +869,8 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
     ctx.fillStyle = VINTAGE.textSecondary;
     ctx.font = font(unit * 4.6, 500);
     ctx.fillText(isDuo(game) ? 'Keep both fish safe for 2:00' : 'Keep your fish safe for 2:00', cx, cy + r * 0.08, column * 0.92);
-    ctx.fillText(isDuo(game) ? 'P1: mouse or A/D · P2: ← / →' : 'Mouse or A/D to swing the shield', cx, cy + r * 0.24, column * 0.92);
-    ctx.fillText('Click or Space to start', cx, cy + r * 0.4, column * 0.92);
+    ctx.fillText(isDuo(game) ? 'P1: mouse or A/D · P2: ← / →' : 'Mouse, A/D or ← / → swing the shield', cx, cy + r * 0.24, column * 0.92);
+    ctx.fillText('Click, Space or Enter to start · R restarts', cx, cy + r * 0.4, column * 0.92);
   } else {
     const won = game.phase === 'won';
     const viewersWon = !won && game.coreBreaker !== null;
@@ -884,12 +887,16 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
     ctx.fillText(detail, cx, cy + r * 0.64, column * 0.92);
     ctx.fillStyle = VINTAGE.textSecondary;
     ctx.font = font(unit * 4.2, 500);
-    // A raid win already names the score and throwers above, so it gets the player's stats.
+    // Every card ends with this session's best. A raid loss also names the throwers and, since
+    // "Final bonk by" leaves it out, the score; other cards already show the score above.
+    const best = o.newBest ? 'NEW BEST!' : `best ${o.best}`;
     const stats = raiderCount > 0 && !won
-      ? `${game.blocks} blocked · ${raiderCount} throwers · score ${game.score}`
-      : `${game.perfects} perfect · ${game.blocks} blocks · best ${o.best}`;
+      ? `${raiderCount} throwers · score ${game.score} · ${best}`
+      : `${game.perfects} perfect · ${game.blocks} blocks · ${best}`;
+    if (o.newBest) ctx.fillStyle = VINTAGE.mint;
     ctx.fillText(stats, cx, cy + r * 0.81, column * 0.92);
-    ctx.fillText('Click or Space to play again', cx, cy + r * 0.98, column * 0.92);
+    ctx.fillStyle = VINTAGE.textSecondary;
+    ctx.fillText('Click, Space or R to play again', cx, cy + r * 0.98, column * 0.92);
   }
   if (o.autopilot) {
     ctx.fillStyle = VINTAGE.textSecondary;
