@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 2, 2026)
 
 Update this list in the same PR as the work.
 
@@ -36,6 +36,10 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
+- [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, in review: `build-web.mjs` bundles the
+  engine next to the game, `vercel.json` for its own Vercel project, CI builds it and runs
+  `npm run test:games` on every PR. Left: a person creates the Vercel project (README "Deploying The
+  Biosphere Realm to Vercel") and records the production URL in `AGENTS.md`; the `games` row is #58
 - [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen

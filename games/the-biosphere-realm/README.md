@@ -32,6 +32,17 @@ python3 build.py
 
 This writes `dist/the-biosphere-realm.html`, a self-contained copy you can share or drop anywhere.
 
+### Web build (GameTime deploy)
+
+```sh
+node build-web.mjs
+```
+
+This writes `dist/web/`: the page, `style.css`, `src/` and the shared engine at
+`engine/gametime-engine.js`, so the folder works on any static host with shared sessions. It's what
+the game's Vercel project deploys ([`vercel.json`](vercel.json); settings in the repo README,
+"Deploying The Biosphere Realm to Vercel"). `test/build.test.cjs` builds it and loads it headless.
+
 ## Shared sessions (GameTime)
 
 In GameTime the world can be shared, on the session engine in [`../engine`](../engine/README.md)
