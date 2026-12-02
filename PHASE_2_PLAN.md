@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 2, 2026)
 
 Update this list in the same PR as the work.
 
@@ -36,6 +36,13 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
+- [ ] **P3-DATA-06 production games list (#58)**, in review: migration
+  `20261202000100_production_games.sql` adds `games.play_url` (the "Play it" link for P3-APP-09)
+  and inserts the games list with fixed ids shared with the seed. Ringward and The Biosphere Realm
+  are `is_original`; Ringward's `play_url` is https://ringward-umber.vercel.app, Biosphere's is
+  null until #130 deploys it. Left: Sudip and Reece sign off on the non-original rows (still the
+  seed's placeholders), then a person runs `npx supabase db push --remote` (dry run first) and
+  checks the rows on the hosted project. Cover art waits on P3-GAME-01
 - [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen

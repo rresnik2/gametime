@@ -16,7 +16,7 @@ has a deployable skeleton app that CI builds on every pull request.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 2, 2026)
 
 Update this list in the same PR as the work.
 
@@ -54,7 +54,7 @@ Update this list in the same PR as the work.
 - [x] **Game sessions and Realtime channel policies (P2-DATA-08, #102):** `game_sessions` table and the `ringward:` / `ringward-duo:` channel policies, with pgTAP tests ([as built](docs/game/hosting-and-interaction.md)); the CI database job starts Realtime so `realtime.messages` exists. Merged Nov 30, 2026 (#123) and pushed to the hosted project the same day (migration `20261129000000`; `db lint --remote` clean)
 - [ ] **Ringward core loop (P2-GAME-02, #28):** the full loop, win/lose cards (a raid win names how many throwers were beaten) and the original theme are in. Measured Nov 29, 2026: a steady 60 fps at 1080p (1.25× scaling) in Chrome on an AMD Vega 10 laptop iGPU, solo, duo and FRENZY!, after moving the sepia wash into CSS. `?fps` (or F) shows a frame-rate meter. Left: check 60 fps on the OBS capture machine
 - [ ] Game (Sudip): stream the greybox through OBS into the app once to check it reads on a phone (exit criterion 8; needs the D1 spike) with a portrait OBS canvas. `?autopilot` makes it play itself for the test
-- [ ] Production games list (Sudip; production has none; the seed list is local-only)
+- [ ] Production games list (Sudip; production has none; the seed list is local-only): **in review as P3-DATA-06 (#58), Dec 2, 2026.** Migration `20261202000100_production_games.sql` adds `games.play_url` and inserts the list, with Ringward and The Biosphere Realm as `is_original` (decision 017). The non-original rows are still the seed's placeholder genres: Sudip and Reece sign off on the list before it is pushed with `--remote`. No cover art yet (P3-GAME-01); Biosphere's `play_url` waits on #130
 - [ ] **Proposed, in review:** a shared session engine for every game (optional host, players, viewers, AIs; one set of house rules) in `games/engine/`, tested on The Biosphere Realm (`?session` locally; headless end-to-end tests in CI) ([decision 014](docs/decisions/014-game-session-engine.md)). The project lead decides scope and whether Ringward moves onto it; the answer on Nov 30, 2026 was "maybe". The Biosphere Realm's source of truth is now this repo's copy, which Sudip reworked for streaming at Reece's request (Nov 22, 2026)
 - [ ] `docs/obs-setup.md` (Sudip): **drafted Nov 29, 2026**, provider-neutral, with the in-app guide copy, screenshot list and error copy for P3-DES-01 (#68). Left once D1 is decided: fill the ⛔ D1 placeholders (server URL format, final bitrate and keyframe check, maximum stream length, reconnect window) and take the screenshots
 - [ ] Wireframes (Reece): draw the landscape card's "Full screen" button, the joined landscape view and the Go Live orientation picker (decision 011)

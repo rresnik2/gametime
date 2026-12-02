@@ -175,14 +175,14 @@ isOneToOne: true
                   ]
                 },"games": {
                   Row: {
-                    "color": string,"cover_art_url": string | null,"created_at": string,"id": string,"is_original": boolean,"name": string,"slug": string
+                    "color": string,"cover_art_url": string | null,"created_at": string,"id": string,"is_original": boolean,"name": string,"play_url": string | null,"slug": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "color"?: string,"cover_art_url"?: string | null,"created_at"?: string,"id"?: string,"is_original"?: boolean,"name": string,"slug": string
+                    "color"?: string,"cover_art_url"?: string | null,"created_at"?: string,"id"?: string,"is_original"?: boolean,"name": string,"play_url"?: string | null,"slug": string
                   }
                   Update: {
-                    "color"?: string,"cover_art_url"?: string | null,"created_at"?: string,"id"?: string,"is_original"?: boolean,"name"?: string,"slug"?: string
+                    "color"?: string,"cover_art_url"?: string | null,"created_at"?: string,"id"?: string,"is_original"?: boolean,"name"?: string,"play_url"?: string | null,"slug"?: string
                   }
                   Relationships: [
                     
