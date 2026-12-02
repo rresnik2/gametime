@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 2, 2026)
 
 Update this list in the same PR as the work.
 
@@ -36,6 +36,11 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
+- [ ] **P3-DATA-08 The Biosphere Realm's session channel and Realtime policies (#128)**, in review
+  (Phase 3 ticket, started early): `game_sessions.omens_enabled` / `chaos_enabled` and the
+  `biosphere:<stream_id>` channel policies, with pgTAP tests
+  ([as built](docs/game/hosting-and-interaction.md)). Migration `20261202000000`, not yet pushed
+  to the hosted project; push it after merge (`db push --remote`, with a person's approval)
 - [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
