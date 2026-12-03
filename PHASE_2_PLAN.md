@@ -44,6 +44,10 @@ Update this list in the same PR as the work.
   GameTime account, finds the streamer's Ringward stream, creates its `game_sessions` row and joins
   `ringward:<stream_id>`; reconnects with backoff without touching the round. Unit tested with a
   fake backend; needs a real end-to-end check against local or hosted Supabase before merge
+- [ ] **P2-GAME-07 Ringward viewer raids (#104)**, in review: launches on `ringward:<stream_id>`
+  go through `launch()`; the host broadcasts results, round start/end, final bonk and top raiders;
+  raids switch on the host panel saved to `game_sessions.raids_enabled`; `npm run raid:dev` sends
+  fake launches against local Supabase. Unit tested; needs a local end-to-end run before merge
 - [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen

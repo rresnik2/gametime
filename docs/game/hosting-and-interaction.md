@@ -54,8 +54,20 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   picks the streamer's live Ringward stream (else their pending one, so they can connect before
   OBS sends), upserts its `game_sessions` row (`on conflict do nothing`) and joins
   `ringward:<stream_id>` as a private channel. Drops retry with backoff (1 s doubling to 30 s) and
-  re-find the stream; offline waits for the `online` event. Nothing reaches the rules yet:
-  launches arrive in P2-GAME-07.
+  re-find the stream; offline waits for the `online` event.
+- **As built (P2-GAME-07, Dec 2, 2026):** `games/ringward/src/host/raids.ts`. Messages on
+  `ringward:<stream_id>` (snake_case payloads):
+  | Event | From | Payload |
+  |---|---|---|
+  | `launch` | Edge Function (service role) | `request_id`, `viewer_id`, `username`, `slot` (0–11) |
+  | `launch_result` | host | `request_id`, `viewer_id`, `result` (`queued`, `cooldown`, `full`, `not-playing`, `bad-slot`, `raids-off`), `place` when queued (1 spawns next), `retry_in` seconds on cooldown |
+  | `round` | host | `{state: 'started', round, ends_in}` or `{state: 'ended', round, outcome (won, lost, viewers-won, restarted), score, core_breaker, top_raiders: [{username, launched, cracks}]}` |
+  | `raids` | host | `enabled`, when the host panel's switch changes |
+
+  The host drops malformed launches, strips control and direction characters from usernames and
+  keeps at most 32 characters (the screen shows 12). The cooldown is keyed by username, which is
+  unique. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  Supabase until P3-DATA-07 exists.
 
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.

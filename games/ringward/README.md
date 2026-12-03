@@ -74,6 +74,20 @@ never need it, and work the same signed out or offline.
 3. The panel shows the state. If the connection drops it retries (1 s, 2 s, 4 s … up to 30 s) and
    the round keeps going; going offline waits for the connection to come back.
 
+Once connected, viewer launches from the app arrive on that channel (P2-GAME-07). Each one goes
+through the rules' `launch()` (round on, valid slot, 4 s cooldown, queue of 8) and the host
+broadcasts the result, round starts and ends, and the final bonk and top raiders. The panel's
+**Viewer raids** switch turns raids off and on at once and saves to `game_sessions.raids_enabled`;
+it also shows the last launch's result. Message formats: `src/host/raids.ts` and
+[hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md).
+
+To test raids without the app, send launches as the service role against **local** Supabase (the
+script refuses any other URL):
+
+```bash
+SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY from npx supabase status -o env>   npm run raid:dev -- --stream <stream_id> --count 10 --every 700 --viewers 4
+```
+
 The panel sits at the right edge, outside the 9:16 column, so a portrait OBS crop leaves it out;
 if the window is too narrow it says so, and **H** hides it. The sign-in lasts for this tab only
 (`sessionStorage`), so a reload keeps it but closing the tab signs out.
@@ -93,7 +107,9 @@ client loads only when they're set, so solo play doesn't download it.
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
 | `src/host/host.ts` | Host connection state machine (sign-in, find the stream, `game_sessions`, channel, reconnect), behind a `HostBackend` interface so it's unit tested |
 | `src/host/supabase.ts` | The real `HostBackend` on `@supabase/supabase-js`, loaded only when the settings exist |
-| `src/host/panel.ts` | The host panel (H) |
+| `src/host/raids.ts` | Viewer raids: validates `launch` messages, runs them through `launch()`, broadcasts results and round events; unit tested |
+| `src/host/panel.ts` | The host panel (H), with the raids switch |
+| `scripts/send-launches.mjs` | `npm run raid:dev`: fake viewer launches as the service role, local Supabase only |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 
 Plain Canvas + TypeScript with Vite; no game engine. It's kept out of the Expo app's lint,

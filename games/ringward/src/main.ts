@@ -26,6 +26,7 @@ import {
   type Launch,
 } from './game.ts';
 import { isTyping, setupHost } from './host/panel.ts';
+import { RaidHost } from './host/raids.ts';
 import { computeLayout, render, type Layout } from './render.ts';
 import { canRestart, clearRoundResult, createSession, recordRound } from './session.ts';
 
@@ -86,7 +87,17 @@ canvas.addEventListener('pointerdown', (e) => {
   pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
   startOrRestart();
 });
-const host = setupHost();
+// Viewer raids (P2-GAME-07): launches from the stream channel go through the rules' launch().
+// The callbacks only run after setup, so `host` exists by then.
+const raids = new RaidHost(game, (event, payload) => host.send(event, payload), () => host.raidsEnabled());
+const host = setupHost({
+  onMessage: (event, payload) => {
+    if (event !== 'launch') return;
+    const reply = raids.onLaunch(payload);
+    if (reply) host.showRaid(`Last raid: ${reply.result}${reply.place ? ` (#${reply.place} in line)` : ''}`);
+  },
+  onRaidsChanged: (enabled) => raids.raidsChanged(enabled),
+});
 
 window.addEventListener('keydown', (e) => {
   if (isTyping(e.target)) return; // Typing in the host panel's sign-in form.
@@ -178,6 +189,7 @@ function frame(now: number): void {
 
   const wasPlaying = game.phase === 'playing';
   update(game, autopilot ? autopilotInputs(game) : playerInputs(), dt);
+  raids.afterUpdate();
   if (wasPlaying && game.phase !== 'playing') {
     endedAt = now;
     recordRound(session, game, !autopilot);
