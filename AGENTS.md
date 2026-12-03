@@ -127,6 +127,11 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 
 ## Tooling pitfalls (each of these has cost time)
 
+- **`npm install` on Windows can drop Linux-only optional packages from a lockfile** (Ringward's
+  `@emnapi/*` and rolldown/lightningcss Linux bindings, npm 11, Dec 2, 2026). CI's `npm ci` then
+  fails with "Missing: … from lock file". Add packages on macOS or Linux, or merge only the new
+  entries into the existing lockfile and check that nothing was removed (`git diff --stat` shows
+  insertions only)
 - **Supabase CLI 3 targets the local stack by default.** Pass `--remote` for the hosted project
   (`db push --remote`, `db lint --remote`, `migration list --remote`). It also refuses
   confirmations in agent runs: re-run with `--yes` only after a person has approved.
