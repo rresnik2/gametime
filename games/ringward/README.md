@@ -2,7 +2,7 @@
 
 GameTime's original browser game, **chosen** in [decision 009](../../docs/decisions/009-game-concept.md)
 (Nov 17, 2026). "Ringward" is the working title; the final name is the team's call. It's at
-greybox stage: the full rules, with code-drawn placeholder art and no sound. Design:
+greybox stage: the full rules, with code-drawn placeholder art and code-synthesised sound. Design:
 [docs/game/design.md](../../docs/game/design.md); the shortlist it came from:
 [docs/game/concepts.md](../../docs/game/concepts.md).
 
@@ -48,6 +48,8 @@ See [the repository deployment guide](../../README.md#deploying-ringward-to-verc
 | G | Show the 9:16 crop guides (what survives in GameTime's vertical feed) |
 | P | Autopilot on/off |
 | F | Frame-rate meter on/off |
+| M | Sound on/off (a note shows at the bottom for a moment) |
+| - / = (or [ / ]) | Volume down / up in 10% steps (default 80%) |
 
 URL options (combine with `&`):
 
@@ -58,8 +60,36 @@ URL options (combine with `&`):
 | `?autopilot` | Shields play themselves and rounds restart; handy as an OBS browser source |
 | `?guides` | Start with the 9:16 crop guides on |
 | `?fps` | Start with the frame-rate meter on (fps, slowest recent frame, update + draw time, canvas size). The target is 60 fps in Chrome at 1080p, the OBS capture setup |
+| `?sound` | Start the sound at load instead of on the first click or key. Browsers block that unless autoplay is allowed; an OBS browser source allows it, so use `?autopilot&sound` there with **Control audio via OBS** ticked ([OBS setup](../../docs/obs-setup.md)) |
 
 In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, by })`.
+
+## Sound
+
+Browsers allow audio only after a click or key press, so the sound starts on the first one (or at
+load with `?sound` where autoplay is allowed). Mute and volume last for the session only, in memory:
+nothing is saved (decision 002).
+
+| Moment | Sound |
+|---|---|
+| Red warning ring on the rim | A soft cannon "pomf" |
+| Block / perfect block | A clang off the shield / a brighter clang with a bell |
+| BONK | A falling boing and a thud, then a bubble pops |
+| Round start | "Ta-da!" |
+| STILL SWIMMING / DIZZY! | A rising fanfare / a wobbling slide whistle |
+| FRENZY! starts | A record scratch and a steel-drum sting |
+| During a round | A ragtime oom-pah bed through an "old radio" filter; in FRENZY! it speeds up (116 → 152 bpm) and adds a lead line and a hi-hat |
+
+**Levels for OBS:** every sound goes through a master gain, a limiter (`DynamicsCompressorNode`,
+-12 dB threshold, 20:1) and a gain that removes the compressor's built-in make-up gain. Every cue at
+once plus the loudest music peaks under 0 dBFS even before the limiter (a unit test checks the
+budget), and measured in Chrome the limiter holds the output under about -10 dBFS even for an input
+12 dB too hot. A single hit at the default volume is around -20 dBFS. Levels, the music pattern and
+which cue plays when are in `src/sound-mix.ts`.
+
+**Sources:** none. Every sound is synthesised in code at run time with the Web Audio API
+(oscillators, one generated white-noise buffer, filters and envelopes in `src/sound.ts`). There
+are no audio files, samples or third-party recordings, so there is nothing to license or credit.
 
 ## Layout
 
@@ -70,6 +100,8 @@ In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, 
 | `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
+| `src/sound-mix.ts` | Sound without Web Audio, so it's unit tested: which cues a frame plays (from `game.events`, new shards and phase changes), mixing levels and headroom, volume steps, the music pattern |
+| `src/sound.ts` | Web Audio: the synthesised voices for each cue, the music scheduler, mute and volume, the limiter chain |
 
 Plain Canvas + TypeScript with Vite; no game engine. It's kept out of the Expo app's lint,
 typecheck and Jest runs, and CI builds it in its own job ("Game").
