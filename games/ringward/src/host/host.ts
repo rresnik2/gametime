@@ -23,7 +23,11 @@ export type ChannelStatus = 'joined' | 'error' | 'closed';
 
 export interface ChannelHandle {
   leave(): void;
+  /** Broadcasts on the channel; a no-op until it's joined. */
+  send(event: string, payload: Record<string, unknown>): void;
 }
+
+export type MessageHandler = (event: string, payload: unknown) => void;
 
 /** Everything the host needs from Supabase. */
 export interface HostBackend {
@@ -34,9 +38,15 @@ export interface HostBackend {
   signOut(): Promise<void>;
   /** The user's live Ringward stream, else their pending one, else null. */
   findStream(userId: string): Promise<HostStream | null>;
-  /** Creates the stream's `game_sessions` row if it doesn't exist yet. */
-  ensureSession(streamId: string, userId: string): Promise<void>;
-  joinChannel(streamId: string, onStatus: (status: ChannelStatus, detail?: string) => void): ChannelHandle;
+  /** Creates the stream's `game_sessions` row if it doesn't exist yet; returns its settings. */
+  ensureSession(streamId: string, userId: string): Promise<{ raidsEnabled: boolean }>;
+  /** Saves the host panel's raids switch to `game_sessions.raids_enabled`. */
+  setRaidsEnabled(streamId: string, enabled: boolean): Promise<void>;
+  joinChannel(
+    streamId: string,
+    onStatus: (status: ChannelStatus, detail?: string) => void,
+    onMessage: MessageHandler,
+  ): ChannelHandle;
 }
 
 export interface Timers {
@@ -74,6 +84,12 @@ export class HostConnection {
   private channel: ChannelHandle | null = null;
   private timer: unknown = null;
   private online = true;
+  /** `game_sessions.raids_enabled` for the current stream (true until the row says otherwise). */
+  raidsEnabled = true;
+  /** Messages from the stream channel (P2-GAME-07 handles `launch`). */
+  onMessage: MessageHandler = () => {};
+  /** Called when the raids switch changes, from the host or from the saved row. */
+  onRaidsChanged: (enabled: boolean) => void = () => {};
   /** Bumped whenever a flow is abandoned, so late async results from it are ignored. */
   private generation = 0;
 
@@ -159,8 +175,9 @@ export class HostConnection {
         this.timer = this.timers.setTimeout(() => void this.connect(user), NO_STREAM_RECHECK_MS);
         return;
       }
-      await backend.ensureSession(stream.id, user.id);
+      const session = await backend.ensureSession(stream.id, user.id);
       if (gen !== this.generation) return;
+      this.applyRaids(session.raidsEnabled);
     } catch (err) {
       if (gen !== this.generation) return;
       return this.retry(user, null, attempt + 1, message(err));
@@ -168,15 +185,50 @@ export class HostConnection {
     this.set({ kind: 'joining', user, stream });
     const found = stream;
     let tries = attempt;
-    this.channel = backend.joinChannel(found.id, (status, detail) => {
-      if (gen !== this.generation) return;
-      if (status === 'joined') {
-        tries = 0; // A later drop starts the backoff from 1 s again.
-        this.set({ kind: 'connected', user, stream: found });
-      } else {
-        this.retry(user, found, tries + 1, detail ?? (status === 'closed' ? 'Channel closed' : 'Channel error'));
-      }
-    });
+    this.channel = backend.joinChannel(
+      found.id,
+      (status, detail) => {
+        if (gen !== this.generation) return;
+        if (status === 'joined') {
+          tries = 0; // A later drop starts the backoff from 1 s again.
+          this.set({ kind: 'connected', user, stream: found });
+        } else {
+          this.retry(user, found, tries + 1, detail ?? (status === 'closed' ? 'Channel closed' : 'Channel error'));
+        }
+      },
+      (event, payload) => {
+        if (gen === this.generation) this.onMessage(event, payload);
+      },
+    );
+  }
+
+  /** Broadcasts on the stream channel. False (and nothing sent) unless connected. */
+  send(event: string, payload: Record<string, unknown>): boolean {
+    if (this.state.kind !== 'connected' || !this.channel) return false;
+    this.channel.send(event, payload);
+    return true;
+  }
+
+  /**
+   * The host panel's raids switch: takes effect at once, then saves to `game_sessions`. If the
+   * save fails it switches back and throws, so the panel can say so.
+   */
+  async setRaidsEnabled(enabled: boolean): Promise<void> {
+    const stream = 'stream' in this.state ? this.state.stream : null;
+    if (!this.backend || !stream || enabled === this.raidsEnabled) return;
+    this.applyRaids(enabled);
+    try {
+      await this.backend.setRaidsEnabled(stream.id, enabled);
+    } catch (err) {
+      this.applyRaids(!enabled);
+      throw new Error(`Couldn't save the raids switch: ${message(err)}`);
+    }
+  }
+
+  private applyRaids(enabled: boolean): void {
+    if (enabled === this.raidsEnabled) return;
+    this.raidsEnabled = enabled;
+    this.onRaidsChanged(enabled);
   }
 
   /** Drops the channel and tries the whole flow again later: the stream may have ended or changed. */

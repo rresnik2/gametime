@@ -11,6 +11,7 @@ import {
   type HostState,
   type HostStream,
   type HostUser,
+  type MessageHandler,
   type Timers,
 } from './host.ts';
 
@@ -47,6 +48,10 @@ class FakeBackend implements HostBackend {
   joins = 0;
   leaves = 0;
   onStatus: ((status: ChannelStatus, detail?: string) => void) | null = null;
+  onMessage: MessageHandler | null = null;
+  sent: { event: string; payload: Record<string, unknown> }[] = [];
+  raids = true;
+  saveRaidsError: Error | null = null;
 
   async currentUser(): Promise<HostUser | null> {
     return this.user;
@@ -63,13 +68,26 @@ class FakeBackend implements HostBackend {
     if (this.findError) throw this.findError;
     return this.stream;
   }
-  async ensureSession(streamId: string): Promise<void> {
+  async ensureSession(streamId: string): Promise<{ raidsEnabled: boolean }> {
     if (!this.sessions.includes(streamId)) this.sessions.push(streamId);
+    return { raidsEnabled: this.raids };
   }
-  joinChannel(_streamId: string, onStatus: (status: ChannelStatus, detail?: string) => void) {
+  async setRaidsEnabled(_streamId: string, enabled: boolean): Promise<void> {
+    if (this.saveRaidsError) throw this.saveRaidsError;
+    this.raids = enabled;
+  }
+  joinChannel(
+    _streamId: string,
+    onStatus: (status: ChannelStatus, detail?: string) => void,
+    onMessage: MessageHandler,
+  ) {
     this.joins += 1;
     this.onStatus = onStatus;
-    return { leave: () => (this.leaves += 1) };
+    this.onMessage = onMessage;
+    return {
+      leave: () => (this.leaves += 1),
+      send: (event: string, payload: Record<string, unknown>) => this.sent.push({ event, payload }),
+    };
   }
 }
 
@@ -231,4 +249,54 @@ test('every state has a status line for the panel', () => {
   for (const s of states) assert.ok(describeState(s).label.length > 0, s.kind);
   assert.match(describeState(states[6]).detail, /ringward:11111111/);
   assert.match(describeState(states[7]).detail, /round keeps going/);
+});
+
+test('channel messages reach onMessage, but not from a channel that was left', async () => {
+  const { host, backend } = setup();
+  const got: string[] = [];
+  host.onMessage = (event) => got.push(event);
+  backend.user = USER;
+  await host.start(backend);
+  backend.onStatus?.('joined');
+  const old = backend.onMessage;
+  old?.('launch', { slot: 1 });
+  backend.onStatus?.('error');
+  old?.('launch', { slot: 2 });
+  assert.deepEqual(got, ['launch']);
+});
+
+test('send only goes out while connected', async () => {
+  const { host, backend } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  assert.equal(host.send('round', { state: 'started' }), false, 'still joining');
+  backend.onStatus?.('joined');
+  assert.equal(host.send('round', { state: 'started' }), true);
+  assert.deepEqual(backend.sent, [{ event: 'round', payload: { state: 'started' } }]);
+});
+
+test('the raids switch comes from the saved session row', async () => {
+  const { host, backend } = setup();
+  const changes: boolean[] = [];
+  host.onRaidsChanged = (on) => changes.push(on);
+  backend.user = USER;
+  backend.raids = false;
+  await host.start(backend);
+  assert.equal(host.raidsEnabled, false);
+  assert.deepEqual(changes, [false]);
+});
+
+test('flipping the raids switch saves it, and a failed save switches it back', async () => {
+  const { host, backend } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  backend.onStatus?.('joined');
+
+  await host.setRaidsEnabled(false);
+  assert.equal(host.raidsEnabled, false);
+  assert.equal(backend.raids, false);
+
+  backend.saveRaidsError = new Error('permission denied');
+  await assert.rejects(host.setRaidsEnabled(true), /raids switch: permission denied/);
+  assert.equal(host.raidsEnabled, false);
 });
