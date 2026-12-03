@@ -48,6 +48,7 @@ See [the repository deployment guide](../../README.md#deploying-ringward-to-verc
 | G | Show the 9:16 crop guides (what survives in GameTime's vertical feed) |
 | P | Autopilot on/off |
 | F | Frame-rate meter on/off |
+| H | Host panel on/off: GameTime sign-in and the stream channel (see "Hosting a stream") |
 
 URL options (combine with `&`):
 
@@ -61,6 +62,27 @@ URL options (combine with `&`):
 
 In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, by })`.
 
+## Hosting a stream
+
+Raids and online duo need the streamer signed in on the game page (P2-GAME-06). Solo and local duo
+never need it, and work the same signed out or offline.
+
+1. Press **H** for the host panel and sign in with your GameTime email and password.
+2. The page finds your Ringward stream: a live one, or else one you've created in the app that OBS
+   isn't sending yet. It makes sure the stream has a `game_sessions` row, then joins the private
+   Realtime channel `ringward:<stream_id>`. With no stream yet it checks again every 15 s.
+3. The panel shows the state. If the connection drops it retries (1 s, 2 s, 4 s … up to 30 s) and
+   the round keeps going; going offline waits for the connection to come back.
+
+The panel sits at the right edge, outside the 9:16 column, so a portrait OBS crop leaves it out;
+if the window is too narrow it says so, and **H** hides it. The sign-in lasts for this tab only
+(`sessionStorage`), so a reload keeps it but closing the tab signs out.
+
+Settings: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (public values only). For
+`npm run dev`, copy [.env.example](.env.example) to `.env` in this folder; on Vercel they're the
+project's Environment Variables. Without them the panel says sign-in isn't set up. The Supabase
+client loads only when they're set, so solo play doesn't download it.
+
 ## Layout
 
 | File | Holds |
@@ -69,6 +91,9 @@ In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, 
 | `src/waves.ts` | The fixed wave table (tune difficulty here) |
 | `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
+| `src/host/host.ts` | Host connection state machine (sign-in, find the stream, `game_sessions`, channel, reconnect), behind a `HostBackend` interface so it's unit tested |
+| `src/host/supabase.ts` | The real `HostBackend` on `@supabase/supabase-js`, loaded only when the settings exist |
+| `src/host/panel.ts` | The host panel (H) |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 
 Plain Canvas + TypeScript with Vite; no game engine. It's kept out of the Expo app's lint,

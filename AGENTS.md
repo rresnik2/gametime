@@ -122,6 +122,8 @@ production) hold the hosted project's values. Only public keys go in `EXPO_PUBLI
 `TYPESAFE_API_KEY` (Jev, decision 013) lives in the maintainer's shell profile (`~/.zshrc`) and as
 a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never with an
 `EXPO_PUBLIC_` prefix.
+Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+(locally `games/ringward/.env`, from its `.env.example`; on Vercel its own project's settings).
 
 ## Tooling pitfalls (each of these has cost time)
 

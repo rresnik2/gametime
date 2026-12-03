@@ -40,6 +40,10 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
+- [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review: host panel (H) signs in with the
+  GameTime account, finds the streamer's Ringward stream, creates its `game_sessions` row and joins
+  `ringward:<stream_id>`; reconnects with backoff without touching the round. Unit tested with a
+  fake backend; needs a real end-to-end check against local or hosted Supabase before merge
 - [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen

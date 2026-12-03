@@ -49,6 +49,14 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
 - **The host still validates everything** with `launch()`: round running, valid slot, cooldown,
   queue of at most 8. Refusals go back as raid events so the app can say "raid full".
 
+- **As built (P2-GAME-06, Dec 2, 2026):** `games/ringward/src/host/`. Press H for the host
+  panel; it signs in with the GameTime account (session kept in `sessionStorage`, this tab only),
+  picks the streamer's live Ringward stream (else their pending one, so they can connect before
+  OBS sends), upserts its `game_sessions` row (`on conflict do nothing`) and joins
+  `ringward:<stream_id>` as a private channel. Drops retry with backoff (1 s doubling to 30 s) and
+  re-find the stream; offline waits for the `online` event. Nothing reaches the rules yet:
+  launches arrive in P2-GAME-07.
+
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.
 Timing comes from the wave table, so 0, 10 or 10,000 viewers make the same difficulty, and
