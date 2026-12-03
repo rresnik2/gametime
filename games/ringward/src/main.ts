@@ -11,6 +11,7 @@
  *
  * Space, Enter or click start a round from the title or result card; R restarts at once, even
  * mid-round. The best score lasts for this session only (decision 002: no saves of its own).
+ * H shows the host panel: GameTime sign-in and the stream channel (host/, P2-GAME-06).
  */
 import {
   RAID_SLOTS,
@@ -24,6 +25,7 @@ import {
   type Input,
   type Launch,
 } from './game.ts';
+import { isTyping, setupHost } from './host/panel.ts';
 import { computeLayout, render, type Layout } from './render.ts';
 import { canRestart, clearRoundResult, createSession, recordRound } from './session.ts';
 
@@ -84,7 +86,10 @@ canvas.addEventListener('pointerdown', (e) => {
   pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
   startOrRestart();
 });
+const host = setupHost();
+
 window.addEventListener('keydown', (e) => {
+  if (isTyping(e.target)) return; // Typing in the host panel's sign-in form.
   const k = e.key.toLowerCase();
   keys.add(k);
   if (k === ' ' || k === 'enter') {
@@ -92,6 +97,8 @@ window.addEventListener('keydown', (e) => {
     startOrRestart();
   } else if (k === 'r' && !e.repeat) {
     startOrRestart(true);
+  } else if (k === 'h' && !e.repeat) {
+    host.toggle();
   } else if (k === 'g') {
     showGuides = !showGuides;
   } else if (k === 'p') {
