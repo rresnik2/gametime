@@ -23,6 +23,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [017](017-biosphere-in-mvp.md) | The Biosphere Realm ships in the MVP alongside Ringward | Decided |
 | [018](018-biosphere-mvp-scope.md) | The Biosphere Realm's MVP scope: public build plus viewer omens | Decided |
 | [019](019-aws-account-for-streaming.md) | AWS account for the streaming spike: `gametime-streaming`, us-west-2 | Decided |
+| [022](022-web-playback-hls-js-first.md) | Web playback: hls.js first, the browser's own HLS as the fallback | Decided |
 
 ## Adding a record
 
