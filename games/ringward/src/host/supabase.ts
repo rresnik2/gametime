@@ -65,7 +65,8 @@ function signInMessage(status: number | undefined, text: string): string {
   return text || 'Sign-in failed.';
 }
 
-export function createSupabaseBackend(url: string, key: string): HostBackend {
+/** `client` is shared with online duo (duo-supabase.ts), so both use the same sign-in. */
+export function createSupabaseBackend(url: string, key: string): HostBackend & { client: SupabaseClient } {
   const client: SupabaseClient = createClient(url, key, {
     auth: {
       storage: tabStorage(),
@@ -87,6 +88,8 @@ export function createSupabaseBackend(url: string, key: string): HostBackend {
   }
 
   return {
+    client,
+
     async currentUser() {
       const { data } = await client.auth.getSession();
       return data.session ? toUser(data.session.user) : null;

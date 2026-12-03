@@ -49,6 +49,14 @@ Update this list in the same PR as the work.
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
   (P3-APP-11) links them when it's built
 
+- [ ] **P2-GAME-08 Ringward online duo (#105, Phase 3 milestone)**, in review, stacked on #103's PR:
+  the host panel's one-time invite link seats a signed-in friend as `game_sessions.partner_id`
+  through `claim_ringward_partner` ([decision 020](docs/decisions/020-ringward-duo-invites.md),
+  migration `20261203000000`, pgTAP tests); input 30 Hz, snapshots 20 Hz (under 1 KB), shards
+  interpolated, own shield predicted. Tested at 150 ms round trip over a same-browser loopback
+  (`duo-lab.html`); needs a real two-machine test on local Supabase before merge, and the migration
+  pushed to hosted after
+
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up

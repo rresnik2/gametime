@@ -247,6 +247,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ringward_invites": {
+                  Row: {
+                    "code": string,"created_at": string,"stream_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"stream_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"stream_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ringward_invites_stream_id_fkey"
+      columns: ["stream_id"]
+isOneToOne: true
+      referencedRelation: "game_sessions"
+      referencedColumns: ["stream_id"]
+    }
+                  ]
                 },"stream_keys": {
                   Row: {
                     "created_at": string,"playback_id": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
@@ -305,6 +325,12 @@ isOneToOne: false
 "can_use_ringward_channel":
 { Args: { "action": string,"topic": string,"uid": string }; Returns: boolean
                            },
+"claim_ringward_partner":
+{ Args: { "p_code": string,"p_stream_id": string }; Returns: undefined
+                           },
+"create_ringward_invite":
+{ Args: { "p_stream_id": string }; Returns: string
+                           },
 "get_live_feed":
 { Args: { "page_size"?: number }; Returns: {
               "game_color": string,"game_id": string,"game_name": string,"playback_id": string,"playback_url": string,"started_at": string,"stream_id": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string,"viewer_count": number
@@ -312,6 +338,9 @@ isOneToOne: false
                            },
 "is_blocked_by":
 { Args: { "blocked": string,"blocker": string }; Returns: boolean
+                           },
+"remove_ringward_partner":
+{ Args: { "p_stream_id": string }; Returns: undefined
                            },
 "ringward_topic_stream_id":
 { Args: { "prefix": string,"topic": string }; Returns: string

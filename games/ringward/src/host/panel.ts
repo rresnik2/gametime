@@ -35,7 +35,14 @@ const CSS = `
 
 export interface HostPanel {
   toggle(): void;
+  /** For extra sections (online duo, duo-panel.ts): the panel, its state, and the backend once loaded. */
+  element: HTMLElement;
+  /** Calls the listener now and on every change. */
+  onState(listener: (state: HostState) => void): void;
+  backend: Promise<SupabaseHostBackend | null>;
 }
+
+type SupabaseHostBackend = ReturnType<typeof import('./supabase.ts').createSupabaseBackend>;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}): HTMLElementTagNameMap[K] {
   return Object.assign(document.createElement(tag), props);
@@ -74,7 +81,13 @@ export function setupHost(): HostPanel {
   panel.append(title, status, detail, who, form, signOut, overlap);
   document.body.append(panel);
 
-  const connection = new HostConnection(render);
+  const listeners: ((state: HostState) => void)[] = [];
+  let resolveBackend: (backend: SupabaseHostBackend | null) => void = () => {};
+  const backend = new Promise<SupabaseHostBackend | null>((resolve) => (resolveBackend = resolve));
+  const connection = new HostConnection((state) => {
+    render(state);
+    listeners.forEach((l) => l(state));
+  });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -114,13 +127,27 @@ export function setupHost(): HostPanel {
   const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
   if (url && key) {
     import('./supabase.ts')
-      .then((m) => connection.start(m.createSupabaseBackend(url, key)))
-      .catch(() => connection.start(null));
+      .then((m) => {
+        const b = m.createSupabaseBackend(url, key);
+        resolveBackend(b);
+        return connection.start(b);
+      })
+      .catch(() => {
+        resolveBackend(null);
+        return connection.start(null);
+      });
   } else {
+    resolveBackend(null);
     void connection.start(null);
   }
 
   return {
+    element: panel,
+    onState(listener) {
+      listeners.push(listener);
+      listener(connection.state);
+    },
+    backend,
     toggle() {
       panel.hidden = !panel.hidden;
       if (!panel.hidden) checkOverlap();
