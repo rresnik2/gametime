@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  Online duo test bench (P2-GAME-08, dev only: `npm run dev`, then open /duo-lab.html).
+  Host and partner side by side in two frames, talking over a same-browser loopback with
+  artificial lag instead of Supabase. ?lag=75 is ms each way (150 ms round trip), ?jitter=10 adds
+  up to that much more per message, ?autopilot lets both shields play themselves.
+  Not part of the production build (only index.html is).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ringward duo lab</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0B0B12; color: #f4e7c8; font: 13px system-ui, sans-serif; }
+      header { padding: 6px 10px; display: flex; gap: 16px; align-items: center; }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: calc(100% - 34px); }
+      iframe { width: 100%; height: 100%; border: 1px solid #6b5640; box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <header><strong>Duo lab</strong><span id="info"></span><span>Left: host · Right: partner (click it to play P2)</span></header>
+    <main><iframe id="host" title="Host"></iframe><iframe id="partner" title="Partner"></iframe></main>
+    <script type="module">
+      const p = new URLSearchParams(location.search);
+      const lag = p.get('lag') ?? '75';
+      const jitter = p.get('jitter') ?? '0';
+      const room = Math.random().toString(36).slice(2, 8);
+      const auto = p.has('autopilot') ? '&autopilot' : '';
+      const common = `duolab=${room}&lag=${lag}&jitter=${jitter}${auto}`;
+      document.querySelector('#info').textContent = `lag ${lag} ms each way (round trip ${2 * Number(lag)} ms), jitter ${jitter} ms`;
+      document.querySelector('#host').src = `/?${common}`;
+      document.querySelector('#partner').src = `/?join=lab&${common}`;
+    </script>
+  </body>
+</html>

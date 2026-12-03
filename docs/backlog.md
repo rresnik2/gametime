@@ -407,6 +407,8 @@ sends input, the host sends state.
 - [ ] The partner's own shield is predicted locally and shards are interpolated; playable with 150 ms round trip (tested with network throttling)
 - [ ] If the partner drops, P2 goes idle and the round continues; local keyboard duo still works with no partner
 
+In review (Dec 2, 2026): the invite link claims the seat through a database function ([decision 020](decisions/020-ringward-duo-invites.md)).
+
 ### Design
 
 #### P2-DES-01 · High-fidelity: auth, onboarding, feed, profiles

@@ -12,7 +12,8 @@ dizzy. Old-timey and tropical, no blood or gore. Streamed
 **portrait** (9:16; see the design doc). On a stream, viewers fire the cannonballs from the
 GameTime app (*raids*), and a friend can join as a second goldfish with its own shield (*duo*); see [decision 010](../../docs/decisions/010-game-multiplayer-and-viewers.md)
 and [hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md). The greybox has the
-rules for both; the networking isn't built yet, so viewers are simulated.
+rules for both; online duo is built (see "Online duo partner"), raids from the app aren't yet, so
+viewers are simulated.
 
 ## Run it
 
@@ -58,6 +59,8 @@ URL options (combine with `&`):
 | `?viewers=20` | 20 simulated viewers raid (launch shards with their names) |
 | `?autopilot` | Shields play themselves and rounds restart; handy as an OBS browser source |
 | `?guides` | Start with the 9:16 crop guides on |
+| `?join=<stream_id>&code=…` | The online duo partner's page (the host's invite link; see "Online duo partner") |
+| `?duolab=<room>&lag=75&jitter=0` | Dev: online duo over a same-browser loopback with that many ms of lag each way, instead of Supabase (open `/duo-lab.html` for host and partner side by side) |
 | `?fps` | Start with the frame-rate meter on (fps, slowest recent frame, update + draw time, canvas size). The target is 60 fps in Chrome at 1080p, the OBS capture setup |
 
 In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, by })`.
@@ -73,6 +76,31 @@ never need it, and work the same signed out or offline.
    Realtime channel `ringward:<stream_id>`. With no stream yet it checks again every 15 s.
 3. The panel shows the state. If the connection drops it retries (1 s, 2 s, 4 s … up to 30 s) and
    the round keeps going; going offline waits for the connection to come back.
+
+### Online duo partner
+
+A friend plays P2 from their own browser (P2-GAME-08). The host runs the rules; the partner sends
+input and sees the host's game.
+
+1. Signed in and connected, the host panel's **Duo partner** section has **Invite a partner**. It
+   makes a one-time link (the game page with `?join=<stream_id>&code=…`); copy it to your friend.
+   **New invite link** replaces it (the old one stops working); **Remove partner** clears the
+   partner and cancels an unused link.
+2. The friend opens the link, signs in with their own GameTime account and takes the P2 seat
+   (`claim_ringward_partner`, [decision 020](../../docs/decisions/020-ringward-duo-invites.md));
+   they're saved as `game_sessions.partner_id`, which lets them join `ringward-duo:<stream_id>`.
+3. From the next round the host's game is a duo game, and shield 2 follows the partner (mouse,
+   A/D or arrows on their side). If the partner goes quiet for over a second, P2 stands still and
+   the round goes on. Local duo on one keyboard (`?duo`) still works with no partner.
+
+On the wire: the partner sends `{turn, targetAngle}` 30 times a second, the host a snapshot 20
+times a second (shields, the 10 soonest cannonballs, score, bonks, timer: about 200–350 bytes, under
+1 KB by test). The partner draws the cannonballs 100 ms behind, interpolated, and predicts its own
+shield from the input the host hasn't applied yet, so it turns at once even at 150 ms round trip.
+
+**Testing without two accounts:** `npm run dev`, then open `/duo-lab.html?lag=75` (add
+`&autopilot` to let both shields play). Host and partner run side by side in two frames over a
+`BroadcastChannel` loopback with the given lag each way. It doesn't test Supabase.
 
 The panel sits at the right edge, outside the 9:16 column, so a portrait OBS crop leaves it out;
 if the window is too narrow it says so, and **H** hides it. The sign-in lasts for this tab only
@@ -94,6 +122,15 @@ client loads only when they're set, so solo play doesn't download it.
 | `src/host/host.ts` | Host connection state machine (sign-in, find the stream, `game_sessions`, channel, reconnect), behind a `HostBackend` interface so it's unit tested |
 | `src/host/supabase.ts` | The real `HostBackend` on `@supabase/supabase-js`, loaded only when the settings exist |
 | `src/host/panel.ts` | The host panel (H) |
+| `src/entry.ts` | The page's entry: the game (`main.ts`), or the partner's page for an invite link |
+| `src/host/duo-protocol.ts` | Online duo messages (encode, decode, size), shard interpolation and the partner's shield prediction; pure, unit tested |
+| `src/host/duo-host.ts` | The host's partner seat: P2's input, the silence timeout, 20 Hz snapshots; unit tested |
+| `src/host/duo-link.ts` | Keeps `ringward-duo:<stream_id>` joined (retries), for host and partner |
+| `src/host/partner.ts` | The partner's state machine: sign in, claim the seat, join; unit tested with a fake backend |
+| `src/host/duo-panel.ts` | The host panel's "Duo partner" section and the frame hooks main.ts calls |
+| `src/host/partner-page.ts` | The partner's page: its panel, input and drawing |
+| `src/host/duo-supabase.ts` | Online duo on Supabase: the duo channel and the invite functions |
+| `src/host/duo-loopback.ts` | Dev transport: same-browser loopback with lag (`?duolab`, `duo-lab.html`) |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 
 Plain Canvas + TypeScript with Vite; no game engine. It's kept out of the Expo app's lint,
