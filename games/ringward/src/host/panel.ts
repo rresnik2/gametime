@@ -13,7 +13,7 @@ const CSS = `
 #host-panel{position:fixed;top:${MARGIN}px;right:${MARGIN}px;width:${PANEL_WIDTH}px;box-sizing:border-box;
   padding:12px 14px;border-radius:8px;background:rgba(23,17,13,.94);border:1px solid #6b5640;color:#f4e7c8;
   font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-#host-panel[hidden]{display:none}
+#host-panel[hidden],#host-panel [hidden]{display:none!important}
 #host-panel h2{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   display:flex;justify-content:space-between;color:#c8b48f}
 #host-panel h2 span{font-weight:500;letter-spacing:0;text-transform:none}
