@@ -8,9 +8,12 @@
  * - ?autopilot    the shields play themselves, for demos and the OBS test
  * - ?guides       9:16 crop guides (also the G key)
  * - ?fps          frame-rate meter (also the F key), to check the 60 fps target at 1080p
+ * - ?sound        start the sound at load where autoplay is allowed (an OBS browser source);
+ *                 otherwise it starts on the first click or key press
  *
  * Space, Enter or click start a round from the title or result card; R restarts at once, even
- * mid-round. The best score lasts for this session only (decision 002: no saves of its own).
+ * mid-round. M mutes, - and = change the volume (sound.ts). The best score, mute and volume last
+ * for this session only (decision 002: no saves of its own).
  */
 import {
   RAID_SLOTS,
@@ -26,6 +29,7 @@ import {
 } from './game.ts';
 import { computeLayout, render, type Layout } from './render.ts';
 import { canRestart, clearRoundResult, createSession, recordRound } from './session.ts';
+import { createSound } from './sound.ts';
 
 const MAX_STEP = 1 / 30;
 /** Average seconds between a simulated viewer's launch attempts. */
@@ -56,6 +60,7 @@ const session = createSession();
 let lastTime = performance.now();
 let endedAt = 0;
 const keys = new Set<string>();
+const sound = createSound({ autostart: params.has('sound') });
 
 function resize(): void {
   const dpr = window.devicePixelRatio || 1;
@@ -81,12 +86,14 @@ canvas.addEventListener('pointermove', (e) => {
   pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
 });
 canvas.addEventListener('pointerdown', (e) => {
+  sound.unlock();
   pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
   startOrRestart();
 });
 window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   keys.add(k);
+  sound.unlock();
   if (k === ' ' || k === 'enter') {
     e.preventDefault();
     startOrRestart();
@@ -98,6 +105,10 @@ window.addEventListener('keydown', (e) => {
     autopilot = !autopilot;
   } else if (k === 'f') {
     showFps = !showFps;
+  } else if (k === 'm' && !e.repeat) {
+    sound.toggleMute(performance.now());
+  } else if (k === '-' || k === '_' || k === '[' || k === '=' || k === '+' || k === ']') {
+    sound.changeVolume(k === '-' || k === '_' || k === '[' ? -1 : 1, performance.now());
   } else if (k === 'a' || k === 'd' || (!isDuo(game) && (k === 'arrowleft' || k === 'arrowright'))) {
     pointerAngle = null; // Keys take over P1 until the pointer moves again.
   }
@@ -175,12 +186,14 @@ function frame(now: number): void {
     endedAt = now;
     recordRound(session, game, !autopilot);
   }
+  sound.update(game, now);
 
   render(ctx, layout, game, {
     showGuides,
     best: session.best,
     newBest: session.newBest,
     autopilot,
+    soundNote: sound.note(now),
     now: now / 1000,
   });
   pushSample(drawMs, performance.now() - workStart);

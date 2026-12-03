@@ -218,6 +218,11 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **Web Audio's `DynamicsCompressorNode` adds its own make-up gain** (about +6.8 dB at -12 dB
+  threshold, 20:1: `(1 / gain at 0 dB) ^ 0.6` in the spec), so a "limiter" alone makes quiet sounds
+  louder. Ringward follows it with a gain of the inverse (`limiterMakeupGain()` in
+  `games/ringward/src/sound-mix.ts`); measured in Chrome with an `OfflineAudioContext`, the chain is
+  unity below -12 dBFS and stays under about -10 dBFS for inputs up to +12 dBFS (Dec 2, 2026).
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
