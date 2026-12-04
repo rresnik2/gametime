@@ -15,7 +15,8 @@ as $$
     (select count(*)::int from public.follows where follower_id = profile_id);
 $$;
 
--- True if nobody has this username. Usernames are stored lower-case. Answers only yes or no.
+-- True if nobody has this username (false for null). Usernames are stored lower-case. Answers only
+-- yes or no.
 create function public.is_username_available(name text)
 returns boolean
 language sql
@@ -23,5 +24,5 @@ stable
 security invoker
 set search_path = ''
 as $$
-  select not exists (select 1 from public.profiles where username = lower(name));
+  select name is not null and not exists (select 1 from public.profiles where username = lower(name));
 $$;

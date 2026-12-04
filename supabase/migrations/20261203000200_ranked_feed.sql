@@ -9,8 +9,6 @@
 -- next page. Scores move when viewer counts change (decision 003 snapshots them about once a
 -- minute), so a stream can rarely show up on two pages; the client drops duplicates by id.
 
-create index if not exists favorite_games_by_user on public.favorite_games (user_id);
-
 create function public.get_feed(
   mode text default 'for_you',
   cursor text default null,
@@ -43,8 +41,9 @@ as $$
 declare
   -- Score weights. A followed streamer outranks everything else; a favorite game outranks
   -- raw popularity; popularity grows with the log of viewers so one huge stream can't bury
-  -- the rest; streams with fewer than SMALL_STREAMER_LIMIT viewers get a fixed boost so new
-  -- streamers get seen (the product plan's cold-start rule).
+  -- the rest; streams with fewer than SMALL_STREAMER_LIMIT viewers get a boost so new streamers
+  -- get seen (the product plan's cold-start rule). The boost tapers from SMALL_STREAMER_BOOST at
+  -- 0 viewers to nothing at the limit, so crossing it never drops a stream's score.
   FOLLOWED_WEIGHT constant numeric := 100;
   FAVORITE_GAME_WEIGHT constant numeric := 40;
   VIEWERS_WEIGHT constant numeric := 5;     -- times ln(1 + viewer_count): 10 → 12, 1,000 → 35
@@ -95,7 +94,7 @@ begin
         (case when sc.followed then FOLLOWED_WEIGHT else 0 end)
         + (case when sc.favorite_game then FAVORITE_GAME_WEIGHT else 0 end)
         + VIEWERS_WEIGHT * ln((1 + sc.viewer_count)::numeric)
-        + (case when sc.viewer_count < SMALL_STREAMER_LIMIT then SMALL_STREAMER_BOOST else 0 end),
+        + SMALL_STREAMER_BOOST * greatest(0, 1 - sc.viewer_count::numeric / SMALL_STREAMER_LIMIT),
         4
       ) as stream_score
     from scored sc

@@ -61,3 +61,7 @@ as $$
     p.id
   limit least(greatest(max_rows, 1), 20);
 $$;
+
+-- Cold start reads recent ended streams; without this it scans the whole stream history.
+create index streams_recently_ended on public.streams ((coalesce(ended_at, started_at)) desc)
+  where status = 'ended';
