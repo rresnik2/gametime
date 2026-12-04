@@ -20,6 +20,51 @@ export async function fetchFeedPage(options: {
   return data ?? [];
 }
 
+/**
+ * One live stream as a feed row, for opening the feed at a stream that isn't in the loaded pages
+ * (a profile's LIVE badge, P2-APP-06). Null if it isn't live any more.
+ */
+export async function fetchFeedRow(streamId: string, viewerId: string | undefined): Promise<FeedRow | null> {
+  const supabase = getSupabase();
+  const { data: s, error } = await supabase
+    .from('streams')
+    .select(
+      'id, user_id, title, status, playback_id, playback_url, viewer_count, started_at, orientation, game_id, games(name, color), profiles(username, avatar_url)',
+    )
+    .eq('id', streamId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!s || s.status !== 'live' || !s.playback_url) return null;
+  let isFollowed = false;
+  if (viewerId && viewerId !== s.user_id) {
+    const { count, error: followError } = await supabase
+      .from('follows')
+      .select('followee_id', { count: 'exact', head: true })
+      .eq('follower_id', viewerId)
+      .eq('followee_id', s.user_id);
+    if (followError) throw followError;
+    isFollowed = (count ?? 0) > 0;
+  }
+  return {
+    stream_id: s.id,
+    streamer_id: s.user_id,
+    streamer_username: s.profiles?.username ?? '',
+    streamer_avatar_url: s.profiles?.avatar_url ?? '',
+    title: s.title,
+    game_id: s.game_id,
+    game_name: s.games?.name ?? '',
+    game_color: s.games?.color ?? '#7C5CFF',
+    playback_id: s.playback_id ?? '',
+    playback_url: s.playback_url,
+    viewer_count: s.viewer_count,
+    started_at: s.started_at ?? '',
+    orientation: s.orientation,
+    is_followed: isFollowed,
+    score: 0,
+    next_cursor: '',
+  };
+}
+
 export async function setFollowing(followerId: string, followeeId: string, follow: boolean): Promise<void> {
   const follows = getSupabase().from('follows');
   const { error } = follow
