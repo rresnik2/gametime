@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-import { completeOnboarding, migrateToProfile } from '@/features/favorites/store';
+import { completeOnboarding, migrateIfPending } from '@/features/favorites/store';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 type AuthState = {
@@ -33,10 +33,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(next);
       setLoading(false);
       if (event === 'SIGNED_IN' && next) {
-        // Decision 004: picks made on this device become the new account's favorites. Deferred,
-        // because Supabase calls this listener while it holds its auth lock.
+        // Decision 004: an account signed up on this device whose email was confirmed since gets
+        // the device's picks (sign-up with a session migrates on the spot). Deferred, because
+        // Supabase calls this listener while it holds its auth lock.
         setTimeout(() => {
-          migrateToProfile(next.user.id).catch((error) => console.warn('Copying favorite games failed', error));
+          migrateIfPending(next.user.id).catch((error) => console.warn('Copying favorite games failed', error));
           completeOnboarding().catch(() => undefined);
         }, 0);
       }
