@@ -45,7 +45,7 @@ Update this list in the same PR as the work.
 
 - [x] **D4 decided** (Nov 30, 2026): signed-out viewers' favorite games stay on the device and are copied to the profile at sign-up; anonymous sign-ins stay off ([decision 004](docs/decisions/004-anonymous-viewing.md)). The `blocked:D4` label is off #11, #18 and #52
 - [x] **The Biosphere Realm ships in the MVP** alongside Ringward (Nov 30, 2026; [decision 017](docs/decisions/017-biosphere-in-mvp.md), replacing 002's "exactly one game"). What it must do for the MVP, and its tickets, are still to define (Sudip and Reece)
-- [x] **Wireframe questions answered** (Dec 3, 2026): Reece took the suggested answer to each of the 14 open product questions ([decision 023](docs/decisions/023-wireframe-review-answers.md)), and the wireframes show them. Exit criterion 3 still needs the three rotation frames below. App follow-ups (Reece): remove the Squads tab, remember a failed age check on the device
+- [x] **Wireframe questions answered** (Dec 3, 2026): Reece took the suggested answer to each of the 14 open product questions ([decision 023](docs/decisions/023-wireframe-review-answers.md)), and the wireframes show them. Exit criterion 3 still needs the three rotation frames below. The Squads tab is removed in #150. App follow-up (Reece): remember a failed age check on the device
 - [x] **Gate demo moved to Fri Dec 4, 2026** (Reece, Nov 30), from Fri Nov 27, the day after Thanksgiving. Phase 2 started Nov 30 without waiting for the gate
 
 **Open**
