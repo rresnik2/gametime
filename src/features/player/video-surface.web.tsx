@@ -17,6 +17,7 @@ export function VideoSurface({
   uri,
   active,
   muted,
+  playRequest,
   contentFit,
   onEvent,
   onAutoplayBlocked,
@@ -31,8 +32,19 @@ export function VideoSurface({
     const video = ref.current;
     if (!video) return;
     video.play().catch((e: unknown) => {
-      if (e instanceof DOMException && e.name === 'NotAllowedError') cb.current.onAutoplayBlocked();
       // AbortError: a pause() or a new source interrupted play(); nothing to report.
+      if (!(e instanceof DOMException && e.name === 'NotAllowedError')) return;
+      if (video.muted) {
+        // Refused even muted (iOS Low Power Mode): only a tap can start it.
+        cb.current.onEvent({ type: 'blocked' });
+        return;
+      }
+      // Refused with sound: mute and try once more.
+      video.muted = true;
+      cb.current.onAutoplayBlocked();
+      video.play().catch((again: unknown) => {
+        if (again instanceof DOMException && again.name === 'NotAllowedError') cb.current.onEvent({ type: 'blocked' });
+      });
     });
   }, [cb]);
 
@@ -108,6 +120,11 @@ export function VideoSurface({
     if (active) play();
     else video.pause();
   }, [active, play]);
+
+  // The viewer tapped play after a refused autoplay.
+  useEffect(() => {
+    if (playRequest > 0) play();
+  }, [playRequest, play]);
 
   return (
     <View style={[styles.box, style]}>

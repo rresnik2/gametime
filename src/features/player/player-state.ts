@@ -10,6 +10,15 @@ export type PlayerState = {
   phase: PlayerPhase;
   /** True once a frame has been drawn: after that, waiting for data is buffering, not loading. */
   hasFirstFrame: boolean;
+  /**
+   * True while the video is actually playing (or trying to, through a stall). A first frame alone
+   * isn't playback: a preloaded card draws one while paused.
+   */
+  isPlaying: boolean;
+  /** Waiting for data after playback started. */
+  stalled: boolean;
+  /** The browser refused to play even muted (e.g. iOS Low Power Mode): the viewer has to tap play. */
+  blocked: boolean;
   /** Technical detail for logs; never shown to the viewer. */
   errorDetail?: string;
 };
@@ -20,10 +29,18 @@ export type PlayerEvent =
   | { type: 'playing' }
   | { type: 'waiting' }
   | { type: 'paused' }
+  /** play() was refused even while muted. */
+  | { type: 'blocked' }
   | { type: 'error'; detail?: string }
   | { type: 'ended' };
 
-export const initialPlayerState: PlayerState = { phase: 'loading', hasFirstFrame: false };
+export const initialPlayerState: PlayerState = {
+  phase: 'loading',
+  hasFirstFrame: false,
+  isPlaying: false,
+  stalled: false,
+  blocked: false,
+};
 
 const isFinal = (phase: PlayerPhase) => phase === 'error' || phase === 'ended';
 
@@ -38,17 +55,38 @@ export function playerReducer(state: PlayerState, event: PlayerEvent): PlayerSta
   }
   // After an error or the end, only a new source ('load') changes what is shown.
   if (isFinal(state.phase)) return state;
+  const next = { ...state };
   switch (event.type) {
     case 'firstFrame':
-      return { ...state, hasFirstFrame: true, phase: state.phase === 'loading' ? 'playing' : state.phase };
+      next.hasFirstFrame = true;
+      break;
     case 'playing':
-      // Some platforms report "playing" before the first frame is drawn; keep the loading cover.
-      return { ...state, phase: state.hasFirstFrame ? 'playing' : 'loading' };
+      next.isPlaying = true;
+      next.stalled = false;
+      next.blocked = false;
+      break;
     case 'waiting':
-      return { ...state, phase: state.hasFirstFrame ? 'buffering' : 'loading' };
+      next.stalled = true;
+      break;
     case 'paused':
-      return { ...state, phase: state.hasFirstFrame ? 'paused' : state.phase };
+      next.isPlaying = false;
+      next.stalled = false;
+      break;
+    case 'blocked':
+      next.isPlaying = false;
+      next.stalled = false;
+      next.blocked = true;
+      break;
   }
+  return { ...next, phase: phaseOf(next) };
+}
+
+/** The phase follows from what has been drawn and whether the video is really playing. */
+function phaseOf({ hasFirstFrame, isPlaying, stalled, blocked }: PlayerState): PlayerPhase {
+  if (blocked) return 'paused';
+  if (!hasFirstFrame) return 'loading';
+  if (stalled) return 'buffering';
+  return isPlaying ? 'playing' : 'paused';
 }
 
 /** What the overlay says for each phase; null shows nothing over the video. */

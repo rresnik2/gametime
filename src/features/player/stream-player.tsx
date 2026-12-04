@@ -52,8 +52,10 @@ export function StreamPlayer({
     [mutedProp, onMutedChange],
   );
 
-  // A new URL starts over (the surface below remounts with it).
-  useEffect(() => dispatch({ type: 'load' }), [uri]);
+  // Taps on the play control after a refused autoplay; each one makes the surface call play().
+  const [playRequest, setPlayRequest] = useState(0);
+
+  // A new URL starts over: the surface below is keyed by it and emits 'load' when it mounts.
   useEffect(() => onPhaseChange?.(state.phase), [state.phase, onPhaseChange]);
   useEffect(() => {
     if (state.phase === 'error' && state.errorDetail) console.warn(`[StreamPlayer] ${state.errorDetail}`);
@@ -62,7 +64,8 @@ export function StreamPlayer({
   const onAspect = useCallback((ratio: number) => onAspectRatio?.(ratio), [onAspectRatio]);
   const message = phaseMessage(state.phase);
   const spinning = state.phase === 'loading' || state.phase === 'buffering';
-  const showMute = !message && state.hasFirstFrame;
+  const showPlay = active && state.blocked && !message;
+  const showMute = !showPlay && (state.phase === 'playing' || state.phase === 'buffering');
 
   return (
     <View style={[styles.root, style]}>
@@ -71,6 +74,7 @@ export function StreamPlayer({
         uri={uri}
         active={active}
         muted={muted}
+        playRequest={playRequest}
         contentFit={contentFit}
         onEvent={dispatch}
         onAutoplayBlocked={() => setMuted(true)}
@@ -103,6 +107,18 @@ export function StreamPlayer({
         </View>
       ) : null}
 
+      {showPlay ? (
+        <Pressable
+          onPress={() => setPlayRequest((n) => n + 1)}
+          accessibilityRole="button"
+          accessibilityLabel="Play stream"
+          style={styles.center}>
+          <View style={styles.play}>
+            <Ionicons name="play" size={36} color={colors.text} />
+          </View>
+        </Pressable>
+      ) : null}
+
       {showMute ? (
         <Pressable
           onPress={() => setMuted(!muted)}
@@ -133,6 +149,14 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
   },
   message: { textAlign: 'center' },
+  play: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.scrim,
+  },
   mute: {
     position: 'absolute',
     right: spacing.md,

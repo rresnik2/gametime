@@ -19,6 +19,7 @@ export function VideoSurface({
   uri,
   active,
   muted,
+  playRequest,
   contentFit,
   onEvent,
   onAspectRatio,
@@ -34,6 +35,12 @@ export function VideoSurface({
     if (active) p.play();
   });
 
+  // A new surface (one per URL) starts the player state over. Child effects run before the
+  // parent's, so this comes before anything the player reports.
+  useEffect(() => {
+    onEventRef.current({ type: 'load' });
+  }, [onEventRef]);
+
   useEffect(() => {
     setMuted(player, muted);
   }, [player, muted]);
@@ -43,10 +50,19 @@ export function VideoSurface({
     else player.pause();
   }, [player, active]);
 
+  useEffect(() => {
+    if (playRequest > 0) player.play();
+  }, [player, playRequest]);
+
   useEventListener(player, 'statusChange', ({ status, error }) => {
     if (status === 'loading') onEventRef.current({ type: 'waiting' });
     else if (status === 'error') onEventRef.current({ type: 'error', detail: error?.message });
-    else if (status === 'readyToPlay' && activeRef.current && !player.playing) player.play();
+    else if (status === 'readyToPlay') {
+      // After a stall iOS may keep `playing` true without a new playingChange, so report it here
+      // too; otherwise the overlay would stay on "buffering".
+      if (player.playing) onEventRef.current({ type: 'playing' });
+      else if (activeRef.current) player.play();
+    }
   });
   useEventListener(player, 'playingChange', ({ isPlaying }) => {
     if (isPlaying) onEventRef.current({ type: 'playing' });
