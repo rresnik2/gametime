@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { fetchFeedPage, FEED_PAGE_SIZE } from './api';
-import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode } from './feed-list';
+import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
 
 export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
 
@@ -77,11 +77,14 @@ export function useFeed(mode: FeedMode) {
     load('initial');
   }, [load]);
 
+  // supabase-js hands back the existing channel for a topic it already has, and adding a listener
+  // to a subscribed channel throws. So each mounted feed gets its own topic.
+  const instance = useId();
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     const supabase = getSupabase();
     const channel = supabase
-      .channel(`feed-streams-${mode}`)
+      .channel(`feed-streams-${mode}-${instance}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'streams' }, (payload) => {
         const row = payload.new as { id: string; status: string; viewer_count?: number };
         setItems((current) => applyStreamUpdate(current, row));
@@ -90,7 +93,7 @@ export function useFeed(mode: FeedMode) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [mode]);
+  }, [mode, instance]);
 
   /** Removes ended streams that are no longer on screen. */
   const pruneEnded = useCallback((onScreenId: string | undefined) => {
@@ -101,10 +104,15 @@ export function useFeed(mode: FeedMode) {
     setItems((current) => current.map((i) => (i.streamer_id === streamerId ? { ...i, is_followed: followed } : i)));
   }, []);
 
+  /** Puts a stream at the top of the list (or leaves it where it is): the profile's LIVE badge. */
+  const showStream = useCallback((row: FeedRow) => {
+    setItems((current) => (current.some((i) => i.stream_id === row.stream_id) ? current : [row, ...current]));
+  }, []);
+
   /** The player reached the end of the stream (an HLS end tag) before Realtime reported it. */
   const markEnded = useCallback((streamId: string) => {
     setItems((current) => applyStreamUpdate(current, { id: streamId, status: 'ended' }));
   }, []);
 
-  return { items, status, markEnded, refreshing, refresh: () => load('refresh'), retry: () => load('initial'), loadMore, pruneEnded, setFollowed };
+  return { items, status, markEnded, refreshing, refresh: () => load('refresh'), retry: () => load('initial'), loadMore, pruneEnded, setFollowed, showStream };
 }

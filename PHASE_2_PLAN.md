@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 3, 2026)
+## Status (updated Dec 4, 2026)
 
 Update this list in the same PR as the work.
 
@@ -74,6 +74,15 @@ Update this list in the same PR as the work.
   (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold start per C0–C2 and
   decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M live" counter and an
   end card with 1–2 live. Still open in #25: time-to-first-frame and 30-swipe memory measurements
+
+- [ ] **Profiles: P2-APP-06 (#14)**, draft PR that lands after the live feed (it builds on it);
+  #21's RPCs are in the feed-data PR. `src/features/profile/`: P1 own profile (Profile tab, with
+  log out and the legal links), P2 `/u/[username]` (Watch live, Follow, games, the last 10
+  streams), W4 mini-profile sheet from a feed card's avatar or name (swipe down or tap outside to
+  close; Follow stays in step with the card). Watch live and the LIVE badge go back to the feed
+  and jump to the stream, fetching it if it isn't loaded. Blocks: either direction shows "This
+  profile isn't available" or "You blocked @x". Not in it: peak viewers (no column until #23),
+  edit profile (#15), report and block buttons (Phase 3)
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

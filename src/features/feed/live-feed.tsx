@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -20,10 +20,11 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { LivePill } from '@/components/ui/live-pill';
 import { useAuth } from '@/features/auth/session';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
-import { setFollowing } from './api';
+import { fetchFeedRow, setFollowing } from './api';
 import { EndCard, NobodyLive } from './cold-start';
 import type { FeedItem, FeedMode } from './feed-list';
 import { StreamCard } from './stream-card';
@@ -45,7 +46,11 @@ export function LiveFeed() {
   const playbackAllowed = usePlaybackAllowed();
   const [mode, setMode] = useState<FeedMode>('for_you');
   const feed = useFeed(mode);
-  const { items, pruneEnded, setFollowed } = feed;
+  const { items, pruneEnded, setFollowed, showStream } = feed;
+  // `/?stream=<id>` (a profile's LIVE badge or "Watch live") opens the feed at that stream.
+  const { stream: streamParam } = useLocalSearchParams<{ stream?: string }>();
+  // The streamer whose mini-profile (W4) is open over the feed.
+  const [sheetFor, setSheetFor] = useState<string | null>(null);
   const [height, setHeight] = useState(0);
   const [activeId, setActiveId] = useState<string | undefined>(undefined);
   const [muted, setMuted] = useState(true);
@@ -71,6 +76,48 @@ export function LiveFeed() {
     setHint(false);
     AsyncStorage.setItem(HINT_KEY, '1').catch(() => undefined);
   }, []);
+
+  // A stream asked for in the URL: use it if it's loaded, or fetch it and put it on top. The
+  // jump happens once the stream is in the list and the list is laid out.
+  const pendingJump = useRef<string | undefined>(undefined);
+  const jumpToStream = useCallback(
+    (streamId: string, index: number) => {
+      requestAnimationFrame(() => {
+        setActiveId(streamId);
+        setOnEndCard(false);
+        listRef.current?.scrollToOffset({ offset: index * height, animated: false });
+      });
+    },
+    [height],
+  );
+  useEffect(() => {
+    if (!streamParam || feed.status === 'loading' || !height) return;
+    router.setParams({ stream: undefined });
+    const loaded = items.findIndex((i) => i.stream_id === streamParam);
+    if (loaded !== -1) {
+      jumpToStream(streamParam, loaded);
+      return;
+    }
+    pendingJump.current = streamParam;
+    fetchFeedRow(streamParam, session?.user.id)
+      .then((row) => {
+        if (row) showStream(row);
+        else pendingJump.current = undefined;
+      })
+      .catch((error) => console.warn('Opening the stream failed', error));
+  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream]);
+
+  useEffect(() => {
+    const target = pendingJump.current;
+    if (!target || !height) return;
+    const index = items.findIndex((i) => i.stream_id === target);
+    if (index === -1) return;
+    pendingJump.current = undefined;
+    jumpToStream(target, index);
+  }, [items, height, jumpToStream]);
+
+  const closeSheet = useCallback(() => setSheetFor(null), []);
+  const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);
 
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -203,6 +250,7 @@ export function LiveFeed() {
               bottomInset={0}
               reducedMotion={reducedMotion}
               onFollow={follow}
+              onOpenProfile={openProfile}
               onEnded={markEnded}
               onAdvance={advance}
             />
@@ -280,6 +328,8 @@ export function LiveFeed() {
           <Button label="Got it" variant="secondary" onPress={dismissHint} />
         </View>
       ) : null}
+
+      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
     </View>
   );
 }
