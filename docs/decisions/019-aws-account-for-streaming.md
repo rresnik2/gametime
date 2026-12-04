@@ -36,6 +36,5 @@ and an unrelated project's account.
 - Credits and billing stay with the organization's management account.
 - The organization also holds an account for an unrelated project (Dec 4, 2026). GameTime people get
   access to `gametime-streaming` only, assigned to that account in Identity Center.
-
 - Identity Center's multi-account permissions were enabled on Dec 4, 2026; Sudip has the
   `AdministratorAccess` permission set on `gametime-streaming` only.
