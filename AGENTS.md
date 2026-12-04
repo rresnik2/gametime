@@ -218,6 +218,12 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **AWS Identity Center showed no "AWS accounts" or "Permission sets" pages,** and the CLI said
+  "Permission Sets are not enabled for this IAM Identity Center instance": multi-account permissions
+  were off. They're turned on under Identity Center → Settings → Management (done Dec 4, 2026, from
+  the management account in us-east-1). The `<account ID>-AdministratorAccess` groups predate that
+  and aren't how GameTime access is given. Also check the Root SCP
+  `AdvancedModeRegionRestrictionSecurityControlPolicy` allows us-west-2 before blaming IVS permissions.
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
