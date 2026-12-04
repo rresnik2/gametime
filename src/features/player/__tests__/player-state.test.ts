@@ -3,9 +3,21 @@ import { aspectRatioOf, initialPlayerState, phaseMessage, playerReducer, type Pl
 const run = (...events: PlayerEvent[]) => events.reduce(playerReducer, initialPlayerState);
 
 describe('playerReducer', () => {
-  it('starts loading and plays after the first frame', () => {
+  it('starts loading and plays once a frame is drawn and playback runs', () => {
     expect(initialPlayerState.phase).toBe('loading');
-    expect(run({ type: 'firstFrame' }).phase).toBe('playing');
+    expect(run({ type: 'firstFrame' }, { type: 'playing' }).phase).toBe('playing');
+  });
+
+  it('calls a first frame with nothing playing "paused" (a preloaded card)', () => {
+    expect(run({ type: 'firstFrame' }).phase).toBe('paused');
+    expect(run({ type: 'firstFrame' }, { type: 'playing' }, { type: 'paused' }).phase).toBe('paused');
+  });
+
+  it('shows "paused" with a play control when autoplay is refused even muted', () => {
+    const blocked = run({ type: 'firstFrame' }, { type: 'blocked' });
+    expect(blocked).toMatchObject({ phase: 'paused', blocked: true });
+    expect(run({ type: 'blocked' }).phase).toBe('paused');
+    expect(playerReducer(blocked, { type: 'playing' })).toMatchObject({ phase: 'playing', blocked: false });
   });
 
   it('keeps the loading cover when "playing" comes before the first frame', () => {
@@ -15,8 +27,10 @@ describe('playerReducer', () => {
 
   it('calls waiting "loading" before the first frame and "buffering" after it', () => {
     expect(run({ type: 'waiting' }).phase).toBe('loading');
-    expect(run({ type: 'firstFrame' }, { type: 'waiting' }).phase).toBe('buffering');
-    expect(run({ type: 'firstFrame' }, { type: 'waiting' }, { type: 'playing' }).phase).toBe('playing');
+    expect(run({ type: 'playing' }, { type: 'firstFrame' }, { type: 'waiting' }).phase).toBe('buffering');
+    expect(run({ type: 'firstFrame' }, { type: 'playing' }, { type: 'waiting' }, { type: 'playing' }).phase).toBe(
+      'playing',
+    );
   });
 
   it('pauses only after something has played', () => {

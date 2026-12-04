@@ -9,9 +9,11 @@ export type VideoSurfaceProps = {
   /** Play when true, pause when false. The feed passes true only for the card on screen. */
   active: boolean;
   muted: boolean;
+  /** Bumped when the viewer taps play after autoplay was blocked; each change calls play(). */
+  playRequest: number;
   contentFit: 'contain' | 'cover';
   onEvent: (event: PlayerEvent) => void;
-  /** The browser refused to play with sound; the player mutes and tries again. */
+  /** The browser refused to play with sound; the surface mutes and tries again (web only). */
   onAutoplayBlocked: () => void;
   /** Width over height of the video itself, once known. */
   onAspectRatio: (ratio: number) => void;
