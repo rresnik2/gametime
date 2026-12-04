@@ -247,6 +247,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"scheduled_streams": {
+                  Row: {
+                    "created_at": string,"game_id": string,"id": string,"starts_at": string,"title": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"game_id": string,"id"?: string,"starts_at": string,"title": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"game_id"?: string,"id"?: string,"starts_at"?: string,"title"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "scheduled_streams_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "scheduled_streams_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"stream_keys": {
                   Row: {
                     "created_at": string,"playback_id": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
@@ -269,14 +295,14 @@ isOneToOne: true
                   ]
                 },"streams": {
                   Row: {
-                    "created_at": string,"ended_at": string | null,"game_id": string,"id": string,"playback_id": string | null,"playback_url": string | null,"started_at": string | null,"status": Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count": number
+                    "created_at": string,"ended_at": string | null,"game_id": string,"id": string,"orientation": Database["public"]['Enums']["stream_orientation"],"playback_id": string | null,"playback_url": string | null,"started_at": string | null,"status": Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"ended_at"?: string | null,"game_id": string,"id"?: string,"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count"?: number
+                    "created_at"?: string,"ended_at"?: string | null,"game_id": string,"id"?: string,"orientation"?: Database["public"]['Enums']["stream_orientation"],"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count"?: number
                   }
                   Update: {
-                    "created_at"?: string,"ended_at"?: string | null,"game_id"?: string,"id"?: string,"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title"?: string,"user_id"?: string,"viewer_count"?: number
+                    "created_at"?: string,"ended_at"?: string | null,"game_id"?: string,"id"?: string,"orientation"?: Database["public"]['Enums']["stream_orientation"],"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title"?: string,"user_id"?: string,"viewer_count"?: number
                   }
                   Relationships: [
                     {
@@ -305,20 +331,38 @@ isOneToOne: false
 "can_use_ringward_channel":
 { Args: { "action": string,"topic": string,"uid": string }; Returns: boolean
                            },
+"get_feed":
+{ Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
+              "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"next_cursor": string,"orientation": Database["public"]['Enums']["stream_orientation"],"playback_id": string,"playback_url": string,"score": number,"started_at": string,"stream_id": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string,"viewer_count": number
+            }[]
+                           },
 "get_live_feed":
 { Args: { "page_size"?: number }; Returns: {
-              "game_color": string,"game_id": string,"game_name": string,"playback_id": string,"playback_url": string,"started_at": string,"stream_id": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string,"viewer_count": number
+              "game_color": string,"game_id": string,"game_name": string,"orientation": Database["public"]['Enums']["stream_orientation"],"playback_id": string,"playback_url": string,"started_at": string,"stream_id": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string,"viewer_count": number
+            }[]
+                           },
+"get_profile_counts":
+{ Args: { "profile_id": string }; Returns: {
+              "follower_count": number,"following_count": number
+            }[]
+                           },
+"get_upcoming_streams":
+{ Args: { "max_rows"?: number }; Returns: {
+              "game_color": string,"game_id": string,"game_name": string,"scheduled_stream_id": string,"starts_at": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string
             }[]
                            },
 "is_blocked_by":
 { Args: { "blocked": string,"blocker": string }; Returns: boolean
+                           },
+"is_username_available":
+{ Args: { "name": string }; Returns: boolean
                            },
 "ringward_topic_stream_id":
 { Args: { "prefix": string,"topic": string }; Returns: string
                            }
           }
           Enums: {
-            "report_status": "open"|"reviewed"|"actioned"|"dismissed","report_target": "user"|"stream"|"chat_message","stream_status": "pending"|"live"|"ended"
+            "report_status": "open"|"reviewed"|"actioned"|"dismissed","report_target": "user"|"stream"|"chat_message","stream_orientation": "landscape"|"portrait","stream_status": "pending"|"live"|"ended"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -438,7 +482,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "report_status": ["open", "reviewed", "actioned", "dismissed"],"report_target": ["user", "stream", "chat_message"],"stream_status": ["pending", "live", "ended"]
+            "report_status": ["open", "reviewed", "actioned", "dismissed"],"report_target": ["user", "stream", "chat_message"],"stream_orientation": ["landscape", "portrait"],"stream_status": ["pending", "live", "ended"]
           }
         }
 } as const

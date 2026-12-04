@@ -101,6 +101,21 @@ insert into public.streams (user_id, title, game_id, status, playback_url, viewe
   ('00000000-0000-4000-b000-000000000002', 'Patch day first look',               '00000000-0000-4000-a000-000000000003', 'ended',
    null, 0, now() - interval '2 days', now() - interval '2 days' + interval '90 minutes');
 
+-- Orientation (decision 011). Both test videos are 16:9, so this portrait stream also checks
+-- that the player's real aspect ratio corrects a streamer's wrong pick.
+update public.streams set orientation = 'portrait'
+where user_id = '00000000-0000-4000-b000-000000000003' and status = 'live';
+
+-- ---------------------------------------------------------------------------
+-- Scheduled streams ("coming up next" cards): three upcoming, one already past
+-- ---------------------------------------------------------------------------
+
+insert into public.scheduled_streams (user_id, game_id, title, starts_at) values
+  ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-a000-000000000008', 'Puzzle speedruns with chat',      now() + interval '1 hour'),
+  ('00000000-0000-4000-b000-000000000007', '00000000-0000-4000-a000-000000000006', 'Looking for a squad, ranked MOBA', now() + interval '3 hours'),
+  ('00000000-0000-4000-b000-000000000002', '00000000-0000-4000-a000-000000000001', 'First look at Ringward',          now() + interval '1 day'),
+  ('00000000-0000-4000-b000-000000000004', '00000000-0000-4000-a000-000000000005', 'Castle tour (already happened)',  now() - interval '2 hours');
+
 -- ---------------------------------------------------------------------------
 -- A little chat on the first stream
 -- ---------------------------------------------------------------------------
