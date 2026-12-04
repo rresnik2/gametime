@@ -32,6 +32,10 @@ Update this list in the same PR as the work.
 - [x] **The Biosphere Realm's MVP scope** (Nov 30, 2026, [decision 018](docs/decisions/018-biosphere-mvp-scope.md)):
   public build plus viewer omens, filed as Phase 3 tickets #127–#132 (8 points Sudip, 2 Reece);
   Ringward keeps priority. Sudip confirms in review
+- [x] **P2-DES-03 terms and guidelines (#34):** Terms of Service and Community Guidelines, marked
+  as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
+  `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
+  (P3-APP-11) links them when it's built
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
@@ -42,10 +46,13 @@ Update this list in the same PR as the work.
   buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
   plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
   emulator with local dev builds; no EAS build needed (#37 can reuse them)
-- [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
-  marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
-  `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
-  (P3-APP-11) links them when it's built
+- [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
+  generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
+  `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
+  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it), and
+  `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
+  schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
+  Needs `db push --remote` after merge
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

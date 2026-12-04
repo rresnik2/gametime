@@ -171,12 +171,13 @@ streamer's avatar in the feed.
 #### P2-APP-08 · Empty and low-stream feed states
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-02, P2-DATA-05 · **Blocked on:** — · **Tags:** cold-start
 
-The #1 product risk. Clips are v2, so the MVP fallback is "next scheduled stream" cards plus
-offline followed streamers (design from Phase 1 wireframes).
+The #1 product risk. Clips are v2, so the MVP fallback is "Usually live" streamers and a Go Live
+call to action (wireframes C0–C2, [decision 023](decisions/023-wireframe-review-answers.md): no
+schedule card).
 
-- [ ] 0 live streams: a full-screen card with the next scheduled streams (P2-DATA-05) and their start times
-- [ ] 1–2 live streams: the feed ends with the "coming up next" card instead of a dead end
-- [ ] Signed-in users also see followed streamers who are offline, with "last live" times
+- [ ] 0 live streams: "Nobody's live right now", the "Usually live" list (P2-DATA-05) with Follow buttons, and the "Be the first one live" Go Live card
+- [ ] 1–2 live streams: an "N of M live" counter, and the feed ends with an end card (thumbnails of who's live, "Usually live", Go Live) instead of looping
+- [ ] Signed-in users see followed streamers first in "Usually live"
 - [ ] Never shows a blank screen or a spinner that doesn't end
 
 #### P2-APP-09 · Web and tablet feed layout
@@ -248,14 +249,14 @@ streamer, matching favorite game, viewer count, and a boost for streamers with u
 - [ ] `is_username_available(name)` RPC usable before sign-up (no other data exposed)
 - [ ] Indexes support both at seed scale; pgTAP tests
 
-#### P2-DATA-05 · Scheduled streams table
+#### P2-DATA-05 · "Usually live" streamers for the cold-start screens
 - **Size:** S · **Owner:** Reece · **Depends on:** — · **Blocked on:** — · **Tags:** cold-start
 
-Powers the "coming up next" cards (P2-APP-08) and the Phase 4 team streaming schedule.
+Re-scoped Dec 3, 2026 by [decision 023](decisions/023-wireframe-review-answers.md) (question 3: no
+schedule card). Powers the "Usually live" list on the 0-live screen and the end card (P2-APP-08).
 
-- [ ] `scheduled_streams (id, user_id, game_id, title, starts_at, created_at)`; public read; 16+ owners create/edit/delete their own
-- [ ] `get_upcoming_streams(limit)` returns future rows with streamer and game info
-- [ ] Seed rows for local dev; RLS tests
+- [ ] `get_usually_live(max_rows, favorite_game_ids)`: streamers who streamed in the last 7 days and aren't live now, with their latest stream's game and end time; followed streamers first, then favorite games, then most recent; hides blocks both ways; leaves out the caller
+- [ ] Seed rows for local dev; pgTAP tests
 
 #### P2-DATA-06 · Viewer-count snapshot job (D3)
 - **Size:** L · **Owner:** Sudip · **Depends on:** P2-VID-01 · **Blocked on:** —
@@ -423,7 +424,7 @@ Design stays one step ahead of the build. Phase 2 can start from approved low-fi
 #### P2-DES-02 · Cold-start feed states
 - **Size:** S · **Owner:** Reece · **Depends on:** Phase 1: wireframes · **Blocked on:** — · **Tags:** cold-start
 
-- [ ] Final designs for 0, 1 and 2 live streams, using scheduled streams and offline followed streamers (no clips: v2)
+- [ ] Final designs for 0, 1 and 2 live streams, using "Usually live" streamers, followed streamers first, and a Go Live call to action (no clips: v2; no schedule card: decision 023)
 - [ ] Copy in the brand voice (short, casual)
 
 #### P2-DES-03 · Terms of service and community guidelines
@@ -558,7 +559,7 @@ Flow 2: double-tap to react.
 
 Flow 4: Discover → game tile → game page → tap a stream to enter the feed filtered to that game.
 
-- [ ] Game page lists the game's live streams (and upcoming scheduled ones)
+- [ ] Game page lists the game's live streams (no scheduled ones: decision 023)
 - [ ] Tapping a stream opens the feed filtered to that game, starting at that stream
 - [ ] The original game's page shows a "Play it" link to its web build (P3-GAME-04)
 
@@ -885,10 +886,12 @@ The product plan's accessibility list (captions are v2).
 #### P4-DATA-01 · Production streamers and schedule
 - **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-05, P4-DES-01 · **Blocked on:** — · **Tags:** cold-start
 
-Real accounts and real scheduled rows in production, not seed data.
+Real accounts and real streams in production, not seed data. There's no schedule table
+(decision 023), so the schedule is kept by streaming at the planned times: that fills the
+"Usually live" list (P2-DATA-05).
 
 - [ ] Team members (16+) have production accounts and stream keys
-- [ ] The weeks 9–10 schedule from P4-DES-01 is entered as `scheduled_streams` rows by the streamers themselves (through the app or a reviewed script)
+- [ ] The weeks 9–10 schedule from P4-DES-01 is posted where testers see it (outside the app), and the team streams at those times
 
 #### P4-DATA-02 · Safety verification
 - **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-11, P3-DATA-02, P3-DATA-04 · **Blocked on:** — · **Tags:** safety
