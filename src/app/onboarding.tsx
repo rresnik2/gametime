@@ -28,6 +28,7 @@ export default function OnboardingScreen() {
   const [picked, setPicked] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const loadGames = useCallback(() => {
     setLoad({ status: 'loading' });
@@ -64,9 +65,14 @@ export default function OnboardingScreen() {
 
   async function start() {
     setSaving(true);
+    setSaveFailed(false);
     try {
       await setLocalFavorites(picked);
       await completeOnboarding();
+    } catch (error) {
+      console.warn('Saving favorite games failed', error);
+      setSaveFailed(true);
+      return;
     } finally {
       setSaving(false);
     }
@@ -127,6 +133,11 @@ export default function OnboardingScreen() {
           <AppText variant="caption" color="textSecondary" accessibilityLiveRegion="polite">
             {picked.length} picked
           </AppText>
+          {saveFailed ? (
+            <AppText variant="caption" color="live" accessibilityLiveRegion="assertive">
+              Couldn&apos;t save your picks on this device. Try again.
+            </AppText>
+          ) : null}
           <Button
             label={missing > 0 ? `Pick ${missing} more` : 'Start watching'}
             disabled={missing > 0 || saving}
