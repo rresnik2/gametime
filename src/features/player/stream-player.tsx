@@ -24,6 +24,8 @@ export type StreamPlayerProps = {
   /** Width over height of the video itself, once known (P2-APP-10 compares it with `streams.orientation`). */
   onAspectRatio?: (ratio: number) => void;
   onPhaseChange?: (phase: PlayerPhase) => void;
+  /** Show the built-in "Tap to unmute" pill. Off when the caller has its own sound control (the feed's rail). */
+  showMuteControl?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -39,6 +41,7 @@ export function StreamPlayer({
   contentFit = 'contain',
   onAspectRatio,
   onPhaseChange,
+  showMuteControl = true,
   style,
 }: StreamPlayerProps) {
   const [state, dispatch] = useReducer(playerReducer, initialPlayerState);
@@ -62,7 +65,7 @@ export function StreamPlayer({
   const onAspect = useCallback((ratio: number) => onAspectRatio?.(ratio), [onAspectRatio]);
   const message = phaseMessage(state.phase);
   const spinning = state.phase === 'loading' || state.phase === 'buffering';
-  const showMute = !message && state.hasFirstFrame;
+  const showMute = showMuteControl && !message && state.hasFirstFrame;
 
   return (
     <View style={[styles.root, style]}>

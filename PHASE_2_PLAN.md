@@ -60,6 +60,16 @@ Update this list in the same PR as the work.
   `favorite_games` on the first sign-in of an account with no favorites. Signed-in users never see
   onboarding. The O3 swipe hint comes with the feed (#12)
 
+- [ ] **Live feed: P2-APP-04 (#12), P2-APP-05 (#13), P2-VID-02 (#25), P2-VID-03 (#26), P2-APP-08 (#16),
+  P2-DES-02 (#33)**, draft PR that lands after #149, #151 and #153 (it builds on all three):
+  `src/features/feed/`. Vertical paging list on `get_feed` with a For You / Following toggle;
+  only the visible card plays, its neighbours preload paused, the rest have no player; pauses when
+  the tab, app or browser tab is out of view; Realtime marks ended streams ("Stream ended", follow,
+  next in 5 s, none with reduced motion) and updates viewer counts; haptic tick per card on native
+  (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold start per C0–C2 and
+  decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M live" counter and an
+  end card with 1–2 live. Still open in #25: time-to-first-frame and 30-swipe memory measurements
+
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
@@ -116,5 +126,5 @@ keyboard duo stays.
   gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
-- **New native modules** (`expo-video`) need a new development build; EAS build credits are
+- **New native modules** (`expo-video`, `expo-haptics`) need a new development build; EAS build credits are
   limited, so batch native changes into one build (#37).
