@@ -247,32 +247,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"scheduled_streams": {
-                  Row: {
-                    "created_at": string,"game_id": string,"id": string,"starts_at": string,"title": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"game_id": string,"id"?: string,"starts_at": string,"title": string,"user_id": string
-                  }
-                  Update: {
-                    "created_at"?: string,"game_id"?: string,"id"?: string,"starts_at"?: string,"title"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "scheduled_streams_game_id_fkey"
-      columns: ["game_id"]
-isOneToOne: false
-      referencedRelation: "games"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "scheduled_streams_user_id_fkey"
-      columns: ["user_id"]
-isOneToOne: false
-      referencedRelation: "profiles"
-      referencedColumns: ["id"]
-    }
-                  ]
                 },"stream_keys": {
                   Row: {
                     "created_at": string,"playback_id": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
@@ -346,9 +320,9 @@ isOneToOne: false
               "follower_count": number,"following_count": number
             }[]
                            },
-"get_upcoming_streams":
-{ Args: { "max_rows"?: number }; Returns: {
-              "game_color": string,"game_id": string,"game_name": string,"scheduled_stream_id": string,"starts_at": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string
+"get_usually_live":
+{ Args: { "favorite_game_ids"?: (string)[],"max_rows"?: number }; Returns: {
+              "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"last_live_at": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string
             }[]
                            },
 "is_blocked_by":

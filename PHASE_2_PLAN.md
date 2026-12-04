@@ -43,8 +43,9 @@ Update this list in the same PR as the work.
 - [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
   generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
   `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
-  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it),
-  `scheduled_streams` with `get_upcoming_streams`. pgTAP tests in `supabase/tests/feed.test.sql`.
+  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it), and
+  `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
+  schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
   Needs `db push --remote` after merge
 
 **Open questions for Reece**

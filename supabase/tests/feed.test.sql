@@ -1,4 +1,4 @@
--- Feed, profile and scheduling RPCs (P2-DATA-02, -04, -05, -07). Run with `npm run db:test`.
+-- Feed and profile RPCs (P2-DATA-02, -04, -05, -07). Run with `npm run db:test`.
 -- Uses supabase/seed.sql:
 --   pixelpilot ...b001 live, 1,243 viewers, Arena Shooter     scroller    ...b006 adult viewer;
 --   nova       ...b002 live,    87 viewers, Battle Royale                 follows pixelpilot and
@@ -7,7 +7,7 @@
 --   combo_king ...b005 live,   412 viewers, Fighting                      Racing, Puzzle
 --   minor13    ...b008 14 years old
 begin;
-select plan(27);
+select plan(26);
 
 -- ---------------------------------------------------------------------------
 -- Signed out
@@ -69,9 +69,19 @@ select is(public.is_username_available('Nova'), false, 'taken usernames are unav
 select is(public.is_username_available('fresh_name'), true, 'free usernames are available');
 
 select is(
-  (select array_agg(streamer_username) from public.get_upcoming_streams()),
-  array['scroller', 'squadseeker', 'nova'],
-  'upcoming streams: future ones only, soonest first'
+  (select array_agg(streamer_username) from public.get_usually_live()),
+  array['scroller', 'squadseeker'],
+  'usually live: streamed in the last 7 days and not live now, most recent first'
+);
+select is(
+  (select game_name from public.get_usually_live() where streamer_username = 'squadseeker'),
+  'MOBA', 'usually live shows the streamer''s latest stream this week'
+);
+select is(
+  (select array_agg(streamer_username) from public.get_usually_live(5,
+    array['00000000-0000-4000-a000-000000000006'::uuid])),
+  array['squadseeker', 'scroller'],
+  'a device favorite game moves its streamer up'
 );
 
 -- ---------------------------------------------------------------------------
@@ -94,6 +104,11 @@ select is(
   array['pixelpilot', 'kartqueen'], 'following mode returns only followed streamers'
 );
 
+select is(
+  (select array_agg(streamer_username) from public.get_usually_live()),
+  array['squadseeker'], 'usually live leaves out the caller'
+);
+
 -- Blocks hide streams both ways.
 insert into public.blocks (blocker_id, blocked_id)
 values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-b000-000000000005');
@@ -111,7 +126,7 @@ select ok(
   not exists (select 1 from public.get_feed() where streamer_username = 'pixelpilot'),
   'streams by users who blocked the caller are hidden'
 );
--- squadseeker blocks nova; nova then can't see squadseeker's scheduled stream, and vice versa.
+-- squadseeker blocks nova; then neither sees the other.
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000007", "role": "authenticated"}';
 insert into public.blocks (blocker_id, blocked_id)
 values ('00000000-0000-4000-b000-000000000007', '00000000-0000-4000-b000-000000000002');
@@ -121,12 +136,12 @@ select ok(
 );
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
 select ok(
-  not exists (select 1 from public.get_upcoming_streams() where streamer_username = 'squadseeker'),
-  'users who blocked the caller are hidden from upcoming streams'
+  not exists (select 1 from public.get_usually_live() where streamer_username = 'squadseeker'),
+  'users who blocked the caller are hidden from usually live'
 );
 
 -- ---------------------------------------------------------------------------
--- Column privileges: orientation is editable like title; scheduled streams are 16+
+-- Column privileges: orientation is editable like title
 -- ---------------------------------------------------------------------------
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
 select lives_ok(
@@ -134,29 +149,5 @@ select lives_ok(
      where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live' $$,
   'streamers can change their stream''s orientation'
 );
-select lives_ok(
-  $$ insert into public.scheduled_streams (user_id, game_id, title, starts_at)
-     values ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000002', 'Tomorrow', now() + interval '1 day') $$,
-  'adults can schedule a stream'
-);
-select throws_ok(
-  $$ insert into public.scheduled_streams (user_id, game_id, title, starts_at)
-     values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-a000-000000000002', 'As scroller', now() + interval '1 day') $$,
-  '42501', null, 'users cannot schedule as someone else'
-);
-update public.scheduled_streams set title = 'hijacked'
-where user_id = '00000000-0000-4000-b000-000000000006';
-select is(
-  (select count(*)::int from public.scheduled_streams where title = 'hijacked'),
-  0, 'users cannot edit someone else''s scheduled stream'
-);
-
-set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000008", "role": "authenticated"}';
-select throws_ok(
-  $$ insert into public.scheduled_streams (user_id, game_id, title, starts_at)
-     values ('00000000-0000-4000-b000-000000000008', '00000000-0000-4000-a000-000000000002', 'too young', now() + interval '1 day') $$,
-  '42501', null, 'under-16s cannot schedule a stream'
-);
-
 select * from finish();
 rollback;
