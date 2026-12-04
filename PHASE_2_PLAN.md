@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 3, 2026)
 
 Update this list in the same PR as the work.
 
@@ -40,6 +40,12 @@ Update this list in the same PR as the work.
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
   (P3-APP-11) links them when it's built
+
+- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
+  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
+  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
+  `favorite_games` on the first sign-in of an account with no favorites. Signed-in users never see
+  onboarding. The O3 swipe hint comes with the feed (#12)
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
