@@ -108,6 +108,7 @@ the notes: open a small `docs/…` PR for them.
 | Game mockups | `docs/game/mockups/index.html`: mid-fidelity mockups of the three top game concepts (feed with overlay, game canvas, start/end, signature moments). Preview with the `game-mockups` config in `.claude/launch.json` (serves `docs/`; open `/game/mockups/`); `?real` = phones at 100%, `?zones` = app overlay outlined on each canvas, `?only=R1` = one frame. Review log: `docs/game/mockups/REVIEW.md` |
 | OBS setup | `docs/obs-setup.md`: provider-neutral OBS settings for streamers (canvas per decision 011, 720p output, bitrate, 2 s keyframes, Custom server and key), plus the in-app guide copy, screenshot list and error copy for P3-APP-02 / P3-DES-01. Values marked ⛔ D1 wait on the provider |
 | Supabase client | `getSupabase()` in `src/lib/supabase.ts` |
+| Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
 | Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
@@ -218,6 +219,11 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **Testing video in the tools:** the Claude browser pane refuses `devstreaming-cdn.apple.com`
+  (`fetch` fails, no request logged), so the Apple bipbop seed stream shows "Stream unavailable"
+  there; check it on a simulator or in a normal browser. On Android, `adb shell uiautomator dump`
+  never returns while a video plays (the screen is never idle); use `adb exec-out screencap -p`.
+  A cold-booted emulator may show "System UI isn't responding": tap Wait (Dec 3, 2026).
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
