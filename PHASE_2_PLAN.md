@@ -54,6 +54,12 @@ Update this list in the same PR as the work.
   schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
   Needs `db push --remote` after merge
 
+- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
+  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
+  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
+  `favorite_games` on the first sign-in of an account with no favorites. Signed-in users never see
+  onboarding. The O3 swipe hint comes with the feed (#12)
+
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
