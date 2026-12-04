@@ -42,8 +42,38 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
+- [ ] **P2-VID-01 StreamPlayer (#24)**, in review: `StreamPlayer` in `src/features/player/` plays
+  an HLS URL with expo-video on iOS and Android and hls.js on web ([decision
+  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
+  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
+  plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
+  emulator with local dev builds; no EAS build needed (#37 can reuse them)
 - [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
   and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
+- [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
+  generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
+  `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
+  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it), and
+  `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
+  schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
+  Needs `db push --remote` after merge
+
+- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
+  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
+  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
+  `favorite_games` only for an account signed up on this device (at its first sign-in when email
+  confirmation is on), then cleared from the device. Signed-in users never see onboarding, and
+  neither does a build without Supabase settings. The O3 swipe hint comes with the feed (#12)
+
+- [ ] **Live feed: P2-APP-04 (#12), P2-APP-05 (#13), P2-VID-02 (#25), P2-VID-03 (#26), P2-APP-08 (#16),
+  P2-DES-02 (#33)**, draft PR that lands after #149, #151 and #153 (it builds on all three):
+  `src/features/feed/`. Vertical paging list on `get_feed` with a For You / Following toggle;
+  only the visible card plays, its neighbours preload paused, the rest have no player; pauses when
+  the tab, app or browser tab is out of view; Realtime marks ended streams ("Stream ended", follow,
+  next in 5 s, none with reduced motion) and updates viewer counts; haptic tick per card on native
+  (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold start per C0–C2 and
+  decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M live" counter and an
+  end card with 1–2 live. Still open in #25: time-to-first-frame and 30-swipe memory measurements
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
@@ -101,5 +131,5 @@ keyboard duo stays.
   gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
-- **New native modules** (`expo-video`) need a new development build; EAS build credits are
+- **New native modules** (`expo-video`, `expo-haptics`) need a new development build; EAS build credits are
   limited, so batch native changes into one build (#37).

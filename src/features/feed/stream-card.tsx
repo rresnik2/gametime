@@ -1,0 +1,210 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { StreamPlayer } from '@/features/player/stream-player';
+import type { PlayerPhase } from '@/features/player/player-state';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { isLandscape, type FeedItem } from './feed-list';
+
+export const ENDED_ADVANCE_SECONDS = 5;
+
+type Props = {
+  item: FeedItem;
+  height: number;
+  /** On screen: plays (when playback is allowed). */
+  active: boolean;
+  /** Mounted with a player: the visible card and its neighbours (preloading). */
+  mounted: boolean;
+  playbackAllowed: boolean;
+  muted: boolean;
+  onMutedChange: (muted: boolean) => void;
+  /** Space above the bottom of the card that the tab bar covers. */
+  bottomInset: number;
+  reducedMotion: boolean;
+  onFollow: (item: FeedItem) => void;
+  onEnded: (streamId: string) => void;
+  onAdvance: () => void;
+};
+
+/**
+ * One full-screen stream in the feed (P2-APP-04, wireframe W1). Portrait streams fill the card;
+ * landscape ones play fitted to width over the game's color (decision 011: nothing is cropped,
+ * the feed stays portrait). Ended streams show "Stream ended" and move on (P2-VID-03).
+ */
+export function StreamCard({
+  item,
+  height,
+  active,
+  mounted,
+  playbackAllowed,
+  muted,
+  onMutedChange,
+  bottomInset,
+  reducedMotion,
+  onFollow,
+  onEnded,
+  onAdvance,
+}: Props) {
+  const [aspect, setAspect] = useState<number | undefined>(undefined);
+  const landscape = isLandscape(item.orientation, aspect);
+
+  return (
+    <View style={[styles.card, { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface }]}>
+      {mounted && item.playback_url && !item.ended ? (
+        <StreamPlayer
+          uri={item.playback_url}
+          active={active && playbackAllowed}
+          muted={muted}
+          onMutedChange={onMutedChange}
+          contentFit={landscape ? 'contain' : 'cover'}
+          onAspectRatio={setAspect}
+          showMuteControl={false}
+          onPhaseChange={(phase: PlayerPhase) => {
+            if (phase === 'ended') onEnded(item.stream_id);
+          }}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
+
+      {/* Bottom scrim so the text reads over any video. */}
+      <View pointerEvents="none" style={[styles.scrim, { height: 220 + bottomInset }]}>
+        <View style={[styles.scrimBand, { opacity: 0.15 }]} />
+        <View style={[styles.scrimBand, { opacity: 0.35 }]} />
+        <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
+      </View>
+
+      <View pointerEvents="box-none" style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+        <View style={styles.meta}>
+          <View style={styles.streamer}>
+            <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
+            <AppText variant="bodyStrong" numberOfLines={1}>
+              {item.streamer_username}
+            </AppText>
+          </View>
+          <AppText numberOfLines={2}>{item.title}</AppText>
+          <GameChip name={item.game_name} color={item.game_color} />
+        </View>
+        <View style={styles.rail}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
+            accessibilityState={{ selected: item.is_followed }}
+            onPress={() => onFollow(item)}
+            style={styles.railButton}>
+            <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
+            <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
+            onPress={() => onMutedChange(!muted)}
+            style={styles.railButton}>
+            <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />
+            <AppText variant="caption">{muted ? 'Sound off' : 'Sound on'}</AppText>
+          </Pressable>
+        </View>
+      </View>
+
+      {item.ended ? (
+        <EndedOverlay
+          item={item}
+          active={active}
+          reducedMotion={reducedMotion}
+          onFollow={onFollow}
+          onAdvance={onAdvance}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+function EndedOverlay({
+  item,
+  active,
+  reducedMotion,
+  onFollow,
+  onAdvance,
+}: {
+  item: FeedItem;
+  active: boolean;
+  reducedMotion: boolean;
+  onFollow: (item: FeedItem) => void;
+  onAdvance: () => void;
+}) {
+  const [secondsLeft, setSecondsLeft] = useState(ENDED_ADVANCE_SECONDS);
+  const autoAdvance = active && !reducedMotion;
+
+  useEffect(() => {
+    if (!autoAdvance) return;
+    if (secondsLeft <= 0) {
+      onAdvance();
+      return;
+    }
+    const timer = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [autoAdvance, secondsLeft, onAdvance]);
+
+  return (
+    <View style={styles.ended} accessibilityLiveRegion="polite">
+      <Ionicons name="radio-outline" size={40} color={colors.textSecondary} />
+      <AppText variant="title">Stream ended</AppText>
+      <AppText color="textSecondary">
+        {item.streamer_username} is offline now.
+        {autoAdvance ? ` Next stream in ${secondsLeft} s.` : ''}
+      </AppText>
+      <View style={styles.endedActions}>
+        <Button
+          label={item.is_followed ? 'Following' : `Follow ${item.streamer_username}`}
+          variant={item.is_followed ? 'secondary' : 'primary'}
+          onPress={() => onFollow(item)}
+        />
+        <Button label="Next stream" variant="secondary" onPress={onAdvance} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { width: '100%', overflow: 'hidden' },
+  scrim: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  scrimBand: { flex: 1, backgroundColor: colors.background },
+  bottom: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: spacing.lg,
+    paddingHorizontal: spacing.lg,
+  },
+  meta: { flex: 1, gap: spacing.sm },
+  rail: { gap: spacing.lg, alignItems: 'center' },
+  streamer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  railButton: {
+    minWidth: minTouchTarget,
+    minHeight: minTouchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xxs,
+  },
+  ended: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: colors.scrim,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.md,
+    padding: spacing.xl,
+  },
+  endedActions: { gap: spacing.sm, maxWidth: 360, width: '100%', alignSelf: 'center' },
+});
