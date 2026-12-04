@@ -32,6 +32,12 @@ Update this list in the same PR as the work.
 - [x] **The Biosphere Realm's MVP scope** (Nov 30, 2026, [decision 018](docs/decisions/018-biosphere-mvp-scope.md)):
   public build plus viewer omens, filed as Phase 3 tickets #127–#132 (8 points Sudip, 2 Reece);
   Ringward keeps priority. Sudip confirms in review
+- [x] **P2-DES-03 terms and guidelines (#34):** Terms of Service and Community Guidelines (an
+  unreviewed class-project draft) in `docs/legal/` and in the app, linked from sign-up and the Profile
+  tab. Merged Nov 30, 2026 (#133)
+- [x] **Sound in, online duo parked** (Dec 3, 2026, [decision 021](docs/decisions/021-sound-in-phase-2-duo-parked.md)):
+  Ringward's sound (#64, PR #144) joins Phase 2; online duo (#105, PR #146) stays in Phase 3 and its
+  PR is a draft until then
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
@@ -42,10 +48,8 @@ Update this list in the same PR as the work.
   buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
   plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
   emulator with local dev builds; no EAS build needed (#37 can reuse them)
-- [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
-  marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
-  `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
-  (P3-APP-11) links them when it's built
+- [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
+  and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

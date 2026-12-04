@@ -750,6 +750,7 @@ Risk #2 mitigation: cap resolution and stream length.
 - [ ] Cover art for its `games` row (used by game chips and tiles)
 
 #### P3-GAME-02 · Sound
+> **Moved to Phase 2** (Dec 3, 2026, [decision 021](decisions/021-sound-in-phase-2-duo-parked.md)).
 - **Size:** S · **Owner:** Sudip · **Depends on:** P2-GAME-03 · **Blocked on:** —
 
 - [ ] Sound effects for the core actions and a music loop: original or CC0, with sources listed in the game README
