@@ -34,3 +34,5 @@ and an unrelated project's account.
 - Stream keys and any AWS credentials the Edge Functions need go in Supabase secrets, never in the
   repo or in `EXPO_PUBLIC_` variables (decision [006](006-stream-key-security.md)).
 - Credits and billing stay with the organization's management account.
+- The organization also holds an account for an unrelated project (Dec 4, 2026). GameTime people get
+  access to `gametime-streaming` only, assigned to that account in Identity Center.
