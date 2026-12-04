@@ -125,7 +125,7 @@ before sign-up depends on D4.
 - [ ] First open shows splash, then a game picker (tiles with game color and cover art); Continue enables at 3+ picks
 - [ ] After Continue, the feed opens on a playing stream with no sign-up step
 - [ ] Favorites are saved per D4 and carried into `favorite_games` when the user signs up
-- [ ] Onboarding doesn't show again after it's completed; a "Skip" path still lands in the feed
+- [ ] Onboarding doesn't show again after it's completed. No "Skip" (decision 023, question 2); "Log in" takes returning users to the feed
 
 #### P2-APP-04 · Live feed: vertical snap-scroll of stream cards
 - **Size:** L · **Owner:** Reece · **Depends on:** P2-VID-01, P2-DATA-02 · **Blocked on:** —

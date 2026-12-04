@@ -45,6 +45,13 @@ Update this list in the same PR as the work.
 - [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
   and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
 
+- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
+  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
+  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
+  `favorite_games` only for an account signed up on this device (at its first sign-in when email
+  confirmation is on), then cleared from the device. Signed-in users never see onboarding, and
+  neither does a build without Supabase settings. The O3 swipe hint comes with the feed (#12)
+
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
