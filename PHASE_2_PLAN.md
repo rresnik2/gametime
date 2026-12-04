@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 3, 2026)
 
 Update this list in the same PR as the work.
 
@@ -40,6 +40,13 @@ Update this list in the same PR as the work.
   marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
   `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
   (P3-APP-11) links them when it's built
+
+- [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
+  iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
+  (wireframe G0): signed out → sign-up prompt, no birth date → "Add your birth date" (saved once, never
+  editable), 13–15 → "Streaming is for 16+". The device remembers an under-13 birth date from
+  sign-up until that date turns 13 (decision 023, question 4). Adds `@react-native-community/datetimepicker`, a native
+  module: it goes into the #37 development build
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
@@ -97,5 +104,5 @@ keyboard duo stays.
   gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
-- **New native modules** (`expo-video`) need a new development build; EAS build credits are
+- **New native modules** (`expo-video`, `@react-native-community/datetimepicker`) need a new development build; EAS build credits are
   limited, so batch native changes into one build (#37).

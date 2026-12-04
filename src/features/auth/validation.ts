@@ -5,6 +5,8 @@
 
 export const MIN_PASSWORD_LENGTH = 8;
 export const MINIMUM_AGE = 13;
+/** Going live is 16+ (decision 005). The database's `can_stream()` has the final say. */
+export const STREAMING_AGE = 16;
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 // Deliberately loose: Supabase Auth has the final say on email addresses.
@@ -67,4 +69,24 @@ export function birthDateError(fields: BirthDateFields, today: Date): string | n
 
 export function isUnderMinimumAge(birthDate: string, today: Date): boolean {
   return ageOn(birthDate, today) < MINIMUM_AGE;
+}
+
+/** A `Date`'s local calendar date as `YYYY-MM-DD`. */
+export function toIsoDate(date: Date): string {
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${m}-${d}`;
+}
+
+/** A `YYYY-MM-DD` date as a local `Date` at midnight. */
+export function fromIsoDate(value: string): Date {
+  const [y, m, d] = value.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** Problem with a birth date from `BirthDateInput` (null means nothing picked yet). */
+export function pickedBirthDateError(birthDate: string | null, today: Date): string | null {
+  if (!birthDate) return 'Enter your birth date.';
+  if (ageOn(birthDate, today) < 0) return 'That date is in the future.';
+  return null;
 }
