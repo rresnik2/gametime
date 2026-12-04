@@ -185,6 +185,12 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
 - **A swipe-to-close `PanResponder` on a sheet never fired on iOS** when the drag started on a
   child; claim it in the capture phase (`onMoveShouldSetPanResponderCapture`), as
   `mini-profile-sheet.tsx` does.
+- **Driving the Android emulator with `adb shell input`:** typing (`input text`) when no field has
+  focus sends keys to React Native's dev shortcuts, and "r" reloads the app (any word with an r).
+  Take a screenshot to check the field has focus first. In a long session `input swipe` and
+  `input tap` stopped registering; `input motionevent DOWN/MOVE/UP` still worked. `npx expo
+  run:android` can build and then time out on "ADB package query": install the APK with
+  `adb install -r android/app/build/outputs/apk/debug/app-debug.apk` (Dec 4, 2026).
 - **`expo-doctor` rejects `eas-cli` as a project dependency;** scripts call `npx eas-cli@latest`.
 - **TypeScript 6** doesn't pick up global types automatically; `tsconfig.json` lists `"jest"`
   in `types`.

@@ -23,6 +23,9 @@ export function useFeed(mode: FeedMode) {
   const [hasMore, setHasMore] = useState(true);
   const loadingMore = useRef(false);
   const generation = useRef(0);
+  // Counts full loads. Each one shows the skeleton and then a new list scrolled to the top, so
+  // anything remembered about the old list (the active card) is stale.
+  const [listKey, setListKey] = useState(0);
 
   const load = useCallback(
     async (kind: 'initial' | 'refresh') => {
@@ -33,8 +36,10 @@ export function useFeed(mode: FeedMode) {
         setStatus('signed-out');
         return;
       }
-      if (kind === 'initial') setStatus('loading');
-      else setRefreshing(true);
+      if (kind === 'initial') {
+        setStatus('loading');
+        setListKey((k) => k + 1);
+      } else setRefreshing(true);
       try {
         const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
         const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
@@ -114,5 +119,5 @@ export function useFeed(mode: FeedMode) {
     setItems((current) => applyStreamUpdate(current, { id: streamId, status: 'ended' }));
   }, []);
 
-  return { items, status, markEnded, refreshing, refresh: () => load('refresh'), retry: () => load('initial'), loadMore, pruneEnded, setFollowed, showStream };
+  return { items, status, listKey, markEnded, refreshing, refresh: () => load('refresh'), retry: () => load('initial'), loadMore, pruneEnded, setFollowed, showStream };
 }

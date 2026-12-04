@@ -52,7 +52,15 @@ export function LiveFeed() {
   // The streamer whose mini-profile (W4) is open over the feed.
   const [sheetFor, setSheetFor] = useState<string | null>(null);
   const [height, setHeight] = useState(0);
-  const [activeId, setActiveId] = useState<string | undefined>(undefined);
+  // The card on screen, remembered with the load it belongs to: after a full reload (log in or
+  // out, retry) the new list starts at the top, so an older choice no longer applies.
+  const [selected, setSelected] = useState<{ id: string; listKey: number } | undefined>(undefined);
+  const activeId = selected?.listKey === feed.listKey ? selected.id : undefined;
+  const { listKey } = feed;
+  const setActiveId = useCallback(
+    (id: string | undefined) => setSelected(id ? { id, listKey } : undefined),
+    [listKey],
+  );
   const [muted, setMuted] = useState(true);
   const [hint, setHint] = useState(false);
   const [onEndCard, setOnEndCard] = useState(false);
@@ -88,7 +96,7 @@ export function LiveFeed() {
         listRef.current?.scrollToOffset({ offset: index * height, animated: false });
       });
     },
-    [height],
+    [height, setActiveId],
   );
   useEffect(() => {
     if (!streamParam || feed.status === 'loading' || !height) return;

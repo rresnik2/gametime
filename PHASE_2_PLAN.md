@@ -82,7 +82,9 @@ Update this list in the same PR as the work.
   close; Follow stays in step with the card). Watch live and the LIVE badge go back to the feed
   and jump to the stream, fetching it if it isn't loaded. Blocks: either direction shows "This
   profile isn't available" or "You blocked @x". Not in it: peak viewers (no column until #23),
-  edit profile (#15), report and block buttons (Phase 3)
+  edit profile (#15), report and block buttons (Phase 3). Tested on the iOS Simulator and the
+  Android emulator (Dec 4, 2026). It also fixes a #154 bug: after log in or log out the feed kept
+  the old list's active card, so the top card showed another stream's viewer count and didn't play
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
