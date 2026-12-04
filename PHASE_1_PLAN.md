@@ -22,7 +22,7 @@ Update this list in the same PR as the work.
 
 **Done**
 - [x] Repo `rresnik2/gametime` (public), `main` protected: PRs required, both CI jobs must pass, linear history
-- [x] Expo SDK 58 skeleton: Expo Router, five tabs (Squads is a v2 placeholder), sidebar on web ≥ 768px, dark theme tokens, Space Grotesk + Inter, base components (`AppText`, `Button`, `LivePill`, `GameChip`, `Avatar`)
+- [x] Expo SDK 58 skeleton: Expo Router, four tabs (Squads, v2, was removed Dec 3, 2026 by decision 023), sidebar on web ≥ 768px, dark theme tokens, Space Grotesk + Inter, base components (`AppText`, `Button`, `LivePill`, `GameChip`, `Avatar`)
 - [x] CI: app job (lint, typecheck, Jest, web export) and database job (migrations, seed, schema lint, RLS tests, types drift)
 - [x] Schema v1 with RLS (§4C), seed data, 16 pgTAP tests; `getSupabase()` client with generated types
 - [x] Hosted Supabase project (us-west-1): schema pushed, auth URLs set, no seed data
