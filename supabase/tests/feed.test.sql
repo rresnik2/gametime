@@ -7,7 +7,7 @@
 --   combo_king ...b005 live,   412 viewers, Fighting                      Racing, Puzzle
 --   minor13    ...b008 14 years old
 begin;
-select plan(26);
+select plan(29);
 
 -- ---------------------------------------------------------------------------
 -- Signed out
@@ -18,8 +18,8 @@ set local request.jwt.claims = '{"role": "anon"}';
 select is((select count(*)::int from public.get_feed()), 5, 'anon gets every live stream');
 select is(
   (select array_agg(streamer_username) from public.get_feed()),
-  array['pixelpilot', 'combo_king', 'kartqueen', 'nova', 'blockhead'],
-  'anon ranking: viewers on a log scale, with the small-streamer boost lifting kartqueen (6) over nova (87)'
+  array['pixelpilot', 'combo_king', 'nova', 'blockhead', 'kartqueen'],
+  'anon ranking: viewers on a log scale; the tapered small-streamer boost lifts blockhead (3) over kartqueen (6)'
 );
 select ok(
   (select bool_and(not is_followed) from public.get_feed()),
@@ -44,7 +44,7 @@ select is(
      select streamer_username, 1 as pg, score from p1 union all
      select streamer_username, 2, score from p2 union all
      select streamer_username, 3, score from p3 order by pg, score desc) x),
-  array['pixelpilot', 'combo_king', 'kartqueen', 'nova', 'blockhead'],
+  array['pixelpilot', 'combo_king', 'nova', 'blockhead', 'kartqueen'],
   'keyset pagination returns every stream once, in order'
 );
 
@@ -67,6 +67,7 @@ select results_eq(
 );
 select is(public.is_username_available('Nova'), false, 'taken usernames are unavailable, ignoring case');
 select is(public.is_username_available('fresh_name'), true, 'free usernames are available');
+select is(public.is_username_available(null), false, 'a null username is never available');
 
 select is(
   (select array_agg(streamer_username) from public.get_usually_live()),
@@ -108,6 +109,13 @@ select is(
   (select array_agg(streamer_username) from public.get_usually_live()),
   array['squadseeker'], 'usually live leaves out the caller'
 );
+-- scroller blocks squadseeker: the caller's own blocks hide streamers from usually live too.
+insert into public.blocks (blocker_id, blocked_id)
+values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-b000-000000000007');
+select is(
+  (select count(*)::int from public.get_usually_live()), 0,
+  'users the caller blocked are hidden from usually live'
+);
 
 -- Blocks hide streams both ways.
 insert into public.blocks (blocker_id, blocked_id)
@@ -133,6 +141,10 @@ values ('00000000-0000-4000-b000-000000000007', '00000000-0000-4000-b000-0000000
 select ok(
   not exists (select 1 from public.get_feed() where streamer_username = 'nova'),
   'squadseeker no longer sees nova, whom they blocked'
+);
+select ok(
+  not exists (select 1 from public.get_usually_live() where streamer_username = 'squadseeker'),
+  'a streamer''s own ended streams aren''t in their usually live'
 );
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
 select ok(
