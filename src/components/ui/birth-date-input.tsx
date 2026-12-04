@@ -15,6 +15,9 @@ export type { BirthDateInputProps } from './birth-date-input.types';
  * dialog on Android. Nothing is picked until the user moves the wheel or confirms the dialog,
  * so nobody passes the age gate by accident.
  */
+/** Same floor as the web selects and `parseBirthDate`. */
+const EARLIEST = new Date(1900, 0, 1);
+
 export function BirthDateInput({ label = 'Birth date', value, onChange, onBlur, error, hint }: BirthDateInputProps) {
   const [open, setOpen] = useState(false);
   const today = new Date();
@@ -31,6 +34,7 @@ export function BirthDateInput({ label = 'Birth date', value, onChange, onBlur, 
         value: start,
         mode: 'date',
         display: 'spinner',
+        minimumDate: EARLIEST,
         maximumDate: today,
         onChange: (event, date) => {
           handle(event, date);
@@ -69,6 +73,7 @@ export function BirthDateInput({ label = 'Birth date', value, onChange, onBlur, 
           display="spinner"
           themeVariant="dark"
           textColor={colors.text}
+          minimumDate={EARLIEST}
           maximumDate={today}
           onChange={handle}
         />

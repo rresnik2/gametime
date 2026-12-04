@@ -44,8 +44,10 @@ Update this list in the same PR as the work.
 - [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
   iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
   (wireframe G0): signed out → sign-up prompt, no birth date → "Add your birth date" (saved once, never
-  editable), 13–15 → "Streaming is for 16+". The device remembers an under-13 birth date from
-  sign-up until that date turns 13 (decision 023, question 4). Adds `@react-native-community/datetimepicker`, a native
+  editable), 13–15 → "Streaming is for 16+". A failed under-13 check, at sign-up or
+  on Go Live, is remembered on the device until that date turns 13 (decision 023, question 4); it
+  stores only that day (`gametime.failedAgeCheck`), not the birth date. Ages are counted on the UTC
+  date, like the database's `current_date`. Adds `@react-native-community/datetimepicker`, a native
   module: it goes into the #37 development build
 
 **Open questions for Reece**

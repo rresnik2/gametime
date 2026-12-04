@@ -50,13 +50,32 @@ export function parseBirthDate({ month, day, year }: BirthDateFields): string | 
   return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
-/** Whole years between a `YYYY-MM-DD` birth date and `today` (local calendar date). */
+/**
+ * Whole years between a `YYYY-MM-DD` birth date and `today`'s UTC calendar date. UTC, because the
+ * database's age checks use `current_date`, which is UTC on Supabase: comparing on the device's
+ * local date would let a birthday pass here and then fail in the database.
+ */
 export function ageOn(birthDate: string, today: Date): number {
   const [y, m, d] = birthDate.split('-').map(Number);
-  let age = today.getFullYear() - y;
-  const beforeBirthday = today.getMonth() + 1 < m || (today.getMonth() + 1 === m && today.getDate() < d);
+  const month = today.getUTCMonth() + 1;
+  let age = today.getUTCFullYear() - y;
+  const beforeBirthday = month < m || (month === m && today.getUTCDate() < d);
   if (beforeBirthday) age -= 1;
   return age;
+}
+
+/** `today`'s UTC calendar date as `YYYY-MM-DD` (the database's `current_date`). */
+export function utcIsoDate(today: Date): string {
+  return today.toISOString().slice(0, 10);
+}
+
+/**
+ * The `YYYY-MM-DD` day a birth date reaches `age`. Feb 29 gives Feb 29 even in a common year; as a
+ * string it still sorts between Feb 28 and Mar 1, matching `ageOn`.
+ */
+export function dateTurning(birthDate: string, age: number): string {
+  const [y, rest] = [Number(birthDate.slice(0, 4)), birthDate.slice(4)];
+  return `${String(y + age).padStart(4, '0')}${rest}`;
 }
 
 export function birthDateError(fields: BirthDateFields, today: Date): string | null {

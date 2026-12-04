@@ -1,6 +1,6 @@
 import { streamEligibility } from '../eligibility';
 
-const today = new Date(2026, 11, 3); // Dec 3, 2026
+const today = new Date(Date.UTC(2026, 11, 3, 12)); // Dec 3, 2026, noon UTC
 
 describe('streamEligibility', () => {
   it('asks signed-out visitors to sign in', () => {

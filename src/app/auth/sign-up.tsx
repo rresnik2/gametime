@@ -115,8 +115,12 @@ export default function SignUpScreen() {
       });
       if (error) {
         const found = signUpProblem(error);
+        if (found.profileRejected && (await isUsernameAvailable(username).catch(() => null)) === false) {
+          setProblem({ field: 'username', message: 'That username was just taken. Try another.' });
+          setChecked({ username, result: 'taken' });
+          return;
+        }
         setProblem(found);
-        if (found.field === 'username') setChecked({ username, result: 'taken' });
         return;
       }
       // With email confirmation on (the hosted project), there's no session until the link is opened.

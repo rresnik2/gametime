@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Button } from '@/components/ui/button';
+import { hasFailedAgeCheck, rememberFailedAgeCheck } from '@/features/auth/age-check';
 import { useAuth } from '@/features/auth/session';
 import { isUnderMinimumAge, pickedBirthDateError } from '@/features/auth/validation';
 import { colors, radius, spacing } from '@/theme/tokens';
@@ -78,26 +79,51 @@ export function GoLiveGate({ children }: { children: ReactNode }) {
   }
 }
 
+const TOO_YOUNG = 'GameTime is for ages 13 and up.';
+
 function AddBirthDate({ userId, onSaved }: { userId: string; onSaved: () => void }) {
   const [birthDate, setBirthDate] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  // Decision 023 Q4: a failed check on this device can't be retried with another year.
+  const [blocked, setBlocked] = useState(false);
   const error = pickedBirthDateError(birthDate, new Date());
+
+  useEffect(() => {
+    let current = true;
+    hasFailedAgeCheck(new Date())
+      .then((failed) => {
+        if (!current || !failed) return;
+        setBlocked(true);
+        setProblem(TOO_YOUNG);
+      })
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  async function tooYoung(date: string) {
+    setBlocked(true);
+    setProblem(TOO_YOUNG);
+    await rememberFailedAgeCheck(date).catch(() => undefined);
+  }
 
   async function save() {
     setTouched(true);
+    if (blocked) return;
     setProblem(null);
     if (error || !birthDate) return;
     if (isUnderMinimumAge(birthDate, new Date())) {
-      setProblem('GameTime is for ages 13 and up.');
+      await tooYoung(birthDate);
       return;
     }
     setSaving(true);
     const result = await saveOwnBirthDate(userId, birthDate);
     setSaving(false);
     if (result === 'saved') onSaved();
-    else if (result === 'too-young') setProblem('GameTime is for ages 13 and up.');
+    else if (result === 'too-young') await tooYoung(birthDate);
     else setProblem('Couldn’t save your birth date. Check your connection and try again.');
   }
 
@@ -119,7 +145,7 @@ function AddBirthDate({ userId, onSaved }: { userId: string; onSaved: () => void
         onBlur={() => setTouched(true)}
         error={(touched ? error : null) ?? problem}
       />
-      <Button label={saving ? 'Saving…' : 'Save'} onPress={save} disabled={saving} />
+      <Button label={saving ? 'Saving…' : 'Save'} onPress={save} disabled={saving || blocked} />
     </Shell>
   );
 }
