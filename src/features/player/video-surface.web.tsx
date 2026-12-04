@@ -66,6 +66,8 @@ export function VideoSurface({
     // eslint-disable-next-line import/no-named-as-default-member
     if (!forceNative && HlsPlayer.isSupported()) {
       hls = new HlsPlayer({ lowLatencyMode: true });
+      // The feed shows its own overlay at the bottom; a stream's captions would sit under it.
+      hls.subtitleDisplay = false;
       hls.on(Events.ERROR, (_e, data) => {
         if (!data.fatal) return;
         // One recovery attempt for a decoding error; anything else ends playback.
