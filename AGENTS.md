@@ -222,8 +222,13 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   "Permission Sets are not enabled for this IAM Identity Center instance": multi-account permissions
   were off. They're turned on under Identity Center → Settings → Management (done Dec 4, 2026, from
   the management account in us-east-1). The `<account ID>-AdministratorAccess` groups predate that
-  and aren't how GameTime access is given. Also check the Root SCP
-  `AdvancedModeRegionRestrictionSecurityControlPolicy` allows us-west-2 before blaming IVS permissions.
+  and aren't how GameTime access is given.
+- **"Explicit deny in a service control policy" in us-west-2:** the Root SCP
+  `AdvancedModeRegionRestrictionSecurityControlPolicy` (management account → Organizations →
+  Policies) allows us-west-2 in `RegionFloor`, but its `UsWest2Partitional` statement still denies
+  every us-west-2 action not in its `NotAction` list. `ivs:*`, `events:*` and `logs:*` were added
+  on Dec 6, 2026. For another denied service, add `"<service>:*"` to that list (Edit policy); it
+  applies to every member account.
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
