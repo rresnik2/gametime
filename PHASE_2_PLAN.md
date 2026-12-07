@@ -98,12 +98,14 @@ Update this list in the same PR as the work.
   Realtime changes), an
   `expo-router` stand-in, `renderWithApp()` (real `AuthProvider`), row fixtures and a birth-date
   field without the native wheel; `src/test/setup.ts` resets them and mocks AsyncStorage before
-  every test. Component tests for sign-up validation, the 13+ screen and the Go Live gate, the feed
+  every test. Component tests for sign-up validation, the 13+ screen and the Go Live gate, profiles, the feed
   card (player, follow, stream ended) and the empty states (C0, C2, error, Following signed out and
   empty, a stream ending on the last card). They run in CI's existing "App" job (`npm test`), with
   a 15 s per-test timeout. They caught a #154 bug, fixed there (Dec 6, 2026): on an ended card the
-  covered Follow button was still reachable by screen readers. They also check #154's review fixes:
-  the countdown moves on once while the feed re-renders, and a reload starts at the top card
+  covered Follow button was still reachable by screen readers. They also check #154's review fixes
+  (the countdown moves on once while the feed re-renders, and a reload starts at the top card) and
+  #156's (Log out stays when your profile fails to load, the sheet ignores an older streamer's late
+  profile, a blocker's name stays hidden, a follow on a profile page reaches the feed)
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
