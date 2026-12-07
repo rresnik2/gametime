@@ -40,40 +40,40 @@ Update this list in the same PR as the work.
   PR is a draft until then
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
+- [x] **P2-VID-01 StreamPlayer (#24):** `StreamPlayer` in `src/features/player/` plays an HLS URL
+  with expo-video on iOS and Android and hls.js on web ([decision
+  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
+  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`.
+  Merged Dec 6, 2026 (#149)
+- [x] **Feed data: #94, #19, #21, #22:** `streams.orientation`, the ranked `get_feed(mode, cursor,
+  page_size, favorite_game_ids)`, `get_profile_counts`, `is_username_available` (sign-up uses it) and
+  `get_usually_live` (#22 re-scoped Dec 3, 2026 by decision 023: no schedule card). pgTAP tests in
+  `supabase/tests/feed.test.sql`. Merged Dec 6, 2026 (#151). **Not on the hosted database yet:**
+  its four migrations wait for `npx supabase db push --remote` (Reece's go-ahead); until then
+  production's sign-up username check and the feed RPCs fail
+- [x] **P2-APP-02 age gate (#10):** native date wheel at sign-up (three selects on web); Go Live gated
+  per G0 (signed out, no birth date, 13–15); a failed under-13 check is remembered on the device
+  (`gametime.failedAgeCheck`, decision 023). Adds `@react-native-community/datetimepicker` (#37).
+  Merged Dec 6, 2026 (#152)
+- [x] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18):** `/onboarding` on a
+  device's first open (pick 3+ games, no skip); picks stay on the device and go to `favorite_games`
+  only for an account signed up on it. Merged Dec 6, 2026 (#153)
 
 **In progress**
-- [ ] **P2-VID-01 StreamPlayer (#24)**, in review: `StreamPlayer` in `src/features/player/` plays
-  an HLS URL with expo-video on iOS and Android and hls.js on web ([decision
-  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
-  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
-  plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
-  emulator with local dev builds; no EAS build needed (#37 can reuse them)
 - [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
   and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
-- [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
-  generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
-  `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
-  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it), and
-  `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
-  schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
-  Needs `db push --remote` after merge
-
-- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
-  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
-  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
-  `favorite_games` only for an account signed up on this device (at its first sign-in when email
-  confirmation is on), then cleared from the device. Signed-in users never see onboarding, and
-  neither does a build without Supabase settings. The O3 swipe hint comes with the feed (#12)
-
 - [ ] **Live feed: P2-APP-04 (#12), P2-APP-05 (#13), P2-VID-02 (#25), P2-VID-03 (#26), P2-APP-08 (#16),
-  P2-DES-02 (#33)**, draft PR that lands after #149, #151 and #153 (it builds on all three):
-  `src/features/feed/`. Vertical paging list on `get_feed` with a For You / Following toggle;
-  only the visible card plays, its neighbours preload paused, the rest have no player; pauses when
-  the tab, app or browser tab is out of view; Realtime marks ended streams ("Stream ended", follow,
-  next in 5 s, none with reduced motion) and updates viewer counts; haptic tick per card on native
-  (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold start per C0–C2 and
-  decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M live" counter and an
-  end card with 1–2 live. Still open in #25: time-to-first-frame and 30-swipe memory measurements
+  P2-DES-02 (#33)**, PR #154: `src/features/feed/`. Vertical paging list on `get_feed` with a For
+  You / Following toggle; only the visible card plays, its neighbours preload paused, the rest have
+  no player; pauses when the tab, app or browser tab is out of view; Realtime marks ended streams
+  ("Stream ended", follow, next in 5 s, none with reduced motion) and updates viewer counts; haptic
+  tick per card on native (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold
+  start per C0–C2 and decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M
+  live" counter and an end card with 1–2 live; pull to refresh, also on "Nobody's live". Sudip's
+  Dec 6, 2026 review fixes are in: an ended last card moves on once (no refresh loop), and a
+  refresh goes back to the top card. Still open in #25: time-to-first-frame and 30-swipe memory
+  measurements. Known gap: streams that go live after the list loads appear only on refresh
+  (Realtime handles UPDATEs of streams already listed)
 
 - [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
   iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
