@@ -34,7 +34,8 @@ it says nothing yet about either provider's ingest, webhooks or latency.
 - **Web without native HLS (Firefox, older Chrome):** a plain `<video>` with `hls.js` 1.7 (Media
   Source Extensions) plays the same live stream; first frame about 1.6 s. Plan: `expo-video` where
   `canPlayType('application/vnd.apple.mpegurl')` is non-empty, `hls.js` otherwise. Not yet tried
-  in a real Firefox or Safari.
+  in a real Firefox or Safari. **Changed by [decision 022](022-web-playback-hls-js-first.md):** the
+  StreamPlayer uses hls.js first on web, because Chrome's own HLS broke after one failed load.
 - **iOS Simulator (iPhone 18 Pro, local dev build):** `expo-video` plays the live HLS stream and
   reports `isLive: true`. First frame 3.6 s on the cold first load, then 1.1–1.3 s (3 runs). No
   errors. Adding `expo-video` needs a new development build (done locally with
