@@ -101,6 +101,24 @@ insert into public.streams (user_id, title, game_id, status, playback_url, viewe
   ('00000000-0000-4000-b000-000000000002', 'Patch day first look',               '00000000-0000-4000-a000-000000000003', 'ended',
    null, 0, now() - interval '2 days', now() - interval '2 days' + interval '90 minutes');
 
+-- Orientation (decision 011). Both test videos are 16:9, so this portrait stream also checks
+-- that the player's real aspect ratio corrects a streamer's wrong pick.
+update public.streams set orientation = 'portrait'
+where user_id = '00000000-0000-4000-b000-000000000003' and status = 'live';
+
+-- ---------------------------------------------------------------------------
+-- More ended streams, for the cold-start "Usually live" list (decision 023): scroller and
+-- squadseeker aren't live now and streamed this week; squadseeker's older stream is ignored.
+-- ---------------------------------------------------------------------------
+
+insert into public.streams (user_id, title, game_id, status, viewer_count, started_at, ended_at) values
+  ('00000000-0000-4000-b000-000000000006', 'Puzzle speedruns with chat',  '00000000-0000-4000-a000-000000000008', 'ended', 0,
+   now() - interval '5 hours', now() - interval '3 hours'),
+  ('00000000-0000-4000-b000-000000000007', 'Looking for a squad, MOBA',   '00000000-0000-4000-a000-000000000006', 'ended', 0,
+   now() - interval '3 days 2 hours', now() - interval '3 days'),
+  ('00000000-0000-4000-b000-000000000007', 'Fighting night',              '00000000-0000-4000-a000-000000000007', 'ended', 0,
+   now() - interval '10 days 2 hours', now() - interval '10 days');
+
 -- ---------------------------------------------------------------------------
 -- A little chat on the first stream
 -- ---------------------------------------------------------------------------
