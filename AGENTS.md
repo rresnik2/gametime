@@ -135,9 +135,15 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   Production overrides live under `[remotes.production]`. Always run `npx supabase config diff`
   first and check that only intended changes appear.
 - **RLS policies that check another user's private rows** (for example "has the streamer
-  blocked me?") must call a `security definer` helper such as `public.is_blocked_by()`. A plain
+  blocked me?") must call a `security definer` helper such as `private.is_blocked_by()`. A plain
   subquery runs with the caller's permissions, can't see the other user's rows, and silently
   passes. The RLS tests caught this once.
+- **Put `security definer` helpers in the `private` schema, never in `public`.** Every function
+  in `public` is callable over HTTP (`/rest/v1/rpc/<name>`), and Postgres grants execute to
+  everyone by default, so a definer helper there lets anyone ask what RLS hides.
+  `public.is_blocked_by()` leaked every block list this way (#158). `private` isn't in
+  `config.toml`'s `api.schemas`; grant `anon`/`authenticated` execute on the helper so policies
+  and `security invoker` functions can still call it.
 - **Column-level privileges on `streams`:** clients may only insert `user_id, title, game_id` and
   update `title, game_id`. Status, playback info and viewer counts are service-role only (the
   video webhook).
