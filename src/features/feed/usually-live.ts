@@ -5,6 +5,8 @@ import { getLocalFavorites } from '@/features/favorites/store';
 import type { Database } from '@/lib/database.types';
 import { getSupabase } from '@/lib/supabase';
 
+import { onFollowSaved } from './api';
+
 export type UsuallyLiveRow = Database['public']['Functions']['get_usually_live']['Returns'][number];
 
 /** "Usually live" streamers for the cold-start screens (P2-DATA-05, decision 023). */
@@ -33,6 +35,8 @@ export function useUsuallyLive(enabled: boolean) {
   const setFollowed = useCallback((streamerId: string, followed: boolean) => {
     setRows((r) => r.map((row) => (row.streamer_id === streamerId ? { ...row, is_followed: followed } : row)));
   }, []);
+
+  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
 
   return { rows, setFollowed };
 }

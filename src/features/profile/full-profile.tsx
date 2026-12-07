@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -18,13 +18,25 @@ type Props = {
   who: { username: string } | { id: string };
   /** Shows a back button (another user's profile, P2). */
   showBack?: boolean;
-  /** Extra content at the bottom of your own profile (log out, terms). */
-  ownFooter?: ReactNode;
+  /**
+   * Shown under the profile whatever its state, loading and errors included: the Profile tab's
+   * Log out and terms, which must never depend on the profile loading.
+   */
+  footer?: ReactNode;
 };
 
 /** P1 (your own profile) and P2 (someone else's), from one loader. */
-export function FullProfile({ who, showBack = false, ownFooter }: Props) {
-  const { state, reload, toggleFollow, viewerId, isOwn } = useProfile(who);
+export function FullProfile({ who, showBack = false, footer }: Props) {
+  const { state, reload, refresh, toggleFollow, viewerId, isOwn } = useProfile(who);
+
+  // Coming back to the screen (another tab, or back from a stream) refreshes the counts and the
+  // LIVE badge without a spinner.
+  const focused = useIsFocused();
+  const wasFocused = useRef(focused);
+  useEffect(() => {
+    if (focused && !wasFocused.current) refresh();
+    wasFocused.current = focused;
+  }, [focused, refresh]);
 
   let content: ReactNode;
   let title = 'Profile';
@@ -47,7 +59,8 @@ export function FullProfile({ who, showBack = false, ownFooter }: Props) {
     );
   } else {
     const { profile } = state;
-    title = `@${profile.username}`;
+    // Someone who blocked the viewer shows nothing of theirs, not even the name in the bar.
+    if (!profile.blockedViewer) title = `@${profile.username}`;
     if (profile.blockedViewer) {
       // They blocked the viewer: show nothing of theirs (decision 005's blocking rules).
       content = (
@@ -88,7 +101,6 @@ export function FullProfile({ who, showBack = false, ownFooter }: Props) {
             streams={profile.recent}
             emptyText={isOwn ? "You haven't gone live yet." : `${profile.username} hasn't gone live yet.`}
           />
-          {isOwn ? ownFooter : null}
         </View>
       );
     }
@@ -112,7 +124,10 @@ export function FullProfile({ who, showBack = false, ownFooter }: Props) {
         </AppText>
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.column}>{content}</View>
+        <View style={styles.column}>
+          {content}
+          {footer}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

@@ -48,7 +48,7 @@ export default function ProfileScreen() {
   return (
     <FullProfile
       who={{ id: session.user.id }}
-      ownFooter={
+      footer={
         <View style={styles.footer}>
           <AppText variant="caption" color="textSecondary">
             Signed in as {session.user.email}
@@ -78,5 +78,5 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   signedOut: { flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.md, maxWidth: 480, width: '100%', alignSelf: 'center' },
   actions: { gap: spacing.md, marginTop: spacing.md },
-  footer: { gap: spacing.md, marginTop: spacing.lg },
+  footer: { gap: spacing.md, marginTop: spacing.xl },
 });

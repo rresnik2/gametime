@@ -40,8 +40,9 @@ const toGame = (g: GameRow): ProfileGame => g ?? { id: '', name: 'Unknown game',
 
 /**
  * Everything the profile screens show (P2-APP-06), in parallel reads. Profiles, follows, favorite
- * games and streams are public under RLS (schema v1); blocks are checked with `is_blocked_by`,
- * which can see the other person's private rows. Resolves to null when there's no such user.
+ * games and streams are public under RLS (schema v1). Blocks: the viewer's own are their rows in
+ * `blocks`; whether this person blocked the viewer comes from `has_blocked_me`, which answers only
+ * for the caller (block lists stay private, #158). Resolves to null when there's no such user.
  */
 export async function fetchProfile(
   who: { username: string } | { id: string },
@@ -76,8 +77,10 @@ export async function fetchProfile(
     other
       ? supabase.from('follows').select('followee_id', { count: 'exact', head: true }).eq('follower_id', other).eq('followee_id', id)
       : Promise.resolve({ count: 0, error: null }),
-    other ? supabase.rpc('is_blocked_by', { blocker: other, blocked: id }) : Promise.resolve({ data: false, error: null }),
-    other ? supabase.rpc('is_blocked_by', { blocker: id, blocked: other }) : Promise.resolve({ data: false, error: null }),
+    other
+      ? supabase.from('blocks').select('blocked_id', { count: 'exact', head: true }).eq('blocker_id', other).eq('blocked_id', id)
+      : Promise.resolve({ count: 0, error: null }),
+    other ? supabase.rpc('has_blocked_me', { other: id }) : Promise.resolve({ data: false, error: null }),
   ]);
   for (const r of [counts, streamCount, games, streams, followed, blockedByViewer, blockedViewer]) {
     if (r.error) throw r.error;
@@ -107,7 +110,7 @@ export async function fetchProfile(
     live: recent.find((s) => s.status === 'live') ?? null,
     recent,
     isFollowed: (followed.count ?? 0) > 0,
-    blockedByViewer: !!blockedByViewer.data,
+    blockedByViewer: (blockedByViewer.count ?? 0) > 0,
     blockedViewer: !!blockedViewer.data,
   };
 }
