@@ -3,18 +3,19 @@ import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
+import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/text-field';
+import { hasFailedAgeCheck, rememberFailedAgeCheck } from '@/features/auth/age-check';
 import { isUsernameAvailable } from '@/features/auth/api';
 import { signUpProblem, type AuthProblem } from '@/features/auth/errors';
 import { leaveAuth } from '@/features/auth/finish';
 import {
-  birthDateError,
   emailError,
   isUnderMinimumAge,
   normalizeUsername,
-  parseBirthDate,
   passwordError,
+  pickedBirthDateError,
   usernameError,
 } from '@/features/auth/validation';
 import { LegalLinks } from '@/features/legal/legal-links';
@@ -28,9 +29,7 @@ export default function SignUpScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [usernameInput, setUsernameInput] = useState('');
-  const [month, setMonth] = useState('');
-  const [day, setDay] = useState('');
-  const [year, setYear] = useState('');
+  const [birthDate, setBirthDate] = useState<string | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -40,12 +39,8 @@ export default function SignUpScreen() {
 
   const passwordRef = useRef<TextInputInstance>(null);
   const usernameRef = useRef<TextInputInstance>(null);
-  const monthRef = useRef<TextInputInstance>(null);
-  const dayRef = useRef<TextInputInstance>(null);
-  const yearRef = useRef<TextInputInstance>(null);
 
   const username = normalizeUsername(usernameInput);
-  const birth = { month, day, year };
   const availability: Availability = usernameError(username)
     ? 'idle'
     : checked?.username === username
@@ -55,7 +50,7 @@ export default function SignUpScreen() {
     email: emailError(email),
     password: passwordError(password),
     username: usernameError(username),
-    birthDate: birthDateError(birth, new Date()),
+    birthDate: pickedBirthDateError(birthDate, new Date()),
   };
 
   // Check the username after a short pause in typing.
@@ -72,6 +67,17 @@ export default function SignUpScreen() {
       clearTimeout(timer);
     };
   }, [username]);
+
+  // Decision 023: a device that failed the age check goes straight back to the 13+ screen.
+  useEffect(() => {
+    let current = true;
+    hasFailedAgeCheck(new Date()).then((failed) => {
+      if (current && failed) router.replace('/auth/too-young');
+    });
+    return () => {
+      current = false;
+    };
+  }, []);
 
   const show = (field: string) => touched[field];
   const fieldProblem = (field: AuthProblem['field']) => (problem?.field === field ? problem.message : null);
@@ -91,11 +97,11 @@ export default function SignUpScreen() {
       if (errors.email) return;
       if (errors.password) return passwordRef.current?.focus();
       if (errors.username || availability === 'taken') return usernameRef.current?.focus();
-      if (errors.birthDate) return monthRef.current?.focus();
       return;
     }
-    const birthDate = parseBirthDate(birth)!;
+    if (!birthDate) return;
     if (isUnderMinimumAge(birthDate, new Date())) {
+      await rememberFailedAgeCheck(birthDate);
       // No account is created; the database would refuse it anyway (decision 005).
       router.replace('/auth/too-young');
       return;
@@ -109,8 +115,12 @@ export default function SignUpScreen() {
       });
       if (error) {
         const found = signUpProblem(error);
+        if (found.profileRejected && (await isUsernameAvailable(username).catch(() => null)) === false) {
+          setProblem({ field: 'username', message: 'That username was just taken. Try another.' });
+          setChecked({ username, result: 'taken' });
+          return;
+        }
         setProblem(found);
-        if (found.field === 'username') setChecked({ username, result: 'taken' });
         return;
       }
       // With email confirmation on (the hosted project), there's no session until the link is opened.
@@ -206,69 +216,19 @@ export default function SignUpScreen() {
           autoComplete="username-new"
           textContentType="username"
           maxLength={21}
-          returnKeyType="next"
-          onSubmitEditing={() => monthRef.current?.focus()}
-          submitBehavior="submit"
+          returnKeyType="done"
         />
 
-        <View style={styles.birth}>
-          <AppText variant="caption" color="textSecondary">
-            Birth date
-          </AppText>
-          <View style={styles.birthRow}>
-            <TextField
-              ref={monthRef}
-              label="Month"
-              value={month}
-              onChangeText={(t) => {
-                const v = t.replace(/\D/g, '').slice(0, 2);
-                setMonth(v);
-                if (v.length === 2) dayRef.current?.focus();
-              }}
-              placeholder="MM"
-              inputMode="numeric"
-              maxLength={2}
-              style={styles.birthInput}
-              containerStyle={styles.flex}
-            />
-            <TextField
-              ref={dayRef}
-              label="Day"
-              value={day}
-              onChangeText={(t) => {
-                const v = t.replace(/\D/g, '').slice(0, 2);
-                setDay(v);
-                if (v.length === 2) yearRef.current?.focus();
-              }}
-              placeholder="DD"
-              inputMode="numeric"
-              maxLength={2}
-              style={styles.birthInput}
-              containerStyle={styles.flex}
-            />
-            <TextField
-              ref={yearRef}
-              label="Year"
-              value={year}
-              onChangeText={(t) => setYear(t.replace(/\D/g, '').slice(0, 4))}
-              onBlur={() => setTouched((s) => ({ ...s, birthDate: true }))}
-              placeholder="YYYY"
-              inputMode="numeric"
-              maxLength={4}
-              style={styles.birthInput}
-              containerStyle={styles.flex}
-            />
-          </View>
-          {show('birthDate') && errors.birthDate ? (
-            <AppText variant="caption" color="live" accessibilityLiveRegion="polite">
-              {errors.birthDate}
-            </AppText>
-          ) : (
-            <AppText variant="caption" color="textSecondary">
-              We ask so GameTime stays 13+ and streaming 16+. It&apos;s never shown on your profile.
-            </AppText>
-          )}
-        </View>
+        <BirthDateInput
+          value={birthDate}
+          onChange={(value) => {
+            setBirthDate(value);
+            if (value) setTouched((t) => ({ ...t, birthDate: true }));
+          }}
+          onBlur={() => setTouched((t) => ({ ...t, birthDate: true }))}
+          error={show('birthDate') ? errors.birthDate : null}
+          hint="We ask so GameTime stays 13+ and streaming 16+. It's never shown on your profile."
+        />
 
         <View>
           <Pressable
@@ -316,9 +276,6 @@ export default function SignUpScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   form: { padding: spacing.xl, gap: spacing.lg, width: '100%', maxWidth: 480, alignSelf: 'center' },
-  birth: { gap: spacing.xs },
-  birthRow: { flexDirection: 'row', gap: spacing.sm },
-  birthInput: { textAlign: 'center', minWidth: 0 },
   agreeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: minTouchTarget },
   checkbox: {
     width: 24,
