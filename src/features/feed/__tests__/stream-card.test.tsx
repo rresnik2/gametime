@@ -147,10 +147,10 @@ describe('feed card (W1, P2-APP-04)', () => {
 
       await user.press(screen.getByRole('button', { name: 'Next stream' }));
       expect(props.onAdvance).toHaveBeenCalled();
-      // The rail's Follow button is still there behind the overlay; the overlay's comes last.
-      const follows = screen.getAllByRole('button', { name: 'Follow pixelpilot' });
-      await user.press(follows[follows.length - 1]);
+      // Only the overlay's Follow: the rail's is covered, so screen readers skip it too.
+      await user.press(screen.getByRole('button', { name: 'Follow pixelpilot' }));
       expect(props.onFollow).toHaveBeenCalledWith(item);
+      expect(screen.queryByRole('button', { name: 'Turn sound on' })).not.toBeOnTheScreen();
     });
   });
 });

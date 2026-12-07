@@ -100,8 +100,8 @@ Update this list in the same PR as the work.
   field without the native wheel; `src/test/setup.ts` resets them and mocks AsyncStorage before
   every test. Component tests for sign-up validation, the 13+ screen and the Go Live gate, the feed
   card (player, follow, stream ended) and the empty states (C0, C2, error, Following signed out and
-  empty). They run in CI's existing "App" job (`npm test`). Found while writing them: on an ended
-  card the rail's Follow button stays reachable by screen readers behind the overlay
+  empty). They run in CI's existing "App" job (`npm test`). They caught a #154 bug, fixed there
+  (Dec 6, 2026): on an ended card the covered Follow button was still reachable by screen readers
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
