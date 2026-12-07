@@ -23,6 +23,9 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [017](017-biosphere-in-mvp.md) | The Biosphere Realm ships in the MVP alongside Ringward | Decided |
 | [018](018-biosphere-mvp-scope.md) | The Biosphere Realm's MVP scope: public build plus viewer omens | Decided |
 | [019](019-aws-account-for-streaming.md) | AWS account for the streaming spike: `gametime-streaming`, us-west-2 | Decided |
+| 020 | Ringward duo invites (in PR #146, parked until Phase 3 by 021) | Proposed |
+| [021](021-sound-in-phase-2-duo-parked.md) | Ringward's sound joins Phase 2; online duo stays parked until Phase 3 | Decided |
+| [023](023-wireframe-review-answers.md) | Answers to the wireframes' 14 open product questions | Decided |
 
 ## Adding a record
 
