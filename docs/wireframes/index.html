@@ -277,10 +277,10 @@ ol.notes a{font-weight:700}
 <header class="top">
   <div class="wrap" style="padding-bottom:0">
     <h1>GameTime — MVP wireframes</h1>
-    <p><span class="badge">Draft · needs team review</span>Nov 16, 2026 · Phase 1 exit criterion 3 · screens from <code>PHASE_1_PLAN.md</code> §4A, flows from the product plan's "Key user flows".</p>
+    <p><span class="badge">Open questions answered Dec 3, 2026 (decision 023) · three rotation frames to draw</span>Nov 16, 2026 · Phase 1 exit criterion 3 · screens from <code>PHASE_1_PLAN.md</code> §4A, flows from the product plan's "Key user flows".</p>
     <p>Low fidelity on purpose: layout, content and behaviour, not visual design. Greyscale plus the brand accents from <code>src/theme/tokens.ts</code>. Phone frames are drawn at 375 × 812 pt (our smallest common phone) and shown at 72%; desktop frames are 1280 × 800. Yellow numbered dots are annotations, not UI. Nothing here is built in <code>src/</code>. Add <code>?real</code> to the URL to see phones at 100%. Review log: <code>docs/wireframes/REVIEW.md</code>.</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#legend">Legend</a><a href="#map">Flow map</a><a href="#flow1">1 · First open</a><a href="#auth">Auth</a><a href="#flow2">2 · Watch</a><a href="#cold">Cold start</a><a href="#flow3">3 · Go live</a><a href="#flow4">4 · Find a game</a><a href="#profile">Profile &amp; safety</a><a href="#report">Report</a><a href="#squads">Squads (v2)</a><a href="#web">Web &amp; tablet</a><a href="#a11y">Accessibility &amp; motion</a><a href="#questions">Open questions</a>
+      <a href="#legend">Legend</a><a href="#map">Flow map</a><a href="#flow1">1 · First open</a><a href="#auth">Auth</a><a href="#flow2">2 · Watch</a><a href="#cold">Cold start</a><a href="#flow3">3 · Go live</a><a href="#flow4">4 · Find a game</a><a href="#profile">Profile &amp; safety</a><a href="#report">Report</a><a href="#squads">Squads (v2)</a><a href="#web">Web &amp; tablet</a><a href="#a11y">Accessibility &amp; motion</a><a href="#questions">Product questions</a>
     </nav>
   </div>
 </header>
@@ -301,7 +301,7 @@ ol.notes a{font-weight:700}
     <div class="lg"><span class="sw" style="background:#F5B700;border-radius:50%;display:grid;place-items:center;font-weight:800">1</span><div><b>Annotation</b>, explained in the numbered notes under the frame</div></div>
     <div class="lg"><span class="sw" style="background:#fff;outline:2px dashed #F5B700;outline-offset:-6px"></span><div><b>44 pt touch target</b> shown where it's tight</div></div>
     <div class="lg"><span class="sw" style="background:none;border:0;display:grid;place-items:center;font-weight:800;font-size:22px">→</span><div><b>Navigation</b>: solid = forward, dashed = back. "From X" tags mark branches.</div></div>
-    <div class="lg"><span class="sw" style="background:#fff;display:grid;place-items:center;font-weight:800;color:#7a5a00;border-color:#F5B700">?</span><div><span class="q">Q</span> = open product question, listed in <a href="#questions">Open questions</a></div></div>
+    <div class="lg"><span class="sw" style="background:#fff;display:grid;place-items:center;font-weight:800;color:#7a5a00;border-color:#F5B700">?</span><div><span class="q">Q</span> = product question, answered in <a href="#questions">Product questions</a></div></div>
   </div>
 </section>
 
@@ -400,7 +400,7 @@ ol.notes a{font-weight:700}
         <li>Disabled with a count until 3 are picked, then reads <b>Start watching</b> → <a href="#O3">O3</a>.</li>
         <li>Returning user on a new device → <a href="#A4">A4</a> Log in, then straight to the feed.</li>
         <li class="g">Loading: grey tile skeletons. Error: "Couldn't load games" + Retry.</li>
-        <li class="g"><span class="q">Q2</span> No "Skip" in the plan. If we add one, the feed falls back to most-watched.</li>
+        <li class="g"><span class="q">Q2</span> No "Skip": at least 3 games to continue (decision 023).</li>
       </ol>
     </div>
 
@@ -504,7 +504,7 @@ ol.notes a{font-weight:700}
       </div>
       <ol class="notes">
         <li>OK → back to the feed, signed out. No account is created: the database trigger rejects under-13 birth dates (decision 005).</li>
-        <li class="g"><span class="q">Q4</span> Should the device remember this, so the form can't simply be retried with a different year? Common practice for age gates.</li>
+        <li class="g"><span class="q">Q4</span> The device remembers a failed age check, so the form can't simply be retried with a different year (decision 023).</li>
         <li class="g">The 16+ streaming gate is a separate screen in Go Live: <a href="#G0">G0</a>.</li>
       </ol>
     </div>
@@ -687,7 +687,6 @@ ol.notes a{font-weight:700}
         <div class="sheet" style="gap:0">
           <div class="item"><span class="ic">↗</span>Share stream</div>
           <div class="item"><span class="ic">♪</span>Mute sound</div>
-          <div class="item muted"><span class="ic">CC</span>Captions<span class="r">v2</span></div>
           <div class="item red"><span class="ic" style="color:var(--live)">⚑</span>Report stream <span class="m in">1</span></div>
           <div class="item red"><span class="ic" style="color:var(--live)">⦸</span>Block nova <span class="m in">2</span></div>
           <div class="btn alt" style="margin-top:12px">Cancel</div>
@@ -696,7 +695,6 @@ ol.notes a{font-weight:700}
       <ol class="notes">
         <li>→ <a href="#R1">R1</a> with target = stream. Signed out → <a href="#A1">A1</a>.</li>
         <li>Confirm dialog: "Block nova? They won't be able to see your chat messages and you won't see their streams." Then skip to the next stream.</li>
-        <li class="g">Captions are a v2 item; shown disabled so the slot exists. <span class="q">Q12</span> drop it until v2?</li>
       </ol>
     </div>
 
@@ -749,7 +747,7 @@ ol.notes a{font-weight:700}
 <!-- ================================================================== COLD START -->
 <section id="cold">
   <h2>Cold start · 0, 1 or 2 streams live</h2>
-  <p class="lede">The #1 risk in the plan. Clips are v2, so the fallback can't be "recent clips". These frames use what schema v1 already has (who streamed recently, follows, games) plus a Go Live call to action. Seeded team streams during the demo week also help. <span class="q">Q3</span> "Next scheduled stream" cards would need a schedule field we don't have.</p>
+  <p class="lede">The #1 risk in the plan. Clips are v2, so the fallback can't be "recent clips". These frames use what schema v1 already has (who streamed recently, follows, games) plus a Go Live call to action. Seeded team streams during the demo week also help. <span class="q">Q3</span> No schedule card: it would need a schedule field we don't have (decision 023).</p>
   <div class="row">
 
     <div class="frame" id="C0">
@@ -762,22 +760,18 @@ ol.notes a{font-weight:700}
             <div class="h2">Nobody's live right now</div>
             <div class="muted sm">Most streams start in the evening. <span class="m in" style="width:22px;height:22px;line-height:22px;font-size:12px">1</span></div>
           </div>
-          <div class="card dash" style="padding:12px">
-            <div class="flex"><div class="grow"><b class="sm">Team stream · Thu 7 pm</b><div class="xs muted">GameTime Original · scheduled</div></div><span class="m in">2</span></div>
-          </div>
-          <div class="sec">Usually live <span class="m in" style="width:22px;height:22px;line-height:22px;font-size:12px;vertical-align:-5px">3</span></div>
+          <div class="sec">Usually live <span class="m in" style="width:22px;height:22px;line-height:22px;font-size:12px;vertical-align:-5px">2</span></div>
           <div class="flex"><span class="av"></span><div class="grow"><b class="sm">kartqueen</b><div class="xs muted">Live 2 h ago · Kart Racing</div></div><div class="btn small">Follow</div></div>
           <div class="flex"><span class="av"></span><div class="grow"><b class="sm">pixelpilot</b><div class="xs muted">Live yesterday · Arena Shooter</div></div><div class="btn small">Follow</div></div>
           <div class="flex"><span class="av"></span><div class="grow"><b class="sm">blockhead</b><div class="xs muted">Live 2 days ago · Block Builder</div></div><div class="btn small alt">Following</div></div>
           <div class="card" style="padding:12px;margin-top:2px">
-            <div class="flex"><div class="grow"><b class="sm">Be the first one live</b><div class="xs muted">Your stream goes to the top of everyone's feed.</div></div><span class="m in">4</span></div>
+            <div class="flex"><div class="grow"><b class="sm">Be the first one live</b><div class="xs muted">Your stream goes to the top of everyone's feed.</div></div><span class="m in">3</span></div>
             <div class="btn danger" style="height:44px">Go live</div>
           </div>
         </div>
       </div>
       <ol class="notes">
         <li>Only if we have the data (from past <code>streams.started_at</code>); otherwise omit the line.</li>
-        <li><span class="q">Q3</span> Optional: a hand-set team schedule (a config row, not a feature). Dashed = only if we decide to.</li>
         <li>Streamers who streamed in the last 7 days, favorite games first. Follow pills are 44 pt tall.</li>
         <li>→ Go Live (<a href="#G1">G1</a>, or <a href="#G0">G0</a> if under 16 / <a href="#A1">A1</a> if signed out).</li>
         <li class="g">The screen refreshes itself (Realtime) when someone goes live, sliding the stream in with a "nova just went live" toast.</li>
@@ -1000,8 +994,7 @@ ol.notes a{font-weight:700}
             <div class="statbox"><b>31</b><span>peak viewers <span class="m in" style="width:20px;height:20px;line-height:20px;font-size:11px">1</span></span></div>
             <div class="statbox"><b>+4</b><span>new followers</span></div>
             <div class="statbox"><b>210</b><span>hearts</span></div>
-            <div class="statbox"><b>186</b><span>chat messages</span></div>
-            <div class="statbox"><b>57</b><span>people dropped by</span></div>
+            <div class="statbox" style="grid-column:span 2"><b>186</b><span>chat messages</span></div>
           </div>
           <div class="sec">New followers</div>
           <div class="flex"><span class="av s"></span><span class="av s" style="margin-left:-14px"></span><span class="av s" style="margin-left:-14px"></span><span class="sm">scroller, combo_king and 2 more</span></div>
@@ -1011,7 +1004,7 @@ ol.notes a{font-weight:700}
         </div>
       </div>
       <ol class="notes">
-        <li><span class="q">Q8</span> Peak viewers and "dropped by" (unique viewers) need us to record them; schema v1 only keeps the current <code>viewer_count</code>. Followers, hearts and messages can be counted from existing tables.</li>
+        <li>Peak viewers is a new column on <code>streams</code> (decision 023; schema v1 only keeps the current <code>viewer_count</code>). Unique viewers aren't recorded. Followers, hearts and messages are counted from existing tables.</li>
         <li>Done → own profile <a href="#P1">P1</a>, where this stream now shows under "Recent streams".</li>
         <li class="g">Voice from the plan: short and upbeat. Also reachable later from the profile's recent streams list.</li>
       </ol>
@@ -1212,7 +1205,7 @@ ol.notes a{font-weight:700}
       </div>
       <ol class="notes">
         <li>Save is enabled once something changed. Leaving with unsaved changes asks "Discard changes?".</li>
-        <li>Same picker as onboarding. At least 3? <span class="q">Q2</span></li>
+        <li>Same picker as onboarding, but at least 1 game here (decision 023) <span class="q">Q2</span></li>
         <li class="g">Photo: pick from library, crop square, upload to Supabase Storage. Upload progress shows on the avatar.</li>
         <li class="g">Birth date and email aren't here; they're in Settings → Account (birth date can't be changed by the user).</li>
       </ol>
@@ -1274,16 +1267,11 @@ ol.notes a{font-weight:700}
           <div class="sm muted">These apply to chat on your streams. <span class="m in" style="width:22px;height:22px;line-height:22px;font-size:12px">1</span></div>
           <div class="item"><div><b class="sm">Hide common slurs and insults</b><div class="xs muted">Our built-in list</div></div><span class="sw2 on" style="margin-left:auto"></span></div>
           <div class="item"><div><b class="sm">Hide messages with links</b></div><span class="sw2 on" style="margin-left:auto"></span></div>
-          <div class="item"><div><b class="sm">Only followers can chat</b><div class="xs muted">Followed you at least 10 min ago</div></div><span class="sw2" style="margin-left:auto"></span><span class="m in">2</span></div>
-          <div class="sec">My blocked words</div>
-          <div class="flex"><div class="field grow">Add a word or phrase</div><div class="btn" style="width:64px">Add</div></div>
-          <div class="chips"><span class="chip nodot">ez ✕</span><span class="chip nodot">noob ✕</span><span class="chip nodot">spoilers ✕</span></div>
-          <div class="help" style="margin-top:0">Matches whole words, any capitalization. Up to 50 words. <span class="m in" style="width:22px;height:22px;line-height:22px;font-size:12px">3</span></div>
+          <div class="help" style="margin-top:0">Filtered messages aren't shown to anyone. <span class="m in" style="width:22px;height:22px;line-height:22px;font-size:12px">2</span></div>
         </div>
       </div>
       <ol class="notes">
-        <li><span class="q">Q6</span> Schema v1 has no table for filters; this needs a migration. Filters should run server-side so a modified client can't bypass them.</li>
-        <li>Followers-only chat is drawn as a proposal; drop it if the MVP is words + links only.</li>
+        <li>MVP filters are the built-in list and links only (decision 023); your own blocked words and followers-only chat are v2. The two switches need a small migration (P3-DATA-02), and filters run server-side so a modified client can't bypass them.</li>
         <li>A filtered message isn't shown to anyone; the sender sees "Not sent" (see <a href="#W2">W2</a>).</li>
         <li class="g">Also reachable from the live dashboard (<a href="#G3">G3</a>) → ⋯ → Chat filters.</li>
       </ol>
@@ -1344,7 +1332,7 @@ ol.notes a{font-weight:700}
         </div>
       </div>
       <ol class="notes">
-        <li>Title names the target: "Report stream", "Report @nova", "Report message". <span class="q">Q10</span> Reason list to agree; the schema stores free text, so the app writes the category plus any details.</li>
+        <li>Title names the target: "Report stream", "Report @nova", "Report message". <span class="q">Q10</span> Reason list agreed as drawn (decision 023); the schema stores free text, so the app writes the category plus any details.</li>
         <li>Disabled until a reason is picked → <a href="#R2">R2</a>.</li>
         <li class="g">Self-harm shows a short "If someone is in danger, contact local emergency services" line with a help link before Next.</li>
       </ol>
@@ -1363,13 +1351,13 @@ ol.notes a{font-weight:700}
           <div class="lab">Anything else we should know? (optional)</div>
           <div class="field" style="min-height:120px;align-items:flex-start;padding-top:12px">Add details</div>
           <div class="help" style="text-align:right">0 / 450</div>
-          <div class="item" style="border:0"><span class="check on"></span><div><b class="sm">Also block troll_42</b><div class="xs muted">They won't be able to chat in your streams or see you in chat.</div></div><span class="m in">1</span></div>
+          <div class="item" style="border:0"><span class="check"></span><div><b class="sm">Also block troll_42</b><div class="xs muted">They won't be able to chat in your streams or see you in chat.</div></div><span class="m in">1</span></div>
           <div class="grow"></div>
           <div class="btn danger">Submit report <span class="m in">2</span></div>
         </div>
       </div>
       <ol class="notes">
-        <li>Ticked by default for user and message reports; unticked for stream reports. <span class="q">Q10</span></li>
+        <li>Unticked by default for every report (decision 023); ticking it blocks as you submit.</li>
         <li>Sends the report; offline or error → "Couldn't send. Try again." and the text is kept.</li>
         <li class="g">450 here + category label stays within the schema's 500-character <code>reason</code>.</li>
       </ol>
@@ -1385,13 +1373,13 @@ ol.notes a{font-weight:700}
         <div class="sheet center" style="top:300px;gap:12px;padding:10px 24px 40px;justify-content:flex-start">
           <div style="width:64px;height:64px;border-radius:50%;background:rgba(46,242,195,.15);color:var(--mint);font:800 30px/64px var(--ui);text-align:center">✓</div>
           <div class="h2">Thanks for telling us</div>
-          <div class="sm muted">We'll review it. troll_42 won't know who reported them. You've also blocked them.</div>
+          <div class="sm muted">We'll review it. troll_42 won't know who reported them. </div>
           <div class="btn" style="width:100%;margin-top:8px">Done <span class="m in">1</span></div>
         </div>
       </div>
       <ol class="notes">
         <li>Returns to where the report started. If the streamer was blocked, the feed moves to the next stream.</li>
-        <li class="g"><span class="q">Q11</span> Who reviews reports during the class, and where? The MVP has no admin screen; the Supabase dashboard is the likely answer.</li>
+        <li class="g"><span class="q">Q11</span> Reece and Sudip review reports in the Supabase dashboard within 24 hours during the class; the MVP has no admin screen (decision 023).</li>
       </ol>
     </div>
 
@@ -1400,25 +1388,8 @@ ol.notes a{font-weight:700}
 
 <!-- ================================================================== SQUADS -->
 <section id="squads">
-  <h2>Squads · v2 placeholder</h2>
-  <p class="lede">The tab exists so the five-tab layout matches the plan, but Squads (friends online, parties, Play with me) is v2.</p>
-  <div class="row">
-    <div class="frame" id="S1">
-      <div class="fh"><span class="id">S1</span>Squads placeholder<span class="route">/(tabs)/squads</span></div>
-      <div class="phone" data-tab="squads">
-        <div class="scr center" style="gap:14px;padding:0 36px">
-          <div style="width:96px;height:96px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:40px;color:var(--muted)">⚇</div>
-          <div class="h2">Squads are coming</div>
-          <div class="muted">Find people to play with, join a streamer's party, and chat with your squad. Coming after the MVP.</div>
-          <div class="btn alt" style="width:100%;margin-top:6px">Find streams to watch <span class="m in">1</span></div>
-        </div>
-      </div>
-      <ol class="notes">
-        <li>→ Live tab. No sign-up for a waitlist in the MVP.</li>
-        <li class="g"><span class="q">Q12</span> Or hide the tab until v2 and use four tabs; keeping it shows the vision in the demo.</li>
-      </ol>
-    </div>
-  </div>
+  <h2>Squads · v2, hidden in the MVP</h2>
+  <p class="lede">Squads (friends online, parties, Play with me) is v2. The MVP has four tabs (Live, Discover, Go Live, Profile) and no Squads placeholder (decision 023).</p>
 </section>
 
 <!-- ================================================================== WEB -->
@@ -1461,7 +1432,7 @@ ol.notes a{font-weight:700}
       </div>
     </div>
     <ol class="notes">
-      <li>Sidebar: logo, the five tabs (Go Live in live-red), then "Followed · live" with viewer counts. 768–1023 pt: icon-only sidebar (<a href="#X5">X5</a>).</li>
+      <li>Sidebar: logo, the four tabs (Go Live in live-red), then "Followed · live" with viewer counts. 768–1023 pt: icon-only sidebar (<a href="#X5">X5</a>).</li>
       <li>Next / previous: ▲ ▼ buttons, the ↑ ↓ keys, or a scroll-wheel / trackpad flick (one stream per gesture). Video starts muted (browser autoplay rules) with "Click for sound"; M toggles mute.</li>
       <li>The phone's right rail becomes a row under the video. Double-click the video = heart. All controls reachable by Tab with a visible focus ring.</li>
       <li>Chat is always open, docked at 340 pt; ⇥ collapses it to give the video more room. C focuses the chat input. Long-press becomes right-click / hover ⋯ on a message.</li>
@@ -1567,7 +1538,7 @@ ol.notes a{font-weight:700}
     </div>
     <ol class="notes">
       <li>Same content as <a href="#G3">G3</a>. End stream → the same confirm (<a href="#G4">G4</a>) and summary (<a href="#G5">G5</a>) as centered cards.</li>
-      <li>Chat docked right, like viewers see it. Streamers can pop it out into its own window to place next to OBS <span class="q">Q14</span>.</li>
+      <li>Chat docked right, like viewers see it. Pop-out chat (its own window next to OBS) is v2 <span class="q">Q14</span>.</li>
       <li class="g">The tab title shows "● LIVE · GameTime" so the streamer can find it among OBS windows.</li>
     </ol>
   </div>
@@ -1608,32 +1579,32 @@ ol.notes a{font-weight:700}
     <li class="g"><b>Contrast.</b> Text over video always sits on the bottom scrim or a 45–60% dark chip so it meets WCAG AA on any stream. Muted text <code>#A1A1B5</code> on <code>#0B0B12</code> passes AA; don't use it on <code>surface</code> at sizes under 12 pt.</li>
     <li class="g"><b>Haptics</b>: one tick on swipe snap, follow and heart; never repeated. Respect the system haptics setting.</li>
     <li class="g"><b>Keyboard (web)</b>: ↑/↓ next and previous, M mute, C focus chat, Esc closes sheets. Visible focus ring in primary violet.</li>
-    <li class="g"><b>Captions</b> are v2 (auto-captions); the slot exists in the ⋯ menu.</li>
+    <li class="g"><b>Captions</b> are v2 (auto-captions) and not shown in the MVP (decision 023).</li>
     <li class="g"><b>Text size</b>: layouts must survive the largest Dynamic Type / font scale; stream titles truncate, chat wraps.</li>
   </ol>
 </section>
 
 <!-- ================================================================== QUESTIONS -->
 <section id="questions">
-  <h2>Open product questions</h2>
-  <p class="lede">Raised while drawing these. Each needs an answer (or "go with the drawn default") at the design review; decisions go in <code>docs/decisions/</code>.</p>
+  <h2>Product questions (answered)</h2>
+  <p class="lede">Raised while drawing these. Answered by Reece on Dec 3, 2026 in <a href="../decisions/023-wireframe-review-answers.md">decision 023</a>, except 1 (decision 011) and 16 (decision 004). Two follow-ups to question 1 are still open.</p>
   <ol class="notes" style="max-width:980px;font-size:14px" id="qlist">
-    <li><b>Landscape streams in a vertical feed.</b> <b>Answered by decision 011 (Nov 16, 2026):</b> the feed stays vertical and the fit-to-width drawing stands. Joining a landscape stream (a "Full screen" button, or turning the device sideways) rotates it to landscape full screen on phones and tablets; auto-rotate is on by default. Still to draw: the "Full screen" button, the joined landscape view and the Go Live orientation picker. Follow-ups: can you swipe between streams in the joined view? Does turning the device sideways join?</li>
-    <li><b>Onboarding: skip, and how many games?</b> Drawn: 3 minimum, no skip. Should Edit profile also enforce 3?</li>
-    <li><b>Cold start.</b> Drawn: "Usually live" streamers + Go Live CTA, an end card instead of looping, and an optional hand-set team schedule card. Do we want the schedule card (needs a small config table)? Loop or end card?</li>
-    <li><b>Under-13 retries.</b> Remember a failed age check on the device?</li>
-    <li><b>Go Live on phones.</b> Streaming needs OBS on a computer. Drawn: phones can set up, see the key and run the dashboard, with a banner pointing to the web. Or should phones only show "Go to your computer" plus the dashboard?</li>
-    <li><b>Chat filters scope.</b> Drawn: built-in list + hide links + your own words, and a "followers only" proposal. Needs a migration (no table in schema v1) and server-side enforcement. What does the sender see?</li>
-    <li><b>Preview before going public?</b> Drawn: the stream goes public the moment OBS connects (webhook → <code>live</code>). A "preview, then press Go live" step would need the app to set <code>live</code>, which clients can't do today.</li>
-    <li><b>Summary stats.</b> Peak viewers and unique viewers aren't stored in schema v1. Add them, or drop them from the summary?</li>
-    <li><b>Profile content.</b> Clips are v2 and the MVP doesn't record video. Drawn: "Recent streams" (title, game, date, length). OK?</li>
-    <li><b>Report reasons and auto-block.</b> Agree the reason list. Should "Also block" be ticked by default?</li>
-    <li><b>Who reviews reports</b> during the class, and where (Supabase dashboard)?</li>
-    <li><b>v2 placeholders.</b> Keep a disabled Captions item and the Squads tab, or hide v2 features entirely?</li>
-    <li><b>Share links.</b> Drawn: web URLs <code>/s/[streamId]</code> and <code>/u/[username]</code>, opening without onboarding. Needs routes and app links.</li>
-    <li><b>Pop-out chat</b> for streamers on desktop: MVP or later?</li>
-    <li><b>Tablet portrait.</b> The plan says chat docks right on tablet; drawn: chat under the video in portrait, right-docked in landscape. OK?</li>
-    <li><b>Anonymous viewing (D4, decision 004).</b> These frames assume signed-out viewers can watch but must sign up to chat, follow, heart or report, and that onboarding picks survive sign-up. D4 decides how.</li>
+    <li><b>Landscape streams in a vertical feed.</b> <b>Answered by decision 011 (Nov 16, 2026):</b> the feed stays vertical and the fit-to-width drawing stands. Joining a landscape stream (a "Full screen" button, or turning the device sideways) rotates it to landscape full screen on phones and tablets; auto-rotate is on by default. Still to draw: the "Full screen" button, the joined landscape view and the Go Live orientation picker. Still open: can you swipe between streams in the joined view? Does turning the device sideways join?</li>
+    <li><b>Onboarding: skip, and how many games?</b> <b>Answered:</b> 3 minimum, no skip. Edit profile needs at least 1.</li>
+    <li><b>Cold start.</b> <b>Answered:</b> "Usually live" streamers, the Go Live call to action and an end card instead of looping. No team schedule card.</li>
+    <li><b>Under-13 retries.</b> <b>Answered:</b> yes, the device remembers a failed age check.</li>
+    <li><b>Go Live on phones.</b> <b>Answered:</b> as drawn: phones can set up, see the key and run the dashboard, with a banner pointing to OBS on a computer.</li>
+    <li><b>Chat filters scope.</b> <b>Answered:</b> the built-in list and "hide links" only, enforced server-side; the sender sees "Not sent". Your own blocked words and followers-only chat are v2.</li>
+    <li><b>Preview before going public?</b> <b>Answered:</b> no. The stream goes public the moment OBS connects (webhook → <code>live</code>).</li>
+    <li><b>Summary stats.</b> <b>Answered:</b> record peak viewers (a new column); drop unique viewers.</li>
+    <li><b>Profile content.</b> <b>Answered:</b> "Recent streams" (title, game, date, length), as drawn.</li>
+    <li><b>Report reasons and auto-block.</b> <b>Answered:</b> the reason list as drawn; "Also block" is unticked by default.</li>
+    <li><b>Who reviews reports?</b> <b>Answered:</b> Reece and Sudip, in the Supabase dashboard, within 24 hours during the class.</li>
+    <li><b>v2 placeholders.</b> <b>Answered:</b> hide them. No Squads tab (four tabs) and no disabled Captions item.</li>
+    <li><b>Share links.</b> <b>Answered:</b> web URLs <code>/s/[streamId]</code> and <code>/u/[username]</code> in the MVP, opening without onboarding; native app links later (Phase 4).</li>
+    <li><b>Pop-out chat for streamers on desktop.</b> <b>Answered:</b> later (v2).</li>
+    <li><b>Tablet portrait.</b> <b>Answered:</b> as drawn: chat under the video in portrait, right-docked in landscape.</li>
+    <li><b>Anonymous viewing (D4).</b> <b>Answered by decision 004 (Nov 30, 2026):</b> signed-out viewers watch without an account and must sign up to chat, follow, heart or report; their favorite games stay on the device and are copied to the profile at sign-up.</li>
   </ol>
 </section>
 
@@ -1644,7 +1615,7 @@ ol.notes a{font-weight:700}
 // so the frames above only describe their own content.
 (function () {
   if (/[?&]real\b/.test(location.search)) document.documentElement.classList.add('real');
-  var TABS = [['live', '▶', 'Live'], ['discover', '<b class="srch"></b>', 'Discover'], ['golive', '+', 'Go Live'], ['squads', '⚇', 'Squads'], ['profile', '◯', 'Profile']];
+  var TABS = [['live', '▶', 'Live'], ['discover', '<b class="srch"></b>', 'Discover'], ['golive', '+', 'Go Live'], ['profile', '◯', 'Profile']];
   document.querySelectorAll('.phone').forEach(function (p) {
     p.insertAdjacentHTML('afterbegin', '<div class="sb"><span>9:41</span><span class="sbi">▂▄▆ ◠ ▭</span></div>');
     var t = p.getAttribute('data-tab');
