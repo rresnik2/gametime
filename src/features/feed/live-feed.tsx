@@ -8,6 +8,7 @@ import {
   Platform,
   Pressable,
   RefreshControl,
+  ScrollView,
   StyleSheet,
   View,
   type LayoutChangeEvent,
@@ -45,8 +46,8 @@ export function LiveFeed() {
   const reducedMotion = useReducedMotion();
   const playbackAllowed = usePlaybackAllowed();
   const [mode, setMode] = useState<FeedMode>('for_you');
-  const feed = useFeed(mode);
-  const { items, pruneEnded, setFollowed, showStream } = feed;
+  const feed = useFeed(mode, playbackAllowed);
+  const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
   // `/?stream=<id>` (a profile's LIVE badge or "Watch live") opens the feed at that stream.
   const { stream: streamParam } = useLocalSearchParams<{ stream?: string }>();
   // The streamer whose mini-profile (W4) is open over the feed.
@@ -127,6 +128,12 @@ export function LiveFeed() {
   const closeSheet = useCallback(() => setSheetFor(null), []);
   const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);
 
+  // The list as last rendered, for work that runs after a delay (settle).
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (settleTimer.current) clearTimeout(settleTimer.current);
@@ -138,6 +145,8 @@ export function LiveFeed() {
    */
   const settle = useCallback(
     (onScreenId: string | undefined) => {
+      // Read the list now, not as it was when scrolling stopped: Realtime may have changed it.
+      const items = itemsRef.current;
       const index = items.findIndex((i) => i.stream_id === onScreenId);
       if (index === -1 || !items.some((i) => i.ended && i.stream_id !== onScreenId)) return;
       const removedBefore = items.slice(0, index).filter((i) => i.ended).length;
@@ -148,7 +157,7 @@ export function LiveFeed() {
         );
       }
     },
-    [items, height, pruneEnded],
+    [height, pruneEnded],
   );
 
   function onLayout(e: LayoutChangeEvent) {
@@ -169,11 +178,24 @@ export function LiveFeed() {
     if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
   }
 
+  /**
+   * Reloads the first page and starts again at its top. The card that was playing may not be in
+   * the new list, so the list goes back to card 0 rather than leaving the viewer on an index
+   * whose card can't play while card 0 plays out of sight.
+   */
+  const { refresh: refreshFeed } = feed;
+  const refresh = useCallback(async () => {
+    if (!(await refreshFeed())) return;
+    setActiveId(undefined);
+    setOnEndCard(false);
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [refreshFeed, setActiveId]);
+
   const advance = useCallback(() => {
     const next = items[activeIndex + 1];
     if (next) listRef.current?.scrollToIndex({ index: activeIndex + 1, animated: !reducedMotion });
-    else feed.refresh();
-  }, [items, activeIndex, reducedMotion, feed]);
+    else refresh();
+  }, [items, activeIndex, reducedMotion, refresh]);
 
   const follow = useCallback(
     (item: FeedItem) => {
@@ -212,14 +234,6 @@ export function LiveFeed() {
     [reducedMotion],
   );
 
-  const markEnded = useCallback(
-    (streamId: string) => {
-      // The player saw the end of the stream before Realtime said so.
-      feed.markEnded(streamId);
-    },
-    [feed],
-  );
-
   return (
     <View style={styles.root} onLayout={onLayout}>
       {feed.status === 'loading' || height === 0 ? (
@@ -239,7 +253,11 @@ export function LiveFeed() {
             <Button label="Watch For You" onPress={() => setMode('for_you')} />
           </Message>
         ) : (
-          <NobodyLive rows={usuallyLive.rows} onFollow={followUsuallyLive} topInset={insets.top + minTouchTarget + spacing.lg} />
+          <ScrollView
+            contentContainerStyle={styles.grow}
+            refreshControl={<RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />}>
+            <NobodyLive rows={usuallyLive.rows} onFollow={followUsuallyLive} topInset={insets.top + minTouchTarget + spacing.lg} />
+          </ScrollView>
         )
       ) : (
         <FlatList
@@ -259,6 +277,7 @@ export function LiveFeed() {
               reducedMotion={reducedMotion}
               onFollow={follow}
               onOpenProfile={openProfile}
+              // The player saw the end of the stream before Realtime said so.
               onEnded={markEnded}
               onAdvance={advance}
             />
@@ -291,7 +310,7 @@ export function LiveFeed() {
           maxToRenderPerBatch={2}
           removeClippedSubviews={Platform.OS === 'android'}
           refreshControl={
-            <RefreshControl refreshing={feed.refreshing} onRefresh={feed.refresh} tintColor={colors.text} />
+            <RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />
           }
         />
       )}
@@ -371,6 +390,7 @@ function Message({ title, body, children }: { title: string; body: string; child
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
+  grow: { flexGrow: 1 },
   header: {
     position: 'absolute',
     top: 0,
