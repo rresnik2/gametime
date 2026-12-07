@@ -18,6 +18,7 @@ import {
   pickedBirthDateError,
   usernameError,
 } from '@/features/auth/validation';
+import { migrateToProfile, setPendingMigration } from '@/features/favorites/store';
 import { LegalLinks } from '@/features/legal/legal-links';
 import { getSupabase } from '@/lib/supabase';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
@@ -125,9 +126,13 @@ export default function SignUpScreen() {
       }
       // With email confirmation on (the hosted project), there's no session until the link is opened.
       if (!data.session) {
+        // Decision 004: the picks go to this account at its first sign-in on this device.
+        if (data.user) await setPendingMigration(data.user.id).catch(() => undefined);
         setConfirmEmailSent(true);
         return;
       }
+      // Decision 004: this device's picks become the new account's favorites.
+      migrateToProfile(data.session.user.id).catch((e) => console.warn('Copying favorite games failed', e));
       leaveAuth();
     } catch (error) {
       setProblem(signUpProblem(error));
