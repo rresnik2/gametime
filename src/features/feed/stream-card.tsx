@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
@@ -144,16 +144,25 @@ function EndedOverlay({
 }) {
   const [secondsLeft, setSecondsLeft] = useState(ENDED_ADVANCE_SECONDS);
   const autoAdvance = active && !reducedMotion;
+  // The latest onAdvance, so a new callback (every viewer-count update re-renders the feed)
+  // neither restarts the 1 s tick nor calls it again.
+  const onAdvanceRef = useRef(onAdvance);
+  useEffect(() => {
+    onAdvanceRef.current = onAdvance;
+  }, [onAdvance]);
+  // Moves on once per countdown, even if the next stream fails to load.
+  const advanced = useRef(false);
 
   useEffect(() => {
-    if (!autoAdvance) return;
+    if (!autoAdvance || advanced.current) return;
     if (secondsLeft <= 0) {
-      onAdvance();
+      advanced.current = true;
+      onAdvanceRef.current();
       return;
     }
     const timer = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
     return () => clearTimeout(timer);
-  }, [autoAdvance, secondsLeft, onAdvance]);
+  }, [autoAdvance, secondsLeft]);
 
   return (
     <View style={styles.ended} accessibilityLiveRegion="polite">

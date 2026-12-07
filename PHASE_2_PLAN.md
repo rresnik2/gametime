@@ -69,8 +69,11 @@ Update this list in the same PR as the work.
   ("Stream ended", follow, next in 5 s, none with reduced motion) and updates viewer counts; haptic
   tick per card on native (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold
   start per C0–C2 and decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M
-  live" counter and an end card with 1–2 live. Sudip's Dec 7 review fixes are in (see the PR).
-  Still open in #25: time-to-first-frame and 30-swipe memory measurements
+  live" counter and an end card with 1–2 live; pull to refresh, also on "Nobody's live". Sudip's
+  Dec 6, 2026 review fixes are in: an ended last card moves on once (no refresh loop), and a
+  refresh goes back to the top card. Still open in #25: time-to-first-frame and 30-swipe memory
+  measurements. Known gap: streams that go live after the list loads appear only on refresh
+  (Realtime handles UPDATEs of streams already listed)
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

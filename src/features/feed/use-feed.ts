@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
@@ -13,8 +13,10 @@ export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
  * The Live tab's list (P2-APP-04): pages of `get_feed` for the mode, kept up to date by Realtime
  * (`streams` is in the publication): viewer counts change and ended streams are marked
  * (P2-VID-03). Signed-out viewers send their device's favorite games (decision 004).
+ * `live` is false while the Live tab is out of view; the Realtime channel is closed then.
+ * The returned object and its functions keep their identity between renders.
  */
-export function useFeed(mode: FeedMode) {
+export function useFeed(mode: FeedMode, live = true) {
   const { session, loading: authLoading } = useAuth();
   const signedIn = !!session;
   const [items, setItems] = useState<FeedItem[]>([]);
@@ -25,27 +27,31 @@ export function useFeed(mode: FeedMode) {
   const generation = useRef(0);
 
   const load = useCallback(
-    async (kind: 'initial' | 'refresh') => {
-      if (authLoading) return;
+    /** Resolves true when the list was replaced with a fresh first page. */
+    async (kind: 'initial' | 'refresh'): Promise<boolean> => {
+      if (authLoading) return false;
       const gen = ++generation.current;
       if (mode === 'following' && !signedIn) {
         setItems([]);
         setStatus('signed-out');
-        return;
+        setRefreshing(false);
+        return false;
       }
       if (kind === 'initial') setStatus('loading');
       else setRefreshing(true);
       try {
         const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
         const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
-        if (gen !== generation.current) return;
+        if (gen !== generation.current) return false;
         setItems(page);
         setHasMore(page.length === FEED_PAGE_SIZE);
         setStatus('ready');
+        return true;
       } catch (error) {
-        if (gen !== generation.current) return;
+        if (gen !== generation.current) return false;
         console.warn('Loading the feed failed', error);
         if (kind === 'initial') setStatus('error');
+        return false;
       } finally {
         if (gen === generation.current) setRefreshing(false);
       }
@@ -78,7 +84,7 @@ export function useFeed(mode: FeedMode) {
   }, [load]);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured || !live) return;
     const supabase = getSupabase();
     const channel = supabase
       .channel(`feed-streams-${mode}`)
@@ -90,7 +96,7 @@ export function useFeed(mode: FeedMode) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [mode]);
+  }, [mode, live]);
 
   /** Removes ended streams that are no longer on screen. */
   const pruneEnded = useCallback((onScreenId: string | undefined) => {
@@ -106,5 +112,11 @@ export function useFeed(mode: FeedMode) {
     setItems((current) => applyStreamUpdate(current, { id: streamId, status: 'ended' }));
   }, []);
 
-  return { items, status, markEnded, refreshing, refresh: () => load('refresh'), retry: () => load('initial'), loadMore, pruneEnded, setFollowed };
+  const refresh = useCallback(() => load('refresh'), [load]);
+  const retry = useCallback(() => load('initial'), [load]);
+
+  return useMemo(
+    () => ({ items, status, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed }),
+    [items, status, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed],
+  );
 }
