@@ -75,6 +75,15 @@ Update this list in the same PR as the work.
   decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M live" counter and an
   end card with 1–2 live. Still open in #25: time-to-first-frame and 30-swipe memory measurements
 
+- [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
+  iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
+  (wireframe G0): signed out → sign-up prompt, no birth date → "Add your birth date" (saved once, never
+  editable), 13–15 → "Streaming is for 16+". A failed under-13 check, at sign-up or
+  on Go Live, is remembered on the device until that date turns 13 (decision 023, question 4); it
+  stores only that day (`gametime.failedAgeCheck`), not the birth date. Ages are counted on the UTC
+  date, like the database's `current_date`. Adds `@react-native-community/datetimepicker`, a native
+  module: it goes into the #37 development build
+
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
   `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
@@ -131,5 +140,5 @@ keyboard duo stays.
   gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
-- **New native modules** (`expo-video`, `expo-haptics`) need a new development build; EAS build credits are
+- **New native modules** (`expo-video`, `expo-haptics`, `@react-native-community/datetimepicker`) need a new development build; EAS build credits are
   limited, so batch native changes into one build (#37).
