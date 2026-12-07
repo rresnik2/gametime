@@ -79,7 +79,12 @@ export function StreamCard({
         <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
       </View>
 
-      <View pointerEvents="box-none" style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+      {/* Under the "Stream ended" overlay these are covered, so screen readers skip them too
+          (the overlay has its own Follow button). */}
+      <View
+        pointerEvents="box-none"
+        aria-hidden={!!item.ended}
+        style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
         <View style={styles.meta}>
           <View style={styles.streamer}>
             <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
