@@ -65,6 +65,20 @@ export async function fetchFeedRow(streamId: string, viewerId: string | undefine
   };
 }
 
+type FollowListener = (followeeId: string, followed: boolean) => void;
+const followListeners = new Set<FollowListener>();
+
+/**
+ * Calls `listener` after any follow or unfollow is saved, wherever it was made (a feed card, the
+ * mini-profile, a profile page), so every list on screen shows the same state. Returns the unsubscribe.
+ */
+export function onFollowSaved(listener: FollowListener): () => void {
+  followListeners.add(listener);
+  return () => {
+    followListeners.delete(listener);
+  };
+}
+
 export async function setFollowing(followerId: string, followeeId: string, follow: boolean): Promise<void> {
   const follows = getSupabase().from('follows');
   const { error } = follow
@@ -72,4 +86,5 @@ export async function setFollowing(followerId: string, followeeId: string, follo
     : await follows.delete().eq('follower_id', followerId).eq('followee_id', followeeId);
   // 23505: already following (a double tap), which is the state we wanted.
   if (error && error.code !== '23505') throw error;
+  for (const listener of followListeners) listener(followeeId, follow);
 }

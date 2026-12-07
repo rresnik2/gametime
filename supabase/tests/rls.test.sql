@@ -1,7 +1,7 @@
 -- Row-level security and age-gate tests. Run with `npm run db:test` (needs the local stack).
 -- Uses the users and streams from supabase/seed.sql.
 begin;
-select plan(16);
+select plan(20);
 
 -- Seed user ids
 --   pixelpilot  ...b001 (adult, has a live stream)
@@ -96,6 +96,21 @@ select throws_ok(
      from public.streams where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live' $$,
   '42501', null, 'blocked users cannot chat in the blocker''s stream'
 );
+
+-- has_blocked_me (P2-APP-06): answers only "has this person blocked me?"
+select ok(public.has_blocked_me('00000000-0000-4000-b000-000000000001'), 'squadseeker learns pixelpilot blocked them');
+select ok(not public.has_blocked_me('00000000-0000-4000-b000-000000000006'), 'scroller has not blocked squadseeker');
+
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+select ok(not public.has_blocked_me('00000000-0000-4000-b000-000000000007'), 'the blocker is not blocked back');
+
+set local role anon;
+set local request.jwt.claims = '{"role": "anon"}';
+select throws_ok(
+  $$ select public.has_blocked_me('00000000-0000-4000-b000-000000000001') $$,
+  '42501', null, 'anon cannot ask about blocks'
+);
+set local role authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Sign-up age gate (runs as the database owner, like the auth service)

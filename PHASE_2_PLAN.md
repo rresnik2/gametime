@@ -84,7 +84,14 @@ Update this list in the same PR as the work.
   profile isn't available" or "You blocked @x". Not in it: peak viewers (no column until #23),
   edit profile (#15), report and block buttons (Phase 3). Tested on the iOS Simulator and the
   Android emulator (Dec 4, 2026). It also fixes a #154 bug: after log in or log out the feed kept
-  the old list's active card, so the top card showed another stream's viewer count and didn't play
+  the old list's active card, so the top card showed another stream's viewer count and didn't play.
+  Sudip's Dec 6, 2026 review fixes: Log out and the terms show in every state of the Profile tab
+  (a failed load no longer hides them); only the latest profile request sets the screen, and a new
+  key never shows the previous person; the profile refreshes when you come back to it; a follow saved
+  anywhere updates the feed's cards and "Usually live"; a blocker's name isn't in the bar. Blocks
+  now come from the viewer's own `blocks` rows and `has_blocked_me(other)` (migration
+  `20261207000100`, answers only for the caller), because #159 removes `public.is_blocked_by()`.
+  Needs `db push --remote` after merge
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

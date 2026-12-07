@@ -4,7 +4,7 @@ import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
-import { fetchFeedPage, FEED_PAGE_SIZE } from './api';
+import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
 import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
 
 export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
@@ -119,6 +119,9 @@ export function useFeed(mode: FeedMode, live = true) {
   const showStream = useCallback((row: FeedRow) => {
     setItems((current) => (current.some((i) => i.stream_id === row.stream_id) ? current : [row, ...current]));
   }, []);
+
+  // A follow saved anywhere else (a profile page) shows on this feed's cards too.
+  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
 
   /** The player reached the end of the stream (an HLS end tag) before Realtime reported it. */
   const markEnded = useCallback((streamId: string) => {
