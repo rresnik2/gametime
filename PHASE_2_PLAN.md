@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 3, 2026)
+## Status (updated Dec 4, 2026)
 
 Update this list in the same PR as the work.
 
@@ -83,6 +83,16 @@ Update this list in the same PR as the work.
   stores only that day (`gametime.failedAgeCheck`), not the birth date. Ages are counted on the UTC
   date, like the database's `current_date`. Adds `@react-native-community/datetimepicker`, a native
   module: it goes into the #37 development build
+- [ ] **Profiles: P2-APP-06 (#14)**, draft PR that lands after the live feed (it builds on it);
+  #21's RPCs are in the feed-data PR. `src/features/profile/`: P1 own profile (Profile tab, with
+  log out and the legal links), P2 `/u/[username]` (Watch live, Follow, games, the last 10
+  streams), W4 mini-profile sheet from a feed card's avatar or name (swipe down or tap outside to
+  close; Follow stays in step with the card). Watch live and the LIVE badge go back to the feed
+  and jump to the stream, fetching it if it isn't loaded. Blocks: either direction shows "This
+  profile isn't available" or "You blocked @x". Not in it: peak viewers (no column until #23),
+  edit profile (#15), report and block buttons (Phase 3). Tested on the iOS Simulator and the
+  Android emulator (Dec 4, 2026). It also fixes a #154 bug: after log in or log out the feed kept
+  the old list's active card, so the top card showed another stream's viewer count and didn't play
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

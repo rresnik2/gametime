@@ -132,3 +132,13 @@ cross join (values
   ('00000000-0000-4000-b000-000000000002'::uuid, 'Diamond tonight for sure')
 ) as m (user_id, text)
 where s.user_id = '00000000-0000-4000-b000-000000000001' and s.status = 'live';
+
+-- Bios for the profile screens (P2-APP-06).
+update public.profiles as p set bio = b.bio
+from (values
+  ('00000000-0000-4000-b000-000000000001'::uuid, 'Ranked grind every night. Diamond or bust.'),
+  ('00000000-0000-4000-b000-000000000002'::uuid, 'Solo squads, no mercy. Be nice in chat.'),
+  ('00000000-0000-4000-b000-000000000003'::uuid, 'Chill races and bad jokes.'),
+  ('00000000-0000-4000-b000-000000000007'::uuid, 'Looking for a squad most evenings.')
+) as b (id, bio)
+where p.id = b.id;

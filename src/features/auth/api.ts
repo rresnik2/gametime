@@ -11,13 +11,3 @@ export async function isUsernameAvailable(username: string): Promise<boolean> {
   return data;
 }
 
-/** The signed-in user's username, from their public profile. */
-export async function fetchOwnUsername(userId: string): Promise<string | null> {
-  const { data, error } = await getSupabase()
-    .from('profiles')
-    .select('username')
-    .eq('id', userId)
-    .maybeSingle();
-  if (error) throw error;
-  return data?.username ?? null;
-}
