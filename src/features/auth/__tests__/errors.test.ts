@@ -8,9 +8,11 @@ describe('sign-up errors', () => {
   it('puts each known error under the right field', () => {
     expect(signUpProblem(apiError('User already registered', 422, 'user_already_exists')).field).toBe('email');
     expect(signUpProblem(new AuthWeakPasswordError('weak', 422, ['length'])).field).toBe('password');
+    // Not necessarily the username (the age check can fail too): sign-up re-checks it.
     expect(signUpProblem(apiError('Database error saving new user', 500, 'unexpected_failure'))).toEqual({
-      field: 'username',
-      message: 'That username was just taken. Try another.',
+      field: 'form',
+      message: "Couldn't create your account. Try again.",
+      profileRejected: true,
     });
   });
 

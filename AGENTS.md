@@ -99,7 +99,7 @@ the notes: open a small `docs/…` PR for them.
 | Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
 | Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
 | Database | Supabase project `ptswfeemhjkbmhgrjdqj` (us-west-1), GameTime org |
-| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in through IAM Identity Center's access portal; never the management account or root ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
+| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in at the access portal https://ssoins-7223101eef75d471.portal.us-east-1.app.aws with your AWS Builder ID (Identity Center lives in us-east-1), pick `gametime-streaming`, then switch the console to us-west-2; never the management account or root. The organization also holds an unrelated project's account: give GameTime people access to `gametime-streaming` only, by assigning them to that account in Identity Center (Multi-account permissions → AWS accounts), not by adding them to an existing `<account ID>-AdministratorAccess` group ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
 | App IDs | iOS bundle ID and Android package `com.rresnik2.gametime` |
 | Design tokens | `src/theme/tokens.ts` (from the product plan's Theming section): the app's palette, a work in progress and not strict. Games don't use it: each game has its own theme and palette |
 | Brand mark and logo | `assets/brand/mark.svg` (source of truth) and `logo.svg` (mark + wordmark, generated); previews in `docs/brand/` |
@@ -222,6 +222,17 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **AWS Identity Center showed no "AWS accounts" or "Permission sets" pages,** and the CLI said
+  "Permission Sets are not enabled for this IAM Identity Center instance": multi-account permissions
+  were off. They're turned on under Identity Center → Settings → Management (done Dec 4, 2026, from
+  the management account in us-east-1). The `<account ID>-AdministratorAccess` groups predate that
+  and aren't how GameTime access is given.
+- **"Explicit deny in a service control policy" in us-west-2:** the Root SCP
+  `AdvancedModeRegionRestrictionSecurityControlPolicy` (management account → Organizations →
+  Policies) allows us-west-2 in `RegionFloor`, but its `UsWest2Partitional` statement still denies
+  every us-west-2 action not in its `NotAction` list. `ivs:*`, `events:*` and `logs:*` were added
+  on Dec 6, 2026. For another denied service, add `"<service>:*"` to that list (Edit policy); it
+  applies to every member account.
 - **Testing video in the tools:** the Claude browser pane refuses `devstreaming-cdn.apple.com`
   (`fetch` fails, no request logged), so the Apple bipbop seed stream shows "Stream unavailable"
   there; check it on a simulator or in a normal browser. On Android, `adb shell uiautomator dump`

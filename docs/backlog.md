@@ -590,7 +590,7 @@ The action rail's share button.
 #### P3-APP-13 · Streamer chat filter settings
 - **Size:** S · **Owner:** Reece · **Depends on:** P3-DATA-02 · **Blocked on:** — · **Tags:** safety
 
-- [ ] Streamers edit their blocked-words list and toggle "block links", from settings and the live dashboard
+- [ ] Streamers toggle the built-in word list and "block links", from settings and the live dashboard (their own blocked words are v2, decision 023)
 - [ ] Changes apply to the next message without restarting the stream
 
 #### P3-APP-14 · Signed-out prompts and auth hand-off
@@ -639,8 +639,8 @@ Reuse the Raid sheet's pieces (P3-APP-15).
 Streamer-controlled chat filters are an MVP safety basic. Enforced in the database so no client
 can skip them.
 
-- [ ] `chat_filters` (streamer, blocked words, block links) owned by the streamer; RLS so only they read and edit theirs
-- [ ] A trigger on `chat_messages` insert rejects messages that match the stream owner's filters or a small base list, with a clear error
+- [ ] `chat_filters` (streamer, built-in list on/off, block links on/off) owned by the streamer; RLS so only they read and edit theirs. A streamer's own blocked words and followers-only chat are v2 (decision 023)
+- [ ] A trigger on `chat_messages` insert rejects messages that match the built-in list or contain a link, per the stream owner's switches, with a clear error
 - [ ] pgTAP tests for matching, case-insensitivity and the "block links" switch
 
 #### P3-DATA-03 · Search and Discover RPCs
@@ -1003,7 +1003,7 @@ Join queue on a stream, streamer picks players, invite link or lobby code (flow 
 Clip the last 30 seconds of a stream; clips become the cold-start fallback in the feed.
 
 #### V2-03 · Squads
-Friends list, friends online, party chat. The Squads tab is a placeholder today.
+Friends list, friends online, party chat. The MVP has no Squads tab (decision 023); the tab comes back with this.
 
 #### V2-04 · Push notifications
 "A streamer you follow is live" push notifications.
@@ -1035,3 +1035,10 @@ A captions toggle, then auto-captions.
 #### V2-15 · Account deletion and store release
 In-app account deletion (required by the App Store for apps with sign-up) and store listings.
 Needed before any public store release; not needed for the class demo.
+
+#### V2-16 · Streamer's own chat words and followers-only chat
+A streamer's own blocked-words list and a "followers only" chat switch, cut from the MVP's chat
+filters (decision 023).
+
+#### V2-17 · Pop-out chat for streamers
+Chat in its own window on desktop, to place next to OBS (decision 023).
