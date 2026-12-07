@@ -111,7 +111,7 @@ the notes: open a small `docs/…` PR for them.
 | Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
 | Profiles | `src/features/profile/`: `api.ts` (`fetchProfile` by username or id: counts, games, last 10 streams, follow and block state), `use-profile.ts` (optimistic follow), `full-profile.tsx` (P1 in the Profile tab, P2 at `/u/[username]`), `mini-profile-sheet.tsx` (W4, from a feed card). `watchLive()` opens the Live tab with `?stream=<id>`; the feed jumps to it or fetches it (`fetchFeedRow`) |
 | Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
-| App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures; `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
+| App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
 | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start); tests in `supabase/tests/feed.test.sql` |
 | Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's local storage |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
@@ -254,11 +254,15 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   there; check it on a simulator or in a normal browser. On Android, `adb shell uiautomator dump`
   never returns while a video plays (the screen is never idle); use `adb exec-out screencap -p`.
   A cold-booted emulator may show "System UI isn't responding": tap Wait (Dec 3, 2026).
-- **Component tests (Jest, Testing Library 14):** `render()`, `act()` and `userEvent` calls return
-  promises; await every one. An un-awaited `act()` doesn't fail its own test but breaks later
+- **Component tests (Jest, Testing Library 14):** `render()`, `act()`, `fireEvent()` and `userEvent`
+  calls return promises; await every one. An un-awaited `act()` doesn't fail its own test but breaks later
   ones in the file ("Unable to find" for text that's there). `jest.mock()` factories can't use
   imports: load helpers inside with `jest.requireActual('@/test/…')` (same module instance as the
   test's import), and never put a JSX stub in a factory; put it in `src/test/` instead.
+  Jest's fake timers stop the Live tab from re-rendering after a state update (Dec 6, 2026): test
+  timed behavior on the component alone (`stream-card.test.tsx`), and drive the Live tab with real
+  timers and its buttons. To scroll the feed, `fireEvent.scroll` the `RCTScrollView` with a full
+  `nativeEvent` (`contentOffset`, `contentSize`, `layoutMeasurement`).
 - **Routes can't have tests next to them:** every file under `src/app/` is a route, so a
   `__tests__` folder there becomes screens. Test a screen from its feature's `__tests__` by importing
   `@/app/…`.

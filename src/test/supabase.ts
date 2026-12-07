@@ -31,6 +31,9 @@ export type TableQuery = {
 type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
 type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
 type AuthListener = (event: string, session: Session | null) => void;
+type ChangeFilter = { event: string; schema?: string; table?: string };
+type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
+type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[] };
 
 const FILTERS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'match', 'not', 'or'];
 const MODIFIERS = ['order', 'limit', 'range', 'abortSignal'];
@@ -41,6 +44,7 @@ function createState() {
     tables: new Map<string, TableHandler>(),
     session: null as Session | null,
     listeners: new Set<AuthListener>(),
+    channels: [] as FakeChannel[],
     calls: {
       rpc: [] as { name: string; args: Record<string, unknown> | undefined }[],
       from: [] as TableQuery[],
@@ -113,9 +117,15 @@ function emit(event: string, session: Session | null) {
 function createClient() {
   const channel = (topic: string) => {
     state.calls.channels.push(topic);
+    const fake: FakeChannel = { topic, open: true, changes: [] };
+    state.channels.push(fake);
     const ch = {
       topic,
-      on: () => ch,
+      fake,
+      on: (type: string, filter: ChangeFilter, callback: ChangeListener['callback']) => {
+        if (type === 'postgres_changes') fake.changes.push({ filter, callback });
+        return ch;
+      },
       subscribe: () => ch,
       unsubscribe: async () => 'ok',
       send: async () => 'ok',
@@ -131,7 +141,10 @@ function createClient() {
     },
     from: (table: string) => queryBuilder(table),
     channel,
-    removeChannel: async () => 'ok',
+    removeChannel: async (ch: { fake?: FakeChannel }) => {
+      if (ch.fake) ch.fake.open = false;
+      return 'ok';
+    },
     auth: {
       getSession: jest.fn(async () => ({ data: { session: state.session }, error: null })),
       onAuthStateChange: jest.fn((listener: AuthListener) => {
@@ -182,6 +195,21 @@ export const fakeSupabase = {
   },
   signIn(session: Session) {
     emit('SIGNED_IN', session);
+  },
+  /** Topics of the Realtime channels that are open now (created and not removed). */
+  get openChannels() {
+    return state.channels.filter((c) => c.open).map((c) => c.topic);
+  },
+  /** Delivers a Postgres change to every open channel listening for it, as Realtime would. */
+  realtime(table: string, event: 'INSERT' | 'UPDATE' | 'DELETE', row: Record<string, unknown>) {
+    for (const ch of state.channels) {
+      if (!ch.open) continue;
+      for (const { filter, callback } of ch.changes) {
+        if ((filter.table ?? table) !== table) continue;
+        if (filter.event !== '*' && filter.event !== event) continue;
+        callback({ eventType: event, new: row });
+      }
+    }
   },
   reset() {
     state = createState();

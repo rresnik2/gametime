@@ -75,14 +75,6 @@ Update this list in the same PR as the work.
   measurements. Known gap: streams that go live after the list loads appear only on refresh
   (Realtime handles UPDATEs of streams already listed)
 
-- [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
-  iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
-  (wireframe G0): signed out → sign-up prompt, no birth date → "Add your birth date" (saved once, never
-  editable), 13–15 → "Streaming is for 16+". A failed under-13 check, at sign-up or
-  on Go Live, is remembered on the device until that date turns 13 (decision 023, question 4); it
-  stores only that day (`gametime.failedAgeCheck`), not the birth date. Ages are counted on the UTC
-  date, like the database's `current_date`. Adds `@react-native-community/datetimepicker`, a native
-  module: it goes into the #37 development build
 - [ ] **Profiles: P2-APP-06 (#14)**, draft PR that lands after the live feed (it builds on it);
   #21's RPCs are in the feed-data PR. `src/features/profile/`: P1 own profile (Profile tab, with
   log out and the legal links), P2 `/u/[username]` (Watch live, Follow, games, the last 10
@@ -95,13 +87,16 @@ Update this list in the same PR as the work.
   the old list's active card, so the top card showed another stream's viewer count and didn't play
 - [ ] **P2-OPS-03 app tests (#38)**, draft PR that lands last (it tests the age gate, live feed and
   profiles PRs, so it's stacked on #156 with #152 merged in). Helpers in `src/test/`: a fake Supabase
-  client (`supabase.ts`: answer `rpc()` and `from()` calls per test, read what the app sent), an
+  client (`supabase.ts`: answer `rpc()` and `from()` calls per test, read what the app sent, send
+  Realtime changes), an
   `expo-router` stand-in, `renderWithApp()` (real `AuthProvider`), row fixtures and a birth-date
   field without the native wheel; `src/test/setup.ts` resets them and mocks AsyncStorage before
   every test. Component tests for sign-up validation, the 13+ screen and the Go Live gate, the feed
   card (player, follow, stream ended) and the empty states (C0, C2, error, Following signed out and
-  empty). They run in CI's existing "App" job (`npm test`). They caught a #154 bug, fixed there
-  (Dec 6, 2026): on an ended card the covered Follow button was still reachable by screen readers
+  empty, a stream ending on the last card). They run in CI's existing "App" job (`npm test`), with
+  a 15 s per-test timeout. They caught a #154 bug, fixed there (Dec 6, 2026): on an ended card the
+  covered Follow button was still reachable by screen readers. They also check #154's review fixes:
+  the countdown moves on once while the feed re-renders, and a reload starts at the top card
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has

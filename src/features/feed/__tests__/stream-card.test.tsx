@@ -127,6 +127,38 @@ describe('feed card (W1, P2-APP-04)', () => {
       expect(props.onAdvance).toHaveBeenCalledTimes(1);
     });
 
+    // The feed re-renders on every Realtime update and hands down a new onAdvance each time.
+    it('keeps counting, and moves on only once, while the feed re-renders', async () => {
+      jest.useFakeTimers();
+      const { props, result } = renderCard(feedRow({ ended: true }));
+      await result;
+      const advances = [props.onAdvance as jest.Mock];
+      const rerenderWithNewCallback = async () => {
+        const onAdvance = jest.fn();
+        advances.push(onAdvance);
+        await screen.rerender(<StreamCard {...props} onAdvance={onAdvance} />);
+      };
+
+      // A re-render every half second must not restart the 1 s tick.
+      for (let t = 0; t < (ENDED_ADVANCE_SECONDS + 1) * 2; t++) {
+        await rerenderWithNewCallback();
+        await act(async () => {
+          jest.advanceTimersByTime(500);
+        });
+      }
+      const calls = () => advances.reduce((n, fn) => n + fn.mock.calls.length, 0);
+      expect(calls()).toBe(1);
+
+      // Nor may later re-renders (the next stream failing to load, say) call it again.
+      for (let t = 0; t < 5; t++) {
+        await rerenderWithNewCallback();
+        await act(async () => {
+          jest.advanceTimersByTime(1000);
+        });
+      }
+      expect(calls()).toBe(1);
+    });
+
     it('waits for the viewer when reduced motion is on', async () => {
       jest.useFakeTimers();
       const { props, result } = renderCard(feedRow({ ended: true }), { reducedMotion: true });

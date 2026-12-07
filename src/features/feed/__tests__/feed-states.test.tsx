@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { FlatList } from 'react-native';
 
 import { setLocalFavorites } from '@/features/favorites/store';
 import { EndCard, NobodyLive } from '@/features/feed/cold-start';
@@ -13,7 +14,11 @@ jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRout
 jest.mock('@/features/player/stream-player', () => {
   const { View } = jest.requireActual('react-native');
   const { createElement } = jest.requireActual('react');
-  return { StreamPlayer: () => createElement(View, { testID: 'player' }) };
+  // `player:<url>:playing` for the card that plays, `…:paused` for its neighbours.
+  return {
+    StreamPlayer: ({ uri, active }: { uri: string; active: boolean }) =>
+      createElement(View, { testID: `player:${uri}:${active ? 'playing' : 'paused'}` }),
+  };
 });
 
 describe('cold-start pieces (C0–C2, P2-APP-08)', () => {
@@ -67,7 +72,7 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
   /** Renders the Live tab and gives it a phone-sized frame (the list waits for its height). */
   async function renderFeed(session = false) {
     await renderWithApp(<LiveFeed />, { session: session ? fakeSession() : null });
-    fireEvent(await screen.findByLabelText('Loading streams'), 'layout', {
+    await fireEvent(await screen.findByLabelText('Loading streams'), 'layout', {
       nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } },
     });
   }
@@ -97,7 +102,7 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
   });
 
   it('offers to try again when the feed fails to load', async () => {
-    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     fakeSupabase.onRpc('get_feed', { error: { message: 'offline' } });
     const user = userEvent.setup();
     await renderFeed();
@@ -107,6 +112,7 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
     fakeSupabase.onRpc('get_usually_live', { data: [] });
     await user.press(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('Ringward speedruns')).toBeOnTheScreen();
+    warn.mockRestore();
   });
 
   it('asks a signed-out viewer to sign up on Following', async () => {
@@ -134,5 +140,70 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
     await user.press(screen.getByRole('button', { name: 'Watch For You' }));
     expect(await screen.findByText('Ringward speedruns')).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'For You' })).toBeSelected();
+  });
+
+  // The 5 s countdown itself, and that it moves on only once, are in stream-card.test.tsx; here
+  // the viewer presses "Next stream" on the last card, which does the same as the countdown.
+  describe('a stream ending on the last card (P2-VID-03)', () => {
+    const ended = (id: string) => act(async () => fakeSupabase.realtime('streams', 'UPDATE', { id, status: 'ended' }));
+    const swipeTo = (index: number) =>
+      fireEvent.scroll(screen.root!.queryAll((n) => n.type === 'RCTScrollView')[0], {
+        nativeEvent: {
+          contentOffset: { x: 0, y: 844 * index },
+          contentSize: { width: 390, height: 844 * 3 },
+          layoutMeasurement: { width: 390, height: 844 },
+        },
+      });
+    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+
+    it('reloads the feed and starts it at its top card, which is the one that plays', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      fakeSupabase.onRpc('get_feed', {
+        data: [feedRow(), feedRow({ stream_id: 'stream-2', title: 'Kart practice', playback_url: 'https://example.test/stream-2.m3u8' })],
+      });
+      fakeSupabase.onRpc('get_usually_live', { data: [] });
+      const user = userEvent.setup();
+      await renderFeed();
+      await screen.findByText('Kart practice');
+
+      await swipeTo(1);
+      expect(playing(2)).toBeOnTheScreen();
+      fakeSupabase.onRpc('get_feed', {
+        data: [
+          feedRow({ stream_id: 'stream-3', title: 'Biosphere omens', playback_url: 'https://example.test/stream-3.m3u8' }),
+          feedRow({ stream_id: 'stream-4', title: 'Duo night', playback_url: 'https://example.test/stream-4.m3u8' }),
+        ],
+      });
+      scrollToOffset.mockClear();
+      await ended('stream-2');
+      await user.press(screen.getByRole('button', { name: 'Next stream' }));
+
+      expect(await screen.findByText('Biosphere omens')).toBeOnTheScreen();
+      expect(playing(3)).toBeOnTheScreen();
+      // The list is back at the top, where that card is, not still at the second card.
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false });
+      scrollToOffset.mockRestore();
+    });
+
+    it('stays on "Stream ended" when the feed can\'t reload', async () => {
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      fakeSupabase.onRpc('get_feed', { data: [feedRow()] });
+      fakeSupabase.onRpc('get_usually_live', { data: [] });
+      const user = userEvent.setup();
+      await renderFeed();
+      await screen.findByText('Ringward speedruns');
+
+      fakeSupabase.onRpc('get_feed', { error: { message: 'offline' } });
+      await ended('stream-1');
+      await user.press(screen.getByRole('button', { name: 'Next stream' }));
+      // Realtime keeps re-rendering the feed; nothing may retry on its own.
+      for (let n = 0; n < 5; n++) {
+        await act(async () => fakeSupabase.realtime('streams', 'UPDATE', { id: 'stream-1', status: 'ended', viewer_count: n }));
+      }
+
+      expect(fakeSupabase.calls.rpc.filter((c) => c.name === 'get_feed')).toHaveLength(2);
+      expect(screen.getByText('Stream ended')).toBeOnTheScreen();
+      warn.mockRestore();
+    });
   });
 });
