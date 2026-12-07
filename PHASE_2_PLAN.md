@@ -49,6 +49,12 @@ Update this list in the same PR as the work.
   `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
   schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
   Needs `db push --remote` after merge
+- [ ] **P2-VID-01 StreamPlayer (#24)**, in review: `StreamPlayer` in `src/features/player/` plays
+  an HLS URL with expo-video on iOS and Android and hls.js on web ([decision
+  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
+  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
+  plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
+  emulator with local dev builds; no EAS build needed (#37 can reuse them)
 - [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
   and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
 

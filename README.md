@@ -113,7 +113,7 @@ Expo SDK.
 src/
 ├─ app/                    # Expo Router routes (every file is a screen)
 │  ├─ _layout.tsx          # fonts, splash, dark navigation theme
-│  └─ (tabs)/              # Live (index), Discover, Go Live, Squads, Profile
+│  └─ (tabs)/              # Live (index), Discover, Go Live, Profile
 ├─ components/
 │  ├─ navigation/          # bottom tab bar / web sidebar
 │  └─ ui/                  # AppText, Button, LivePill, GameChip, Avatar
@@ -141,8 +141,8 @@ After editing, follow the review steps in [docs/wireframes/REVIEW.md](docs/wiref
 
 To play a game locally, see "Original game" below.
 
-The tab bar becomes a left sidebar at 768px and wider (web and tablet). Squads is a v2 feature,
-so its tab shows a placeholder for the MVP.
+The tab bar becomes a left sidebar at 768px and wider (web and tablet). The MVP has four tabs;
+Squads is v2 and has no tab until then (decision 023).
 
 ## Original game (`games/`)
 
