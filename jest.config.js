@@ -1,6 +1,8 @@
 /** @type {import('jest').Config} */
 module.exports = {
   preset: 'jest-expo',
+  // Shared mocks and per-test resets (AsyncStorage, the fake Supabase client, expo-router).
+  setupFilesAfterEnv: ['<rootDir>/src/test/setup.ts'],
   // Standalone games in games/ have their own test runners; scripts/ uses node --test
   // (npm run test:scripts). .claude/ holds Claude Code worktrees, which are full repo copies.
   testPathIgnorePatterns: ['/node_modules/', '<rootDir>/games/', '<rootDir>/scripts/', '<rootDir>/.claude/'],

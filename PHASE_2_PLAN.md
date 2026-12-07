@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 4, 2026)
+## Status (updated Dec 6, 2026)
 
 Update this list in the same PR as the work.
 
@@ -93,6 +93,15 @@ Update this list in the same PR as the work.
   edit profile (#15), report and block buttons (Phase 3). Tested on the iOS Simulator and the
   Android emulator (Dec 4, 2026). It also fixes a #154 bug: after log in or log out the feed kept
   the old list's active card, so the top card showed another stream's viewer count and didn't play
+- [ ] **P2-OPS-03 app tests (#38)**, draft PR that lands last (it tests the age gate, live feed and
+  profiles PRs, so it's stacked on #156 with #152 merged in). Helpers in `src/test/`: a fake Supabase
+  client (`supabase.ts`: answer `rpc()` and `from()` calls per test, read what the app sent), an
+  `expo-router` stand-in, `renderWithApp()` (real `AuthProvider`), row fixtures and a birth-date
+  field without the native wheel; `src/test/setup.ts` resets them and mocks AsyncStorage before
+  every test. Component tests for sign-up validation, the 13+ screen and the Go Live gate, the feed
+  card (player, follow, stream ended) and the empty states (C0, C2, error, Following signed out and
+  empty). They run in CI's existing "App" job (`npm test`). Found while writing them: on an ended
+  card the rail's Follow button stays reachable by screen readers behind the overlay
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
