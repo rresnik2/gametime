@@ -20,6 +20,10 @@ Fri Dec 4, 2026, inside week 3.
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **D1 decided** (Dec 7, 2026, [decision 001](docs/decisions/001-streaming-provider.md)):
+  Amazon IVS, on cost. `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88. The rest of the
+  spike (Sudip: OBS ingest, start/end events, latency, Android) is still open, and the channel type
+  (Basic, as costed) is set in #61
 - [x] **P2-GAME-03 Ringward round flow (#29):** title card with the keyboard and mouse controls, a
   result card with the score and the best score this session ("NEW BEST!" when it's beaten), R to
   restart at once, even mid-round. The best score is kept in memory only (`src/session.ts`); the
