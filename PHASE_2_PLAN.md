@@ -20,6 +20,10 @@ Fri Dec 4, 2026, inside week 3.
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **D1 decided** (Dec 7, 2026, [decision 001](docs/decisions/001-streaming-provider.md)):
+  Amazon IVS, on cost. `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88. The rest of the
+  spike (Sudip: OBS ingest, start/end events, latency, Android) is still open, and the channel type
+  (Basic, as costed) is set in #61
 - [x] **P2-GAME-03 Ringward round flow (#29):** title card with the keyboard and mouse controls, a
   result card with the score and the best score this session ("NEW BEST!" when it's beaten), R to
   restart at once, even mid-round. The best score is kept in memory only (`src/session.ts`); the
@@ -44,6 +48,17 @@ Update this list in the same PR as the work.
   PR is a draft until then
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
+- [x] **P3-GAME-02 Ringward sound (#64):** every sound synthesised in code with Web Audio (no audio
+  files to license), cues for the warning, block, perfect, BONK, start, win, lose and FRENZY!, a
+  ragtime music bed that speeds up in FRENZY!, a limiter for OBS, M to mute and - / = for volume
+  (session only), `?sound` for an OBS browser source. Merged Dec 7, 2026 (#144). Left: one listen
+  with OBS capturing (levels out of the red, `?sound` starts with no click)
+- [x] **Block lists private again (#158):** `is_blocked_by()` moved from `public` (callable by anyone
+  over the Data API) to a `private` schema the API doesn't serve; the chat policy, `get_feed` and
+  `get_usually_live` call the new one. Merged Dec 7, 2026 (#159). **Not on the hosted project yet:**
+  needs `db push --remote`, after #151's four migrations
+- [x] **Sudip's PRs merged Dec 7, 2026:** #136 (#27 Ringward setup), #138 (#36 CI and previews),
+  #142 (#29 round flow) and #144 (#64 sound)
 
 **In progress**
 - [ ] **P3-VID-01 create-ingest (#59)**, in review (a Phase 3 ticket started early while D1 waits
@@ -54,11 +69,6 @@ Update this list in the same PR as the work.
   `playback_url` columns; Node tests (`npm run test:functions`, AWS's SigV4 test vectors) and pgTAP
   tests in `supabase/tests/stream_keys.test.sql`. **Not yet run against IVS or deployed:** needs D1's
   channel access, the IAM secrets (#71) and `db push --remote`
-- [ ] **P3-GAME-02 Ringward sound (#64)**, in review (a Phase 3 ticket started early): every sound
-  synthesised in code with Web Audio (no audio files to license), cues for the warning, block,
-  perfect, BONK, start, win, lose and FRENZY!, a ragtime music bed that speeds up in FRENZY!, a
-  limiter for OBS, M to mute and - / = for volume (session only), `?sound` for an OBS browser source.
-  Needs one listen with OBS capturing before merge
 - [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
   generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
   `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
@@ -72,12 +82,12 @@ Update this list in the same PR as the work.
   buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
   plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
   emulator with local dev builds; no EAS build needed (#37 can reuse them)
-- [ ] **Block lists private again (#158)**, in review: `is_blocked_by()` moves from `public`
-  (callable by anyone over the Data API) to a `private` schema the API doesn't serve; the chat
-  policy, `get_feed` and `get_usually_live` call the new one. Needs `db push --remote` after
-  merge, together with or after #151's migrations
-- [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
-  and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
+- [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
+  OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
+  #140 (production games list: Reece and Sudip agree the list, duplicate colour), #141 (Biosphere
+  channel policies: merge and push with or before #140), #143 and #145 (changes requested, not yet
+  addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
+  (online duo: Phase 3, decision 021)
 
 - [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
   iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
