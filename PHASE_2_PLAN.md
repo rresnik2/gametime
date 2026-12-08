@@ -61,6 +61,14 @@ Update this list in the same PR as the work.
   #142 (#29 round flow) and #144 (#64 sound)
 
 **In progress**
+- [ ] **P3-VID-01 create-ingest (#59)**, in review (a Phase 3 ticket started early while D1 waits
+  on AWS account verification): `create-live-stream` Edge Function. `POST {}` returns the caller's
+  `{ ingest_url, stream_key, playback_url }`, creating an IVS Basic low-latency channel on first use;
+  `POST { "action": "reset" }` stops any live broadcast and rotates the key. 16+ only (`can_stream`);
+  IVS is called with SigV4 from the function's own secrets. New `stream_keys.ingest_url` and
+  `playback_url` columns; Node tests (`npm run test:functions`, AWS's SigV4 test vectors) and pgTAP
+  tests in `supabase/tests/stream_keys.test.sql`. **Not yet run against IVS or deployed:** needs D1's
+  channel access, the IAM secrets (#71) and `db push --remote`
 - [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
   generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
   `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
