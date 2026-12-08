@@ -8,6 +8,9 @@
  * - ?autopilot    the shields play themselves, for demos and the OBS test
  * - ?guides       9:16 crop guides (also the G key)
  * - ?fps          frame-rate meter (also the F key), to check the 60 fps target at 1080p
+ *
+ * Space, Enter or click start a round from the title or result card; R restarts at once, even
+ * mid-round. The best score lasts for this session only (decision 002: no saves of its own).
  */
 import {
   RAID_SLOTS,
@@ -22,8 +25,8 @@ import {
   type Launch,
 } from './game.ts';
 import { computeLayout, render, type Layout } from './render.ts';
+import { canRestart, clearRoundResult, createSession, recordRound } from './session.ts';
 
-const BEST_KEY = 'ringward.best';
 const MAX_STEP = 1 / 30;
 /** Average seconds between a simulated viewer's launch attempts. */
 const SIM_VIEWER_MEAN_SECONDS = 7;
@@ -48,28 +51,11 @@ let showFps = params.has('fps');
 const frameMs: number[] = [];
 const drawMs: number[] = [];
 const METER_FRAMES = 120;
-let best = readBest();
+/** Best score this session; nothing is saved (decision 002), so a reload starts over. */
+const session = createSession();
 let lastTime = performance.now();
 let endedAt = 0;
 const keys = new Set<string>();
-
-function readBest(): number {
-  try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(score: number): void {
-  if (score <= best) return;
-  best = score;
-  try {
-    localStorage.setItem(BEST_KEY, String(score));
-  } catch {
-    // Storage can be blocked (private windows, OBS browser sources); the best score is optional.
-  }
-}
 
 function resize(): void {
   const dpr = window.devicePixelRatio || 1;
@@ -79,10 +65,15 @@ function resize(): void {
   layout = computeLayout(window.innerWidth, window.innerHeight);
 }
 
-function startOrRestart(): void {
-  // A short lockout so a frantic click at the end doesn't skip the result card.
-  if (game.phase === 'playing' || performance.now() - endedAt < 600) return;
+function beginRound(): void {
+  clearRoundResult(session);
   startRound(game);
+}
+
+/** Space, Enter or click; R passes `instant` to restart at once, even mid-round. */
+function startOrRestart(instant = false): void {
+  if (!canRestart(game.phase, performance.now() - endedAt, instant)) return;
+  beginRound();
 }
 
 window.addEventListener('resize', resize);
@@ -99,6 +90,8 @@ window.addEventListener('keydown', (e) => {
   if (k === ' ' || k === 'enter') {
     e.preventDefault();
     startOrRestart();
+  } else if (k === 'r' && !e.repeat) {
+    startOrRestart(true);
   } else if (k === 'g') {
     showGuides = !showGuides;
   } else if (k === 'p') {
@@ -173,17 +166,23 @@ function frame(now: number): void {
   lastTime = now;
   const workStart = performance.now();
 
-  if (autopilot && game.phase !== 'playing' && now - endedAt > 2500) startRound(game);
+  if (autopilot && game.phase !== 'playing' && now - endedAt > 2500) beginRound();
   if (game.phase === 'playing') simulateViewers(dt);
 
   const wasPlaying = game.phase === 'playing';
   update(game, autopilot ? autopilotInputs(game) : playerInputs(), dt);
   if (wasPlaying && game.phase !== 'playing') {
     endedAt = now;
-    if (!autopilot) saveBest(game.score);
+    recordRound(session, game, !autopilot);
   }
 
-  render(ctx, layout, game, { showGuides, best, autopilot, now: now / 1000 });
+  render(ctx, layout, game, {
+    showGuides,
+    best: session.best,
+    newBest: session.newBest,
+    autopilot,
+    now: now / 1000,
+  });
   pushSample(drawMs, performance.now() - workStart);
   if (showFps) drawFpsMeter();
   requestAnimationFrame(frame);
