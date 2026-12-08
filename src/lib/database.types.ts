@@ -249,14 +249,14 @@ isOneToOne: false
                   ]
                 },"stream_keys": {
                   Row: {
-                    "created_at": string,"playback_id": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
+                    "created_at": string,"ingest_url": string | null,"playback_id": string | null,"playback_url": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"playback_id"?: string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
+                    "created_at"?: string,"ingest_url"?: string | null,"playback_id"?: string | null,"playback_url"?: string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"playback_id"?: string | null,"provider"?: string,"provider_stream_id"?: string,"stream_key"?: string,"user_id"?: string
+                    "created_at"?: string,"ingest_url"?: string | null,"playback_id"?: string | null,"playback_url"?: string | null,"provider"?: string,"provider_stream_id"?: string,"stream_key"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
