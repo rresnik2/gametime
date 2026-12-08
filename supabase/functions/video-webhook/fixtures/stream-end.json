@@ -1,0 +1,15 @@
+{
+  "version": "0",
+  "id": "01234567-0123-0123-0123-012345678902",
+  "detail-type": "IVS Stream State Change",
+  "source": "aws.ivs",
+  "account": "123456789012",
+  "time": "2026-12-07T20:52:10Z",
+  "region": "us-west-2",
+  "resources": ["arn:aws:ivs:us-west-2:123456789012:channel/AbCdef1G2hij"],
+  "detail": {
+    "event_name": "Stream End",
+    "channel_name": "gametime-00000000-0000-4000-b000-000000000006",
+    "stream_id": "st-1A2b3c4D5e6F78ghij9Klmn"
+  }
+}

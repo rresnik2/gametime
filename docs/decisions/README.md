@@ -4,7 +4,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 
 | # | Decision | Status |
 |---|---|---|
-| [001](001-streaming-provider.md) | Streaming provider | **Open** |
+| [001](001-streaming-provider.md) | Streaming provider: Amazon IVS | Decided (Dec 7, 2026; ingest and events spike still open) |
 | [002](002-in-app-games.md) | Ship one original browser game in the MVP | Decided (round limit superseded by 012, viewer interaction by 010, one game by 017) |
 | [003](003-viewer-count.md) | Viewer counts from Realtime Presence | Decided |
 | [004](004-anonymous-viewing.md) | Watching without an account: favorites on the device until sign-up | Decided |
@@ -23,6 +23,12 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [017](017-biosphere-in-mvp.md) | The Biosphere Realm ships in the MVP alongside Ringward | Decided |
 | [018](018-biosphere-mvp-scope.md) | The Biosphere Realm's MVP scope: public build plus viewer omens | Decided |
 | [019](019-aws-account-for-streaming.md) | AWS account for the streaming spike: `gametime-streaming`, us-west-2 | Decided |
+| 020 | Ringward duo invites (in PR #146, parked until Phase 3 by 021) | Proposed |
+| [021](021-sound-in-phase-2-duo-parked.md) | Ringward's sound joins Phase 2; online duo stays parked until Phase 3 | Decided |
+| [022](022-web-playback-hls-js-first.md) | Web playback: hls.js first, the browser's own HLS as the fallback | Decided |
+| [023](023-wireframe-review-answers.md) | Answers to the wireframes' 14 open product questions | Decided |
+| [024](024-no-email-confirmation.md) | No email confirmation at sign-up | Decided |
+| [025](025-launch-games-list.md) | The launch games list is the two originals plus nine genres | Decided |
 
 ## Adding a record
 

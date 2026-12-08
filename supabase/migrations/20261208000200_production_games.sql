@@ -8,8 +8,8 @@
 -- the pgTAP tests keep pointing at the same rows, and the seed's own games insert (which
 -- upserts on id) stays valid after this migration.
 --
--- The non-original rows are the seed's placeholder list; Sudip and Reece sign off on the real
--- launch list before this is pushed to the hosted project.
+-- The other rows are genres, not specific titles (decision 025): any game a streamer plays fits
+-- one, and none is a trademark.
 --
 -- Cover art: games.cover_art_url holds a URL. No cover art exists yet (P3-GAME-01 for
 -- Ringward); it stays null until it does, and a follow-up migration sets it.
@@ -36,10 +36,10 @@ insert into public.games (id, slug, name, color, is_original, play_url) values
   -- No production URL yet (P3-GAME-06, #130); a follow-up sets play_url.
   ('00000000-0000-4000-a000-00000000000b', 'the-biosphere-realm', 'The Biosphere Realm', '#2EF2C3', true,
    null),
-  -- Streamed through OBS like any game. Placeholder list: needs sign-off (see above).
+  -- Streamed through OBS like any game: genres (decision 025).
   ('00000000-0000-4000-a000-000000000002', 'arena-shooter',       'Arena Shooter',       '#FF3B5C', false, null),
   ('00000000-0000-4000-a000-000000000003', 'battle-royale',       'Battle Royale',       '#FF9F1C', false, null),
-  ('00000000-0000-4000-a000-000000000004', 'kart-racing',         'Kart Racing',         '#2EF2C3', false, null),
+  ('00000000-0000-4000-a000-000000000004', 'kart-racing',         'Kart Racing',         '#B388FF', false, null),
   ('00000000-0000-4000-a000-000000000005', 'block-builder',       'Block Builder',       '#4CAF50', false, null),
   ('00000000-0000-4000-a000-000000000006', 'moba',                'MOBA',                '#3D8BFF', false, null),
   ('00000000-0000-4000-a000-000000000007', 'fighting',            'Fighting',            '#E040FB', false, null),

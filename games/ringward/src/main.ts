@@ -8,6 +8,12 @@
  * - ?autopilot    the shields play themselves, for demos and the OBS test
  * - ?guides       9:16 crop guides (also the G key)
  * - ?fps          frame-rate meter (also the F key), to check the 60 fps target at 1080p
+ * - ?sound        start the sound at load where autoplay is allowed (an OBS browser source);
+ *                 otherwise it starts on the first click or key press
+ *
+ * Space, Enter or click start a round from the title or result card; R restarts at once, even
+ * mid-round. M mutes, - and = change the volume (sound.ts). The best score, mute and volume last
+ * for this session only (decision 002: no saves of its own).
  */
 import {
   RAID_SLOTS,
@@ -22,8 +28,9 @@ import {
   type Launch,
 } from './game.ts';
 import { computeLayout, render, type Layout } from './render.ts';
+import { canRestart, clearRoundResult, createSession, recordRound } from './session.ts';
+import { createSound } from './sound.ts';
 
-const BEST_KEY = 'ringward.best';
 const MAX_STEP = 1 / 30;
 /** Average seconds between a simulated viewer's launch attempts. */
 const SIM_VIEWER_MEAN_SECONDS = 7;
@@ -48,28 +55,12 @@ let showFps = params.has('fps');
 const frameMs: number[] = [];
 const drawMs: number[] = [];
 const METER_FRAMES = 120;
-let best = readBest();
+/** Best score this session; nothing is saved (decision 002), so a reload starts over. */
+const session = createSession();
 let lastTime = performance.now();
 let endedAt = 0;
 const keys = new Set<string>();
-
-function readBest(): number {
-  try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(score: number): void {
-  if (score <= best) return;
-  best = score;
-  try {
-    localStorage.setItem(BEST_KEY, String(score));
-  } catch {
-    // Storage can be blocked (private windows, OBS browser sources); the best score is optional.
-  }
-}
+const sound = createSound({ autostart: params.has('sound') });
 
 function resize(): void {
   const dpr = window.devicePixelRatio || 1;
@@ -79,10 +70,15 @@ function resize(): void {
   layout = computeLayout(window.innerWidth, window.innerHeight);
 }
 
-function startOrRestart(): void {
-  // A short lockout so a frantic click at the end doesn't skip the result card.
-  if (game.phase === 'playing' || performance.now() - endedAt < 600) return;
+function beginRound(): void {
+  clearRoundResult(session);
   startRound(game);
+}
+
+/** Space, Enter or click; R passes `instant` to restart at once, even mid-round. */
+function startOrRestart(instant = false): void {
+  if (!canRestart(game.phase, performance.now() - endedAt, instant)) return;
+  beginRound();
 }
 
 window.addEventListener('resize', resize);
@@ -90,21 +86,29 @@ canvas.addEventListener('pointermove', (e) => {
   pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
 });
 canvas.addEventListener('pointerdown', (e) => {
+  sound.unlock();
   pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
   startOrRestart();
 });
 window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   keys.add(k);
+  sound.unlock();
   if (k === ' ' || k === 'enter') {
     e.preventDefault();
     startOrRestart();
+  } else if (k === 'r' && !e.repeat) {
+    startOrRestart(true);
   } else if (k === 'g') {
     showGuides = !showGuides;
   } else if (k === 'p') {
     autopilot = !autopilot;
   } else if (k === 'f') {
     showFps = !showFps;
+  } else if (k === 'm' && !e.repeat) {
+    sound.toggleMute(performance.now());
+  } else if (k === '-' || k === '_' || k === '[' || k === '=' || k === '+' || k === ']') {
+    sound.changeVolume(k === '-' || k === '_' || k === '[' ? -1 : 1, performance.now());
   } else if (k === 'a' || k === 'd' || (!isDuo(game) && (k === 'arrowleft' || k === 'arrowright'))) {
     pointerAngle = null; // Keys take over P1 until the pointer moves again.
   }
@@ -173,17 +177,25 @@ function frame(now: number): void {
   lastTime = now;
   const workStart = performance.now();
 
-  if (autopilot && game.phase !== 'playing' && now - endedAt > 2500) startRound(game);
+  if (autopilot && game.phase !== 'playing' && now - endedAt > 2500) beginRound();
   if (game.phase === 'playing') simulateViewers(dt);
 
   const wasPlaying = game.phase === 'playing';
   update(game, autopilot ? autopilotInputs(game) : playerInputs(), dt);
   if (wasPlaying && game.phase !== 'playing') {
     endedAt = now;
-    if (!autopilot) saveBest(game.score);
+    recordRound(session, game, !autopilot);
   }
+  sound.update(game, now);
 
-  render(ctx, layout, game, { showGuides, best, autopilot, now: now / 1000 });
+  render(ctx, layout, game, {
+    showGuides,
+    best: session.best,
+    newBest: session.newBest,
+    autopilot,
+    soundNote: sound.note(now),
+    now: now / 1000,
+  });
   pushSample(drawMs, performance.now() - workStart);
   if (showFps) drawFpsMeter();
   requestAnimationFrame(frame);
