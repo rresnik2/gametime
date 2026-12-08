@@ -46,6 +46,11 @@ Update this list in the same PR as the work.
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
+- [ ] **P3-GAME-02 Ringward sound (#64)**, in review (a Phase 3 ticket started early): every sound
+  synthesised in code with Web Audio (no audio files to license), cues for the warning, block,
+  perfect, BONK, start, win, lose and FRENZY!, a ragtime music bed that speeds up in FRENZY!, a
+  limiter for OBS, M to mute and - / = for volume (session only), `?sound` for an OBS browser source.
+  Needs one listen with OBS capturing before merge
 - [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
   generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
   `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its

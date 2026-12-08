@@ -61,6 +61,7 @@ Viewers choose where, not when, so stream delay can't make them miss.
 | A / D or ← / → | Swing left / right (duo on one keyboard: P1 A / D, P2 ← / →) |
 | Space, Enter or click | Start, and play again from the result card (after a 0.6 s pause, so a frantic click doesn't skip it) |
 | R | Restart at once, even mid-round |
+| M; - and = | Sound on/off; volume down and up (session only, nothing saved) |
 | Viewers (app) | Tap a slot on the throw ring |
 
 The shield's swing speed is capped (720°/s with the mouse, 420°/s with keys; raised from 540 and
@@ -145,9 +146,10 @@ or bundled in Phase 3), with double rules on the title card.
 
 Original: generic vintage-film and carnival-postcard cues, not the style of any particular game
 or studio, and nothing borrowed from an existing fish game's characters (no stripes, no
-clownfish, no named characters). Sound in Phase 3: a soft "pomf" for each cannon shot, a clang
-for a block, BONK, a bubble pop, and a scratchy-record steel-drum sting for FRENZY; the greybox
-is silent.
+clownfish, no named characters). Sound (P3-GAME-02, all synthesised in code): a soft "pomf" as each cannon fires, a clang for a block
+(brighter for a perfect), BONK and a bubble pop, "ta-da" at the start, a fanfare or a slide whistle
+at the end, a record scratch and steel-drum sting for FRENZY, and a ragtime oom-pah bed that speeds
+up in FRENZY; details in the game README.
 
 ## Orientation: portrait (decision 011)
 Streamed **portrait (9:16)**, so it fills the phone in GameTime's vertical feed instead of a third

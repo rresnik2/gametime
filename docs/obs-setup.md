@@ -113,6 +113,9 @@ you play in, signed in, so raids and duo work):
 2. For Ringward add `?autopilot` so it plays itself and restarts rounds, for example
    `<game URL>/?autopilot`. Ringward's hosted URL is pending (AGENTS.md); locally, `npm run game`
    prints the address.
+3. For Ringward's sound add `&sound` (`<game URL>/?autopilot&sound`) and tick **Control audio via
+   OBS**, so the game gets its own fader in the Audio Mixer instead of playing through the desktop
+   speakers. OBS's browser source allows audio without a click, so `?sound` starts it at load.
 
 **Ringward in portrait:**
 
@@ -122,6 +125,11 @@ you play in, signed in, so raids and duo work):
   GameTime's vertical feed. Crop with right-click → **Filters → Crop/Pad**, or Alt-drag the source
   edges. Press G again to hide them before going live.
 - `?fps` (or F) shows a frame-rate meter; the target is 60 fps in the game on the capture machine.
+- **Sound:** a Window Capture records no audio. Add **Application Audio Capture** (Windows) for the
+  browser, or rely on Desktop Audio. The game starts its sound on your first click or key; M mutes,
+  - and = change the volume. Its levels are kept low (a single hit is around -20 dBFS and a limiter
+  holds everything under about -10 dBFS), so leave the game's fader near 0 dB and check the mixer
+  never reaches red.
 
 ### Other games
 
