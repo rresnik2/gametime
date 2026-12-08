@@ -1,7 +1,7 @@
 -- Row-level security and age-gate tests. Run with `npm run db:test` (needs the local stack).
 -- Uses the users and streams from supabase/seed.sql.
 begin;
-select plan(16);
+select plan(18);
 
 -- Seed user ids
 --   pixelpilot  ...b001 (adult, has a live stream)
@@ -96,6 +96,11 @@ select throws_ok(
      from public.streams where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live' $$,
   '42501', null, 'blocked users cannot chat in the blocker''s stream'
 );
+
+-- #158: the block check isn't reachable through the Data API. It lives in `private`, which
+-- config.toml's api.schemas doesn't expose; only policies and functions call it.
+select hasnt_function('public', 'is_blocked_by', array['uuid', 'uuid'], 'is_blocked_by is not in the API-exposed public schema');
+select is_definer('private', 'is_blocked_by', array['uuid', 'uuid'], 'private.is_blocked_by reads blocks with elevated rights');
 
 -- ---------------------------------------------------------------------------
 -- Sign-up age gate (runs as the database owner, like the auth service)

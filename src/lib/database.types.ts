@@ -249,14 +249,14 @@ isOneToOne: false
                   ]
                 },"stream_keys": {
                   Row: {
-                    "created_at": string,"playback_id": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
+                    "created_at": string,"ingest_url": string | null,"playback_id": string | null,"playback_url": string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"playback_id"?: string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
+                    "created_at"?: string,"ingest_url"?: string | null,"playback_id"?: string | null,"playback_url"?: string | null,"provider": string,"provider_stream_id": string,"stream_key": string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"playback_id"?: string | null,"provider"?: string,"provider_stream_id"?: string,"stream_key"?: string,"user_id"?: string
+                    "created_at"?: string,"ingest_url"?: string | null,"playback_id"?: string | null,"playback_url"?: string | null,"provider"?: string,"provider_stream_id"?: string,"stream_key"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -299,7 +299,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "can_stream":
+            "apply_stream_event":
+{ Args: { "channel_id": string,"event": string,"event_at": string,"session_id": string }; Returns: string
+                           },
+"can_stream":
 { Args: { "uid": string }; Returns: boolean
                            },
 "can_use_ringward_channel":
@@ -324,9 +327,6 @@ isOneToOne: false
 { Args: { "favorite_game_ids"?: (string)[],"max_rows"?: number }; Returns: {
               "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"last_live_at": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string
             }[]
-                           },
-"is_blocked_by":
-{ Args: { "blocked": string,"blocker": string }; Returns: boolean
                            },
 "is_username_available":
 { Args: { "name": string }; Returns: boolean
