@@ -20,6 +20,10 @@ Fri Dec 4, 2026, inside week 3.
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **P2-GAME-03 Ringward round flow (#29):** title card with the keyboard and mouse controls, a
+  result card with the score and the best score this session ("NEW BEST!" when it's beaten), R to
+  restart at once, even mid-round. The best score is kept in memory only (`src/session.ts`); the
+  old `localStorage` best is gone, per decision 002's no saves of its own. Autopilot rounds don't count
 - [x] **P2-APP-01 sign-up, log-in, log-out (#9):** email and password with username (live
   availability check) and birth date, terms checkbox, under-13 screen with no account, mapped
   errors, session kept across restarts; Profile tab's signed-out and signed-in states. Tested on

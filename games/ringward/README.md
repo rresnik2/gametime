@@ -43,7 +43,8 @@ See [the repository deployment guide](../../README.md#deploying-ringward-to-verc
 |---|---|
 | Mouse | Turn the shield towards the pointer |
 | A / D, ← / → | Turn the shield (duo: P1 A / D, P2 ← / →) |
-| Click, Space, Enter | Start or restart |
+| Click, Space, Enter | Start, or play again from the result card |
+| R | Restart at once, even mid-round |
 | G | Show the 9:16 crop guides (what survives in GameTime's vertical feed) |
 | P | Autopilot on/off |
 | F | Frame-rate meter on/off |
@@ -67,7 +68,8 @@ In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, 
 | `src/game.ts` | The rules: shards (cannonballs), the core (the fish), shields (solo and duo), viewer launches, scoring, win/lose. Neutral names, no DOM or network, so it's unit tested; the code-to-screen glossary is in the design doc |
 | `src/waves.ts` | The fixed wave table (tune difficulty here) |
 | `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
-| `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop, best score in `localStorage` |
+| `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
+| `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 
 Plain Canvas + TypeScript with Vite; no game engine. It's kept out of the Expo app's lint,
 typecheck and Jest runs, and CI builds it in its own job ("Game").
