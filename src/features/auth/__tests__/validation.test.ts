@@ -9,7 +9,7 @@ import {
   usernameError,
 } from '../validation';
 
-const today = new Date(2026, 10, 29); // Nov 29, 2026, local time
+const today = new Date(Date.UTC(2026, 10, 29, 12)); // Nov 29, 2026, noon UTC
 
 describe('usernames', () => {
   it('normalises case, spaces and a leading @', () => {
@@ -55,6 +55,18 @@ describe('birth dates', () => {
     expect(ageOn('2013-11-29', today)).toBe(13);
     expect(ageOn('2013-11-30', today)).toBe(12);
     expect(ageOn('2013-12-01', today)).toBe(12);
+  });
+
+  it('turns a Feb 29 birthday over on Mar 1 in a common year', () => {
+    expect(ageOn('2012-02-29', new Date(Date.UTC(2025, 1, 28, 12)))).toBe(12);
+    expect(ageOn('2012-02-29', new Date(Date.UTC(2025, 2, 1, 12)))).toBe(13);
+    expect(ageOn('2012-02-29', new Date(Date.UTC(2028, 1, 29, 12)))).toBe(16);
+  });
+
+  it("uses the UTC date, like the database's current_date", () => {
+    // 7am on Nov 30 in UTC+10 is still Nov 29 in UTC: not 13 yet.
+    expect(ageOn('2013-11-30', new Date('2026-11-30T07:00:00+10:00'))).toBe(12);
+    expect(ageOn('2013-11-30', new Date('2026-11-30T00:00:00Z'))).toBe(13);
   });
 
   it('blocks under-13s, and 13 on the day counts', () => {

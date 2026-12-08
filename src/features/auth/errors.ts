@@ -1,7 +1,15 @@
 import { isAuthApiError, isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
 
 export type AuthField = 'email' | 'password' | 'username' | 'form';
-export type AuthProblem = { field: AuthField; message: string };
+export type AuthProblem = {
+  field: AuthField;
+  message: string;
+  /**
+   * The database refused the new profile: a username taken since the check, or an age the
+   * database rejects. The caller re-checks the username to tell which.
+   */
+  profileRejected?: boolean;
+};
 
 export const NETWORK_MESSAGE = "Can't reach GameTime. Check your connection and try again.";
 
@@ -29,10 +37,9 @@ export function signUpProblem(error: unknown): AuthProblem {
       case 'signup_disabled':
         return { field: 'form', message: 'Sign-up is turned off right now.' };
     }
-    // The profile trigger failed. With the username and age checked first, the likeliest cause is
-    // that someone took the username between the check and the submit.
+    // The profile trigger failed: a username taken since the check, or an age the database refuses.
     if (isAuthApiError(error) && /database error saving new user/i.test(error.message)) {
-      return { field: 'username', message: 'That username was just taken. Try another.' };
+      return { field: 'form', message: "Couldn't create your account. Try again.", profileRejected: true };
     }
   }
   return { field: 'form', message: "Couldn't create your account. Try again." };

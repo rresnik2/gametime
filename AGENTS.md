@@ -99,7 +99,7 @@ the notes: open a small `docs/…` PR for them.
 | Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
 | Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
 | Database | Supabase project `ptswfeemhjkbmhgrjdqj` (us-west-1), GameTime org |
-| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in through IAM Identity Center's access portal; never the management account or root ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
+| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in at the access portal https://ssoins-7223101eef75d471.portal.us-east-1.app.aws with your AWS Builder ID (Identity Center lives in us-east-1), pick `gametime-streaming`, then switch the console to us-west-2; never the management account or root. The organization also holds an unrelated project's account: give GameTime people access to `gametime-streaming` only, by assigning them to that account in Identity Center (Multi-account permissions → AWS accounts), not by adding them to an existing `<account ID>-AdministratorAccess` group ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
 | App IDs | iOS bundle ID and Android package `com.rresnik2.gametime` |
 | Design tokens | `src/theme/tokens.ts` (from the product plan's Theming section): the app's palette, a work in progress and not strict. Games don't use it: each game has its own theme and palette |
 | Brand mark and logo | `assets/brand/mark.svg` (source of truth) and `logo.svg` (mark + wordmark, generated); previews in `docs/brand/` |
@@ -108,6 +108,9 @@ the notes: open a small `docs/…` PR for them.
 | Game mockups | `docs/game/mockups/index.html`: mid-fidelity mockups of the three top game concepts (feed with overlay, game canvas, start/end, signature moments). Preview with the `game-mockups` config in `.claude/launch.json` (serves `docs/`; open `/game/mockups/`); `?real` = phones at 100%, `?zones` = app overlay outlined on each canvas, `?only=R1` = one frame. Review log: `docs/game/mockups/REVIEW.md` |
 | OBS setup | `docs/obs-setup.md`: provider-neutral OBS settings for streamers (canvas per decision 011, 720p output, bitrate, 2 s keyframes, Custom server and key), plus the in-app guide copy, screenshot list and error copy for P3-APP-02 / P3-DES-01. Values marked ⛔ D1 wait on the provider |
 | Supabase client | `getSupabase()` in `src/lib/supabase.ts` |
+| Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's local storage |
+| Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start); tests in `supabase/tests/feed.test.sql` |
+| Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
 | Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
@@ -218,6 +221,22 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **AWS Identity Center showed no "AWS accounts" or "Permission sets" pages,** and the CLI said
+  "Permission Sets are not enabled for this IAM Identity Center instance": multi-account permissions
+  were off. They're turned on under Identity Center → Settings → Management (done Dec 4, 2026, from
+  the management account in us-east-1). The `<account ID>-AdministratorAccess` groups predate that
+  and aren't how GameTime access is given.
+- **"Explicit deny in a service control policy" in us-west-2:** the Root SCP
+  `AdvancedModeRegionRestrictionSecurityControlPolicy` (management account → Organizations →
+  Policies) allows us-west-2 in `RegionFloor`, but its `UsWest2Partitional` statement still denies
+  every us-west-2 action not in its `NotAction` list. `ivs:*`, `events:*` and `logs:*` were added
+  on Dec 6, 2026. For another denied service, add `"<service>:*"` to that list (Edit policy); it
+  applies to every member account.
+- **Testing video in the tools:** the Claude browser pane refuses `devstreaming-cdn.apple.com`
+  (`fetch` fails, no request logged), so the Apple bipbop seed stream shows "Stream unavailable"
+  there; check it on a simulator or in a normal browser. On Android, `adb shell uiautomator dump`
+  never returns while a video plays (the screen is never idle); use `adb exec-out screencap -p`.
+  A cold-booted emulator may show "System UI isn't responding": tap Wait (Dec 3, 2026).
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
