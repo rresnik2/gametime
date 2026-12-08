@@ -4,7 +4,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 
 | # | Decision | Status |
 |---|---|---|
-| [001](001-streaming-provider.md) | Streaming provider | **Open** |
+| [001](001-streaming-provider.md) | Streaming provider: Amazon IVS | Decided (Dec 7, 2026; ingest and events spike still open) |
 | [002](002-in-app-games.md) | Ship one original browser game in the MVP | Decided (round limit superseded by 012, viewer interaction by 010, one game by 017) |
 | [003](003-viewer-count.md) | Viewer counts from Realtime Presence | Decided |
 | [004](004-anonymous-viewing.md) | Watching without an account: favorites on the device until sign-up | Decided |
