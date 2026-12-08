@@ -134,12 +134,17 @@ Update this list in the same PR as the work.
   `20261208000200_production_games.sql` adds `games.play_url` (Ringward's is set; Biosphere's waits
   for #130) and inserts the list with ids shared with the seed. Pushed to the hosted project Dec 8,
   2026, which unblocks onboarding there (it had no games). Cover art waits on P3-GAME-01
+- [x] **P3-DATA-08 The Biosphere Realm's session channel and Realtime policies (#128)**, merged
+  Dec 8, 2026 (#141; Phase 3 ticket, started early): `game_sessions.omens_enabled` /
+  `chaos_enabled` and the `biosphere:<stream_id>` channel policies, with pgTAP tests
+  ([as built](docs/game/hosting-and-interaction.md)). Its check, `private.can_use_biosphere_channel`,
+  is in `private`, not `public` (#158's rule). Migration `20261208000300`, pushed to the hosted
+  project Dec 8, 2026
 
 **In progress**
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
   OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
-  #140 (production games list: Reece and Sudip agree the list, duplicate colour), #141 (Biosphere
-  channel policies: merge and push with or before #140), #143 and #145 (changes requested, not yet
+  #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
 

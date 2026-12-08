@@ -143,14 +143,14 @@ isOneToOne: false
                   ]
                 },"game_sessions": {
                   Row: {
-                    "created_at": string,"host_id": string,"partner_id": string | null,"raids_enabled": boolean,"stream_id": string
+                    "chaos_enabled": boolean,"created_at": string,"host_id": string,"omens_enabled": boolean,"partner_id": string | null,"raids_enabled": boolean,"stream_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"host_id": string,"partner_id"?: string | null,"raids_enabled"?: boolean,"stream_id": string
+                    "chaos_enabled"?: boolean,"created_at"?: string,"host_id": string,"omens_enabled"?: boolean,"partner_id"?: string | null,"raids_enabled"?: boolean,"stream_id": string
                   }
                   Update: {
-                    "created_at"?: string,"host_id"?: string,"partner_id"?: string | null,"raids_enabled"?: boolean,"stream_id"?: string
+                    "chaos_enabled"?: boolean,"created_at"?: string,"host_id"?: string,"omens_enabled"?: boolean,"partner_id"?: string | null,"raids_enabled"?: boolean,"stream_id"?: string
                   }
                   Relationships: [
                     {
