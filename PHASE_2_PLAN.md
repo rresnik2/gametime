@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Nov 30, 2026)
+## Status (updated Dec 3, 2026)
 
 Update this list in the same PR as the work.
 
@@ -32,14 +32,51 @@ Update this list in the same PR as the work.
 - [x] **The Biosphere Realm's MVP scope** (Nov 30, 2026, [decision 018](docs/decisions/018-biosphere-mvp-scope.md)):
   public build plus viewer omens, filed as Phase 3 tickets #127–#132 (8 points Sudip, 2 Reece);
   Ringward keeps priority. Sudip confirms in review
+- [x] **P2-DES-03 terms and guidelines (#34):** Terms of Service and Community Guidelines (an
+  unreviewed class-project draft) in `docs/legal/` and in the app, linked from sign-up and the Profile
+  tab. Merged Nov 30, 2026 (#133)
+- [x] **Sound in, online duo parked** (Dec 3, 2026, [decision 021](docs/decisions/021-sound-in-phase-2-duo-parked.md)):
+  Ringward's sound (#64, PR #144) joins Phase 2; online duo (#105, PR #146) stays in Phase 3 and its
+  PR is a draft until then
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
 
 **In progress**
-- [ ] **P2-DES-03 terms and guidelines (#34)**, in review: Terms of Service and Community Guidelines,
-  marked as an unreviewed class-project draft, in `docs/legal/` and in the app at `/legal/terms` and
-  `/legal/community-guidelines`, linked from sign-up and the Profile tab. The Settings screen
-  (P3-APP-11) links them when it's built
+- [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
+  generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
+  `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
+  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it), and
+  `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
+  schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
+  Needs `db push --remote` after merge
+- [ ] **P2-VID-01 StreamPlayer (#24)**, in review: `StreamPlayer` in `src/features/player/` plays
+  an HLS URL with expo-video on iOS and Android and hls.js on web ([decision
+  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
+  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
+  plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
+  emulator with local dev builds; no EAS build needed (#37 can reuse them)
+- [ ] **Block lists private again (#158)**, in review: `is_blocked_by()` moves from `public`
+  (callable by anyone over the Data API) to a `private` schema the API doesn't serve; the chat
+  policy, `get_feed` and `get_usually_live` call the new one. Needs `db push --remote` after
+  merge, together with or after #151's migrations
+- [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
+  and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
+
+- [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
+  iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
+  (wireframe G0): signed out → sign-up prompt, no birth date → "Add your birth date" (saved once, never
+  editable), 13–15 → "Streaming is for 16+". A failed under-13 check, at sign-up or
+  on Go Live, is remembered on the device until that date turns 13 (decision 023, question 4); it
+  stores only that day (`gametime.failedAgeCheck`), not the birth date. Ages are counted on the UTC
+  date, like the database's `current_date`. Adds `@react-native-community/datetimepicker`, a native
+  module: it goes into the #37 development build
+
+- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
+  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
+  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
+  `favorite_games` only for an account signed up on this device (at its first sign-in when email
+  confirmation is on), then cleared from the device. Signed-in users never see onboarding, and
+  neither does a build without Supabase settings. The O3 swipe hint comes with the feed (#12)
 
 **Open questions for Reece**
 - [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
@@ -97,5 +134,5 @@ keyboard duo stays.
   gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
-- **New native modules** (`expo-video`) need a new development build; EAS build credits are
+- **New native modules** (`expo-video`, `@react-native-community/datetimepicker`) need a new development build; EAS build credits are
   limited, so batch native changes into one build (#37).
