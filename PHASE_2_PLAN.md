@@ -54,6 +54,16 @@ Update this list in the same PR as the work.
   `playback_url` columns; Node tests (`npm run test:functions`, AWS's SigV4 test vectors) and pgTAP
   tests in `supabase/tests/stream_keys.test.sql`. **Not yet run against IVS or deployed:** needs D1's
   channel access, the IAM secrets (#71) and `db push --remote`
+- [ ] **P3-VID-02 video webhook (#60)**, in review, stacked on #59's PR: `video-webhook` Edge
+  Function takes IVS "Stream State Change" events from an EventBridge API destination, refuses any
+  request without the shared secret header, and calls `apply_stream_event`, which moves the
+  streamer's `streams` row `pending → live → ended` (sets `started_at`, `ended_at`, `playback_id` =
+  IVS stream id, `playback_url`). Repeats, end-before-start and delayed events from older
+  broadcasts are no-ops; pgTAP tests in `supabase/tests/stream_events.test.sql`, Node tests on
+  example payloads. **Known gap for P3-APP-01:** a broadcast that starts before the app's Go Live
+  creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
+  **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
+  `VIDEO_WEBHOOK_SECRET` (#71), recorded payloads from D1, and `db push --remote`
 - [ ] **P3-GAME-02 Ringward sound (#64)**, in review (a Phase 3 ticket started early): every sound
   synthesised in code with Web Audio (no audio files to license), cues for the warning, block,
   perfect, BONK, start, win, lose and FRENZY!, a ragtime music bed that speeds up in FRENZY!, a
