@@ -49,7 +49,7 @@ One to three lines of description.
 
   | Blocker | What's open | Where |
   |---|---|---|
-  | **⛔ D1** | Streaming provider (Mux or IVS) | [001](decisions/001-streaming-provider.md) |
+  | ~~⛔ D1~~ | **Decided Dec 7, 2026:** Amazon IVS. No ticket is blocked on it any more | [001](decisions/001-streaming-provider.md) |
   | ~~⛔ D4~~ | **Decided Nov 30, 2026:** favorites stay on the device until sign-up. No ticket is blocked on it any more | [004](decisions/004-anonymous-viewing.md) |
   | ~~⛔ GAME~~ | **Decided Nov 17, 2026:** Ringward, re-themed as fish in a barrel. No ticket is blocked on it any more | [009](decisions/009-game-concept.md) |
 
@@ -75,7 +75,7 @@ changes to existing tickets must be mirrored on the issue by hand.
 Plus 13 [Stretch (v2)](#stretch-v2) items, unscheduled. `scripts/create-backlog-issues.sh`
 (dry run by default) prints these counts from the tickets below; rerun it after editing.
 
-Blocked tickets: ⛔ D1 × 7.
+Blocked tickets: none.
 
 ---
 
@@ -497,7 +497,7 @@ Flow 3: tap + → name the stream and pick a game.
 - [ ] If the user already has a pending or live stream, it resumes that one instead of failing on the unique index
 
 #### P3-APP-02 · Stream key and OBS guide
-- **Size:** M · **Owner:** Reece · **Depends on:** P3-APP-01, P3-VID-01, P3-DES-01 · **Blocked on:** ⛔ D1
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-APP-01, P3-VID-01, P3-DES-01 · **Blocked on:** —
 
 Server URL and key format depend on the provider.
 
@@ -709,7 +709,7 @@ Like `ringward-launch` (P3-DATA-07): viewers never broadcast omens themselves.
 ### Video
 
 #### P3-VID-01 · Create-ingest Edge Function
-- **Size:** M · **Owner:** Sudip · **Depends on:** Phase 1: video spike · **Blocked on:** ⛔ D1
+- **Size:** M · **Owner:** Sudip · **Depends on:** Phase 1: video spike · **Blocked on:** —
 
 Turn the spike's proof of concept into production code (decision 006).
 
@@ -718,7 +718,7 @@ Turn the spike's proof of concept into production code (decision 006).
 - [ ] Refuses callers who aren't 16+ (`can_stream`); provider API secret only in Supabase function secrets
 
 #### P3-VID-02 · Video webhook Edge Function
-- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** ⛔ D1
+- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** —
 
 The feed only lists streams the API knows are live.
 
@@ -727,7 +727,7 @@ The feed only lists streams the API knows are live.
 - [ ] Idempotent: repeated or out-of-order events don't corrupt state; tested with recorded payloads
 
 #### P3-VID-03 · Stream caps and OBS settings
-- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** ⛔ D1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** —
 
 Risk #2 mitigation: cap resolution and stream length.
 
@@ -826,7 +826,7 @@ The game page hosts, as in P2-GAME-06 and P2-GAME-07, through its session adapte
 - [ ] Documented deploy step for functions to the hosted project (`supabase functions deploy`, with `--remote`-style care), in README
 
 #### P3-OPS-02 · Provider secrets and webhook URL
-- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** ⛔ D1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** —
 
 - [ ] Provider API keys and the webhook signing secret set as Supabase function secrets (local `.env` for functions, hosted for production); never in the repo
 - [ ] Webhook URL registered with the provider for production
@@ -904,7 +904,7 @@ Real accounts and real streams in production, not seed data. There's no schedule
 ### Video
 
 #### P4-VID-01 · Fallback looping stream for gaps
-- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-02 · **Blocked on:** ⛔ D1 · **Tags:** cold-start, demo
+- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-02 · **Blocked on:** — · **Tags:** cold-start, demo
 
 When no teammate is live, a house account streams recorded gameplay of the original game so the
 feed is never empty during demo hours.
@@ -971,7 +971,7 @@ Cold-start mitigation: seed the feed with team and classmate streams on a schedu
 - [ ] Release tagged in git; rollback steps written down
 
 #### P4-OPS-04 · Cost and usage check
-- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-03 · **Blocked on:** ⛔ D1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-03 · **Blocked on:** —
 
 - [ ] Provider usage to date vs. the D1 budget, with a projection through demo day
 - [ ] Usage alerts set on the provider and Supabase; caps confirmed

@@ -52,14 +52,16 @@ Viewers choose where, not when, so stream delay can't make them miss.
 3. The player swings the shield to meet it. Blocked balls bounce away for points; a block with
    the shield's centre is a *perfect* block and builds the combo faster.
 4. A ball that gets past the shield BONKs the fish, pops a bubble and resets the combo.
-5. Throws get faster and denser until the round ends. Then: result card, any key to go again.
+5. Throws get faster and denser until the round ends. Then: result card with the score and the best score this session; Space, Enter, click or R to go again.
 
 ## Controls
 | Input | Action |
 |---|---|
 | Mouse position | The shield swings towards the pointer's angle around the fish |
 | A / D or ← / → | Swing left / right (duo on one keyboard: P1 A / D, P2 ← / →) |
-| Space, Enter or click | Start, and restart after a round |
+| Space, Enter or click | Start, and play again from the result card (after a 0.6 s pause, so a frantic click doesn't skip it) |
+| R | Restart at once, even mid-round |
+| M; - and = | Sound on/off; volume down and up (session only, nothing saved) |
 | Viewers (app) | Tap a slot on the throw ring |
 
 The shield's swing speed is capped (720°/s with the mouse, 420°/s with keys; raised from 540 and
@@ -98,7 +100,7 @@ Viewers don't score points; each viewer's throws and bonks are counted for the r
 - **Viewers win, "VIEWERS WIN":** a viewer's ball landed the third bonk; the card says "Final bonk
   by" that viewer.
 - No saves of its own (decision 002). Hosting a raid or duo needs the streamer's GameTime login;
-  solo and local duo don't. The best score lives in the browser's local storage only.
+  solo and local duo don't. The best score lasts for the session only: it's kept in memory and a reload resets it. Nothing is saved.
 
 ## Words: code ↔ screen
 The rules in `games/ringward/src/game.ts` keep neutral names; only the screen uses the theme.
@@ -144,9 +146,10 @@ or bundled in Phase 3), with double rules on the title card.
 
 Original: generic vintage-film and carnival-postcard cues, not the style of any particular game
 or studio, and nothing borrowed from an existing fish game's characters (no stripes, no
-clownfish, no named characters). Sound in Phase 3: a soft "pomf" for each cannon shot, a clang
-for a block, BONK, a bubble pop, and a scratchy-record steel-drum sting for FRENZY; the greybox
-is silent.
+clownfish, no named characters). Sound (P3-GAME-02, all synthesised in code): a soft "pomf" as each cannon fires, a clang for a block
+(brighter for a perfect), BONK and a bubble pop, "ta-da" at the start, a fanfare or a slide whistle
+at the end, a record scratch and steel-drum sting for FRENZY, and a ragtime oom-pah bed that speeds
+up in FRENZY; details in the game README.
 
 ## Orientation: portrait (decision 011)
 Streamed **portrait (9:16)**, so it fills the phone in GameTime's vertical feed instead of a third

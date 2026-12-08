@@ -114,6 +114,7 @@ the notes: open a small `docs/…` PR for them.
 | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocked_me(other)` (signed in only: has this person blocked me?); tests in `supabase/tests/feed.test.sql` and `rls.test.sql` |
 | Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's local storage |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
+| Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with injected dependencies, tested by `npm run test:functions` under Node 24). Shared code in `_shared/`: `sigv4.ts` (AWS request signing, Web Crypto only) and `ivs.ts` (the IVS calls we use). `create-live-stream` (P3-VID-01): a streamer's ingest and key reset; secrets `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`, optional `IVS_AWS_REGION`, set as Supabase function secrets (not set yet, #71). `video-webhook` (P3-VID-02): IVS start/end events from an EventBridge API destination (header `x-gametime-webhook-secret`, secret `VIDEO_WEBHOOK_SECRET`, `verify_jwt = false` in `config.toml`) into the service-role-only `apply_stream_event` RPC, which holds the stream lifecycle rules (not set up in AWS yet). The app's lint, typecheck and Jest skip `supabase/functions/`; Deno lint and deploy come with P3-OPS-01 (#70) |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
 | Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
 | Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `games/engine/README.md`. Biosphere's adapter: `games/the-biosphere-realm/src/session.js` (local demo `src/session-local.js`, `?session&host&players=2&ai=2&viewers=40`). Tests: `npm run test:games` |
@@ -137,9 +138,15 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   Production overrides live under `[remotes.production]`. Always run `npx supabase config diff`
   first and check that only intended changes appear.
 - **RLS policies that check another user's private rows** (for example "has the streamer
-  blocked me?") must call a `security definer` helper such as `public.is_blocked_by()`. A plain
+  blocked me?") must call a `security definer` helper such as `private.is_blocked_by()`. A plain
   subquery runs with the caller's permissions, can't see the other user's rows, and silently
   passes. The RLS tests caught this once.
+- **Put `security definer` helpers in the `private` schema, never in `public`.** Every function
+  in `public` is callable over HTTP (`/rest/v1/rpc/<name>`), and Postgres grants execute to
+  everyone by default, so a definer helper there lets anyone ask what RLS hides.
+  `public.is_blocked_by()` leaked every block list this way (#158). `private` isn't in
+  `config.toml`'s `api.schemas`; grant `anon`/`authenticated` execute on the helper so policies
+  and `security invoker` functions can still call it.
 - **Column-level privileges on `streams`:** clients may only insert `user_id, title, game_id` and
   update `title, game_id`. Status, playback info and viewer counts are service-role only (the
   video webhook).
@@ -159,7 +166,8 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
 - **The root toolchain picks up everything under `games/` unless told not to:** `expo lint`
   lints every JS file, `tsc` includes every `**/*.ts`, and Jest runs every `*.test.ts`. The
   games have their own tooling, so `eslint.config.js` ignores `games/*`, `tsconfig.json`
-  excludes `games`, and `jest.config.js` ignores `<rootDir>/games/`. Keep all three.
+  excludes `games`, and `jest.config.js` ignores `<rootDir>/games/`. Keep all three. The same goes
+  for `supabase/functions/` (Deno imports such as `jsr:` break `tsc`; its tests run under `node --test`).
 - **Jest also ran the tests in Claude Code worktrees** (`.claude/worktrees/*`, full copies of the
   repo), and a stale copy failed `npm test` locally on Nov 22, 2026. CI has no worktrees, so it
   passed there. `jest.config.js` ignores `<rootDir>/.claude/`; keep it.
@@ -237,6 +245,11 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **Web Audio's `DynamicsCompressorNode` adds its own make-up gain** (about +6.8 dB at -12 dB
+  threshold, 20:1: `(1 / gain at 0 dB) ^ 0.6` in the spec), so a "limiter" alone makes quiet sounds
+  louder. Ringward follows it with a gain of the inverse (`limiterMakeupGain()` in
+  `games/ringward/src/sound-mix.ts`); measured in Chrome with an `OfflineAudioContext`, the chain is
+  unity below -12 dBFS and stays under about -10 dBFS for inputs up to +12 dBFS (Dec 2, 2026).
 - **AWS Identity Center showed no "AWS accounts" or "Permission sets" pages,** and the CLI said
   "Permission Sets are not enabled for this IAM Identity Center instance": multi-account permissions
   were off. They're turned on under Identity Center → Settings → Management (done Dec 4, 2026, from
