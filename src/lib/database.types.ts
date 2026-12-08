@@ -299,7 +299,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "can_stream":
+            "apply_stream_event":
+{ Args: { "channel_id": string,"event": string,"event_at": string,"session_id": string }; Returns: string
+                           },
+"can_stream":
 { Args: { "uid": string }; Returns: boolean
                            },
 "can_use_ringward_channel":
