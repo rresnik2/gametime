@@ -83,6 +83,10 @@ the notes: open a small `docs/…` PR for them.
   When a `blocked:*` decision is made, remove that label from its issues.
 - **Never start an EAS build** unless a person asks; the free plan has limited build credits.
 - **Never push seed data to production.** `supabase/seed.sql` is local-only test data.
+- **The games list is a migration,** not seed data (`20261208000200_production_games.sql`, P3-DATA-06).
+  The seed upserts the same rows by the same fixed ids, which its streams and the pgTAP tests use.
+  To change the list or a game's `play_url`/`cover_art_url`, add a new migration and update the
+  seed's games insert to match.
 - **Schema changes are new migrations** (`npx supabase migration new <name>`). Never edit a
   migration that has been pushed to the hosted project. Add RLS tests in `supabase/tests/` for
   any new table or policy.

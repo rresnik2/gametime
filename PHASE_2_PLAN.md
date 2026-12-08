@@ -128,6 +128,12 @@ Update this list in the same PR as the work.
   13+ screen and the Go Live gate, profiles, the feed card (player, follow, stream ended) and the
   empty states (C0, C2, error, Following signed out and empty, a stream ending on the last card),
   plus #154's and #156's review fixes. They run in CI's "App" job (`npm test`), 15 s per-test timeout
+- [x] **Launch games list** (Dec 8, 2026, [decision 025](docs/decisions/025-launch-games-list.md)):
+  Ringward and The Biosphere Realm (`is_original`) plus nine genres; Kart Racing's colour is now
+  `#B388FF`. **P3-DATA-06 (#58)** merged Dec 8, 2026 (#140): migration
+  `20261208000200_production_games.sql` adds `games.play_url` (Ringward's is set; Biosphere's waits
+  for #130) and inserts the list with ids shared with the seed. Pushed to the hosted project Dec 8,
+  2026, which unblocks onboarding there (it had no games). Cover art waits on P3-GAME-01
 
 **In progress**
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
