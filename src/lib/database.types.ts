@@ -328,6 +328,9 @@ isOneToOne: false
               "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"last_live_at": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string
             }[]
                            },
+"has_blocked_me":
+{ Args: { "other": string }; Returns: boolean
+                           },
 "is_username_available":
 { Args: { "name": string }; Returns: boolean
                            },

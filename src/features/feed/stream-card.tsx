@@ -28,6 +28,8 @@ type Props = {
   bottomInset: number;
   reducedMotion: boolean;
   onFollow: (item: FeedItem) => void;
+  /** Tap on the streamer's avatar or name: the mini-profile (W4). */
+  onOpenProfile: (item: FeedItem) => void;
   onEnded: (streamId: string) => void;
   onAdvance: () => void;
 };
@@ -48,6 +50,7 @@ export function StreamCard({
   bottomInset,
   reducedMotion,
   onFollow,
+  onOpenProfile,
   onEnded,
   onAdvance,
 }: Props) {
@@ -86,12 +89,17 @@ export function StreamCard({
         aria-hidden={!!item.ended}
         style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
         <View style={styles.meta}>
-          <View style={styles.streamer}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${item.streamer_username}'s profile`}
+            onPress={() => onOpenProfile(item)}
+            hitSlop={spacing.xs}
+            style={styles.streamer}>
             <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
             <AppText variant="bodyStrong" numberOfLines={1}>
               {item.streamer_username}
             </AppText>
-          </View>
+          </Pressable>
           <AppText numberOfLines={2}>{item.title}</AppText>
           <GameChip name={item.game_name} color={item.game_color} />
         </View>

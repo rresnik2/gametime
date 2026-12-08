@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
-import { fetchFeedPage, FEED_PAGE_SIZE } from './api';
-import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode } from './feed-list';
+import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
+import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
 
 export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
 
@@ -25,6 +25,9 @@ export function useFeed(mode: FeedMode, live = true) {
   const [hasMore, setHasMore] = useState(true);
   const loadingMore = useRef(false);
   const generation = useRef(0);
+  // Counts full loads. Each one shows the skeleton and then a new list scrolled to the top, so
+  // anything remembered about the old list (the active card) is stale.
+  const [listKey, setListKey] = useState(0);
 
   const load = useCallback(
     /** Resolves true when the list was replaced with a fresh first page. */
@@ -37,8 +40,10 @@ export function useFeed(mode: FeedMode, live = true) {
         setRefreshing(false);
         return false;
       }
-      if (kind === 'initial') setStatus('loading');
-      else setRefreshing(true);
+      if (kind === 'initial') {
+        setStatus('loading');
+        setListKey((k) => k + 1);
+      } else setRefreshing(true);
       try {
         const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
         const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
@@ -83,11 +88,14 @@ export function useFeed(mode: FeedMode, live = true) {
     load('initial');
   }, [load]);
 
+  // supabase-js hands back the existing channel for a topic it already has, and adding a listener
+  // to a subscribed channel throws. So each mounted feed gets its own topic.
+  const instance = useId();
   useEffect(() => {
     if (!isSupabaseConfigured || !live) return;
     const supabase = getSupabase();
     const channel = supabase
-      .channel(`feed-streams-${mode}`)
+      .channel(`feed-streams-${mode}-${instance}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'streams' }, (payload) => {
         const row = payload.new as { id: string; status: string; viewer_count?: number };
         setItems((current) => applyStreamUpdate(current, row));
@@ -96,7 +104,7 @@ export function useFeed(mode: FeedMode, live = true) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [mode, live]);
+  }, [mode, instance, live]);
 
   /** Removes ended streams that are no longer on screen. */
   const pruneEnded = useCallback((onScreenId: string | undefined) => {
@@ -107,6 +115,14 @@ export function useFeed(mode: FeedMode, live = true) {
     setItems((current) => current.map((i) => (i.streamer_id === streamerId ? { ...i, is_followed: followed } : i)));
   }, []);
 
+  /** Puts a stream at the top of the list (or leaves it where it is): the profile's LIVE badge. */
+  const showStream = useCallback((row: FeedRow) => {
+    setItems((current) => (current.some((i) => i.stream_id === row.stream_id) ? current : [row, ...current]));
+  }, []);
+
+  // A follow saved anywhere else (a profile page) shows on this feed's cards too.
+  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+
   /** The player reached the end of the stream (an HLS end tag) before Realtime reported it. */
   const markEnded = useCallback((streamId: string) => {
     setItems((current) => applyStreamUpdate(current, { id: streamId, status: 'ended' }));
@@ -116,7 +132,7 @@ export function useFeed(mode: FeedMode, live = true) {
   const retry = useCallback(() => load('initial'), [load]);
 
   return useMemo(
-    () => ({ items, status, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed }),
-    [items, status, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed],
+    () => ({ items, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
+    [items, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
   );
 }

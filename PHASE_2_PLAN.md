@@ -108,6 +108,16 @@ Update this list in the same PR as the work.
   with "Usually live" and Go Live, an "N of M live" counter and an end card with 1–2 live; pull to
   refresh. Still open in #25: time-to-first-frame and 30-swipe memory measurements. Known gap:
   streams that go live after the list loads appear only on refresh
+- [x] **Profiles: P2-APP-06 (#14)**, merged Dec 8, 2026 (#156, with Reece's admin override; Sudip's
+  Dec 6 review fixes are in, his re-review wasn't waited for). `src/features/profile/`: P1 own
+  profile (Profile tab, with log out and the legal links in every state), P2 `/u/[username]` (Watch
+  live, Follow, games, the last 10 streams), W4 mini-profile sheet from a feed card's avatar or name.
+  Watch live and the LIVE badge jump to the stream in the feed. Blocks: either direction shows "This
+  profile isn't available" or "You blocked @x", from the viewer's own `blocks` rows and
+  `has_blocked_me(other)` (migration `20261208000100`, answers only for the caller). Only the latest
+  profile request sets the screen; a follow saved anywhere updates the feed and "Usually live". Not
+  in it: peak viewers (#23), edit profile (#15), report and block buttons (Phase 3). Tested on the
+  iOS Simulator and the Android emulator (Dec 4, 2026). **`has_blocked_me` needs `db push --remote`**
 
 **In progress**
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
