@@ -149,6 +149,9 @@ Update this list in the same PR as the work.
   (online duo: Phase 3, decision 021)
 
 **Not built, and not in any ticket yet**
+- `public.can_use_ringward_channel()` (migration `20261129000000`, on production) is `security
+  definer` in `public`, so any signed-in user can call it over the Data API with any `uid`. Move it
+  to `private` like `is_blocked_by` (#158) and `can_use_biosphere_channel` (#141). Sudip's area
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
   look" about enforcement, but there is no address or form). Needed before strangers use the app
 - "Forgot password?" on log-in. Small (Supabase `resetPasswordForEmail` plus a reset screen); not

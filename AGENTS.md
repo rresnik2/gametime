@@ -246,6 +246,12 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
   redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
   to `main`; still check a PR's base is `main` before merging.
+- **`db push --remote` refuses a migration dated before the last one already on the hosted
+  project.** A PR that sits open for days can fall behind: #140 and #141 (`20261202…`) had to be
+  renumbered to `20261208000200`/`000300` on Dec 8, 2026. Before merging a migration, compare its
+  timestamp with `npx supabase migration list --remote=<ref>` and rename it if it's older (only if
+  it has never been pushed). Two PRs can also pick the same timestamp (#156 and #163 both used
+  `20261207000100`): check `supabase/migrations/` on `main` first.
 - **A PR in a GitHub stack can't be merged with `gh pr merge`** ("part of a stack and must be
   merged using the asynchronous merge REST API"), and a draft can't merge at all. Mark it ready
   (`gh pr ready <n>`), then `gh api -X PUT repos/rresnik2/gametime/pulls/<n>/merge-async -f
