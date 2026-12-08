@@ -241,6 +241,14 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
   redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
   to `main`; still check a PR's base is `main` before merging.
+- **A PR in a GitHub stack can't be merged with `gh pr merge`** ("part of a stack and must be
+  merged using the asynchronous merge REST API"), and a draft can't merge at all. Mark it ready
+  (`gh pr ready <n>`), then `gh api -X PUT repos/rresnik2/gametime/pulls/<n>/merge-async -f
+  merge_method=squash -f merge_action=direct_merge -f sha=<head sha>` (add `-F bypass_rules=true`
+  only when Reece says to skip review) and poll `…/merge-async/<uuid>` until `merged` (Dec 8, 2026).
+  After a stacked PR is squash-merged, the next one's branch conflicts with `main` on every file the
+  lower PR touched: merge the lower PR's final branch head into it first, then `main`, and take the
+  upper branch's side only after checking `main`'s files equal that head.
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if
