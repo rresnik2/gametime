@@ -442,8 +442,8 @@ additional_redirect_urls = [
 ]
 
 [remotes.production.auth.email]
-# Real sign-ups must confirm their email address.
-enable_confirmations = true
+# No email confirmation: sign-up signs the user in at once (decision 024).
+enable_confirmations = false
 # Keep production's defaults rather than the fast local-dev values above.
 max_frequency = "1m"
 otp_length = 8
