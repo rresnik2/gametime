@@ -58,8 +58,10 @@ Update this list in the same PR as the work.
   `get_usually_live` call the new one. Merged Dec 7, 2026 (#159); pushed to the hosted project Dec 8, 2026
 - [x] **Sudip's PRs merged Dec 7, 2026:** #136 (#27 Ringward setup), #138 (#36 CI and previews),
   #142 (#29 round flow) and #144 (#64 sound)
-- [x] **No email confirmation** (Dec 8, 2026, [decision 024](docs/decisions/024-no-email-confirmation.md)):
-  off on the hosted project too, so sign-up signs the user in at once, as the wireframes assume
+- [x] **Email confirmation back on** (Dec 8, 2026, [decision 026](docs/decisions/026-email-confirmation-on.md),
+  replacing 024 from the same day): on for the hosted project, against bot sign-ups. **Left:** a
+  custom SMTP provider; Supabase's built-in sender only mails the org's team members, so others
+  can't finish signing up until then. CAPTCHA (Turnstile or hCaptcha) is a possible follow-up
 - [x] **P2-OPS-02 development build (#37):** closed Dec 8, 2026 without an EAS build. The team
   uses local development builds (`npx expo run:ios` / `run:android`, as tested Dec 3, 2026); the
   README quickstart says Expo Go can't run the app. `npm run build:dev` stays for install links

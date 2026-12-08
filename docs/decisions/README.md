@@ -27,8 +27,9 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [021](021-sound-in-phase-2-duo-parked.md) | Ringward's sound joins Phase 2; online duo stays parked until Phase 3 | Decided |
 | [022](022-web-playback-hls-js-first.md) | Web playback: hls.js first, the browser's own HLS as the fallback | Decided |
 | [023](023-wireframe-review-answers.md) | Answers to the wireframes' 14 open product questions | Decided |
-| [024](024-no-email-confirmation.md) | No email confirmation at sign-up | Decided |
+| [024](024-no-email-confirmation.md) | No email confirmation at sign-up | Superseded by 026 |
 | [025](025-launch-games-list.md) | The launch games list is the two originals plus nine genres | Decided |
+| [026](026-email-confirmation-on.md) | Email confirmation is back on | Decided |
 
 ## Adding a record
 
