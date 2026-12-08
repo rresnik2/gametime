@@ -64,17 +64,15 @@ Update this list in the same PR as the work.
 - [x] **P2-OPS-02 development build (#37):** closed Dec 8, 2026 without an EAS build. The team
   uses local development builds (`npx expo run:ios` / `run:android`, as tested Dec 3, 2026); the
   README quickstart says Expo Go can't run the app. `npm run build:dev` stays for install links
-
-**In progress**
-- [ ] **P3-VID-01 create-ingest (#59)**, in review (a Phase 3 ticket started early while D1 waits
-  on AWS account verification): `create-live-stream` Edge Function. `POST {}` returns the caller's
+- [x] **P3-VID-01 create-ingest (#59), merged Dec 8, 2026 (#163)** (a Phase 3 ticket started early
+  while D1 waits on AWS account verification): `create-live-stream` Edge Function. `POST {}` returns the caller's
   `{ ingest_url, stream_key, playback_url }`, creating an IVS Basic low-latency channel on first use;
   `POST { "action": "reset" }` stops any live broadcast and rotates the key. 16+ only (`can_stream`);
   IVS is called with SigV4 from the function's own secrets. New `stream_keys.ingest_url` and
   `playback_url` columns; Node tests (`npm run test:functions`, AWS's SigV4 test vectors) and pgTAP
   tests in `supabase/tests/stream_keys.test.sql`. **Not yet run against IVS or deployed:** needs D1's
   channel access, the IAM secrets (#71) and `db push --remote`
-- [ ] **P3-VID-02 video webhook (#60)**, in review, stacked on #59's PR: `video-webhook` Edge
+- [x] **P3-VID-02 video webhook (#60), merged Dec 8, 2026 (#164):** `video-webhook` Edge
   Function takes IVS "Stream State Change" events from an EventBridge API destination, refuses any
   request without the shared secret header, and calls `apply_stream_event`, which moves the
   streamer's `streams` row `pending → live → ended` (sets `started_at`, `ended_at`, `playback_id` =
@@ -84,6 +82,8 @@ Update this list in the same PR as the work.
   creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
   **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
   `VIDEO_WEBHOOK_SECRET` (#71), recorded payloads from D1, and `db push --remote`
+
+**In progress**
 - [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
   generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
   `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
