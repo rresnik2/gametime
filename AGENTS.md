@@ -111,7 +111,12 @@ the notes: open a small `docs/…` PR for them.
 | Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
 | Profiles | `src/features/profile/`: `api.ts` (`fetchProfile` by username or id: counts, games, last 10 streams, follow and block state), `use-profile.ts` (optimistic follow), `full-profile.tsx` (P1 in the Profile tab, P2 at `/u/[username]`), `mini-profile-sheet.tsx` (W4, from a feed card). `watchLive()` opens the Live tab with `?stream=<id>`; the feed jumps to it or fetches it (`fetchFeedRow`) |
 | Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
+<<<<<<< HEAD
+| App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
+| Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start); tests in `supabase/tests/feed.test.sql` |
+=======
 | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocked_me(other)` (signed in only: has this person blocked me?); tests in `supabase/tests/feed.test.sql` and `rls.test.sql` |
+>>>>>>> feat/profiles
 | Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's local storage |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
 | Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with injected dependencies, tested by `npm run test:functions` under Node 24). Shared code in `_shared/`: `sigv4.ts` (AWS request signing, Web Crypto only) and `ivs.ts` (the IVS calls we use). `create-live-stream` (P3-VID-01): a streamer's ingest and key reset; secrets `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`, optional `IVS_AWS_REGION`, set as Supabase function secrets (not set yet, #71). `video-webhook` (P3-VID-02): IVS start/end events from an EventBridge API destination (header `x-gametime-webhook-secret`, secret `VIDEO_WEBHOOK_SECRET`, `verify_jwt = false` in `config.toml`) into the service-role-only `apply_stream_event` RPC, which holds the stream lifecycle rules (not set up in AWS yet). The app's lint, typecheck and Jest skip `supabase/functions/`; Deno lint and deploy come with P3-OPS-01 (#70) |
@@ -236,6 +241,14 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
   redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
   to `main`; still check a PR's base is `main` before merging.
+- **A PR in a GitHub stack can't be merged with `gh pr merge`** ("part of a stack and must be
+  merged using the asynchronous merge REST API"), and a draft can't merge at all. Mark it ready
+  (`gh pr ready <n>`), then `gh api -X PUT repos/rresnik2/gametime/pulls/<n>/merge-async -f
+  merge_method=squash -f merge_action=direct_merge -f sha=<head sha>` (add `-F bypass_rules=true`
+  only when Reece says to skip review) and poll `…/merge-async/<uuid>` until `merged` (Dec 8, 2026).
+  After a stacked PR is squash-merged, the next one's branch conflicts with `main` on every file the
+  lower PR touched: merge the lower PR's final branch head into it first, then `main`, and take the
+  upper branch's side only after checking `main`'s files equal that head.
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if
@@ -266,6 +279,18 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   there; check it on a simulator or in a normal browser. On Android, `adb shell uiautomator dump`
   never returns while a video plays (the screen is never idle); use `adb exec-out screencap -p`.
   A cold-booted emulator may show "System UI isn't responding": tap Wait (Dec 3, 2026).
+- **Component tests (Jest, Testing Library 14):** `render()`, `act()`, `fireEvent()` and `userEvent`
+  calls return promises; await every one. An un-awaited `act()` doesn't fail its own test but breaks later
+  ones in the file ("Unable to find" for text that's there). `jest.mock()` factories can't use
+  imports: load helpers inside with `jest.requireActual('@/test/…')` (same module instance as the
+  test's import), and never put a JSX stub in a factory; put it in `src/test/` instead.
+  Jest's fake timers stop the Live tab from re-rendering after a state update (Dec 6, 2026): test
+  timed behavior on the component alone (`stream-card.test.tsx`), and drive the Live tab with real
+  timers and its buttons. To scroll the feed, `fireEvent.scroll` the `RCTScrollView` with a full
+  `nativeEvent` (`contentOffset`, `contentSize`, `layoutMeasurement`).
+- **Routes can't have tests next to them:** every file under `src/app/` is a route, so a
+  `__tests__` folder there becomes screens. Test a screen from its feature's `__tests__` by importing
+  `@/app/…`.
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in

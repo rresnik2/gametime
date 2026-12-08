@@ -117,7 +117,15 @@ Update this list in the same PR as the work.
   `has_blocked_me(other)` (migration `20261208000100`, answers only for the caller). Only the latest
   profile request sets the screen; a follow saved anywhere updates the feed and "Usually live". Not
   in it: peak viewers (#23), edit profile (#15), report and block buttons (Phase 3). Tested on the
-  iOS Simulator and the Android emulator (Dec 4, 2026). **`has_blocked_me` needs `db push --remote`**
+  iOS Simulator and the Android emulator (Dec 4, 2026). Its migration was pushed to the hosted project Dec 8, 2026
+- [x] **P2-OPS-03 app tests (#38)**, merged Dec 8, 2026 (#157, with Reece's admin override). Helpers
+  in `src/test/`: a fake Supabase client (`supabase.ts`: answer `rpc()` and `from()` calls per test,
+  read what the app sent, send Realtime changes), an `expo-router` stand-in, `renderWithApp()` (real
+  `AuthProvider`), row fixtures and a birth-date field without the native wheel; `src/test/setup.ts`
+  resets them and mocks AsyncStorage before every test. Component tests for sign-up validation, the
+  13+ screen and the Go Live gate, profiles, the feed card (player, follow, stream ended) and the
+  empty states (C0, C2, error, Following signed out and empty, a stream ending on the last card),
+  plus #154's and #156's review fixes. They run in CI's "App" job (`npm test`), 15 s per-test timeout
 
 **In progress**
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
