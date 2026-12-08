@@ -15,11 +15,19 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 6, 2026)
+## Status (updated Dec 8, 2026)
 
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **D1 decided** (Dec 7, 2026, [decision 001](docs/decisions/001-streaming-provider.md)):
+  Amazon IVS, on cost. `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88. The rest of the
+  spike (Sudip: OBS ingest, start/end events, latency, Android) is still open, and the channel type
+  (Basic, as costed) is set in #61
+- [x] **P2-GAME-03 Ringward round flow (#29):** title card with the keyboard and mouse controls, a
+  result card with the score and the best score this session ("NEW BEST!" when it's beaten), R to
+  restart at once, even mid-round. The best score is kept in memory only (`src/session.ts`); the
+  old `localStorage` best is gone, per decision 002's no saves of its own. Autopilot rounds don't count
 - [x] **P2-APP-01 sign-up, log-in, log-out (#9):** email and password with username (live
   availability check) and birth date, terms checkbox, under-13 screen with no account, mapped
   errors, session kept across restarts; Profile tab's signed-out and signed-in states. Tested on
@@ -40,6 +48,39 @@ Update this list in the same PR as the work.
   PR is a draft until then
 - [x] **Scope cut** (Nov 29, 2026): #93, #17, #15, #20, #32, #35 (Reece) and #105 (Sudip) moved to
   the Phase 3 milestone ([decision 016](docs/decisions/016-phase-2-scope-cut.md))
+- [x] **P3-GAME-02 Ringward sound (#64):** every sound synthesised in code with Web Audio (no audio
+  files to license), cues for the warning, block, perfect, BONK, start, win, lose and FRENZY!, a
+  ragtime music bed that speeds up in FRENZY!, a limiter for OBS, M to mute and - / = for volume
+  (session only), `?sound` for an OBS browser source. Merged Dec 7, 2026 (#144). Left: one listen
+  with OBS capturing (levels out of the red, `?sound` starts with no click)
+- [x] **Block lists private again (#158):** `is_blocked_by()` moved from `public` (callable by anyone
+  over the Data API) to a `private` schema the API doesn't serve; the chat policy, `get_feed` and
+  `get_usually_live` call the new one. Merged Dec 7, 2026 (#159); pushed to the hosted project Dec 8, 2026
+- [x] **Sudip's PRs merged Dec 7, 2026:** #136 (#27 Ringward setup), #138 (#36 CI and previews),
+  #142 (#29 round flow) and #144 (#64 sound)
+- [x] **No email confirmation** (Dec 8, 2026, [decision 024](docs/decisions/024-no-email-confirmation.md)):
+  off on the hosted project too, so sign-up signs the user in at once, as the wireframes assume
+- [x] **P2-OPS-02 development build (#37):** closed Dec 8, 2026 without an EAS build. The team
+  uses local development builds (`npx expo run:ios` / `run:android`, as tested Dec 3, 2026); the
+  README quickstart says Expo Go can't run the app. `npm run build:dev` stays for install links
+- [x] **P3-VID-01 create-ingest (#59), merged Dec 8, 2026 (#163)** (a Phase 3 ticket started early
+  while D1 waits on AWS account verification): `create-live-stream` Edge Function. `POST {}` returns the caller's
+  `{ ingest_url, stream_key, playback_url }`, creating an IVS Basic low-latency channel on first use;
+  `POST { "action": "reset" }` stops any live broadcast and rotates the key. 16+ only (`can_stream`);
+  IVS is called with SigV4 from the function's own secrets. New `stream_keys.ingest_url` and
+  `playback_url` columns; Node tests (`npm run test:functions`, AWS's SigV4 test vectors) and pgTAP
+  tests in `supabase/tests/stream_keys.test.sql`. **Not yet run against IVS or deployed:** needs D1's
+  channel access and the IAM secrets (#71); its migration was pushed Dec 8, 2026
+- [x] **P3-VID-02 video webhook (#60), merged Dec 8, 2026 (#164):** `video-webhook` Edge
+  Function takes IVS "Stream State Change" events from an EventBridge API destination, refuses any
+  request without the shared secret header, and calls `apply_stream_event`, which moves the
+  streamer's `streams` row `pending → live → ended` (sets `started_at`, `ended_at`, `playback_id` =
+  IVS stream id, `playback_url`). Repeats, end-before-start and delayed events from older
+  broadcasts are no-ops; pgTAP tests in `supabase/tests/stream_events.test.sql`, Node tests on
+  example payloads. **Known gap for P3-APP-01:** a broadcast that starts before the app's Go Live
+  creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
+  **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
+  `VIDEO_WEBHOOK_SECRET` (#71) and recorded payloads from D1; its migration was pushed Dec 8, 2026
 - [x] **P2-VID-01 StreamPlayer (#24):** `StreamPlayer` in `src/features/player/` plays an HLS URL
   with expo-video on iOS and Android and hls.js on web ([decision
   022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
@@ -48,70 +89,51 @@ Update this list in the same PR as the work.
 - [x] **Feed data: #94, #19, #21, #22:** `streams.orientation`, the ranked `get_feed(mode, cursor,
   page_size, favorite_game_ids)`, `get_profile_counts`, `is_username_available` (sign-up uses it) and
   `get_usually_live` (#22 re-scoped Dec 3, 2026 by decision 023: no schedule card). pgTAP tests in
-  `supabase/tests/feed.test.sql`. Merged Dec 6, 2026 (#151). **Not on the hosted database yet:**
-  its four migrations wait for `npx supabase db push --remote` (Reece's go-ahead); until then
-  production's sign-up username check and the feed RPCs fail
+  `supabase/tests/feed.test.sql`. Merged Dec 6, 2026 (#151); pushed to the hosted project Dec 8, 2026
 - [x] **P2-APP-02 age gate (#10):** native date wheel at sign-up (three selects on web); Go Live gated
   per G0 (signed out, no birth date, 13–15); a failed under-13 check is remembered on the device
-  (`gametime.failedAgeCheck`, decision 023). Adds `@react-native-community/datetimepicker` (#37).
+  (`gametime.failedAgeCheck`, decision 023). Adds `@react-native-community/datetimepicker`.
   Merged Dec 6, 2026 (#152)
 - [x] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18):** `/onboarding` on a
   device's first open (pick 3+ games, no skip); picks stay on the device and go to `favorite_games`
   only for an account signed up on it. Merged Dec 6, 2026 (#153)
+- [x] **Live feed: P2-APP-04 (#12), P2-APP-05 (#13), P2-VID-03 (#26), P2-APP-08 (#16), P2-DES-02
+  (#33), and P2-VID-02 (#25) except its measurements**, merged Dec 8, 2026 (#154, with Reece's
+  admin override; Sudip's Dec 6 review fixes are in, his re-review wasn't waited for):
+  `src/features/feed/`. Vertical paging list on `get_feed` with a For You / Following toggle; only
+  the visible card plays, its neighbours preload paused, the rest have no player; pauses when the
+  tab, app or browser tab is out of view; Realtime marks ended streams ("Stream ended", follow, next
+  in 5 s, none with reduced motion) and updates viewer counts; haptic tick per card on native
+  (`expo-haptics`); one-time swipe hint (O3). Cold start per C0–C2 and decision 023: "Nobody's live"
+  with "Usually live" and Go Live, an "N of M live" counter and an end card with 1–2 live; pull to
+  refresh. Still open in #25: time-to-first-frame and 30-swipe memory measurements. Known gap:
+  streams that go live after the list loads appear only on refresh
+- [x] **Profiles: P2-APP-06 (#14)**, merged Dec 8, 2026 (#156, with Reece's admin override; Sudip's
+  Dec 6 review fixes are in, his re-review wasn't waited for). `src/features/profile/`: P1 own
+  profile (Profile tab, with log out and the legal links in every state), P2 `/u/[username]` (Watch
+  live, Follow, games, the last 10 streams), W4 mini-profile sheet from a feed card's avatar or name.
+  Watch live and the LIVE badge jump to the stream in the feed. Blocks: either direction shows "This
+  profile isn't available" or "You blocked @x", from the viewer's own `blocks` rows and
+  `has_blocked_me(other)` (migration `20261208000100`, answers only for the caller). Only the latest
+  profile request sets the screen; a follow saved anywhere updates the feed and "Usually live". Not
+  in it: peak viewers (#23), edit profile (#15), report and block buttons (Phase 3). Tested on the
+  iOS Simulator and the Android emulator (Dec 4, 2026). Its migration was pushed to the hosted project Dec 8, 2026
+- [x] **P2-OPS-03 app tests (#38)**, merged Dec 8, 2026 (#157, with Reece's admin override). Helpers
+  in `src/test/`: a fake Supabase client (`supabase.ts`: answer `rpc()` and `from()` calls per test,
+  read what the app sent, send Realtime changes), an `expo-router` stand-in, `renderWithApp()` (real
+  `AuthProvider`), row fixtures and a birth-date field without the native wheel; `src/test/setup.ts`
+  resets them and mocks AsyncStorage before every test. Component tests for sign-up validation, the
+  13+ screen and the Go Live gate, profiles, the feed card (player, follow, stream ended) and the
+  empty states (C0, C2, error, Following signed out and empty, a stream ending on the last card),
+  plus #154's and #156's review fixes. They run in CI's "App" job (`npm test`), 15 s per-test timeout
 
 **In progress**
-- [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
-  and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
-- [ ] **Live feed: P2-APP-04 (#12), P2-APP-05 (#13), P2-VID-02 (#25), P2-VID-03 (#26), P2-APP-08 (#16),
-  P2-DES-02 (#33)**, PR #154: `src/features/feed/`. Vertical paging list on `get_feed` with a For
-  You / Following toggle; only the visible card plays, its neighbours preload paused, the rest have
-  no player; pauses when the tab, app or browser tab is out of view; Realtime marks ended streams
-  ("Stream ended", follow, next in 5 s, none with reduced motion) and updates viewer counts; haptic
-  tick per card on native (`expo-haptics`, a native module for #37); one-time swipe hint (O3). Cold
-  start per C0–C2 and decision 023: "Nobody's live" with "Usually live" and Go Live, an "N of M
-  live" counter and an end card with 1–2 live; pull to refresh, also on "Nobody's live". Sudip's
-  Dec 6, 2026 review fixes are in: an ended last card moves on once (no refresh loop), and a
-  refresh goes back to the top card. Still open in #25: time-to-first-frame and 30-swipe memory
-  measurements. Known gap: streams that go live after the list loads appear only on refresh
-  (Realtime handles UPDATEs of streams already listed)
-
-- [ ] **Profiles: P2-APP-06 (#14)**, draft PR that lands after the live feed (it builds on it);
-  #21's RPCs are in the feed-data PR. `src/features/profile/`: P1 own profile (Profile tab, with
-  log out and the legal links), P2 `/u/[username]` (Watch live, Follow, games, the last 10
-  streams), W4 mini-profile sheet from a feed card's avatar or name (swipe down or tap outside to
-  close; Follow stays in step with the card). Watch live and the LIVE badge go back to the feed
-  and jump to the stream, fetching it if it isn't loaded. Blocks: either direction shows "This
-  profile isn't available" or "You blocked @x". Not in it: peak viewers (no column until #23),
-  edit profile (#15), report and block buttons (Phase 3). Tested on the iOS Simulator and the
-  Android emulator (Dec 4, 2026). It also fixes a #154 bug: after log in or log out the feed kept
-  the old list's active card, so the top card showed another stream's viewer count and didn't play.
-  Sudip's Dec 6, 2026 review fixes: Log out and the terms show in every state of the Profile tab
-  (a failed load no longer hides them); only the latest profile request sets the screen, and a new
-  key never shows the previous person; the profile refreshes when you come back to it; a follow saved
-  anywhere updates the feed's cards and "Usually live"; a blocker's name isn't in the bar. Blocks
-  now come from the viewer's own `blocks` rows and `has_blocked_me(other)` (migration
-  `20261207000100`, answers only for the caller), because #159 removes `public.is_blocked_by()`.
-  Needs `db push --remote` after merge
-- [ ] **P2-OPS-03 app tests (#38)**, draft PR that lands last (it tests the age gate, live feed and
-  profiles PRs, so it's stacked on #156 with #152 merged in). Helpers in `src/test/`: a fake Supabase
-  client (`supabase.ts`: answer `rpc()` and `from()` calls per test, read what the app sent, send
-  Realtime changes), an
-  `expo-router` stand-in, `renderWithApp()` (real `AuthProvider`), row fixtures and a birth-date
-  field without the native wheel; `src/test/setup.ts` resets them and mocks AsyncStorage before
-  every test. Component tests for sign-up validation, the 13+ screen and the Go Live gate, profiles, the feed
-  card (player, follow, stream ended) and the empty states (C0, C2, error, Following signed out and
-  empty, a stream ending on the last card). They run in CI's existing "App" job (`npm test`), with
-  a 15 s per-test timeout. They caught a #154 bug, fixed there (Dec 6, 2026): on an ended card the
-  covered Follow button was still reachable by screen readers. They also check #154's review fixes
-  (the countdown moves on once while the feed re-renders, and a reload starts at the top card) and
-  #156's (Log out stays when your profile fails to load, the sheet ignores an older streamer's late
-  profile, a blocker's name stays hidden, a follow on a profile page reaches the feed)
-
-**Open questions for Reece**
-- [ ] **Email confirmation:** the wireframes assume it's off; the hosted project has
-  `enable_confirmations = true` (`[remotes.production]` in `supabase/config.toml`). Sign-up
-  handles both (it shows "Check your email" when no session comes back). Pick one and fix
-  whichever is wrong
+- [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
+  OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
+  #140 (production games list: Reece and Sudip agree the list, duplicate colour), #141 (Biosphere
+  channel policies: merge and push with or before #140), #143 and #145 (changes requested, not yet
+  addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
+  (online duo: Phase 3, decision 021)
 
 **Not built, and not in any ticket yet**
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
