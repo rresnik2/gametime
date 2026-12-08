@@ -55,8 +55,7 @@ Update this list in the same PR as the work.
   with OBS capturing (levels out of the red, `?sound` starts with no click)
 - [x] **Block lists private again (#158):** `is_blocked_by()` moved from `public` (callable by anyone
   over the Data API) to a `private` schema the API doesn't serve; the chat policy, `get_feed` and
-  `get_usually_live` call the new one. Merged Dec 7, 2026 (#159). **Not on the hosted project yet:**
-  needs `db push --remote`, after #151's four migrations
+  `get_usually_live` call the new one. Merged Dec 7, 2026 (#159); pushed to the hosted project Dec 8, 2026
 - [x] **Sudip's PRs merged Dec 7, 2026:** #136 (#27 Ringward setup), #138 (#36 CI and previews),
   #142 (#29 round flow) and #144 (#64 sound)
 - [x] **No email confirmation** (Dec 8, 2026, [decision 024](docs/decisions/024-no-email-confirmation.md)):
@@ -71,7 +70,7 @@ Update this list in the same PR as the work.
   IVS is called with SigV4 from the function's own secrets. New `stream_keys.ingest_url` and
   `playback_url` columns; Node tests (`npm run test:functions`, AWS's SigV4 test vectors) and pgTAP
   tests in `supabase/tests/stream_keys.test.sql`. **Not yet run against IVS or deployed:** needs D1's
-  channel access, the IAM secrets (#71) and `db push --remote`
+  channel access and the IAM secrets (#71); its migration was pushed Dec 8, 2026
 - [x] **P3-VID-02 video webhook (#60), merged Dec 8, 2026 (#164):** `video-webhook` Edge
   Function takes IVS "Stream State Change" events from an EventBridge API destination, refuses any
   request without the shared secret header, and calls `apply_stream_event`, which moves the
@@ -81,44 +80,42 @@ Update this list in the same PR as the work.
   example payloads. **Known gap for P3-APP-01:** a broadcast that starts before the app's Go Live
   creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
   **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
-  `VIDEO_WEBHOOK_SECRET` (#71), recorded payloads from D1, and `db push --remote`
+  `VIDEO_WEBHOOK_SECRET` (#71) and recorded payloads from D1; its migration was pushed Dec 8, 2026
+- [x] **P2-VID-01 StreamPlayer (#24):** `StreamPlayer` in `src/features/player/` plays an HLS URL
+  with expo-video on iOS and Android and hls.js on web ([decision
+  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
+  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`.
+  Merged Dec 6, 2026 (#149)
+- [x] **Feed data: #94, #19, #21, #22:** `streams.orientation`, the ranked `get_feed(mode, cursor,
+  page_size, favorite_game_ids)`, `get_profile_counts`, `is_username_available` (sign-up uses it) and
+  `get_usually_live` (#22 re-scoped Dec 3, 2026 by decision 023: no schedule card). pgTAP tests in
+  `supabase/tests/feed.test.sql`. Merged Dec 6, 2026 (#151); pushed to the hosted project Dec 8, 2026
+- [x] **P2-APP-02 age gate (#10):** native date wheel at sign-up (three selects on web); Go Live gated
+  per G0 (signed out, no birth date, 13–15); a failed under-13 check is remembered on the device
+  (`gametime.failedAgeCheck`, decision 023). Adds `@react-native-community/datetimepicker`.
+  Merged Dec 6, 2026 (#152)
+- [x] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18):** `/onboarding` on a
+  device's first open (pick 3+ games, no skip); picks stay on the device and go to `favorite_games`
+  only for an account signed up on it. Merged Dec 6, 2026 (#153)
+- [x] **Live feed: P2-APP-04 (#12), P2-APP-05 (#13), P2-VID-03 (#26), P2-APP-08 (#16), P2-DES-02
+  (#33), and P2-VID-02 (#25) except its measurements**, merged Dec 8, 2026 (#154, with Reece's
+  admin override; Sudip's Dec 6 review fixes are in, his re-review wasn't waited for):
+  `src/features/feed/`. Vertical paging list on `get_feed` with a For You / Following toggle; only
+  the visible card plays, its neighbours preload paused, the rest have no player; pauses when the
+  tab, app or browser tab is out of view; Realtime marks ended streams ("Stream ended", follow, next
+  in 5 s, none with reduced motion) and updates viewer counts; haptic tick per card on native
+  (`expo-haptics`); one-time swipe hint (O3). Cold start per C0–C2 and decision 023: "Nobody's live"
+  with "Usually live" and Go Live, an "N of M live" counter and an end card with 1–2 live; pull to
+  refresh. Still open in #25: time-to-first-frame and 30-swipe memory measurements. Known gap:
+  streams that go live after the list loads appear only on refresh
 
 **In progress**
-- [ ] **Feed data: #94, #19, #21, #22**, in review in one PR (they share the seed and the
-  generated types; Sudip reviews #94's `streams` change): `streams.orientation` (also returned by
-  `get_live_feed`), the ranked `get_feed(mode, cursor, page_size, favorite_game_ids)` with its
-  weights as named constants, `get_profile_counts`, `is_username_available` (sign-up now uses it), and
-  `get_usually_live` for the cold-start screens (#22 re-scoped Dec 3, 2026: decision 023 dropped the
-  schedule card, so there's no `scheduled_streams` table; #16 and #33 changed to match). pgTAP tests in `supabase/tests/feed.test.sql`.
-  Needs `db push --remote` after merge
-- [ ] **P2-VID-01 StreamPlayer (#24)**, in review: `StreamPlayer` in `src/features/player/` plays
-  an HLS URL with expo-video on iOS and Android and hls.js on web ([decision
-  022](docs/decisions/022-web-playback-hls-js-first.md)); muted autoplay, tap to unmute, loading,
-  buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
-  plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
-  emulator with local dev builds; no EAS build needed (#37 can reuse them)
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
   OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
   #140 (production games list: Reece and Sudip agree the list, duplicate colour), #141 (Biosphere
   channel policies: merge and push with or before #140), #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
-
-- [ ] **P2-APP-02 age gate (#10)**, in review: sign-up's birth date is a native date wheel on
-  iOS and Android and three selects on web (wireframe A2), with nothing preselected. Go Live is gated
-  (wireframe G0): signed out → sign-up prompt, no birth date → "Add your birth date" (saved once, never
-  editable), 13–15 → "Streaming is for 16+". A failed under-13 check, at sign-up or
-  on Go Live, is remembered on the device until that date turns 13 (decision 023, question 4); it
-  stores only that day (`gametime.failedAgeCheck`), not the birth date. Ages are counted on the UTC
-  date, like the database's `current_date`. Adds `@react-native-community/datetimepicker`, a native
-  module: it goes into the #37 development build
-
-- [ ] **P2-APP-03 onboarding (#11) and P2-DATA-01 device favorites (#18)**, in review: first open
-  on a device goes to `/onboarding` (O2: pick 3+ games, no skip per decision 023), then the Live
-  tab. Picks are stored on the device (`src/features/favorites/store.ts`) and copied into
-  `favorite_games` only for an account signed up on this device (at its first sign-in when email
-  confirmation is on), then cleared from the device. Signed-in users never see onboarding, and
-  neither does a build without Supabase settings. The O3 swipe hint comes with the feed (#12)
 
 **Not built, and not in any ticket yet**
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
@@ -170,5 +167,5 @@ keyboard duo stays.
   gate demo (Dec 4), wireframe review, prototype and hosting checks. If week 3 ends without #24 merged, cut more.
 - **D1 spike slipping** delays Sudip's OBS readability check (#30) and the viewer-count job (#23).
   The feed itself doesn't wait: it plays seed streams.
-- **New native modules** (`expo-video`, `@react-native-community/datetimepicker`) need a new development build; EAS build credits are
+- **New native modules** (`expo-video`, `expo-haptics`, `@react-native-community/datetimepicker`) need a new development build; EAS build credits are
   limited, so batch native changes into one build (#37).
