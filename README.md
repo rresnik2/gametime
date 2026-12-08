@@ -37,6 +37,7 @@ date picker). Use a development build instead:
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Jest (`jest-expo`) |
 | `npm run test:scripts` | Node tests for repo scripts (CI failure triage in `scripts/ci-triage/`) |
+| `npm run test:functions` | Node tests for the Edge Functions in `supabase/functions/` (no Deno needed) |
 | `npm run build:web` | Static web export to `dist/` |
 | `npm run icons` | Regenerate the app icons, splash and favicon from `assets/brand/mark.svg` |
 | `npm run legal:docs` | Rewrite `docs/legal/*.md` from `src/features/legal/documents.ts` (Jest fails if they differ) |
