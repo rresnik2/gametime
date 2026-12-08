@@ -18,9 +18,14 @@ cp .env.example .env   # fill in once the Supabase project exists
 npm start              # then press i (iOS), a (Android) or w (web)
 ```
 
-On a phone, scan the QR code with Expo Go. Once the app adds native modules that Expo Go doesn't
-include (video playback, for example), switch to a development build with
-`npx eas-cli@latest build --profile development`.
+Expo Go can't run the app: it uses native modules Expo Go doesn't include (`expo-video`, the
+date picker). Use a development build instead:
+
+- **Local (no EAS credits):** `npx expo run:ios` or `npx expo run:android` builds and installs it on a
+  simulator, emulator or plugged-in phone, then `npm start` serves the code. AGENTS.md's tooling
+  pitfalls cover CocoaPods and the Android emulator.
+- **Install link for the team:** `npm run build:dev` (EAS; ask before starting one, the free plan's
+  build credits are limited).
 
 ## Scripts
 
