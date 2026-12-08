@@ -90,7 +90,7 @@ Update this list in the same PR as the work.
   key never shows the previous person; the profile refreshes when you come back to it; a follow saved
   anywhere updates the feed's cards and "Usually live"; a blocker's name isn't in the bar. Blocks
   now come from the viewer's own `blocks` rows and `has_blocked_me(other)` (migration
-  `20261207000100`, answers only for the caller), because #159 removes `public.is_blocked_by()`.
+  `20261208000100`, answers only for the caller), because #159 removes `public.is_blocked_by()`.
   Needs `db push --remote` after merge
 
 **Open questions for Reece**
