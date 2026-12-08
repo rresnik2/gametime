@@ -43,7 +43,7 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   rows of live streams, and host and partner always read their own. Signed-in includes anonymous
   sessions if D4 turns them on; P3-DATA-07 refuses them for launches.
 - **The Biosphere Realm (P3-DATA-08, Dec 2, 2026; decisions 017 and 018):** the same model. Migration
-  `supabase/migrations/20261202000000_biosphere_sessions_and_realtime.sql`, tests in
+  `supabase/migrations/20261208000300_biosphere_sessions_and_realtime.sql`, tests in
   `supabase/tests/biosphere_sessions.test.sql`. Broadcast only, private channels only:
   | Topic | Receive | Send |
   |---|---|---|

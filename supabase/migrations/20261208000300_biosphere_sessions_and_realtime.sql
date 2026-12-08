@@ -36,9 +36,11 @@ grant update (omens_enabled, chaos_enabled) on public.game_sessions to authentic
 
 -- Whether a user may use a Biosphere channel. Reads streams with elevated rights so the answer
 -- doesn't depend on that table's read policies; it only ever answers yes/no.
+-- In `private` (not served by the Data API), like `private.is_blocked_by()` (#158): a definer
+-- helper in `public` would be callable over HTTP with any uid. The policies below still call it.
 --   action 'receive' or 'send'; topic is realtime.topic().
 -- public.ringward_topic_stream_id() parses '<prefix>:<uuid>' for any prefix.
-create function public.can_use_biosphere_channel(uid uuid, topic text, action text)
+create function private.can_use_biosphere_channel(uid uuid, topic text, action text)
 returns boolean
 language plpgsql
 stable
@@ -68,19 +70,19 @@ begin
 end;
 $$;
 
-revoke execute on function public.can_use_biosphere_channel(uuid, text, text) from public, anon;
-grant execute on function public.can_use_biosphere_channel(uuid, text, text) to authenticated;
+revoke execute on function private.can_use_biosphere_channel(uuid, text, text) from public, anon;
+grant execute on function private.can_use_biosphere_channel(uuid, text, text) to authenticated;
 
 create policy "Biosphere channels: receive" on realtime.messages
   for select to authenticated
   using (
     realtime.messages.extension = 'broadcast'
-    and public.can_use_biosphere_channel((select auth.uid()), (select realtime.topic()), 'receive')
+    and private.can_use_biosphere_channel((select auth.uid()), (select realtime.topic()), 'receive')
   );
 
 create policy "Biosphere channels: send" on realtime.messages
   for insert to authenticated
   with check (
     realtime.messages.extension = 'broadcast'
-    and public.can_use_biosphere_channel((select auth.uid()), (select realtime.topic()), 'send')
+    and private.can_use_biosphere_channel((select auth.uid()), (select realtime.topic()), 'send')
   );
