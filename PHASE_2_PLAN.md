@@ -59,6 +59,10 @@ Update this list in the same PR as the work.
   buffering, error and ended states, and the video's real aspect ratio. Dev screen `/dev/player`
   plays every seeded stream. Tested Dec 3, 2026 on web (Chrome), the iOS Simulator and an Android
   emulator with local dev builds; no EAS build needed (#37 can reuse them)
+- [ ] **Block lists private again (#158)**, in review: `is_blocked_by()` moves from `public`
+  (callable by anyone over the Data API) to a `private` schema the API doesn't serve; the chat
+  policy, `get_feed` and `get_usually_live` call the new one. Needs `db push --remote` after
+  merge, together with or after #151's migrations
 - [ ] Sudip's PRs #136–#145, reviewed Dec 3, 2026. Changes requested on #137, #138, #140, #143
   and #145; the rest have small fixes. #144 (sound) is in Phase 2 (decision 021)
 
