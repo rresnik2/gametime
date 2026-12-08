@@ -1,6 +1,6 @@
 # 024. No email confirmation at sign-up
 
-- **Status:** Decided
+- **Status:** Superseded by [026](026-email-confirmation-on.md) (Dec 8, 2026)
 - **Date:** Dec 8, 2026
 - **Decided by:** Reece (app owner)
 
