@@ -6,7 +6,7 @@
 --   kartqueen    ...b002  a stranger to scroller's session
 --   squadseeker  ...b007  host of a pending Ringward stream with no partner
 begin;
-select plan(26);
+select plan(29);
 
 -- Fixtures, as the database owner (the service role writes stream status). Everything here is
 -- rolled back at the end.
@@ -243,6 +243,14 @@ select is(
   tst.received('ringward-duo:' || (select id from tst.fx where name = 'live')),
   0, 'a stranger cannot read the duo channel'
 );
+
+-- The channel check is in `private`, not the API-exposed `public` schema (20261208000500).
+select hasnt_function('public', 'can_use_ringward_channel', array['uuid', 'text', 'text'],
+  'can_use_ringward_channel is not in the API-exposed public schema');
+select is_definer('private', 'can_use_ringward_channel', array['uuid', 'text', 'text'],
+  'private.can_use_ringward_channel reads streams and sessions with elevated rights');
+select ok(not has_function_privilege('anon', 'private.can_use_ringward_channel(uuid, text, text)', 'execute'),
+  'anon may not call the channel check');
 
 select * from finish();
 rollback;

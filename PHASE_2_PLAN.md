@@ -141,6 +141,11 @@ Update this list in the same PR as the work.
   is in `private`, not `public` (#158's rule). Migration `20261208000300`, pushed to the hosted
   project Dec 8, 2026
 
+- [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
+  was `security definer` in `public`, callable over the Data API with any user's id. Migration
+  `20261208000500` moves it, like #158 and #141; logic unchanged, Ringward's channel tests pass.
+  Pushed to the hosted project Dec 8, 2026
+
 **In progress**
 - [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
   heartbeats every 20 s from the card on screen, a pg_cron snapshot every 30 s into
@@ -160,9 +165,6 @@ Update this list in the same PR as the work.
   (online duo: Phase 3, decision 021)
 
 **Not built, and not in any ticket yet**
-- `public.can_use_ringward_channel()` (migration `20261129000000`, on production) is `security
-  definer` in `public`, so any signed-in user can call it over the Data API with any `uid`. Move it
-  to `private` like `is_blocked_by` (#158) and `can_use_biosphere_channel` (#141). Sudip's area
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
   look" about enforcement, but there is no address or form). Needed before strangers use the app
 - "Forgot password?" on log-in. Small (Supabase `resetPasswordForEmail` plus a reset screen); not
