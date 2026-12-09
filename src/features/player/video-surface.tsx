@@ -1,6 +1,7 @@
 import { useEventListener } from 'expo';
-import { useVideoPlayer, VideoView, type VideoPlayer } from 'expo-video';
+import { useVideoPlayer, VideoView, type BufferOptions, type VideoPlayer } from 'expo-video';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { aspectRatioOf } from './player-state';
 import type { VideoSurfaceProps } from './types';
@@ -9,6 +10,16 @@ import { useLatest } from './use-latest';
 // Outside the component: the React Compiler won't let a component mutate a hook's return value.
 const setMuted = (player: VideoPlayer, muted: boolean) => {
   player.muted = muted;
+};
+
+// Android (ExoPlayer) buffers 50 s ahead by default, paused or not, so each preloading neighbour
+// in the feed fetched and parsed most of a minute of video while the card on screen was starting.
+// A paused player only needs enough to show its first frame and start at once (#25); the playing
+// one gets 20 s, the default expo-video documents. iOS decides for itself and is left alone.
+const PRELOAD_BUFFER: BufferOptions = { preferredForwardBufferDuration: 4 };
+const PLAYING_BUFFER: BufferOptions = { preferredForwardBufferDuration: 20 };
+const setBuffer = (player: VideoPlayer, active: boolean) => {
+  if (Platform.OS === 'android') player.bufferOptions = active ? PLAYING_BUFFER : PRELOAD_BUFFER;
 };
 
 /**
@@ -32,6 +43,7 @@ export function VideoSurface({
 
   const player = useVideoPlayer({ uri, contentType: 'hls' }, (p) => {
     p.muted = muted;
+    setBuffer(p, active);
     if (active) p.play();
   });
 
@@ -46,6 +58,7 @@ export function VideoSurface({
   }, [player, muted]);
 
   useEffect(() => {
+    setBuffer(player, active);
     if (active) player.play();
     else player.pause();
   }, [player, active]);

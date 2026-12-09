@@ -151,8 +151,12 @@ Update this list in the same PR as the work.
   are released, and playback pauses when hidden (all built in #154). Dec 8, 2026: a dev-only
   timer logs `[feed] first frame N ms` after each swipe (`src/features/feed/first-frame-timer.ts`);
   30-swipe runs on Chrome, the iPhone 17e simulator and the Android emulator are in the PR. Memory
-  levels off on all three. **Left:** the same run on a real mid-range Android and an iPhone, and
-  Android's slower preload (p90 about 1 s). Landscape joining moved to Phase 3 with #93
+  levels off on all three. Dec 8, 2026: Android's paused neighbours buffered 50 s each (ExoPlayer's
+  default) and starved the card on screen; they now keep 4 s and the playing one 20 s
+  (`video-surface.tsx`, Android only). Emulator after a swipe, 3 × 30 swipes each: median 163 → 93
+  ms, p90 1.35 s → 347 ms, PSS about 470 → 430 MB. The emulator has 1 vCPU, which inflates its
+  tail. **Left:** the same run on a real mid-range Android and an iPhone. Landscape joining moved
+  to Phase 3 with #93
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
   OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
   #143 and #145 (changes requested, not yet
