@@ -325,9 +325,6 @@ isOneToOne: false
 "can_stream":
 { Args: { "uid": string }; Returns: boolean
                            },
-"can_use_ringward_channel":
-{ Args: { "action": string,"topic": string,"uid": string }; Returns: boolean
-                           },
 "get_feed":
 { Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
               "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"next_cursor": string,"orientation": Database["public"]['Enums']["stream_orientation"],"playback_id": string,"playback_url": string,"score": number,"started_at": string,"stream_id": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string,"title": string,"viewer_count": number
