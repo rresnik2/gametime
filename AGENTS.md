@@ -308,6 +308,13 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
 - **Routes can't have tests next to them:** every file under `src/app/` is a route, so a
   `__tests__` folder there becomes screens. Test a screen from its feature's `__tests__` by importing
   `@/app/…`.
+- **Android emulator timings are CPU-starved:** `Medium_Phone_API_37.0` has 1 vCPU
+  (`hw.cpu.ncore=1`), so the JS thread, UI thread and every ExoPlayer share one core; under that
+  load about half of `adb shell input swipe` gestures don't register, so swipe until you have 30
+  `[feed] first frame` samples rather than counting swipes. `console.log` debugging through Metro
+  slows it further; measure without it. Opening the dev-client URL while the app runs can crash it
+  ("App react context shouldn't be created before"): `am force-stop` first. expo-video's docs say
+  Android buffers 20 s ahead; the code default is 50 s (Dec 8, 2026, #25).
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in
