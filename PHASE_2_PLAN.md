@@ -142,6 +142,12 @@ Update this list in the same PR as the work.
   project Dec 8, 2026
 
 **In progress**
+- [ ] **P2-VID-02 Feed playback lifecycle (#25)**: one player plays, neighbours preload, the rest
+  are released, and playback pauses when hidden (all built in #154). Dec 8, 2026: a dev-only
+  timer logs `[feed] first frame N ms` after each swipe (`src/features/feed/first-frame-timer.ts`);
+  30-swipe runs on Chrome, the iPhone 17e simulator and the Android emulator are in the PR. Memory
+  levels off on all three. **Left:** the same run on a real mid-range Android and an iPhone, and
+  Android's slower preload (p90 about 1 s). Landscape joining moved to Phase 3 with #93
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
   OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
   #143 and #145 (changes requested, not yet
