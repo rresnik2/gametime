@@ -267,16 +267,36 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
-                },"streams": {
+                },"stream_viewers": {
                   Row: {
-                    "created_at": string,"ended_at": string | null,"game_id": string,"id": string,"orientation": Database["public"]['Enums']["stream_orientation"],"playback_id": string | null,"playback_url": string | null,"started_at": string | null,"status": Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count": number
+                    "seen_at": string,"stream_id": string,"viewer_key": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"ended_at"?: string | null,"game_id": string,"id"?: string,"orientation"?: Database["public"]['Enums']["stream_orientation"],"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count"?: number
+                    "seen_at"?: string,"stream_id": string,"viewer_key": string
                   }
                   Update: {
-                    "created_at"?: string,"ended_at"?: string | null,"game_id"?: string,"id"?: string,"orientation"?: Database["public"]['Enums']["stream_orientation"],"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title"?: string,"user_id"?: string,"viewer_count"?: number
+                    "seen_at"?: string,"stream_id"?: string,"viewer_key"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stream_viewers_stream_id_fkey"
+      columns: ["stream_id"]
+isOneToOne: false
+      referencedRelation: "streams"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"streams": {
+                  Row: {
+                    "created_at": string,"ended_at": string | null,"game_id": string,"id": string,"orientation": Database["public"]['Enums']["stream_orientation"],"peak_viewer_count": number,"playback_id": string | null,"playback_url": string | null,"started_at": string | null,"status": Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"ended_at"?: string | null,"game_id": string,"id"?: string,"orientation"?: Database["public"]['Enums']["stream_orientation"],"peak_viewer_count"?: number,"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title": string,"user_id": string,"viewer_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"ended_at"?: string | null,"game_id"?: string,"id"?: string,"orientation"?: Database["public"]['Enums']["stream_orientation"],"peak_viewer_count"?: number,"playback_id"?: string | null,"playback_url"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["stream_status"],"title"?: string,"user_id"?: string,"viewer_count"?: number
                   }
                   Relationships: [
                     {
@@ -330,6 +350,9 @@ isOneToOne: false
                            },
 "has_blocked_me":
 { Args: { "other": string }; Returns: boolean
+                           },
+"heartbeat_stream":
+{ Args: { "anon_key"?: string,"target_stream": string }; Returns: undefined
                            },
 "is_username_available":
 { Args: { "name": string }; Returns: boolean

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { FlatList } from 'react-native';
 
 import { setLocalFavorites } from '@/features/favorites/store';
@@ -99,6 +99,21 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
     expect(await screen.findByText('Ringward speedruns', {}, { timeout: 2000 })).toBeOnTheScreen();
     expect(screen.getByText('1 of 2 live')).toBeOnTheScreen();
     expect(screen.getByText('2 streams live right now')).toBeOnTheScreen();
+  });
+
+  it('counts the viewer on the stream on screen (P2-DATA-06)', async () => {
+    fakeSupabase.onRpc('get_feed', {
+      data: [feedRow(), feedRow({ stream_id: 'stream-2', streamer_username: 'kartqueen', title: 'Kart practice' })],
+    });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    fakeSupabase.onRpc('heartbeat_stream', { data: null });
+    await renderFeed();
+
+    expect(await screen.findByText('Ringward speedruns', {}, { timeout: 2000 })).toBeOnTheScreen();
+    await waitFor(() => expect(fakeSupabase.calls.rpc.some((c) => c.name === 'heartbeat_stream')).toBe(true));
+    const beats = fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream');
+    expect(beats.map((c) => c.args?.target_stream)).toEqual([feedRow().stream_id]);
+    expect(beats[0].args?.anon_key).toMatch(/^[0-9a-f-]{36}$/);
   });
 
   it('offers to try again when the feed fails to load', async () => {

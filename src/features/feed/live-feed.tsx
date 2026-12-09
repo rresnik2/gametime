@@ -32,6 +32,7 @@ import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
 import { usePlaybackAllowed } from './use-playback-allowed';
 import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+import { useViewerHeartbeat } from './viewer-heartbeat';
 
 const HINT_KEY = 'gametime.swipeHintSeen';
 
@@ -70,6 +71,8 @@ export function LiveFeed() {
   const found = items.findIndex((i) => i.stream_id === activeId);
   const activeIndex = found === -1 ? 0 : found;
   const active = onEndCard ? undefined : items[activeIndex];
+  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
+  useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
   // Cold start (P2-APP-08): with 0–2 streams live, For You ends with "Usually live" streamers
   // and the Go Live call to action instead of a blank screen or a loop.
   const coldStart = mode === 'for_you' && feed.status === 'ready' && items.length <= 2;
