@@ -6,7 +6,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 |---|---|---|
 | [001](001-streaming-provider.md) | Streaming provider: Amazon IVS | Decided (Dec 7, 2026; ingest and events spike still open) |
 | [002](002-in-app-games.md) | Ship one original browser game in the MVP | Decided (round limit superseded by 012, viewer interaction by 010, one game by 017) |
-| [003](003-viewer-count.md) | Viewer counts from Realtime Presence | Decided |
+| [003](003-viewer-count.md) | Viewer counts from Realtime Presence | Superseded by 027 |
 | [004](004-anonymous-viewing.md) | Watching without an account: favorites on the device until sign-up | Decided |
 | [005](005-age-gate.md) | Age gate: 13+ to use, 16+ to stream | Decided |
 | [006](006-stream-key-security.md) | Stream keys in an owner-only table | Decided |
@@ -30,6 +30,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [024](024-no-email-confirmation.md) | No email confirmation at sign-up | Superseded by 026 |
 | [025](025-launch-games-list.md) | The launch games list is the two originals plus nine genres | Decided |
 | [026](026-email-confirmation-on.md) | Email confirmation is back on | Decided |
+| [027](027-viewer-counts-from-heartbeats.md) | Viewer counts from heartbeats, not Realtime Presence | Decided |
 
 ## Adding a record
 

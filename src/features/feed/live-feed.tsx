@@ -33,6 +33,7 @@ import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
 import { usePlaybackAllowed } from './use-playback-allowed';
 import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+import { useViewerHeartbeat } from './viewer-heartbeat';
 
 // Dev only (P2-VID-02, #25): time from a swipe settling to the new card's video playing. Logged as
 // "[feed] first frame N ms" and readable as `globalThis.__feedFirstFrame.summary()`. One timer for
@@ -83,6 +84,8 @@ export function LiveFeed() {
   const found = items.findIndex((i) => i.stream_id === activeId);
   const activeIndex = found === -1 ? 0 : found;
   const active = onEndCard ? undefined : items[activeIndex];
+  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
+  useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
 
   // Dev-only first-frame timing (#25): the clock starts when a card is on screen and may play.
   const activeStreamId = active?.stream_id;

@@ -142,6 +142,11 @@ Update this list in the same PR as the work.
   project Dec 8, 2026
 
 **In progress**
+- [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
+  heartbeats every 20 s from the card on screen, a pg_cron snapshot every 30 s into
+  `streams.viewer_count` and the new `peak_viewer_count` ([decision 027](docs/decisions/027-viewer-counts-from-heartbeats.md),
+  replacing 003: the server can't read Presence). Migration `20261208000400` pushed to the hosted
+  project Dec 8, 2026 (it enables `pg_cron` there)
 - [ ] **P2-VID-02 Feed playback lifecycle (#25)**: one player plays, neighbours preload, the rest
   are released, and playback pauses when hidden (all built in #154). Dec 8, 2026: a dev-only
   timer logs `[feed] first frame N ms` after each swipe (`src/features/feed/first-frame-timer.ts`);
@@ -195,8 +200,8 @@ keyboard duo stays.
 
 ### Handoffs between the two halves
 - #94 `streams.orientation` (Reece) changes the `streams` table: Sudip reviews.
-- #23 viewer counts (Sudip) needs the StreamPlayer from #24 (Reece) to join Presence on
-  `stream:<id>`: agree the hook's name and place in #24's PR.
+- #23 viewer counts (Reece since Dec 8, 2026) adds `streams.peak_viewer_count` and a heartbeat
+  table: Sudip reviews the `streams` change.
 - #30 readability needs the D1 spike (Sudip) and the player in the app (#24, Reece).
 - Every PR needs the other person's approval (1 required review), so review within a day.
 
