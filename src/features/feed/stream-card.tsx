@@ -31,6 +31,8 @@ type Props = {
   /** Tap on the streamer's avatar or name: the mini-profile (W4). */
   onOpenProfile: (item: FeedItem) => void;
   onEnded: (streamId: string) => void;
+  /** The on-screen card's video is playing (the feed's dev-only first-frame timing, #25). */
+  onPlaying?: (streamId: string) => void;
   onAdvance: () => void;
 };
 
@@ -52,6 +54,7 @@ export function StreamCard({
   onFollow,
   onOpenProfile,
   onEnded,
+  onPlaying,
   onAdvance,
 }: Props) {
   const [aspect, setAspect] = useState<number | undefined>(undefined);
@@ -70,6 +73,7 @@ export function StreamCard({
           showMuteControl={false}
           onPhaseChange={(phase: PlayerPhase) => {
             if (phase === 'ended') onEnded(item.stream_id);
+            if (phase === 'playing' && active) onPlaying?.(item.stream_id);
           }}
           style={StyleSheet.absoluteFill}
         />

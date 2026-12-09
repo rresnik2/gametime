@@ -261,6 +261,11 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   After a stacked PR is squash-merged, the next one's branch conflicts with `main` on every file the
   lower PR touched: merge the lower PR's final branch head into it first, then `main`, and take the
   upper branch's side only after checking `main`'s files equal that head.
+- **The `web` launch config always serves the main checkout,** and running the main checkout's
+  Expo CLI on a worktree (`npx expo start .claude/worktrees/x`) gives a 500 ("expo-font server
+  context accessed outside of withServerContext()"). Run the worktree's own CLI
+  (`.claude/worktrees/x/node_modules/.bin/expo start .claude/worktrees/x --web --port 8083`) from a
+  temporary launch entry, and remove the entry afterwards (Dec 8, 2026).
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if

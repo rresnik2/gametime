@@ -28,11 +28,24 @@ import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 import { fetchFeedRow, setFollowing } from './api';
 import { EndCard, NobodyLive } from './cold-start';
 import type { FeedItem, FeedMode } from './feed-list';
+import { createFirstFrameTimer, summarize } from './first-frame-timer';
 import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
 import { usePlaybackAllowed } from './use-playback-allowed';
 import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
 import { useViewerHeartbeat } from './viewer-heartbeat';
+
+// Dev only (P2-VID-02, #25): time from a swipe settling to the new card's video playing. Logged as
+// "[feed] first frame N ms" and readable as `globalThis.__feedFirstFrame.summary()`. One timer for
+// every feed: only one card plays at a time.
+const firstFrame = __DEV__ ? createFirstFrameTimer(() => performance.now()) : undefined;
+if (firstFrame) {
+  (globalThis as { __feedFirstFrame?: unknown }).__feedFirstFrame = {
+    samples: firstFrame.samples,
+    reset: firstFrame.reset,
+    summary: () => summarize(firstFrame.samples()),
+  };
+}
 
 const HINT_KEY = 'gametime.swipeHintSeen';
 
@@ -73,6 +86,20 @@ export function LiveFeed() {
   const active = onEndCard ? undefined : items[activeIndex];
   // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
   useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
+
+  // Dev-only first-frame timing (#25): the clock starts when a card is on screen and may play.
+  const activeStreamId = active?.stream_id;
+  const activeEnded = !!active?.ended;
+  useEffect(() => {
+    if (firstFrame && activeStreamId && !activeEnded && playbackAllowed) firstFrame.start(activeStreamId);
+  }, [activeStreamId, activeEnded, playbackAllowed]);
+  const onPlaying = useCallback(
+    (streamId: string) => {
+      const ms = firstFrame?.playing(streamId);
+      if (ms !== undefined) console.log(`[feed] first frame ${Math.round(ms)} ms`);
+    },
+    [],
+  );
   // Cold start (P2-APP-08): with 0–2 streams live, For You ends with "Usually live" streamers
   // and the Go Live call to action instead of a blank screen or a loop.
   const coldStart = mode === 'for_you' && feed.status === 'ready' && items.length <= 2;
@@ -282,6 +309,7 @@ export function LiveFeed() {
               onOpenProfile={openProfile}
               // The player saw the end of the stream before Realtime said so.
               onEnded={markEnded}
+              onPlaying={onPlaying}
               onAdvance={advance}
             />
           )}
