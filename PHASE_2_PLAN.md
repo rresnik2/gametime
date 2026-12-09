@@ -147,6 +147,10 @@ Update this list in the same PR as the work.
   Pushed to the hosted project Dec 8, 2026
 
 **In progress**
+- [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
+  [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
+  check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before
+  Dec 15 and fill in the findings. Real raids and in-app watching wait for playtest #2
 - [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
   heartbeats every 20 s from the card on screen, a pg_cron snapshot every 30 s into
   `streams.viewer_count` and the new `peak_viewer_count` ([decision 027](docs/decisions/027-viewer-counts-from-heartbeats.md),
