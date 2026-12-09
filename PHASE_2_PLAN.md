@@ -142,10 +142,11 @@ Update this list in the same PR as the work.
   project Dec 8, 2026
 
 **In progress**
-- [ ] **P2-DATA-06 Viewer counts (#23)**, in review (reassigned to Reece Dec 8, 2026, with #31):
+- [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
   heartbeats every 20 s from the card on screen, a pg_cron snapshot every 30 s into
   `streams.viewer_count` and the new `peak_viewer_count` ([decision 027](docs/decisions/027-viewer-counts-from-heartbeats.md),
-  replacing 003: the server can't read Presence). Migration `20261208000400`; push it after merge
+  replacing 003: the server can't read Presence). Migration `20261208000400` pushed to the hosted
+  project Dec 8, 2026 (it enables `pg_cron` there)
 - [ ] **P2-VID-02 Feed playback lifecycle (#25)**: one player plays, neighbours preload, the rest
   are released, and playback pauses when hidden (all built in #154). Dec 8, 2026: a dev-only
   timer logs `[feed] first frame N ms` after each swipe (`src/features/feed/first-frame-timer.ts`);
