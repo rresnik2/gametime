@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 8, 2026)
+## Status (updated Dec 9, 2026)
 
 Update this list in the same PR as the work.
 
@@ -151,6 +151,14 @@ Update this list in the same PR as the work.
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
   check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before
   Dec 15 and fill in the findings. Real raids and in-app watching wait for playtest #2
+- [ ] **P3-OPS-02 Provider secrets and webhook URL (#71)**, Dec 9, 2026: runbook
+  [docs/streaming-setup.md](docs/streaming-setup.md) and scripts in `scripts/streaming-setup/` for a
+  person to run: IAM user `gametime-edge-functions` with only the IVS calls in `_shared/ivs.ts`
+  ([decision 028](docs/decisions/028-edge-function-aws-credentials.md), proposed), the three function
+  secrets via `supabase secrets set`, and the EventBridge connection, API destination and a new rule
+  `gametime-ivs-stream-state` (the spike's rule only logs and is deleted after the fixtures are
+  recorded). Local secrets: `supabase/functions/.env` from `.env.example`. **Left:** after AWS verifies
+  the account, Sudip or Reece runs steps 1 and 3 and Reece runs step 2 (and deploys the functions, #70)
 - [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
   heartbeats every 20 s from the card on screen, a pg_cron snapshot every 30 s into
   `streams.viewer_count` and the new `peak_viewer_count` ([decision 027](docs/decisions/027-viewer-counts-from-heartbeats.md),

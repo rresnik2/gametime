@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GameTimeEdgeFunctionsIvs",
+      "Effect": "Allow",
+      "Action": [
+        "ivs:CreateChannel",
+        "ivs:TagResource",
+        "ivs:DeleteChannel",
+        "ivs:ListStreamKeys",
+        "ivs:CreateStreamKey",
+        "ivs:DeleteStreamKey",
+        "ivs:StopStream"
+      ],
+      "Resource": [
+        "arn:aws:ivs:us-west-2:ACCOUNT_ID:channel/*",
+        "arn:aws:ivs:us-west-2:ACCOUNT_ID:stream-key/*"
+      ]
+    }
+  ]
+}

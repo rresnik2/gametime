@@ -1,0 +1,152 @@
+# Streaming setup: provider secrets and webhook URL (P3-OPS-02, #71)
+
+- **Status:** not run yet. Written Dec 9, 2026, while the `gametime-streaming` account is still
+  pending AWS verification (IVS refuses to create channels until it's done; checked Dec 9, 2026).
+- **Who runs it:** people, never CI or an agent. Steps 1 and 3 need AWS access to
+  `gametime-streaming` (Sudip or Reece, decision 019). Step 2 needs the hosted Supabase project
+  (Reece, who is in the GameTime org).
+- **Scripts:** `scripts/streaming-setup/`. Each one asks you to confirm the account before it
+  changes anything, and none prints a secret.
+
+The two Edge Functions need three secrets on the hosted project, and AWS needs to know where to
+send stream start/end events:
+
+| Secret | Used by | Where it lives |
+|---|---|---|
+| `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY` | `create-live-stream` (IVS calls) | Supabase function secrets on `ptswfeemhjkbmhgrjdqj`; a copy in the password manager of whoever made the key. The key belongs to IAM user `gametime-edge-functions` in `gametime-streaming` ([decision 028](decisions/028-edge-function-aws-credentials.md)) |
+| `IVS_AWS_REGION` (optional) | `create-live-stream` | Supabase function secret, `us-west-2` |
+| `VIDEO_WEBHOOK_SECRET` | `video-webhook` | Supabase function secret, **and** the EventBridge connection `gametime-video-webhook` in `gametime-streaming` (kept by EventBridge in Secrets Manager). The two must match. A copy in the password manager |
+| Local values | `npx supabase functions serve` | `supabase/functions/.env` (git-ignored), from `supabase/functions/.env.example` |
+
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by the platform, locally and hosted.
+
+## Before you start
+
+- The AWS account is verified: `aws ivs create-channel` no longer fails with `PendingVerification`.
+- The functions are deployed to the hosted project (P3-OPS-01, #70; Reece):
+  `npx supabase functions deploy create-live-stream video-webhook --project-ref ptswfeemhjkbmhgrjdqj`.
+  `video-webhook` must keep `verify_jwt = false` (`supabase/config.toml`), or EventBridge's calls
+  are refused before the function sees them.
+- AWS CLI v2 signed in to `gametime-streaming` through the access portal (AGENTS.md "Where things
+  live"): `aws sso login --profile gametime`, then `export AWS_PROFILE=gametime`.
+- Run the scripts from Git Bash, macOS or Linux, at the repo root. They need `node` (step 3) and
+  `npx supabase` (step 2).
+
+## 1. IAM user for the Edge Functions (AWS)
+
+```bash
+AWS_PROFILE=gametime scripts/streaming-setup/create-iam-user.sh
+```
+
+Creates policy `gametime-edge-functions-ivs` from
+[`ivs-function-policy.json`](../scripts/streaming-setup/ivs-function-policy.json) (the account id is
+filled in when it runs), user `gametime-edge-functions` with no console password, and one access key,
+written to `~/.gametime/ivs-function-key.env` (only you can read it). The policy allows exactly the
+calls in `supabase/functions/_shared/ivs.ts`, on channels and stream keys in us-west-2 of this
+account only:
+
+| IAM action | Why |
+|---|---|
+| `ivs:CreateChannel`, `ivs:TagResource` | A streamer's first Go Live; the channel is created with tags `app` and `user_id`, which needs `TagResource` |
+| `ivs:ListStreamKeys`, `ivs:DeleteStreamKey`, `ivs:CreateStreamKey` | Reset stream key |
+| `ivs:StopStream` | Reset stream key cuts off a live broadcast first |
+| `ivs:DeleteChannel` | Cleanup when saving a new channel loses a race |
+
+If `ivs.ts` gains a call, add its action to the JSON and rerun the script: it adds a new policy
+version. Save the key in your password manager and delete the file. To rotate: `ROTATE=1`, step
+2 again, then delete the old key (the script prints the command).
+
+## 2. Function secrets (Supabase)
+
+Make the webhook secret once and keep it in the password manager; step 3 needs the same value:
+
+```bash
+openssl rand -hex 32   # copy into the password manager; don't paste it in chat
+```
+
+Then, in a shell where the values come from the password manager or the key file:
+
+```bash
+set -a; . ~/.gametime/ivs-function-key.env; set +a
+export VIDEO_WEBHOOK_SECRET=...       # from the password manager
+scripts/streaming-setup/set-function-secrets.sh
+```
+
+It runs `supabase secrets set --project-ref ptswfeemhjkbmhgrjdqj` with a temporary env file (so no
+value is on a command line), sets `IVS_AWS_REGION=us-west-2` too, and lists the secret names.
+
+**Check:** a request without the secret is refused, and a sample event with it is accepted. Put the
+header in a file so the secret stays out of your shell history:
+
+```bash
+printf 'x-gametime-webhook-secret: %s\n' "$VIDEO_WEBHOOK_SECRET" > /tmp/h && chmod 600 /tmp/h
+URL=https://ptswfeemhjkbmhgrjdqj.supabase.co/functions/v1/video-webhook
+curl -s -o /dev/null -w '%{http_code}\n' -X POST "$URL" -d '{}'                     # 401
+curl -s -X POST "$URL" -H @/tmp/h -H 'content-type: application/json' \
+  --data @supabase/functions/video-webhook/fixtures/stream-start.json             # 200 {"outcome":...}
+rm /tmp/h
+```
+
+The fixture's channel has no `stream_keys` row, so the outcome is `unknown_channel` and nothing changes.
+
+## 3. EventBridge webhook (AWS)
+
+```bash
+export VIDEO_WEBHOOK_SECRET=...       # the same value as step 2
+AWS_PROFILE=gametime scripts/streaming-setup/create-eventbridge-webhook.sh
+```
+
+In us-west-2 it creates (or updates; safe to rerun):
+
+- **Connection** `gametime-video-webhook`: API-key authorization, header
+  `x-gametime-webhook-secret`, value `VIDEO_WEBHOOK_SECRET`. It should reach `AUTHORIZED`.
+- **API destination** `gametime-video-webhook`: `POST
+  https://ptswfeemhjkbmhgrjdqj.supabase.co/functions/v1/video-webhook`, at most 10 calls a second.
+- **IAM role** `gametime-eventbridge-video-webhook`: trusted by `events.amazonaws.com` from this
+  account only, allowed `events:InvokeApiDestination` on that destination only.
+- **Rule** `gametime-ivs-stream-state` on the default bus, pattern
+  [`ivs-stream-state-pattern.json`](../scripts/streaming-setup/ivs-stream-state-pattern.json)
+  (`aws.ivs`, "IVS Stream State Change", Stream Start and Stream End), target the API destination
+  with up to 10 retries within an hour.
+
+**The spike's rule `gametime-d1-spike-stream-state`: don't reuse it.** It sends every IVS stream
+state change to the log group `/aws/events/gametime-d1-spike` (7-day retention) so the spike can
+record real payloads for `video-webhook`'s fixtures. Keep it until those are recorded (P3-VID-02's
+"recorded payloads" item), then delete the rule, its log group and the logs resource policy
+`gametime-d1-spike-events`. A separate production rule keeps the webhook working when the spike is
+cleaned up, and `put-rule` on the spike's rule would replace its pattern. Two rules matching the same
+IVS events cost nothing extra: AWS service events on the default bus are free; only the API
+destination's calls are billed.
+
+**Check:** stream to any channel from OBS for a minute (the D1 spike channel or your own Go Live),
+then:
+
+- CloudWatch → Metrics → Events → Rule `gametime-ivs-stream-state`: `Invocations` goes up,
+  `FailedInvocations` stays 0.
+- Supabase dashboard → Edge Functions → `video-webhook` → Logs: `start st-…` and `end st-…`
+  lines with an outcome. A broadcast with no pending stream (OBS started before Go Live) logs an
+  outcome but doesn't change any row; that's expected (PR #164).
+
+If `FailedInvocations` rises: the connection isn't `AUTHORIZED`, the secret differs from the
+Supabase one (the function answers 401), or the function isn't deployed (404).
+
+## Local development
+
+```bash
+cp supabase/functions/.env.example supabase/functions/.env   # git-ignored; fill in
+npx supabase functions serve                                  # loads supabase/functions/.env
+```
+
+`VIDEO_WEBHOOK_SECRET` can be any long random value locally. Leave the IVS keys empty unless you
+need real IVS calls from a local function; then use a key for the same least-privilege policy,
+never production's from the password manager. Unit tests need none of these: `npm run
+test:functions` injects fakes.
+
+## Undo
+
+- Rule: `aws events remove-targets --rule gametime-ivs-stream-state --ids video-webhook`, then
+  `aws events delete-rule --name gametime-ivs-stream-state`.
+- `aws events delete-api-destination --name gametime-video-webhook`, `aws events
+  delete-connection --name gametime-video-webhook`, and the role (delete its inline policy first).
+- IAM user: delete its access keys, detach the policy, delete the user and the policy.
+- Supabase: `npx supabase secrets unset --project-ref ptswfeemhjkbmhgrjdqj <NAME>`.
