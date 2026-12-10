@@ -18,6 +18,20 @@ Screenshots of the final pass are in [`review/`](review/).
 
 ---
 
+## Iteration 4: Dec 3, 2026 (decision 023)
+
+- **Changed:** the product questions are answered ([decision 023](../decisions/023-wireframe-review-answers.md)).
+  C0 loses the team schedule card; P6 keeps only the built-in list and "hide links"; G5 drops
+  "people dropped by"; R2's "Also block" is unticked; W5 loses the Captions item; every tab bar
+  and the web sidebar have four tabs, and the Squads frame (S1) is replaced by a one-line note.
+  Notes that asked a question now state the answer, and the questions list shows each answer.
+- **Reviewed:** C0, G5, P6, R2, W5 and the questions list, screenshotted in `?real` at 1440 px wide.
+  An automated check ran on every frame: annotation markers against notes, and rows clipped at the
+  bottom of a phone.
+- **Found:** nothing to fix. Nit, not changed: with four tabs, Go Live is third of four instead
+  of centered.
+- **Still to draw:** the three rotation frames from decision 011.
+
 ## Iteration 3: Nov 16, 2026 (final)
 
 - **Reviewed:** the frames touched in iteration 2, screenshotted again in `?real` at 1080 px wide.

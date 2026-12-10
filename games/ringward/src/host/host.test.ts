@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import {
   HostConnection,
   NO_STREAM_RECHECK_MS,
+  SESSION_ENDED,
+  STREAM_RECHECK_MS,
   describeState,
   retryDelayMs,
   type ChannelStatus,
@@ -52,9 +54,23 @@ class FakeBackend implements HostBackend {
   sent: { event: string; payload: Record<string, unknown> }[] = [];
   raids = true;
   saveRaidsError: Error | null = null;
+  joinedStreams: string[] = [];
+  /** Set to make currentUser() fail the way an offline token refresh does. */
+  currentUserError: Error | null = null;
+  signedOutListeners: (() => void)[] = [];
 
   async currentUser(): Promise<HostUser | null> {
+    if (this.currentUserError) throw this.currentUserError;
     return this.user;
+  }
+  onSignedOut(listener: () => void): () => void {
+    this.signedOutListeners.push(listener);
+    return () => (this.signedOutListeners = this.signedOutListeners.filter((l) => l !== listener));
+  }
+  /** The session ended outside the panel (revoked, expired, or signed out in another tab). */
+  endSession(): void {
+    this.user = null;
+    this.signedOutListeners.forEach((l) => l());
   }
   async signIn(email: string, password: string): Promise<HostUser> {
     if (password !== this.password) throw new Error('Wrong email or password.');
@@ -77,11 +93,12 @@ class FakeBackend implements HostBackend {
     this.raids = enabled;
   }
   joinChannel(
-    _streamId: string,
+    streamId: string,
     onStatus: (status: ChannelStatus, detail?: string) => void,
     onMessage: MessageHandler,
   ) {
     this.joins += 1;
+    this.joinedStreams.push(streamId);
     this.onStatus = onStatus;
     this.onMessage = onMessage;
     return {
@@ -229,6 +246,100 @@ test('signing out leaves the channel, cancels retries and ignores late results',
   assert.equal(timers.pending.size, 0);
   staleStatus?.('joined');
   assert.equal(kindOf(host), 'signed-out', 'a late status from the old channel is ignored');
+});
+
+test('a session revoked or expired while connected goes back to sign-in', async () => {
+  const { host, backend, timers } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  backend.onStatus?.('joined');
+
+  backend.endSession();
+  assert.deepEqual(host.state, { kind: 'signed-out', error: SESSION_ENDED });
+  assert.equal(backend.leaves, 1, 'the channel is left');
+  assert.equal(timers.pending.size, 0, 'nothing keeps retrying');
+});
+
+test('a retry with the session gone offers sign-in instead of looping on row-level security', async () => {
+  const { host, backend, timers } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  backend.onStatus?.('error', 'new row violates row-level security policy');
+  assert.equal(kindOf(host), 'reconnecting');
+
+  backend.user = null; // Expired with no event (for example the tab slept through it).
+  timers.fire();
+  await settle();
+  assert.deepEqual(host.state, { kind: 'signed-out', error: SESSION_ENDED });
+  assert.equal(timers.pending.size, 0);
+  assert.equal(backend.joins, 1, 'no second join');
+});
+
+test("when the session can't be checked (offline refresh), it retries instead of signing out", async () => {
+  const { host, backend, timers } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  backend.onStatus?.('error');
+  backend.currentUserError = new Error('Failed to fetch');
+  timers.fire();
+  await settle();
+  assert.equal(kindOf(host), 'reconnecting');
+  assert.deepEqual([...timers.pending.values()].map((t) => t.ms), [2000]);
+});
+
+test('a manual sign-out ignores the SIGNED_OUT event that follows it', async () => {
+  const { host, backend } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  await host.signOut();
+  backend.endSession();
+  assert.deepEqual(host.state, { kind: 'signed-out' });
+});
+
+test('while connected it re-checks the stream and follows it when it ends or a newer one goes live', async () => {
+  const { host, backend, timers } = setup();
+  backend.user = USER;
+  await host.start(backend);
+  backend.onStatus?.('joined');
+  assert.deepEqual([...timers.pending.values()].map((t) => t.ms), [STREAM_RECHECK_MS]);
+
+  // Same stream: stays connected, checks again later.
+  timers.fire();
+  await settle();
+  assert.equal(kindOf(host), 'connected');
+  assert.equal(backend.joins, 1);
+  assert.equal(timers.pending.size, 1);
+
+  // A newer stream went live: leave the old channel and join the new one.
+  const NEWER: HostStream = { id: '99999999-2222-3333-4444-555555555555', title: 'Round two', status: 'live' };
+  backend.stream = NEWER;
+  timers.fire();
+  await settle();
+  assert.equal(backend.leaves, 1);
+  assert.deepEqual(backend.joinedStreams, [LIVE.id, NEWER.id]);
+  backend.onStatus?.('joined');
+  assert.equal(kindOf(host), 'connected');
+
+  // That stream ended and there's no other: leave and wait for one.
+  backend.stream = null;
+  timers.fire();
+  await settle();
+  assert.equal(kindOf(host), 'no-stream');
+  assert.equal(backend.leaves, 2);
+});
+
+test('a pending stream that goes live updates the panel without rejoining', async () => {
+  const { host, backend, timers } = setup();
+  backend.user = USER;
+  backend.stream = { ...LIVE, status: 'pending' };
+  await host.start(backend);
+  backend.onStatus?.('joined');
+  backend.stream = LIVE;
+  timers.fire();
+  await settle();
+  assert.equal(kindOf(host), 'connected');
+  assert.equal((host.state as { stream: HostStream }).stream.status, 'live');
+  assert.equal(backend.joins, 1);
 });
 
 test('retry delays double from 1 s and cap at 30 s', () => {

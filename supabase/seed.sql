@@ -7,23 +7,31 @@
 -- without anyone streaming.
 
 -- ---------------------------------------------------------------------------
--- Games. Names are placeholders; the team replaces them with the real launch list.
+-- Games. The migration 20261208000200_production_games.sql already inserts these rows with the
+-- same ids (the production list, a placeholder until the team signs off). This insert upserts on
+-- id, so it never conflicts with those rows and the ids the inserts below use stay in one file.
 -- ---------------------------------------------------------------------------
 
-insert into public.games (id, slug, name, color, is_original) values
-  -- The MVP's original game (decision 009): working title Ringward, games/ringward/.
-  ('00000000-0000-4000-a000-000000000001', 'ringward',          'Ringward',                 '#E98A3C', true),
-  ('00000000-0000-4000-a000-000000000002', 'arena-shooter',     'Arena Shooter',            '#FF3B5C', false),
-  ('00000000-0000-4000-a000-000000000003', 'battle-royale',     'Battle Royale',            '#FF9F1C', false),
-  ('00000000-0000-4000-a000-000000000004', 'kart-racing',       'Kart Racing',              '#2EF2C3', false),
-  ('00000000-0000-4000-a000-000000000005', 'block-builder',     'Block Builder',            '#4CAF50', false),
-  ('00000000-0000-4000-a000-000000000006', 'moba',              'MOBA',                     '#3D8BFF', false),
-  ('00000000-0000-4000-a000-000000000007', 'fighting',          'Fighting',                 '#E040FB', false),
-  ('00000000-0000-4000-a000-000000000008', 'puzzle',            'Puzzle',                   '#FFD60A', false),
-  ('00000000-0000-4000-a000-000000000009', 'mobile-strategy',   'Mobile Strategy',          '#00BCD4', false),
-  ('00000000-0000-4000-a000-00000000000a', 'just-chatting',     'Just Chatting',            '#A1A1B5', false),
-  -- Not picked as the MVP game (decision 009); kept as a regular game anyone can stream.
-  ('00000000-0000-4000-a000-00000000000b', 'the-biosphere-realm', 'The Biosphere Realm',    '#2EF2C3', false);
+insert into public.games (id, slug, name, color, is_original, play_url) values
+  -- The original games (decisions 009 and 017): Ringward (games/ringward/) and
+  -- The Biosphere Realm (games/the-biosphere-realm/, no production URL yet).
+  ('00000000-0000-4000-a000-000000000001', 'ringward',          'Ringward',                 '#E98A3C', true,  'https://ringward-umber.vercel.app'),
+  ('00000000-0000-4000-a000-00000000000b', 'the-biosphere-realm', 'The Biosphere Realm',    '#2EF2C3', true,  null),
+  ('00000000-0000-4000-a000-000000000002', 'arena-shooter',     'Arena Shooter',            '#FF3B5C', false, null),
+  ('00000000-0000-4000-a000-000000000003', 'battle-royale',     'Battle Royale',            '#FF9F1C', false, null),
+  ('00000000-0000-4000-a000-000000000004', 'kart-racing',       'Kart Racing',              '#B388FF', false, null),
+  ('00000000-0000-4000-a000-000000000005', 'block-builder',     'Block Builder',            '#4CAF50', false, null),
+  ('00000000-0000-4000-a000-000000000006', 'moba',              'MOBA',                     '#3D8BFF', false, null),
+  ('00000000-0000-4000-a000-000000000007', 'fighting',          'Fighting',                 '#E040FB', false, null),
+  ('00000000-0000-4000-a000-000000000008', 'puzzle',            'Puzzle',                   '#FFD60A', false, null),
+  ('00000000-0000-4000-a000-000000000009', 'mobile-strategy',   'Mobile Strategy',          '#00BCD4', false, null),
+  ('00000000-0000-4000-a000-00000000000a', 'just-chatting',     'Just Chatting',            '#A1A1B5', false, null)
+on conflict (id) do update set
+  slug = excluded.slug,
+  name = excluded.name,
+  color = excluded.color,
+  is_original = excluded.is_original,
+  play_url = excluded.play_url;
 
 -- ---------------------------------------------------------------------------
 -- Test users. The on_auth_user_created trigger creates their profiles and account details
@@ -101,6 +109,24 @@ insert into public.streams (user_id, title, game_id, status, playback_url, viewe
   ('00000000-0000-4000-b000-000000000002', 'Patch day first look',               '00000000-0000-4000-a000-000000000003', 'ended',
    null, 0, now() - interval '2 days', now() - interval '2 days' + interval '90 minutes');
 
+-- Orientation (decision 011). Both test videos are 16:9, so this portrait stream also checks
+-- that the player's real aspect ratio corrects a streamer's wrong pick.
+update public.streams set orientation = 'portrait'
+where user_id = '00000000-0000-4000-b000-000000000003' and status = 'live';
+
+-- ---------------------------------------------------------------------------
+-- More ended streams, for the cold-start "Usually live" list (decision 023): scroller and
+-- squadseeker aren't live now and streamed this week; squadseeker's older stream is ignored.
+-- ---------------------------------------------------------------------------
+
+insert into public.streams (user_id, title, game_id, status, viewer_count, started_at, ended_at) values
+  ('00000000-0000-4000-b000-000000000006', 'Puzzle speedruns with chat',  '00000000-0000-4000-a000-000000000008', 'ended', 0,
+   now() - interval '5 hours', now() - interval '3 hours'),
+  ('00000000-0000-4000-b000-000000000007', 'Looking for a squad, MOBA',   '00000000-0000-4000-a000-000000000006', 'ended', 0,
+   now() - interval '3 days 2 hours', now() - interval '3 days'),
+  ('00000000-0000-4000-b000-000000000007', 'Fighting night',              '00000000-0000-4000-a000-000000000007', 'ended', 0,
+   now() - interval '10 days 2 hours', now() - interval '10 days');
+
 -- ---------------------------------------------------------------------------
 -- A little chat on the first stream
 -- ---------------------------------------------------------------------------
@@ -114,3 +140,13 @@ cross join (values
   ('00000000-0000-4000-b000-000000000002'::uuid, 'Diamond tonight for sure')
 ) as m (user_id, text)
 where s.user_id = '00000000-0000-4000-b000-000000000001' and s.status = 'live';
+
+-- Bios for the profile screens (P2-APP-06).
+update public.profiles as p set bio = b.bio
+from (values
+  ('00000000-0000-4000-b000-000000000001'::uuid, 'Ranked grind every night. Diamond or bust.'),
+  ('00000000-0000-4000-b000-000000000002'::uuid, 'Solo squads, no mercy. Be nice in chat.'),
+  ('00000000-0000-4000-b000-000000000003'::uuid, 'Chill races and bad jokes.'),
+  ('00000000-0000-4000-b000-000000000007'::uuid, 'Looking for a squad most evenings.')
+) as b (id, bio)
+where p.id = b.id;
