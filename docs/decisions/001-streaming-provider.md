@@ -1,9 +1,8 @@
 # 001. Streaming provider
 
-- **Status:** Open (due end of Phase 1 week 1). Playback spike done Nov 17, 2026 (below); the
-  provider test needs an account.
-- **Date:** Nov 15, 2026
-- **Decided by:** not yet
+- **Status:** Decided: Amazon IVS. The ingest and events half of the spike is still open (below)
+- **Date:** Nov 15, 2026 (opened); Dec 7, 2026 (decided)
+- **Decided by:** Reece (project lead)
 
 ## Context
 Streamers push video from OBS over RTMP; viewers watch HLS in the app on iOS, Android and web.
@@ -34,7 +33,8 @@ it says nothing yet about either provider's ingest, webhooks or latency.
 - **Web without native HLS (Firefox, older Chrome):** a plain `<video>` with `hls.js` 1.7 (Media
   Source Extensions) plays the same live stream; first frame about 1.6 s. Plan: `expo-video` where
   `canPlayType('application/vnd.apple.mpegurl')` is non-empty, `hls.js` otherwise. Not yet tried
-  in a real Firefox or Safari.
+  in a real Firefox or Safari. **Changed by [decision 022](022-web-playback-hls-js-first.md):** the
+  StreamPlayer uses hls.js first on web, because Chrome's own HLS broke after one failed load.
 - **iOS Simulator (iPhone 18 Pro, local dev build):** `expo-video` plays the live HLS stream and
   reports `isLive: true`. First frame 3.6 s on the cold first load, then 1.1–1.3 s (3 runs). No
   errors. Adding `expo-video` needs a new development build (done locally with
@@ -59,11 +59,27 @@ Assumptions: ~125 broadcast hours (4 streamers × 3 h a week × 10 weeks, plus a
   EventBridge events, so a small rule must forward them to our webhook Edge Function.
 
 ## Decision
-Not made yet. On cost, IVS Basic fits the class budget and Mux doesn't without paying ~$175. The
-AWS account is ready (Nov 30, 2026: `gametime-streaming` in us-west-2, decision
-[019](019-aws-account-for-streaming.md)). Next (Sudip): an IVS channel, OBS → ingest → `/spike`
-playback, and the start/end events end to end.
+**Amazon IVS** (Dec 7, 2026), in the AWS member account `gametime-streaming`, region us-west-2
+(decision [019](019-aws-account-for-streaming.md)). Mux is out.
+
+## Why
+- Cost: IVS Basic fits the class budget (about $40–75 for the quarter, likely $0 with AWS
+  credits); Mux would cost about $175 (estimate above).
+- IVS streams are low-latency HLS by default, which raids need (decision 010).
+- The AWS account was already set up for it.
+
+The channel type is not part of this decision: the cost estimate assumes **Basic** (no
+transcoding, 3.5 Mbps input cap); P3-VID-03 (#61) sets it with the other caps.
 
 ## Consequences
+- `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88 (Dec 7, 2026).
+- Still to prove (Sudip, the rest of the spike): an IVS channel, OBS → ingest → playback in the
+  app, stream start/end events through EventBridge to the webhook Edge Function, time to first
+  frame and latency (record them here), and Android playback. If IVS fails one of these, reopen
+  this decision.
+- Each IVS channel has its own ingest endpoint, so the app shows each streamer their server URL
+  as well as their key (`docs/obs-setup.md` step 4).
+- Mobile capture (v2, V2-05): IVS's iOS and Android broadcast SDKs include screen capture, which
+  is the likely way in when that ticket starts.
 The schema is already provider-agnostic: `stream_keys.provider` names the provider, and
 `streams.playback_url` holds a full HLS URL so the client doesn't depend on provider-specific IDs.

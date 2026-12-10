@@ -18,9 +18,14 @@ cp .env.example .env   # fill in once the Supabase project exists
 npm start              # then press i (iOS), a (Android) or w (web)
 ```
 
-On a phone, scan the QR code with Expo Go. Once the app adds native modules that Expo Go doesn't
-include (video playback, for example), switch to a development build with
-`npx eas-cli@latest build --profile development`.
+Expo Go can't run the app: it uses native modules Expo Go doesn't include (`expo-video`, the
+date picker). Use a development build instead:
+
+- **Local (no EAS credits):** `npx expo run:ios` or `npx expo run:android` builds and installs it on a
+  simulator, emulator or plugged-in phone, then `npm start` serves the code. AGENTS.md's tooling
+  pitfalls cover CocoaPods and the Android emulator.
+- **Install link for the team:** `npm run build:dev` (EAS; ask before starting one, the free plan's
+  build credits are limited).
 
 ## Scripts
 
@@ -32,6 +37,7 @@ include (video playback, for example), switch to a development build with
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Jest (`jest-expo`) |
 | `npm run test:scripts` | Node tests for repo scripts (CI failure triage in `scripts/ci-triage/`) |
+| `npm run test:functions` | Node tests for the Edge Functions in `supabase/functions/` (no Deno needed) |
 | `npm run build:web` | Static web export to `dist/` |
 | `npm run icons` | Regenerate the app icons, splash and favicon from `assets/brand/mark.svg` |
 | `npm run legal:docs` | Rewrite `docs/legal/*.md` from `src/features/legal/documents.ts` (Jest fails if they differ) |
@@ -113,7 +119,7 @@ Expo SDK.
 src/
 ├─ app/                    # Expo Router routes (every file is a screen)
 │  ├─ _layout.tsx          # fonts, splash, dark navigation theme
-│  └─ (tabs)/              # Live (index), Discover, Go Live, Squads, Profile
+│  └─ (tabs)/              # Live (index), Discover, Go Live, Profile
 ├─ components/
 │  ├─ navigation/          # bottom tab bar / web sidebar
 │  └─ ui/                  # AppText, Button, LivePill, GameChip, Avatar
@@ -141,8 +147,8 @@ After editing, follow the review steps in [docs/wireframes/REVIEW.md](docs/wiref
 
 To play a game locally, see "Original game" below.
 
-The tab bar becomes a left sidebar at 768px and wider (web and tablet). Squads is a v2 feature,
-so its tab shows a placeholder for the MVP.
+The tab bar becomes a left sidebar at 768px and wider (web and tablet). The MVP has four tabs;
+Squads is v2 and has no tab until then (decision 023).
 
 ## Original game (`games/`)
 
