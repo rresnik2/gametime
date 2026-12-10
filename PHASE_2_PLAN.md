@@ -165,7 +165,7 @@ Update this list in the same PR as the work.
   Phase 3 by [decision 021](docs/decisions/021-sound-in-phase-2-duo-parked.md); stacked on #145:
   the host panel's one-time invite link (24 h) seats a signed-in friend as
   `game_sessions.partner_id` through `claim_ringward_partner` ([decision 020](docs/decisions/020-ringward-duo-invites.md),
-  proposed; migration `20261209000100`, pgTAP tests); input 30 Hz, snapshots 20 Hz (under 1 KB,
+  proposed; migration `20261209000400`, pgTAP tests); input 30 Hz, snapshots 20 Hz (under 1 KB,
   sent only when something changed), shards interpolated, own shield predicted. Dec 9, 2026:
   merged with #145 and Reece's Dec 3 review notes fixed. Tested at 150 ms round trip over a
   same-browser loopback (`duo-lab.html`); **left:** a real two-machine test on local Supabase,

@@ -13,7 +13,7 @@ can neither save themselves as the partner nor ask the host to do it before they
 ## Decision
 - A new table `ringward_invites` (one row per session: `stream_id`, `code`) that clients can't read
   or write at all, and three `security definer` functions
-  (migration `20261209000100_ringward_duo_invites.sql`, tests `supabase/tests/ringward_invites.test.sql`):
+  (migration `20261209000400_ringward_duo_invites.sql`, tests `supabase/tests/ringward_invites.test.sql`):
   - `create_ringward_invite(stream_id)`: the host of a pending or live stream gets a fresh
     64-character random code; the previous code stops working. A code expires 24 hours after it
     was made (added Dec 9, 2026 after Reece's review).

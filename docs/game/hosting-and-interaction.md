@@ -92,7 +92,7 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
 - **As built (P2-GAME-08, Dec 2, 2026):** online duo, `games/ringward/src/host/duo-*.ts` and
   `partner*.ts`. The host panel's invite link is `?join=<stream_id>&code=<code>`; the code is good for 24 hours,
   one-time and claimed through `claim_ringward_partner` (migration
-  `20261209000100_ringward_duo_invites.sql`, [decision 020](../decisions/020-ringward-duo-invites.md)),
+  `20261209000400_ringward_duo_invites.sql`, [decision 020](../decisions/020-ringward-duo-invites.md)),
   which sets `game_sessions.partner_id`. On `ringward-duo:<stream_id>`, broadcast event `duo`:
   | Message | From | Fields |
   |---|---|---|
