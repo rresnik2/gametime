@@ -12,11 +12,11 @@ import { autopilotInputs, createGame, type Input } from '../game.ts';
 import { computeLayout, render, type Layout } from '../render.ts';
 import { labOptions, labPartnerBackend } from './duo-loopback.ts';
 import {
-  INPUT_HZ,
   InputHistory,
   SnapshotBuffer,
   decodeState,
   encodeInput,
+  shouldSendInput,
   predictShield,
   snapshotToGame,
 } from './duo-protocol.ts';
@@ -191,7 +191,7 @@ function frame(now: number): void {
 
   const input = autopilot ? (autopilotInputs(game)[1] ?? localInput()) : localInput();
   if (connection.state.kind === 'connected') {
-    if (now - lastSend >= 1000 / INPUT_HZ - 2) {
+    if (shouldSendInput(seq > 0 ? sent : null, input, now - lastSend)) {
       seq += 1;
       lastSend = now;
       sent = input;
@@ -211,6 +211,7 @@ function frame(now: number): void {
     best: view?.best ?? 0,
     newBest: view?.newBest ?? false,
     autopilot: false,
+    soundNote: null,
     now: now / 1000,
   });
   renderHostLine(now);

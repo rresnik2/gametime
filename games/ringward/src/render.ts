@@ -144,6 +144,8 @@ export interface RenderOptions {
   /** The round that just ended beat the session's best. */
   newBest: boolean;
   autopilot: boolean;
+  /** Shown briefly at the bottom after M, - or = (sound.ts). */
+  soundNote: { text: string; alpha: number } | null;
   now: number;
 }
 
@@ -292,7 +294,28 @@ export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: 
 
   drawHud(ctx, l, game, o);
   drawOldFilm(ctx, l, o.now);
+  if (o.soundNote) drawSoundNote(ctx, l, o.soundNote);
   if (o.showGuides) drawGuides(ctx, l);
+}
+
+/** The volume or "sound off" note after M, - or =: a dark pill at the bottom of the column. */
+function drawSoundNote(ctx: CanvasRenderingContext2D, l: Layout, note: { text: string; alpha: number }): void {
+  const unit = l.column / 100;
+  const px = Math.max(13, unit * 3.8);
+  const y = l.height - Math.max(28, unit * 8);
+  ctx.save();
+  ctx.globalAlpha = note.alpha;
+  ctx.font = font(px, 600);
+  const w = ctx.measureText(note.text).width + px * 1.6;
+  ctx.fillStyle = 'rgba(23,17,13,0.85)';
+  ctx.beginPath();
+  ctx.roundRect(l.cx - w / 2, y - px * 0.9, w, px * 1.8, px * 0.9);
+  ctx.fill();
+  ctx.fillStyle = VINTAGE.text;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(note.text, l.cx, y);
+  ctx.restore();
 }
 
 /**
@@ -779,7 +802,7 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
   const bottom = cy + r + r * 0.07;
   const unit = column / 100;
   const raiders = topRaiders(game, 1);
-  const raiderCount = Object.keys(game.raiders).length;
+  const raiderCount = game.raiders.size;
   const rowY = top - Math.max(12, unit * 4);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
@@ -868,9 +891,10 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
     }
     ctx.fillStyle = VINTAGE.textSecondary;
     ctx.font = font(unit * 4.6, 500);
-    ctx.fillText(isDuo(game) ? 'Keep both fish safe for 2:00' : 'Keep your fish safe for 2:00', cx, cy + r * 0.08, column * 0.92);
-    ctx.fillText(isDuo(game) ? 'P1: mouse or A/D · P2: ← / →' : 'Mouse, A/D or ← / → swing the shield', cx, cy + r * 0.24, column * 0.92);
-    ctx.fillText('Click, Space or Enter to start · R restarts', cx, cy + r * 0.4, column * 0.92);
+    ctx.fillText(isDuo(game) ? 'Keep both fish safe for 2:00' : 'Keep your fish safe for 2:00', cx, cy + r * 0.05, column * 0.92);
+    ctx.fillText(isDuo(game) ? 'P1: mouse or A/D · P2: ← / →' : 'Mouse, A/D or ← / → swing the shield', cx, cy + r * 0.18, column * 0.92);
+    ctx.fillText('Click, Space or Enter to start · R restarts', cx, cy + r * 0.31, column * 0.92);
+    ctx.fillText('M mutes · - and = set the volume', cx, cy + r * 0.44, column * 0.92);
   } else {
     const won = game.phase === 'won';
     const viewersWon = !won && game.coreBreaker !== null;

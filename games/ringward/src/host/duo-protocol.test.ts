@@ -17,8 +17,11 @@ import {
 } from '../game.ts';
 import {
   INPUT_HZ,
+  INPUT_KEEPALIVE_MS,
   InputHistory,
+  MAX_WIRE_RAIDERS,
   MAX_WIRE_SHARDS,
+  PARTNER_SILENT_MS,
   STATE_HZ,
   ShardIds,
   SnapshotBuffer,
@@ -30,6 +33,7 @@ import {
   messageBytes,
   predictShield,
   setShieldCount,
+  shouldSendInput,
   snapshotToGame,
   type Snapshot,
 } from './duo-protocol.ts';
@@ -97,7 +101,7 @@ test('a worst-case state message stays under 1 KB', () => {
   game.combo = 999;
   game.elapsed = 119.99;
   game.coreBreaker = name;
-  for (let i = 0; i < 500; i++) game.raiders[`${name}${i}`] = { launched: 99, cracks: 3 };
+  for (let i = 0; i < 500; i++) game.raiders.set(`${name}${i}`, { launched: 99, cracks: 3 });
   const msg = encodeState(game, new ShardIds(), { hostMs: 123_456_789, ack: 999_999, ackAgeMs: 99_999, best: 999_999, newBest: true });
   const bytes = messageBytes(msg);
   assert.ok(bytes < 1024, `${bytes} bytes`);
@@ -268,7 +272,7 @@ function simulateLink(oneWayMs: number, seconds: number, seed: number, p2: 'auto
     let input: Input = NO_INPUT;
     if (p2 === 'autopilot' && viewGame) input = autopilotInputs(viewGame)[1] ?? NO_INPUT;
     if (p2 === 'sweep') input = { targetAngle: null, turn: Math.floor(now / 700) % 2 ? 1 : -1 };
-    if (now - lastInput >= 1000 / INPUT_HZ - 2) {
+    if (shouldSendInput(seq > 0 ? sent : null, input, now - lastInput)) {
       seq += 1;
       lastInput = now;
       sent = input;
@@ -341,9 +345,43 @@ test('the host\'s game becomes duo or solo only between rounds', () => {
 
 test('the partner\'s drawable game has the raider count and leader the HUD shows', () => {
   const game = playedGame(2);
-  game.raiders = { a: { launched: 3, cracks: 0 }, b: { launched: 1, cracks: 2 }, c: { launched: 5, cracks: 1 } };
+  game.raiders = new Map([
+    ['a', { launched: 3, cracks: 0 }],
+    ['b', { launched: 1, cracks: 2 }],
+    ['c', { launched: 5, cracks: 1 }],
+  ]);
   const view = snapshotToGame(decodeState(encodeState(game, new ShardIds(), EXTRAS))!);
-  assert.equal(Object.keys(view.raiders).length, 3);
-  assert.deepEqual(view.raiders.b, { launched: 1, cracks: 2 });
+  assert.equal(view.raiders.size, 3);
+  assert.deepEqual(view.raiders.get('b'), { launched: 1, cracks: 2 });
   assert.equal(view.shields.length, 2);
+});
+
+test('a hostile state message cannot make the partner loop or stall', () => {
+  const game = playedGame(2);
+  game.raiders.set('a', { launched: 1, cracks: 0 });
+  const wire = encodeState(game, new ShardIds(), EXTRAS);
+  const huge = decodeState({ ...wire, r: [1e12, 'a', 0, 1] })!;
+  assert.equal(huge.raiders.count, MAX_WIRE_RAIDERS, 'the raider count is clamped');
+  assert.equal(snapshotToGame(huge).raiders.size, MAX_WIRE_RAIDERS);
+  assert.equal(decodeState({ ...wire, u: Array(1e5).fill(0) }), null, 'more hurt entries than shields is refused');
+
+  const buffer = new SnapshotBuffer();
+  const snap = (hostMs: number) => ({ ...decodeState(wire)!, hostMs });
+  buffer.push(snap(1000), 5000);
+  buffer.push(snap(1050), 5050);
+  buffer.push(snap(1e12), 5100); // Far in the future: not the host's.
+  assert.equal(buffer.latest?.hostMs, 1050, 'a far-future snapshot is dropped');
+  buffer.push(snap(1100), 5100);
+  assert.equal(buffer.latest?.hostMs, 1100, 'the host carries on');
+});
+
+test('the partner skips unchanged input but keeps the host hearing from it', () => {
+  const still = { targetAngle: 1.2345, turn: 0 };
+  assert.equal(shouldSendInput(null, still, 40), true, 'the first input always goes');
+  assert.equal(shouldSendInput(still, still, 40), false, 'unchanged: skipped');
+  assert.equal(shouldSendInput(still, { ...still, turn: 1 }, 40), true, 'a key press goes at once');
+  assert.equal(shouldSendInput(still, { ...still, targetAngle: 1.3 }, 40), true, 'a mouse move goes');
+  assert.equal(shouldSendInput(still, { ...still, turn: 1 }, 10), false, `never more than ${INPUT_HZ} a second`);
+  assert.equal(shouldSendInput(still, still, INPUT_KEEPALIVE_MS), true, 'unchanged input is resent as a keepalive');
+  assert.ok(INPUT_KEEPALIVE_MS < PARTNER_SILENT_MS / 2, 'well inside the silence timeout');
 });

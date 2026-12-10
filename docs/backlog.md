@@ -49,7 +49,7 @@ One to three lines of description.
 
   | Blocker | What's open | Where |
   |---|---|---|
-  | **⛔ D1** | Streaming provider (Mux or IVS) | [001](decisions/001-streaming-provider.md) |
+  | ~~⛔ D1~~ | **Decided Dec 7, 2026:** Amazon IVS. No ticket is blocked on it any more | [001](decisions/001-streaming-provider.md) |
   | ~~⛔ D4~~ | **Decided Nov 30, 2026:** favorites stay on the device until sign-up. No ticket is blocked on it any more | [004](decisions/004-anonymous-viewing.md) |
   | ~~⛔ GAME~~ | **Decided Nov 17, 2026:** Ringward, re-themed as fish in a barrel. No ticket is blocked on it any more | [009](decisions/009-game-concept.md) |
 
@@ -75,7 +75,7 @@ changes to existing tickets must be mirrored on the issue by hand.
 Plus 13 [Stretch (v2)](#stretch-v2) items, unscheduled. `scripts/create-backlog-issues.sh`
 (dry run by default) prints these counts from the tickets below; rerun it after editing.
 
-Blocked tickets: ⛔ D1 × 7.
+Blocked tickets: none.
 
 ---
 
@@ -125,7 +125,7 @@ before sign-up depends on D4.
 - [ ] First open shows splash, then a game picker (tiles with game color and cover art); Continue enables at 3+ picks
 - [ ] After Continue, the feed opens on a playing stream with no sign-up step
 - [ ] Favorites are saved per D4 and carried into `favorite_games` when the user signs up
-- [ ] Onboarding doesn't show again after it's completed; a "Skip" path still lands in the feed
+- [ ] Onboarding doesn't show again after it's completed. No "Skip" (decision 023, question 2); "Log in" takes returning users to the feed
 
 #### P2-APP-04 · Live feed: vertical snap-scroll of stream cards
 - **Size:** L · **Owner:** Reece · **Depends on:** P2-VID-01, P2-DATA-02 · **Blocked on:** —
@@ -171,12 +171,13 @@ streamer's avatar in the feed.
 #### P2-APP-08 · Empty and low-stream feed states
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-02, P2-DATA-05 · **Blocked on:** — · **Tags:** cold-start
 
-The #1 product risk. Clips are v2, so the MVP fallback is "next scheduled stream" cards plus
-offline followed streamers (design from Phase 1 wireframes).
+The #1 product risk. Clips are v2, so the MVP fallback is "Usually live" streamers and a Go Live
+call to action (wireframes C0–C2, [decision 023](decisions/023-wireframe-review-answers.md): no
+schedule card).
 
-- [ ] 0 live streams: a full-screen card with the next scheduled streams (P2-DATA-05) and their start times
-- [ ] 1–2 live streams: the feed ends with the "coming up next" card instead of a dead end
-- [ ] Signed-in users also see followed streamers who are offline, with "last live" times
+- [ ] 0 live streams: "Nobody's live right now", the "Usually live" list (P2-DATA-05) with Follow buttons, and the "Be the first one live" Go Live card
+- [ ] 1–2 live streams: an "N of M live" counter, and the feed ends with an end card (thumbnails of who's live, "Usually live", Go Live) instead of looping
+- [ ] Signed-in users see followed streamers first in "Usually live"
 - [ ] Never shows a blank screen or a spinner that doesn't end
 
 #### P2-APP-09 · Web and tablet feed layout
@@ -248,14 +249,14 @@ streamer, matching favorite game, viewer count, and a boost for streamers with u
 - [ ] `is_username_available(name)` RPC usable before sign-up (no other data exposed)
 - [ ] Indexes support both at seed scale; pgTAP tests
 
-#### P2-DATA-05 · Scheduled streams table
+#### P2-DATA-05 · "Usually live" streamers for the cold-start screens
 - **Size:** S · **Owner:** Reece · **Depends on:** — · **Blocked on:** — · **Tags:** cold-start
 
-Powers the "coming up next" cards (P2-APP-08) and the Phase 4 team streaming schedule.
+Re-scoped Dec 3, 2026 by [decision 023](decisions/023-wireframe-review-answers.md) (question 3: no
+schedule card). Powers the "Usually live" list on the 0-live screen and the end card (P2-APP-08).
 
-- [ ] `scheduled_streams (id, user_id, game_id, title, starts_at, created_at)`; public read; 16+ owners create/edit/delete their own
-- [ ] `get_upcoming_streams(limit)` returns future rows with streamer and game info
-- [ ] Seed rows for local dev; RLS tests
+- [ ] `get_usually_live(max_rows, favorite_game_ids)`: streamers who streamed in the last 7 days and aren't live now, with their latest stream's game and end time; followed streamers first, then favorite games, then most recent; hides blocks both ways; leaves out the caller
+- [ ] Seed rows for local dev; pgTAP tests
 
 #### P2-DATA-06 · Viewer-count snapshot job (D3)
 - **Size:** L · **Owner:** Sudip · **Depends on:** P2-VID-01 · **Blocked on:** —
@@ -425,7 +426,7 @@ Design stays one step ahead of the build. Phase 2 can start from approved low-fi
 #### P2-DES-02 · Cold-start feed states
 - **Size:** S · **Owner:** Reece · **Depends on:** Phase 1: wireframes · **Blocked on:** — · **Tags:** cold-start
 
-- [ ] Final designs for 0, 1 and 2 live streams, using scheduled streams and offline followed streamers (no clips: v2)
+- [ ] Final designs for 0, 1 and 2 live streams, using "Usually live" streamers, followed streamers first, and a Go Live call to action (no clips: v2; no schedule card: decision 023)
 - [ ] Copy in the brand voice (short, casual)
 
 #### P2-DES-03 · Terms of service and community guidelines
@@ -498,7 +499,7 @@ Flow 3: tap + → name the stream and pick a game.
 - [ ] If the user already has a pending or live stream, it resumes that one instead of failing on the unique index
 
 #### P3-APP-02 · Stream key and OBS guide
-- **Size:** M · **Owner:** Reece · **Depends on:** P3-APP-01, P3-VID-01, P3-DES-01 · **Blocked on:** ⛔ D1
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-APP-01, P3-VID-01, P3-DES-01 · **Blocked on:** —
 
 Server URL and key format depend on the provider.
 
@@ -560,7 +561,7 @@ Flow 2: double-tap to react.
 
 Flow 4: Discover → game tile → game page → tap a stream to enter the feed filtered to that game.
 
-- [ ] Game page lists the game's live streams (and upcoming scheduled ones)
+- [ ] Game page lists the game's live streams (no scheduled ones: decision 023)
 - [ ] Tapping a stream opens the feed filtered to that game, starting at that stream
 - [ ] The original game's page shows a "Play it" link to its web build (P3-GAME-04)
 
@@ -591,7 +592,7 @@ The action rail's share button.
 #### P3-APP-13 · Streamer chat filter settings
 - **Size:** S · **Owner:** Reece · **Depends on:** P3-DATA-02 · **Blocked on:** — · **Tags:** safety
 
-- [ ] Streamers edit their blocked-words list and toggle "block links", from settings and the live dashboard
+- [ ] Streamers toggle the built-in word list and "block links", from settings and the live dashboard (their own blocked words are v2, decision 023)
 - [ ] Changes apply to the next message without restarting the stream
 
 #### P3-APP-14 · Signed-out prompts and auth hand-off
@@ -640,8 +641,8 @@ Reuse the Raid sheet's pieces (P3-APP-15).
 Streamer-controlled chat filters are an MVP safety basic. Enforced in the database so no client
 can skip them.
 
-- [ ] `chat_filters` (streamer, blocked words, block links) owned by the streamer; RLS so only they read and edit theirs
-- [ ] A trigger on `chat_messages` insert rejects messages that match the stream owner's filters or a small base list, with a clear error
+- [ ] `chat_filters` (streamer, built-in list on/off, block links on/off) owned by the streamer; RLS so only they read and edit theirs. A streamer's own blocked words and followers-only chat are v2 (decision 023)
+- [ ] A trigger on `chat_messages` insert rejects messages that match the built-in list or contain a link, per the stream owner's switches, with a clear error
 - [ ] pgTAP tests for matching, case-insensitivity and the "block links" switch
 
 #### P3-DATA-03 · Search and Discover RPCs
@@ -710,7 +711,7 @@ Like `ringward-launch` (P3-DATA-07): viewers never broadcast omens themselves.
 ### Video
 
 #### P3-VID-01 · Create-ingest Edge Function
-- **Size:** M · **Owner:** Sudip · **Depends on:** Phase 1: video spike · **Blocked on:** ⛔ D1
+- **Size:** M · **Owner:** Sudip · **Depends on:** Phase 1: video spike · **Blocked on:** —
 
 Turn the spike's proof of concept into production code (decision 006).
 
@@ -719,7 +720,7 @@ Turn the spike's proof of concept into production code (decision 006).
 - [ ] Refuses callers who aren't 16+ (`can_stream`); provider API secret only in Supabase function secrets
 
 #### P3-VID-02 · Video webhook Edge Function
-- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** ⛔ D1
+- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** —
 
 The feed only lists streams the API knows are live.
 
@@ -728,7 +729,7 @@ The feed only lists streams the API knows are live.
 - [ ] Idempotent: repeated or out-of-order events don't corrupt state; tested with recorded payloads
 
 #### P3-VID-03 · Stream caps and OBS settings
-- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** ⛔ D1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** —
 
 Risk #2 mitigation: cap resolution and stream length.
 
@@ -752,6 +753,7 @@ Risk #2 mitigation: cap resolution and stream length.
 - [ ] Cover art for its `games` row (used by game chips and tiles)
 
 #### P3-GAME-02 · Sound
+> **Moved to Phase 2** (Dec 3, 2026, [decision 021](decisions/021-sound-in-phase-2-duo-parked.md)).
 - **Size:** S · **Owner:** Sudip · **Depends on:** P2-GAME-03 · **Blocked on:** —
 
 - [ ] Sound effects for the core actions and a music loop: original or CC0, with sources listed in the game README
@@ -826,7 +828,7 @@ The game page hosts, as in P2-GAME-06 and P2-GAME-07, through its session adapte
 - [ ] Documented deploy step for functions to the hosted project (`supabase functions deploy`, with `--remote`-style care), in README
 
 #### P3-OPS-02 · Provider secrets and webhook URL
-- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** ⛔ D1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-01 · **Blocked on:** —
 
 - [ ] Provider API keys and the webhook signing secret set as Supabase function secrets (local `.env` for functions, hosted for production); never in the repo
 - [ ] Webhook URL registered with the provider for production
@@ -887,10 +889,12 @@ The product plan's accessibility list (captions are v2).
 #### P4-DATA-01 · Production streamers and schedule
 - **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-05, P4-DES-01 · **Blocked on:** — · **Tags:** cold-start
 
-Real accounts and real scheduled rows in production, not seed data.
+Real accounts and real streams in production, not seed data. There's no schedule table
+(decision 023), so the schedule is kept by streaming at the planned times: that fills the
+"Usually live" list (P2-DATA-05).
 
 - [ ] Team members (16+) have production accounts and stream keys
-- [ ] The weeks 9–10 schedule from P4-DES-01 is entered as `scheduled_streams` rows by the streamers themselves (through the app or a reviewed script)
+- [ ] The weeks 9–10 schedule from P4-DES-01 is posted where testers see it (outside the app), and the team streams at those times
 
 #### P4-DATA-02 · Safety verification
 - **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-11, P3-DATA-02, P3-DATA-04 · **Blocked on:** — · **Tags:** safety
@@ -902,7 +906,7 @@ Real accounts and real scheduled rows in production, not seed data.
 ### Video
 
 #### P4-VID-01 · Fallback looping stream for gaps
-- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-02 · **Blocked on:** ⛔ D1 · **Tags:** cold-start, demo
+- **Size:** M · **Owner:** Sudip · **Depends on:** P3-VID-02 · **Blocked on:** — · **Tags:** cold-start, demo
 
 When no teammate is live, a house account streams recorded gameplay of the original game so the
 feed is never empty during demo hours.
@@ -969,7 +973,7 @@ Cold-start mitigation: seed the feed with team and classmate streams on a schedu
 - [ ] Release tagged in git; rollback steps written down
 
 #### P4-OPS-04 · Cost and usage check
-- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-03 · **Blocked on:** ⛔ D1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P3-VID-03 · **Blocked on:** —
 
 - [ ] Provider usage to date vs. the D1 budget, with a projection through demo day
 - [ ] Usage alerts set on the provider and Supabase; caps confirmed
@@ -1001,7 +1005,7 @@ Join queue on a stream, streamer picks players, invite link or lobby code (flow 
 Clip the last 30 seconds of a stream; clips become the cold-start fallback in the feed.
 
 #### V2-03 · Squads
-Friends list, friends online, party chat. The Squads tab is a placeholder today.
+Friends list, friends online, party chat. The MVP has no Squads tab (decision 023); the tab comes back with this.
 
 #### V2-04 · Push notifications
 "A streamer you follow is live" push notifications.
@@ -1033,3 +1037,10 @@ A captions toggle, then auto-captions.
 #### V2-15 · Account deletion and store release
 In-app account deletion (required by the App Store for apps with sign-up) and store listings.
 Needed before any public store release; not needed for the class demo.
+
+#### V2-16 · Streamer's own chat words and followers-only chat
+A streamer's own blocked-words list and a "followers only" chat switch, cut from the MVP's chat
+filters (decision 023).
+
+#### V2-17 · Pop-out chat for streamers
+Chat in its own window on desktop, to place next to OBS (decision 023).

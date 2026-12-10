@@ -1,0 +1,42 @@
+import { useCallback, useEffect, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getLocalFavorites } from '@/features/favorites/store';
+import type { Database } from '@/lib/database.types';
+import { getSupabase } from '@/lib/supabase';
+
+import { onFollowSaved } from './api';
+
+export type UsuallyLiveRow = Database['public']['Functions']['get_usually_live']['Returns'][number];
+
+/** "Usually live" streamers for the cold-start screens (P2-DATA-05, decision 023). */
+export function useUsuallyLive(enabled: boolean) {
+  const { session } = useAuth();
+  const signedIn = !!session;
+  const [rows, setRows] = useState<UsuallyLiveRow[]>([]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let current = true;
+    (async () => {
+      const favorites = signedIn ? [] : await getLocalFavorites();
+      const { data, error } = await getSupabase().rpc('get_usually_live', {
+        max_rows: 5,
+        favorite_game_ids: favorites.length ? favorites : undefined,
+      });
+      if (error) throw error;
+      if (current) setRows(data ?? []);
+    })().catch((error) => console.warn('Loading "Usually live" failed', error));
+    return () => {
+      current = false;
+    };
+  }, [enabled, signedIn]);
+
+  const setFollowed = useCallback((streamerId: string, followed: boolean) => {
+    setRows((r) => r.map((row) => (row.streamer_id === streamerId ? { ...row, is_followed: followed } : row)));
+  }, []);
+
+  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+
+  return { rows, setFollowed };
+}

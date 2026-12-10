@@ -17,6 +17,7 @@ import { NO_INPUT, type Game, type Input } from '../game.ts';
 import {
   PARTNER_SILENT_MS,
   STATE_HZ,
+  STATE_IDLE_MS,
   ShardIds,
   decodeInput,
   encodeState,
@@ -44,6 +45,8 @@ export class DuoHost {
   private ackAt = 0;
   private lastHeard = -Infinity;
   private lastSent = -Infinity;
+  /** The last snapshot sent, without its clock fields, to skip unchanged ones between rounds. */
+  private lastBody = '';
   private readonly ids = new ShardIds();
   private readonly send: (msg: DuoMessage) => void;
   /** Called when someone who isn't the known partner says hello: look up the session's partner. */
@@ -108,11 +111,20 @@ export class DuoHost {
     return this.invited ? { kind: 'invited' } : { kind: 'closed' };
   }
 
-  /** Call once per frame after `update()`: sends a snapshot every 1/STATE_HZ s while a partner is set. */
+  /**
+   * Call once per frame after `update()`. While a partner is set it sends a snapshot every
+   * 1/STATE_HZ s during a round; between rounds only when something changed, or every
+   * STATE_IDLE_MS so the partner knows the host is there. That keeps the duo channel's Realtime
+   * messages down (decision 020).
+   */
   afterFrame(game: Game, now: number, best: number, newBest: boolean): boolean {
     if (!this.partner || now - this.lastSent < 1000 / STATE_HZ - 2) return false;
+    const msg = encodeState(game, this.ids, { hostMs: now, ack: this.ack, ackAgeMs: now - this.ackAt, best, newBest });
+    const body = JSON.stringify({ ...msg, m: 0, d: 0 });
+    if (game.phase !== 'playing' && body === this.lastBody && now - this.lastSent < STATE_IDLE_MS) return false;
     this.lastSent = now;
-    this.send(encodeState(game, this.ids, { hostMs: now, ack: this.ack, ackAgeMs: now - this.ackAt, best, newBest }));
+    this.lastBody = body;
+    this.send(msg);
     return true;
   }
 }

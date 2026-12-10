@@ -9,7 +9,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "raid:dev": "node scripts/send-launches.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",

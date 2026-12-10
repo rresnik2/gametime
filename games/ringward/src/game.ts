@@ -79,7 +79,10 @@ export const NO_INPUT: Input = { targetAngle: null, turn: 0 };
 /** A viewer's request to launch a shard, as it arrives from the GameTime app. */
 export interface Launch {
   slot: number;
+  /** The name shown on the shard and in the top raiders. */
   by: string;
+  /** Stable viewer id for the cooldown, so a rename mid-round doesn't reset it; else `by`. */
+  viewerId?: string;
 }
 
 export interface Game {
@@ -98,10 +101,13 @@ export interface Game {
   perfects: number;
   untilSpawn: number;
   raidQueue: Launch[];
-  /** Round time of each viewer's last accepted launch, for the cooldown. */
-  lastLaunch: Record<string, number>;
-  /** Shards launched and cracks landed, per viewer. */
-  raiders: Record<string, { launched: number; cracks: number }>;
+  /**
+   * Round time of each viewer's last accepted launch, for the cooldown, by viewer id (or name).
+   * Maps, not plain objects: viewer names like `__proto__` or `constructor` must be ordinary keys.
+   */
+  lastLaunch: Map<string, number>;
+  /** Shards launched and cracks landed, per viewer name. */
+  raiders: Map<string, { launched: number; cracks: number }>;
   /** The viewer whose shard landed the final crack, if a viewer's did. */
   coreBreaker: string | null;
   random: () => number;
@@ -127,8 +133,8 @@ export function createGame(random: () => number = Math.random, options: GameOpti
     perfects: 0,
     untilSpawn: 0.8,
     raidQueue: [],
-    lastLaunch: {},
-    raiders: {},
+    lastLaunch: new Map(),
+    raiders: new Map(),
     coreBreaker: null,
     random,
   };
@@ -177,22 +183,34 @@ export function launch(game: Game, request: Launch): LaunchResult {
   if (!Number.isInteger(request.slot) || request.slot < 0 || request.slot >= RAID_SLOTS) {
     return 'bad-slot';
   }
-  const last = game.lastLaunch[request.by];
+  const key = cooldownKey(request);
+  const last = game.lastLaunch.get(key);
   if (last !== undefined && game.elapsed - last < VIEWER_COOLDOWN_SECONDS) return 'cooldown';
   if (game.raidQueue.length >= RAID_QUEUE_MAX) return 'full';
   game.raidQueue.push({ slot: request.slot, by: request.by });
-  game.lastLaunch[request.by] = game.elapsed;
+  game.lastLaunch.set(key, game.elapsed);
   return 'queued';
 }
 
+/** Seconds until this viewer may launch again (0 when they may now). */
+export function cooldownLeft(game: Game, request: Pick<Launch, 'by' | 'viewerId'>): number {
+  const last = game.lastLaunch.get(cooldownKey(request));
+  return last === undefined ? 0 : Math.max(0, VIEWER_COOLDOWN_SECONDS - (game.elapsed - last));
+}
+
+function cooldownKey(request: Pick<Launch, 'by' | 'viewerId'>): string {
+  return request.viewerId ?? request.by;
+}
+
 function raider(game: Game, by: string): { launched: number; cracks: number } {
-  game.raiders[by] ??= { launched: 0, cracks: 0 };
-  return game.raiders[by];
+  let r = game.raiders.get(by);
+  if (!r) game.raiders.set(by, (r = { launched: 0, cracks: 0 }));
+  return r;
 }
 
 /** Viewers ranked by cracks landed, then by shards launched. */
 export function topRaiders(game: Game, count = 3): { by: string; launched: number; cracks: number }[] {
-  return Object.entries(game.raiders)
+  return [...game.raiders]
     .map(([by, r]) => ({ by, ...r }))
     .sort((a, b) => b.cracks - a.cracks || b.launched - a.launched)
     .slice(0, count);

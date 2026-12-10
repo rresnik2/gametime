@@ -64,6 +64,12 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
   let error = '';
   let lookingUp = 0;
   let linkState: LinkState = { kind: 'closed' };
+  /** Show the link: true from "Invite" / "New invite link" until someone takes the seat with it. */
+  let showLink = false;
+  /** Bumped by every partner lookup and change, so a late lookup can't undo a newer one. */
+  let partnerGen = 0;
+  /** The last stream connected to, so a reconnect to it keeps the link on show. */
+  let lastStream: string | null = null;
 
   const link = new DuoLink(
     // The transport is fixed per page: Supabase or the lab loopback, set below before opening.
@@ -85,11 +91,21 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
     },
   );
 
+  function setPartner(partner: Partner | null): void {
+    // Whoever took the seat used the link on show, so it's spent.
+    if (partner && partner.id !== duo.partner?.id) showLink = false;
+    duo.setPartner(partner);
+  }
+
   async function refreshPartner(): Promise<void> {
     if (!backend || !streamId) return;
+    const gen = ++partnerGen;
+    const id = streamId;
     try {
-      const partner: Partner | null = await backend.readPartner(streamId);
-      if (partner) duo.setPartner(partner);
+      const partner: Partner | null = await backend.readPartner(id);
+      // A removal, a newer lookup or another stream since then wins over this answer.
+      if (gen !== partnerGen || id !== streamId) return;
+      setPartner(partner); // null clears a partner the database no longer has.
       render();
     } catch {
       // Tried again on the partner's next hello.
@@ -99,6 +115,15 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
   function connectTo(id: string | null): void {
     if (id === streamId) return;
     streamId = id;
+    partnerGen += 1;
+    if (id && id !== lastStream) {
+      // A different stream (not a reconnect to the same one): its seat starts from the database.
+      lastStream = id;
+      showLink = false;
+      linkBox.value = '';
+      duo.setPartner(null);
+      duo.invited = false;
+    }
     if (!id) {
       link.close();
     } else {
@@ -132,6 +157,7 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
       url.searchParams.set('join', streamId);
       url.searchParams.set('code', code);
       linkBox.value = url.toString();
+      showLink = true;
       duo.invited = true;
     }),
   );
@@ -142,9 +168,12 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
   remove.addEventListener('click', () =>
     void run(async () => {
       if (!backend || !streamId) return;
+      partnerGen += 1; // A lookup still in flight must not bring the partner back.
       await backend.removePartner(streamId);
+      partnerGen += 1;
       duo.setPartner(null);
       duo.invited = false;
+      showLink = false;
       linkBox.value = '';
     }),
   );
@@ -159,12 +188,16 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
       case 'invited':
         return 'Send this link to your partner. It works once; they sign in with their GameTime account.';
       case 'waiting':
-        return `${seat.partner.username} has the P2 seat. Waiting for them to connect…`;
+        return `${seat.partner.username} has the P2 seat. Waiting for them to connect…${newLinkNote(seat.partner)}`;
       case 'playing':
-        return `${seat.partner.username} is playing P2.`;
+        return `${seat.partner.username} is playing P2.${newLinkNote(seat.partner)}`;
       case 'silent':
         return `${seat.partner.username} dropped out. P2 stands still until they're back.`;
     }
+  }
+
+  function newLinkNote(partner: Partner): string {
+    return showLink ? ` Whoever opens the new link first takes the seat from ${partner.username}.` : '';
   }
 
   function render(): void {
@@ -172,7 +205,7 @@ export function setupDuoHost(host: HostPanel, localDuo: boolean, params: URLSear
     status.textContent = describe(performance.now());
     invite.disabled = busy;
     invite.textContent = duo.seatOpen ? 'New invite link' : 'Invite a partner';
-    linkRow.hidden = !linkBox.value || duo.partner !== null;
+    linkRow.hidden = !linkBox.value || !showLink;
     remove.hidden = !duo.seatOpen;
     remove.disabled = busy;
   }

@@ -22,10 +22,21 @@ import {
   type ShardState,
 } from '../game.ts';
 
-/** Partner → host. */
+/** Partner → host, at most, while the input is changing. */
 export const INPUT_HZ = 30;
-/** Host → partner. */
+/** An unchanged input is resent this often, so the host (PARTNER_SILENT_MS) knows the partner is there. */
+export const INPUT_KEEPALIVE_MS = 250;
+/** Host → partner during a round. */
 export const STATE_HZ = 20;
+/** Between rounds an unchanged snapshot is resent this often instead. */
+export const STATE_IDLE_MS = 500;
+/**
+ * Raider counts above this are drawn as this many. The partner rebuilds a game from every
+ * snapshot, so a count from the wire must not be able to make it loop for long.
+ */
+export const MAX_WIRE_RAIDERS = 999;
+/** A snapshot claiming to be this far ahead of the host's clock as estimated is dropped. */
+export const MAX_CLOCK_JUMP_MS = 2000;
 /** Snapshots carry at most this many shards: the ones arriving soonest. */
 export const MAX_WIRE_SHARDS = 10;
 export const MAX_WIRE_EVENTS = 6;
@@ -165,9 +176,8 @@ export function encodeState(game: Game, ids: ShardIds, extras: StateExtras): Sta
   const events = game.events
     .slice(-MAX_WIRE_EVENTS)
     .map((e): WireEvent => [KINDS.indexOf(e.kind), r3(e.angle), e.points, r2(e.age)]);
-  const raiderNames = Object.keys(game.raiders);
   let top: [string, { launched: number; cracks: number }] | null = null;
-  for (const [by, r] of Object.entries(game.raiders)) {
+  for (const [by, r] of game.raiders) {
     if (!top || r.cracks > top[1].cracks || (r.cracks === top[1].cracks && r.launched > top[1].launched)) top = [by, r];
   }
   return {
@@ -184,7 +194,7 @@ export function encodeState(game: Game, ids: ShardIds, extras: StateExtras): Sta
     u: [...game.hurt],
     x: shards,
     v: events,
-    r: top ? [raiderNames.length, cut(top[0]), top[1].cracks, top[1].launched] : 0,
+    r: top ? [Math.min(MAX_WIRE_RAIDERS, game.raiders.size), cut(top[0]), top[1].cracks, top[1].launched] : 0,
     z: [game.blocks, game.perfects, extras.best, extras.newBest ? 1 : 0, game.coreBreaker ? cut(game.coreBreaker) : ''],
   };
 }
@@ -203,7 +213,7 @@ export function decodeState(raw: unknown): Snapshot | null {
   const m = raw as Partial<StateMessage>;
   if (m.t !== 's' || !isNum(m.m) || !isNum(m.a) || !isNum(m.d) || !isNum(m.p) || !PHASES[m.p]) return null;
   if (!isNum(m.e) || !isNum(m.s) || !isNum(m.k) || !isNum(m.c) || !isNumArray(m.h) || !isNumArray(m.u)) return null;
-  if (m.h.length < 1 || m.h.length > 2 || !Array.isArray(m.x) || !Array.isArray(m.v) || !Array.isArray(m.z)) return null;
+  if (m.h.length < 1 || m.h.length > 2 || m.u.length > m.h.length || !Array.isArray(m.x) || !Array.isArray(m.v) || !Array.isArray(m.z)) return null;
   const shards: SnapshotShard[] = [];
   for (const w of m.x.slice(0, MAX_WIRE_SHARDS)) {
     if (!Array.isArray(w) || !isNum(w[0]) || !isNum(w[1]) || !isNum(w[2]) || !isNum(w[3]) || !STATES[w[3]] || !isNum(w[4])) return null;
@@ -217,7 +227,10 @@ export function decodeState(raw: unknown): Snapshot | null {
   const r = m.r;
   const raiders =
     Array.isArray(r) && isNum(r[0]) && typeof r[1] === 'string' && isNum(r[2]) && isNum(r[3])
-      ? { count: r[0], top: { by: cut(r[1]), cracks: r[2], launched: r[3] } }
+      ? {
+          count: Math.max(1, Math.min(MAX_WIRE_RAIDERS, Math.floor(r[0]))),
+          top: { by: cut(r[1]), cracks: r[2], launched: r[3] },
+        }
       : { count: 0, top: null };
   const [blocks, perfects, best, newBest, breaker] = m.z;
   return {
@@ -250,6 +263,18 @@ export function decodeInput(raw: unknown): { seq: number; user: string; input: I
   if (m.a !== null && !isNum(m.a)) return null;
   const turn = Math.sign(m.k);
   return { seq: m.q, user: m.u, input: { targetAngle: m.a === null ? null : wrapAngle(m.a), turn } };
+}
+
+/**
+ * Whether the partner sends this frame: at most INPUT_HZ times a second, and only when the input
+ * changed or INPUT_KEEPALIVE_MS has passed. Skipping an unchanged input is safe: the host keeps
+ * applying the last one, and the partner's history keeps adding time under the same number.
+ */
+export function shouldSendInput(last: Input | null, next: Input, sinceLastMs: number): boolean {
+  if (sinceLastMs < 1000 / INPUT_HZ - 2) return false;
+  if (!last || sinceLastMs >= INPUT_KEEPALIVE_MS) return true;
+  const angle = (a: number | null) => (a === null ? null : r3(a));
+  return angle(last.targetAngle) !== angle(next.targetAngle) || Math.sign(last.turn) !== Math.sign(next.turn);
 }
 
 export function encodeInput(seq: number, user: string, input: Input): InputMessage {
@@ -309,6 +334,9 @@ export class SnapshotBuffer {
 
   push(snap: Snapshot, localMs: number): void {
     const newest = this.snaps[this.snaps.length - 1];
+    // A snapshot far ahead of the host clock as estimated isn't the host's (a host's clock only
+    // runs at the same speed as ours): drop it rather than let it stall the view.
+    if (newest && localMs - snap.hostMs < Math.min(...this.diffs) - MAX_CLOCK_JUMP_MS) return;
     // A host that reloaded starts its clock again: start over rather than mix the two.
     if (newest && snap.hostMs < newest.hostMs - 1000) {
       this.snaps = [];
@@ -441,9 +469,10 @@ export function snapshotToGame(snap: Snapshot): Game {
   game.perfects = snap.perfects;
   game.coreBreaker = snap.coreBreaker;
   // The renderer only counts raiders and names the leader; the rest are placeholders.
-  const { count, top } = snap.raiders;
-  if (top) game.raiders[top.by] = { launched: top.launched, cracks: top.cracks };
-  for (let i = top ? 1 : 0; i < count; i++) game.raiders[`\u0000${i}`] = { launched: 0, cracks: 0 };
+  const { top } = snap.raiders;
+  const count = Math.min(MAX_WIRE_RAIDERS, snap.raiders.count);
+  if (top) game.raiders.set(top.by, { launched: top.launched, cracks: top.cracks });
+  for (let i = top ? 1 : 0; i < count; i++) game.raiders.set(`\u0000${i}`, { launched: 0, cracks: 0 });
   return game;
 }
 

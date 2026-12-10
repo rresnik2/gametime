@@ -43,6 +43,18 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   pending or live stream and may change only `partner_id` and `raids_enabled`; anyone reads the
   rows of live streams, and host and partner always read their own. Signed-in includes anonymous
   sessions if D4 turns them on; P3-DATA-07 refuses them for launches.
+- **The Biosphere Realm (P3-DATA-08, Dec 2, 2026; decisions 017 and 018):** the same model. Migration
+  `supabase/migrations/20261208000300_biosphere_sessions_and_realtime.sql`, tests in
+  `supabase/tests/biosphere_sessions.test.sql`. Broadcast only, private channels only:
+  | Topic | Receive | Send |
+  |---|---|---|
+  | `biosphere:<stream_id>` | any signed-in user while the stream is live; the owner also while pending | the owner while pending or live |
+
+  The host sends its state (kingdoms, allowed omens, omens on/off); viewer omens come from the
+  `biosphere-omen` Edge Function (P3-DATA-09) with the service role. A Biosphere stream's session
+  is a `game_sessions` row like Ringward's (the game must have `is_original`, which P3-DATA-06
+  sets), with two more host switches: `omens_enabled` (on by default) and `chaos_enabled` (off by
+  default; lightning omens need it). The host sets them at insert and may change them later.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces
@@ -55,19 +67,38 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   picks the streamer's live Ringward stream (else their pending one, so they can connect before
   OBS sends), upserts its `game_sessions` row (`on conflict do nothing`) and joins
   `ringward:<stream_id>` as a private channel. Drops retry with backoff (1 s doubling to 30 s) and
-  re-find the stream; offline waits for the `online` event. Nothing reaches the rules yet:
-  launches arrive in P2-GAME-07.
+  re-find the stream; offline waits for the `online` event. Dec 9, 2026: a retry checks the
+  session first, and Supabase's `SIGNED_OUT` event (revoked, expired, or signed out in another
+  tab) sends the panel back to sign-in instead of retrying against RLS forever. While connected it
+  re-checks every 30 s for the live stream (else the newest pending one) and moves to it if the
+  stream ended or a newer one went live.
+- **As built (P2-GAME-07, Dec 2, 2026):** `games/ringward/src/host/raids.ts`. Messages on
+  `ringward:<stream_id>` (snake_case payloads):
+  | Event | From | Payload |
+  |---|---|---|
+  | `launch` | Edge Function (service role) | `request_id`, `viewer_id`, `username`, `slot` (0–11) |
+  | `launch_result` | host | `request_id`, `viewer_id`, `result` (`queued`, `cooldown`, `full`, `not-playing`, `bad-slot`, `raids-off`), `place` when queued (1 spawns next), `retry_in` seconds on cooldown |
+  | `round` | host | `{state: 'started', round, ends_in}` or `{state: 'ended', round, outcome (won, lost, viewers-won, restarted), score, core_breaker, top_raiders: [{username, launched, cracks}]}` |
+  | `raids` | host | `enabled`, when the host panel's switch changes |
+
+  The host drops malformed launches, strips control and direction characters from usernames and
+  keeps at most 32 characters (the screen shows 12). The cooldown is keyed by `viewer_id`, so a
+  rename mid-round doesn't reset it; per-viewer state in the rules is in `Map`s, so names such as
+  `__proto__` are ordinary keys (Dec 9, 2026 review fix). After every join or rejoin the host
+  resends `raids` and, mid-round, `round` `started`, because messages sent while disconnected are
+  dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  Supabase until P3-DATA-07 exists.
 
 - **As built (P2-GAME-08, Dec 2, 2026):** online duo, `games/ringward/src/host/duo-*.ts` and
-  `partner*.ts`. The host panel's invite link is `?join=<stream_id>&code=<code>`; the code is
+  `partner*.ts`. The host panel's invite link is `?join=<stream_id>&code=<code>`; the code is good for 24 hours,
   one-time and claimed through `claim_ringward_partner` (migration
-  `20261203000000_ringward_duo_invites.sql`, [decision 020](../decisions/020-ringward-duo-invites.md)),
+  `20261209000100_ringward_duo_invites.sql`, [decision 020](../decisions/020-ringward-duo-invites.md)),
   which sets `game_sessions.partner_id`. On `ringward-duo:<stream_id>`, broadcast event `duo`:
   | Message | From | Fields |
   |---|---|---|
   | `{t:'h', u}` | partner | hello after joining, and again if the host goes quiet for 2 s |
-  | `{t:'i', q, u, a, k}` | partner, 30 Hz | input number, user id, `targetAngle` (or null), `turn` |
-  | `{t:'s', m, a, d, …}` | host, 20 Hz | host clock, last input applied and for how long, then phase, time, score, combo, bonks, shields, hurt, the 10 soonest shards `[id, angle, dist, state, warning, by?]`, the last 6 popups, top raider, result card |
+  | `{t:'i', q, u, a, k}` | partner, up to 30 Hz while it changes, else every 250 ms | input number, user id, `targetAngle` (or null), `turn` |
+  | `{t:'s', m, a, d, …}` | host, 20 Hz in a round; between rounds when it changes, else every 500 ms | host clock, last input applied and for how long, then phase, time, score, combo, bonks, shields, hurt, the 10 soonest shards `[id, angle, dist, state, warning, by?]`, the last 6 popups, top raider, result card |
 
   The host takes input only from the current partner's user id; a partner silent for over 1 s
   leaves P2 idle. The partner draws 100 ms behind the host's clock (estimated from the fastest

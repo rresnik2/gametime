@@ -65,6 +65,11 @@ function signInMessage(status: number | undefined, text: string): string {
   return text || 'Sign-in failed.';
 }
 
+/** Errors that mean the session is gone for good (sign in again), not a network failure. */
+function isAuthEnded(error: { status?: number; name?: string }): boolean {
+  return error.name === 'AuthSessionMissingError' || (error.status !== undefined && error.status >= 400 && error.status < 500);
+}
+
 /** `client` is shared with online duo (duo-supabase.ts), so both use the same sign-in. */
 export function createSupabaseBackend(url: string, key: string): HostBackend & { client: SupabaseClient } {
   const client: SupabaseClient = createClient(url, key, {
@@ -91,8 +96,21 @@ export function createSupabaseBackend(url: string, key: string): HostBackend & {
     client,
 
     async currentUser() {
-      const { data } = await client.auth.getSession();
-      return data.session ? toUser(data.session.user) : null;
+      // getSession refreshes an expired token first. A revoked or expired refresh token clears
+      // the session (null, and SIGNED_OUT fires); a network failure is an error, not a sign-out.
+      const { data, error } = await client.auth.getSession();
+      if (data.session) return toUser(data.session.user);
+      if (error && !isAuthEnded(error)) throw new Error(error.message || "Can't reach GameTime");
+      return null;
+    },
+
+    onSignedOut(onSignedOut) {
+      const { data } = client.auth.onAuthStateChange((event) => {
+        // SIGNED_OUT covers a revoked or expired refresh token and a sign-out in another tab
+        // sharing this storage. Defer: Supabase holds a lock while it calls listeners.
+        if (event === 'SIGNED_OUT') setTimeout(onSignedOut, 0);
+      });
+      return () => data.subscription.unsubscribe();
     },
 
     async signIn(email, password) {
@@ -108,19 +126,23 @@ export function createSupabaseBackend(url: string, key: string): HostBackend & {
 
     async findStream(userId) {
       const game = await ringwardGameId();
-      const { data, error } = await client
-        .from('streams')
-        .select('id, title, status')
-        .eq('user_id', userId)
-        .eq('game_id', game)
-        .in('status', ['live', 'pending'])
-        .order('created_at', { ascending: false })
-        .limit(5);
-      if (error) throw new Error(error.message);
-      const rows = (data ?? []) as HostStream[];
-      // A live stream wins; a pending one (created in the app, OBS not sending yet) lets the host
-      // connect before going live, which the channel policies allow for the owner.
-      return rows.find((s) => s.status === 'live') ?? rows[0] ?? null;
+      // A live stream wins, however many newer drafts there are; else the newest pending one
+      // (created in the app, OBS not sending yet) lets the host connect before going live, which
+      // the channel policies allow for the owner.
+      const newest = async (status: HostStream['status']): Promise<HostStream | null> => {
+        const { data, error } = await client
+          .from('streams')
+          .select('id, title, status')
+          .eq('user_id', userId)
+          .eq('game_id', game)
+          .eq('status', status)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (error) throw new Error(error.message);
+        return (data as HostStream | null) ?? null;
+      };
+      return (await newest('live')) ?? (await newest('pending'));
     },
 
     async ensureSession(streamId, userId) {
@@ -129,11 +151,23 @@ export function createSupabaseBackend(url: string, key: string): HostBackend & {
         .from('game_sessions')
         .upsert({ stream_id: streamId, host_id: userId }, { onConflict: 'stream_id', ignoreDuplicates: true });
       if (error) throw new Error(error.message);
+      const row = await client.from('game_sessions').select('raids_enabled').eq('stream_id', streamId).single();
+      if (row.error) throw new Error(row.error.message);
+      return { raidsEnabled: row.data.raids_enabled !== false };
     },
 
-    joinChannel(streamId, onStatus): ChannelHandle {
+    async setRaidsEnabled(streamId, enabled) {
+      const { error } = await client.from('game_sessions').update({ raids_enabled: enabled }).eq('stream_id', streamId);
+      if (error) throw new Error(error.message);
+    },
+
+    joinChannel(streamId, onStatus, onMessage): ChannelHandle {
       const channel = client.channel(`ringward:${streamId}`, { config: { private: true } });
       let left = false;
+      // Viewer launches from the `ringward-launch` Edge Function (P3-DATA-07).
+      channel.on('broadcast', { event: 'launch' }, (msg) => {
+        if (!left) onMessage('launch', msg.payload);
+      });
       void (async () => {
         // Private channels check the user's JWT against the Realtime policies.
         const { data } = await client.auth.getSession();
@@ -157,6 +191,10 @@ export function createSupabaseBackend(url: string, key: string): HostBackend & {
         leave() {
           left = true;
           void client.removeChannel(channel);
+        },
+        send(event, payload) {
+          if (left) return;
+          void channel.send({ type: 'broadcast', event, payload });
         },
       };
     },

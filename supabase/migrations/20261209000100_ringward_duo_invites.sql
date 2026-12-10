@@ -9,7 +9,8 @@
 -- may read the sessions of live streams, which would leak the code. Clients have no privileges
 -- on the table at all; only the three functions below touch it.
 --
---   create_ringward_invite(stream_id)        host: a fresh code (the old one stops working)
+--   create_ringward_invite(stream_id)        host: a fresh code (the old one stops working);
+--                                            a code expires 24 hours after it was made
 --   claim_ringward_partner(stream_id, code)  friend: becomes the partner; the code is used up
 --   remove_ringward_partner(stream_id)       host: clears the partner and any unused code
 
@@ -68,6 +69,7 @@ declare
   session_host uuid;
   current_partner uuid;
   stream_status public.stream_status;
+  invite_made timestamptz;
 begin
   if uid is null or coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) then
     raise exception 'Sign in with a GameTime account first' using errcode = '42501';
@@ -94,9 +96,14 @@ begin
   end if;
 
   delete from public.ringward_invites i
-  where i.stream_id = p_stream_id and i.code = p_code;
+  where i.stream_id = p_stream_id and i.code = p_code
+  returning i.created_at into invite_made;
   if not found then
     raise exception 'This invite link is not valid or was already used' using errcode = '42501';
+  end if;
+  -- Raising rolls the delete back; an expired code stays expired until the host makes a new one.
+  if invite_made < now() - interval '24 hours' then
+    raise exception 'This invite link has expired; ask the host for a new one' using errcode = '42501';
   end if;
 
   update public.game_sessions set partner_id = uid where stream_id = p_stream_id;

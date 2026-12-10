@@ -83,6 +83,10 @@ the notes: open a small `docs/…` PR for them.
   When a `blocked:*` decision is made, remove that label from its issues.
 - **Never start an EAS build** unless a person asks; the free plan has limited build credits.
 - **Never push seed data to production.** `supabase/seed.sql` is local-only test data.
+- **The games list is a migration,** not seed data (`20261208000200_production_games.sql`, P3-DATA-06).
+  The seed upserts the same rows by the same fixed ids, which its streams and the pgTAP tests use.
+  To change the list or a game's `play_url`/`cover_art_url`, add a new migration and update the
+  seed's games insert to match.
 - **Schema changes are new migrations** (`npx supabase migration new <name>`). Never edit a
   migration that has been pushed to the hosted project. Add RLS tests in `supabase/tests/` for
   any new table or policy.
@@ -99,7 +103,7 @@ the notes: open a small `docs/…` PR for them.
 | Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
 | Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
 | Database | Supabase project `ptswfeemhjkbmhgrjdqj` (us-west-1), GameTime org |
-| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in through IAM Identity Center's access portal; never the management account or root ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
+| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in at the access portal https://ssoins-7223101eef75d471.portal.us-east-1.app.aws with your AWS Builder ID (Identity Center lives in us-east-1), pick `gametime-streaming`, then switch the console to us-west-2; never the management account or root. The organization also holds an unrelated project's account: give GameTime people access to `gametime-streaming` only, by assigning them to that account in Identity Center (Multi-account permissions → AWS accounts), not by adding them to an existing `<account ID>-AdministratorAccess` group ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
 | App IDs | iOS bundle ID and Android package `com.rresnik2.gametime` |
 | Design tokens | `src/theme/tokens.ts` (from the product plan's Theming section): the app's palette, a work in progress and not strict. Games don't use it: each game has its own theme and palette |
 | Brand mark and logo | `assets/brand/mark.svg` (source of truth) and `logo.svg` (mark + wordmark, generated); previews in `docs/brand/` |
@@ -107,12 +111,21 @@ the notes: open a small `docs/…` PR for them.
 | Wireframes | `docs/wireframes/index.html`: one self-contained page, every MVP screen by flow, plus open product questions. Preview with the `wireframes` config in `.claude/launch.json`; add `?real` to see phones at 100%. Review log: `docs/wireframes/REVIEW.md` |
 | Game mockups | `docs/game/mockups/index.html`: mid-fidelity mockups of the three top game concepts (feed with overlay, game canvas, start/end, signature moments). Preview with the `game-mockups` config in `.claude/launch.json` (serves `docs/`; open `/game/mockups/`); `?real` = phones at 100%, `?zones` = app overlay outlined on each canvas, `?only=R1` = one frame. Review log: `docs/game/mockups/REVIEW.md` |
 | OBS setup | `docs/obs-setup.md`: provider-neutral OBS settings for streamers (canvas per decision 011, 720p output, bitrate, 2 s keyframes, Custom server and key), plus the in-app guide copy, screenshot list and error copy for P3-APP-02 / P3-DES-01. Values marked ⛔ D1 wait on the provider |
+| Auth email | Hosted project sends confirmation emails (decision 026) with Supabase's built-in sender: it only delivers to the Supabase org's team members and about 2 an hour. A custom SMTP provider (credentials in the Supabase dashboard only) is needed before others can sign up. Locally, Mailpit at http://127.0.0.1:54324 catches every email |
+| Viewer counts | Decision 027: the feed calls `heartbeat_stream()` every 20 s for the card on screen (`src/features/feed/viewer-heartbeat.ts`); pg_cron job `snapshot-viewer-counts` runs `private.snapshot_viewer_counts()` every 30 s into `streams.viewer_count` and `peak_viewer_count` |
 | Supabase client | `getSupabase()` in `src/lib/supabase.ts` |
+| Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
+| Profiles | `src/features/profile/`: `api.ts` (`fetchProfile` by username or id: counts, games, last 10 streams, follow and block state), `use-profile.ts` (optimistic follow), `full-profile.tsx` (P1 in the Profile tab, P2 at `/u/[username]`), `mini-profile-sheet.tsx` (W4, from a feed card). `watchLive()` opens the Live tab with `?stream=<id>`; the feed jumps to it or fetches it (`fetchFeedRow`) |
+| Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
+| App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
+| Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocked_me(other)` (signed in only: has this person blocked me?); tests in `supabase/tests/feed.test.sql` and `rls.test.sql` |
+| Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's local storage |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
+| Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with injected dependencies, tested by `npm run test:functions` under Node 24). Shared code in `_shared/`: `sigv4.ts` (AWS request signing, Web Crypto only) and `ivs.ts` (the IVS calls we use). `create-live-stream` (P3-VID-01): a streamer's ingest and key reset; secrets `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`, optional `IVS_AWS_REGION`, set as Supabase function secrets (not set yet, #71). `video-webhook` (P3-VID-02): IVS start/end events from an EventBridge API destination (header `x-gametime-webhook-secret`, secret `VIDEO_WEBHOOK_SECRET`, `verify_jwt = false` in `config.toml`) into the service-role-only `apply_stream_event` RPC, which holds the stream lifecycle rules (not set up in AWS yet). The app's lint, typecheck and Jest skip `supabase/functions/`; Deno lint and deploy come with P3-OPS-01 (#70) |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
 | Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
 | Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `games/engine/README.md`. Biosphere's adapter: `games/the-biosphere-realm/src/session.js` (local demo `src/session-local.js`, `?session&host&players=2&ai=2&viewers=40`). Tests: `npm run test:games` |
-| Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, the duo message format); pick tracked in decision 009, multiplayer in 010, duo invites in 020 |
+| Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, the duo message format, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010, duo invites in 020 (proposed, #146) |
 | Ringward online duo test bench | `games/ringward/duo-lab.html` (dev server only): host and partner side by side over a same-browser loopback, `?lag=75` ms each way, `&autopilot`. No Supabase involved |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
 | CI failure triage | `.github/workflows/ci-triage.yml` (runs when CI fails; comments on the PR) and `scripts/ci-triage/` (questions in `questions.mjs`, live check `probe.mjs`, tests `npm run test:scripts`) |
@@ -128,6 +141,9 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 
 ## Tooling pitfalls (each of these has cost time)
 
+- **Never key a plain object by a username or other user input.** `obj['__proto__']` is
+  `Object.prototype`, so a Ringward viewer named `__proto__` skipped the raid cooldown and filled
+  the queue (#145 review, Dec 3, 2026). Use a `Map` (or `Object.create(null)`) for per-user state
 - **`npm install` on Windows can drop Linux-only optional packages from a lockfile** (Ringward's
   `@emnapi/*` and rolldown/lightningcss Linux bindings, npm 11, Dec 2, 2026). CI's `npm ci` then
   fails with "Missing: … from lock file". Add packages on macOS or Linux, or merge only the new
@@ -140,9 +156,15 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   Production overrides live under `[remotes.production]`. Always run `npx supabase config diff`
   first and check that only intended changes appear.
 - **RLS policies that check another user's private rows** (for example "has the streamer
-  blocked me?") must call a `security definer` helper such as `public.is_blocked_by()`. A plain
+  blocked me?") must call a `security definer` helper such as `private.is_blocked_by()`. A plain
   subquery runs with the caller's permissions, can't see the other user's rows, and silently
   passes. The RLS tests caught this once.
+- **Put `security definer` helpers in the `private` schema, never in `public`.** Every function
+  in `public` is callable over HTTP (`/rest/v1/rpc/<name>`), and Postgres grants execute to
+  everyone by default, so a definer helper there lets anyone ask what RLS hides.
+  `public.is_blocked_by()` leaked every block list this way (#158). `private` isn't in
+  `config.toml`'s `api.schemas`; grant `anon`/`authenticated` execute on the helper so policies
+  and `security invoker` functions can still call it.
 - **Column-level privileges on `streams`:** clients may only insert `user_id, title, game_id` and
   update `title, game_id`. Status, playback info and viewer counts are service-role only (the
   video webhook).
@@ -162,7 +184,8 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 - **The root toolchain picks up everything under `games/` unless told not to:** `expo lint`
   lints every JS file, `tsc` includes every `**/*.ts`, and Jest runs every `*.test.ts`. The
   games have their own tooling, so `eslint.config.js` ignores `games/*`, `tsconfig.json`
-  excludes `games`, and `jest.config.js` ignores `<rootDir>/games/`. Keep all three.
+  excludes `games`, and `jest.config.js` ignores `<rootDir>/games/`. Keep all three. The same goes
+  for `supabase/functions/` (Deno imports such as `jsr:` break `tsc`; its tests run under `node --test`).
 - **Jest also ran the tests in Claude Code worktrees** (`.claude/worktrees/*`, full copies of the
   repo), and a stale copy failed `npm test` locally on Nov 22, 2026. CI has no worktrees, so it
   passed there. `jest.config.js` ignores `<rootDir>/.claude/`; keep it.
@@ -186,6 +209,20 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   until the dev server has seen it: typed routes come from `.expo/types/router.d.ts`, which only
   `npx expo start` regenerates. Start it (or open the page) and re-run. CI has no generated file,
   so it types routes loosely and passes either way.
+- **`router.navigate()` to a screen already in the stack pushes a second copy** (expo-router 4+),
+  so the Live tab mounted twice and supabase-js threw "cannot add `postgres_changes` callbacks
+  … after `subscribe()`": `channel(topic)` returns the existing channel for a topic. Use
+  `router.dismissTo()` to go back to a screen, and give each mounted Realtime channel its own topic
+  (`use-feed.ts` adds `useId()`) (Dec 4, 2026).
+- **A swipe-to-close `PanResponder` on a sheet never fired on iOS** when the drag started on a
+  child; claim it in the capture phase (`onMoveShouldSetPanResponderCapture`), as
+  `mini-profile-sheet.tsx` does.
+- **Driving the Android emulator with `adb shell input`:** typing (`input text`) when no field has
+  focus sends keys to React Native's dev shortcuts, and "r" reloads the app (any word with an r).
+  Take a screenshot to check the field has focus first. In a long session `input swipe` and
+  `input tap` stopped registering; `input motionevent DOWN/MOVE/UP` still worked. `npx expo
+  run:android` can build and then time out on "ADB package query": install the APK with
+  `adb install -r android/app/build/outputs/apk/debug/app-debug.apk` (Dec 4, 2026).
 - **`expo-doctor` rejects `eas-cli` as a project dependency;** scripts call `npx eas-cli@latest`.
 - **TypeScript 6** doesn't pick up global types automatically; `tsconfig.json` lists `"jest"`
   in `types`.
@@ -223,6 +260,25 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
   redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
   to `main`; still check a PR's base is `main` before merging.
+- **`db push --remote` refuses a migration dated before the last one already on the hosted
+  project.** A PR that sits open for days can fall behind: #140 and #141 (`20261202…`) had to be
+  renumbered to `20261208000200`/`000300` on Dec 8, 2026. Before merging a migration, compare its
+  timestamp with `npx supabase migration list --remote=<ref>` and rename it if it's older (only if
+  it has never been pushed). Two PRs can also pick the same timestamp (#156 and #163 both used
+  `20261207000100`): check `supabase/migrations/` on `main` first.
+- **A PR in a GitHub stack can't be merged with `gh pr merge`** ("part of a stack and must be
+  merged using the asynchronous merge REST API"), and a draft can't merge at all. Mark it ready
+  (`gh pr ready <n>`), then `gh api -X PUT repos/rresnik2/gametime/pulls/<n>/merge-async -f
+  merge_method=squash -f merge_action=direct_merge -f sha=<head sha>` (add `-F bypass_rules=true`
+  only when Reece says to skip review) and poll `…/merge-async/<uuid>` until `merged` (Dec 8, 2026).
+  After a stacked PR is squash-merged, the next one's branch conflicts with `main` on every file the
+  lower PR touched: merge the lower PR's final branch head into it first, then `main`, and take the
+  upper branch's side only after checking `main`'s files equal that head.
+- **The `web` launch config always serves the main checkout,** and running the main checkout's
+  Expo CLI on a worktree (`npx expo start .claude/worktrees/x`) gives a 500 ("expo-font server
+  context accessed outside of withServerContext()"). Run the worktree's own CLI
+  (`.claude/worktrees/x/node_modules/.bin/expo start .claude/worktrees/x --web --port 8083`) from a
+  temporary launch entry, and remove the entry afterwards (Dec 8, 2026).
 - **Metro doesn't see file changes in a worktree under `/private/tmp`:** restart
   `npx expo start --clear` after edits, or work in a worktree under the repo.
 - **The local Supabase stack needs Docker, and Docker Desktop on Windows needs WSL 2:** if
@@ -232,6 +288,46 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   job runs them on every PR.
 - **The CI database job must start Realtime:** `realtime.messages` (where channel policies live)
   is created by the Realtime service, so `supabase start -x …` must not exclude `realtime`.
+- **Web Audio's `DynamicsCompressorNode` adds its own make-up gain** (about +6.8 dB at -12 dB
+  threshold, 20:1: `(1 / gain at 0 dB) ^ 0.6` in the spec), so a "limiter" alone makes quiet sounds
+  louder. Ringward follows it with a gain of the inverse (`limiterMakeupGain()` in
+  `games/ringward/src/sound-mix.ts`); measured in Chrome with an `OfflineAudioContext`, the chain is
+  unity below -12 dBFS and stays under about -10 dBFS for inputs up to +12 dBFS (Dec 2, 2026).
+- **AWS Identity Center showed no "AWS accounts" or "Permission sets" pages,** and the CLI said
+  "Permission Sets are not enabled for this IAM Identity Center instance": multi-account permissions
+  were off. They're turned on under Identity Center → Settings → Management (done Dec 4, 2026, from
+  the management account in us-east-1). The `<account ID>-AdministratorAccess` groups predate that
+  and aren't how GameTime access is given.
+- **"Explicit deny in a service control policy" in us-west-2:** the Root SCP
+  `AdvancedModeRegionRestrictionSecurityControlPolicy` (management account → Organizations →
+  Policies) allows us-west-2 in `RegionFloor`, but its `UsWest2Partitional` statement still denies
+  every us-west-2 action not in its `NotAction` list. `ivs:*`, `events:*` and `logs:*` were added
+  on Dec 6, 2026. For another denied service, add `"<service>:*"` to that list (Edit policy); it
+  applies to every member account.
+- **Testing video in the tools:** the Claude browser pane refuses `devstreaming-cdn.apple.com`
+  (`fetch` fails, no request logged), so the Apple bipbop seed stream shows "Stream unavailable"
+  there; check it on a simulator or in a normal browser. On Android, `adb shell uiautomator dump`
+  never returns while a video plays (the screen is never idle); use `adb exec-out screencap -p`.
+  A cold-booted emulator may show "System UI isn't responding": tap Wait (Dec 3, 2026).
+- **Component tests (Jest, Testing Library 14):** `render()`, `act()`, `fireEvent()` and `userEvent`
+  calls return promises; await every one. An un-awaited `act()` doesn't fail its own test but breaks later
+  ones in the file ("Unable to find" for text that's there). `jest.mock()` factories can't use
+  imports: load helpers inside with `jest.requireActual('@/test/…')` (same module instance as the
+  test's import), and never put a JSX stub in a factory; put it in `src/test/` instead.
+  Jest's fake timers stop the Live tab from re-rendering after a state update (Dec 6, 2026): test
+  timed behavior on the component alone (`stream-card.test.tsx`), and drive the Live tab with real
+  timers and its buttons. To scroll the feed, `fireEvent.scroll` the `RCTScrollView` with a full
+  `nativeEvent` (`contentOffset`, `contentSize`, `layoutMeasurement`).
+- **Routes can't have tests next to them:** every file under `src/app/` is a route, so a
+  `__tests__` folder there becomes screens. Test a screen from its feature's `__tests__` by importing
+  `@/app/…`.
+- **Android emulator timings are CPU-starved:** `Medium_Phone_API_37.0` has 1 vCPU
+  (`hw.cpu.ncore=1`), so the JS thread, UI thread and every ExoPlayer share one core; under that
+  load about half of `adb shell input swipe` gestures don't register, so swipe until you have 30
+  `[feed] first frame` samples rather than counting swipes. `console.log` debugging through Metro
+  slows it further; measure without it. Opening the dev-client URL while the app runs can crash it
+  ("App react context shouldn't be created before"): `am force-stop` first. expo-video's docs say
+  Android buffers 20 s ahead; the code default is 50 s (Dec 8, 2026, #25).
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in

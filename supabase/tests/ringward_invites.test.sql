@@ -7,7 +7,7 @@
 --   kartqueen    ...b002  a stranger, later the replacement partner
 --   squadseeker  ...b007  host of a stream that ends mid-test
 begin;
-select plan(27);
+select plan(29);
 
 -- Fixtures, as the database owner. Everything here is rolled back at the end.
 create schema tst;
@@ -155,6 +155,26 @@ select throws_ok(
   '42501', 'Sign in with a GameTime account first',
   'anonymous sessions cannot claim a seat'
 );
+
+-- ---------------------------------------------------------------------------
+-- Codes expire after 24 hours
+-- ---------------------------------------------------------------------------
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+insert into tst.fx (name, code)
+values ('code6', public.create_ringward_invite((select id from tst.fx where name = 'live')));
+
+reset role;
+update public.ringward_invites set created_at = now() - interval '25 hours'
+where stream_id = (select id from tst.fx where name = 'live');
+set local role authenticated;
+
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
+select throws_ok(
+  $$ select public.claim_ringward_partner((select id from tst.fx where name = 'live'), (select code from tst.fx where name = 'code6')) $$,
+  '42501', 'This invite link has expired; ask the host for a new one',
+  'a code older than 24 hours cannot be claimed'
+);
+select is(tst.partner('live'), null, 'an expired code leaves the seat empty');
 
 -- ---------------------------------------------------------------------------
 -- An ended stream

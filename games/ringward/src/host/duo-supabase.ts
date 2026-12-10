@@ -1,6 +1,6 @@
 /**
  * Online duo on Supabase (P2-GAME-08): the duo channel `ringward-duo:<stream_id>` and the invite
- * functions from migration 20261203000000 (decision 020). Uses the host panel's client, so the
+ * functions from migration 20261209000100 (decision 020). Uses the host panel's client, so the
  * partner signs in exactly like the host. Loaded only when the Supabase settings exist.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';

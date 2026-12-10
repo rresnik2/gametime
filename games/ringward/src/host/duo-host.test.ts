@@ -94,6 +94,17 @@ test('removing the partner stops their input', () => {
   assert.equal(duo.p2Input(30), null);
 });
 
+test('between rounds an unchanged snapshot goes out only twice a second', () => {
+  const { duo, sent } = host();
+  const game = createGame(Math.random, { duo: true }); // Title card: nothing moves.
+  duo.setPartner(FRIEND);
+  for (let now = 1000; now < 3000; now += 1000 / 60) duo.afterFrame(game, now, 0, false);
+  assert.ok(sent.length >= 4 && sent.length <= 5, `${sent.length} snapshots in two idle seconds`);
+  sent.length = 0;
+  game.shields[1] += 0.5; // Something changed: it goes out at once.
+  assert.equal(duo.afterFrame(game, 3100, 0, false), true);
+});
+
 test('snapshots go out at about 20 Hz, only while there is a partner, and echo the last input', () => {
   const { duo, sent } = host();
   const game = createGame(Math.random, { duo: true });

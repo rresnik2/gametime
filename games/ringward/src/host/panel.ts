@@ -4,7 +4,7 @@
  * stream; if the window is too narrow for that, it says so. Hidden at start.
  */
 import { computeLayout } from '../render.ts';
-import { HostConnection, describeState, type HostState } from './host.ts';
+import { HostConnection, describeState, type HostState, type MessageHandler } from './host.ts';
 
 const PANEL_WIDTH = 280;
 const MARGIN = 12;
@@ -30,6 +30,10 @@ const CSS = `
   background:#e98a3c;color:#17110d}
 #host-panel button.secondary{background:transparent;color:#c8b48f;border:1px solid #6b5640;margin-top:10px}
 #host-panel button:disabled{opacity:.5;cursor:default}
+#host-panel .raids{display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer}
+#host-panel .raids input{accent-color:#e98a3c;width:16px;height:16px;margin:0}
+#host-panel .last{margin:4px 0 0;color:#c8b48f;font-size:12px}
+#host-panel .error{margin:4px 0 0;color:#ffb4a6;font-size:12px}
 #host-panel .overlap{margin:10px 0 0;padding:6px 8px;border-radius:5px;background:#5a1f17;color:#ffd9cf}
 `;
 
@@ -40,6 +44,20 @@ export interface HostPanel {
   /** Calls the listener now and on every change. */
   onState(listener: (state: HostState) => void): void;
   backend: Promise<SupabaseHostBackend | null>;
+  /** Broadcasts on the stream channel; false unless connected. */
+  send(event: string, payload: Record<string, unknown>): boolean;
+  raidsEnabled(): boolean;
+  /** A line under the raids switch, e.g. the last launch and its result. */
+  showRaid(text: string): void;
+}
+
+export interface HostOptions {
+  /** Messages from the stream channel (`launch`). */
+  onMessage?: MessageHandler;
+  /** The raids switch changed (by the host, or from the saved session row). */
+  onRaidsChanged?: (enabled: boolean) => void;
+  /** The stream channel was joined or rejoined: resend the current state. */
+  onConnected?: () => void;
 }
 
 type SupabaseHostBackend = ReturnType<typeof import('./supabase.ts').createSupabaseBackend>;
@@ -52,7 +70,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLEl
  * Builds the panel and starts the connection. With no `VITE_SUPABASE_*` settings it still
  * appears (H) to say host features are off.
  */
-export function setupHost(): HostPanel {
+export function setupHost(options: HostOptions = {}): HostPanel {
   const style = el('style', { textContent: CSS });
   document.head.append(style);
 
@@ -73,12 +91,18 @@ export function setupHost(): HostPanel {
   const signIn = el('button', { type: 'submit', textContent: 'Sign in' });
   form.append(email, password, signIn);
 
+  const raidsLabel = el('label', { className: 'raids' });
+  const raidsBox = el('input', { type: 'checkbox', checked: true });
+  raidsLabel.append(raidsBox, el('span', { textContent: 'Viewer raids' }));
+  const raidsError = el('p', { className: 'error', hidden: true });
+  const lastRaid = el('p', { className: 'last', hidden: true });
+
   const signOut = el('button', { type: 'button', className: 'secondary', textContent: 'Sign out' });
   const overlap = el('p', {
     className: 'overlap',
     textContent: 'This panel is inside the 9:16 stream area. Widen the window, or press H to hide it before going live.',
   });
-  panel.append(title, status, detail, who, form, signOut, overlap);
+  panel.append(title, status, detail, who, form, raidsLabel, raidsError, lastRaid, signOut, overlap);
   document.body.append(panel);
 
   const listeners: ((state: HostState) => void)[] = [];
@@ -87,6 +111,19 @@ export function setupHost(): HostPanel {
   const connection = new HostConnection((state) => {
     render(state);
     listeners.forEach((l) => l(state));
+  });
+  connection.onMessage = (event, payload) => options.onMessage?.(event, payload);
+  connection.onConnected = () => options.onConnected?.();
+  connection.onRaidsChanged = (enabled) => {
+    raidsBox.checked = enabled;
+    options.onRaidsChanged?.(enabled);
+  };
+  raidsBox.addEventListener('change', () => {
+    raidsError.hidden = true;
+    connection.setRaidsEnabled(raidsBox.checked).catch((err: unknown) => {
+      raidsError.textContent = err instanceof Error ? err.message : "Couldn't save the raids switch";
+      raidsError.hidden = false;
+    });
   });
 
   form.addEventListener('submit', (e) => {
@@ -112,6 +149,12 @@ export function setupHost(): HostPanel {
     form.hidden = state.kind !== 'signed-out' && state.kind !== 'signing-in';
     signIn.disabled = state.kind === 'signing-in';
     signOut.hidden = !user;
+    raidsLabel.hidden = !('stream' in state && state.stream);
+    raidsBox.disabled = state.kind !== 'connected';
+    if (raidsLabel.hidden) {
+      raidsError.hidden = true;
+      lastRaid.hidden = true;
+    }
   }
 
   function checkOverlap(): void {
@@ -151,6 +194,12 @@ export function setupHost(): HostPanel {
     toggle() {
       panel.hidden = !panel.hidden;
       if (!panel.hidden) checkOverlap();
+    },
+    send: (event, payload) => connection.send(event, payload),
+    raidsEnabled: () => connection.raidsEnabled,
+    showRaid(text) {
+      lastRaid.textContent = text;
+      lastRaid.hidden = raidsLabel.hidden;
     },
   };
 }
