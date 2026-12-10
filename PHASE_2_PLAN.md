@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 8, 2026)
+## Status (updated Dec 9, 2026)
 
 Update this list in the same PR as the work.
 
@@ -141,6 +141,17 @@ Update this list in the same PR as the work.
   is in `private`, not `public` (#158's rule). Migration `20261208000300`, pushed to the hosted
   project Dec 8, 2026
 
+- [x] **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+  Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
+  Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
+  4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
+  minute) ends pending streams after 30 min and live streams past the cap, and asks the new
+  `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so OBS is cut off.
+  pgTAP tests in `supabase/tests/stream_housekeeping.test.sql`, Node tests for `stop-streams`.
+  **Left:** push the migration, deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
+  two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
+  cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
+  verification)
 - [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
   `20261208000500` moves it, like #158 and #141; logic unchanged, Ringward's channel tests pass.
