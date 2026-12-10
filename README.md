@@ -36,7 +36,8 @@ date picker). Use a development build instead:
 | `npm run lint` | ESLint (`eslint-config-expo`) |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Jest (`jest-expo`) |
-| `npm run test:scripts` | Node tests for repo scripts (CI failure triage in `scripts/ci-triage/`) |
+| `npm run test:scripts` | Node tests for repo scripts (CI failure triage in `scripts/ci-triage/`, the fallback loop in `scripts/fallback-loop/`) |
+| `node scripts/fallback-loop/run.mjs` | Demo-hours replay loop to a house account's IVS ingest (P4-VID-01); setup and variables in [its README](scripts/fallback-loop/README.md). `--dry-run` only prints decisions |
 | `npm run test:functions` | Node tests for the Edge Functions in `supabase/functions/` (no Deno needed) |
 | `npm run build:web` | Static web export to `dist/` |
 | `npm run icons` | Regenerate the app icons, splash and favicon from `assets/brand/mark.svg` |
