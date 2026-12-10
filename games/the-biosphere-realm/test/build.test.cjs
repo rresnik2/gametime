@@ -31,3 +31,32 @@ test('the built page loads the game with the engine and its session adapter', ()
   assert.equal(run('typeof SESSION.create'), 'function');
   assert.ok(run('tribes.filter(t=>t.alive).length') >= 5, 'a world with several kingdoms');
 });
+
+/* Host sign-in (P3-GAME-08): the deployed page gets the public Supabase settings from the build's env. */
+const build = (env) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'biosphere-web-env-'));
+  try {
+    execFileSync(process.execPath, [path.join(__dirname, '..', 'build-web.mjs'), dir], {
+      stdio: 'pipe', env: { ...process.env, SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '', ...env },
+    });
+    return { code: 0, config: fs.readFileSync(path.join(dir, 'src', 'host-config.js'), 'utf8'), lib: fs.existsSync(path.join(dir, 'vendor', 'supabase-js-2.119.0.umd.js')) };
+  } catch (e) {
+    return { code: e.status, err: String(e.stderr) };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+};
+
+test('host settings: none by default; public URL and publishable key when set; secret keys refused', () => {
+  const off = build({});
+  assert.equal(off.code, 0);
+  assert.match(off.config, /const HOST_CONFIG=\{url:'',key:''\}/);
+  assert.ok(off.lib, 'supabase-js ships with the build for the host panel');
+  const on = build({ SUPABASE_URL: 'https://abcd.supabase.co/', SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_abc' });
+  assert.match(on.config, /const HOST_CONFIG=\{"url":"https:\/\/abcd\.supabase\.co","key":"sb_publishable_abc"\}/);
+  assert.match(build({ SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'sb_secret_abc' }).err, /secret key/);
+  const serviceJwt = ['e30', Buffer.from(JSON.stringify({ role: 'service_role' })).toString('base64url'), 'sig'].join('.');
+  assert.match(build({ SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_PUBLISHABLE_KEY: serviceJwt }).err, /service role/);
+  assert.match(build({ SUPABASE_URL: 'http://abcd.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'k' }).err, /must be https/);
+  assert.match(build({ SUPABASE_URL: 'https://abcd.supabase.co' }).err, /both/);
+});

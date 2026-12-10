@@ -229,7 +229,7 @@ dashboard (Add New → Project → import `rresnik2/gametime` again) with:
 | Node.js version | 24.x |
 | Production branch | `main` |
 | Preview deployments | Automatic Git previews on. Disable **Skip deployment** for unaffected changes if it is enabled: an engine-only change is outside the Root Directory and must still redeploy |
-| Environment variables | None |
+| Environment variables | `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for **Preview** and **Production**: the hosted GameTime project's public URL and publishable key, for host sign-in (#132). Never a secret or service-role key (the build refuses one). Without them the game builds with host sign-in off |
 
 Then open the production URL and `…/?session&host&players=2&ai=2&viewers=40`: the world draws,
 the session panel shows, and the browser console has no errors. Record the verified production

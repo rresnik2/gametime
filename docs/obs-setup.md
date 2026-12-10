@@ -117,6 +117,10 @@ you play in, signed in, so raids and duo work):
    OBS**, so the game gets its own fader in the Audio Mixer instead of playing through the desktop
    speakers. OBS's browser source allows audio without a click, so `?sound` starts it at load.
 
+**The Biosphere Realm (landscape):** capture the game's browser window. Its host panel (H: sign-in,
+viewer omen switches) opens in a separate window, so the Window Capture leaves it out; allow pop-ups
+for the game's site.
+
 **Ringward in portrait:**
 
 - Play in a tall browser window that fills the portrait canvas, **or** play full screen and crop
