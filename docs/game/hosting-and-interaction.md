@@ -73,7 +73,7 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   queue of at most 8. Refusals go back as raid events so the app can say "raid full".
 
 - **As built (P3-DATA-07, Dec 9, 2026):** `supabase/functions/ringward-launch/` with the shared
-  checks in `_shared/viewer-action.ts` ([decision 028](../decisions/028-viewer-functions.md)).
+  checks in `_shared/viewer-action.ts` ([decision 030](../decisions/030-viewer-functions.md)).
   The app calls `POST /functions/v1/ringward-launch` with the viewer's session and
   `{ stream_id, slot }`. Answers `{ result: 'sent', request_id }` (200) or a refusal:
   `signed-out` (401), `anonymous` (403), `bad-request` / `bad-slot` (400), `not-live`,

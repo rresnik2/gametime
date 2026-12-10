@@ -1,4 +1,4 @@
-# 028. Viewer actions go through Edge Functions with a cooldown in Postgres
+# 030. Viewer actions go through Edge Functions with a cooldown in Postgres
 
 - **Status:** Proposed (Sudip, in PR for #107; Reece confirms in review)
 - **Date:** Dec 9, 2026
