@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 8, 2026)
+## Status (updated Dec 9, 2026)
 
 Update this list in the same PR as the work.
 
@@ -166,8 +166,8 @@ Update this list in the same PR as the work.
   ms, p90 1.35 s → 347 ms, PSS about 470 → 430 MB. The emulator has 1 vCPU, which inflates its
   tail. **Left:** the same run on a real mid-range Android and an iPhone. Landscape joining moved
   to Phase 3 with #93
-- [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
-  OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
+- [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: notes only since Dec 9, 2026; the
+  #28 line stays open until the 60 fps check on the OBS capture machine is run), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
   #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
