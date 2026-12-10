@@ -26,12 +26,13 @@ cpSync(join(root, 'style.css'), join(out, 'style.css'));
 cpSync(join(root, 'src'), join(out, 'src'), { recursive: true });
 cpSync(resolve(root, ENGINE_SRC), join(out, ENGINE_OUT));
 
-// Every local script and stylesheet the page asks for must be in the output.
-const refs = [...html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g)]
-  .map((m) => m[1])
-  .filter((p) => !/^(https?:)?\/\//.test(p));
+// Every local file a <script> or <link> asks for (scripts, stylesheets, icons; any attribute order)
+// must be in the output.
+const refs = [...html.matchAll(/<(?:script|link)\b[^>]*?\s(?:src|href)="([^"]+)"/g)]
+  .map((m) => m[1].split(/[?#]/)[0])
+  .filter((p) => p && !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(p));
 const missing = refs.filter((p) => !existsSync(join(out, p)));
 if (missing.length) fail(`missing from the build: ${missing.join(', ')}`);
 
 const count = readdirSync(join(out, 'src')).length + 3;
-console.log(`build-web: wrote ${count} files to ${out} (${refs.length} local scripts and styles checked)`);
+console.log(`build-web: wrote ${count} files to ${out} (${refs.length} local files checked)`);
