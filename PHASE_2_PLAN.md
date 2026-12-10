@@ -162,6 +162,13 @@ Update this list in the same PR as the work.
   `20261208000500` moves it, like #158 and #141; logic unchanged, Ringward's channel tests pass.
   Pushed to the hosted project Dec 8, 2026
 
+- [x] **P3-OPS-01 Edge Functions in CI and deploy (#70)**, PR #173 (Phase 3 ticket, started
+  early): CI job "Edge Functions (Deno lint, check)" runs `deno lint` and `deno check` on
+  `supabase/functions/` (Deno 2.5, `denoland/setup-deno@v2`; not a required check), next to the
+  Node tests in the App job. README → "Edge Functions" is the deploy runbook with each function's
+  secrets. Deploys and `secrets set` are Reece's (Sudip isn't in the Supabase org); nothing is
+  deployed yet
+
 **In progress**
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
