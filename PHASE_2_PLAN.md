@@ -79,8 +79,8 @@ Update this list in the same PR as the work.
   streamer's `streams` row `pending → live → ended` (sets `started_at`, `ended_at`, `playback_id` =
   IVS stream id, `playback_url`). Repeats, end-before-start and delayed events from older
   broadcasts are no-ops; pgTAP tests in `supabase/tests/stream_events.test.sql`, Node tests on
-  example payloads. **Known gap for P3-APP-01:** a broadcast that starts before the app's Go Live
-  creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
+  example payloads. The old gap (a broadcast started before Go Live left the stream pending) is
+  closed by the unclaimed-broadcasts follow-up below; the guide still says to tap Go Live first.
   **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
   `VIDEO_WEBHOOK_SECRET` (#71) and recorded payloads from D1; its migration was pushed Dec 8, 2026
 - [x] **P2-VID-01 StreamPlayer (#24):** `StreamPlayer` in `src/features/player/` plays an HLS URL
@@ -152,6 +152,12 @@ Update this list in the same PR as the work.
   two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
   cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
   verification)
+- [x] **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+  amendment): when a start event finds the streamer has no pending or live stream,
+  `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
+  so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
+  a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
+  **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
 - [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
   `20261208000500` moves it, like #158 and #141; logic unchanged, Ringward's channel tests pass.
