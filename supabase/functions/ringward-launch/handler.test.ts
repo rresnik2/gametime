@@ -1,100 +1,11 @@
-// deno-lint-ignore-file require-await
-// (Test doubles implement async interfaces and often have nothing to await.)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { handle } from './handler.ts';
-import type { SessionRow, StreamRow, Viewer, ViewerDeps } from '../_shared/viewer-action.ts';
+import { assertRefused as refused, call as callWith, post, setup, STREAM, STREAMER, VIEWER, type World } from '../_shared/test-deps.ts';
 
-const STREAM = '6f1c2b9e-0d4a-4c51-9a63-3b7d2e8f4a10';
-const STREAMER = '00000000-0000-4000-b000-000000000006';
-const VIEWER = '00000000-0000-4000-b000-000000000003';
-
-type World = {
-  viewer: Viewer | null;
-  stream: StreamRow | null;
-  session: SessionRow | null;
-  blocked: boolean;
-  username: string | null;
-  cooldownLeft: number;
-  broadcastError?: Error;
-};
-
-function setup(overrides: Partial<World> = {}) {
-  const world: World = {
-    viewer: { id: VIEWER, isAnonymous: false },
-    stream: { user_id: STREAMER, status: 'live' },
-    session: { raids_enabled: true, omens_enabled: true, chaos_enabled: false },
-    blocked: false,
-    username: 'kartqueen',
-    cooldownLeft: 0,
-    ...overrides,
-  };
-  const calls = {
-    auth: [] as (string | null)[],
-    blockChecks: [] as [string, string][],
-    cooldowns: [] as [string, string, number][],
-    sent: [] as { topic: string; event: string; payload: Record<string, unknown> }[],
-    logs: [] as string[],
-  };
-  const deps: ViewerDeps = {
-    async viewerFromAuth(authorization) {
-      calls.auth.push(authorization);
-      return authorization === 'Bearer good' ? world.viewer : null;
-    },
-    async getStream(id) {
-      return id === STREAM ? world.stream : null;
-    },
-    async getSession(id) {
-      return id === STREAM ? world.session : null;
-    },
-    async isBlockedBy(blocker, blocked) {
-      calls.blockChecks.push([blocker, blocked]);
-      return world.blocked;
-    },
-    async getUsername(id) {
-      return id === VIEWER ? world.username : null;
-    },
-    async claimCooldown(viewerId, key, seconds) {
-      calls.cooldowns.push([viewerId, key, seconds]);
-      return world.cooldownLeft;
-    },
-    async broadcast(message) {
-      if (world.broadcastError) throw world.broadcastError;
-      calls.sent.push(message);
-    },
-    newRequestId: () => 'req-1',
-    log(message) {
-      calls.logs.push(message);
-    },
-  };
-  return { deps, calls };
-}
-
-function post(body: unknown, authorization: string | null = 'Bearer good'): Request {
-  const headers: Record<string, string> = { 'content-type': 'application/json' };
-  if (authorization) headers.authorization = authorization;
-  return new Request('http://localhost/functions/v1/ringward-launch', {
-    method: 'POST',
-    headers,
-    body: typeof body === 'string' ? body : JSON.stringify(body),
-  });
-}
-
-async function call(world: Partial<World>, request: Request) {
-  const { deps, calls } = setup(world);
-  const response = await handle(request, deps);
-  return { status: response.status, body: await response.json(), calls };
-}
-
-/** A refusal: the status and reason, and nothing sent or claimed. */
-async function assertRefused(world: Partial<World>, request: Request, status: number, result: string) {
-  const r = await call(world, request);
-  assert.equal(r.status, status);
-  assert.equal(r.body.result, result);
-  assert.deepEqual(r.calls.sent, [], 'nothing is sent');
-  assert.deepEqual(r.calls.cooldowns, [], 'the cooldown is not used up');
-  return r;
-}
+const call = (world: Partial<World>, request: Request) => callWith(handle, world, request);
+const assertRefused = (world: Partial<World>, request: Request, status: number, result: string) =>
+  refused(handle, world, request, status, result);
 
 test('a signed-in viewer launches: the host gets their profile username, slot and a request id', async () => {
   const r = await call({}, post({ stream_id: STREAM, slot: 7 }));

@@ -54,6 +54,17 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   is a `game_sessions` row like Ringward's (the game must have `is_original`, which P3-DATA-06
   sets), with two more host switches: `omens_enabled` (on by default) and `chaos_enabled` (off by
   default; lightning omens need it). The host sets them at insert and may change them later.
+- **As built (P3-DATA-09, Dec 9, 2026):** `supabase/functions/biosphere-omen/`, the same checks
+  as `ringward-launch` below. The app calls `POST /functions/v1/biosphere-omen` with the viewer's
+  session and `{ stream_id, kind, kingdom }`; `kind` is one of the adapter's omens (`rain`,
+  `harvest`, `festival`, `herd`, `lightning`). Refusals beyond Ringward's: `bad-omen`,
+  `bad-kingdom` (400: empty, over 64 characters, or control and direction characters),
+  `omens-off` (409; also with no `game_sessions` row), `chaos-off` (409: lightning while
+  `chaos_enabled` is off); cooldown 5 s per viewer, the adapter's `viewerCooldownMs`. It sends
+  event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
+  from `profiles`. The host must still check the kingdom against its living kingdoms and run the
+  request through the adapter's `omen` action (its own cooldown and budget). Not listened to yet:
+  the Biosphere host's side is P3-GAME-08 (#132), the app's Omen sheet P3-APP-16.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces

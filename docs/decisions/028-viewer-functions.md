@@ -24,7 +24,9 @@ start cold for any request, so a cooldown kept in memory would reset at random.
 - The message is the one the host already reads. For Ringward that's event `launch` with
   `{ request_id, viewer_id, username, slot }` (PR #145, `raids.ts`), so the issue's
   `{ slot, by }` is sent as `username`; `request_id` lets the app match the host's
-  `launch_result`.
+  `launch_result`. The Biosphere Realm has no host listener yet, so `biosphere-omen` follows
+  its ticket: event `omen` (the adapter's action) with `{ request_id, viewer_id, kind, kingdom,
+  by }`.
 
 ## Why
 - A table survives cold starts and many instances; one upsert with a `where` clause makes two
