@@ -340,6 +340,11 @@ isOneToOne: false
               "follower_count": number,"following_count": number
             }[]
                            },
+"get_stream_summary":
+{ Args: { "stream_id": string }; Returns: {
+              "chat_message_count": number,"duration_seconds": number,"ended_at": string,"new_follower_count": number,"peak_viewer_count": number,"reaction_count": number,"started_at": string,"status": Database["public"]['Enums']["stream_status"]
+            }[]
+                           },
 "get_usually_live":
 { Args: { "favorite_game_ids"?: (string)[],"max_rows"?: number }; Returns: {
               "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"last_live_at": string,"streamer_avatar_url": string,"streamer_id": string,"streamer_username": string
