@@ -27,8 +27,17 @@ export interface ChannelHandle {
 
 /** Everything the host needs from Supabase. */
 export interface HostBackend {
-  /** The signed-in user from a kept session (this tab only), or null. */
+  /**
+   * The signed-in user from a kept session (this tab only), or null when there is none (never
+   * signed in, signed out, or the session was revoked or expired). Throws when it can't tell,
+   * for example offline with a token that needs refreshing.
+   */
   currentUser(): Promise<HostUser | null>;
+  /**
+   * Calls `onSignedOut` when the session ends outside the panel: revoked, expired, or signed out
+   * in another tab. Returns a function that stops listening.
+   */
+  onSignedOut(onSignedOut: () => void): () => void;
   /** Throws an Error with a message fit to show the streamer. */
   signIn(email: string, password: string): Promise<HostUser>;
   signOut(): Promise<void>;
@@ -57,6 +66,15 @@ export type HostState =
 /** How often to look again for a stream when the streamer hasn't created one yet. */
 export const NO_STREAM_RECHECK_MS = 15_000;
 
+/**
+ * How often a connected host checks that its stream is still the one to use: it may have ended,
+ * or a newer one may have gone live. A different answer moves the host to that stream.
+ */
+export const STREAM_RECHECK_MS = 30_000;
+
+/** Shown when the session ends without the streamer pressing Sign out. */
+export const SESSION_ENDED = 'Your sign-in ended (signed out elsewhere or expired). Sign in again to keep hosting.';
+
 /** Backoff between reconnect attempts: 1 s, 2 s, 4 s … capped at 30 s. */
 export function retryDelayMs(attempt: number): number {
   return Math.min(30_000, 1000 * 2 ** Math.max(0, attempt - 1));
@@ -76,6 +94,7 @@ export class HostConnection {
   private online = true;
   /** Bumped whenever a flow is abandoned, so late async results from it are ignored. */
   private generation = 0;
+  private stopAuthListener: (() => void) | null = null;
 
   constructor(onChange: (state: HostState) => void, timers: Timers = globalThis) {
     this.onChange = onChange;
@@ -86,6 +105,8 @@ export class HostConnection {
   async start(backend: HostBackend | null): Promise<void> {
     this.backend = backend;
     if (!backend) return this.set({ kind: 'unconfigured' });
+    this.stopAuthListener?.();
+    this.stopAuthListener = backend.onSignedOut(() => this.sessionEnded());
     const gen = this.generation;
     let user: HostUser | null = null;
     try {
@@ -127,6 +148,13 @@ export class HostConnection {
     }
   }
 
+  /** The session ended outside the panel: stop everything and offer sign-in again. */
+  private sessionEnded(): void {
+    if (!('user' in this.state)) return; // Already signed out (or never signed in).
+    this.reset();
+    this.set({ kind: 'signed-out', error: SESSION_ENDED });
+  }
+
   /** From the window's online/offline events. */
   setOnline(online: boolean): void {
     if (online === this.online) return;
@@ -152,6 +180,11 @@ export class HostConnection {
     this.set({ kind: 'finding-stream', user });
     let stream: HostStream | null;
     try {
+      // A revoked or expired session still finds the stream (streams are public) but fails RLS
+      // on game_sessions, so check the session first instead of retrying forever.
+      const current = await backend.currentUser();
+      if (gen !== this.generation) return;
+      if (!current) return this.sessionEnded();
       stream = await backend.findStream(user.id);
       if (gen !== this.generation) return;
       if (!stream) {
@@ -173,10 +206,40 @@ export class HostConnection {
       if (status === 'joined') {
         tries = 0; // A later drop starts the backoff from 1 s again.
         this.set({ kind: 'connected', user, stream: found });
+        this.scheduleRecheck(user, found, gen);
       } else {
         this.retry(user, found, tries + 1, detail ?? (status === 'closed' ? 'Channel closed' : 'Channel error'));
       }
     });
+  }
+
+  /** While connected, looks again now and then for the stream the host should be on. */
+  private scheduleRecheck(user: HostUser, stream: HostStream, gen: number): void {
+    if (this.timer !== null) this.timers.clearTimeout(this.timer);
+    this.timer = this.timers.setTimeout(() => void this.recheck(user, stream, gen), STREAM_RECHECK_MS);
+  }
+
+  private async recheck(user: HostUser, stream: HostStream, gen: number): Promise<void> {
+    const backend = this.backend;
+    if (!backend || gen !== this.generation) return;
+    this.timer = null;
+    let now: HostStream | null;
+    try {
+      now = await backend.findStream(user.id);
+    } catch {
+      // A network blip: the channel's own status handles a real drop. Try again later.
+      if (gen === this.generation) this.scheduleRecheck(user, stream, gen);
+      return;
+    }
+    if (gen !== this.generation) return;
+    if (!now || now.id !== stream.id) {
+      // The stream ended, or a newer one went live: leave this channel and join the right one.
+      return void this.connect(user);
+    }
+    if (now.status !== stream.status || now.title !== stream.title) {
+      this.set({ kind: 'connected', user, stream: now });
+    }
+    this.scheduleRecheck(user, now, gen);
   }
 
   /** Drops the channel and tries the whole flow again later: the stream may have ended or changed. */

@@ -42,6 +42,18 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   pending or live stream and may change only `partner_id` and `raids_enabled`; anyone reads the
   rows of live streams, and host and partner always read their own. Signed-in includes anonymous
   sessions if D4 turns them on; P3-DATA-07 refuses them for launches.
+- **The Biosphere Realm (P3-DATA-08, Dec 2, 2026; decisions 017 and 018):** the same model. Migration
+  `supabase/migrations/20261208000300_biosphere_sessions_and_realtime.sql`, tests in
+  `supabase/tests/biosphere_sessions.test.sql`. Broadcast only, private channels only:
+  | Topic | Receive | Send |
+  |---|---|---|
+  | `biosphere:<stream_id>` | any signed-in user while the stream is live; the owner also while pending | the owner while pending or live |
+
+  The host sends its state (kingdoms, allowed omens, omens on/off); viewer omens come from the
+  `biosphere-omen` Edge Function (P3-DATA-09) with the service role. A Biosphere stream's session
+  is a `game_sessions` row like Ringward's (the game must have `is_original`, which P3-DATA-06
+  sets), with two more host switches: `omens_enabled` (on by default) and `chaos_enabled` (off by
+  default; lightning omens need it). The host sets them at insert and may change them later.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces
@@ -54,8 +66,12 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   picks the streamer's live Ringward stream (else their pending one, so they can connect before
   OBS sends), upserts its `game_sessions` row (`on conflict do nothing`) and joins
   `ringward:<stream_id>` as a private channel. Drops retry with backoff (1 s doubling to 30 s) and
-  re-find the stream; offline waits for the `online` event. Nothing reaches the rules yet:
-  launches arrive in P2-GAME-07.
+  re-find the stream; offline waits for the `online` event. Dec 9, 2026: a retry checks the
+  session first, and Supabase's `SIGNED_OUT` event (revoked, expired, or signed out in another
+  tab) sends the panel back to sign-in instead of retrying against RLS forever. While connected it
+  re-checks every 30 s for the live stream (else the newest pending one) and moves to it if the
+  stream ended or a newer one went live. Nothing reaches the rules yet: launches arrive in
+  P2-GAME-07.
 
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.
