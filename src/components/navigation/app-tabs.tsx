@@ -11,13 +11,13 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 
 type TabDef = {
   name: string;
-  href: '/' | '/discover' | '/go-live' | '/squads' | '/profile';
+  href: '/' | '/discover' | '/go-live' | '/profile';
   label: string;
   icon: IconName;
   iconFocused: IconName;
 };
 
-// The five tabs from the product plan. Squads is a v2 feature; for the MVP it shows a placeholder.
+// The MVP's four tabs. The product plan's fifth tab, Squads, is v2 and hidden until then (decision 023).
 const TABS: TabDef[] = [
   { name: 'index', href: '/', label: 'Live', icon: 'play-outline', iconFocused: 'play' },
   {
@@ -28,13 +28,6 @@ const TABS: TabDef[] = [
     iconFocused: 'search',
   },
   { name: 'go-live', href: '/go-live', label: 'Go Live', icon: 'add', iconFocused: 'add' },
-  {
-    name: 'squads',
-    href: '/squads',
-    label: 'Squads',
-    icon: 'people-outline',
-    iconFocused: 'people',
-  },
   {
     name: 'profile',
     href: '/profile',

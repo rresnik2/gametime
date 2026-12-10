@@ -383,6 +383,11 @@ authorization_url_path = "/oauth/consent"
 # Allow dynamic client registration
 allow_dynamic_registration = false
 
+# The video webhook is called by EventBridge, not the app, so it has no Supabase JWT; it checks
+# its own secret instead (supabase/functions/video-webhook).
+[functions.video-webhook]
+verify_jwt = false
+
 [edge_runtime]
 enabled = true
 # Supported request policies: `oneshot`, `per_worker`.
@@ -442,7 +447,7 @@ additional_redirect_urls = [
 ]
 
 [remotes.production.auth.email]
-# Real sign-ups must confirm their email address.
+# Real sign-ups must confirm their email address (decision 026, which replaced 024).
 enable_confirmations = true
 # Keep production's defaults rather than the fast local-dev values above.
 max_frequency = "1m"
