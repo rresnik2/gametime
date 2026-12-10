@@ -34,3 +34,10 @@ and an unrelated project's account.
 - Stream keys and any AWS credentials the Edge Functions need go in Supabase secrets, never in the
   repo or in `EXPO_PUBLIC_` variables (decision [006](006-stream-key-security.md)).
 - Credits and billing stay with the organization's management account.
+- The organization also holds an account for an unrelated project (Dec 4, 2026). GameTime people get
+  access to `gametime-streaming` only, assigned to that account in Identity Center.
+- Identity Center's multi-account permissions were enabled on Dec 4, 2026; Sudip has the
+  `AdministratorAccess` permission set on `gametime-streaming` only.
+- The organization's Root SCP `AdvancedModeRegionRestrictionSecurityControlPolicy` limits member
+  accounts to us-east-1, us-east-2 and us-west-2, and in us-west-2 to a list of services. IVS,
+  EventBridge and CloudWatch Logs were added to that list on Dec 6, 2026.

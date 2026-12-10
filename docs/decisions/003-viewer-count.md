@@ -1,6 +1,6 @@
 # 003. Viewer counts from Realtime Presence
 
-- **Status:** Decided
+- **Status:** Superseded by [027](027-viewer-counts-from-heartbeats.md) (Dec 8, 2026)
 - **Date:** Nov 15, 2026
 - **Decided by:** Phase 1 plan; implemented in schema v1
 
