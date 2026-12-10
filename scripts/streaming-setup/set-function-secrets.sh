@@ -34,9 +34,13 @@ trap 'rm -f "$tmp"' EXIT
   printf 'IVS_AWS_SECRET_ACCESS_KEY=%s\n' "$IVS_AWS_SECRET_ACCESS_KEY"
   printf 'IVS_AWS_REGION=%s\n' "${IVS_AWS_REGION:-us-west-2}"
   printf 'VIDEO_WEBHOOK_SECRET=%s\n' "$VIDEO_WEBHOOK_SECRET"
+  # stop-streams (P3-DATA-01, PR #174) uses the same IVS key plus its own secret; optional here.
+  if [ -n "${STREAM_HOUSEKEEPING_SECRET:-}" ]; then
+    printf 'STREAM_HOUSEKEEPING_SECRET=%s\n' "$STREAM_HOUSEKEEPING_SECRET"
+  fi
 } > "$tmp"
 
 npx supabase secrets set --project-ref "$PROJECT_REF" --env-file "$tmp" > /dev/null
-echo "Set IVS_AWS_ACCESS_KEY_ID, IVS_AWS_SECRET_ACCESS_KEY, IVS_AWS_REGION and VIDEO_WEBHOOK_SECRET on $PROJECT_REF."
+echo "Set IVS_AWS_ACCESS_KEY_ID, IVS_AWS_SECRET_ACCESS_KEY, IVS_AWS_REGION, VIDEO_WEBHOOK_SECRET${STREAM_HOUSEKEEPING_SECRET:+ and STREAM_HOUSEKEEPING_SECRET} on $PROJECT_REF."
 echo "Secrets on the project now (values show only as digests):"
 npx supabase secrets list --project-ref "$PROJECT_REF"

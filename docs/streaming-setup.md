@@ -16,6 +16,7 @@ send stream start/end events:
 | `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY` | `create-live-stream` (IVS calls) | Supabase function secrets on `ptswfeemhjkbmhgrjdqj`; a copy in the password manager of whoever made the key. The key belongs to IAM user `gametime-edge-functions` in `gametime-streaming` ([decision 029](decisions/029-edge-function-aws-credentials.md)) |
 | `IVS_AWS_REGION` (optional) | `create-live-stream` | Supabase function secret, `us-west-2` |
 | `VIDEO_WEBHOOK_SECRET` | `video-webhook` | Supabase function secret, **and** the EventBridge connection `gametime-video-webhook` in `gametime-streaming` (kept by EventBridge in Secrets Manager). The two must match. A copy in the password manager |
+| `STREAM_HOUSEKEEPING_SECRET` (once PR #174 merges) | `stop-streams`, which cuts off over-cap broadcasts with `ivs:StopStream` (already in this key's policy) | Supabase function secret and Vault (PR #174's decision has the Vault step). Step 2 sets the function secret if it's in your environment |
 | Local values | `npx supabase functions serve` | `supabase/functions/.env` (git-ignored), from `supabase/functions/.env.example` |
 
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by the platform, locally and hosted.
