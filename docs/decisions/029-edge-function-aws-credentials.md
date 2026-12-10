@@ -1,4 +1,4 @@
-# 028. AWS credentials for the Edge Functions: one least-privilege IAM user
+# 029. AWS credentials for the Edge Functions: one least-privilege IAM user
 
 - **Status:** Proposed (Sudip, Dec 9, 2026); decided when Reece approves the P3-OPS-02 PR (#71)
 - **Date:** Dec 9, 2026

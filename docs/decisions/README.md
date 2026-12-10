@@ -31,7 +31,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [025](025-launch-games-list.md) | The launch games list is the two originals plus nine genres | Decided |
 | [026](026-email-confirmation-on.md) | Email confirmation is back on | Decided |
 | [027](027-viewer-counts-from-heartbeats.md) | Viewer counts from heartbeats, not Realtime Presence | Decided |
-| [028](028-edge-function-aws-credentials.md) | AWS credentials for the Edge Functions: one least-privilege IAM user | **Proposed** (in the #71 PR) |
+| [029](029-edge-function-aws-credentials.md) | AWS credentials for the Edge Functions: one least-privilege IAM user | **Proposed** (in the #71 PR) |
 
 ## Adding a record
 
