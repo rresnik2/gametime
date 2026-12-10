@@ -55,7 +55,7 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   sets), with two more host switches: `omens_enabled` (on by default) and `chaos_enabled` (off by
   default; lightning omens need it). The host sets them at insert and may change them later.
 
-  **The host page (P3-GAME-08, Dec 9, 2026; [decision 028](../decisions/028-biosphere-host-panel.md)):**
+  **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
   H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
   | Event | Direction | Payload |
   |---|---|---|

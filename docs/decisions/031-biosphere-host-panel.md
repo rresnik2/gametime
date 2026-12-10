@@ -1,4 +1,4 @@
-# 028. The Biosphere Realm hosts from a panel in its own window, with supabase-js vendored
+# 031. The Biosphere Realm hosts from a panel in its own window, with supabase-js vendored
 
 - **Status:** Proposed (Sudip, in the P3-GAME-08 PR; Reece confirms in review)
 - **Date:** Dec 9, 2026

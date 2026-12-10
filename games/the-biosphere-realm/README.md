@@ -64,7 +64,7 @@ the repo root (the real simulation runs headless, `test/load-headless.cjs`). The
 ## Hosting a GameTime stream (host panel)
 
 Press **H** to open the host panel. It opens in **its own window**, so an OBS Window Capture of the
-game window never shows it ([decision 028](../../docs/decisions/028-biosphere-host-panel.md)); allow
+game window never shows it ([decision 031](../../docs/decisions/031-biosphere-host-panel.md)); allow
 pop-ups for the game's site. In it the streamer signs in with their GameTime account. The game finds
 their live (or pending) stream of The Biosphere Realm, creates or reuses its `game_sessions` row and
 joins the private channel `biosphere:<stream_id>`. Then:
