@@ -194,7 +194,7 @@ const SESSION=(()=>{
   }
   /* Claude through the ruler bridge (tools/ruler-bridge in SudipKing/The-Biosphere-Realm) */
   async function bridgeRuler(req){
-    if(!req.observation||!req.observation.neighbors)return {action:'wait'};
+    if(!req.observation||!req.observation.neighbors||!RULER.status.enabled)return {action:'wait'};
     const r=await fetch(RULER.status.url+'/decide',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({situation:req.observation,last:req.last,errors:req.errors&&req.errors.length?req.errors:null})});
     const j=await r.json().catch(()=>({}));

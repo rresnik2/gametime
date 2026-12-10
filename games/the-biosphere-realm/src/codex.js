@@ -29,6 +29,7 @@ function eraNote(T,L){
 }
 /* ---- Claude on the throne (ruler.js): the switch, the bridge's state and the last decrees */
 function cxRule(T){
+  if(!RULER.status.enabled)return '';
   const S=RULER.status,on=!!T.claude,busy=S.busy.has(T.id);
   const state=!on?'This kingdom rules itself.':busy?'Claude is weighing the next move…':S.online===false?`Claude cannot be reached: start the bridge on this computer with <code>node tools/ruler-bridge/bridge.js</code>.`:
     `Claude chooses one move every ${RULER.RULE_YEARS} years${T.ruledAt!=null?`; next in year ${T.ruledAt+RULER.RULE_YEARS}`:''}.`;
@@ -177,7 +178,7 @@ cxEl('cxHead').addEventListener('click',e=>{
 cxEl('cxBody').addEventListener('input',e=>{if(e.target.classList.contains('bard-reply'))bard.reply=e.target.value});
 cxEl('cxBody').addEventListener('click',e=>{
   const rb=e.target.closest('[data-rule]');
-  if(rb&&codexT){
+  if(rb&&codexT&&RULER.status.enabled){
     const T=codexT,a=rb.dataset.rule;
     if(a==='on'){T.claude=true;T.ruledAt=null;RULER.ping().then(up=>{toast(up?`Claude now rules the ${T.title}.`:'Claude rules this kingdom once the bridge is running: node tools/ruler-bridge/bridge.js');renderCodex(true)})}
     else if(a==='off'){T.claude=false;toast(`The ${T.title} rules itself again.`)}

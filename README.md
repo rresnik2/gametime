@@ -233,5 +233,10 @@ dashboard (Add New → Project → import `rresnik2/gametime` again) with:
 
 Then open the production URL and `…/?session&host&players=2&ai=2&viewers=40`: the world draws,
 the session panel shows, and the browser console has no errors. Record the verified production
-URL in `AGENTS.md` under "Where things live". The production `games` row (P3-DATA-06, #58)
-points at it.
+URL in `AGENTS.md` under "Where things live", and add a migration that sets the
+`the-biosphere-realm` row's `games.play_url` to it (migration `20261208000200`, P3-DATA-06, left
+it null).
+
+The "Claude rules a kingdom" switch needs the ruler bridge on the player's own computer
+(`http://127.0.0.1:8787`). A deployed https page can't call it, so the game only offers the switch
+on a page served from localhost, or with `?bridge` in the URL.
