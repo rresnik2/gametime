@@ -61,6 +61,18 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
 - **The host still validates everything** with `launch()`: round running, valid slot, cooldown,
   queue of at most 8. Refusals go back as raid events so the app can say "raid full".
 
+- **As built (P3-DATA-07, Dec 9, 2026):** `supabase/functions/ringward-launch/` with the shared
+  checks in `_shared/viewer-action.ts` ([decision 028](../decisions/028-viewer-functions.md)).
+  The app calls `POST /functions/v1/ringward-launch` with the viewer's session and
+  `{ stream_id, slot }`. Answers `{ result: 'sent', request_id }` (200) or a refusal:
+  `signed-out` (401), `anonymous` (403), `bad-request` / `bad-slot` (400), `not-live`,
+  `raids-off` (409; also when the stream has no `game_sessions` row), `blocked`, `no-profile`
+  (403), `cooldown` with `retry_in` seconds (429, 4 s per viewer, kept in Postgres so it
+  survives cold starts), `error` (500). It sends the `launch` event the host reads
+  (`request_id`, `viewer_id`, `username` from `profiles`, `slot`) through Realtime's HTTP
+  broadcast endpoint with the service role; any name in the request is ignored. The host's
+  `launch_result` carries the same `request_id`.
+
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.
 Timing comes from the wave table, so 0, 10 or 10,000 viewers make the same difficulty, and

@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 8, 2026)
+## Status (updated Dec 9, 2026)
 
 Update this list in the same PR as the work.
 
@@ -140,6 +140,15 @@ Update this list in the same PR as the work.
   ([as built](docs/game/hosting-and-interaction.md)). Its check, `private.can_use_biosphere_channel`,
   is in `private`, not `public` (#158's rule). Migration `20261208000300`, pushed to the hosted
   project Dec 8, 2026
+- [x] **P3-DATA-07 `ringward-launch` Edge Function (#107)**, PR open Dec 9, 2026 (Phase 3 ticket,
+  started early; [decision 028](docs/decisions/028-viewer-functions.md), proposed): a signed-in,
+  non-anonymous viewer sends `{ stream_id, slot }`; the function checks the stream is live, raids
+  are on, the streamer hasn't blocked them, slot 0–11 and a 4 s cooldown that survives cold
+  starts (`claim_viewer_cooldown`, migration `20261209000100`, pgTAP in
+  `supabase/tests/viewer_cooldowns.test.sql`), then sends the host's `launch` message on
+  `ringward:<stream_id>` with the username from `profiles`. Node tests for every refusal and a
+  spoofed name. **Left (Reece):** push the migration, deploy the function (README → "Edge
+  Functions", from #173); no secrets of its own. The app's Raid sheet (P3-APP-15) calls it
 
 - [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
