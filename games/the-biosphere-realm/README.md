@@ -109,7 +109,7 @@ Open any kingdom's Realm Codex, go to **History** and press **Ask Claude for a c
 
 ## Let Claude rule a kingdom
 
-Run `node tools/ruler-bridge/bridge.js` on your computer, open any kingdom's Realm Codex, and press **👑 Let Claude rule**. Every 3 years Claude reads the kingdom's situation and picks one move (war, peace, alliance, a new village, patronage of the arts, or waiting), with a royal decree. The game checks that every move is legal before it happens. The bridge uses your Claude Code login through `claude -p`, and it works from GitHub Pages too. See [tools/ruler-bridge/README.md](tools/ruler-bridge/README.md).
+Run `node tools/ruler-bridge/bridge.js` on your computer, open any kingdom's Realm Codex, and press **👑 Let Claude rule**. Every 3 years Claude reads the kingdom's situation and picks one move (war, peace, alliance, a new village, patronage of the arts, or waiting), with a royal decree. The game checks that every move is legal before it happens. The bridge uses your Claude Code login through `claude -p`. The page only calls it when it is served from your computer (`localhost`), or with `?bridge` in the URL: a deployed https page can't reach `http://127.0.0.1:8787` (mixed content), so there the switch is hidden. See [tools/ruler-bridge/README.md](tools/ruler-bridge/README.md).
 
 ## Faith, culture and history
 
