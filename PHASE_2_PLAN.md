@@ -141,10 +141,10 @@ Update this list in the same PR as the work.
   is in `private`, not `public` (#158's rule). Migration `20261208000300`, pushed to the hosted
   project Dec 8, 2026
 - [x] **P3-DATA-07 `ringward-launch` Edge Function (#107)**, PR open Dec 9, 2026 (Phase 3 ticket,
-  started early; [decision 028](docs/decisions/028-viewer-functions.md), proposed): a signed-in,
+  started early; [decision 030](docs/decisions/030-viewer-functions.md), proposed): a signed-in,
   non-anonymous viewer sends `{ stream_id, slot }`; the function checks the stream is live, raids
   are on, the streamer hasn't blocked them, slot 0–11 and a 4 s cooldown that survives cold
-  starts (`claim_viewer_cooldown`, migration `20261209000100`, pgTAP in
+  starts (`claim_viewer_cooldown`, migration `20261209000300`, pgTAP in
   `supabase/tests/viewer_cooldowns.test.sql`), then sends the host's `launch` message on
   `ringward:<stream_id>` with the username from `profiles`. Node tests for every refusal and a
   spoofed name. **Left (Reece):** push the migration, deploy the function (README → "Edge
