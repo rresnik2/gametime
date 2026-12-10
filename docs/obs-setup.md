@@ -3,7 +3,7 @@
 - **Status:** draft. The provider is Amazon IVS ([decision 001](decisions/001-streaming-provider.md),
   Dec 7, 2026; channel type Basic, as costed). Values marked **⛔ D1** wait on the IVS spike and
   P3-VID-03, which sets the provider-side caps and updates this file to match.
-- **Updated:** Dec 7, 2026
+- **Updated:** Dec 9, 2026
 - **Used by:** the in-app guide in P3-APP-02 (Reece), built from the
   [in-app guide copy](#in-app-guide-copy-p3-app-02) below; P3-DES-01 (#68).
 
@@ -111,8 +111,7 @@ you play in, signed in, so raids and duo work):
 1. Sources → **+** → **Browser** → URL of the game, Width/Height the canvas size (1080 and 1920 for
    portrait).
 2. For Ringward add `?autopilot` so it plays itself and restarts rounds, for example
-   `<game URL>/?autopilot`. Ringward's hosted URL is pending (AGENTS.md); locally, `npm run game`
-   prints the address.
+   `https://ringward-umber.vercel.app/?autopilot`. Locally, `npm run game` prints the address.
 3. For Ringward's sound add `&sound` (`<game URL>/?autopilot&sound`) and tick **Control audio via
    OBS**, so the game gets its own fader in the Audio Mixer instead of playing through the desktop
    speakers. OBS's browser source allows audio without a click, so `?sound` starts it at load.
@@ -143,9 +142,16 @@ Watch the mixer: keep peaks out of the red.
 
 ## 6. Go live
 
+**Always tap Go Live in the app before you click Start Streaming in OBS.** Go Live creates your
+stream (`pending`), and the provider's "stream started" event can only turn an existing pending
+stream live (the video webhook, PR #164). If OBS starts first, the event finds nothing to update:
+OBS shows it's streaming, but you never appear in the feed and the app stays on "Waiting for OBS…".
+To fix it, click **Stop Streaming** in OBS, wait about 10 seconds, then click **Start Streaming**
+again while the app's stream key screen is open.
+
 1. In the app: Go Live → title, game, orientation → the stream key screen. It shows
    "Waiting for OBS…".
-2. In OBS: **Start Streaming** (bottom right of the Controls box).
+2. Then in OBS: **Start Streaming** (bottom right of the Controls box).
 3. The app switches to the live dashboard when the provider reports video (the webhook marks the
    stream `live`, P3-VID-02). That takes a few seconds. ⛔ D1: typical time to first frame (P3-VID-04
    records it).
@@ -172,6 +178,7 @@ A stream that never connects is ended after 30 minutes (P3-DATA-01); start again
 |---|---|---|
 | OBS: "Failed to connect to server" or "could not access the stream key" | Wrong or old key, or wrong server URL | Copy both again from the app. If you reset the key, paste the new one |
 | App stays on "Waiting for OBS…" | OBS not started, or sending to another service | Check Settings → Stream says Custom with GameTime's server; click Start Streaming |
+| OBS says it's streaming, the app still says "Waiting for OBS…" | OBS was started before Go Live | Stop Streaming in OBS, wait about 10 s, Start Streaming again with the app's stream key screen open |
 | Viewers see black | Capture source empty or hidden | Check the OBS preview; see the Window Capture notes |
 | Stream is sideways or has bars | Canvas doesn't match the orientation picked in Go Live | Fix Settings → Video, or end and restart with the other orientation |
 | Choppy video, dropped frames | Upload too slow, or encoder overloaded | Lower the bitrate, use a hardware encoder, close other uploads |
@@ -188,6 +195,9 @@ start at step 5.
 
 **Intro:** You stream from a computer with OBS. Set it up once, then every stream is one click.
 
+**Order line (above the steps, always shown, also to returning streamers):** Go Live here first,
+then OBS. Keep this screen open and click Start Streaming in OBS only after you've tapped Go Live.
+
 1. **Get OBS.** Download OBS Studio from obsproject.com and install it. Skip the setup wizard.
 2. **Set the size.** In OBS, open Settings → Video. Set Base (Canvas) to {canvas} and Output
    (Scaled) to {output}. Set FPS to 30.
@@ -200,7 +210,9 @@ start at step 5.
 5. **Add your game.** In Sources, click + and choose Window Capture. Pick the window your game is in.
    - Original game only: Playing {game}? Use a tall browser window. Press G to see what fits on a
      phone.
-6. **Go live.** Click Start Streaming in OBS. This screen turns into your dashboard in a few seconds.
+6. **Go live.** With this screen open, click Start Streaming in OBS. This screen turns into your
+   dashboard in a few seconds. Already streaming from OBS before you got here? Click Stop Streaming,
+   wait 10 seconds, then Start Streaming again.
 7. **When you're done,** tap End stream here and click Stop Streaming in OBS.
 
 **Key warning (next to the key):** This key lets anyone stream as you. Don't share it or show it on
@@ -214,53 +226,97 @@ new one into OBS. Buttons: **Reset key** / **Cancel**.
 
 ### Screenshots needed
 
-Take them in a current OBS Studio, dark theme, at 2× scale; crop to the window or dialog; blur or
-replace the stream key with `••••••••`. One per step:
+Sudip takes them by hand in OBS on Windows (OBS Studio 33.0.3 is installed on the capture laptop,
+checked Dec 9, 2026). This list is exact, so a retake matches the rest of the set.
 
-| Step | Screenshot |
-|---|---|
-| 1 | obsproject.com download page with the OS buttons; optionally the wizard's first dialog with Cancel highlighted |
-| 2 | Settings → Video with Base and Output filled in. Two versions: landscape (1920x1080 → 1280x720) and portrait (1080x1920 → 720x1280); the app shows the one for the picked orientation |
-| 3 | Settings → Output, Advanced mode, Streaming tab: Rate Control CBR, Bitrate 2500, Keyframe Interval 2 highlighted (retake if D1 changes the bitrate) |
-| 4 | Settings → Stream: Service "Custom...", Server field, Stream Key field (masked) highlighted |
-| 5 | The Sources "+" menu with Window Capture highlighted, then the Window Capture properties with a browser window picked. For the original game: OBS preview of Ringward in a portrait canvas with the G crop guides showing |
-| 6 | OBS main window, Controls box with Start Streaming highlighted; optionally the status bar showing a green square and bitrate |
-| 7 | Controls box with Stop Streaming highlighted |
+**Every shot:**
+
+- OBS **33.0.x on Windows 11**, theme **Yami** (OBS's default dark theme: Settings → Appearance →
+  Theme), language English (USA). Windows display scaling **150%** (Settings → System → Display),
+  so the shots stay sharp at 2× in the app.
+- A fresh profile and scene collection, both named `GameTime` (Profile → New, Scene Collection →
+  New), so no personal sources, names or other services show.
+- **Settings shots:** the Settings window at **1100×800** logical pixels, captured with
+  Win+Shift+S → Window, so the title bar and the left tab list are in the shot (1650×1200 px at
+  150%).
+- **Main-window shots:** the OBS main window at **1280×800** logical pixels (1920×1200 px at 150%),
+  cropped as each row says.
+- **Highlight** the named fields with a 3 px rounded rectangle in `#7C5CFF` (the app's `primary`,
+  `src/theme/tokens.ts`), 6 px outside the field. No arrows and no text in the image: the app's copy
+  does the explaining.
+- **Never a real stream key.** Type `gt-demo-0000000000000000` in the Stream Key field before the
+  shot (OBS shows it as dots) and the placeholder server
+  `rtmps://0000000000.global-contribute.live-video.net:443/app/`.
+- **Export:** PNG, scaled to **1200 px wide**, under 300 KB each (oxipng or TinyPNG). Save as
+  `assets/obs-guide/<file>` (P3-APP-02 reads them from there; the first shot creates the folder).
+  The app uses the last column as alt text.
+
+| # | File | Window / tab | Fields shown and highlighted | Alt text |
+|---|---|---|---|---|
+| 1 | `step-1-download.png` | Browser at https://obsproject.com, window 1280×800, top of the page | Highlight the **Windows / macOS / Linux** download buttons | The OBS Studio download page with the Windows, macOS and Linux buttons |
+| 2a | `step-2-video-landscape.png` | Settings → **Video** | Highlight **Base (Canvas) Resolution** `1920x1080`, **Output (Scaled) Resolution** `1280x720` and **Common FPS Values** `30`. Downscale Filter `Lanczos` visible, not highlighted | OBS video settings: canvas 1920x1080, output 1280x720, 30 FPS |
+| 2b | `step-2-video-portrait.png` | Settings → **Video** | The same fields with `1080x1920`, `720x1280` and `30` | OBS video settings: canvas 1080x1920, output 720x1280, 30 FPS |
+| 3 | `step-3-output.png` | Settings → **Output**, Output Mode **Advanced**, **Streaming** tab | Highlight **Output Mode** `Advanced`, **Rate Control** `CBR`, **Bitrate** `2500 Kbps` and **Keyframe Interval** `2 s`. Video Encoder shows the laptop's hardware H.264 encoder if it has one, otherwise `x264` | OBS output settings in Advanced mode: CBR, 2500 Kbps, a keyframe every 2 seconds |
+| 4 | `step-4-stream.png` | Settings → **Stream** | Highlight **Service** `Custom...`, **Server** (placeholder) and **Stream Key** (dots). "Use authentication" visible and unticked | OBS stream settings: Service Custom, with the Server and Stream Key fields |
+| 5a | `step-5-window-capture.png` | Main window with the **Sources** box's **+** menu open | Highlight **Window Capture** in the menu. Crop to the Scenes and Sources boxes plus the open menu | The Sources add menu with Window Capture |
+| 5b | `step-5-window-properties.png` | **Properties for 'Window Capture'** dialog | Highlight **Window** (`[chrome.exe]: Ringward - Google Chrome`) and **Capture Method** (`Windows 10 (1903 and up)`). Crop to the dialog | Window Capture properties with the Chrome window running Ringward picked |
+| 5c | `step-5-ringward-guides.png` | Main window, portrait canvas 1080x1920, Ringward captured with the crop guides on (G or `?guides`) | No highlight. Crop to the preview | OBS preview of Ringward in a portrait canvas with the crop guides showing |
+| 6 | `step-6-start.png` | Main window, bottom right | Highlight **Start Streaming** in the **Controls** box. Crop to the Controls box and the status bar | The Start Streaming button in OBS's Controls box |
+| 7 | `step-7-stop.png` | Main window while streaming (to the D1 test channel, never a teammate's key) | Highlight **Stop Streaming**; the status bar's green square and kb/s visible. Crop as in 6 | The Stop Streaming button, with OBS showing a live connection |
+
+Retake 3 (and its alt text) if P3-VID-03 changes the bitrate, and 2a/2b if the canvas or output
+sizes change. One set, Windows, for now; macOS shots only if Reece wants them (open question 3).
 
 ---
 
 ## Error copy (P3-DES-01)
 
-Where each shows is Reece's call (open questions below). Bodies are one or two sentences; the first
-button is the main action.
+Where and when each message shows is Reece's call (P3-APP-02, P3-APP-03; open questions below).
+The triggers below are things the app can see: it never hears from OBS, only the stream's status
+(`pending`, `live`, `ended`) and its `started_at` and `ended_at`. Bodies are one or two sentences;
+the first button is the main action. Placeholders in `{braces}` are filled by the app.
 
-### Wrong stream key
+### Wrong stream key or server
+
+IVS refuses a wrong key or server before any event reaches us, so the app only sees a stream that
+stays `pending`. Show this as a hint on "Waiting for OBS…" after 60 s, or when the streamer taps
+"OBS says it can't connect".
 
 - **Title:** OBS can't connect
-- **Body:** OBS couldn't sign in with your stream key. Copy the key from this screen and paste it
-  into OBS again.
-- **Buttons:** **Copy key** · secondary: **Reset key**
+- **Body:** OBS couldn't sign in with this server and stream key. Copy both from this screen and
+  paste them into OBS's Settings → Stream again.
+- **Buttons:** **Copy key** · secondary: **Copy server**
+- **Small print:** Reset your key recently? Paste the new one: the old key no longer works.
 
-### OBS not connected / no signal yet
+### OBS not connected (no video yet)
+
+The stream is `pending` and no video has arrived.
 
 - **Title:** Waiting for OBS
-- **Body:** We haven't received any video yet. In OBS, click Start Streaming and check the server
-  and key match this screen.
+- **Body:** Click Start Streaming in OBS. Keep this screen open: your dashboard opens as soon as
+  your video arrives.
 - **Buttons:** **Show OBS steps** · secondary: **Copy key**
+- **Added after 60 s:** Started OBS before you tapped Go Live? Click Stop Streaming in OBS, wait 10
+  seconds, then Start Streaming again.
 
-Variant after the connection drops while live:
+Variant: the connection dropped while live (the stream went `ended` without End stream in the app
+and before the cap):
 
 - **Title:** OBS disconnected
-- **Body:** We lost your video. Start Streaming in OBS again within {reconnect window} or the stream
-  ends. (⛔ D1)
-- **Button:** **Show OBS steps**
+- **Body:** We lost your video, so the stream ended. Check your connection, then start a new
+  stream from Go Live.
+- **Buttons:** **Go Live again** · secondary: **Done**
 
 ### Stream too long (hit the duration cap)
 
-- **Title:** Stream ended
-- **Body:** Streams can last up to {max duration}, so we ended this one. Stop Streaming in OBS, then
-  start a new stream to keep going. (⛔ D1)
-- **Buttons:** **Start new stream** · secondary: **Done**
+The stream went `ended` with `ended_at - started_at` at or over the cap set by P3-VID-03 (#61).
+
+- **Title:** Stream ended: time limit
+- **Body:** Streams can last up to {max duration}, so we ended this one. Click Stop Streaming in
+  OBS, then start a new stream from Go Live to keep going.
+- **Buttons:** **Go Live again** · secondary: **Done**
+- **Optional dashboard banner 10 minutes before the cap:** 10 minutes left. Streams end at
+  {max duration}; start a new one from Go Live to keep going.
 
 ---
 
@@ -268,9 +324,9 @@ Variant after the connection drops while live:
 
 1. **Wrong key detection.** A wrong key is rejected by the provider before any webhook, so the app
    may never know; only OBS shows the error. Show the "OBS can't connect" copy after a timeout on
-   "Waiting for OBS…" (how long?), or fold it into the "Waiting for OBS" copy as a hint?
+   "Waiting for OBS…" (how long? The copy above proposes 60 s), or fold it into the "Waiting for OBS" copy as a hint?
 2. **Duration-cap warning.** Warn before the cap (for example 10 minutes left) on the dashboard, or
-   only show "Stream ended"? Needs the cap value (⛔ D1).
+   only show "Stream ended"? The copy above has an optional banner. Needs the cap value (P3-VID-03).
 3. **Screenshots per platform.** OBS looks slightly different on Windows and macOS (menu location,
    capture source names). One set (Windows, the demo laptop?) or both?
 4. **End stream in the app while OBS still sends.** Does the app's End stream also disable or
