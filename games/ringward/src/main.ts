@@ -103,6 +103,7 @@ const host = setupHost({
     if (reply) host.showRaid(`Last raid: ${reply.result}${reply.place ? ` (#${reply.place} in line)` : ''}`);
   },
   onRaidsChanged: (enabled) => raids.raidsChanged(enabled),
+  onConnected: () => raids.resync(host.raidsEnabled()),
 });
 
 window.addEventListener('keydown', (e) => {

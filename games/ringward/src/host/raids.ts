@@ -16,7 +16,7 @@
  */
 import {
   ROUND_SECONDS,
-  VIEWER_COOLDOWN_SECONDS,
+  cooldownLeft,
   launch,
   topRaiders,
   type Game,
@@ -50,9 +50,16 @@ export type RoundOutcome = 'won' | 'lost' | 'viewers-won' | 'restarted';
 
 export type Send = (event: string, payload: Record<string, unknown>) => void;
 
+/**
+ * Control and invisible formatting characters: C0 and C1 controls, zero-width and direction
+ * marks (U+200B–U+200F), embeddings and overrides (U+202A–U+202E), isolates (U+2066–U+2069),
+ * the Arabic letter mark (U+061C) and the byte-order mark / zero-width no-break space (U+FEFF).
+ */
+const INVISIBLE = /[\u0000-\u001f\u007f-\u009f\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g;
+
 /** Trims, drops control and formatting characters, and caps the length. */
 export function cleanUsername(raw: string): string {
-  const visible = raw.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g, '').trim();
+  const visible = raw.replace(INVISIBLE, '').trim();
   return [...visible].slice(0, MAX_USERNAME).join('');
 }
 
@@ -72,12 +79,12 @@ export function parseLaunch(payload: unknown): LaunchMessage | null {
 export function handleLaunch(game: Game, msg: LaunchMessage, raidsEnabled: boolean): LaunchReply {
   const base = { request_id: msg.requestId, viewer_id: msg.viewerId };
   if (!raidsEnabled) return { ...base, result: 'raids-off' };
-  const result = launch(game, { slot: msg.slot, by: msg.username });
+  // The cooldown is keyed by viewer id, so a rename mid-round doesn't reset it.
+  const request = { slot: msg.slot, by: msg.username, viewerId: msg.viewerId };
+  const result = launch(game, request);
   if (result === 'queued') return { ...base, result, place: game.raidQueue.length };
   if (result === 'cooldown') {
-    const last = game.lastLaunch[msg.username] ?? game.elapsed;
-    const wait = Math.max(0, VIEWER_COOLDOWN_SECONDS - (game.elapsed - last));
-    return { ...base, result, retry_in: Math.round(wait * 10) / 10 };
+    return { ...base, result, retry_in: Math.round(cooldownLeft(game, request) * 10) / 10 };
   }
   return { ...base, result };
 }
@@ -135,6 +142,21 @@ export class RaidHost {
   /** When the host flips the raids switch. */
   raidsChanged(enabled: boolean): void {
     this.send('raids', { enabled });
+  }
+
+  /**
+   * After every (re)join of the channel: messages sent while the host wasn't connected were
+   * dropped, so send what's true now (the raids switch, and the round if one is running).
+   */
+  resync(raidsEnabled: boolean): void {
+    this.send('raids', { enabled: raidsEnabled });
+    if (this.game.phase === 'playing') {
+      this.send('round', {
+        state: 'started',
+        round: this.round,
+        ends_in: Math.round(ROUND_SECONDS - this.game.elapsed),
+      });
+    }
   }
 
   private ended(result: RoundOutcome, score: number): void {

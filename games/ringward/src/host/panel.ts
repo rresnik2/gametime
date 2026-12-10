@@ -51,6 +51,8 @@ export interface HostOptions {
   onMessage?: MessageHandler;
   /** The raids switch changed (by the host, or from the saved session row). */
   onRaidsChanged?: (enabled: boolean) => void;
+  /** The stream channel was joined or rejoined: resend the current state. */
+  onConnected?: () => void;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}): HTMLElementTagNameMap[K] {
@@ -98,6 +100,7 @@ export function setupHost(options: HostOptions = {}): HostPanel {
 
   const connection = new HostConnection(render);
   connection.onMessage = (event, payload) => options.onMessage?.(event, payload);
+  connection.onConnected = () => options.onConnected?.();
   connection.onRaidsChanged = (enabled) => {
     raidsBox.checked = enabled;
     options.onRaidsChanged?.(enabled);

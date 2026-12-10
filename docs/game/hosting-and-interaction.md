@@ -81,8 +81,11 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   | `raids` | host | `enabled`, when the host panel's switch changes |
 
   The host drops malformed launches, strips control and direction characters from usernames and
-  keeps at most 32 characters (the screen shows 12). The cooldown is keyed by username, which is
-  unique. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  keeps at most 32 characters (the screen shows 12). The cooldown is keyed by `viewer_id`, so a
+  rename mid-round doesn't reset it; per-viewer state in the rules is in `Map`s, so names such as
+  `__proto__` are ordinary keys (Dec 9, 2026 review fix). After every join or rejoin the host
+  resends `raids` and, mid-round, `round` `started`, because messages sent while disconnected are
+  dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
   Supabase until P3-DATA-07 exists.
 
 ## Why raids stay fair at any audience size

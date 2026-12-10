@@ -66,7 +66,8 @@ test('malformed launch payloads are dropped', () => {
 });
 
 test('usernames lose control and direction characters and are capped', () => {
-  assert.equal(cleanUsername('  nova‮\u0007 '), 'nova');
+  assert.equal(cleanUsername('  nova\u202e\u0007 '), 'nova');
+  assert.equal(cleanUsername('\ufeffno\u061cva\u200b\u2066'), 'nova', 'BOM, Arabic letter mark, zero-width and isolates');
   assert.equal(cleanUsername('a'.repeat(50)).length, MAX_USERNAME);
   assert.equal(cleanUsername('🐟'.repeat(40)), '🐟'.repeat(MAX_USERNAME), 'caps by character, not code unit');
 });
@@ -96,7 +97,7 @@ test('rounds are announced when they start and end, with the core breaker and to
   assert.deepEqual(sent.at(-1), { event: 'round', payload: { state: 'started', round: 1, ends_in: 120 } });
 
   raidHost.onLaunch(wire({ username: 'nova' }));
-  game.raiders.nova = { launched: 3, cracks: MAX_CRACKS };
+  game.raiders.set('nova', { launched: 3, cracks: MAX_CRACKS });
   game.coreBreaker = 'nova';
   game.cracks = MAX_CRACKS;
   update(game, [], 1 / 60);
@@ -147,6 +148,43 @@ test('nothing is announced while idle on the title card', () => {
   raidHost.afterUpdate();
   raidHost.afterUpdate();
   assert.equal(sent.length, 0);
+});
+
+test('a viewer named __proto__ (or constructor) waits out the cooldown like anyone else', () => {
+  for (const name of ['__proto__', 'constructor', 'hasOwnProperty']) {
+    const game = playing();
+    const replies = Array.from({ length: 10 }, (_, i) => handleLaunch(game, msg(name, i % 12, i), true).result);
+    assert.deepEqual(replies, ['queued', ...Array(9).fill('cooldown')], name);
+    assert.equal(game.raidQueue.length, 1, `${name} can't fill the queue`);
+    assert.equal(handleLaunch(game, msg('nova', 0, 99), true).result, 'queued', 'others still get in');
+  }
+  assert.equal(({} as Record<string, unknown>).launched, undefined, 'nothing was written to Object.prototype');
+});
+
+test('the cooldown follows the viewer id, so a rename mid-round does not reset it', () => {
+  const game = playing();
+  handleLaunch(game, { requestId: 'r1', viewerId: 'v1', username: 'nova', slot: 0 }, true);
+  const renamed = handleLaunch(game, { requestId: 'r2', viewerId: 'v1', username: 'nova2', slot: 1 }, true);
+  assert.equal(renamed.result, 'cooldown');
+  assert.equal(renamed.retry_in, VIEWER_COOLDOWN_SECONDS);
+});
+
+test('after a (re)join the host resends the raids switch and the running round', () => {
+  const game = createGame(() => 0.5);
+  const { sent, raidHost } = host(game);
+  startRound(game);
+  raidHost.afterUpdate(); // Round 1 starts while not connected: this message was dropped.
+  sent.length = 0;
+  game.elapsed = 30;
+  raidHost.resync(false);
+  assert.deepEqual(sent, [
+    { event: 'raids', payload: { enabled: false } },
+    { event: 'round', payload: { state: 'started', round: 1, ends_in: 90 } },
+  ]);
+
+  const idle = host(createGame());
+  idle.raidHost.resync(true);
+  assert.deepEqual(idle.sent, [{ event: 'raids', payload: { enabled: true } }], 'no round between rounds');
 });
 
 test('the raids switch is broadcast', () => {

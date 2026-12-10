@@ -108,6 +108,15 @@ export class HostConnection {
   onMessage: MessageHandler = () => {};
   /** Called when the raids switch changes, from the host or from the saved row. */
   onRaidsChanged: (enabled: boolean) => void = () => {};
+  /**
+   * Called each time the channel is joined (first join and every rejoin). Anything sent while
+   * not connected was dropped, so this is when to send the current state again.
+   */
+  onConnected: () => void = () => {};
+  /** The raids value last confirmed in `game_sessions` (loaded on connect, or saved). */
+  private savedRaids = true;
+  /** The save in flight, if any; it keeps saving until the database matches the switch. */
+  private savingRaids: Promise<void> | null = null;
   /** Bumped whenever a flow is abandoned, so late async results from it are ignored. */
   private generation = 0;
   private stopAuthListener: (() => void) | null = null;
@@ -210,6 +219,7 @@ export class HostConnection {
       }
       const session = await backend.ensureSession(stream.id, user.id);
       if (gen !== this.generation) return;
+      this.savedRaids = session.raidsEnabled;
       this.applyRaids(session.raidsEnabled);
     } catch (err) {
       if (gen !== this.generation) return;
@@ -226,6 +236,7 @@ export class HostConnection {
           tries = 0; // A later drop starts the backoff from 1 s again.
           this.set({ kind: 'connected', user, stream: found });
           this.scheduleRecheck(user, found, gen);
+          this.onConnected();
         } else {
           this.retry(user, found, tries + 1, detail ?? (status === 'closed' ? 'Channel closed' : 'Channel error'));
         }
@@ -244,19 +255,33 @@ export class HostConnection {
   }
 
   /**
-   * The host panel's raids switch: takes effect at once, then saves to `game_sessions`. If the
-   * save fails it switches back and throws, so the panel can say so.
+   * The host panel's raids switch: takes effect at once, then saves to `game_sessions`. Saves run
+   * one at a time and always write the switch's latest value, so quick on/off/on clicks can't
+   * land out of order. If a save fails, the switch goes back to what the database last
+   * confirmed, so the two never disagree, and this throws so the panel can say so.
    */
   async setRaidsEnabled(enabled: boolean): Promise<void> {
+    const backend = this.backend;
     const stream = 'stream' in this.state ? this.state.stream : null;
-    if (!this.backend || !stream || enabled === this.raidsEnabled) return;
+    if (!backend || !stream || enabled === this.raidsEnabled) return;
     this.applyRaids(enabled);
-    try {
-      await this.backend.setRaidsEnabled(stream.id, enabled);
-    } catch (err) {
-      this.applyRaids(!enabled);
-      throw new Error(`Couldn't save the raids switch: ${message(err)}`);
+    if (!this.savingRaids) {
+      this.savingRaids = (async () => {
+        try {
+          while (this.savedRaids !== this.raidsEnabled) {
+            const target = this.raidsEnabled;
+            await backend.setRaidsEnabled(stream.id, target);
+            this.savedRaids = target;
+          }
+        } catch (err) {
+          this.applyRaids(this.savedRaids);
+          throw new Error(`Couldn't save the raids switch: ${message(err)}`);
+        } finally {
+          this.savingRaids = null;
+        }
+      })();
     }
+    return this.savingRaids;
   }
 
   private applyRaids(enabled: boolean): void {
