@@ -48,6 +48,7 @@ export const expoRouterModule = {
   router: mockRouter,
   useRouter: () => mockRouter,
   useLocalSearchParams: () => searchParams,
+  useGlobalSearchParams: () => searchParams,
   useIsFocused: () => true,
   Link,
   Redirect,

@@ -1,4 +1,4 @@
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,6 +23,8 @@ type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; gam
  */
 export default function OnboardingScreen() {
   const { session } = useAuth();
+  // Set when a shared stream link (P3-APP-12) brought a first-time visitor here: open it after.
+  const { stream } = useLocalSearchParams<{ stream?: string }>();
   const { width } = useWindowDimensions();
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [picked, setPicked] = useState<string[]>([]);
@@ -76,7 +78,7 @@ export default function OnboardingScreen() {
     } finally {
       setSaving(false);
     }
-    router.replace('/');
+    router.replace(stream ? { pathname: '/', params: { stream } } : '/');
   }
 
   return (

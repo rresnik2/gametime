@@ -186,3 +186,16 @@ describe('feed card (W1, P2-APP-04)', () => {
     });
   });
 });
+
+describe('share button (P3-APP-12)', () => {
+  it("opens the share sheet with the stream's link", async () => {
+    const { Share } = jest.requireActual('react-native');
+    const spy = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+    const item = feedRow();
+    await renderCard(item).result;
+    await userEvent.setup().press(screen.getByRole('button', { name: `Share ${item.streamer_username}'s stream` }));
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(spy.mock.calls[0][0])).toContain(`/stream/${item.stream_id}`);
+    spy.mockRestore();
+  });
+});
