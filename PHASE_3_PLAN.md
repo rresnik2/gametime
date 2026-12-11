@@ -59,6 +59,9 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece is away:
   title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
   resumes the one already pending or live. The key and OBS guide (#40) and dashboard (#41) come next
+- [ ] **P3-APP-02 stream key and OBS guide (#40)**, Sudip, stacked on #39's PR: server and key from
+  `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
+  the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.

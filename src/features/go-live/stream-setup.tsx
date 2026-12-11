@@ -13,6 +13,7 @@ import { getLocalFavorites } from '@/features/favorites/store';
 import { fetchGames, type Game } from '@/features/games/api';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
+import { ConnectObs } from './connect-obs';
 import {
   createStream,
   fetchActiveStream,
@@ -273,8 +274,8 @@ export function StreamReady({ stream, resumed }: { stream: ActiveStream; resumed
               </AppText>
             ) : null}
           </View>
-          {/* P3-APP-02 (#40) adds the stream key and OBS guide here (G2), and P3-APP-03 (#41) the dashboard. */}
-          <AppText color="textSecondary">Next: copy your stream key into OBS. The key and OBS guide are coming soon.</AppText>
+          {/* G2 (P3-APP-02) while OBS hasn't connected. The live dashboard is P3-APP-03 (#41). */}
+          {live ? null : <ConnectObs stream={stream} />}
         </View>
       </ScrollView>
     </SafeAreaView>

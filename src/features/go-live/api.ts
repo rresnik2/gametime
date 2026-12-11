@@ -13,9 +13,11 @@ export type ActiveStream = {
   gameId: string;
   gameName: string;
   gameColor: string;
+  /** One of GameTime's own games (decision 017): the OBS guide adds its capture tip. */
+  gameIsOriginal: boolean;
 };
 
-const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, games(name, color)';
+const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, games(name, color, is_original)';
 
 type ActiveRow = {
   id: string;
@@ -23,7 +25,7 @@ type ActiveRow = {
   status: string;
   orientation: StreamOrientation;
   game_id: string;
-  games: { name: string; color: string } | null;
+  games: { name: string; color: string; is_original?: boolean } | null;
 };
 
 function toActive(row: ActiveRow): ActiveStream {
@@ -35,6 +37,7 @@ function toActive(row: ActiveRow): ActiveStream {
     gameId: row.game_id,
     gameName: row.games?.name ?? '',
     gameColor: row.games?.color ?? '#7C5CFF',
+    gameIsOriginal: row.games?.is_original ?? false,
   };
 }
 
