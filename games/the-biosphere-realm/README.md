@@ -162,6 +162,29 @@ Kingdoms research (more people, teachers and a great hall make it faster) and di
 - The **Seasons** button in the header holds the world in one season, or lets them turn. The 🔓 lock beside the clock holds the time of day (tap the clock to pick another), and the lock beside the weather holds the weather. The four seasons pass within each year (months 1-3 spring, 4-6 summer, 7-9 autumn, 10-12 winter). Each change of season dissolves across the whole map, recoloring land, trees and sea, and shifting the weather.
 - The **Domains** button shows a colour layer for each kingdom with crisp borders, bold when zoomed out and fading as you zoom in. Every tile has exactly one owner, a kingdom cannot found itself or build on another kingdom's land (unless the two are at war), and the side panel shows each kingdom's share of the world.
 
+## Streaming it: the stream view
+
+GameTime viewers watch on a phone. A 1920 × 1080 OBS capture shows at about a fifth of its size in
+the feed's ~390 px card and at about 0.4× full screen on a landscape phone, so the desktop layout's
+map labels (11–15 px) and panels (13 px) can't be read there. Open the game with **`?stream`** (or
+press **V**) when streaming:
+
+- a banner over the top of the map carries the status line someone who swipes in reads first
+  (decision 012): *Year 30 · 8 kingdoms · 1 war*, then the largest kingdom and the war, then for 9 s
+  the latest big event (a viewer's omen with their name, a war, a fallen kingdom, a peace). The first
+  line is about 58 px at 1920 wide, about 12 px in the feed card;
+- kingdom labels (22–30 px) and floating texts (20 px and up) are about twice as large;
+- the overview panel folds away (the **Overview** button opens it), so the map gets the width, and the
+  "Tap anywhere to turn on sound" tip is hidden.
+
+The banner sits at the top because the app draws the streamer's name and title over the bottom of
+the video and its buttons down the right edge. It covers the top of the map, so labels up there can
+hide behind it; zoom or pan. `shots.html` (dev only, not deployed) draws the game at the capture size
+inside a phone: `?view=card`, `?view=land` or `?view=raw`, plus `&extra=stream`, `&years=30`, `&zones`.
+
+**Cover art:** `cover.png` (512 × 512, no lettering: the app's tile draws the name over it) is drawn in
+code by `tools/cover.html` and deployed at `<production URL>/cover.png` for the games list (#58).
+
 ## Panels
 
 - **Chronicle.** The book button next to Inspect and Move (or the `C` key) opens the Chronicle of the whole world.
@@ -178,6 +201,7 @@ Kingdoms research (more people, teachers and a great hall make it faster) and di
 | Inspect | Tap any person, animal, boat or building |
 | Tray tabs | `1` to `6` |
 | Chronicle | `C` |
+| Stream view (big status banner and labels) | `V`, or `?stream` |
 | Close panels | Escape |
 
 ## Project layout
@@ -197,5 +221,8 @@ Kingdoms research (more people, teachers and a great hall make it faster) and di
 | `src/ui.js` | Tools, inspector, side panel, input and the main loop |
 | `src/session.js` | GameTime only: the session-engine adapter (roles, omens, decrees, status line) |
 | `src/session-local.js` | GameTime only: `?session`, a simulated shared session with its panel |
+| `src/stream.js` | GameTime only: the stream view (`?stream` or V) |
+| `cover.png`, `tools/cover.html` | The games list's cover art and the page that draws it |
+| `shots.html` | Dev only: the game at the capture size inside a phone, for readability checks |
 
 The simulation runs at a fixed rate (20 steps per second at 1x) and the renderer interpolates between steps, so movement stays smooth at any frame rate.

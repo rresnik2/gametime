@@ -31,3 +31,10 @@ test('the built page loads the game with the engine and its session adapter', ()
   assert.equal(run('typeof SESSION.create'), 'function');
   assert.ok(run('tribes.filter(t=>t.alive).length') >= 5, 'a world with several kingdoms');
 });
+
+test('the cover art for the games list ships at /cover.png: a 512 x 512 PNG', () => {
+  const png = fs.readFileSync(path.join(out, 'cover.png'));
+  assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
+  assert.equal(png.readUInt32BE(16), 512, 'width');
+  assert.equal(png.readUInt32BE(20), 512, 'height');
+});

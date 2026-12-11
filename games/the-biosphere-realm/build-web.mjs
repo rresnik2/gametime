@@ -23,6 +23,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'engine'), { recursive: true });
 writeFileSync(join(out, 'index.html'), html);
 cpSync(join(root, 'style.css'), join(out, 'style.css'));
+// the games list's cover art (#58), served at <production URL>/cover.png
+cpSync(join(root, 'cover.png'), join(out, 'cover.png'));
 cpSync(join(root, 'src'), join(out, 'src'), { recursive: true });
 cpSync(resolve(root, ENGINE_SRC), join(out, ENGINE_OUT));
 
