@@ -326,7 +326,7 @@ isOneToOne: false
 { Args: { "uid": string }; Returns: boolean
                            },
 "end_my_stream":
-{ Args: never; Returns: string
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "get_feed":
 { Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
