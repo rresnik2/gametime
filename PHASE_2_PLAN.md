@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 8, 2026)
+## Status (updated Dec 10, 2026)
 
 Update this list in the same PR as the work.
 
