@@ -161,6 +161,15 @@ Update this list in the same PR as the work.
   fixed (a viewer named `__proto__` could skip the cooldown and fill the queue: per-viewer state is
   now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
   Unit tested; **left:** one local end-to-end run before merge
+- [ ] **P2-GAME-08 Ringward online duo (#105, Phase 3 milestone)**, draft PR #146, parked until
+  Phase 3 by [decision 021](docs/decisions/021-sound-in-phase-2-duo-parked.md); stacked on #145:
+  the host panel's one-time invite link (24 h) seats a signed-in friend as
+  `game_sessions.partner_id` through `claim_ringward_partner` ([decision 020](docs/decisions/020-ringward-duo-invites.md),
+  proposed; migration `20261209000400`, pgTAP tests); input 30 Hz, snapshots 20 Hz (under 1 KB,
+  sent only when something changed), shards interpolated, own shield predicted. Dec 9, 2026:
+  merged with #145 and Reece's Dec 3 review notes fixed. Tested at 150 ms round trip over a
+  same-browser loopback (`duo-lab.html`); **left:** a real two-machine test on local Supabase,
+  then the migration pushed to hosted after merge (Reece)
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
   check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before

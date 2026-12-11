@@ -216,8 +216,12 @@ export function topRaiders(game: Game, count = 3): { by: string; launched: numbe
     .slice(0, count);
 }
 
-function turnShield(game: Game, index: number, input: Input, dt: number): void {
-  const angle = game.shields[index];
+/**
+ * Where shield `index` ends up after `dt` seconds of `input`, given every shield's angle. Pure, so
+ * the online duo partner can predict its own shield with the same rules (host/duo-protocol.ts).
+ */
+export function stepShield(shields: readonly number[], index: number, input: Input, dt: number): number {
+  const angle = shields[index];
   let step = 0;
   if (input.turn !== 0) {
     step = input.turn * KEY_TURN_SPEED * dt;
@@ -226,11 +230,11 @@ function turnShield(game: Game, index: number, input: Input, dt: number): void {
     const maxStep = SHIELD_TURN_SPEED * dt;
     step = Math.max(-maxStep, Math.min(maxStep, diff));
   }
-  if (step === 0) return;
+  if (step === 0) return angle;
   let next = wrapAngle(angle + step);
   // Duo shields are solid to each other: one stops where it would overlap the other, so the
   // two players have to split the ring between them (and both shields stay visible).
-  game.shields.forEach((other, j) => {
+  shields.forEach((other, j) => {
     if (j === index) return;
     const gap = wrapAngle(next - other);
     if (Math.abs(gap) < MIN_SHIELD_GAP) {
@@ -238,7 +242,11 @@ function turnShield(game: Game, index: number, input: Input, dt: number): void {
       next = wrapAngle(other + side * MIN_SHIELD_GAP);
     }
   });
-  game.shields[index] = next;
+  return next;
+}
+
+function turnShield(game: Game, index: number, input: Input, dt: number): void {
+  game.shields[index] = stepShield(game.shields, index, input, dt);
 }
 
 function spawn(game: Game): void {

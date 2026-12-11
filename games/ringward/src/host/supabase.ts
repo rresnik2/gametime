@@ -70,7 +70,8 @@ function isAuthEnded(error: { status?: number; name?: string }): boolean {
   return error.name === 'AuthSessionMissingError' || (error.status !== undefined && error.status >= 400 && error.status < 500);
 }
 
-export function createSupabaseBackend(url: string, key: string): HostBackend {
+/** `client` is shared with online duo (duo-supabase.ts), so both use the same sign-in. */
+export function createSupabaseBackend(url: string, key: string): HostBackend & { client: SupabaseClient } {
   const client: SupabaseClient = createClient(url, key, {
     auth: {
       storage: tabStorage(),
@@ -92,6 +93,8 @@ export function createSupabaseBackend(url: string, key: string): HostBackend {
   }
 
   return {
+    client,
+
     async currentUser() {
       // getSession refreshes an expired token first. A revoked or expired refresh token clears
       // the session (null, and SIGNED_OUT fires); a network failure is an error, not a sign-out.

@@ -14,7 +14,8 @@
  * Space, Enter or click start a round from the title or result card; R restarts at once, even
  * mid-round. M mutes, - and = change the volume (sound.ts). The best score, mute and volume last
  * for this session only (decision 002: no saves of its own).
- * H shows the host panel: GameTime sign-in and the stream channel (host/, P2-GAME-06).
+ * H shows the host panel: GameTime sign-in and the stream channel (host/, P2-GAME-06), and the
+ * online duo partner (P2-GAME-08). The partner's page is the same URL with ?join= (entry.ts).
  */
 import {
   RAID_SLOTS,
@@ -28,6 +29,7 @@ import {
   type Input,
   type Launch,
 } from './game.ts';
+import { setupDuoHost } from './host/duo-panel.ts';
 import { isTyping, setupHost } from './host/panel.ts';
 import { RaidHost } from './host/raids.ts';
 import { computeLayout, render, type Layout } from './render.ts';
@@ -105,6 +107,8 @@ const host = setupHost({
   onRaidsChanged: (enabled) => raids.raidsChanged(enabled),
   onConnected: () => raids.resync(host.raidsEnabled()),
 });
+// Online duo (P2-GAME-08): the host panel's partner section; shield 2 follows the online partner.
+const duo = setupDuoHost(host, params.has('duo'), params);
 
 window.addEventListener('keydown', (e) => {
   if (isTyping(e.target)) return; // Typing in the host panel's sign-in form.
@@ -200,12 +204,17 @@ function frame(now: number): void {
   if (game.phase === 'playing') simulateViewers(dt);
 
   const wasPlaying = game.phase === 'playing';
-  update(game, autopilot ? autopilotInputs(game) : playerInputs(), dt);
+  duo.beforeUpdate(game);
+  const inputs = autopilot ? autopilotInputs(game) : playerInputs();
+  const p2 = duo.p2Input(now);
+  if (p2 && inputs.length > 1) inputs[1] = p2;
+  update(game, inputs, dt);
   raids.afterUpdate();
   if (wasPlaying && game.phase !== 'playing') {
     endedAt = now;
     recordRound(session, game, !autopilot);
   }
+  duo.afterFrame(game, now, session.best, session.newBest);
   sound.update(game, now);
 
   render(ctx, layout, game, {

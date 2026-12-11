@@ -1,9 +1,10 @@
 # Ringward: hosting, multiplayer and viewer interaction
 
 - **Status:** design for the build in Phases 2–3 ([decision 010](../decisions/010-game-multiplayer-and-viewers.md))
-- **Updated:** Nov 17, 2026 (wording for the fish-in-a-barrel theme; message fields keep the rules' names)
+- **Updated:** Dec 2, 2026 (online duo as built; Nov 17: wording for the fish-in-a-barrel theme, message fields keep the rules' names)
 - **Rules:** already in the greybox (`games/ringward/src/game.ts`: `launch()`, duo shields).
-  Networking is not built yet; `?viewers=N` and `?duo` simulate it locally.
+  Host sign-in (P2-GAME-06) and online duo (P2-GAME-08) are built; raids aren't yet, so
+  `?viewers=N` simulates them.
 
 ## Who's in a match
 
@@ -87,6 +88,22 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   resends `raids` and, mid-round, `round` `started`, because messages sent while disconnected are
   dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
   Supabase until P3-DATA-07 exists.
+
+- **As built (P2-GAME-08, Dec 2, 2026):** online duo, `games/ringward/src/host/duo-*.ts` and
+  `partner*.ts`. The host panel's invite link is `?join=<stream_id>&code=<code>`; the code is good for 24 hours,
+  one-time and claimed through `claim_ringward_partner` (migration
+  `20261209000400_ringward_duo_invites.sql`, [decision 020](../decisions/020-ringward-duo-invites.md)),
+  which sets `game_sessions.partner_id`. On `ringward-duo:<stream_id>`, broadcast event `duo`:
+  | Message | From | Fields |
+  |---|---|---|
+  | `{t:'h', u}` | partner | hello after joining, and again if the host goes quiet for 2 s |
+  | `{t:'i', q, u, a, k}` | partner, up to 30 Hz while it changes, else every 250 ms | input number, user id, `targetAngle` (or null), `turn` |
+  | `{t:'s', m, a, d, …}` | host, 20 Hz in a round; between rounds when it changes, else every 500 ms | host clock, last input applied and for how long, then phase, time, score, combo, bonks, shields, hurt, the 10 soonest shards `[id, angle, dist, state, warning, by?]`, the last 6 popups, top raider, result card |
+
+  The host takes input only from the current partner's user id; a partner silent for over 1 s
+  leaves P2 idle. The partner draws 100 ms behind the host's clock (estimated from the fastest
+  recent snapshot) and predicts its own shield by replaying unapplied input with the game's own
+  `stepShield`. The host's game switches to duo between rounds while the seat is open.
 
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.

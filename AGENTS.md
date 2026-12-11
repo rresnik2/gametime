@@ -126,7 +126,8 @@ the notes: open a small `docs/…` PR for them.
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
 | Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
 | Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `games/engine/README.md`. Biosphere's adapter: `games/the-biosphere-realm/src/session.js` (local demo `src/session-local.js`, `?session&host&players=2&ai=2&viewers=40`). Tests: `npm run test:games` |
-| Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010 |
+| Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, the duo message format, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010, duo invites in 020 (proposed, #146) |
+| Ringward online duo test bench | `games/ringward/duo-lab.html` (dev server only): host and partner side by side over a same-browser loopback, `?lag=75` ms each way, `&autopilot`. No Supabase involved |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
 | CI failure triage | `.github/workflows/ci-triage.yml` (runs when CI fails; comments on the PR) and `scripts/ci-triage/` (questions in `questions.mjs`, live check `probe.mjs`, tests `npm run test:scripts`) |
 
@@ -195,6 +196,12 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   do-nothing DOM (`test/load-headless.cjs`); loading takes about 10 s, so load once per test file.
 - **Ringward tests use `node --test`, not Jest:** `src/*.ts` imports use `.ts` extensions and
   only erasable TypeScript (no enums), so Node 24 runs them with no build step.
+- **Two Ringward pages in a hidden Browser pane (duo testing) crawl at a few frames a second,**
+  since a hidden pane throttles `requestAnimationFrame` and timers. Drive them with a virtual clock:
+  in a throwaway copy of `index.html`, a script before the module script that replaces
+  `performance.now`, `requestAnimationFrame` and `setTimeout`/`setInterval` with versions driven
+  from `parent`; step both frames from the parent and yield with a `MessageChannel` (not
+  `setTimeout`, which is throttled too) so `BroadcastChannel` messages arrive (Dec 2, 2026)
 - **The Browser pane pauses animation when it's hidden,** so a canvas game looks frozen there.
   Ringward exposes its state as `window.ringward` in dev; step it from the console by importing
   `/src/game.ts` and calling `update()`. Vite's HMR adds `?t=` to module URLs, so that import
