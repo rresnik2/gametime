@@ -29,6 +29,10 @@ palette".
 P3-DATA-09 (#129), P3-GAME-06 (#130), P3-GAME-07 (#131) and P3-GAME-08 (#132), all Sudip's. P3-DATA-06
 (#58) now lists both original games. Owners now: Reece 60 tickets, Sudip 36.
 
+**Dec 10, 2026 ([decision 032](decisions/032-phase-3-dates-and-scope.md)):** P3-APP-17 (#185) and
+P3-OPS-05 (#186) added for Reece and filed the same day; P3-APP-10 (#48) and P3-APP-12 (#50) cut to
+v2 (milestone removed, issues left open).
+
 ## How to read a ticket
 
 ```
@@ -484,6 +488,10 @@ week 6 against seed streams.
 
 **Cut first if behind:** P3-APP-12 share links, P3-APP-10 search results (keep game tiles).
 
+**Dec 10, 2026 ([decision 032](decisions/032-phase-3-dates-and-scope.md)):** P3-APP-10 (#48) and
+P3-APP-12 (#50) are cut to v2, and P3-DATA-03 and P3-APP-08 lose their search parts with them. Two
+tickets are added for Reece: P3-OPS-05 custom SMTP and P3-APP-17 contact channel.
+
 ### App
 
 #### P3-APP-01 · Go Live setup
@@ -551,7 +559,7 @@ Flow 2: double-tap to react.
 #### P3-APP-08 · Discover tab
 - **Size:** M · **Owner:** Reece · **Depends on:** P3-DATA-03, P2-DES-04 · **Blocked on:** —
 
-- [ ] Search bar, game tiles (color, cover, live count), and a "live now" row ordered by viewers
+- [ ] Game tiles (color, cover, live count) and a "live now" row ordered by viewers (the search bar went with P3-APP-10, decision 032)
 - [ ] Tapping a game tile opens its game page (P3-APP-09)
 
 #### P3-APP-09 · Game page and filtered feed
@@ -564,6 +572,7 @@ Flow 4: Discover → game tile → game page → tap a stream to enter the feed 
 - [ ] The original game's page shows a "Play it" link to its web build (P3-GAME-04)
 
 #### P3-APP-10 · Search results
+> **Cut to v2** (Dec 10, 2026, [decision 032](decisions/032-phase-3-dates-and-scope.md)).
 - **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-08, P3-DATA-03 · **Blocked on:** —
 
 - [ ] Results grouped as streamers, games and live streams; debounced as you type
@@ -580,6 +589,7 @@ Report button and block user are MVP safety basics. The tables and RLS already e
 - [ ] Signed-out users are prompted to sign in
 
 #### P3-APP-12 · Share a stream
+> **Cut to v2** (Dec 10, 2026, [decision 032](decisions/032-phase-3-dates-and-scope.md)).
 - **Size:** S · **Owner:** Reece · **Depends on:** P2-APP-04 · **Blocked on:** —
 
 The action rail's share button.
@@ -624,6 +634,16 @@ Reuse the Raid sheet's pieces (P3-APP-15).
 - [ ] Signed-out viewers get the sign-in prompt (P3-APP-14); a viewer the streamer blocked sees a neutral "You can't send omens on this stream"
 - [ ] Respects reduced motion; nothing the viewer types reaches the stream
 
+#### P3-APP-17 · Contact the GameTime team
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DES-03 · **Blocked on:** — · **Tags:** safety
+
+Added Dec 10, 2026 ([decision 032](decisions/032-phase-3-dates-and-scope.md)). The terms tell people
+to "ask the GameTime team to take another look", but there is no address or form.
+
+- [ ] A team contact address (not a personal one) that both Reece and Sudip receive
+- [ ] The terms, the guidelines and the Profile tab's legal links show it; `npm run legal:docs` regenerated
+- [ ] `docs/moderation.md` (P3-DATA-04) says who reads it and how often
+
 ### Backend / data
 
 #### P3-DATA-01 · Stream lifecycle housekeeping
@@ -643,10 +663,10 @@ can skip them.
 - [ ] A trigger on `chat_messages` insert rejects messages that match the built-in list or contain a link, per the stream owner's switches, with a clear error
 - [ ] pgTAP tests for matching, case-insensitivity and the "block links" switch
 
-#### P3-DATA-03 · Search and Discover RPCs
+#### P3-DATA-03 · Discover RPCs
 - **Size:** M · **Owner:** Reece · **Depends on:** P2-DATA-02 · **Blocked on:** —
 
-- [ ] `search(query)` over usernames, game names and live stream titles (`pg_trgm` or `ilike`, indexed)
+- [ ] ~~`search(query)` over usernames, game names and live stream titles~~: cut to v2 with P3-APP-10 (decision 032)
 - [ ] Games with live stream counts; live streams for one game (with the same block filtering as the feed)
 - [ ] pgTAP tests
 
@@ -844,6 +864,17 @@ The game page hosts, as in P2-GAME-06 and P2-GAME-07, through its session adapte
 - [ ] With a person's go-ahead (build credits), `preview` builds for iOS and Android installed on team devices
 - [ ] Known issues from the builds ticketed
 
+
+#### P3-OPS-05 · Custom SMTP for auth email
+- **Size:** S · **Owner:** Reece · **Depends on:** — · **Blocked on:** — · **Tags:** safety
+
+Added Dec 10, 2026 ([decision 032](decisions/032-phase-3-dates-and-scope.md)). With email
+confirmation on (decision 026), Supabase's built-in sender only reaches the Supabase org's members,
+about 2 emails an hour, so nobody else can finish signing up.
+
+- [ ] An SMTP provider account (free tier) with a sending domain or address; its credentials only in the Supabase dashboard, never in the repo
+- [ ] The hosted project sends confirmation and password emails through it; one sign-up with an address outside the org confirmed end to end
+- [ ] `AGENTS.md` "Auth email" says which provider and where its credentials live (not their values)
 ---
 
 ## Phase 4 — Polish and demo (weeks 9–10)
