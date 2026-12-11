@@ -63,7 +63,7 @@ describe('Go Live setup (G1, P3-APP-01)', () => {
 
     expect(await screen.findByRole('header', { name: 'Stream created' })).toBeOnTheScreen();
     expect(inserts()[0].values).toEqual({ user_id: USER, title: 'Ranked grind', game_id: KART.id, orientation: 'portrait' });
-    expect(screen.getByText('Waiting for OBS')).toBeOnTheScreen();
+    expect(screen.getByText('Waiting for OBS…')).toBeOnTheScreen();
   });
 
   it('defaults to landscape', async () => {
