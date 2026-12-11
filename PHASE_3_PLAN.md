@@ -47,7 +47,12 @@ Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded her
 merge bottom first; check each one's base is `main` before merging, see AGENTS.md)
 - [ ] #173 Edge Functions in CI and the deploy runbook (#70)
 - [ ] #174 stream caps and housekeeping (#61, #53; decision 028) → #184 stop unclaimed broadcasts (stacked)
-- [ ] #175 `get_stream_summary` (#57)
+- [ ] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
+  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+  invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
+  push the migration to the hosted project (Reece); the summary screen is P3-APP-04
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet
 - [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take

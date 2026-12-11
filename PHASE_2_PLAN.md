@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 8, 2026)
 
 Update this list in the same PR as the work.
 
@@ -145,12 +145,6 @@ Update this list in the same PR as the work.
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
   `20261208000500` moves it, like #158 and #141; logic unchanged, Ringward's channel tests pass.
   Pushed to the hosted project Dec 8, 2026
-- [x] **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
-  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
-  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
-  invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
-  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
-  push the migration to the hosted project (Reece); the summary screen is P3-APP-04
 
 **In progress**
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
