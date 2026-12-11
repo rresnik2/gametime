@@ -124,7 +124,7 @@ the notes: open a small `docs/…` PR for them.
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
 | Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with injected dependencies, tested by `npm run test:functions` under Node 24). Shared code in `_shared/`: `sigv4.ts` (AWS request signing, Web Crypto only) and `ivs.ts` (the IVS calls we use). `create-live-stream` (P3-VID-01): a streamer's ingest and key reset; secrets `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`, optional `IVS_AWS_REGION`, set as Supabase function secrets (not set yet, #71). `video-webhook` (P3-VID-02): IVS start/end events from an EventBridge API destination (header `x-gametime-webhook-secret`, secret `VIDEO_WEBHOOK_SECRET`, `verify_jwt = false` in `config.toml`) into the service-role-only `apply_stream_event` RPC, which holds the stream lifecycle rules (not set up in AWS yet). The app's lint, typecheck and Jest skip `supabase/functions/`; Deno lint and deploy come with P3-OPS-01 (#70) |
 | Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
-| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; greybox; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
+| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; final art drawn in code since Dec 10, 2026, see its README; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`; cover art for the app at `/cover.png`, from `games/ringward/public/`, made with the dev-only scene page `shots.html?scene=cover`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014). **This copy is its source of truth** (Nov 22, 2026); `SudipKing/The-Biosphere-Realm` is the earlier original and still holds `tools/` (chronicler, ruler bridge) |
 | Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `games/engine/README.md`. Biosphere's adapter: `games/the-biosphere-realm/src/session.js` (local demo `src/session-local.js`, `?session&host&players=2&ai=2&viewers=40`). Tests: `npm run test:games` |
 | Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010 |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
@@ -318,6 +318,18 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   `games/ringward/index.html`). Caching full-screen gradients in offscreen canvases made it slower,
   not faster. Measure frame rate with the page visible: a hidden Claude browser pane throttles to
   30 fps, and Ringward's `?fps` meter shows it on screen.
+- **When the Claude window itself isn't on screen, the browser pane runs `requestAnimationFrame`
+  at about 3 fps** even when the pane is "shown" (Dec 10, 2026), so no frame-rate reading from it
+  means anything. Ringward's `shots.html?scene=perf` runs 6 s of autopilot and writes the fps and
+  draw times into the page title, so a headless Chrome with the real GPU (`--headless=new
+  --enable-gpu --use-angle=d3d11 --remote-debugging-port=…`) can read it over the DevTools
+  protocol. Compare against `main` in the same session, alternating runs: other work on the
+  machine moves the absolute numbers a lot (60 down to 40 fps for the same code).
+- **Headless Chrome won't make a window narrower than about 500 px,** so `--window-size=390,844
+  --screenshot` gives a cropped, off-centre picture of a phone layout. Set the size with the
+  DevTools protocol's `Emulation.setDeviceMetricsOverride` instead. Ringward's `shots.html` takes
+  `&stream=1080x1920` to draw at a stream's size and scale it into the window, which is how a
+  stream looks in the feed.
 
 ---
 

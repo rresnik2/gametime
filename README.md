@@ -132,7 +132,7 @@ assets/
 └─ images/                 # icon, Android adaptive layers, splash, favicon (generated)
 scripts/generate-icons.mjs # npm run icons
 games/
-├─ ringward/               # the MVP game, fish in a barrel: greybox (Vite + TypeScript, own package.json)
+├─ ringward/               # the MVP game, fish in a barrel (Vite + TypeScript, own package.json)
 ├─ engine/                 # shared session engine: roles and house rules for every game (decision 014, proposed)
 └─ the-biosphere-realm/    # not picked; a regular game (static page, separate from the app)
 docs/
@@ -195,7 +195,7 @@ In the Ringward project's **Environment Variables**, add both public Supabase va
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Public Supabase publishable key |
 
 Vite exposes these values to browsers. Use the publishable key and keep secret keys and
-service-role credentials out of this project. The greybox builds without these variables.
+service-role credentials out of this project. The game builds without these variables.
 Host sign-in in #103 will use them.
 
 Verify that a branch with a pull request gets its own Ringward preview URL and that the
