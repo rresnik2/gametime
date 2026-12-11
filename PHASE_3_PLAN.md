@@ -53,6 +53,9 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take
 - [ ] #139 Biosphere deploy (#130; Reece creates its Vercel project) → #181 Biosphere host sign-in
   and omens (#132; decision 031, stacked)
+- [ ] #190 Biosphere stream view for phones (#131) and cover art (#58), stacked on #139. Left: the
+  OBS-to-phone run and the 5-second test (Sudip, in person); the `cover_art_url` migration once
+  #130's URL exists
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
