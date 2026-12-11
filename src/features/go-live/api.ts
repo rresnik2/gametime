@@ -8,16 +8,19 @@ export type StreamOrientation = 'landscape' | 'portrait';
 export type ActiveStream = {
   id: string;
   title: string;
-  status: 'pending' | 'live';
+  status: 'pending' | 'live' | 'ended';
   orientation: StreamOrientation;
   gameId: string;
   gameName: string;
   gameColor: string;
   /** One of GameTime's own games (decision 017): the OBS guide adds its capture tip. */
   gameIsOriginal: boolean;
+  /** When the webhook saw the first video (live streams), for the dashboard's timer. */
+  startedAt: string | null;
+  viewerCount: number;
 };
 
-const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, games(name, color, is_original)';
+const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, started_at, viewer_count, games(name, color, is_original)';
 
 type ActiveRow = {
   id: string;
@@ -25,6 +28,8 @@ type ActiveRow = {
   status: string;
   orientation: StreamOrientation;
   game_id: string;
+  started_at?: string | null;
+  viewer_count?: number;
   games: { name: string; color: string; is_original?: boolean } | null;
 };
 
@@ -32,12 +37,14 @@ function toActive(row: ActiveRow): ActiveStream {
   return {
     id: row.id,
     title: row.title,
-    status: row.status === 'live' ? 'live' : 'pending',
+    status: row.status === 'live' || row.status === 'ended' ? row.status : 'pending',
     orientation: row.orientation,
     gameId: row.game_id,
     gameName: row.games?.name ?? '',
     gameColor: row.games?.color ?? '#7C5CFF',
     gameIsOriginal: row.games?.is_original ?? false,
+    startedAt: row.started_at ?? null,
+    viewerCount: row.viewer_count ?? 0,
   };
 }
 
@@ -95,4 +102,13 @@ export async function fetchFavoriteGameIds(userId: string): Promise<string[]> {
   const { data, error } = await getSupabase().from('favorite_games').select('game_id').eq('user_id', userId);
   if (error) throw error;
   return (data ?? []).map((r) => r.game_id);
+}
+
+/**
+ * Ends the caller's pending or live stream (`end_my_stream()`, the dashboard's End stream). Clients
+ * can't write `status`; the function does. Resolves even if the stream had already ended.
+ */
+export async function endMyStream(): Promise<void> {
+  const { error } = await getSupabase().rpc('end_my_stream');
+  if (error) throw error;
 }

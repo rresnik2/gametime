@@ -62,6 +62,9 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] **P3-APP-02 stream key and OBS guide (#40)**, Sudip, stacked on #39's PR: server and key from
   `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
   the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
+- [ ] **P3-APP-03 live dashboard (#41)**, Sudip, stacked on #40's PR: waiting → LIVE (duration, viewers)
+  → ended over Realtime, End/Cancel stream through the new `end_my_stream()` (migration `20261210000100`),
+  pulsing Go Live tab. **Left:** chat on the dashboard (needs #43); a live run with OBS (needs D1)
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.
