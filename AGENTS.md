@@ -5,6 +5,7 @@ one Expo codebase). Read these first:
 
 - `GameTime — Product Plan.pdf`: the product plan (vision, MVP scope, roadmap)
 - [PHASE_2_PLAN.md](PHASE_2_PLAN.md): the current phase (Nov 30 – Dec 18, 2026): order of work, **status** and risks
+- [PHASE_3_PLAN.md](PHASE_3_PLAN.md): the next phase, Go live and chat (drafted Dec 10, 2026; dates in its heading): order of work, **status** and risks
 - [PHASE_1_PLAN.md](PHASE_1_PLAN.md): Phase 1, still open until its gate; its **status** section lists what's left
 - [docs/backlog.md](docs/backlog.md): Phases 2–4 tickets by phase and workstream, plus the v2 stretch list
 - [docs/decisions/](docs/decisions/): decisions already made, and why
