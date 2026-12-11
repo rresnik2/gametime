@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 8, 2026)
 
 Update this list in the same PR as the work.
 
@@ -156,13 +156,6 @@ Update this list in the same PR as the work.
   `streams.viewer_count` and the new `peak_viewer_count` ([decision 027](docs/decisions/027-viewer-counts-from-heartbeats.md),
   replacing 003: the server can't read Presence). Migration `20261208000400` pushed to the hosted
   project Dec 8, 2026 (it enables `pg_cron` there)
-- [ ] **P4-VID-01 Fallback looping stream (#79)**, a Phase 4 ticket started early (Dec 9, 2026):
-  `scripts/fallback-loop/run.mjs` loops a recording to a house account's IVS ingest with ffmpeg at
-  the OBS caps, only inside `FALLBACK_HOURS`, and checks `get_live_feed` every minute: off at 2+ real
-  live streams (the house account's and "replay loop" titles don't count). The "replay loop" title is
-  on the house account's `streams` row (the script creates it or a person taps Go Live). Node tests in
-  `npm run test:scripts`. **Left:** the recording (#81), a house account, and a live test once IVS
-  works (D1: AWS account verification) and #71's secrets and webhook are set
 - [ ] **P2-VID-02 Feed playback lifecycle (#25)**: one player plays, neighbours preload, the rest
   are released, and playback pauses when hidden (all built in #154). Dec 8, 2026: a dev-only
   timer logs `[feed] first frame N ms` after each swipe (`src/features/feed/first-frame-timer.ts`);
