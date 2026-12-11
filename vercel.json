@@ -4,5 +4,11 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build:web",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/stream/:id",
+      "destination": "/stream/[id]"
+    }
+  ]
 }

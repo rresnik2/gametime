@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { GameChip } from '@/components/ui/game-chip';
 import { StreamPlayer } from '@/features/player/stream-player';
 import type { PlayerPhase } from '@/features/player/player-state';
+import { shareStream } from '@/features/share/share-stream';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
 
 import { isLandscape, type FeedItem } from './feed-list';
@@ -117,6 +118,7 @@ export function StreamCard({
             <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
             <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
           </Pressable>
+          <ShareButton item={item} />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
@@ -138,6 +140,36 @@ export function StreamCard({
         />
       ) : null}
     </View>
+  );
+}
+
+export const COPIED_LABEL_MS = 2000;
+
+/** Share (P3-APP-12): the share sheet, or on web without one, copies the link and says so. */
+function ShareButton({ item }: { item: FeedItem }) {
+  const [note, setNote] = useState<'copied' | 'failed' | null>(null);
+  useEffect(() => {
+    if (!note) return;
+    const timer = setTimeout(() => setNote(null), COPIED_LABEL_MS);
+    return () => clearTimeout(timer);
+  }, [note]);
+
+  async function share() {
+    const outcome = await shareStream(item);
+    if (outcome === 'copied' || outcome === 'failed') setNote(outcome);
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Share ${item.streamer_username}'s stream`}
+      onPress={share}
+      style={styles.railButton}>
+      <Ionicons name="share-outline" size={28} color={colors.text} />
+      <AppText variant="caption" accessibilityLiveRegion="polite">
+        {note === 'copied' ? 'Link copied' : note === 'failed' ? "Couldn't share" : 'Share'}
+      </AppText>
+    </Pressable>
   );
 }
 

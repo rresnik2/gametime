@@ -54,6 +54,7 @@ export default function RootLayout() {
           <Stack.Screen name="onboarding" />
           <Stack.Screen name="auth" />
           <Stack.Screen name="u/[username]" />
+          <Stack.Screen name="stream/[id]" />
         </Stack>
       </ThemeProvider>
     </AuthProvider>

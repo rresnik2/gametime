@@ -56,6 +56,9 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+- [ ] **Share a stream (#50), built Dec 10, 2026 although decision 032 cut it to v2:** share button on
+  the feed's action rail and `/stream/<id>` links (live → the Live tab, ended → the profile). Reece
+  decides whether it comes back into Phase 3 (a new decision) or waits for v2; until then it doesn't merge
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.
