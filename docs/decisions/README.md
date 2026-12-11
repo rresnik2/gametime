@@ -32,6 +32,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [026](026-email-confirmation-on.md) | Email confirmation is back on | Decided |
 | [027](027-viewer-counts-from-heartbeats.md) | Viewer counts from heartbeats, not Realtime Presence | Decided |
 | [031](031-biosphere-host-panel.md) | The Biosphere Realm hosts from a panel in its own window, with supabase-js vendored | Proposed |
+| [032](032-phase-3-dates-and-scope.md) | Phase 3: straight through the holidays, search and share cut, SMTP and contact channel added | Decided |
 
 ## Adding a record
 

@@ -1,0 +1,120 @@
+# GameTime — Phase 3 Plan: Go live and chat (Weeks 6–8)
+
+**Dates:** Mon Dec 21, 2026 – Fri Jan 8, 2027, straight through the holidays
+([decision 032](docs/decisions/032-phase-3-dates-and-scope.md)). **Goal** (from
+[docs/backlog.md](docs/backlog.md)): a 16+ user streams from OBS, viewers find the stream in the
+feed or through Discover, chat, react, follow, report and block, and the streamer controls chat
+filters. (Sharing a stream is cut to v2 by decision 032.)
+
+The tickets, with acceptance criteria, are in [docs/backlog.md](docs/backlog.md) → Phase 3 and the
+GitHub milestone "Phase 3: Go live and chat" (47 open after decision 032: 45 from before, plus two
+new ones; it includes the 7 tickets moved in from Phase 2 by [decision
+016](docs/decisions/016-phase-2-scope-cut.md)). **The issues are the source of truth for owner and
+progress**; this file holds the order, the status summary and the risks. Phase 2's open items stay
+in [PHASE_2_PLAN.md](PHASE_2_PLAN.md) until it ends on Dec 18, 2026; whatever is still open then
+moves here.
+
+Critical path: **D1 (IVS channel) → P3-VID-01 deployed → P3-VID-02 wired to EventBridge →
+P3-APP-01/02/03 → P3-VID-04 end-to-end OBS test.** The app half doesn't wait on AWS: Go Live
+setup, the key screen and the dashboard can be built on the local stack (a stubbed
+`create-live-stream` answer, and `apply_stream_event` called with the service role). Only the
+end-to-end test (#62), playtest #2 (#67) and the Biosphere readability check (#131) need a real
+IVS channel.
+
+---
+
+## Status (updated Dec 10, 2026)
+
+Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
+Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
+
+**Decided**
+- [x] **Dates, scope and the AWS cut-off** (Dec 10, 2026, [decision 032](docs/decisions/032-phase-3-dates-and-scope.md)):
+  straight through Dec 21, 2026 – Jan 8, 2027; #48 search results and #50 share cut to v2; two new
+  tickets for Reece, custom SMTP (#186) and a contact channel (#185); if `gametime-streaming` isn't
+  verified by Fri Dec 18, 2026, escalate to AWS Support and decide between waiting and Mux
+
+**Done before the phase started** (Phase 3 tickets started early; details in PHASE_2_PLAN.md)
+- [x] **P3-DATA-08 (#128)** Biosphere session channel and Realtime policies, merged and pushed Dec 8, 2026
+- [x] **P3-GAME-02 (#64)** Ringward sound, moved into Phase 2 (decision 021), merged Dec 7, 2026
+- [x] **P3-GAME-04 (#66)** Ringward production deploy and `play_url`, closed Dec 8, 2026
+- [x] **P3-VID-01 (#59) and P3-VID-02 (#60): code merged Dec 8, 2026** (#163, #164), migrations
+  pushed. Both reopened: **not deployed or run against IVS** (needs the IVS channel, #71's secrets
+  and the EventBridge destination)
+- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art (waits on #63)
+
+**In review: Sudip's PRs** (opened or updated Dec 10, 2026; each needs Reece's review. Stacked PRs
+merge bottom first; check each one's base is `main` before merging, see AGENTS.md)
+- [ ] #173 Edge Functions in CI and the deploy runbook (#70)
+- [ ] #174 stream caps and housekeeping (#61, #53; decision 028) → #184 stop unclaimed broadcasts (stacked)
+- [ ] #175 `get_stream_summary` (#57)
+- [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet
+- [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take
+- [ ] #139 Biosphere deploy (#130; Reece creates its Vercel project) → #181 Biosphere host sign-in
+  and omens (#132; decision 031, stacked)
+- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+  draft). #143 and #145 need one local end-to-end run before merging
+- [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+
+Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
+notes conflict. Decision numbers 020 and 028–031 are taken by them.
+
+**Not started:** all of Reece's Phase 3 tickets.
+
+**Not built, and not in any ticket yet**
+- "Forgot password?" on log-in (carried from PHASE_2_PLAN.md)
+
+---
+
+## Order of work
+
+Points: S = 1, M = 2, L = 4 (decision 015). After decision 032, Reece holds 50 points (48 kept
+plus the two new S tickets) and Sudip 31, much of Sudip's already in review.
+
+### Reece (app, design, QA)
+
+| Week | Tickets |
+|---|---|
+| 6 (Dec 21–25) | **Review Sudip's queue first**, in this order: #173, #174 → #184, #175, #180, #176 → #179, #143 → #145, #139 → #181, #182, #137. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until then every hosted deploy and secret is Reece's), the Biosphere Vercel project (#139). **Tickets:** #186 P3-OPS-05 custom SMTP · #185 P3-APP-17 contact channel · #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety (decision 016: first, the screens below need it) · #54 P3-DATA-02 chat filters · **#43 P3-APP-05 chat** (on seed streams) · **#39 P3-APP-01 Go Live setup** |
+| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-11 report and block · #51 P3-APP-13 filter settings · #56 P3-DATA-04 moderation runbook · #52 P3-APP-14 signed-out prompts · #45 P3-APP-07 follow (partly built in #154/#156: check what's left) |
+| 8 (Jan 4–8) | #55 P3-DATA-03 Discover RPCs (game tiles and live counts; no search results) · #46 P3-APP-08 Discover · #47 P3-APP-09 game page · #106 P3-APP-15 Raid sheet · #127 P3-APP-16 Omen sheet · #93 P2-APP-10 landscape join · #72 P3-OPS-03 web smoke test · #69 P3-DES-02 usability test · #73 P3-OPS-04 preview builds (only with Reece's go-ahead: EAS credits) · then #17 web/tablet layout, #15 + #20 edit profile and avatars, #32 hi-fi for the Phase 2 screens |
+
+Weeks 6–8 hold 12, 13 and 25 points. Phase 2's pace was about that, but week 8 is too full: **if
+week 7 ends with #41 not merged, the next cuts are** #32, then #17, then #15 + #20, then #93 (a
+new scope decision). The safety tickets (#54, #49, #56) and #186 stay ahead of the usability test.
+
+### Sudip (game and streaming backend)
+
+| Week | Tickets |
+|---|---|
+| 6 (Dec 21–25) | Answer reviews on the queue above · **finish D1** as soon as AWS verifies `gametime-streaming`: IVS channel, OBS ingest, start/end events, latency, Android · with Reece, run #180's runbook (#71) and deploy the functions (#70) · close Phase 2's #28 (60 fps on the OBS machine) and #30 (readability through OBS) |
+| 7 (Dec 28–Jan 1) | **#62 P3-VID-04 end-to-end OBS test** (needs #41) · #68 OBS screenshots · #63 P3-GAME-01 final art and title screen · #65 P3-GAME-03 tuning from playtest #1 · #105 online duo (#146) |
+| 8 (Jan 4–8) | **#67 P3-GAME-05 playtest #2** through the real Go Live path · #131 P3-GAME-07 Biosphere readability · #58 cover art in the games list |
+
+### Handoffs between the two halves
+- Go Live (#39–#41, Reece) calls `create-live-stream` and watches `streams.status`, which the
+  webhook sets (Sudip). Until #184 merges, the guide must say to tap Go Live before starting OBS.
+- #42 summary (Reece) reads `get_stream_summary` from #175 (Sudip).
+- #106 Raid and #127 Omen sheets (Reece) call #176 and #179 (Sudip) and read the host's channel state.
+- #62 and #67 need Reece's dashboard (#41) and a real IVS channel.
+- Every PR needs the other person's approval (1 required review), so review within a day.
+
+---
+
+## Risks
+- **AWS account verification.** `gametime-streaming` was still pending on Dec 9, 2026, so there is
+  no IVS channel, no deployed `create-live-stream` and no webhook. Everything end-to-end (#62, #67,
+  #131, Phase 2's #30) waits on it; the app half doesn't. Cut-off Fri Dec 18, 2026 (decision 032).
+- **Reece's load.** 50 points over three holiday weeks, plus a 15-PR review queue and every hosted
+  deploy and secret while Sudip isn't in the Supabase org. Watch week 7; the next cuts are listed above.
+- **Review queue and notes conflicts.** Sudip's PRs are stacked and all edit the same notes files;
+  each merge costs a small conflict fix on the next.
+- **Holidays.** Christmas (Fri Dec 25) and New Year's Day (Fri Jan 1) fall in weeks 6 and 7, and
+  reviews may take longer than a day.
+- **Sign-ups.** Production email only reaches Supabase org members until #186's SMTP provider is
+  set up (decision 026), which blocks outside testers in #67 and #69.
+- **Safety before strangers.** Chat goes in front of people for the first time: chat filters
+  (#54), report and block (#49), the moderation runbook (#56) and a contact channel (#185) land
+  before the usability test.
+- **EAS credits.** #73 preview builds only with a person's go-ahead; batch native changes.
