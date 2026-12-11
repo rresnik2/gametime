@@ -59,12 +59,12 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
   | Event | Direction | Payload |
   |---|---|---|
-  | `omen` | in, from `biosphere-omen` | `{ kind, kingdom, by }`, `by` the viewer's username from `profiles` |
+  | `omen` | in, from `biosphere-omen` | `{ request_id, viewer_id, kind, kingdom, by }`, `by` the viewer's username from `profiles` (the ids are optional; the viewer is keyed by `viewer_id`, else `by`) |
   | `state` | out, when it changes and every 15 s | `{ kingdoms: [{ name, people }], omens: [kind], omens_enabled, chaos_enabled, paused }` |
-  | `omen_result` | out, for each well-formed omen | `{ by, kind, kingdom, result: 'queued' \| 'refused', reason? }` |
+  | `omen_result` | out, for each well-formed omen | `{ request_id?, viewer_id?, by, kind, kingdom, result: 'queued' \| 'refused', reason? }` |
 
   Each omen goes through the session adapter (`games/the-biosphere-realm/src/session.js`) as the
-  viewer `viewer:<by>`: kingdom and kind from its lists (lightning only with chaos), the engine's
+  viewer `viewer:<viewer_id>` (or `viewer:<by>`): kingdom and kind from its lists (lightning only with chaos), the engine's
   per-viewer cooldown and audience budget, a paused world refuses. A `by` that isn't a valid
   username (`^[a-z0-9_]{3,20}$`) drops the message, so the Chronicle shows only names as the function
   sent them. The panel's switches write `omens_enabled` / `chaos_enabled`; on the first connect to a

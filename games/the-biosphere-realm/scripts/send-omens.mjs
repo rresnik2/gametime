@@ -2,7 +2,7 @@
 /**
  * Sends viewer omens to a Biosphere host as the service role, standing in for the `biosphere-omen`
  * Edge Function (P3-DATA-09) so the host (P3-GAME-08) can be tested without the app. Same payload
- * as the function: { kind, kingdom, by } on `biosphere:<stream_id>`, event `omen`.
+ * as the function (#179): { request_id, viewer_id, kind, kingdom, by } on `biosphere:<stream_id>`, event `omen`.
  * LOCAL SUPABASE ONLY: it refuses any other URL, because the service role key bypasses RLS.
  *
  *   npm run omens:dev -- --stream <stream_id> --kingdom "Horde of Thrakthul" [--kingdom …]
@@ -14,6 +14,7 @@
  * markup, a missing kingdom). Needs SUPABASE_SERVICE_ROLE_KEY (from `npx supabase status -o env`, as
  * SERVICE_ROLE_KEY) and optionally SUPABASE_URL (default http://127.0.0.1:54321). Plain Node 24.
  */
+import { randomUUID } from 'node:crypto';
 import { parseArgs } from 'node:util';
 
 const NAMES = ['wren', 'ash_7', 'moss', 'kit_lark', 'quill', 'sage_oak', 'nell', 'tam_tam'];
@@ -73,7 +74,12 @@ async function main() {
   }
 
   for (let i = 0; i < count; i++) {
-    const payload = { kind: values.kind ?? pick(KINDS, i), kingdom: pick(kingdoms, i), by: pick(NAMES, i % viewers) };
+    const v = i % viewers;
+    const payload = {
+      request_id: randomUUID(),
+      viewer_id: `00000000-0000-4000-8000-${String(v).padStart(12, '0')}`,
+      kind: values.kind ?? pick(KINDS, i), kingdom: pick(kingdoms, i), by: pick(NAMES, v),
+    };
     await broadcast(payload);
     console.log(`omen ${i + 1}/${count}: ${payload.by} → ${payload.kind} to the ${payload.kingdom}`);
     if (values.spoof && i === 0) {

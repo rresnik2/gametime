@@ -5,12 +5,13 @@
    joins the private channel biosphere:<stream_id> (migration 20261208000300).
 
    Messages on that channel (payloads in snake_case, like the database):
-   - in  omen         {kind, kingdom, by}   from the biosphere-omen Edge Function (P3-DATA-09) with the
-                                            service role; `by` is the viewer's username from profiles.
+   - in  omen         {request_id, viewer_id, kind, kingdom, by}   from the biosphere-omen Edge Function
+                                            (P3-DATA-09, #179) with the service role; `by` is the viewer's
+                                            username from profiles. request_id and viewer_id are optional.
    - out state        {kingdoms:[{name,people}], omens:[kind], omens_enabled, chaos_enabled, paused}
                                             what the app's Omen sheet shows; sent when it changes and
                                             every STATE_KEEPALIVE_MS for viewers who join late.
-   - out omen_result  {by, kind, kingdom, result:'queued'|'refused', reason?}
+   - out omen_result  {request_id?, viewer_id?, by, kind, kingdom, result:'queued'|'refused', reason?}
 
    Every omen goes through the session adapter (src/session.js) like any viewer action: the kingdom and
    the kind must be on its lists, chaos needs the host's say-so, and the engine's cooldown and audience
@@ -27,7 +28,7 @@ const HOST=(()=>{
   const SESSION_ENDED='Your sign-in ended (signed out elsewhere or expired). Sign in again to keep hosting.';
   const GAME_SLUG='the-biosphere-realm';
   /* the engine member id of a viewer who sent omens over the channel */
-  const viewerId=by=>`viewer:${by}`;
+  const viewerId=o=>`viewer:${o.viewer_id||o.by}`;
 
   /* backoff between reconnect attempts: 1 s, 2 s, 4 s … capped at 30 s */
   const retryDelayMs=attempt=>Math.min(30000,1000*2**Math.max(0,attempt-1));
@@ -40,7 +41,12 @@ const HOST=(()=>{
     if(typeof kind!=='string'||!kind||kind.length>KEY_MAX)return null;
     if(typeof kingdom!=='string'||!kingdom||kingdom.length>KINGDOM_MAX)return null;
     if(typeof by!=='string'||!USERNAME.test(by))return null;
-    return {kind,kingdom,by};
+    const o={kind,kingdom,by};
+    /* the function also sends request_id and viewer_id (#179): kept to answer and to key the viewer */
+    const id=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(v);
+    if(p.request_id!=null){if(!id(p.request_id))return null;o.request_id=p.request_id}
+    if(p.viewer_id!=null){if(!id(p.viewer_id))return null;o.viewer_id=p.viewer_id}
+    return o;
   }
 
   /* ---------- the game side: omens in, state out, the host's switches ----------
@@ -98,7 +104,7 @@ const HOST=(()=>{
     function receive(payload){
       const o=parseOmen(payload);
       if(!o)return {result:'dropped'};
-      const id=viewerId(o.by);
+      const id=viewerId(o);
       if(!session.member(id)){
         const j=session.join({id,role:'viewer',name:o.by});
         if(!j.ok)return reply(o,{ok:false,reasons:j.reasons||['cannot join']});
@@ -107,7 +113,8 @@ const HOST=(()=>{
       return reply(o,session.submit(id,'omen',{kind:o.kind,kingdom:o.kingdom}));
     }
     function reply(o,r){
-      const out={by:o.by,kind:o.kind,kingdom:o.kingdom,result:r.ok?'queued':'refused'};
+      const out={...(o.request_id?{request_id:o.request_id}:{}),...(o.viewer_id?{viewer_id:o.viewer_id}:{}),
+        by:o.by,kind:o.kind,kingdom:o.kingdom,result:r.ok?'queued':'refused'};
       if(!r.ok)out.reason=(r.reasons&&r.reasons[0])||'refused';
       send('omen_result',out);
       return out;

@@ -50,6 +50,19 @@ test('omen payloads: only {kind, kingdom, by} with a real GameTime username get 
   assert.equal(HOST.parseOmen(null), null);
   assert.equal(HOST.parseOmen([ok]), null);
   assert.equal(HOST.parseOmen('{"kind":"harvest"}'), null);
+  const full = { ...ok, request_id: 'req-1', viewer_id: '00000000-0000-4000-8000-000000000001' };
+  assert.deepEqual(plain(HOST.parseOmen(full)), full, 'the function’s request_id and viewer_id are kept');
+  assert.equal(HOST.parseOmen({ ...ok, request_id: '<x>' }), null);
+  assert.equal(HOST.parseOmen({ ...ok, viewer_id: 'v'.repeat(65) }), null);
+});
+
+test('with the function’s viewer_id the viewer is keyed by it, and the answer carries request_id', () => {
+  const { S, game, sent } = hostedGame();
+  const K = kingdoms()[0];
+  game.receive({ request_id: 'req-9', viewer_id: 'abc-123', kind: 'rain', kingdom: K, by: 'kit_lark' });
+  assert.equal(S.member('viewer:abc-123').name, 'kit_lark');
+  assert.deepEqual(sent.at(-1).payload, { request_id: 'req-9', viewer_id: 'abc-123', by: 'kit_lark', kind: 'rain', kingdom: K, result: 'queued' });
+  S.tick();
 });
 
 test('an omen goes through the adapter, waits for the tick, and the Chronicle names the viewer as sent', () => {

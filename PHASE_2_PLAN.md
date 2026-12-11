@@ -155,7 +155,7 @@ Update this list in the same PR as the work.
   `AGENTS.md`, and a follow-up migration sets the row's `games.play_url` (left null by `20261208000200`)
 - [ ] **P3-GAME-08 Biosphere host sign-in and viewer omens (#132)**, in review (Dec 9, 2026, stacked on
   #139): H opens a host panel in its own window (out of the OBS capture, [decision 031](docs/decisions/031-biosphere-host-panel.md));
-  sign-in, stream, `game_sessions` row, `biosphere:<stream_id>`; omens `{ kind, kingdom, by }` go
+  sign-in, stream, `game_sessions` row, `biosphere:<stream_id>`; omens `{ request_id, viewer_id, kind, kingdom, by }` (#179's payload) go
   through the session adapter; `state` goes out when it changes; the switches save to
   `omens_enabled` / `chaos_enabled`; `npm run omens:dev` sends omens to local Supabase. **Left:** a
   run against local Supabase (needs Docker) and, once deployed, `SUPABASE_URL` /

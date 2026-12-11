@@ -69,7 +69,7 @@ pop-ups for the game's site. In it the streamer signs in with their GameTime acc
 their live (or pending) stream of The Biosphere Realm, creates or reuses its `game_sessions` row and
 joins the private channel `biosphere:<stream_id>`. Then:
 
-- Viewers' omens arrive from the `biosphere-omen` Edge Function as `{ kind, kingdom, by }` and go
+- Viewers' omens arrive from the `biosphere-omen` Edge Function as `{ request_id, viewer_id, kind, kingdom, by }` and go
   through the session adapter like any viewer action (kingdom and omen from its lists, lightning only
   with chaos, the engine's cooldown and audience budget). The Chronicle names the viewer exactly as
   `by` was sent; a `by` that isn't a valid GameTime username is dropped.

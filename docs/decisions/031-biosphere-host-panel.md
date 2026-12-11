@@ -23,7 +23,7 @@ streams landscape and full screen, so a panel anywhere on the page would be capt
 - **The public settings come from the build:** `build-web.mjs` writes `src/host-config.js` from
   `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` and refuses a secret or service-role key. The repo
   copy is empty, so host features stay off until a build has them.
-- **Messages on `biosphere:<stream_id>`:** in `omen` `{ kind, kingdom, by }` (from `biosphere-omen`,
+- **Messages on `biosphere:<stream_id>`:** in `omen` `{ request_id, viewer_id, kind, kingdom, by }` (from `biosphere-omen`,
   P3-DATA-09); out `state` (kingdoms, allowed omens, `omens_enabled`, `chaos_enabled`, `paused`, sent
   when it changes and every 15 s) and `omen_result`. Each omen goes through the session adapter
   (`src/session.js`) as a viewer action; a `by` that isn't a valid username is dropped.
