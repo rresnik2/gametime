@@ -148,11 +148,23 @@ export function createSupabaseBackend(url: string, key: string): HostBackend {
         .from('game_sessions')
         .upsert({ stream_id: streamId, host_id: userId }, { onConflict: 'stream_id', ignoreDuplicates: true });
       if (error) throw new Error(error.message);
+      const row = await client.from('game_sessions').select('raids_enabled').eq('stream_id', streamId).single();
+      if (row.error) throw new Error(row.error.message);
+      return { raidsEnabled: row.data.raids_enabled !== false };
     },
 
-    joinChannel(streamId, onStatus): ChannelHandle {
+    async setRaidsEnabled(streamId, enabled) {
+      const { error } = await client.from('game_sessions').update({ raids_enabled: enabled }).eq('stream_id', streamId);
+      if (error) throw new Error(error.message);
+    },
+
+    joinChannel(streamId, onStatus, onMessage): ChannelHandle {
       const channel = client.channel(`ringward:${streamId}`, { config: { private: true } });
       let left = false;
+      // Viewer launches from the `ringward-launch` Edge Function (P3-DATA-07).
+      channel.on('broadcast', { event: 'launch' }, (msg) => {
+        if (!left) onMessage('launch', msg.payload);
+      });
       void (async () => {
         // Private channels check the user's JWT against the Realtime policies.
         const { data } = await client.auth.getSession();
@@ -176,6 +188,10 @@ export function createSupabaseBackend(url: string, key: string): HostBackend {
         leave() {
           left = true;
           void client.removeChannel(channel);
+        },
+        send(event, payload) {
+          if (left) return;
+          void channel.send({ type: 'broadcast', event, payload });
         },
       };
     },

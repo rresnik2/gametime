@@ -70,8 +70,23 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   session first, and Supabase's `SIGNED_OUT` event (revoked, expired, or signed out in another
   tab) sends the panel back to sign-in instead of retrying against RLS forever. While connected it
   re-checks every 30 s for the live stream (else the newest pending one) and moves to it if the
-  stream ended or a newer one went live. Nothing reaches the rules yet: launches arrive in
-  P2-GAME-07.
+  stream ended or a newer one went live.
+- **As built (P2-GAME-07, Dec 2, 2026):** `games/ringward/src/host/raids.ts`. Messages on
+  `ringward:<stream_id>` (snake_case payloads):
+  | Event | From | Payload |
+  |---|---|---|
+  | `launch` | Edge Function (service role) | `request_id`, `viewer_id`, `username`, `slot` (0–11) |
+  | `launch_result` | host | `request_id`, `viewer_id`, `result` (`queued`, `cooldown`, `full`, `not-playing`, `bad-slot`, `raids-off`), `place` when queued (1 spawns next), `retry_in` seconds on cooldown |
+  | `round` | host | `{state: 'started', round, ends_in}` or `{state: 'ended', round, outcome (won, lost, viewers-won, restarted), score, core_breaker, top_raiders: [{username, launched, cracks}]}` |
+  | `raids` | host | `enabled`, when the host panel's switch changes |
+
+  The host drops malformed launches, strips control and direction characters from usernames and
+  keeps at most 32 characters (the screen shows 12). The cooldown is keyed by `viewer_id`, so a
+  rename mid-round doesn't reset it; per-viewer state in the rules is in `Map`s, so names such as
+  `__proto__` are ordinary keys (Dec 9, 2026 review fix). After every join or rejoin the host
+  resends `raids` and, mid-round, `round` `started`, because messages sent while disconnected are
+  dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  Supabase until P3-DATA-07 exists.
 
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.

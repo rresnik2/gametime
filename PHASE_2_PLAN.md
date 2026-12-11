@@ -154,6 +154,13 @@ Update this list in the same PR as the work.
   back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
   `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
   backend; **left:** one end-to-end run against local or hosted Supabase before merge
+- [ ] **P2-GAME-07 Ringward viewer raids (#104)**, in review (#145, on top of #143): launches on
+  `ringward:<stream_id>` go through `launch()`; the host broadcasts results, round start/end, final
+  bonk and top raiders; raids switch on the host panel saved to `game_sessions.raids_enabled`;
+  `npm run raid:dev` sends fake launches against local Supabase. Dec 9, 2026: Reece's Dec 3 review
+  fixed (a viewer named `__proto__` could skip the cooldown and fill the queue: per-viewer state is
+  now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
+  Unit tested; **left:** one local end-to-end run before merge
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
   check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before

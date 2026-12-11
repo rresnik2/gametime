@@ -141,6 +141,9 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 
 ## Tooling pitfalls (each of these has cost time)
 
+- **Never key a plain object by a username or other user input.** `obj['__proto__']` is
+  `Object.prototype`, so a Ringward viewer named `__proto__` skipped the raid cooldown and filled
+  the queue (#145 review, Dec 3, 2026). Use a `Map` (or `Object.create(null)`) for per-user state
 - **`npm install` on Windows can drop Linux-only optional packages from a lockfile** (Ringward's
   `@emnapi/*` and rolldown/lightningcss Linux bindings, npm 11, Dec 2, 2026). CI's `npm ci` then
   fails with "Missing: … from lock file". Add packages on macOS or Linux, or merge only the new

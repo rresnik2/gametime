@@ -82,6 +82,22 @@ never need it, and work the same signed out or offline.
 If the sign-in ends without you pressing Sign out (signed out elsewhere, or the session expired),
 the panel says so and shows the sign-in form again; the round isn't touched.
 
+Once connected, viewer launches from the app arrive on that channel (P2-GAME-07). Each one goes
+through the rules' `launch()` (round on, valid slot, 4 s cooldown per viewer id, queue of 8) and
+the host broadcasts the result, round starts and ends, and the final bonk and top raiders. After
+every join or rejoin it resends the raids switch and the running round, since anything sent while
+disconnected is dropped. The panel's **Viewer raids** switch turns raids off and on at once and
+saves to `game_sessions.raids_enabled` (one save at a time, always the latest value; a failed save
+puts the switch back to what the database has); it also shows the last launch's result. Message formats: `src/host/raids.ts` and
+[hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md).
+
+To test raids without the app, send launches as the service role against **local** Supabase (the
+script refuses any other URL):
+
+```bash
+SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY from npx supabase status -o env>   npm run raid:dev -- --stream <stream_id> --count 10 --every 700 --viewers 4
+```
+
 The panel sits at the right edge, outside the 9:16 column, so a portrait OBS crop leaves it out;
 if the window is too narrow it says so, and **H** hides it. The sign-in lasts for this tab only
 (`sessionStorage`), so a reload keeps it but closing the tab signs out.
@@ -128,7 +144,9 @@ are no audio files, samples or third-party recordings, so there is nothing to li
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
 | `src/host/host.ts` | Host connection state machine (sign-in, find the stream, `game_sessions`, channel, reconnect), behind a `HostBackend` interface so it's unit tested |
 | `src/host/supabase.ts` | The real `HostBackend` on `@supabase/supabase-js`, loaded only when the settings exist |
-| `src/host/panel.ts` | The host panel (H) |
+| `src/host/raids.ts` | Viewer raids: validates `launch` messages, runs them through `launch()`, broadcasts results and round events; unit tested |
+| `src/host/panel.ts` | The host panel (H), with the raids switch |
+| `scripts/send-launches.mjs` | `npm run raid:dev`: fake viewer launches as the service role, local Supabase only |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 | `src/sound-mix.ts` | Sound without Web Audio, so it's unit tested: which cues a frame plays (from `game.events`, new shards and phase changes), mixing levels and headroom, volume steps, the music pattern |
 | `src/sound.ts` | Web Audio: the synthesised voices for each cue, the music scheduler, mute and volume, the limiter chain |
