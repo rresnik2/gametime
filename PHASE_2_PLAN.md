@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 8, 2026)
 
 Update this list in the same PR as the work.
 
@@ -171,12 +171,6 @@ Update this list in the same PR as the work.
   #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
-- [ ] **P3-DES-01 In-app OBS guide content (#68)**, Dec 9, 2026: `docs/obs-setup.md` has the error
-  copy (wrong key or server, waiting for OBS, disconnected, time limit) with the stream status that
-  triggers each, the "tap Go Live before Start Streaming in OBS" rule (PR #164's known gap) in the
-  steps, guide copy and troubleshooting, and an exact screenshot spec (OBS 33 on Windows, window
-  sizes, fields to highlight, placeholder key, 1200 px PNGs in `assets/obs-guide/`). **Left:** Sudip
-  takes the 10 screenshots in OBS; `{max duration}` comes from P3-VID-03 (#61)
 
 **Not built, and not in any ticket yet**
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
