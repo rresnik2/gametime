@@ -56,6 +56,9 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+- [ ] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece is away:
+  title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
+  resumes the one already pending or live. The key and OBS guide (#40) and dashboard (#41) come next
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.

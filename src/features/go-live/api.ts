@@ -1,0 +1,95 @@
+import { getSupabase } from '@/lib/supabase';
+
+export const TITLE_MAX = 140;
+
+export type StreamOrientation = 'landscape' | 'portrait';
+
+/** A streamer's current stream: the one `streams_one_active_per_user` allows (pending or live). */
+export type ActiveStream = {
+  id: string;
+  title: string;
+  status: 'pending' | 'live';
+  orientation: StreamOrientation;
+  gameId: string;
+  gameName: string;
+  gameColor: string;
+};
+
+const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, games(name, color)';
+
+type ActiveRow = {
+  id: string;
+  title: string;
+  status: string;
+  orientation: StreamOrientation;
+  game_id: string;
+  games: { name: string; color: string } | null;
+};
+
+function toActive(row: ActiveRow): ActiveStream {
+  return {
+    id: row.id,
+    title: row.title,
+    status: row.status === 'live' ? 'live' : 'pending',
+    orientation: row.orientation,
+    gameId: row.game_id,
+    gameName: row.games?.name ?? '',
+    gameColor: row.games?.color ?? '#7C5CFF',
+  };
+}
+
+/** The user's pending or live stream, if they have one (P3-APP-01: resume it instead of a new one). */
+export async function fetchActiveStream(userId: string): Promise<ActiveStream | null> {
+  const { data, error } = await getSupabase()
+    .from('streams')
+    .select(ACTIVE_COLUMNS)
+    .eq('user_id', userId)
+    .in('status', ['pending', 'live'])
+    .maybeSingle();
+  if (error) throw error;
+  return data ? toActive(data as ActiveRow) : null;
+}
+
+/** The title as it will be saved: trimmed, and an error message if it can't be. */
+export function titleError(title: string): string | null {
+  const trimmed = title.trim();
+  if (!trimmed) return 'Give your stream a title.';
+  if (trimmed.length > TITLE_MAX) return `Keep it to ${TITLE_MAX} characters.`;
+  return null;
+}
+
+/**
+ * Creates the stream as `pending` (it goes live when OBS connects, P3-VID-02). If the user already
+ * has a pending or live stream, the unique index refuses the insert (23505), and that stream is
+ * returned instead with `resumed: true`.
+ */
+export async function createStream(input: {
+  userId: string;
+  title: string;
+  gameId: string;
+  orientation: StreamOrientation;
+}): Promise<{ stream: ActiveStream; resumed: boolean }> {
+  const { data, error } = await getSupabase()
+    .from('streams')
+    .insert({
+      user_id: input.userId,
+      title: input.title.trim(),
+      game_id: input.gameId,
+      orientation: input.orientation,
+    })
+    .select(ACTIVE_COLUMNS)
+    .single();
+  if (error?.code === '23505') {
+    const existing = await fetchActiveStream(input.userId);
+    if (existing) return { stream: existing, resumed: true };
+  }
+  if (error) throw error;
+  return { stream: toActive(data as ActiveRow), resumed: false };
+}
+
+/** The account's favorite games, to list first in the game picker. */
+export async function fetchFavoriteGameIds(userId: string): Promise<string[]> {
+  const { data, error } = await getSupabase().from('favorite_games').select('game_id').eq('user_id', userId);
+  if (error) throw error;
+  return (data ?? []).map((r) => r.game_id);
+}
