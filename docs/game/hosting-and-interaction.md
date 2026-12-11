@@ -54,6 +54,21 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   is a `game_sessions` row like Ringward's (the game must have `is_original`, which P3-DATA-06
   sets), with two more host switches: `omens_enabled` (on by default) and `chaos_enabled` (off by
   default; lightning omens need it). The host sets them at insert and may change them later.
+
+  **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
+  H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
+  | Event | Direction | Payload |
+  |---|---|---|
+  | `omen` | in, from `biosphere-omen` | `{ request_id, viewer_id, kind, kingdom, by }`, `by` the viewer's username from `profiles` (the ids are optional; the viewer is keyed by `viewer_id`, else `by`) |
+  | `state` | out, when it changes and every 15 s | `{ kingdoms: [{ name, people }], omens: [kind], omens_enabled, chaos_enabled, paused }` |
+  | `omen_result` | out, for each well-formed omen | `{ request_id?, viewer_id?, by, kind, kingdom, result: 'queued' \| 'refused', reason? }` |
+
+  Each omen goes through the session adapter (`games/the-biosphere-realm/src/session.js`) as the
+  viewer `viewer:<viewer_id>` (or `viewer:<by>`): kingdom and kind from its lists (lightning only with chaos), the engine's
+  per-viewer cooldown and audience budget, a paused world refuses. A `by` that isn't a valid
+  username (`^[a-z0-9_]{3,20}$`) drops the message, so the Chronicle shows only names as the function
+  sent them. The panel's switches write `omens_enabled` / `chaos_enabled`; on the first connect to a
+  stream the saved values win.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces
