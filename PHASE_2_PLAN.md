@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 8, 2026)
+## Status (updated Dec 9, 2026)
 
 Update this list in the same PR as the work.
 
@@ -147,6 +147,13 @@ Update this list in the same PR as the work.
   Pushed to the hosted project Dec 8, 2026
 
 **In progress**
+- [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review (#143): host panel (H) signs in with the
+  GameTime account, finds the streamer's Ringward stream (live first, else the newest pending),
+  creates its `game_sessions` row and joins `ringward:<stream_id>`; reconnects with backoff without
+  touching the round. Dec 9, 2026: Reece's Dec 3 review fixed (a revoked or expired session goes
+  back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
+  `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
+  backend; **left:** one end-to-end run against local or hosted Supabase before merge
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
   check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before
@@ -168,8 +175,8 @@ Update this list in the same PR as the work.
   to Phase 3 with #93
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
   OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
-  #143 and #145 (changes requested, not yet
-  addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
+  #143 and #145 (review fixes pushed Dec 9, 2026, waiting for re-review; #143 merges main, with
+  its `isTyping` guard before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
 
 **Not built, and not in any ticket yet**

@@ -48,6 +48,7 @@ See [the repository deployment guide](../../README.md#deploying-ringward-to-verc
 | G | Show the 9:16 crop guides (what survives in GameTime's vertical feed) |
 | P | Autopilot on/off |
 | F | Frame-rate meter on/off |
+| H | Host panel on/off: GameTime sign-in and the stream channel (see "Hosting a stream") |
 | M | Sound on/off (a note shows at the bottom for a moment) |
 | - / = (or [ / ]) | Volume down / up in 10% steps (default 80%) |
 
@@ -63,6 +64,32 @@ URL options (combine with `&`):
 | `?sound` | Start the sound at load instead of on the first click or key. Browsers block that unless autoplay is allowed; an OBS browser source allows it, so use `?autopilot&sound` there with **Control audio via OBS** ticked ([OBS setup](../../docs/obs-setup.md)) |
 
 In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, by })`.
+
+## Hosting a stream
+
+Raids and online duo need the streamer signed in on the game page (P2-GAME-06). Solo and local duo
+never need it, and work the same signed out or offline.
+
+1. Press **H** for the host panel and sign in with your GameTime email and password.
+2. The page finds your Ringward stream: a live one, or else one you've created in the app that OBS
+   isn't sending yet. It makes sure the stream has a `game_sessions` row, then joins the private
+   Realtime channel `ringward:<stream_id>`. With no stream yet it checks again every 15 s.
+3. The panel shows the state. If the connection drops it retries (1 s, 2 s, 4 s … up to 30 s) and
+   the round keeps going; going offline waits for the connection to come back.
+4. Every 30 s while connected it checks the stream again: if it ended, or a newer one went live,
+   the host leaves the old channel and joins the right one.
+
+If the sign-in ends without you pressing Sign out (signed out elsewhere, or the session expired),
+the panel says so and shows the sign-in form again; the round isn't touched.
+
+The panel sits at the right edge, outside the 9:16 column, so a portrait OBS crop leaves it out;
+if the window is too narrow it says so, and **H** hides it. The sign-in lasts for this tab only
+(`sessionStorage`), so a reload keeps it but closing the tab signs out.
+
+Settings: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (public values only). For
+`npm run dev`, copy [.env.example](.env.example) to `.env` in this folder; on Vercel they're the
+project's Environment Variables. Without them the panel says sign-in isn't set up. The Supabase
+client loads only when they're set, so solo play doesn't download it.
 
 ## Sound
 
@@ -99,6 +126,9 @@ are no audio files, samples or third-party recordings, so there is nothing to li
 | `src/waves.ts` | The fixed wave table (tune difficulty here) |
 | `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
+| `src/host/host.ts` | Host connection state machine (sign-in, find the stream, `game_sessions`, channel, reconnect), behind a `HostBackend` interface so it's unit tested |
+| `src/host/supabase.ts` | The real `HostBackend` on `@supabase/supabase-js`, loaded only when the settings exist |
+| `src/host/panel.ts` | The host panel (H) |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 | `src/sound-mix.ts` | Sound without Web Audio, so it's unit tested: which cues a frame plays (from `game.events`, new shards and phase changes), mixing levels and headroom, volume steps, the music pattern |
 | `src/sound.ts` | Web Audio: the synthesised voices for each cue, the music scheduler, mute and volume, the limiter chain |
