@@ -129,6 +129,7 @@ the notes: open a small `docs/…` PR for them.
 | Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010 |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
 | CI failure triage | `.github/workflows/ci-triage.yml` (runs when CI fails; comments on the PR) and `scripts/ci-triage/` (questions in `questions.mjs`, live check `probe.mjs`, tests `npm run test:scripts`) |
+| Fallback looping stream | `scripts/fallback-loop/` (P4-VID-01, #79): `run.mjs` loops a recording to a house account's IVS ingest during `FALLBACK_HOURS` and stops at 2+ real live streams; logic in `schedule.mjs` (tests `npm run test:scripts`). Run by a person; every variable and the house-account setup are in its README. The house account's stream key and password stay with whoever runs it, never in the repo |
 
 Environment variables: `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 Locally they come from `.env` (local Supabase); Vercel (production, preview) and EAS (preview,
