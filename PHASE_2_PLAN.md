@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 8, 2026)
 
 Update this list in the same PR as the work.
 
@@ -166,12 +166,6 @@ Update this list in the same PR as the work.
   ms, p90 1.35 s → 347 ms, PSS about 470 → 430 MB. The emulator has 1 vCPU, which inflates its
   tail. **Left:** the same run on a real mid-range Android and an iPhone. Landscape joining moved
   to Phase 3 with #93
-- [ ] **P4-OPS-04 Cost and usage check (#88)**, a Phase 4 ticket started early (Dec 9, 2026):
-  [docs/cost-usage-check.md](docs/cost-usage-check.md) with read-only scripts for IVS usage
-  (CloudWatch, Cost Explorer) and Supabase usage (Management API), a projection to demo day against
-  decision 001's $75 (720p), steps for an AWS Budgets alert on `gametime-streaming` and the IVS and
-  Supabase caps, and a report template. **Left:** run it once IVS has usage (after AWS verification),
-  then weekly; Reece checks or adds the budget and the Supabase spend cap
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
   OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
   #143 and #145 (changes requested, not yet

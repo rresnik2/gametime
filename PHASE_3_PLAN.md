@@ -49,13 +49,25 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] #174 stream caps and housekeeping (#61, #53; decision 028) → #184 stop unclaimed broadcasts (stacked)
 - [ ] #175 `get_stream_summary` (#57)
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
-- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet
-- [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed):
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+  IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+- [ ] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
+  for OBS, disconnected, time limit) with the stream status behind each, "tap Go Live before Start
+  Streaming in OBS" (#164's gap), and an exact screenshot spec. Left: Sudip takes the 10 screenshots
 - [ ] #139 Biosphere deploy (#130; Reece creates its Vercel project) → #181 Biosphere host sign-in
   and omens (#132; decision 031, stacked)
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+- [ ] Phase 4 tickets started early: #177 fallback loop (#79): `scripts/fallback-loop/`, ffmpeg loop
+  to a house account during set hours, off at 2+ real live streams, "replay loop" title on its
+  stream row, Node tests; left: the recording (#81), a house account and a live test. #183 cost
+  check (#88): `docs/cost-usage-check.md`, read-only IVS and Supabase usage scripts, projection to
+  demo day, AWS Budgets steps; left: run it once IVS has usage, Reece checks the budget and spend cap
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.
