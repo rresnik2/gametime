@@ -45,8 +45,8 @@ date picker). Use a development build instead:
 | `npm run game` | Install and run the original game, Ringward: fish in a barrel (separate from the app) |
 
 CI runs lint, typecheck, tests and the web build on every pull request
-([.github/workflows/ci.yml](.github/workflows/ci.yml)), plus a separate job that tests and
-builds the game.
+([.github/workflows/ci.yml](.github/workflows/ci.yml)), plus separate jobs that test and
+build the game and lint and type-check the Edge Functions with Deno.
 
 ## Database (Supabase)
 
@@ -85,8 +85,49 @@ Vercel and EAS (preview and production) already have its URL and publishable key
 - **Auth settings:** edit `supabase/config.toml`; production values live under
   `[remotes.production]`. Preview with `npx supabase config diff`, apply with
   `npx supabase config push`.
+- **Stream housekeeping (decision 028):** after the `20261209000100` migration is pushed, deploy
+  `stop-streams` and set its secret, then store the same secret and the project URL in Vault.
+  The steps are in [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md#consequences).
+  `video-webhook` and `stop-streams` both need the IVS secrets (`IVS_AWS_ACCESS_KEY_ID`,
+  `IVS_AWS_SECRET_ACCESS_KEY`, #71) as well as their own; set them before deploying either.
 - **Database password:** needed for `link` and `db push`. It's in the maintainer's macOS
   Keychain as "Supabase GameTime database password"; it's never stored in the repo.
+
+### Edge Functions
+
+The functions live in `supabase/functions/<name>/` (`index.ts` is the Deno entry, `handler.ts`
+the tested logic). CI checks them on every pull request: `npm run test:functions` in the App job,
+and `deno lint` plus `deno check` in the "Edge Functions" job. To run the Deno checks yourself
+(needs [Deno 2](https://docs.deno.com/runtime/getting_started/installation/)):
+
+```bash
+cd supabase/functions && deno lint && deno check */index.ts */handler.ts
+```
+
+**Deploying to the hosted project** is done by Reece (a member of the Supabase organization;
+Sudip isn't). Deploy only from an up-to-date `main`, after the function's PR and any migration it
+needs have merged and the migration is pushed (`db push --remote`):
+
+```bash
+npx supabase login                     # once per machine
+npx supabase secrets list --project-ref ptswfeemhjkbmhgrjdqj   # names only; check the function's secrets are there
+npx supabase functions deploy <name> --project-ref ptswfeemhjkbmhgrjdqj
+```
+
+Always pass `--project-ref`, so the target is explicit rather than whatever project the folder
+happens to be linked to. `functions deploy` reads
+`verify_jwt` from `supabase/config.toml` (`video-webhook` has it off). Set a secret with
+`npx supabase secrets set --project-ref ptswfeemhjkbmhgrjdqj --env-file <file>`, using a file
+outside the repo that you delete afterwards, so the value never lands in shell history or git.
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by the platform.
+
+| Function | Secrets to set before deploying | Notes |
+|---|---|---|
+| `create-live-stream` | `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY` (IAM user for IVS, #71); optional `IVS_AWS_REGION` (default `us-west-2`) | Called by the app with the user's JWT |
+| `video-webhook` | `VIDEO_WEBHOOK_SECRET` (the same value goes in the EventBridge connection's `x-gametime-webhook-secret` header) | `verify_jwt = false`; called by EventBridge |
+
+After deploying, `npx supabase functions list --project-ref ptswfeemhjkbmhgrjdqj` shows the new
+version, and the function's logs are in the dashboard (Edge Functions → the function → Logs).
 
 ## Native builds (EAS)
 
@@ -132,7 +173,7 @@ assets/
 └─ images/                 # icon, Android adaptive layers, splash, favicon (generated)
 scripts/generate-icons.mjs # npm run icons
 games/
-├─ ringward/               # the MVP game, fish in a barrel: greybox (Vite + TypeScript, own package.json)
+├─ ringward/               # the MVP game, fish in a barrel (Vite + TypeScript, own package.json)
 ├─ engine/                 # shared session engine: roles and house rules for every game (decision 014, proposed)
 └─ the-biosphere-realm/    # ships in the MVP too (decision 017): static page, build-web.mjs bundles the engine
 docs/
@@ -195,7 +236,7 @@ In the Ringward project's **Environment Variables**, add both public Supabase va
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Public Supabase publishable key |
 
 Vite exposes these values to browsers. Use the publishable key and keep secret keys and
-service-role credentials out of this project. The greybox builds without these variables.
+service-role credentials out of this project. The game builds without these variables.
 Host sign-in in #103 will use them.
 
 Verify that a branch with a pull request gets its own Ringward preview URL and that the

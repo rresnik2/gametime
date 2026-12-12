@@ -69,7 +69,8 @@ Assumptions: ~125 broadcast hours (4 streamers × 3 h a week × 10 weeks, plus a
 - The AWS account was already set up for it.
 
 The channel type is not part of this decision: the cost estimate assumes **Basic** (no
-transcoding, 3.5 Mbps input cap); P3-VID-03 (#61) sets it with the other caps.
+transcoding, 3.5 Mbps input cap); P3-VID-03 (#61) sets it with the other caps. Set by
+[decision 028](028-stream-caps-and-housekeeping.md) (Dec 9, 2026): Basic, low latency, 720p at 2,500 Kbps, 4 hours.
 
 ## Consequences
 - `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88 (Dec 7, 2026).
