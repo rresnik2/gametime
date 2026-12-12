@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 10, 2026)
 
 Update this list in the same PR as the work.
 
@@ -79,8 +79,8 @@ Update this list in the same PR as the work.
   streamer's `streams` row `pending → live → ended` (sets `started_at`, `ended_at`, `playback_id` =
   IVS stream id, `playback_url`). Repeats, end-before-start and delayed events from older
   broadcasts are no-ops; pgTAP tests in `supabase/tests/stream_events.test.sql`, Node tests on
-  example payloads. **Known gap for P3-APP-01:** a broadcast that starts before the app's Go Live
-  creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
+  example payloads. The old gap (a broadcast started before Go Live left the stream pending) is
+  closed by #184 (unclaimed broadcasts, in PHASE_3_PLAN.md); the guide still says to tap Go Live first.
   **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
   `VIDEO_WEBHOOK_SECRET` (#71) and recorded payloads from D1; its migration was pushed Dec 8, 2026
 - [x] **P2-VID-01 StreamPlayer (#24):** `StreamPlayer` in `src/features/player/` plays an HLS URL
@@ -140,6 +140,22 @@ Update this list in the same PR as the work.
   ([as built](docs/game/hosting-and-interaction.md)). Its check, `private.can_use_biosphere_channel`,
   is in `private`, not `public` (#158's rule). Migration `20261208000300`, pushed to the hosted
   project Dec 8, 2026
+- [x] **P3-DATA-07 `ringward-launch` Edge Function (#107)**, PR open Dec 9, 2026 (Phase 3 ticket,
+  started early; [decision 030](docs/decisions/030-viewer-functions.md), proposed): a signed-in,
+  non-anonymous viewer sends `{ stream_id, slot }`; the function checks the stream is live, raids
+  are on, the streamer hasn't blocked them, slot 0–11 and a 4 s cooldown that survives cold
+  starts (`claim_viewer_cooldown`, migration `20261209000300`, pgTAP in
+  `supabase/tests/viewer_cooldowns.test.sql`), then sends the host's `launch` message on
+  `ringward:<stream_id>` with the username from `profiles`. Node tests for every refusal and a
+  spoofed name. **Left (Reece):** push the migration, deploy the function (README → "Edge
+  Functions", from #173); no secrets of its own. The app's Raid sheet (P3-APP-15) calls it
+- [x] **P3-DATA-09 `biosphere-omen` Edge Function (#129)**, PR open Dec 9, 2026, stacked on
+  #107's: same checks as `ringward-launch` (shared `_shared/viewer-action.ts`), plus omens on,
+  lightning only with chaos on, the adapter's five kinds and a 5 s cooldown (the adapter's
+  `viewerCooldownMs`); sends `omen` `{ request_id, viewer_id, kind, kingdom, by }` on
+  `biosphere:<stream_id>`. Node tests for every refusal and a spoofed name. **Left:** deploy
+  (Reece, after #107's migration is pushed); the Biosphere host doesn't listen on the channel yet
+  (P3-GAME-08, #132) and the app's Omen sheet (P3-APP-16) isn't built
 
 - [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
@@ -178,6 +194,13 @@ Update this list in the same PR as the work.
   #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
+
+- [ ] **P2-GAME-04 stream readability pass (#30)**, in #188 (Dec 10, 2026): portrait is declared;
+  checked in the browser at phone size (a 1080×1920 capture in a 390 px feed card, a 1920×1080 one
+  fitted to the card and full screen on a landscape phone) and fixed the HUD's contrast, the
+  bubbles and the status line under the app's caption (design doc → Readability pass). **Left
+  (Sudip, in person):** streaming through OBS into the app on a phone, and the 5-second test with
+  someone who hasn't seen the game
 
 **Not built, and not in any ticket yet**
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another

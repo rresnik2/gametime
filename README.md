@@ -85,6 +85,11 @@ Vercel and EAS (preview and production) already have its URL and publishable key
 - **Auth settings:** edit `supabase/config.toml`; production values live under
   `[remotes.production]`. Preview with `npx supabase config diff`, apply with
   `npx supabase config push`.
+- **Stream housekeeping (decision 028):** after the `20261209000100` migration is pushed, deploy
+  `stop-streams` and set its secret, then store the same secret and the project URL in Vault.
+  The steps are in [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md#consequences).
+  `video-webhook` and `stop-streams` both need the IVS secrets (`IVS_AWS_ACCESS_KEY_ID`,
+  `IVS_AWS_SECRET_ACCESS_KEY`, #71) as well as their own; set them before deploying either.
 - **Database password:** needed for `link` and `db push`. It's in the maintainer's macOS
   Keychain as "Supabase GameTime database password"; it's never stored in the repo.
 
@@ -168,7 +173,7 @@ assets/
 └─ images/                 # icon, Android adaptive layers, splash, favicon (generated)
 scripts/generate-icons.mjs # npm run icons
 games/
-├─ ringward/               # the MVP game, fish in a barrel: greybox (Vite + TypeScript, own package.json)
+├─ ringward/               # the MVP game, fish in a barrel (Vite + TypeScript, own package.json)
 ├─ engine/                 # shared session engine: roles and house rules for every game (decision 014, proposed)
 └─ the-biosphere-realm/    # not picked; a regular game (static page, separate from the app)
 docs/
@@ -231,7 +236,7 @@ In the Ringward project's **Environment Variables**, add both public Supabase va
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Public Supabase publishable key |
 
 Vite exposes these values to browsers. Use the publishable key and keep secret keys and
-service-role credentials out of this project. The greybox builds without these variables.
+service-role credentials out of this project. The game builds without these variables.
 Host sign-in in #103 will use them.
 
 Verify that a branch with a pull request gets its own Ringward preview URL and that the
