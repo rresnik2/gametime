@@ -71,8 +71,16 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
   tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
   push the migration to the hosted project (Reece); the summary screen is P3-APP-04
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
-- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet
-- [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed):
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+  IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+- [ ] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
+  for OBS, disconnected, time limit) with the stream status behind each, "tap Go Live before Start
+  Streaming in OBS" (#164's gap), and an exact screenshot spec. Left: Sudip takes the 10 screenshots
 - [ ] #139 Biosphere deploy (#130; Reece creates its Vercel project) → #181 Biosphere host sign-in
   and omens (#132; decision 031, stacked)
 - [ ] #190 Biosphere stream view for phones (#131) and cover art (#58), stacked on #139. Left: the
