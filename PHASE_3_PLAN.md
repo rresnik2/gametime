@@ -41,13 +41,35 @@ Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded her
 - [x] **P3-VID-01 (#59) and P3-VID-02 (#60): code merged Dec 8, 2026** (#163, #164), migrations
   pushed. Both reopened: **not deployed or run against IVS** (needs the IVS channel, #71's secrets
   and the EventBridge destination)
-- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art (waits on #63)
+- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
+  (migration `20261209000700`, for Reece to push after merging); The Biosphere Realm's comes later
 
 **In review: Sudip's PRs** (opened or updated Dec 10, 2026; each needs Reece's review. Stacked PRs
 merge bottom first; check each one's base is `main` before merging, see AGENTS.md)
 - [ ] #173 Edge Functions in CI and the deploy runbook (#70)
-- [ ] #174 stream caps and housekeeping (#61, #53; decision 028) → #184 stop unclaimed broadcasts (stacked)
-- [ ] #175 `get_stream_summary` (#57)
+- [ ] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+  Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
+  Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
+  4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
+  minute) ends pending streams after 30 min and live streams past the cap, and asks the new
+  `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so OBS is cut off.
+  pgTAP tests in `supabase/tests/stream_housekeeping.test.sql`, Node tests for `stop-streams`.
+  **Left:** push the migration, deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
+  two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
+  cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
+  verification)
+- [ ] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+  amendment): when a start event finds the streamer has no pending or live stream,
+  `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
+  so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
+  a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
+  **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
+- [ ] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
+  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+  invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
+  push the migration to the hosted project (Reece); the summary screen is P3-APP-04
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
@@ -61,13 +83,20 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
   Streaming in OBS" (#164's gap), and an exact screenshot spec. Left: Sudip takes the 10 screenshots
 - [ ] #139 Biosphere deploy (#130; Reece creates its Vercel project) → #181 Biosphere host sign-in
   and omens (#132; decision 031, stacked)
+- [ ] #190 Biosphere stream view for phones (#131) and cover art (#58), stacked on #139. Left: the
+  OBS-to-phone run and the 5-second test (Sudip, in person); the `cover_art_url` migration once
+  #130's URL exists
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] Phase 4 tickets started early: #177 fallback loop (#79): `scripts/fallback-loop/`, ffmpeg loop
-  to a house account during set hours, off at 2+ real live streams, "replay loop" title on its
-  stream row, Node tests; left: the recording (#81), a house account and a live test. #183 cost
-  check (#88): `docs/cost-usage-check.md`, read-only IVS and Supabase usage scripts, projection to
-  demo day, AWS Budgets steps; left: run it once IVS has usage, Reece checks the budget and spend cap
+- [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+- [ ] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
+  (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
+- [ ] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece is away:
+  title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
+  resumes the one already pending or live. The key and OBS guide (#40) and dashboard (#41) come next
+- [ ] **P3-APP-02 stream key and OBS guide (#40)**, Sudip, stacked on #39's PR: server and key from
+  `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
+  the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.

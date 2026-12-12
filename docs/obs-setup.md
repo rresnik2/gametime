@@ -1,8 +1,9 @@
 # OBS setup for GameTime streamers
 
-- **Status:** draft. The provider is Amazon IVS ([decision 001](decisions/001-streaming-provider.md),
-  Dec 7, 2026; channel type Basic, as costed). Values marked **⛔ D1** wait on the IVS spike and
-  P3-VID-03, which sets the provider-side caps and updates this file to match.
+- **Status:** draft. The provider is Amazon IVS ([decision 001](decisions/001-streaming-provider.md));
+  the caps are set by [decision 028](decisions/028-stream-caps-and-housekeeping.md) (Dec 9, 2026:
+  Basic channel, 720p at 2,500 Kbps, 4 hours per stream). Values marked **⛔ live test** are
+  measured in the first OBS → IVS test (P3-VID-04), which waits on AWS account verification.
 - **Updated:** Dec 9, 2026
 - **Used by:** the in-app guide in P3-APP-02 (Reece), built from the
   [in-app guide copy](#in-app-guide-copy-p3-app-02) below; P3-DES-01 (#68).
@@ -17,13 +18,13 @@ needs, then the short copy the app shows.
 |---|---|---|---|
 | Canvas (Base) resolution | 1920×1080 | 1080×1920 | [Decision 011](decisions/011-stream-orientation.md): matches the orientation picked in Go Live |
 | Output (Scaled) resolution | 1280×720 | 720×1280 | The 720p cap (P3-VID-03, risk #2) |
-| Frame rate | 30 fps | 30 fps | Keeps 720p inside the bitrate below. ⛔ D1: confirm the provider accepts 60 fps if we ever raise it |
-| Rate control | CBR | CBR | Both providers' OBS guides ask for constant bitrate |
-| Video bitrate | 2,500 Kbps | 2,500 Kbps | Under IVS Basic's 3.5 Mbps input cap for 720p (decision 001) with room for audio and spikes. IVS Basic doesn't transcode, so every viewer downloads this one stream; a lower bitrate helps phones on mobile data. ⛔ D1: final value |
-| Keyframe interval | 2 s | 2 s | Low-latency HLS cuts segments on keyframes; both providers ask for 2 s. ⛔ D1: confirm on the chosen provider's OBS page |
-| Audio | AAC, 48 kHz, 128 Kbps | same | Common default for both providers |
+| Frame rate | 30 fps | 30 fps | Keeps 720p inside the bitrate below. IVS accepts up to 60 fps, but 60 fps needs more bitrate than Basic's cap leaves |
+| Rate control | CBR | CBR | IVS's streaming guide asks for constant bitrate |
+| Video bitrate | 2,500 Kbps | 2,500 Kbps | Under IVS Basic's 3.5 Mbps input cap for 720p (decision 001) with room for audio and spikes. IVS Basic doesn't transcode, so every viewer downloads this one stream; a lower bitrate helps phones on mobile data. Decision 028 |
+| Keyframe interval | 2 s | 2 s | Low-latency HLS cuts segments on keyframes; IVS asks for 2 s (1 s starts faster but can buffer more) |
+| Audio | AAC, 48 kHz, 128 Kbps, stereo | same | IVS takes AAC-LC at 96–320 Kbps, 44.1 or 48 kHz |
 | Service | Custom | Custom | The app gives the server URL and key |
-| Maximum stream length | ⛔ D1 | ⛔ D1 | "Agreed with the budget estimate" (P3-VID-03); P3-DATA-01 ends a live stream at the cap |
+| Maximum stream length | 4 hours | 4 hours | Decision 028, from decision 001's budget. A live stream is ended at the cap and IVS cuts off OBS (P3-DATA-01) |
 
 The original game, Ringward, streams **portrait** ([design](game/design.md#orientation-portrait-decision-011)).
 
@@ -58,13 +59,14 @@ A portrait canvas of 720×1280 also works and saves the scaling step
 |---|---|
 | Video Encoder | A hardware encoder if listed (NVIDIA NVENC H.264, AMD HW H.264, QuickSync H.264, Apple VT H.264); otherwise x264 |
 | Rate Control | CBR |
-| Bitrate | 2500 Kbps (⛔ D1) |
+| Bitrate | 2500 Kbps |
 | Keyframe Interval | 2 s (not 0, which means "auto") |
 | Profile | main (if the encoder shows it) |
 | CPU Usage Preset (x264 only) | veryfast |
 
-Use H.264, not HEVC or AV1: the low-latency HLS ingest of both candidate providers takes H.264.
-⛔ D1: confirm on the chosen provider's page, and whether it wants B-frames off.
+Use H.264, not HEVC or AV1: IVS ingest takes H.264 video and AAC audio only. Going over 3.5 Mbps
+(or sending more than 1080p) makes IVS drop the connection, so don't raise the bitrate.
+⛔ live test: whether OBS's default B-frames cause any playback trouble (IVS's guide doesn't say).
 
 **Audio tab:** Track 1, Audio Bitrate 128. **Settings → Audio:** Sample Rate 48 kHz.
 
@@ -74,9 +76,11 @@ Use H.264, not HEVC or AV1: the low-latency HLS ingest of both candidate provide
 
 1. Service: **Custom...**
 2. Server: paste the **server URL** from the app's Go Live screen.
-   IVS gives each channel its own ingest endpoint, so each streamer's URL is different
-   (`rtmps://<ingest endpoint>:443/app/`). The app shows it; never type one by hand from this page.
-3. Stream Key: paste the **stream key** from the same screen (tap to reveal, then copy).
+   IVS gives each channel its own ingest endpoint, so each streamer's URL is different. It looks
+   like `rtmps://a1b2c3d4e5f6.global-contribute.live-video.net:443/app/`. The app shows it; never
+   type one by hand from this page.
+3. Stream Key: paste the **stream key** from the same screen (tap to reveal, then copy). IVS keys
+   start with `sk_us-west-2_`.
 4. Leave "Use authentication" off. Click **Apply**, then **OK**.
 
 The key is set once. It stays the same for every stream until you reset it (decision 006 keeps a
@@ -116,6 +120,9 @@ you play in, signed in, so raids and duo work):
    OBS**, so the game gets its own fader in the Audio Mixer instead of playing through the desktop
    speakers. OBS's browser source allows audio without a click, so `?sound` starts it at load.
 
+**The Biosphere Realm (landscape):** open it with `?stream` (or press V): a large status banner and
+map labels sized to read on a phone, and the overview panel folded away.
+
 **Ringward in portrait:**
 
 - Play in a tall browser window that fills the portrait canvas, **or** play full screen and crop
@@ -144,17 +151,19 @@ Watch the mixer: keep peaks out of the red.
 
 **Always tap Go Live in the app before you click Start Streaming in OBS.** Go Live creates your
 stream (`pending`), and the provider's "stream started" event can only turn an existing pending
-stream live (the video webhook, PR #164). If OBS starts first, the event finds nothing to update:
-OBS shows it's streaming, but you never appear in the feed and the app stays on "Waiting for OBS…".
-To fix it, click **Stop Streaming** in OBS, wait about 10 seconds, then click **Start Streaming**
-again while the app's stream key screen is open.
+stream live (the video webhook, PR #164). If OBS starts first, GameTime cuts that broadcast off
+(decision 028's amendment) and OBS retries on its own; tap Go Live and the next retry goes live.
+If OBS has stopped retrying, click **Start Streaming** again while the app's stream key screen is open.
 
 1. In the app: Go Live → title, game, orientation → the stream key screen. It shows
-   "Waiting for OBS…".
-2. Then in OBS: **Start Streaming** (bottom right of the Controls box).
+   "Waiting for OBS…". Do this **before** starting OBS.
+2. In OBS: **Start Streaming** (bottom right of the Controls box).
+   If OBS is already streaming with no Go Live in the app, GameTime cuts it off within a few
+   seconds (decision 028), so it doesn't stream to nobody. OBS reconnects on its own; once you've
+   tapped Go Live, the next reconnect goes live. If OBS stops retrying, click Start Streaming again.
 3. The app switches to the live dashboard when the provider reports video (the webhook marks the
-   stream `live`, P3-VID-02). That takes a few seconds. ⛔ D1: typical time to first frame (P3-VID-04
-   records it).
+   stream `live`, P3-VID-02). IVS says about 6–7 seconds with a 2 s keyframe interval. ⛔ live
+   test: our time to first frame (P3-VID-04 records it).
 4. Check the dashboard preview: right orientation, game readable, sound on.
 
 The bottom bar of OBS shows the bitrate and dropped frames. A red or yellow square, or dropped
@@ -167,10 +176,10 @@ A stream that never connects is ended after 30 minutes (P3-DATA-01); start again
 1. In the app: **End stream** and confirm, **and** in OBS: **Stop Streaming**. Stopping in OBS
    alone also ends it: the provider reports the stream idle and the webhook marks it `ended`.
 2. If you end in the app but leave OBS running, OBS keeps sending video. Always stop OBS too.
-3. At the maximum length (⛔ D1) the stream is ended for you (P3-DATA-01); stop OBS and start a new
-   stream from Go Live if you want to keep going.
-4. ⛔ D1: how long a dropped connection can reconnect before the stream ends (the wireframes draw
-   60 s).
+3. At the maximum length (4 hours) the stream is ended for you and IVS cuts off OBS (P3-DATA-01).
+   Stop OBS, then start a new stream from Go Live if you want to keep going.
+4. ⛔ live test: how long a dropped connection can reconnect before the stream ends (the
+   wireframes draw 60 s).
 
 ## Troubleshooting
 
@@ -178,7 +187,7 @@ A stream that never connects is ended after 30 minutes (P3-DATA-01); start again
 |---|---|---|
 | OBS: "Failed to connect to server" or "could not access the stream key" | Wrong or old key, or wrong server URL | Copy both again from the app. If you reset the key, paste the new one |
 | App stays on "Waiting for OBS…" | OBS not started, or sending to another service | Check Settings → Stream says Custom with GameTime's server; click Start Streaming |
-| OBS says it's streaming, the app still says "Waiting for OBS…" | OBS was started before Go Live | Stop Streaming in OBS, wait about 10 s, Start Streaming again with the app's stream key screen open |
+| OBS keeps disconnecting and reconnecting right after Start Streaming | You started OBS before Go Live in the app, so GameTime cut it off | Tap Go Live in the app; OBS's next reconnect goes live |
 | Viewers see black | Capture source empty or hidden | Check the OBS preview; see the Window Capture notes |
 | Stream is sideways or has bars | Canvas doesn't match the orientation picked in Go Live | Fix Settings → Video, or end and restart with the other orientation |
 | Choppy video, dropped frames | Upload too slow, or encoder overloaded | Lower the bitrate, use a hardware encoder, close other uploads |
@@ -204,7 +213,7 @@ then OBS. Keep this screen open and click Start Streaming in OBS only after you'
    - Landscape: {canvas} = 1920x1080, {output} = 1280x720.
    - Portrait: {canvas} = 1080x1920, {output} = 720x1280.
 3. **Set the quality.** Settings → Output → Output Mode: Advanced. Set Rate Control to CBR, Bitrate
-   to {bitrate} Kbps and Keyframe Interval to 2. ({bitrate} = 2500, ⛔ D1)
+   to {bitrate} Kbps and Keyframe Interval to 2. ({bitrate} = 2500)
 4. **Paste your server and key.** Settings → Stream. Choose Service: Custom. Paste the Server and
    Stream Key from this screen. Click OK.
 5. **Add your game.** In Sources, click + and choose Window Capture. Pick the window your game is in.
@@ -222,7 +231,7 @@ stream. If it leaks, reset it.
 new one into OBS. Buttons: **Reset key** / **Cancel**.
 
 **Caps line (under the steps):** Streams are sent at up to 720p and can last up to {max duration}
-(⛔ D1).
+({max duration} = 4 hours).
 
 ### Screenshots needed
 
@@ -309,7 +318,7 @@ and before the cap):
 
 ### Stream too long (hit the duration cap)
 
-The stream went `ended` with `ended_at - started_at` at or over the cap set by P3-VID-03 (#61).
+The stream went `ended` with `ended_at - started_at` at or over the cap (4 hours, decision 028).
 
 - **Title:** Stream ended: time limit
 - **Body:** Streams can last up to {max duration}, so we ended this one. Click Stop Streaming in
@@ -326,7 +335,7 @@ The stream went `ended` with `ended_at - started_at` at or over the cap set by P
    may never know; only OBS shows the error. Show the "OBS can't connect" copy after a timeout on
    "Waiting for OBS…" (how long? The copy above proposes 60 s), or fold it into the "Waiting for OBS" copy as a hint?
 2. **Duration-cap warning.** Warn before the cap (for example 10 minutes left) on the dashboard, or
-   only show "Stream ended"? The copy above has an optional banner. Needs the cap value (P3-VID-03).
+   only show "Stream ended"? The copy above has an optional banner. The cap is 4 hours (decision 028).
 3. **Screenshots per platform.** OBS looks slightly different on Windows and macOS (menu location,
    capture source names). One set (Windows, the demo laptop?) or both?
 4. **End stream in the app while OBS still sends.** Does the app's End stream also disable or
@@ -335,4 +344,4 @@ The stream went `ended` with `ended_at - started_at` at or over the cap set by P
 5. **Ringward hint in step 5.** Show it only when the original game is the selected game (as the
    desktop wireframe does)?
 6. **Wireframe numbers.** The desktop wireframe (X3) says "720p, 30 fps, 2,500 kbps"; this doc
-   matches. Update the wireframe's placeholder note once D1 confirms them.
+   matches, and decision 028 confirms them (Dec 9, 2026): the wireframe's placeholder note can go.

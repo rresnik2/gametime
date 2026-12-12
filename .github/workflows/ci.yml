@@ -56,6 +56,25 @@ jobs:
           npx supabase gen types typescript --local > src/lib/database.types.ts
           git diff --exit-code src/lib/database.types.ts
 
+  # Edge Functions run on Supabase's Deno runtime (P3-OPS-01). Their logic is tested under Node in
+  # the App job (`npm run test:functions`); this job lints and type-checks them as Deno code,
+  # including the `jsr:` imports the app's tsc can't resolve. Not a required check.
+  functions:
+    name: Edge Functions (Deno lint, check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/functions
+    steps:
+      - uses: actions/checkout@v5
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.x
+      - name: Lint
+        run: deno lint
+      - name: Type-check entries and handlers
+        run: deno check */index.ts */handler.ts
+
   # The original game is a separate web build (games/ringward). It runs in parallel with the app
   # and database jobs, so it doesn't make them slower. It isn't a required check.
   game:
@@ -85,6 +104,8 @@ jobs:
 
   # The shared session engine (games/engine, decision 014) and its first game adapter, The Biosphere
   # Realm, run end to end with the real simulation headless. No install: plain Node. Not a required check.
+  # It runs on every PR and push to main (no path filter), so any change to games/engine/ or
+  # games/the-biosphere-realm/ is tested; test:games also checks the deployable build (#130).
   engine:
     name: Engine (session rules, Biosphere end to end)
     runs-on: ubuntu-latest
@@ -95,3 +116,11 @@ jobs:
           node-version: 24
       - name: Test
         run: npm run test:games
+      - name: Build The Biosphere Realm (what its Vercel project deploys)
+        run: node games/the-biosphere-realm/build-web.mjs
+      - name: Upload The Biosphere Realm static build
+        uses: actions/upload-artifact@v6
+        with:
+          name: biosphere-dist
+          path: games/the-biosphere-realm/dist/web/
+          if-no-files-found: error

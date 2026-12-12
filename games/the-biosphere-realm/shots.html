@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Readability shots (P3-GAME-07, #131): the game drawn at the OBS capture size and scaled into a
+     phone, as the GameTime feed shows it. Dev only: build-web.mjs doesn't copy it.
+     Serve games/ (python3 -m http.server 8092 --directory games) and open
+     /the-biosphere-realm/shots.html?view=card   1920x1080 capture fitted into a 390 x 844 feed card
+     /the-biosphere-realm/shots.html?view=land   1920x1080 capture full screen on an 844 x 390 phone
+     /the-biosphere-realm/shots.html?view=raw    the capture itself (1920 x 1080)
+     &years=40 runs the world that many years first; &seed= picks the world; &zones outlines the
+     app's caption area (bottom 17% of the card: streamer, title, action rail on the right). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Biosphere Realm: readability shots</title>
+<style>
+  html,body{margin:0;background:#111;overflow:hidden}
+  #phone{position:relative;overflow:hidden;background:#000}
+  #frame{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+  .caption{position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(transparent,rgba(0,0,0,.65));
+    color:#fff;font:600 14px/1.3 system-ui,sans-serif;padding:0 70px 18px 14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end}
+  .caption small{font-weight:400;opacity:.85}
+  .rail{position:absolute;right:10px;bottom:90px;display:grid;gap:16px}
+  .rail i{display:block;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85)}
+  .zone{position:absolute;outline:2px dashed #ff3b6b;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="phone"><iframe id="frame" title="The Biosphere Realm"></iframe></div>
+<script>
+  const q=new URLSearchParams(location.search);
+  const view=q.get('view')||'card',years=+(q.get('years')||40),seed=q.get('seed')||'readability';
+  const cap={w:+(q.get('w')||1920),h:+(q.get('h')||1080)};
+  const phone=view==='card'?{w:390,h:844}:view==='land'?{w:844,h:390}:cap;
+  const P=document.getElementById('phone'),F=document.getElementById('frame');
+  P.style.width=phone.w+'px';P.style.height=phone.h+'px';
+  F.style.width=cap.w+'px';F.style.height=cap.h+'px';
+  /* the feed fits a landscape video into the card's width (contain), centred vertically */
+  const s=Math.min(phone.w/cap.w,phone.h/cap.h);
+  F.style.transform=`translate(${(phone.w-cap.w*s)/2}px,${(phone.h-cap.h*s)/2}px) scale(${s})`;
+  if(view==='card'){
+    P.insertAdjacentHTML('beforeend','<div class="rail"><i></i><i></i><i></i><i></i></div><div class="caption">@a_streamer <small>Gods at play · The Biosphere Realm</small></div>');
+    if(q.has('zones'))P.insertAdjacentHTML('beforeend','<div class="zone" style="left:0;right:0;bottom:0;height:17%"></div><div class="zone" style="right:0;width:64px;top:40%;bottom:17%"></div>');
+  }
+  F.src=`index.html?seed=${encodeURIComponent(seed)}${q.has('extra')?'&'+q.get('extra'):''}`;
+  F.addEventListener('load',()=>{
+    const w=F.contentWindow;
+    const go=()=>{
+      try{
+        w.eval(`closeWelcome();for(let i=0;i<YEAR*${years};i++)simStep();fitView();`);
+        document.title='ready';
+      }catch(e){setTimeout(go,200)}
+    };
+    setTimeout(go,300);
+  });
+</script>
+</body>
+</html>
