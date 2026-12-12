@@ -1,8 +1,9 @@
-# Ringward: fish in a barrel (greybox)
+# Ringward: fish in a barrel
 
 GameTime's original browser game, **chosen** in [decision 009](../../docs/decisions/009-game-concept.md)
-(Nov 17, 2026). "Ringward" is the working title; the final name is the team's call. It's at
-greybox stage: the full rules, with code-drawn placeholder art and code-synthesised sound. Design:
+(Nov 17, 2026). "Ringward" is the working title; the final name is the team's call. The full
+rules, with final art drawn in code (Dec 10, 2026: title screen and logo, feedback effects, cover
+art; no image files) and code-synthesised sound. Design:
 [docs/game/design.md](../../docs/game/design.md); the shortlist it came from:
 [docs/game/concepts.md](../../docs/game/concepts.md).
 
@@ -11,8 +12,8 @@ for two minutes; each BONK leaves slapstick bruises, a black eye or a band-aid, 
 dizzy. Old-timey and tropical, no blood or gore. Streamed
 **portrait** (9:16; see the design doc). On a stream, viewers fire the cannonballs from the
 GameTime app (*raids*), and a friend can join as a second goldfish with its own shield (*duo*); see [decision 010](../../docs/decisions/010-game-multiplayer-and-viewers.md)
-and [hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md). The greybox has the
-rules for both; the networking isn't built yet, so viewers are simulated.
+and [hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md). The game has the
+rules for both; until the host PRs land, viewers are simulated.
 
 ## Run it
 
@@ -91,13 +92,32 @@ which cue plays when are in `src/sound-mix.ts`.
 (oscillators, one generated white-noise buffer, filters and envelopes in `src/sound.ts`). There
 are no audio files, samples or third-party recordings, so there is nothing to license or credit.
 
+## Scenes, screenshots and the cover art
+
+`npm run dev`, then open `/shots.html?scene=…` (title, play, raid, hurt, frenzy, won, lost,
+viewers, cover, perf). `&duo` draws two fish, `&t=0.9` sets the seconds since the round ended,
+and `&stream=1080x1920` draws at a stream's size scaled into the window, which is how the feed
+shows it (open it at 390 × 844 for a phone). The PR screenshots in `docs/game/art/` come from it.
+
+**Cover art:** open `/shots.html?scene=cover` at exactly 512 × 512 (DevTools device toolbar) and
+save a screenshot as `public/cover.png`. It keeps the art clear of the tile's top-left label and
+bottom-left name.
+
+**Frame rate:** `?fps` on the game shows the meter; it needs the page on screen. Where that's not
+possible, `/shots.html?scene=perf` runs 6 s of autopilot at the window's size and puts the fps and
+draw times in the page title (AGENTS.md pitfalls has the headless Chrome recipe).
+
 ## Layout
 
 | File | Holds |
 |---|---|
 | `src/game.ts` | The rules: shards (cannonballs), the core (the fish), shields (solo and duo), viewer launches, scoring, win/lose. Neutral names, no DOM or network, so it's unit tested; the code-to-screen glossary is in the design doc |
 | `src/waves.ts` | The fixed wave table (tune difficulty here) |
-| `src/render.ts` | Canvas drawing: barrel, goldfish, cannonballs, HUD and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout; theme colours in `THEME` and `VINTAGE` |
+| `src/render.ts` | Draws a frame: the scene, the feedback effects, HUD, title screen, result cards and the old-film finish (its sepia wash is a CSS blend layer in `index.html`, for frame rate); the 9:16-safe layout |
+| `src/art.ts` | The art, all drawn in code: backdrop, barrel (cached in an offscreen canvas per size), cannonballs, shields, the goldfish and its injuries, lettering and the logo; theme colours in `THEME` and `VINTAGE` |
+| `src/fx.ts` | Feedback effects without canvas code, so they're unit tested: which hits, multiplier rises and round ends just happened, and their timings |
+| `shots.html`, `src/shots.ts` | Dev only (not in the build): fixed scenes for screenshots, the cover art and a headless frame-rate check; see below |
+| `public/cover.png` | Cover art for the app's game tiles (`games.cover_art_url`), served at `/cover.png` |
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 | `src/sound-mix.ts` | Sound without Web Audio, so it's unit tested: which cues a frame plays (from `game.events`, new shards and phase changes), mixing levels and headroom, volume steps, the music pattern |

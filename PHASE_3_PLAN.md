@@ -41,7 +41,8 @@ Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded her
 - [x] **P3-VID-01 (#59) and P3-VID-02 (#60): code merged Dec 8, 2026** (#163, #164), migrations
   pushed. Both reopened: **not deployed or run against IVS** (needs the IVS channel, #71's secrets
   and the EventBridge destination)
-- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art (waits on #63)
+- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
+  (migration `20261209000700`, for Reece to push after merging); The Biosphere Realm's comes later
 
 **In review: Sudip's PRs** (opened or updated Dec 10, 2026; each needs Reece's review. Stacked PRs
 merge bottom first; check each one's base is `main` before merging, see AGENTS.md)
@@ -77,6 +78,8 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+- [ ] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
+  (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict. Decision numbers 020 and 028–031 are taken by them.

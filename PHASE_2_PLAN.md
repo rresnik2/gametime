@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 10, 2026)
 
 Update this list in the same PR as the work.
 
@@ -187,6 +187,13 @@ Update this list in the same PR as the work.
   #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)
+
+- [ ] **P2-GAME-04 stream readability pass (#30)**, in #188 (Dec 10, 2026): portrait is declared;
+  checked in the browser at phone size (a 1080×1920 capture in a 390 px feed card, a 1920×1080 one
+  fitted to the card and full screen on a landscape phone) and fixed the HUD's contrast, the
+  bubbles and the status line under the app's caption (design doc → Readability pass). **Left
+  (Sudip, in person):** streaming through OBS into the app on a phone, and the 5-second test with
+  someone who hasn't seen the game
 
 **Not built, and not in any ticket yet**
 - A contact channel for the GameTime team (the terms say "ask the GameTime team to take another
