@@ -148,8 +148,11 @@ Watch the mixer: keep peaks out of the red.
 ## 6. Go live
 
 1. In the app: Go Live → title, game, orientation → the stream key screen. It shows
-   "Waiting for OBS…".
+   "Waiting for OBS…". Do this **before** starting OBS.
 2. In OBS: **Start Streaming** (bottom right of the Controls box).
+   If OBS is already streaming with no Go Live in the app, GameTime cuts it off within a few
+   seconds (decision 028), so it doesn't stream to nobody. OBS reconnects on its own; once you've
+   tapped Go Live, the next reconnect goes live. If OBS stops retrying, click Start Streaming again.
 3. The app switches to the live dashboard when the provider reports video (the webhook marks the
    stream `live`, P3-VID-02). IVS says about 6–7 seconds with a 2 s keyframe interval. ⛔ live
    test: our time to first frame (P3-VID-04 records it).
@@ -176,6 +179,7 @@ A stream that never connects is ended after 30 minutes (P3-DATA-01); start again
 |---|---|---|
 | OBS: "Failed to connect to server" or "could not access the stream key" | Wrong or old key, or wrong server URL | Copy both again from the app. If you reset the key, paste the new one |
 | App stays on "Waiting for OBS…" | OBS not started, or sending to another service | Check Settings → Stream says Custom with GameTime's server; click Start Streaming |
+| OBS keeps disconnecting and reconnecting right after Start Streaming | You started OBS before Go Live in the app, so GameTime cut it off | Tap Go Live in the app; OBS's next reconnect goes live |
 | Viewers see black | Capture source empty or hidden | Check the OBS preview; see the Window Capture notes |
 | Stream is sideways or has bars | Canvas doesn't match the orientation picked in Go Live | Fix Settings → Video, or end and restart with the other orientation |
 | Choppy video, dropped frames | Upload too slow, or encoder overloaded | Lower the bitrate, use a hardware encoder, close other uploads |

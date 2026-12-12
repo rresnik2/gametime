@@ -1,7 +1,7 @@
 # 028. Stream caps (Basic, 720p, 4 hours) and cutting off over-cap broadcasts
 
 - **Status:** Decided. Not yet tried against IVS: the AWS account is waiting on verification
-- **Date:** Dec 9, 2026
+- **Date:** Dec 9, 2026 (amended the same day: unclaimed broadcasts, below)
 - **Decided by:** Sudip (owner of P3-VID-03 #61 and P3-DATA-01 #53); Reece reviews in the PR
 
 ## Context
@@ -78,11 +78,43 @@ read Dec 9, 2026):
 - **Not verified live.** Nothing here has run against IVS yet; the first live test (P3-VID-04)
   should run a channel past a temporarily lowered cap and check that OBS is cut off.
 - A cut-off OBS reconnects on its own by default and starts a new IVS session that matches no
-  stream (the webhook returns `no_pending_stream`). The 10-minute stop window catches that; after
-  it, an OBS that keeps retrying would keep streaming, and being billed, until someone stops it. If that shows up,
-  have `video-webhook` stop a channel whose start matches no stream.
+  stream. The 10-minute stop window catches that, and so does the amendment below at any time.
 - The app can tell a capped stream by `ended_at - started_at >= 4 h`; the "Stream ended" copy in
   `docs/obs-setup.md` covers it. Changing the cap means a migration that replaces the function and
   an update to `docs/obs-setup.md`.
 - Measured values (time to first frame, latency, the reconnect window) still wait on the live
   test; `docs/obs-setup.md` keeps them marked.
+
+## Amendment (Dec 9, 2026): `video-webhook` stops unclaimed broadcasts
+**Context.** Two broadcasts were billed with nobody able to watch them: OBS reconnecting after the
+cap's 10-minute stop window, and OBS started before Go Live (#60's known gap: the start event
+found no pending stream, so the stream the app made a moment later stayed pending for good).
+
+**Decision.** `apply_stream_event` (replaced by migration `20261209000500_unclaimed_broadcasts.sql`)
+tells two "no stream to start" cases apart:
+- `unclaimed_broadcast`: the streamer has **no pending or live stream**. `video-webhook` then calls
+  IVS `StopStream` on the channel. A failed stop is a 500, so EventBridge retries.
+- `no_pending_stream`: the streamer **has** a pending or live stream. This is a delayed start
+  from an older broadcast (or one from long before Go Live), and nothing is stopped.
+
+A late repeat of a broadcast already recorded on a stream stays `duplicate` and is never stopped.
+
+**Why this rule.** `StopStream` stops whatever is on the channel right now, not one session, so a
+stale start must never reach it while a real stream exists. Comparing the event's IVS stream id
+with the channel's current one would be exact, but needs IVS `GetStream`, another IAM permission
+and another call on every start. "The streamer has no pending or live stream" needs only the row
+the function already locks. The cost is that a stale start can stop a channel that is broadcasting
+with no stream in the app, which is a broadcast we want stopped anyway.
+
+**Consequences.**
+- OBS started before Go Live is cut off within seconds of its start event. OBS's automatic
+  reconnect then starts a new session; once the streamer has tapped Go Live, that start finds
+  the pending stream and goes live. If OBS gives up retrying first, the streamer clicks Start
+  Streaming again. So tapping Go Live first is still the smooth path, and nothing stays stuck
+  in pending (housekeeping ends it after 30 minutes anyway).
+- `video-webhook` now needs the IVS secrets (`IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`,
+  optional `IVS_AWS_REGION`) as well as `VIDEO_WEBHOOK_SECRET`. Set them before deploying it
+  (`npx supabase secrets set …` applies to every function in the project), and redeploy it with
+  `npx supabase functions deploy video-webhook`. It refuses to start without them.
+- Not verified live: the first OBS → IVS test (P3-VID-04) should start OBS before Go Live and
+  check that it's cut off, then tap Go Live and check that the reconnect goes live.

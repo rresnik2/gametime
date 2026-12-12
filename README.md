@@ -88,6 +88,8 @@ Vercel and EAS (preview and production) already have its URL and publishable key
 - **Stream housekeeping (decision 028):** after the `20261209000100` migration is pushed, deploy
   `stop-streams` and set its secret, then store the same secret and the project URL in Vault.
   The steps are in [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md#consequences).
+  `video-webhook` and `stop-streams` both need the IVS secrets (`IVS_AWS_ACCESS_KEY_ID`,
+  `IVS_AWS_SECRET_ACCESS_KEY`, #71) as well as their own; set them before deploying either.
 - **Database password:** needed for `link` and `db push`. It's in the maintainer's macOS
   Keychain as "Supabase GameTime database password"; it's never stored in the repo.
 

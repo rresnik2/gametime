@@ -56,7 +56,13 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
   **Left:** push the migration, deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
   two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
   cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
-  verification). Stacked on it: #184 stops unclaimed broadcasts
+  verification)
+- [ ] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+  amendment): when a start event finds the streamer has no pending or live stream,
+  `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
+  so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
+  a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
+  **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
 - [ ] #175 `get_stream_summary` (#57)
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet

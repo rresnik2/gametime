@@ -5,7 +5,10 @@
 // sends them to this function through an API destination, whose connection adds a secret header
 // (EventBridge can't HMAC-sign requests; a shared secret over HTTPS is what it offers). Anything
 // without the right secret is refused. The state rules themselves are in the database function
-// `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql).
+// `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql, replaced by
+// 20261209000500_unclaimed_broadcasts.sql). When it reports an `unclaimed_broadcast` (OBS is
+// live on the channel but the streamer has no pending or live stream), this function stops the
+// broadcast at IVS so it isn't billed for video nobody can watch (decision 028).
 // Dependencies are injected so this runs under `node --test`; `index.ts` wires the real ones.
 
 import { secretsMatch } from '../_shared/secrets.ts';
@@ -26,8 +29,13 @@ export type Deps = {
   secret: string;
   /** Calls `apply_stream_event`; returns its outcome, throws on database errors. */
   applyEvent(event: StreamEvent): Promise<string>;
+  /** IVS StopStream on the channel; not broadcasting is not an error. */
+  stopBroadcast(channelId: string): Promise<void>;
   log(message: string, error?: unknown): void;
 };
+
+/** The database outcome that means "nobody tapped Go Live for this broadcast: stop it". */
+export const UNCLAIMED = 'unclaimed_broadcast';
 
 /** IVS `detail.event_name` → our event. Others (e.g. "Stream Failure") don't change state. */
 const EVENTS: Record<string, StreamEvent['event']> = {
@@ -91,6 +99,12 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
   try {
     const outcome = await deps.applyEvent(parsed.event);
     deps.log(`${parsed.event.event} ${parsed.event.sessionId} on ${parsed.event.channelId}: ${outcome}`);
+    if (outcome === UNCLAIMED) {
+      // Only a start can be unclaimed. A failed stop is a 500 below, so EventBridge retries; the
+      // retry finds the same outcome unless the streamer has tapped Go Live since.
+      await deps.stopBroadcast(parsed.event.channelId);
+      return json(200, { outcome, stopped: true });
+    }
     return json(200, { outcome });
   } catch (error) {
     // A 5xx makes EventBridge retry, and the database function is idempotent.
