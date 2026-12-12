@@ -63,7 +63,12 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
   so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
   a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
   **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
-- [ ] #175 `get_stream_summary` (#57)
+- [ ] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
+  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+  invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
+  push the migration to the hosted project (Reece); the summary screen is P3-APP-04
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet
 - [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take
