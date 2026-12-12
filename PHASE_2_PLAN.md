@@ -79,8 +79,8 @@ Update this list in the same PR as the work.
   streamer's `streams` row `pending → live → ended` (sets `started_at`, `ended_at`, `playback_id` =
   IVS stream id, `playback_url`). Repeats, end-before-start and delayed events from older
   broadcasts are no-ops; pgTAP tests in `supabase/tests/stream_events.test.sql`, Node tests on
-  example payloads. **Known gap for P3-APP-01:** a broadcast that starts before the app's Go Live
-  creates the pending stream leaves it pending, so the guide should say to tap Go Live first.
+  example payloads. The old gap (a broadcast started before Go Live left the stream pending) is
+  closed by #184 (unclaimed broadcasts, in PHASE_3_PLAN.md); the guide still says to tap Go Live first.
   **Not yet live:** needs the EventBridge connection and API destination in AWS (approval),
   `VIDEO_WEBHOOK_SECRET` (#71) and recorded payloads from D1; its migration was pushed Dec 8, 2026
 - [x] **P2-VID-01 StreamPlayer (#24):** `StreamPlayer` in `src/features/player/` plays an HLS URL
