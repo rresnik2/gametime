@@ -57,7 +57,7 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
   two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
   cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
   verification)
-- [ ] #184 (stacked on #174) **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+- [ ] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
   amendment): when a start event finds the streamer has no pending or live stream,
   `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
   so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
