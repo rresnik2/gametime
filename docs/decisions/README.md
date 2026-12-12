@@ -31,6 +31,7 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [025](025-launch-games-list.md) | The launch games list is the two originals plus nine genres | Decided |
 | [026](026-email-confirmation-on.md) | Email confirmation is back on | Decided |
 | [027](027-viewer-counts-from-heartbeats.md) | Viewer counts from heartbeats, not Realtime Presence | Decided |
+| [028](028-stream-caps-and-housekeeping.md) | Stream caps (Basic, 720p at 2,500 Kbps, 4 hours) and cutting off over-cap broadcasts | Decided (Dec 9, 2026, amended the same day: the webhook stops unclaimed broadcasts; not yet tried against IVS) |
 | [032](032-phase-3-dates-and-scope.md) | Phase 3: straight through the holidays, search and share cut, SMTP and contact channel added | Decided |
 
 ## Adding a record
