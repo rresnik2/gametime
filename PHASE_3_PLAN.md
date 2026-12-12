@@ -46,8 +46,29 @@ Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded her
 **In review: Sudip's PRs** (opened or updated Dec 10, 2026; each needs Reece's review. Stacked PRs
 merge bottom first; check each one's base is `main` before merging, see AGENTS.md)
 - [ ] #173 Edge Functions in CI and the deploy runbook (#70)
-- [ ] #174 stream caps and housekeeping (#61, #53; decision 028) → #184 stop unclaimed broadcasts (stacked)
-- [ ] #175 `get_stream_summary` (#57)
+- [ ] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+  Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
+  Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
+  4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
+  minute) ends pending streams after 30 min and live streams past the cap, and asks the new
+  `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so OBS is cut off.
+  pgTAP tests in `supabase/tests/stream_housekeeping.test.sql`, Node tests for `stop-streams`.
+  **Left:** push the migration, deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
+  two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
+  cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
+  verification)
+- [ ] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+  amendment): when a start event finds the streamer has no pending or live stream,
+  `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
+  so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
+  a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
+  **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
+- [ ] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
+  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+  invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
+  push the migration to the hosted project (Reece); the summary screen is P3-APP-04
 - [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029). Nothing run yet
 - [ ] #182 OBS guide error copy and screenshot list (#68). Screenshots still to take
