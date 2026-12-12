@@ -175,7 +175,7 @@ scripts/generate-icons.mjs # npm run icons
 games/
 ├─ ringward/               # the MVP game, fish in a barrel (Vite + TypeScript, own package.json)
 ├─ engine/                 # shared session engine: roles and house rules for every game (decision 014, proposed)
-└─ the-biosphere-realm/    # not picked; a regular game (static page, separate from the app)
+└─ the-biosphere-realm/    # ships in the MVP too (decision 017): static page, build-web.mjs bundles the engine
 docs/
 ├─ decisions/              # one record per decision
 └─ wireframes/index.html   # low-fi wireframes for every MVP screen (self-contained)
@@ -200,7 +200,7 @@ Games are standalone web builds, kept out of the Expo app's build, lint, typeche
 - **The Biosphere Realm:** serve the `games/` folder (it loads `../engine/`), for example
   `python3 -m http.server 8092 --directory games`, then open http://localhost:8092/the-biosphere-realm/.
   For a simulated shared session (host controls, 2 players, 2 AIs, 40 viewers), add
-  `?session&host&players=2&ai=2&viewers=40`.
+  `?session&host&players=2&ai=2&viewers=40`. Deployable build: see "Building The Biosphere Realm" below.
 - **Session engine and Biosphere tests:** `npm run test:games` (Node 24, no install needed). Rules and
   how to plug in a game: [games/engine/README.md](games/engine/README.md).
 
@@ -243,3 +243,41 @@ Verify that a branch with a pull request gets its own Ringward preview URL and t
 production deployment comes from `main`. If deployment protection is enabled, sign in
 to Vercel to check the preview. Open both deployments and start a round, then record the
 verified production URL in `AGENTS.md` under "Where things live".
+
+### Building The Biosphere Realm
+
+The page loads the shared engine from `../engine/`, outside its own folder, so a deploy of the
+folder alone would lose shared sessions. `node games/the-biosphere-realm/build-web.mjs` (plain
+Node, no install) copies the game and `games/engine/gametime-engine.js` into
+`games/the-biosphere-realm/dist/web/` and points the page at `engine/gametime-engine.js`. It fails
+if any local script or stylesheet is missing. Check it with
+`python -m http.server 8093 --directory games/the-biosphere-realm/dist/web` and open
+http://localhost:8093/?session&host&players=2&ai=2&viewers=40. CI's "Engine" job runs
+`npm run test:games` (which also builds and loads the output headless) on every PR and push to
+`main`, then uploads the build as the `biosphere-dist` artifact.
+
+### Deploying The Biosphere Realm to Vercel
+
+Like Ringward, it gets its own Vercel project (decision 017). Create it once in the Vercel
+dashboard (Add New → Project → import `rresnik2/gametime` again) with:
+
+| Setting | Value |
+|---|---|
+| Project name | `the-biosphere-realm` |
+| Root Directory | `games/the-biosphere-realm` |
+| Include files outside the Root Directory in the Build Step | **Enabled** (the default; the build copies `../engine/`) |
+| Framework and build | Framework Preset "Other"; install, build and output come from [the game's Vercel config](games/the-biosphere-realm/vercel.json): no install, `node build-web.mjs`, output `dist/web`. Leave the dashboard overrides off |
+| Node.js version | 24.x |
+| Production branch | `main` |
+| Preview deployments | Automatic Git previews on. Disable **Skip deployment** for unaffected changes if it is enabled: an engine-only change is outside the Root Directory and must still redeploy |
+| Environment variables | None |
+
+Then open the production URL and `…/?session&host&players=2&ai=2&viewers=40`: the world draws,
+the session panel shows, and the browser console has no errors. Record the verified production
+URL in `AGENTS.md` under "Where things live", and add a migration that sets the
+`the-biosphere-realm` row's `games.play_url` to it (migration `20261208000200`, P3-DATA-06, left
+it null).
+
+The "Claude rules a kingdom" switch needs the ruler bridge on the player's own computer
+(`http://127.0.0.1:8787`). A deployed https page can't call it, so the game only offers the switch
+on a page served from localhost, or with `?bridge` in the URL.

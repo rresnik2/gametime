@@ -170,6 +170,12 @@ Update this list in the same PR as the work.
   deployed yet
 
 **In progress**
+- [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, in review (#139, updated Dec 9, 2026):
+  `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
+  builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The
+  "Claude rules" bridge is only called from localhost or with `?bridge`. **Left:** Reece (or Sudip in
+  a browser) creates the Vercel project (steps in AGENTS.md "Where things live"), the URL goes in
+  `AGENTS.md`, and a follow-up migration sets the row's `games.play_url` (left null by `20261208000200`)
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
   check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before
@@ -190,7 +196,7 @@ Update this list in the same PR as the work.
   tail. **Left:** the same run on a real mid-range Android and an iPhone. Landscape joining moved
   to Phase 3 with #93
 - [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
-  OBS capture machine first), #139 (Biosphere deploy: create its Vercel project, and "Refs #130"),
+  OBS capture machine first), #139 (Biosphere deploy: review points fixed Dec 9, 2026; its Vercel project waits for Reece),
   #143 and #145 (changes requested, not yet
   addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
   (online duo: Phase 3, decision 021)

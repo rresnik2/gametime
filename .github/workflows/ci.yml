@@ -104,6 +104,8 @@ jobs:
 
   # The shared session engine (games/engine, decision 014) and its first game adapter, The Biosphere
   # Realm, run end to end with the real simulation headless. No install: plain Node. Not a required check.
+  # It runs on every PR and push to main (no path filter), so any change to games/engine/ or
+  # games/the-biosphere-realm/ is tested; test:games also checks the deployable build (#130).
   engine:
     name: Engine (session rules, Biosphere end to end)
     runs-on: ubuntu-latest
@@ -114,3 +116,11 @@ jobs:
           node-version: 24
       - name: Test
         run: npm run test:games
+      - name: Build The Biosphere Realm (what its Vercel project deploys)
+        run: node games/the-biosphere-realm/build-web.mjs
+      - name: Upload The Biosphere Realm static build
+        uses: actions/upload-artifact@v6
+        with:
+          name: biosphere-dist
+          path: games/the-biosphere-realm/dist/web/
+          if-no-files-found: error

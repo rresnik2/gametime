@@ -32,6 +32,17 @@ python3 build.py
 
 This writes `dist/the-biosphere-realm.html`, a self-contained copy you can share or drop anywhere.
 
+### Web build (GameTime deploy)
+
+```sh
+node build-web.mjs
+```
+
+This writes `dist/web/`: the page, `style.css`, `src/` and the shared engine at
+`engine/gametime-engine.js`, so the folder works on any static host with shared sessions. It's what
+the game's Vercel project deploys ([`vercel.json`](vercel.json); settings in the repo README,
+"Deploying The Biosphere Realm to Vercel"). `test/build.test.cjs` builds it and loads it headless.
+
 ## Shared sessions (GameTime)
 
 In GameTime the world can be shared, on the session engine in [`../engine`](../engine/README.md)
@@ -56,7 +67,7 @@ Open any kingdom's Realm Codex, go to **History** and press **Ask Claude for a c
 
 ## Let Claude rule a kingdom
 
-Run `node tools/ruler-bridge/bridge.js` on your computer, open any kingdom's Realm Codex, and press **👑 Let Claude rule**. Every 3 years Claude reads the kingdom's situation and picks one move (war, peace, alliance, a new village, patronage of the arts, or waiting), with a royal decree. The game checks that every move is legal before it happens. The bridge uses your Claude Code login through `claude -p`, and it works from GitHub Pages too. See [tools/ruler-bridge/README.md](tools/ruler-bridge/README.md).
+Run `node tools/ruler-bridge/bridge.js` on your computer, open any kingdom's Realm Codex, and press **👑 Let Claude rule**. Every 3 years Claude reads the kingdom's situation and picks one move (war, peace, alliance, a new village, patronage of the arts, or waiting), with a royal decree. The game checks that every move is legal before it happens. The bridge uses your Claude Code login through `claude -p`. The page only calls it when it is served from your computer (`localhost`), or with `?bridge` in the URL: a deployed https page can't reach `http://127.0.0.1:8787` (mixed content), so there the switch is hidden. See [tools/ruler-bridge/README.md](tools/ruler-bridge/README.md).
 
 ## Faith, culture and history
 
