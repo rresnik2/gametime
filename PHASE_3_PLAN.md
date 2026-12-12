@@ -88,7 +88,11 @@ merge bottom first; check each one's base is `main` before merging, see AGENTS.m
   #130's URL exists
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] Phase 4 tickets started early: #177 fallback loop (#79), #183 cost check (#88)
+- [ ] Phase 4 tickets started early: #177 fallback loop (#79): `scripts/fallback-loop/`, ffmpeg loop
+  to a house account during set hours, off at 2+ real live streams, "replay loop" title on its
+  stream row, Node tests; left: the recording (#81), a house account and a live test. #183 cost
+  check (#88): `docs/cost-usage-check.md`, read-only IVS and Supabase usage scripts, projection to
+  demo day, AWS Budgets steps; left: run it once IVS has usage, Reece checks the budget and spend cap
 - [ ] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
   (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
 - [ ] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece is away:

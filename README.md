@@ -41,6 +41,7 @@ date picker). Use a development build instead:
 | `npm run build:web` | Static web export to `dist/` |
 | `npm run icons` | Regenerate the app icons, splash and favicon from `assets/brand/mark.svg` |
 | `npm run legal:docs` | Rewrite `docs/legal/*.md` from `src/features/legal/documents.ts` (Jest fails if they differ) |
+| `scripts/cost-check/aws-usage.sh`, `supabase-usage.sh` | Read-only IVS and Supabase usage for the cost check (P4-OPS-04); steps in [docs/cost-usage-check.md](docs/cost-usage-check.md) |
 | `scripts/create-backlog-issues.sh` | Validate `docs/backlog.md` and preview its GitHub issues; `--apply` files tickets that don't have an issue yet (public repo: ask the project lead first) |
 | `npm run game` | Install and run the original game, Ringward: fish in a barrel (separate from the app) |
 
