@@ -32,6 +32,17 @@ python3 build.py
 
 This writes `dist/the-biosphere-realm.html`, a self-contained copy you can share or drop anywhere.
 
+### Web build (GameTime deploy)
+
+```sh
+node build-web.mjs
+```
+
+This writes `dist/web/`: the page, `style.css`, `src/` and the shared engine at
+`engine/gametime-engine.js`, so the folder works on any static host with shared sessions. It's what
+the game's Vercel project deploys ([`vercel.json`](vercel.json); settings in the repo README,
+"Deploying The Biosphere Realm to Vercel"). `test/build.test.cjs` builds it and loads it headless.
+
 ## Shared sessions (GameTime)
 
 In GameTime the world can be shared, on the session engine in [`../engine`](../engine/README.md)
@@ -56,7 +67,7 @@ Open any kingdom's Realm Codex, go to **History** and press **Ask Claude for a c
 
 ## Let Claude rule a kingdom
 
-Run `node tools/ruler-bridge/bridge.js` on your computer, open any kingdom's Realm Codex, and press **👑 Let Claude rule**. Every 3 years Claude reads the kingdom's situation and picks one move (war, peace, alliance, a new village, patronage of the arts, or waiting), with a royal decree. The game checks that every move is legal before it happens. The bridge uses your Claude Code login through `claude -p`, and it works from GitHub Pages too. See [tools/ruler-bridge/README.md](tools/ruler-bridge/README.md).
+Run `node tools/ruler-bridge/bridge.js` on your computer, open any kingdom's Realm Codex, and press **👑 Let Claude rule**. Every 3 years Claude reads the kingdom's situation and picks one move (war, peace, alliance, a new village, patronage of the arts, or waiting), with a royal decree. The game checks that every move is legal before it happens. The bridge uses your Claude Code login through `claude -p`. The page only calls it when it is served from your computer (`localhost`), or with `?bridge` in the URL: a deployed https page can't reach `http://127.0.0.1:8787` (mixed content), so there the switch is hidden. See [tools/ruler-bridge/README.md](tools/ruler-bridge/README.md).
 
 ## Faith, culture and history
 
@@ -151,6 +162,29 @@ Kingdoms research (more people, teachers and a great hall make it faster) and di
 - The **Seasons** button in the header holds the world in one season, or lets them turn. The 🔓 lock beside the clock holds the time of day (tap the clock to pick another), and the lock beside the weather holds the weather. The four seasons pass within each year (months 1-3 spring, 4-6 summer, 7-9 autumn, 10-12 winter). Each change of season dissolves across the whole map, recoloring land, trees and sea, and shifting the weather.
 - The **Domains** button shows a colour layer for each kingdom with crisp borders, bold when zoomed out and fading as you zoom in. Every tile has exactly one owner, a kingdom cannot found itself or build on another kingdom's land (unless the two are at war), and the side panel shows each kingdom's share of the world.
 
+## Streaming it: the stream view
+
+GameTime viewers watch on a phone. A 1920 × 1080 OBS capture shows at about a fifth of its size in
+the feed's ~390 px card and at about 0.4× full screen on a landscape phone, so the desktop layout's
+map labels (11–15 px) and panels (13 px) can't be read there. Open the game with **`?stream`** (or
+press **V**) when streaming:
+
+- a banner over the top of the map carries the status line someone who swipes in reads first
+  (decision 012): *Year 30 · 8 kingdoms · 1 war*, then the largest kingdom and the war, then for 9 s
+  the latest big event (a viewer's omen with their name, a war, a fallen kingdom, a peace). The first
+  line is about 58 px at 1920 wide, about 12 px in the feed card;
+- kingdom labels (22–30 px) and floating texts (20 px and up) are about twice as large;
+- the overview panel folds away (the **Overview** button opens it), so the map gets the width, and the
+  "Tap anywhere to turn on sound" tip is hidden.
+
+The banner sits at the top because the app draws the streamer's name and title over the bottom of
+the video and its buttons down the right edge. It covers the top of the map, so labels up there can
+hide behind it; zoom or pan. `shots.html` (dev only, not deployed) draws the game at the capture size
+inside a phone: `?view=card`, `?view=land` or `?view=raw`, plus `&extra=stream`, `&years=30`, `&zones`.
+
+**Cover art:** `cover.png` (512 × 512, no lettering: the app's tile draws the name over it) is drawn in
+code by `tools/cover.html` and deployed at `<production URL>/cover.png` for the games list (#58).
+
 ## Panels
 
 - **Chronicle.** The book button next to Inspect and Move (or the `C` key) opens the Chronicle of the whole world.
@@ -167,6 +201,7 @@ Kingdoms research (more people, teachers and a great hall make it faster) and di
 | Inspect | Tap any person, animal, boat or building |
 | Tray tabs | `1` to `6` |
 | Chronicle | `C` |
+| Stream view (big status banner and labels) | `V`, or `?stream` |
 | Close panels | Escape |
 
 ## Project layout
@@ -186,5 +221,8 @@ Kingdoms research (more people, teachers and a great hall make it faster) and di
 | `src/ui.js` | Tools, inspector, side panel, input and the main loop |
 | `src/session.js` | GameTime only: the session-engine adapter (roles, omens, decrees, status line) |
 | `src/session-local.js` | GameTime only: `?session`, a simulated shared session with its panel |
+| `src/stream.js` | GameTime only: the stream view (`?stream` or V) |
+| `cover.png`, `tools/cover.html` | The games list's cover art and the page that draws it |
+| `shots.html` | Dev only: the game at the capture size inside a phone, for readability checks |
 
 The simulation runs at a fixed rate (20 steps per second at 1x) and the renderer interpolates between steps, so movement stays smooth at any frame rate.
