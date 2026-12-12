@@ -195,11 +195,9 @@ Update this list in the same PR as the work.
   ms, p90 1.35 s → 347 ms, PSS about 470 → 430 MB. The emulator has 1 vCPU, which inflates its
   tail. **Left:** the same run on a real mid-range Android and an iPhone. Landscape joining moved
   to Phase 3 with #93
-- [ ] **Sudip's PRs still open** (reviewed Dec 3, 2026): #137 (#28: run the 60 fps check on the
-  OBS capture machine first), #139 (Biosphere deploy: review points fixed Dec 9, 2026; its Vercel project waits for Reece),
-  #143 and #145 (changes requested, not yet
-  addressed; when #143 lands, its `isTyping` guard goes before the sound keys in `main.ts`), #146
-  (online duo: Phase 3, decision 021)
+- [ ] **Sudip's PRs still open** (Dec 11, 2026): #143 and #145 (approved Dec 11, 2026; each needs
+  one end-to-end run against a real Supabase stack before merging; when #143 lands, its `isTyping`
+  guard goes before the sound keys in `main.ts`), #146 (online duo: Phase 3, decision 021)
 
 - [ ] **P2-GAME-04 stream readability pass (#30)**, in #188 (Dec 10, 2026): portrait is declared;
   checked in the browser at phone size (a 1080×1920 capture in a 390 px feed card, a 1920×1080 one
