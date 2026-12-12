@@ -1,3 +1,5 @@
+// deno-lint-ignore-file require-await
+// (Test doubles implement async interfaces and often have nothing to await.)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { channelName, handle, type Deps, type StreamKeyRow } from './handler.ts';

@@ -1,6 +1,6 @@
--- The games list and play_url (P3-DATA-06). Run with `npm run db:test` (needs the local stack).
+-- The games list, play_url and cover art (P3-DATA-06, P3-GAME-01). Run with `npm run db:test` (needs the local stack).
 begin;
-select plan(6);
+select plan(7);
 
 select results_eq(
   $$ select slug from public.games where is_original order by slug $$,
@@ -20,6 +20,12 @@ select is(
 select throws_ok(
   $$ update public.games set play_url = 'http://example.com' where slug = 'ringward' $$,
   '23514', null, 'play_url must be https'
+);
+
+select is(
+  (select cover_art_url from public.games where slug = 'ringward'),
+  'https://ringward-umber.vercel.app/cover.png',
+  'Ringward has cover art from its own deployment (P3-GAME-01)'
 );
 
 -- Clients read games but never change them (service role only).
