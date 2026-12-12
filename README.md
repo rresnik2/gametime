@@ -45,8 +45,8 @@ date picker). Use a development build instead:
 | `npm run game` | Install and run the original game, Ringward: fish in a barrel (separate from the app) |
 
 CI runs lint, typecheck, tests and the web build on every pull request
-([.github/workflows/ci.yml](.github/workflows/ci.yml)), plus a separate job that tests and
-builds the game.
+([.github/workflows/ci.yml](.github/workflows/ci.yml)), plus separate jobs that test and
+build the game and lint and type-check the Edge Functions with Deno.
 
 ## Database (Supabase)
 
@@ -92,6 +92,42 @@ Vercel and EAS (preview and production) already have its URL and publishable key
   `IVS_AWS_SECRET_ACCESS_KEY`, #71) as well as their own; set them before deploying either.
 - **Database password:** needed for `link` and `db push`. It's in the maintainer's macOS
   Keychain as "Supabase GameTime database password"; it's never stored in the repo.
+
+### Edge Functions
+
+The functions live in `supabase/functions/<name>/` (`index.ts` is the Deno entry, `handler.ts`
+the tested logic). CI checks them on every pull request: `npm run test:functions` in the App job,
+and `deno lint` plus `deno check` in the "Edge Functions" job. To run the Deno checks yourself
+(needs [Deno 2](https://docs.deno.com/runtime/getting_started/installation/)):
+
+```bash
+cd supabase/functions && deno lint && deno check */index.ts */handler.ts
+```
+
+**Deploying to the hosted project** is done by Reece (a member of the Supabase organization;
+Sudip isn't). Deploy only from an up-to-date `main`, after the function's PR and any migration it
+needs have merged and the migration is pushed (`db push --remote`):
+
+```bash
+npx supabase login                     # once per machine
+npx supabase secrets list --project-ref ptswfeemhjkbmhgrjdqj   # names only; check the function's secrets are there
+npx supabase functions deploy <name> --project-ref ptswfeemhjkbmhgrjdqj
+```
+
+Always pass `--project-ref`, so the target is explicit rather than whatever project the folder
+happens to be linked to. `functions deploy` reads
+`verify_jwt` from `supabase/config.toml` (`video-webhook` has it off). Set a secret with
+`npx supabase secrets set --project-ref ptswfeemhjkbmhgrjdqj --env-file <file>`, using a file
+outside the repo that you delete afterwards, so the value never lands in shell history or git.
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by the platform.
+
+| Function | Secrets to set before deploying | Notes |
+|---|---|---|
+| `create-live-stream` | `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY` (IAM user for IVS, #71); optional `IVS_AWS_REGION` (default `us-west-2`) | Called by the app with the user's JWT |
+| `video-webhook` | `VIDEO_WEBHOOK_SECRET` (the same value goes in the EventBridge connection's `x-gametime-webhook-secret` header) | `verify_jwt = false`; called by EventBridge |
+
+After deploying, `npx supabase functions list --project-ref ptswfeemhjkbmhgrjdqj` shows the new
+version, and the function's logs are in the dashboard (Edge Functions → the function → Logs).
 
 ## Native builds (EAS)
 
