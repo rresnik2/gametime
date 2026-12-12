@@ -10,6 +10,7 @@ const SECRET = 'test-secret-value';
 
 function world(apply?: Deps['applyEvent']) {
   const applied: StreamEvent[] = [];
+  const stopped: string[] = [];
   const logs: string[] = [];
   const deps: Deps = {
     secret: SECRET,
@@ -19,11 +20,14 @@ function world(apply?: Deps['applyEvent']) {
         applied.push(event);
         return event.event === 'start' ? 'live' : 'ended';
       }),
+    stopBroadcast: async (channelId) => {
+      stopped.push(channelId);
+    },
     log: (message) => {
       logs.push(message);
     },
   };
-  return { deps, applied, logs };
+  return { deps, applied, stopped, logs };
 }
 
 function post(body: unknown, secret: string | null = SECRET) {
@@ -118,6 +122,34 @@ test('the outcome from the database is passed through (duplicates are fine)', as
   const response = await handle(post(fixture('stream-end')), w.deps);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { outcome: 'duplicate' });
+});
+
+test('an unclaimed broadcast (no Go Live in the app) is stopped at IVS', async () => {
+  const w = world(async () => 'unclaimed_broadcast');
+  const response = await handle(post(fixture('stream-start')), w.deps);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { outcome: 'unclaimed_broadcast', stopped: true });
+  assert.deepEqual(w.stopped, ['arn:aws:ivs:us-west-2:123456789012:channel/AbCdef1G2hij']);
+});
+
+test('no other outcome stops anything (a delayed start while live is no_pending_stream)', async () => {
+  for (const outcome of ['live', 'duplicate', 'no_pending_stream', 'unknown_channel', 'ended', 'no_matching_stream']) {
+    const w = world(async () => outcome);
+    const response = await handle(post(fixture('stream-start')), w.deps);
+    assert.equal(response.status, 200, outcome);
+    assert.deepEqual(await response.json(), { outcome });
+    assert.deepEqual(w.stopped, [], outcome);
+  }
+});
+
+test('a failed stop is a 500 so EventBridge retries', async () => {
+  const w = world(async () => 'unclaimed_broadcast');
+  w.deps.stopBroadcast = async () => {
+    throw new Error('IVS ThrottlingException (429)');
+  };
+  const response = await handle(post(fixture('stream-start')), w.deps);
+  assert.equal(response.status, 500);
+  assert.ok(w.logs.some((line) => line.includes('failed')));
 });
 
 test('only POST is allowed', async () => {
