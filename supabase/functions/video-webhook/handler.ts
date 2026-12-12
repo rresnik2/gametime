@@ -8,6 +8,10 @@
 // `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql).
 // Dependencies are injected so this runs under `node --test`; `index.ts` wires the real ones.
 
+import { secretsMatch } from '../_shared/secrets.ts';
+
+export { secretsMatch };
+
 export const SECRET_HEADER = 'x-gametime-webhook-secret';
 
 export type StreamEvent = {
@@ -33,19 +37,6 @@ const EVENTS: Record<string, StreamEvent['event']> = {
 
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-}
-
-const encoder = new TextEncoder();
-
-/** Compares secrets without leaking where they differ (hashing first evens out lengths). */
-export async function secretsMatch(given: string | null, expected: string): Promise<boolean> {
-  if (!given || !expected) return false;
-  const [a, b] = await Promise.all(
-    [given, expected].map(async (s) => new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(s)))),
-  );
-  let diff = 0;
-  for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
-  return diff === 0;
 }
 
 type Parsed = { ok: true; event: StreamEvent | null; name: string } | { ok: false };
