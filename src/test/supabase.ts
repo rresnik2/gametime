@@ -30,6 +30,7 @@ export type TableQuery = {
 
 type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
 type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
+type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
 type AuthListener = (event: string, session: Session | null) => void;
 type ChangeFilter = { event: string; schema?: string; table?: string };
 type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
@@ -42,6 +43,7 @@ function createState() {
   return {
     rpc: new Map<string, RpcHandler>(),
     tables: new Map<string, TableHandler>(),
+    functions: new Map<string, FunctionHandler>(),
     session: null as Session | null,
     listeners: new Set<AuthListener>(),
     channels: [] as FakeChannel[],
@@ -49,6 +51,7 @@ function createState() {
       rpc: [] as { name: string; args: Record<string, unknown> | undefined }[],
       from: [] as TableQuery[],
       channels: [] as string[],
+      functions: [] as { name: string; body: unknown }[],
     },
     unanswered: [] as string[],
   };
@@ -140,6 +143,13 @@ function createClient() {
       return Promise.resolve(handler ? handler(args) : noAnswer(`rpc('${name}')`)).then(settle);
     },
     from: (table: string) => queryBuilder(table),
+    functions: {
+      invoke: (name: string, options: { body?: unknown } = {}) => {
+        state.calls.functions.push({ name, body: options.body });
+        const handler = state.functions.get(name);
+        return Promise.resolve(handler ? handler(options.body) : noAnswer(`functions.invoke('${name}')`)).then(settle);
+      },
+    },
     channel,
     removeChannel: async (ch: { fake?: FakeChannel }) => {
       if (ch.fake) ch.fake.open = false;
@@ -188,6 +198,10 @@ export const fakeSupabase = {
   },
   onTable(table: string, handler: TableHandler | FakeResult) {
     state.tables.set(table, typeof handler === 'function' ? handler : () => handler);
+  },
+  /** Answers `functions.invoke(name)`: an Edge Function's JSON as `data`, or an `error`. */
+  onFunction(name: string, handler: FunctionHandler | FakeResult) {
+    state.functions.set(name, typeof handler === 'function' ? handler : () => handler);
   },
   /** The session `getSession()` returns. Set it before rendering, or call `signIn()` after. */
   setSession(session: Session | null) {

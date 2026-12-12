@@ -406,3 +406,19 @@ dd .nm-in{font-weight:700}
 .rule{border-bottom:2px solid var(--muted);padding-bottom:8px;margin-bottom:10px}
 .rule code{font-size:11px}
 .rule .log{margin-top:4px}
+
+/* ---- stream view (stream.js, ?stream or V): readable on a phone through OBS ---- */
+.app.stream{grid-template-columns:226px minmax(0,1fr);grid-template-areas:"top top" "tray stage" "tray hint"}
+.app.stream .side{display:none}
+.app.stream .side.open{display:flex;position:fixed;right:12px;top:64px;bottom:12px;width:300px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.app.stream .only-narrow{display:inline-block}
+.app.stream .stage .tip{display:none}
+.stream-bar{position:absolute;left:50%;top:1.2vw;transform:translateX(-50%);max-width:calc(100% - 24px);box-sizing:border-box;
+  background:rgba(8,10,24,.86);border:3px solid rgba(255,255,255,.22);border-radius:14px;padding:.5vw 1.4vw .6vw;
+  text-align:center;color:#fff;pointer-events:none;z-index:4;text-shadow:0 2px 0 #000}
+.stream-bar[hidden],.stream-bar [hidden]{display:none}
+.stream-bar p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* sized from the capture width: at 1920 px the first line is about 62 px, about 12 px in a 390 px feed card */
+.stream-bar .sb-main{font:600 3vw/1.15 var(--pixel2)}
+.stream-bar .sb-detail{font:600 1.75vw/1.3 var(--body);color:#e8e0ff;margin-top:.25vw}
+.stream-bar .sb-event{font:700 1.75vw/1.3 var(--body);color:#ffd76a;margin-top:.25vw}

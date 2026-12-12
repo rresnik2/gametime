@@ -116,7 +116,16 @@ Reply with only this JSON, no other text:
   }
 
   /* ---- talking to the bridge ---- */
-  const status={url:'http://127.0.0.1:8787',online:null,busy:new Set(),last:''};
+  /* The bridge runs on the player's own computer. Only a page served from this computer, or opened with ?bridge, calls it:
+     on the https production page a call to http://127.0.0.1 is mixed content and always fails, so there the switch is hidden
+     and every kingdom rules itself (a saved world's Claude kingdoms included). */
+  function bridgeAllowed(loc){
+    if(!loc)return false;
+    if(/[?&]bridge(=|&|$)/.test(loc.search||''))return true;
+    const h=String(loc.hostname||'').toLowerCase();
+    return h==='localhost'||h==='127.0.0.1'||h==='[::1]'||h==='::1'||h.endsWith('.localhost');
+  }
+  const status={url:'http://127.0.0.1:8787',enabled:bridgeAllowed(typeof location!=='undefined'?location:null),online:null,busy:new Set(),last:''};
   async function ask(sit,last,errors){
     const r=await fetch(status.url+'/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({situation:sit,last,errors})});
     const j=await r.json().catch(()=>({}));
@@ -124,6 +133,7 @@ Reply with only this JSON, no other text:
     return j.text;
   }
   async function turn(T){
+    if(!status.enabled)return;
     status.busy.add(T.id);
     try{
       let sit=situation(T),last=null,errors=null,d=null;
@@ -148,7 +158,7 @@ Reply with only this JSON, no other text:
   }
   /* called from yearly(): start any turns that are due. They finish later, between frames, never inside a sim step */
   function rulerYear(){
-    if(typeof fetch!=='function')return;
+    if(typeof fetch!=='function'||!status.enabled)return;
     for(const T of tribes){
       if(!T.alive||!T.claude||status.busy.has(T.id))continue;
       if(year()-(T.ruledAt??-99)<RULE_YEARS)continue;
@@ -156,11 +166,12 @@ Reply with only this JSON, no other text:
     }
   }
   async function ping(){
+    if(!status.enabled){status.online=false;status.last='the bridge is only used on a page served from this computer';return false}
     try{const r=await fetch(status.url+'/health');status.online=r.ok;const j=await r.json();status.last=j.model||''}
     catch(e){status.online=false;status.last=e.message}
     return status.online;
   }
 
-  return {RULE_YEARS,REACH,ACTIONS,SYSTEM,DECREE_MAX,prompt,checkRequest,checkDecision,situation,apply,remember,turn,rulerYear,ping,status};
+  return {RULE_YEARS,REACH,ACTIONS,SYSTEM,DECREE_MAX,prompt,checkRequest,checkDecision,situation,apply,remember,turn,rulerYear,ping,status,bridgeAllowed};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RULER;
