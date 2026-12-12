@@ -149,6 +149,13 @@ Update this list in the same PR as the work.
   `ringward:<stream_id>` with the username from `profiles`. Node tests for every refusal and a
   spoofed name. **Left (Reece):** push the migration, deploy the function (README → "Edge
   Functions", from #173); no secrets of its own. The app's Raid sheet (P3-APP-15) calls it
+- [x] **P3-DATA-09 `biosphere-omen` Edge Function (#129)**, PR open Dec 9, 2026, stacked on
+  #107's: same checks as `ringward-launch` (shared `_shared/viewer-action.ts`), plus omens on,
+  lightning only with chaos on, the adapter's five kinds and a 5 s cooldown (the adapter's
+  `viewerCooldownMs`); sends `omen` `{ request_id, viewer_id, kind, kingdom, by }` on
+  `biosphere:<stream_id>`. Node tests for every refusal and a spoofed name. **Left:** deploy
+  (Reece, after #107's migration is pushed); the Biosphere host doesn't listen on the channel yet
+  (P3-GAME-08, #132) and the app's Omen sheet (P3-APP-16) isn't built
 
 - [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
