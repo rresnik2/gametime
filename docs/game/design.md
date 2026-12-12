@@ -2,8 +2,8 @@
 
 - **Status:** chosen ([decision 009](../decisions/009-game-concept.md), Nov 17, 2026). "Ringward"
   is the working title in code and paths; the final name is the team's call (009 proposes three).
-- **Updated:** Nov 17, 2026
-- **Greybox:** [`games/ringward/`](../../games/ringward/) (plain Canvas + TypeScript, Vite)
+- **Updated:** Dec 10, 2026 (final art, title screen, feedback effects, readability pass)
+- **Game:** [`games/ringward/`](../../games/ringward/) (plain Canvas + TypeScript, Vite)
 - **Multiplayer and viewers:** [decision 010](../decisions/010-game-multiplayer-and-viewers.md);
   networking in [hosting-and-interaction.md](hosting-and-interaction.md)
 
@@ -122,18 +122,23 @@ The rules in `games/ringward/src/game.ts` keep neutral names; only the screen us
 characters, a wooden barrel, and an old-timey finish, with strong contrast so it reads on a phone
 and the HUD stays clear under the app's overlay. P1's shield keeps a faded GameTime purple as a
 small link to the app. All colours live at the top of
-`games/ringward/src/render.ts` (`THEME` for the scene, `VINTAGE` for the screen).
+`games/ringward/src/art.ts` (`THEME` for the scene, `VINTAGE` for the screen). Every shape is
+drawn in code (P3-GAME-01, Dec 10, 2026): no image files, nothing traced or taken from another game.
+Everything has a dark ink outline like an old cartoon, which is also what keeps it readable over
+the water and the grain at phone size.
 
 | Element | Colour |
 |---|---|
 | Goldfish / shading, bumps, ink outline | `#E98A3C` / `#C96A28`, `#F2B27A`, `#1A1410` |
 | Lips | red `#D8323A` |
 | Flowers | P1 hibiscus `#E0708E`, P2 plumeria `#F4E7C8`, mustard centres `#E3B04B` |
-| Barrel staves / joints, rope hoop | `#8A5A2E` / `#5A3818`, `#D8B37A` |
-| Water (centre → edge), lily pads, leaves | `#3F7F78` → `#1F3E3E`, `#6E9452`, `#789F55` |
-| Cannonballs | iron `#1A1410` with a faded-red `#D2483C` rim while incoming, cream smoke puffs |
-| Shields P1 / P2 | faded purple `#8E6CC4` / cream `#E9DCBE`, perfect zone lighter |
-| Background, tent stripes | ink `#17110D`, `#211812` |
+| Goldfish belly | `#F6B878` |
+| Barrel staves (two tones) / joints, rope hoop, slot nails | `#8A5A2E`, `#9A6634` / `#5A3818`, `#D8B37A`, brass `#E3B04B` on the 12 throw slots |
+| Water (centre → edge → under the rim), lily pads, leaves | `#3F7F78` → `#1F3E3E` → `#142A2A`, `#6E9452`, `#789F55` |
+| Cannonballs | iron shaded `#6A5E54` → `#2A221C` → `#0E0A08`, a faded-red `#D2483C` ring and ink edge while incoming, cream smoke puffs; grey once bounced |
+| Shields P1 / P2 | faded purple `#8E6CC4` / cream `#E9DCBE`, perfect zone lighter, ink outline, rivets, on a wooden stick `#A87642` |
+| Background, tent stripes, valance | ink `#17110D`, faded red-brown `#2E1915`, a scalloped `#7A231C` valance along the top |
+| Logo ribbon / folds, marquee bulbs | `#B23A30` / `#7A231C`, lit `#F6D88A`, off `#6B5332` |
 | Text (score, cards), secondary text | cream `#F4E7C8`, tan `#C9B591` |
 | Warnings, BONK!, FRENZY! | faded red `#D2483C` |
 | Bubbles (lives), perfect-block points | sea green `#8CC7A8` |
@@ -141,8 +146,32 @@ small link to the app. All colours live at the top of
 
 **Old-film finish** over everything, kept light so text and balls stay readable on a phone: a warm
 sepia wash, a vignette, fine grain, the odd vertical scratch and a gentle flicker. **Lettering:**
-a slab-serif poster face (Rockwell where installed, Georgia otherwise; the final font gets licensed
-or bundled in Phase 3), with double rules on the title card.
+a slab-serif poster face (Rockwell where installed, Georgia otherwise), with double rules on the
+result card. The HUD numbers and pops have an ink outline so they read over anything.
+
+**Title screen and logo** ([screenshots](art/)): the logo is a carnival marquee arch of bulbs over
+an arched red ribbon with RINGWARD in cream, and an ink plate under it saying FISH IN A BARREL. It
+sits over the top of the barrel; the fish idles in the middle; a cream carnival ticket below says
+what to do and the keys; "CLICK OR PRESS SPACE" pulses under it. If the team renames the game
+(decision 009), the name is one string in `drawLogo()`.
+
+**Cover art** (the app's game tiles, `games.cover_art_url`): `games/ringward/public/cover.png`,
+512 × 512, served at https://ringward-umber.vercel.app/cover.png: the barrel, the fish after one
+bonk and three cannonballs, no lettering (the tile writes the name over it). Made from the game's
+own drawing code with `shots.html?scene=cover` (README).
+
+**Feedback effects** (P3-GAME-03), all sized to the barrel so they read on a phone:
+| Moment | Effect |
+|---|---|
+| Block / perfect block | Sparks fan out from the shield (gold, more of them and a ring for a perfect); "+10" (cream) or "+25" and PERFECT! (green and gold) punch in big and settle, beside the ball's path, on the other side from a thrower's name |
+| BONK | BONK! in cream on a red comic burst, a splash ring and droplets round the fish, a white flash, a squash and a short screen shake; the bubble that goes bursts in the HUD |
+| Multiplier up | The "x3" punches in |
+| Last 10 seconds | The timer turns red and pulses on each new second (FRENZY! already turns it red) |
+| STILL SWIMMING | The card drops in with a bounce; petals rain down the column |
+| DIZZY! / VIEWERS WIN | The card drops in; a bigger screen jolt and stars burst out from the fish |
+
+Effect timings are in `games/ringward/src/fx.ts` (unit tested); difficulty and pacing are untouched
+until playtest #1's findings.
 
 Original: generic vintage-film and carnival-postcard cues, not the style of any particular game
 or studio, and nothing borrowed from an existing fish game's characters (no stripes, no
@@ -161,6 +190,17 @@ portrait games).
 For streaming, the OBS canvas is portrait (1080×1920, or 720×1280 to save bandwidth). The
 streamer plays in a tall browser window, or full screen and crops the capture to the column;
 press **G** (or add `?guides`) to show it. Check it in the OBS stream test.
+
+**Readability pass** (P2-GAME-04, Dec 10, 2026, [screenshots](art/)): a 1080×1920 capture scaled
+into a 390 px wide phone keeps the score about 55 px tall, the timer and multiplier about 25 px and
+names about 12 px, all ink-outlined. Fixed then: the time, multiplier, BONK! and the score pops had
+no outline and sank into the water or stripes; the bubbles were small and a popped one nearly
+vanished; FRENZY! and the raid line sat in the bottom 17% of the screen, under the app's streamer
+and title caption (the mockups' `?zones`), so they now share one line just under the bubbles.
+The app's chat and right rail still cover the barrel's lower corners; nothing that matters lives
+only there. A **landscape** 1920×1080 capture fitted to a 390 px feed card shrinks the column to
+about 120 px wide, too small to read: stream portrait, or crop to the column. Full screen on a
+landscape phone (the joined view) it reads fine.
 
 ## What a viewer sees in the first 5 seconds
 A sepia-toned old postcard come to life: a round wooden barrel of lagoon water filling the phone,

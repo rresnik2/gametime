@@ -804,7 +804,8 @@ function drawSword(x,y,h){
   for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(SWORD[r][c]==='#'){ctx.fillStyle=r===4?'#f2c14e':r>4?'#c89a5a':'#e8eef8';ctx.fillRect(Math.round(x+c*p),Math.round(y+r*p),Math.ceil(p),Math.ceil(p))}
 }
 function drawLabels(ox,oy,pz,inView){
-  const tz=pz*TS,fsz=Math.round(Math.max(11*dpr,Math.min(15*dpr,pz*5)));
+  /* larger in the stream view (stream.js), so a phone watching the stream can read them */
+  const tz=pz*TS,fsz=typeof STREAM!=='undefined'?STREAM.labelPx(pz,dpr):Math.round(Math.max(11*dpr,Math.min(15*dpr,pz*5)));
   ctx.font=`600 ${fsz}px "Pixelify Sans", "Courier New", monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
   for(const T of tribes){
     if(!T.alive||T.hall<0)continue;
@@ -936,7 +937,7 @@ function drawEffects(ox,oy,pz){
       ctx.fillStyle=`rgba(214,180,124,${(1-p)*.7})`;ctx.fillRect(Math.round(X),Math.round(Y),Math.ceil(pz*(2+p*2)),Math.ceil(pz*(2+p*2)));
     }else if(e.type==='dmg'){
       const p=e.t/e.dur,[X,Y]=T2S(e.x,e.y-.9-p*.8);
-      ctx.font='700 '+Math.round(Math.max(9*dpr,pz*(e.big?5.5:4.2)))+'px "Pixelify Sans", "Courier New", monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='700 '+Math.round(Math.max(typeof STREAM!=='undefined'?STREAM.floatMinPx(dpr):9*dpr,pz*(e.big?5.5:4.2)))+'px "Pixelify Sans", "Courier New", monospace';ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.globalAlpha=p<.6?1:1-(p-.6)/.4;ctx.lineWidth=Math.max(2,dpr*2);ctx.strokeStyle='rgba(20,8,8,.9)';ctx.strokeText(e.s,X,Y);
       ctx.fillStyle=e.big?'#ff6a4a':'#fff3b0';ctx.fillText(e.s,X,Y);ctx.globalAlpha=1;
     }else if(e.type==='spark'){
