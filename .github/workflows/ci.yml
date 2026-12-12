@@ -56,6 +56,25 @@ jobs:
           npx supabase gen types typescript --local > src/lib/database.types.ts
           git diff --exit-code src/lib/database.types.ts
 
+  # Edge Functions run on Supabase's Deno runtime (P3-OPS-01). Their logic is tested under Node in
+  # the App job (`npm run test:functions`); this job lints and type-checks them as Deno code,
+  # including the `jsr:` imports the app's tsc can't resolve. Not a required check.
+  functions:
+    name: Edge Functions (Deno lint, check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/functions
+    steps:
+      - uses: actions/checkout@v5
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.x
+      - name: Lint
+        run: deno lint
+      - name: Type-check entries and handlers
+        run: deno check */index.ts */handler.ts
+
   # The original game is a separate web build (games/ringward). It runs in parallel with the app
   # and database jobs, so it doesn't make them slower. It isn't a required check.
   game:
