@@ -1,0 +1,343 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  BackHandler,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { CHAT_MAX_CHARS, charCount, draftProblem, type ChatMessage } from './chat-list';
+import type { ChatStatus, SendResult } from './use-chat';
+
+/** The character count shows once a draft gets this close to the limit. */
+const COUNT_FROM = CHAT_MAX_CHARS - 50;
+/** Scrolled up more than this from the newest message: new ones don't scroll the list. */
+const AT_END_SLOP = 48;
+
+export type ChatState = {
+  messages: ChatMessage[];
+  status: ChatStatus;
+  signedIn: boolean;
+  send: (draft: string) => Promise<SendResult>;
+  retry: () => void;
+};
+
+type Props = {
+  chat: ChatState;
+  streamerId: string;
+  /** The stream ended: the history stays readable, nothing can be sent. */
+  readOnly: boolean;
+  /**
+   * `sheet`: over the lower part of the card on phones, with a close button (W2).
+   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).
+   */
+  variant: 'sheet' | 'docked';
+  onClose?: () => void;
+};
+
+/** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Props) {
+  const { messages, status, signedIn } = chat;
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const [atEnd, setAtEnd] = useState(true);
+  const [unseen, setUnseen] = useState(0);
+  const lastCount = useRef(messages.length);
+  const [draft, setDraft] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // New messages: follow them when the viewer is at the newest one, otherwise count them for the
+  // "↓ N new" pill.
+  useEffect(() => {
+    const added = messages.length - lastCount.current;
+    lastCount.current = messages.length;
+    if (added <= 0) return;
+    if (atEnd) requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
+    else setUnseen((n) => n + added);
+  }, [messages, atEnd]);
+
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
+    setAtEnd(end);
+    if (end) setUnseen(0);
+  }, []);
+
+  const jumpToNewest = useCallback(() => {
+    listRef.current?.scrollToEnd({ animated: true });
+    setUnseen(0);
+    setAtEnd(true);
+  }, []);
+
+  // Android's back gesture closes the sheet (W2) instead of leaving the feed.
+  useEffect(() => {
+    if (variant !== 'sheet' || !onClose) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    return () => sub.remove();
+  }, [variant, onClose]);
+
+  const problem = draftProblem(draft);
+  const count = charCount(draft.trim());
+  const submit = useCallback(async () => {
+    if (problem || sending) return;
+    setSending(true);
+    setError(null);
+    const result = await chat.send(draft);
+    setSending(false);
+    if (result.ok) {
+      setDraft('');
+      jumpToNewest();
+    } else if (result.reason === 'signed-out') router.push('/auth/sign-up');
+    else setError(result.message);
+  }, [problem, sending, chat, draft, jumpToNewest]);
+
+  const body = (
+    <View style={[styles.panel, variant === 'docked' ? styles.docked : styles.sheet]}>
+      <View style={styles.header}>
+        <View style={styles.headerText}>
+          <AppText variant="heading" accessibilityRole="header">
+            Chat
+          </AppText>
+          <AppText variant="caption" color="textSecondary">
+            Be kind. Chat is public.
+          </AppText>
+        </View>
+        {onClose ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close chat"
+            onPress={onClose}
+            hitSlop={spacing.sm}
+            style={styles.iconButton}>
+            <Ionicons name="chevron-down" size={26} color={colors.text} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      <View style={styles.listWrap}>
+        {status === 'loading' || status === 'idle' ? (
+          <View style={styles.center} accessibilityLabel="Loading chat">
+            <ActivityIndicator color={colors.textSecondary} />
+          </View>
+        ) : status === 'error' ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">Chat didn&apos;t load.</AppText>
+            <Button label="Try again" variant="secondary" onPress={chat.retry} />
+          </View>
+        ) : messages.length === 0 ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">
+              {readOnly ? 'Nobody chatted in this stream.' : 'No messages yet. Say hi!'}
+            </AppText>
+          </View>
+        ) : (
+          <FlatList
+            ref={listRef}
+            data={messages}
+            keyExtractor={(m) => String(m.id)}
+            renderItem={({ item }) => <Line message={item} streamer={item.user_id === streamerId} />}
+            onScroll={onScroll}
+            scrollEventThrottle={32}
+            onContentSizeChange={() => {
+              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
+            }}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+          />
+        )}
+        {unseen > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${unseen} new ${unseen === 1 ? 'message' : 'messages'}, show them`}
+            onPress={jumpToNewest}
+            style={styles.newPill}>
+            <AppText variant="caption">↓ {unseen} new</AppText>
+          </Pressable>
+        ) : null}
+      </View>
+
+      {readOnly ? (
+        <AppText color="textSecondary" style={styles.closed}>
+          This stream has ended. Chat is closed.
+        </AppText>
+      ) : !signedIn ? (
+        <View style={styles.signedOut}>
+          <AppText color="textSecondary" style={styles.flex}>
+            Sign up to chat.
+          </AppText>
+          <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+        </View>
+      ) : (
+        <View>
+          {error ? (
+            <AppText variant="caption" style={styles.error} accessibilityLiveRegion="polite">
+              {error}
+            </AppText>
+          ) : null}
+          <View style={styles.inputRow}>
+            <TextInput
+              value={draft}
+              onChangeText={(text) => {
+                setDraft(text);
+                if (error) setError(null);
+              }}
+              placeholder="Say something…"
+              placeholderTextColor={colors.textSecondary}
+              selectionColor={colors.primary}
+              accessibilityLabel="Message"
+              accessibilityHint={`Up to ${CHAT_MAX_CHARS} characters`}
+              multiline
+              returnKeyType="send"
+              submitBehavior="submit"
+              onSubmitEditing={submit}
+              editable={!sending}
+              style={styles.input}
+            />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Send"
+              accessibilityState={{ disabled: !!problem || sending }}
+              disabled={!!problem || sending}
+              onPress={submit}
+              style={[styles.send, (problem || sending) && styles.sendDisabled]}>
+              {sending ? (
+                <ActivityIndicator color={colors.text} />
+              ) : (
+                <Ionicons name="arrow-up" size={22} color={colors.text} />
+              )}
+            </Pressable>
+          </View>
+          {count >= COUNT_FROM ? (
+            <AppText
+              variant="caption"
+              color={count > CHAT_MAX_CHARS ? undefined : 'textSecondary'}
+              style={[styles.count, count > CHAT_MAX_CHARS && styles.over]}>
+              {count > CHAT_MAX_CHARS ? `${count - CHAT_MAX_CHARS} over the limit` : `${CHAT_MAX_CHARS - count} left`}
+            </AppText>
+          ) : null}
+        </View>
+      )}
+    </View>
+  );
+
+  if (variant === 'docked') return body;
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      pointerEvents="box-none"
+      style={StyleSheet.absoluteFill}>
+      <View pointerEvents="box-none" style={styles.sheetSpacer} />
+      {body}
+    </KeyboardAvoidingView>
+  );
+}
+
+function Line({ message, streamer }: { message: ChatMessage; streamer: boolean }) {
+  return (
+    <AppText
+      style={styles.line}
+      accessibilityLabel={`${message.username}${streamer ? ', streamer' : ''}: ${message.text}`}>
+      <AppText variant="bodyStrong" style={streamer ? styles.streamerName : styles.name}>
+        {message.username}
+        {streamer ? ' · streamer' : ''}
+      </AppText>
+      {'  '}
+      {message.text}
+    </AppText>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  sheetSpacer: { flex: 1 },
+  panel: {
+    backgroundColor: colors.surface,
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
+  sheet: {
+    height: '60%',
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+  docked: {
+    flex: 1,
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  headerText: { flex: 1, gap: spacing.xxs },
+  iconButton: {
+    minWidth: minTouchTarget,
+    minHeight: minTouchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  listWrap: { flex: 1 },
+  list: { gap: spacing.sm, paddingBottom: spacing.sm },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.md,
+  },
+  line: { flexShrink: 1 },
+  name: { color: colors.mint },
+  streamerName: { color: colors.primaryText },
+  newPill: {
+    position: 'absolute',
+    bottom: spacing.sm,
+    alignSelf: 'center',
+    minHeight: minTouchTarget,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primary,
+  },
+  closed: { textAlign: 'center', paddingVertical: spacing.sm },
+  signedOut: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  error: { color: colors.live, marginBottom: spacing.xs },
+  inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
+  input: {
+    flex: 1,
+    minHeight: minTouchTarget,
+    maxHeight: 120,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surfaceRaised,
+    color: colors.text,
+    fontFamily: fonts.body,
+    fontSize: 15,
+  },
+  send: {
+    width: minTouchTarget,
+    height: minTouchTarget,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sendDisabled: { opacity: 0.4 },
+  count: { textAlign: 'right', marginTop: spacing.xs },
+  over: { color: colors.live },
+});

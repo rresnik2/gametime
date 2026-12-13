@@ -186,3 +186,39 @@ describe('feed card (W1, P2-APP-04)', () => {
     });
   });
 });
+
+describe('chat on the card (P3-APP-05)', () => {
+  const chat = {
+    messages: [],
+    arrivedAt: new Map<number, number>(),
+    status: 'ready' as const,
+    signedIn: true,
+    send: jest.fn(async () => ({ ok: true as const })),
+    retry: jest.fn(),
+  };
+
+  it('the on-screen card has a Chat button on the rail that opens chat', async () => {
+    const onChatOpenChange = jest.fn();
+    const { result } = renderCard(feedRow(), { chat, onChatOpenChange });
+    await result;
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Chat' }));
+    expect(onChatOpenChange).toHaveBeenCalledWith(true);
+  });
+
+  it('open: the panel shows over the card and closes again', async () => {
+    const onChatOpenChange = jest.fn();
+    const { result } = renderCard(feedRow(), { chat, chatOpen: true, onChatOpenChange });
+    await result;
+    expect(screen.getByRole('header', { name: 'Chat' })).toBeOnTheScreen();
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Close chat' }));
+    expect(onChatOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it.each([
+    ['docked beside the feed', { chat, chatDocked: true }],
+    ['not the card on screen (no chat)', {}],
+  ])('%s: no chat on the card', async (_, overrides) => {
+    await renderCard(feedRow(), overrides).result;
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
+  });
+});
