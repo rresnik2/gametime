@@ -118,7 +118,15 @@ one's base is `main` before merging, see AGENTS.md)
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
 notes conflict.
 
-**Not started:** all of Reece's Phase 3 tickets.
+**In review: Reece's tickets taken by Sudip (Dec 12–13, 2026)**
+- [ ] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
+  1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
+  limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
+  wireframes and tokens before #35's hi-fi; adds `colors.primaryText` (#A08BFF, readable violet).
+  **Left:** the joined landscape view's lower-left placement (needs #93), long-press → report
+  (#49), the ☺ emoji picker (the system keyboard has emoji), and a check against #35's hi-fi
+
+**Not started:** the rest of Reece's Phase 3 tickets.
 
 **Not built, and not in any ticket yet**
 - "Forgot password?" on log-in (carried from PHASE_2_PLAN.md)

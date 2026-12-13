@@ -10,6 +10,7 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
   type LayoutChangeEvent,
   type NativeScrollEvent,
@@ -21,6 +22,8 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { LivePill } from '@/components/ui/live-pill';
 import { useAuth } from '@/features/auth/session';
+import { ChatPanel } from '@/features/chat/chat-panel';
+import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
@@ -48,6 +51,11 @@ if (firstFrame) {
 }
 
 const HINT_KEY = 'gametime.swipeHintSeen';
+
+/** From this window width chat is a column beside the stream instead of an overlay (web, tablets). */
+export const CHAT_DOCK_MIN_WIDTH = 1024;
+/** The docked chat column's width. */
+const CHAT_DOCK_WIDTH = 360;
 
 /**
  * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
@@ -84,6 +92,16 @@ export function LiveFeed() {
   const found = items.findIndex((i) => i.stream_id === activeId);
   const activeIndex = found === -1 ? 0 : found;
   const active = onEndCard ? undefined : items[activeIndex];
+  // Chat for the card on screen (P3-APP-05): one Realtime channel, closed while the tab is away.
+  const { width } = useWindowDimensions();
+  const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
+  const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
+  const [chatOpenFor, setChatOpenFor] = useState<string | null>(null);
+  const chatOpen = !chatDocked && !!active && chatOpenFor === active.stream_id;
+  const setChatOpen = useCallback(
+    (open: boolean) => setChatOpenFor(open && active ? active.stream_id : null),
+    [active],
+  );
   // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
   useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
 
@@ -265,129 +283,142 @@ export function LiveFeed() {
   );
 
   return (
-    <View style={styles.root} onLayout={onLayout}>
-      {feed.status === 'loading' || height === 0 ? (
-        <SkeletonCard />
-      ) : feed.status === 'error' ? (
-        <Message title="Couldn't load the feed" body="Check your connection and try again.">
-          <Button label="Try again" onPress={feed.retry} />
-        </Message>
-      ) : feed.status === 'signed-out' ? (
-        <Message title="Follow streamers to see them here" body="Sign up or log in to see who you follow when they're live.">
-          <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
-          <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
-        </Message>
-      ) : items.length === 0 ? (
-        mode === 'following' ? (
-          <Message title="Nobody you follow is live" body="We'll show them here when they go live.">
-            <Button label="Watch For You" onPress={() => setMode('for_you')} />
+    <View style={styles.row}>
+      <View style={styles.root} onLayout={onLayout}>
+        {feed.status === 'loading' || height === 0 ? (
+          <SkeletonCard />
+        ) : feed.status === 'error' ? (
+          <Message title="Couldn't load the feed" body="Check your connection and try again.">
+            <Button label="Try again" onPress={feed.retry} />
           </Message>
+        ) : feed.status === 'signed-out' ? (
+          <Message title="Follow streamers to see them here" body="Sign up or log in to see who you follow when they're live.">
+            <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+            <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
+          </Message>
+        ) : items.length === 0 ? (
+          mode === 'following' ? (
+            <Message title="Nobody you follow is live" body="We'll show them here when they go live.">
+              <Button label="Watch For You" onPress={() => setMode('for_you')} />
+            </Message>
+          ) : (
+            <ScrollView
+              contentContainerStyle={styles.grow}
+              refreshControl={<RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />}>
+              <NobodyLive rows={usuallyLive.rows} onFollow={followUsuallyLive} topInset={insets.top + minTouchTarget + spacing.lg} />
+            </ScrollView>
+          )
         ) : (
-          <ScrollView
-            contentContainerStyle={styles.grow}
-            refreshControl={<RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />}>
-            <NobodyLive rows={usuallyLive.rows} onFollow={followUsuallyLive} topInset={insets.top + minTouchTarget + spacing.lg} />
-          </ScrollView>
-        )
-      ) : (
-        <FlatList
-          ref={listRef}
-          data={items}
-          keyExtractor={(i) => i.stream_id}
-          renderItem={({ item, index }) => (
-            <StreamCard
-              item={item}
-              height={height}
-              active={!onEndCard && index === activeIndex}
-              mounted={Math.abs(index - activeIndex) <= 1}
-              playbackAllowed={playbackAllowed}
-              muted={muted}
-              onMutedChange={setMuted}
-              bottomInset={0}
-              reducedMotion={reducedMotion}
-              onFollow={follow}
-              onOpenProfile={openProfile}
-              // The player saw the end of the stream before Realtime said so.
-              onEnded={markEnded}
-              onPlaying={onPlaying}
-              onAdvance={advance}
-            />
-          )}
-          ListFooterComponent={
-            coldStart ? (
-              <EndCard
+          <FlatList
+            ref={listRef}
+            data={items}
+            keyExtractor={(i) => i.stream_id}
+            renderItem={({ item, index }) => (
+              <StreamCard
+                item={item}
                 height={height}
-                live={items}
-                rows={usuallyLive.rows}
-                onFollow={followUsuallyLive}
-                onJump={jumpTo}
-                topInset={insets.top + minTouchTarget + spacing.lg}
+                active={!onEndCard && index === activeIndex}
+                mounted={Math.abs(index - activeIndex) <= 1}
+                playbackAllowed={playbackAllowed}
+                muted={muted}
+                onMutedChange={setMuted}
+                bottomInset={0}
+                reducedMotion={reducedMotion}
+                onFollow={follow}
+                onOpenProfile={openProfile}
+                // The player saw the end of the stream before Realtime said so.
+                onEnded={markEnded}
+                onPlaying={onPlaying}
+                onAdvance={advance}
+                chat={index === activeIndex && !onEndCard ? chat : undefined}
+                chatOpen={index === activeIndex && chatOpen}
+                chatDocked={chatDocked}
+                onChatOpenChange={setChatOpen}
               />
-            ) : undefined
-          }
-          getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
-          pagingEnabled
-          snapToInterval={height}
-          snapToAlignment="start"
-          decelerationRate="fast"
-          disableIntervalMomentum
-          showsVerticalScrollIndicator={false}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
-          onEndReached={feed.loadMore}
-          onEndReachedThreshold={2}
-          windowSize={3}
-          initialNumToRender={2}
-          maxToRenderPerBatch={2}
-          removeClippedSubviews={Platform.OS === 'android'}
-          refreshControl={
-            <RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />
-          }
-        />
-      )}
+            )}
+            ListFooterComponent={
+              coldStart ? (
+                <EndCard
+                  height={height}
+                  live={items}
+                  rows={usuallyLive.rows}
+                  onFollow={followUsuallyLive}
+                  onJump={jumpTo}
+                  topInset={insets.top + minTouchTarget + spacing.lg}
+                />
+              ) : undefined
+            }
+            getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
+            // Swiping to another stream is paused while chat is open (W2).
+            scrollEnabled={!chatOpen}
+            pagingEnabled
+            snapToInterval={height}
+            snapToAlignment="start"
+            decelerationRate="fast"
+            disableIntervalMomentum
+            showsVerticalScrollIndicator={false}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            onEndReached={feed.loadMore}
+            onEndReachedThreshold={2}
+            windowSize={3}
+            initialNumToRender={2}
+            maxToRenderPerBatch={2}
+            removeClippedSubviews={Platform.OS === 'android'}
+            refreshControl={
+              <RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />
+            }
+          />
+        )}
 
-      <View pointerEvents="box-none" style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
-        <View style={styles.pill}>
-          {active && !active.ended ? (
-            <View style={styles.pillRow}>
-              <LivePill viewerCount={active.viewer_count} />
-              {coldStart ? (
-                <AppText variant="caption" style={styles.counter}>
-                  {activeIndex + 1} of {items.length} live
+        <View pointerEvents="box-none" style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
+          <View style={styles.pill}>
+            {active && !active.ended ? (
+              <View style={styles.pillRow}>
+                <LivePill viewerCount={active.viewer_count} />
+                {coldStart ? (
+                  <AppText variant="caption" style={styles.counter}>
+                    {activeIndex + 1} of {items.length} live
+                  </AppText>
+                ) : null}
+              </View>
+            ) : null}
+          </View>
+          <View style={styles.toggle} accessibilityRole="tablist">
+            {(['following', 'for_you'] as const).map((m) => (
+              <Pressable
+                key={m}
+                onPress={() => {
+                  setActiveId(undefined);
+                  setOnEndCard(false);
+                  setMode(m);
+                }}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: mode === m }}
+                style={styles.toggleItem}>
+                <AppText variant="bodyStrong" color={mode === m ? 'text' : 'textSecondary'}>
+                  {m === 'following' ? 'Following' : 'For You'}
                 </AppText>
-              ) : null}
-            </View>
-          ) : null}
+              </Pressable>
+            ))}
+          </View>
         </View>
-        <View style={styles.toggle} accessibilityRole="tablist">
-          {(['following', 'for_you'] as const).map((m) => (
-            <Pressable
-              key={m}
-              onPress={() => {
-                setActiveId(undefined);
-                setOnEndCard(false);
-                setMode(m);
-              }}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: mode === m }}
-              style={styles.toggleItem}>
-              <AppText variant="bodyStrong" color={mode === m ? 'text' : 'textSecondary'}>
-                {m === 'following' ? 'Following' : 'For You'}
-              </AppText>
-            </Pressable>
-          ))}
-        </View>
-      </View>
 
-      {hint && items.length > 1 && feed.status === 'ready' ? (
-        <View style={styles.hint} accessibilityLiveRegion="polite">
-          <AppText variant="title">↑</AppText>
-          <AppText variant="bodyStrong">Swipe up for the next live stream</AppText>
-          <Button label="Got it" variant="secondary" onPress={dismissHint} />
+        {hint && items.length > 1 && feed.status === 'ready' ? (
+          <View style={styles.hint} accessibilityLiveRegion="polite">
+            <AppText variant="title">↑</AppText>
+            <AppText variant="bodyStrong">Swipe up for the next live stream</AppText>
+            <Button label="Got it" variant="secondary" onPress={dismissHint} />
+          </View>
+        ) : null}
+
+        <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
+      </View>
+      {chatDocked && active && feed.status === 'ready' ? (
+        <View style={styles.dock}>
+          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
         </View>
       ) : null}
-
-      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
     </View>
   );
 }
@@ -420,7 +451,9 @@ function Message({ title, body, children }: { title: string; body: string; child
 }
 
 const styles = StyleSheet.create({
+  row: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },
   root: { flex: 1, backgroundColor: colors.background },
+  dock: { width: CHAT_DOCK_WIDTH, paddingTop: spacing.lg },
   grow: { flexGrow: 1 },
   header: {
     position: 'absolute',

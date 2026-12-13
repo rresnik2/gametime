@@ -9,6 +9,8 @@ export const colors = {
   surfaceRaised: '#20202C',
   border: '#2A2A38',
   primary: '#7C5CFF',
+  /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.5:1 (chat's streamer name). */
+  primaryText: '#A08BFF',
   live: '#FF3B5C',
   mint: '#2EF2C3',
   text: '#FFFFFF',
