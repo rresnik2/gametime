@@ -15,11 +15,17 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 10, 2026)
+## Status (updated Dec 12, 2026)
 
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **Demo streams without IVS** (Dec 12, 2026, [decision 033](docs/decisions/033-demo-streams-without-ivs.md)):
+  `scripts/demo-live/` streams OBS and two looping replays into the production feed from Reece's Mac
+  for the Dec 13 demo, while `gametime-streaming` waits on AWS verification. Temporary
+- [x] **Migrations `20261209000100`–`000700` pushed to the hosted project** (Dec 12, 2026). The Edge
+  Functions `stop-streams`, `ringward-launch`, `biosphere-omen` and the updated `video-webhook` are
+  not deployed yet (they need their secrets)
 - [x] **D1 decided** (Dec 7, 2026, [decision 001](docs/decisions/001-streaming-provider.md)):
   Amazon IVS, on cost. `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88. The rest of the
   spike (Sudip: OBS ingest, start/end events, latency, Android) is still open, and the channel type
