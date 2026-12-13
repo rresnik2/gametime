@@ -11,8 +11,8 @@ the `gametime-streaming` AWS account is pending verification. The app plays any 
 and the webhook that marks a stream live. The demo doesn't need to work for everyone.
 
 ## Decision
-- For demos, the presenter's Mac stands in for the provider: OBS publishes RTMP to MediaMTX on the
-  Mac, a Cloudflare quick tunnel serves its HLS, and `scripts/demo-live/run.mjs` writes the
+- For demos, the presenter's computer (Mac, or Windows since Dec 13, 2026) stands in for the provider: OBS publishes RTMP to MediaMTX on the
+  same machine, a Cloudflare quick tunnel serves its HLS, and `scripts/demo-live/run.mjs` writes the
   `streams` rows in **production** through the Supabase CLI.
 - Two recorded replays (Ringward on autopilot, The Biosphere Realm with AI rulers) loop as live
   streams from two house accounts, `ringward_replay` and `biosphere_replay`, so the feed isn't empty.
@@ -27,5 +27,5 @@ and the webhook that marks a stream live. The demo doesn't need to work for ever
 - An exception to "never push seed data to production": demo rows are written there. They are
   marked by a `trycloudflare.com` playback URL and ended by Ctrl-C or `run.mjs --clean`; the two
   house accounts remain.
-- It only works while the Mac runs the script, and the in-app Go Live screen still needs IVS.
+- It only works while the presenter's computer runs the script, and the in-app Go Live screen still needs IVS.
 - Delete `scripts/demo-live/` (and the house accounts) once IVS streams work.
