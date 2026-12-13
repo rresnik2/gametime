@@ -122,9 +122,10 @@ notes conflict.
 - [ ] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
   1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
   limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
-  wireframes and tokens before #35's hi-fi; adds `colors.primaryText` (#A08BFF, readable violet).
+  wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`
+  (#9B82FF, the hi-fi's readable violet).
   **Left:** the joined landscape view's lower-left placement (needs #93), long-press → report
-  (#49), the ☺ emoji picker (the system keyboard has emoji), and a check against #35's hi-fi
+  (#49), and the ☺ emoji picker (the system keyboard has emoji)
 
 **Not started:** the rest of Reece's Phase 3 tickets.
 

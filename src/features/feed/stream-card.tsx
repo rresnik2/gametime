@@ -112,7 +112,6 @@ export function StreamCard({
               arrivedAt={chat.arrivedAt}
               streamerId={item.streamer_id}
               reducedMotion={reducedMotion}
-              readOnly={!!item.ended}
               onOpen={() => onChatOpenChange?.(true)}
             />
           ) : null}
@@ -140,6 +139,17 @@ export function StreamCard({
             <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
             <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
           </Pressable>
+          {chat && !chatDocked ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Chat"
+              accessibilityHint="Shows every message and the message box"
+              onPress={() => onChatOpenChange?.(true)}
+              style={styles.railButton}>
+              <Ionicons name="chatbubble-ellipses-outline" size={28} color={colors.text} />
+              <AppText variant="caption">Chat</AppText>
+            </Pressable>
+          ) : null}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}

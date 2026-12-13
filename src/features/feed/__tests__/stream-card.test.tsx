@@ -197,19 +197,19 @@ describe('chat on the card (P3-APP-05)', () => {
     retry: jest.fn(),
   };
 
-  it('the on-screen card shows the collapsed chat and opens it', async () => {
+  it('the on-screen card has a Chat button on the rail that opens chat', async () => {
     const onChatOpenChange = jest.fn();
     const { result } = renderCard(feedRow(), { chat, onChatOpenChange });
     await result;
-    await userEvent.setup().press(screen.getByRole('button', { name: 'Say something in chat' }));
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Chat' }));
     expect(onChatOpenChange).toHaveBeenCalledWith(true);
   });
 
-  it('open: the panel replaces the collapsed chat and closes again', async () => {
+  it('open: the panel shows over the card and closes again', async () => {
     const onChatOpenChange = jest.fn();
     const { result } = renderCard(feedRow(), { chat, chatOpen: true, onChatOpenChange });
     await result;
-    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Chat' })).toBeOnTheScreen();
     await userEvent.setup().press(screen.getByRole('button', { name: 'Close chat' }));
     expect(onChatOpenChange).toHaveBeenCalledWith(false);
   });
@@ -219,6 +219,6 @@ describe('chat on the card (P3-APP-05)', () => {
     ['not the card on screen (no chat)', {}],
   ])('%s: no chat on the card', async (_, overrides) => {
     await renderCard(feedRow(), overrides).result;
-    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
   });
 });

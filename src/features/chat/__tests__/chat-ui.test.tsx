@@ -45,7 +45,6 @@ describe('collapsed chat (W1)', () => {
         arrivedAt={arrivedAt}
         streamerId="streamer"
         reducedMotion={false}
-        readOnly={false}
         onOpen={jest.fn()}
       />,
     );
@@ -58,25 +57,20 @@ describe('collapsed chat (W1)', () => {
     expect(screen.queryByText('message 2', { exact: false })).not.toBeOnTheScreen();
   });
 
-  it('opens the panel from the messages or the field; no field once the stream ended', async () => {
+  it('opens the panel when the messages are tapped', async () => {
     const onOpen = jest.fn();
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const props = {
-      messages: [msg(1)],
-      arrivedAt: new Map([[1, Date.now()]]),
-      streamerId: 'streamer',
-      reducedMotion: true,
-      readOnly: false,
-      onOpen,
-    };
-    const view = await render(<ChatOverlay {...props} />);
-
+    await render(
+      <ChatOverlay
+        messages={[msg(1)]}
+        arrivedAt={new Map([[1, Date.now()]])}
+        streamerId="streamer"
+        reducedMotion
+        onOpen={onOpen}
+      />,
+    );
     await user.press(screen.getByRole('button', { name: 'Open chat' }));
-    await user.press(screen.getByRole('button', { name: 'Say something in chat' }));
-    expect(onOpen).toHaveBeenCalledTimes(2);
-
-    await view.rerender(<ChatOverlay {...props} readOnly />);
-    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+    expect(onOpen).toHaveBeenCalledTimes(1);
   });
 });
 

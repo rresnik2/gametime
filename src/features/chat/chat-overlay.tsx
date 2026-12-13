@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
-import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+import { colors, radius, spacing } from '@/theme/tokens';
 
 import { OVERLAY_SHOW_MS, overlayMessages, type ChatMessage } from './chat-list';
 
@@ -15,17 +15,15 @@ type Props = {
   arrivedAt: ReadonlyMap<number, number>;
   streamerId: string;
   reducedMotion: boolean;
-  /** The stream ended: chat is read-only, so there's no "Say something…" field. */
-  readOnly: boolean;
   onOpen: () => void;
 };
 
 /**
  * Chat, collapsed (wireframe W1, P3-APP-05): the newest few messages over the lower third of the
- * card, each fading out after a few seconds, and a "Say something…" field. Tapping either opens
- * the panel (W2). With reduced motion messages disappear instead of fading.
+ * card, each fading out after a few seconds (hi-fi W1, #35). Tapping them, or the rail's Chat
+ * button, opens the panel (W2). With reduced motion messages disappear instead of fading.
  */
-export function ChatOverlay({ messages, arrivedAt, streamerId, reducedMotion, readOnly, onOpen }: Props) {
+export function ChatOverlay({ messages, arrivedAt, streamerId, reducedMotion, onOpen }: Props) {
   const [now, setNow] = useState(() => Date.now());
   const shown = overlayMessages(messages, arrivedAt, now);
   const ticking = shown.length > 0;
@@ -67,15 +65,6 @@ export function ChatOverlay({ messages, arrivedAt, streamerId, reducedMotion, re
           })}
         </Pressable>
       ) : null}
-      {readOnly ? null : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Say something in chat"
-          onPress={onOpen}
-          style={styles.field}>
-          <AppText color="textSecondary">Say something…</AppText>
-        </Pressable>
-      )}
     </View>
   );
 }
@@ -92,14 +81,4 @@ const styles = StyleSheet.create({
   },
   name: { color: colors.mint },
   streamer: { color: colors.primaryText },
-  field: {
-    minHeight: minTouchTarget,
-    alignSelf: 'stretch',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.pill,
-    backgroundColor: colors.scrim,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-  },
 });
