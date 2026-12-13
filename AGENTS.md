@@ -166,6 +166,7 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
 - **Supabase CLI 3 targets the local stack by default.** Pass `--remote` for the hosted project
   (`db push --remote`, `db lint --remote`, `migration list --remote`). It also refuses
   confirmations in agent runs: re-run with `--yes` only after a person has approved.
+  A read-only check (`db query --remote "select …"`) needs `--read-only` instead, and no approval.
 - **`supabase config push` sends every setting in `config.toml`,** including local-dev values.
   Production overrides live under `[remotes.production]`. Always run `npx supabase config diff`
   first and check that only intended changes appear.
