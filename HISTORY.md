@@ -8,8 +8,8 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `d18cfec HISTORY.md: update Dec 12 session (ranking Reece's issues) (2026-12-12)`
-- **Last updated:** 2026-12-12, 11 Claude Code session(s) in this file
+- **Branch when this file was last updated:** `sudip/history`, latest commit `73e0727 HISTORY.md: update Dec 12 session (2026-12-12)`
+- **Last updated:** 2026-12-13, 11 Claude Code session(s) in this file
 - **Most recently active session:** "AWS verification and D1 spike" (last active 2026-12-13)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
@@ -34,7 +34,7 @@ The full step-by-step record follows, oldest session first.
 | 8 | Reece's open PRs review | 2026-12-07 → 2026-12-07 | 8 |
 | 9 | Next issue | 2026-12-08 → 2026-12-11 | 24 |
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
-| 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 7 |
+| 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 
 ## Where each session ended
 
@@ -256,7 +256,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Only a piece of your UW email inside my own search commands is left. Adding a rule to the history tool for it and running it again.
+> All required CI checks pass on #197, #198 and #199. Last step: the GameTime log and the history files.
 
 ---
 
@@ -48916,7 +48916,7 @@ All three Go Live PRs (#191, #192, #193) now pass CI and are waiting on Reece's 
 ## Session: AWS verification and D1 spike
 
 - Transcript id: `f9a02837-9301-48cd-bf8f-1cf97065d817`
-- Dates (UTC): 2026-12-13 07:20 → 2026-12-13 07:44
+- Dates (UTC): 2026-12-13 07:20 → 2026-12-13 08:16
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-13 07:20)
@@ -51610,5 +51610,4591 @@ The file C:\Users\sncha\.claude\tools\history\tohistory.py has been updated succ
 ```
 
 </details>
+
+<details><summary>Result</summary>
+
+```
+/c/Users/sncha/gametime-wt-history hits: 0
+/c/Users/sncha/Genome-Phase-Transition hits: 0
+/c/Users/sncha/Sudip-Portfolio hits: 0
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+set -e
+cd /c/Users/sncha/gametime-wt-history && git commit -q -am "HISTORY.md: update Dec 12 session" && git push -q origin sudip/history && git log -1 --format='gametime %h %ae'
+cd /c/Users/sncha/Genome-Phase-Transition && git branch --show-current && git add HISTORY.md && git commit -q -m "HISTORY.md: add Dec 12 session (noreply email)" && git push -q && git log -1 --format='genome %h %ae'
+cd /c/Users/sncha/Sudip-Portfolio && git commit -q -am "HISTORY.md: add Dec 12 session" && git push -q origin artifact-logs && git log -1 --format='portfolio %h %ae'
+```
+- **description**: `Commit and push the three HISTORY.md updates`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+gametime 73e0727 73497429+SudipKing@users.noreply.github.com
+chore/noreply-email
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+genome d34085c 73497429+SudipKing@users.noreply.github.com
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/artifact-1-portfolio.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/artifact-4-genome-phase-transition.md', LF will be replaced by CRLF the next time Git touches it
+portfolio 225ec76 73497429+SudipKing@users.noreply.github.com
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Your git email is now GitHub's noreply address, and every commit pushed this session uses it. Genome's CLAUDE.md fix is in PR #19, still to merge. The AWS policy ID and email pieces are gone from the HISTORY.md files, and the history tool now catches them.
+```
+- **ask**: `Merge Genome PR #19?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Merge it"
+ },
+ {
+  "label": "I'll review first"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:45)
+
+Your git email is now GitHub's noreply address, `73497429+SudipKing@users.noreply.github.com`. It's set globally and also in the Genome-git folder, which had its own setting for the old Gmail. Every commit I pushed afterward was checked and shows the noreply address.
+
+**What I fixed in your public repos**
+- **Genome's `CLAUDE.md`** told agents to commit as your Gmail. It now uses the noreply address, in [PR #19](https://github.com/SudipKing/Genome-Phase-Transition/pull/19), which isn't merged yet.
+- **Portfolio `HISTORY.md`** had an AWS policy ID left in it. I redacted it and pushed.
+- **This session's history** in GameTime, Genome and the portfolio repo had pieces of both your emails inside my own search commands. All three are redacted and pushed, and none of them match a sensitive term anymore.
+- **The history tool** now also catches AWS policy IDs and those email fragments, so later runs won't let them through.
+
+**What I left as it is, as you chose**
+- Your Gmail as the author on past commits in all 10 repos.
+- The `C:\Users\sncha` paths in the HISTORY.md files.
+- The Gmail contact links on your portfolio's `index.html` and `resume.html`.
+
+GameTime's Supabase project ID is still in Reece's own files. It identifies his project, not you, and isn't a secret, so I didn't touch it.
+
+**Two settings only you can change on GitHub** (Settings → Emails): turn on **"Keep my email addresses private"**, and turn on **"Block command line pushes that expose my email"**. With the second one on, GitHub refuses any future push that still has the old email.
+
+I logged this in the Artifact 1 and 4 logs and saved the rule to my memory for future sessions.
+
+### 🧑 Me (2026-12-13 07:46)
+
+Merge it
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh pr checks 19 --repo SudipKing/Genome-Phase-Transition 2>&1 | head; gh pr view 19 --repo SudipKing/Genome-Phase-Transition --json mergeable,mergeStateStatus --jq '"\(.mergeable) \(.mergeStateStatus)"'; git -C /c/Users/sncha/Genome-Phase-Transition log --format=%s origin/main -8 | head -8
+```
+- **description**: `Check PR 19's status and how earlier PRs were merged`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `Merging Genome PR #19.`
+- **items**:
+
+```
+[
+ {
+  "content": "Check and merge PR #19",
+  "status": "in_progress"
+ },
+ {
+  "content": "Update Artifact 4 log and history",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+no checks reported on the 'chore/noreply-email' branch
+MERGEABLE CLEAN
+Merge pull request #18 from SudipKing/add-history
+HISTORY.md: name main as the saved branch
+Add HISTORY.md: full record of my Claude Code sessions for this project
+Merge pull request #17 from SudipKing/research/phase-genomes
+Compare genome structure across phases, checkpoints and runs
+Merge pull request #16 from SudipKing/research/functional-activity
+Measure which rules are executed, and replay historical runs to measure them
+Merge pull request #15 from SudipKing/research/allele-origins
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan shown (2 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+set -e; cd /c/Users/sncha/Genome-Phase-Transition && git fetch -q origin && git switch -q main && git merge -q --ff-only origin/main && git merge -q --no-ff origin/chore/noreply-email -m "Merge pull request #19 from SudipKing/chore/noreply-email" && git log -1 --format='%h %ae %ce' && git push -q origin main && gh pr view 19 --repo SudipKing/Genome-Phase-Transition --json state --jq .state && git push -q origin --delete chore/noreply-email && git branch -q -d chore/noreply-email && git status -sb | head -1
+```
+- **description**: `Merge PR 19 locally, push main, delete the branch`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+2d2f94a 73497429+SudipKing@users.noreply.github.com 73497429+SudipKing@users.noreply.github.com
+OPEN
+## main...origin/main
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 2 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `gh pr view 19 --repo SudipKing/Genome-Phase-Transition --json state,mergedAt,mergeCommit --jq '"\(.state) \(.mergedAt) \(.mergeCommit.oid // "-")"'`
+- **description**: `Recheck PR 19's state`
+
+<details><summary>Result</summary>
+
+```
+MERGED 2026-12-13T07:46:42Z 2d2f94a53662c1c65b47e82477d7ffa578e211b1
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:46)
+
+PR #19 is merged as `2d2f94a`, under your noreply address. I'm updating the log, then starting on #31.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - <<'EOF'
+p='logs/artifact-4-genome-phase-transition.md'
+s=open(p,encoding='utf-8').read()
+old="Older commits keep the old author email: rewriting history would break old links and clones, and I chose not to.\n"
+assert s.count(old)==1
+s=s.replace(old, old+"- **Changed:** merged #19 the same day (`2d2f94a`). I merged it locally instead of on GitHub, because a merge made on the website would use my account's main email.\n")
+s=s.replace("(PR #19: `CLAUDE.md` uses my noreply address)","(PR #19 merged: `CLAUDE.md` uses my noreply address)")
+s=s.rstrip("\n")+"\n| 2026-12-12 | Phase 15: PR #19 merged (`2d2f94a`) |\n"
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+git commit -q -am "Artifact 4 log: PR #19 merged" && git push -q origin artifact-logs && git log -1 --format=%h
+for n in 31 35 43; do echo "########## #$n"; gh issue view $n --repo rresnik2/gametime --json title,body,comments --jq '"\(.title)\n\(.body)\nCOMMENTS: \([.comments[]|"\(.author.login): \(.body[0:300])"]|join("\n"))"'; done
+```
+- **description**: `Log the merge, then read issues 31, 35 and 43`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Merge PR #19 and log it",
+  "status": "completed"
+ },
+ {
+  "content": "Read #31, #35 and #43 and the code they touch",
+  "status": "in_progress"
+ },
+ {
+  "content": "Issue #31: playtest #1",
+  "status": "pending"
+ },
+ {
+  "content": "Issue #35: hi-fi Go Live, chat, Discover, safety",
+  "status": "pending"
+ },
+ {
+  "content": "Issue #43: chat overlay and panel",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `PR #19 is merged; now starting Reece's issues #31, #35 and #43 in that order.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-4-genome-phase-transition.md', LF will be replaced by CRLF the next time Git touches it
+84a9745
+########## #31
+[P2-GAME-05] Playtest #1
+- **Size:** S · **Owner:** Sudip · **Depends on:** P2-GAME-03 · **Blocked on:** —
+
+- [ ] 3–5 classmates play two or more rounds each (or one long session); at least one watches it as a stream on a phone, joining partway through
+- [ ] Findings and the changes they lead to written in `docs/game/playtests.md`
+
+---
+Ticket `P2-GAME-05` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+COMMENTS: rresnik2: Reassigned to Reece (Dec 8, 2026) to keep Phase 2 moving: he'll run the playtest with classmates. Sudip stays on #103, #104, #28 and #30.
+########## #35
+[P2-DES-04] High-fidelity: Go Live, chat, Discover, safety
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-01 · **Blocked on:** —
+
+Ready before Phase 3 starts in week 6.
+
+- [ ] Go Live setup, stream key + OBS guide, live dashboard, end-of-stream summary
+- [ ] Chat overlay (collapsed, expanded, docked on web), reactions, action rail
+- [ ] Discover, game page, search results
+- [ ] Report sheet, block confirmation, block list, chat filter settings
+- [ ] Raid button and sheet for the original game (slot ring, cooldown, place in line, full and off states) for P3-APP-15 ([decision 010](https://github.com/rresnik2/gametime/blob/main/docs/decisions/010-game-multiplayer-and-viewers.md))
+
+---
+Ticket `P2-DES-04` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+COMMENTS: rresnik2: Moved to Phase 3 (Nov 29, 2026): Phase 2 scope cut decided by Reece to fit the team of two. See decision 016 and `PHASE_2_PLAN.md` in #122.
+########## #43
+[P3-APP-05] Chat overlay and panel
+- **Size:** L · **Owner:** Reece · **Depends on:** P2-APP-04, P2-DES-04 · **Blocked on:** —
+
+Text chat + emoji (MVP column). `chat_messages` is in the Realtime publication.
+
+- [ ] Collapsed: semi-transparent, auto-fading recent messages over the lower third; tap to expand to a full panel
+- [ ] Docked to the right of the stream on web/tablet (fills P2-APP-09's column)
+- [ ] In the joined landscape view (phones and tablets), overlays the lower-left so it doesn't cover the action rail
+- [ ] Send box with the system emoji keyboard; 300-char limit; signed-out 
+… [449 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin && git worktree list | head -20; echo; git ls-tree -r --name-only origin/main | grep -i -E "playtest|hifi|hi-fi|design/|chat|docs/game/" | grep -v -E "^games/.*/node_modules" | head -60; echo; gh issue list --repo rresnik2/gametime --state closed --search "P2-DES in:title" --json number,title,closedByPullRequestsReferences --jq '.[]|"#\(.number) \(.title) PRs=\([.closedByPullRequestsReferences[].number])"'
+```
+- **description**: `Survey worktrees, design and chat files, and past design tickets`
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime                                           5a764e4 [feat/game-sessions-realtime]
+C:/Users/sncha/gametime/.claude/worktrees/agent-a1b85ef7731bf679c d9825f1 [docs/obs-guide-content]
+C:/Users/sncha/gametime-wt-103                                    c5f196d [feat/ringward-host-signin]
+C:/Users/sncha/gametime-wt-104                                    3fe364b [feat/ringward-viewer-raids]
+C:/Users/sncha/gametime-wt-105                                    2e90a57 [feat/ringward-online-duo]
+C:/Users/sncha/gametime-wt-107                                    8b701e3 [feat/ringward-launch]
+C:/Users/sncha/gametime-wt-128                                    69f8ed8 [feat/biosphere-realtime-policies]
+C:/Users/sncha/gametime-wt-129                                    00c3ab4 [feat/biosphere-omen]
+C:/Users/sncha/gametime-wt-130                                    2495612 [feat/biosphere-deploy]
+C:/Users/sncha/gametime-wt-131                                    84c8a3d [feat/biosphere-readability]
+C:/Users/sncha/gametime-wt-132                                    a607db6 [feat/biosphere-host-omens]
+C:/Users/sncha/gametime-wt-27                                     1aff63b [docs/close-27-ringward-setup]
+C:/Users/sncha/gametime-wt-28                                     1696900 [docs/close-28-core-loop]
+C:/Users/sncha/gametime-wt-29                                     2daf2c7 [feat/ringward-round-flow]
+C:/Users/sncha/gametime-wt-36                                     60d91cf [docs/close-36-ringward-ci]
+C:/Users/sncha/gametime-wt-39                                     93d546e [feat/go-live-setup]
+C:/Users/sncha/gametime-wt-40                                     c13b5b9 [feat/live-dashboard]
+C:/Users/sncha/gametime-wt-50                                     99b490d [feat/share-stream]
+C:/Users/sncha/gametime-wt-53                                     2baf509 [feat/stream-caps-housekeeping]
+C:/Users/sncha/gametime-wt-57                                     8637767 [feat/stream-summary]
+
+docs/game/art/after-duo.jpg
+docs/game/art/after-frenzy.jpg
+docs/game/art/after-hurt.jpg
+docs/game/art/after-title.jpg
+docs/game/art/after-won.jpg
+docs/game/art/before-frenzy.jpg
+docs/game/art/before-hurt.jpg
+docs/game/art/before-title.jpg
+docs/game/art/before-won.jpg
+docs/game/art/biosphere-after-capture.jpg
+docs/game/art/biosphere-after-card.jpg
+docs/game/art/biosphere-after-land.jpg
+docs/game/art/biosphere-before-card.jpg
+docs/game/art/biosphere-before-land.jpg
+docs/game/art/phone-fe
+… [945 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime && git show origin/main:docs/game/playtests.md | head -80; echo ----; gh pr view 154 --repo rresnik2/gametime --json title,files --jq '.title, (.files[]|.path)' | head -20`
+- **description**: `Read the playtests doc and how the cold-start design was delivered`
+
+<details><summary>Result</summary>
+
+```
+# Ringward playtests
+
+How we run playtests of [Ringward](design.md), and what each one found. Playtest #1 is P2-GAME-05
+(#31); P3-GAME-03 tunes difficulty and pacing from its findings, and playtest #2 (P3-GAME-05) repeats
+it through the real Go Live path.
+
+- **Privacy:** players are "P1", "P2"… here, never names, photos or contact details. Ask before
+  quoting anyone, and quote without names.
+- **A finding** is something two or more players hit, or one player hit badly enough to stop
+  playing. Everything else goes under "Single observations".
+
+---
+
+## Playtest #1 kit (P2-GAME-05, #31)
+
+**Goal:** find out whether new players understand and enjoy a round of Ringward without help, and
+whether someone who joins a stream partway through can tell what's happening
+([decision 012](../decisions/012-game-session-length.md)'s rule).
+
+**When:** before Dec 15, 2026, so there's time to act on it before Phase 2 ends on Dec 18.
+**Who:** 3–5 classmates who haven't played Ringward, plus one more person (or one of the players,
+before their own turn) who watches on a phone. **Runs it:** Reece; a second person taking notes
+helps.
+**Takes:** about 40 minutes for 4 players.
+
+### What we want to learn
+1. **Controls:** do players work out the shield (mouse or A/D) in their first round without being
+   told more than one sentence? Mouse or keys: which do they pick, and does it matter?
+2. **Difficulty curve:** when do rounds end? The design aims for most first rounds to end between
+   1:00 and FRENZY (1:40), and for a "STILL SWIMMING" win to feel within reach by round 2.
+3. **Scoring:** do players notice perfect blocks and the multiplier, and play for them?
+4. **Readability:** do the warning ring, cannonballs, bonks and injuries read at a glance, on the
+   laptop and on a phone?
+5. **Joining partway (decision 012):** after 5 seconds of watching on a phone, can the viewer say
+   what's going on?
+6. **Duo and raids:** does local duo work on one keyboard, and do viewer throws (simulated) read as
+   coming from viewers?
+7. **Would they play again, or watch it on a stream?**
+
+### What's not tested this time, and why
+- **Real raids from phones:** viewer raids need Ringward host sign-in (#103) and raids on the
+  host (#104), which aren't merged yet. Round 4 uses Ringward's simulated viewers (`?viewers=20`)
+  instead.
+- **Watching in the GameTime app:** going live needs the streaming provider (IVS, waiting on AWS).
+  The phone viewer watches a **video call screen share** instead (Google Me
+… [3,088 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git show origin/main:docs/wireframes/index.html | wc -c; git show origin/main:docs/wireframes/index.html | grep -n -o -E 'id="[a-z0-9-]+"|<h2[^>]*>[^<]+|<h3[^>]*>[^<]+' | head -80; git ls-tree -r --name-only origin/main src | grep -i -E "theme|color|token|chat|report|block|raid|go-live|discover" | head -40
+```
+- **description**: `Outline the wireframes page and find theme and feature files`
+
+<details><summary>Result</summary>
+
+```
+133319
+291:id="legend"
+292:<h2>Legend
+309:id="map"
+310:<h2>Flow map
+347:id="flow1"
+348:<h2>Flow 1 · First open
+437:id="auth"
+438:<h2>Auth · sign up, age gate, log in
+539:id="flow2"
+540:<h2>Flow 2 · Watch
+748:id="cold"
+749:<h2>Cold start · 0, 1 or 2 streams live
+845:id="flow3"
+846:<h2>Flow 3 · Go live
+1017:id="flow4"
+1018:<h2>Flow 4 · Find a game
+1135:id="profile"
+1136:<h2>Profile, settings and safety
+1284:id="report"
+1285:<h2>Report flow
+1390:id="squads"
+1391:<h2>Squads · v2, hidden in the MVP
+1396:id="web"
+1397:<h2>Web &amp; tablet layouts
+1572:id="a11y"
+1573:<h2>Accessibility &amp; motion (applies everywhere)
+1588:id="questions"
+1589:<h2>Product questions (answered)
+1591:id="qlist"
+src/app/(tabs)/discover.tsx
+src/app/(tabs)/go-live.tsx
+src/features/go-live/__tests__/connect-obs.test.tsx
+src/features/go-live/__tests__/eligibility.test.ts
+src/features/go-live/__tests__/go-live-gate.test.tsx
+src/features/go-live/__tests__/stream-setup.test.tsx
+src/features/go-live/api.ts
+src/features/go-live/birth-date.ts
+src/features/go-live/connect-obs.tsx
+src/features/go-live/eligibility.ts
+src/features/go-live/go-live-gate.tsx
+src/features/go-live/ingest.ts
+src/features/go-live/obs-guide.ts
+src/features/go-live/stream-setup.tsx
+src/theme/tokens.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -q -b design/hifi-phase3 /c/Users/sncha/gametime-wt-35 origin/main && git worktree add -q -b docs/playtest-1-in-app /c/Users/sncha/gametime-wt-31 origin/main && git -C /c/Users/sncha/gametime-wt-35 config user.email; git -C /c/Users/sncha/gametime-wt-35 log --oneline -1; ls /c/Users/sncha/gametime/supabase/.temp 2>/dev/null | head -3
+```
+- **description**: `Create worktrees for #35 and #31 from main`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+73497429+SudipKing@users.noreply.github.com
+981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+cli-latest
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Agent`**
+
+- **description**: `Build #35 hi-fi mockups`
+- **subagent_type**: `general-purpose`
+- **prompt**:
+
+```
+You are building GitHub issue #35 ([P2-DES-04] High-fidelity: Go Live, chat, Discover, safety) for the GameTime repo (github.com/rresnik2/gametime, public, owned by teammate Reece). Work ONLY in the git worktree `C:\Users\sncha\gametime-wt-35` (branch `design/hifi-phase3`, cut from origin/main). Do not touch other folders.
+
+## The issue's checklist
+- Go Live setup, stream key + OBS guide, live dashboard, end-of-stream summary
+- Chat overlay (collapsed, expanded, docked on web), reactions, action rail
+- Discover, game page, search results
+- Report sheet, block confirmation, block list, chat filter settings
+- Raid button and sheet for the original game (slot ring, cooldown, place in line, full and off states) for P3-APP-15 (decision 010 in docs/decisions/)
+
+## What to build
+One self-contained hi-fi mockup page at `docs/hifi/index.html` (inline CSS/JS only, no external fonts/CDNs, no build step), in the same spirit as the existing `docs/wireframes/index.html` and `docs/game/mockups/index.html` (read both first for structure, phone frames, `?real` param, sections, legend). Hi-fi means: the app's real colors, type scale, spacing, radii and components from `src/theme/tokens.ts` and the existing components in `src/` (look at the feed card `src/features/feed/stream-card.tsx`, `src/features/go-live/*`, the tabs in `src/app/(tabs)/`, and any shared UI components) — real copy, real states (empty, loading, error, disabled, signed-out), dark/light only if the app has both. Follow the wireframes' flows (Flow 2 Watch for chat/reactions/action rail, Flow 3 Go live, Flow 4 Find a game, Profile/settings/safety, Report flow, Web & tablet layouts, Accessibility & motion). Where the app already built a screen (Go Live setup #39, Connect OBS #40, live dashboard #41 are merged on main), the hi-fi must match the built screen's copy and structure; note any differences you recommend.
+Specifics to respect: `docs/obs-setup.md` error copy; decision 032 cut search results (#48) and share (#50) to v2 — still draw search results but mark it "v2" per the plan, or skip it with a note, your call, say which; decision 011 stream orientation (portrait 9:16 feed cards; landscape fitted to width, full screen on join); the app's caption covers the bottom ~17% of the video and the action rail runs down the right edge; chat collapsed overlay sits over the lower third, expanded becomes a full panel, docked to the right on web/tablet, lower-left in joined landscape (see issue #43's checklist: 300-char limit, signed-out prompt, filter rejection message, blocked users hidden). Raid sheet: Ringward has 12 throw slots around the barrel, 4 s cooldown per viewer (decision 030), queue position; also the Omen sheet for The Biosphere Realm (P3-APP-16, five omen kinds, 5 s cooldown — check docs/game/hosting-and-interaction.md and decision 031) since it shares the pattern. Accessibility: contrast ≥ 4.5:1 for text, 44 pt targets, reduced-motion variants noted.
+
+Group screens into sections with ids and a small table of contents. Each phone frame gets a short label and, under it, 1–3 lines of annotations (behaviour, which issue builds it, e.g. P3-APP-05 #43). Add `docs/hifi/REVIEW.md` with: what's covered vs the checklist, decisions you made, and open questions for Reece.
+
+Check your work visually: preview with headless Chrome or a local static server and look at screenshots of each section at desktop width and with `?real`; fix overlaps, clipped text, contrast. Add a launch config entry to `.claude/launch.json` like the existing `wireframes` one, if that file exists on main.
+
+## Repo rules (read AGENTS.md first; it's the source of truth)
+- Update the notes in the same PR as AGENTS.md says (e.g. PHASE_3_PLAN.md Status, AGENTS.md "Where things live" row for `docs/hifi/`).
+- Commit with the repo's configured identity (already the GitHub noreply address; check `git config user.email` shows `73497429+SudipKing@users.noreply.github.com`). NO `Co-Authored-By`, no "Generated with Claude Code", no Claude/Anthropic attribution anywhere in commits or PR text.
+- Push the branch and open a PR to `main` with `gh pr create --repo rresnik2/gametime`. Title like "High-fidelity mockups: Go Live, chat, Discover, safety, raids (P2-DES-04, #35)". Body: plain first-person-free factual summary of what's in it, screenshots are optional, a "Left / open questions" list, and "Closes #35" only if every checklist item is covered; otherwise "Part of #35". No attribution footer.
+- Don't merge, don't touch other branches, don't run anything against hosted Supabase/AWS/Vercel.
+- Don't include personal info (emails, local Windows paths like C:\Users\..., account IDs) in any committed file.
+
+Report back: PR URL, file list, which checklist items are covered, decisions made, and open questions. Keep the report under 300 words.
+```
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)
+agentId: ae7cad6cfebb2da07 (internal ID - do not mention to user. Use SendMessage with to: 'ae7cad6cfebb2da07', summary: '<5-10 word recap>' to continue this agent.)
+The agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.
+Do not duplicate this agent's work — avoid working with the same files or topics it is using.
+output_file: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\ae7cad6cfebb2da07.output
+Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:48)
+
+Now #31's kit update. Reading the rest of the playtest doc.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && grep -n -i -E "video call|screen share|IVS|#103|#104|merged|Playtest #2|phone" docs/game/playtests.md | head -30; wc -l docs/game/playtests.md; grep -n -i "playtest\|#31" PHASE_2_PLAN.md | head
+```
+- **description**: `Find the kit's video-call parts and plan mentions`
+
+<details><summary>Result</summary>
+
+```
+4:(#31); P3-GAME-03 tunes difficulty and pacing from its findings, and playtest #2 (P3-GAME-05) repeats
+22:before their own turn) who watches on a phone. **Runs it:** Reece; a second person taking notes
+33:   laptop and on a phone?
+34:5. **Joining partway (decision 012):** after 5 seconds of watching on a phone, can the viewer say
+41:- **Real raids from phones:** viewer raids need Ringward host sign-in (#103) and raids on the
+42:  host (#104), which aren't merged yet. Round 4 uses Ringward's simulated viewers (`?viewers=20`)
+44:- **Watching in the GameTime app:** going live needs the streaming provider (IVS, waiting on AWS).
+45:  The phone viewer watches a **video call screen share** instead (Google Meet, Discord, FaceTime
+46:  or similar), which is close enough to test readability and joining partway. Playtest #2 does
+54:- [ ] A video call the laptop can share its screen to, and a phone signed into it, held in portrait
+56:- [ ] A timer (phone) for the 5-second check
+57:- [ ] A spot where the phone viewer can't see the laptop until it's their turn
+73:| 1 | 3 min | Intro (script above). Phone viewer leaves the room or looks away | |
+76:| 4 | during a round 2 | **Joining partway.** Start the screen share 30–60 s into someone's round 2. The phone viewer looks at the phone for 5 seconds, then answers the 5-second questions below | Their exact words |
+83:### The 5-second check (phone viewer, run sheet step 4)
+88:4. "If you could do something to this game from your phone, what would you want to do?"
+129:9. (After the raid round) If you were watching this stream on your phone, would you want to throw
+139:   for anything bigger); app-side items (the phone viewer's answers) go to Reece.
+148:- **Players:** __ (P1–P_), __ played games like this before · **Phone viewers:** __
+150:- **Not tested:** real raids (#103, #104 not merged), watching in the app (IVS); see the kit
+164:| Viewer | "What's going on?" | "Doing well or badly?" | "How much longer?" | "What would you do from your phone?" | Pass? |
+191 docs/game/playtests.md
+184:- [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
+185:  [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
+187:  Dec 15 and fill in the findings. Real raids and in-app watching wait for playtest #2
+188:- [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
+245:| 5 | #104 P2-GAME-07 viewer raids · #23 P2-DATA-06
+… [94 more characters cut]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-31\docs\game\playtests.md`
+- **offset**: `40`
+- **limit**: `40`
+
+<details><summary>Result</summary>
+
+```
+40	### What's not tested this time, and why
+41	- **Real raids from phones:** viewer raids need Ringward host sign-in (#103) and raids on the
+42	  host (#104), which aren't merged yet. Round 4 uses Ringward's simulated viewers (`?viewers=20`)
+43	  instead.
+44	- **Watching in the GameTime app:** going live needs the streaming provider (IVS, waiting on AWS).
+45	  The phone viewer watches a **video call screen share** instead (Google Meet, Discord, FaceTime
+46	  or similar), which is close enough to test readability and joining partway. Playtest #2 does
+47	  both for real.
+48	
+49	### Before the day (checklist)
+50	- [ ] Laptop with Chrome, a mouse and a keyboard; sound on, volume checked
+51	- [ ] Ringward open at https://ringward-umber.vercel.app (production, from `main`), full screen
+52	      (F11 or ⌃⌘F). Open it once beforehand and check it loads
+53	- [ ] Tabs ready for the other modes: `?duo`, `?viewers=20`, and `?fps` to check the frame rate
+54	- [ ] A video call the laptop can share its screen to, and a phone signed into it, held in portrait
+55	- [ ] This page open or printed: one observer sheet per player (below), and the question list
+56	- [ ] A timer (phone) for the 5-second check
+57	- [ ] A spot where the phone viewer can't see the laptop until it's their turn
+58	
+59	### What to say at the start (read it out)
+60	> "Thanks for helping. We're testing the game, not you: if something's confusing, that's what we
+61	> want to find. Please think out loud while you play, say what you're trying to do and what
+62	> surprises you. I can't help you during a round, but ask me anything afterwards. It's a game for
+63	> a live-streaming app, so imagine people are watching you play. Use the mouse or the keyboard,
+64	> whichever you like."
+65	
+66	Say nothing else about the controls or the rules. If a player is stuck for 30 seconds before
+67	starting, say only: "Click or press Space to start."
+68	
+69	### Run sheet
+70	
+71	| # | Time | What happens | Notes on |
+72	|---|---|---|---|
+73	| 1 | 3 min | Intro (script above). Phone viewer leaves the room or looks away | |
+74	| 2 | 2 min 30 s each | **Solo, round 1, cold.** Each player plays one round alone at the default URL | Controls found? Time and cause of the first bonk; result; score |
+75	| 3 | 2 min 30 s each | **Solo, round 2.** Same player, straight away | Better than round 1? Playing for perfect blocks? |
+76	| 4 | during a round 2 | **Joining partway.** Start the screen share 30–60 s into someone's round 2. The phone 
+… [554 more characters cut]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-31\docs\game\playtests.md`
+- **offset**: `144`
+- **limit**: `10`
+
+<details><summary>Result</summary>
+
+```
+144	
+145	## Playtest #1 (template: copy this section and fill it in)
+146	
+147	- **Date:** Dec __, 2026 · **Where:** ________ · **Run by:** ________
+148	- **Players:** __ (P1–P_), __ played games like this before · **Phone viewers:** __
+149	- **Build:** https://ringward-umber.vercel.app at commit `_______`
+150	- **Not tested:** real raids (#103, #104 not merged), watching in the app (IVS); see the kit
+151	
+152	### Numbers
+153
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && python -I - <<'EOF'
+p='docs/game/playtests.md'
+s=open(p,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a[:50]; s=s.replace(a,b)
+rep("""- **Watching in the GameTime app:** going live needs the streaming provider (IVS, waiting on AWS).
+  The phone viewer watches a **video call screen share** instead (Google Meet, Discord, FaceTime
+  or similar), which is close enough to test readability and joining partway. Playtest #2 does
+  both for real.""",
+"""- **The real Go Live path:** going live from the app needs the streaming provider (IVS, waiting on
+  AWS). Since Dec 12, 2026, the phone viewer can still watch **in the GameTime app**: the demo
+  setup in [`scripts/demo-live/`](../../scripts/demo-live/README.md)
+  ([decision 033](../decisions/033-demo-streams-without-ivs.md)) streams OBS from the presenter's
+  Mac into the production feed. That's the better test of readability and joining partway, because
+  the viewer sees the feed card, its caption and the action rail over the game. If the Mac setup
+  isn't available, a **video call screen share** (Google Meet, Discord, FaceTime or similar) is the
+  fallback. Playtest #2 does it through the app's own Go Live.""")
+rep("""- [ ] A video call the laptop can share its screen to, and a phone signed into it, held in portrait""",
+"""- [ ] **In the app (preferred):** on the Mac, `scripts/demo-live/` set up as its README says, OBS
+      capturing the Ringward window at a 1080×1920 canvas (portrait, decision 011) with
+      `--orientation portrait --game ringward --no-replays`, and a phone with
+      https://gametime-gold.vercel.app open, held in portrait. Do a 1-minute dry run the day before
+      and run `--clean` afterwards. **Fallback:** a video call the laptop can share its screen to,
+      and a phone signed into it""")
+rep("""Start the screen share 30–60 s into someone's round 2.""",
+"""Start Streaming in OBS (or the screen share) 30–60 s into someone's round 2; the card shows up in the feed about 10 s later.""")
+rep("""- **Not tested:** real raids (#103, #104 not merged), watching in the app (IVS); see the kit""",
+"""- **Watched via:** GameTime app (demo-live, decision 033) / video call · **Not tested:** real raids
+  (#103, #104 not merged), the app's own Go Live (IVS); see the kit""")
+open(p,'w',encoding='utf-8',newline='').write(s)
+p='PHASE_2_PLAN.md'
+s=open(p,encoding='utf-8').read()
+i=s.index("- [ ] **P2-GAME-05 Playtest #1 (#31)**"); j=s.index("\n- [",i+5)
+print(s[i:j])
+EOF
+```
+- **description**: `Update the playtest kit for in-app watching`
+
+<details><summary>Result</summary>
+
+```
+- [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
+  [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
+  check, observer sheet, questions, findings template). **Left:** run it with 3�5 classmates before
+  Dec 15 and fill in the findings. Real raids and in-app watching wait for playtest #2
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && python -I - <<'EOF'
+p='docs/game/playtests.md'
+s=open(p,encoding='utf-8').read()
+a="`--orientation portrait --game ringward --no-replays`"
+assert s.count(a)==1
+s=s.replace(a,"`run.mjs --streamer <your username> --game ringward --no-replays` (portrait is the default)")
+open(p,'w',encoding='utf-8',newline='').write(s)
+p='PHASE_2_PLAN.md'
+s=open(p,encoding='utf-8').read()
+a="Dec 15 and fill in the findings. Real raids and in-app watching wait for playtest #2"
+assert s.count(a)==1
+s=s.replace(a,"Dec 15 and fill in the findings. The phone viewer can now watch in the app through decision\n  033's demo setup (kit updated Dec 12, 2026); real raids and the app's own Go Live wait for playtest #2")
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+git diff --stat && git commit -q -am "Playtest #1 kit: watch in the app through the demo setup (decision 033)" && git push -q -u origin docs/playtest-1-in-app 2>&1 | grep -v remote: ; cat > ../pr31.md <<'EOF'
+Part of #31.
+
+Since #195 (decision 033) merged, the phone viewer in playtest #1 can watch Ringward in the real GameTime feed instead of a video call screen share. That's a closer test of readability and joining partway, because the viewer sees the feed card, its caption and the action rail over the game.
+
+- `docs/game/playtests.md`: the "not tested" note, the checklist (demo-live setup, OBS at 1080×1920, `--no-replays`, a dry run the day before and `--clean` after), the run sheet's joining-partway step, and the findings template's "watched via" line. The video call stays as the fallback.
+- `PHASE_2_PLAN.md`: the #31 status line.
+
+**Left:** running the playtest with 3–5 classmates before Dec 15 and filling in the findings (Reece, in person).
+EOF
+gh pr create --repo rresnik2/gametime --base main --head docs/playtest-1-in-app --title "Playtest #1 kit: watch in the app through the demo setup (#31)" --body-file ../pr31.md; rm ../pr31.md
+```
+- **description**: `Commit the kit update, push and open the PR`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'PHASE_2_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/game/playtests.md', LF will be replaced by CRLF the next time Git touches it
+ PHASE_2_PLAN.md        |  3 ++-
+ docs/game/playtests.md | 24 +++++++++++++++++-------
+ 2 files changed, 19 insertions(+), 8 deletions(-)
+warning: in the working copy of 'PHASE_2_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/game/playtests.md', LF will be replaced by CRLF the next time Git touches it
+https://github.com/rresnik2/gametime/pull/197
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:48)
+
+[PR #197](https://github.com/rresnik2/gametime/pull/197) is open for #31. While the #35 agent works, I'm reading the code #43 needs: the chat tables, the feed card and the Realtime setup.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && grep -rln -i "chat_messages" supabase/migrations src supabase/tests | head -20; echo; grep -rn -i -A40 "create table public.chat_messages" supabase/migrations | head -60
+```
+- **description**: `Find the chat_messages schema and its uses`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261115000000_initial_schema.sql
+supabase/migrations/20261206000100_private_is_blocked_by.sql
+supabase/migrations/20261209000200_stream_summary.sql
+src/lib/database.types.ts
+supabase/tests/rls.test.sql
+supabase/tests/stream_summary.test.sql
+
+supabase/migrations/20261115000000_initial_schema.sql:177:create table public.chat_messages (
+supabase/migrations/20261115000000_initial_schema.sql-178-  id bigint generated always as identity primary key,
+supabase/migrations/20261115000000_initial_schema.sql-179-  stream_id uuid not null references public.streams (id) on delete cascade,
+supabase/migrations/20261115000000_initial_schema.sql-180-  user_id uuid not null references public.profiles (id) on delete cascade,
+supabase/migrations/20261115000000_initial_schema.sql-181-  text text not null check (char_length(text) between 1 and 300),
+supabase/migrations/20261115000000_initial_schema.sql-182-  created_at timestamptz not null default now()
+supabase/migrations/20261115000000_initial_schema.sql-183-);
+supabase/migrations/20261115000000_initial_schema.sql-184-
+supabase/migrations/20261115000000_initial_schema.sql-185-create index chat_messages_by_stream on public.chat_messages (stream_id, created_at desc);
+supabase/migrations/20261115000000_initial_schema.sql-186-
+supabase/migrations/20261115000000_initial_schema.sql-187-create table public.reactions (
+supabase/migrations/20261115000000_initial_schema.sql-188-  id bigint generated always as identity primary key,
+supabase/migrations/20261115000000_initial_schema.sql-189-  stream_id uuid not null references public.streams (id) on delete cascade,
+supabase/migrations/20261115000000_initial_schema.sql-190-  user_id uuid not null references public.profiles (id) on delete cascade,
+supabase/migrations/20261115000000_initial_schema.sql-191-  type text not null default 'heart' check (type in ('heart')),
+supabase/migrations/20261115000000_initial_schema.sql-192-  created_at timestamptz not null default now()
+supabase/migrations/20261115000000_initial_schema.sql-193-);
+supabase/migrations/20261115000000_initial_schema.sql-194-
+supabase/migrations/20261115000000_initial_schema.sql-195-create index reactions_by_stream on public.reactions (stream_id, created_at desc);
+supabase/migrations/20261115000000_initial_schema.sql-196-
+supabase/migrations/20261115000000_initial_schema.sql-197--- ---------------------------------------------------------------------------
+supabase/migrations/20261115000000_initial_schema.sq
+… [1,989 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && grep -n -i -B2 -A12 "chat_messages" supabase/migrations/20261115000000_initial_schema.sql | sed -n '20,140p' | grep -v "^--$" | head -90; echo ====; grep -n -A25 "chat" supabase/migrations/20261206000100_private_is_blocked_by.sql | head -50
+```
+- **description**: `Read chat RLS policies and the block check`
+
+<details><summary>Result</summary>
+
+```
+194-
+195-create index reactions_by_stream on public.reactions (stream_id, created_at desc);
+196-
+197--- ---------------------------------------------------------------------------
+242-alter table public.streams enable row level security;
+243-alter table public.follows enable row level security;
+244:alter table public.chat_messages enable row level security;
+245-alter table public.reactions enable row level security;
+246-alter table public.reports enable row level security;
+247-alter table public.blocks enable row level security;
+248-
+249--- profiles: public read; owners update their own (inserts come from the sign-up trigger).
+250-create policy "Profiles are public" on public.profiles
+251-  for select to anon, authenticated using (true);
+252-create policy "Users update their own profile" on public.profiles
+253-  for update to authenticated
+254-  using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+255-
+256--- account_details: owner only. Insert covers users who sign up without a birth date.
+304-  for delete to authenticated using ((select auth.uid()) = follower_id);
+305-
+306:-- chat_messages: public read; signed-in users post as themselves to live streams,
+307--- unless the streamer has blocked them.
+308:create policy "Chat is public" on public.chat_messages
+309-  for select to anon, authenticated using (true);
+310:create policy "Users chat as themselves in live streams" on public.chat_messages
+311-  for insert to authenticated
+312-  with check (
+313-    (select auth.uid()) = user_id
+314-    and exists (
+315-      select 1 from public.streams s
+316-      where s.id = stream_id
+317-        and s.status = 'live'
+318-        and not public.is_blocked_by(s.user_id, (select auth.uid()))
+319-    )
+320-  );
+321:create policy "Users delete their own messages" on public.chat_messages
+322-  for delete to authenticated using ((select auth.uid()) = user_id);
+323-
+324--- reactions: public read; users react as themselves to live streams.
+325-create policy "Reactions are public" on public.reactions
+326-  for select to anon, authenticated using (true);
+327-create policy "Users react as themselves in live streams" on public.reactions
+328-  for insert to authenticated
+329-  with check (
+330-    (select auth.uid()) = user_id
+331-    and exists (select 1 from public.streams s where s.id = stream_id and s.status = 'live')
+332-  );
+333-
+384--- ---------------------------------------------------------------------------
+385-
+386:alter publication supabase_realt
+… [1,066 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && git ls-tree -r --name-only HEAD src | grep -v __tests__ | sed 's|/[^/]*$||' | sort | uniq -c; echo; grep -rn -l -E "\.channel\(|postgres_changes" src | head; grep -rn -E "is_anonymous|isAnonymous" src --include=*.ts --include=*.tsx -l | head
+```
+- **description**: `Map the app's source folders, Realtime use and anonymous checks`
+
+<details><summary>Result</summary>
+
+```
+3 src/app
+      5 src/app/(tabs)
+      4 src/app/auth
+      1 src/app/dev
+      2 src/app/legal
+      1 src/app/u
+      1 src/components/navigation
+      4 src/components/spike
+     10 src/components/ui
+      6 src/features/auth
+      1 src/features/favorites
+     10 src/features/feed
+      1 src/features/games
+      8 src/features/go-live
+      3 src/features/legal
+      2 src/features/onboarding
+      6 src/features/player
+      6 src/features/profile
+      1 src/hooks
+      2 src/lib
+      6 src/test
+      1 src/theme
+
+src/features/feed/use-feed.ts
+src/test/supabase.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-31 && wc -l src/features/feed/*.ts* src/components/ui/* src/features/auth/* src/test/* src/lib/* src/hooks/* | sort -n | tail -40`
+- **description**: `Size up the relevant source files`
+
+<details><summary>Result</summary>
+
+```
+wc: src/components/ui/__tests__: Is a directory
+wc: src/features/auth/__tests__: Is a directory
+      0 src/components/ui/__tests__
+      0 src/features/auth/__tests__
+     10 src/features/auth/finish.ts
+     11 src/components/ui/birth-date-input.types.ts
+     12 src/components/ui/app-text.tsx
+     13 src/features/auth/api.ts
+     16 src/test/setup.ts
+     21 src/hooks/use-reduced-motion.ts
+     23 src/features/auth/age-check.ts
+     23 src/test/birth-date-input.tsx
+     29 src/features/feed/use-playback-allowed.ts
+     31 src/test/render.tsx
+     38 src/components/ui/game-chip.tsx
+     38 src/components/ui/screen-placeholder.tsx
+     42 src/features/feed/usually-live.ts
+     44 src/components/ui/avatar.tsx
+     47 src/lib/supabase.ts
+     50 src/components/ui/button.tsx
+     50 src/features/feed/first-frame-timer.ts
+     52 src/test/fixtures.ts
+     54 src/test/expo-router.tsx
+     57 src/features/feed/viewer-heartbeat.ts
+     60 src/features/feed/feed-list.ts
+     62 src/features/auth/errors.ts
+     70 src/features/auth/session.tsx
+     75 src/components/ui/live-pill.tsx
+     90 src/features/feed/api.ts
+    104 src/components/ui/text-field.tsx
+    111 src/features/auth/validation.ts
+    113 src/components/ui/birth-date-input.tsx
+    117 src/components/ui/birth-date-input.web.tsx
+    138 src/features/feed/use-feed.ts
+    174 src/features/feed/cold-start.tsx
+    236 src/features/feed/stream-card.tsx
+    257 src/test/supabase.ts
+    457 src/features/feed/live-feed.tsx
+    493 src/lib/database.types.ts
+   3218 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-31 && cat src/features/feed/stream-card.tsx src/features/feed/use-feed.ts src/features/auth/session.tsx`
+- **description**: `Read the stream card, feed hook and session code`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { StreamPlayer } from '@/features/player/stream-player';
+import type { PlayerPhase } from '@/features/player/player-state';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { isLandscape, type FeedItem } from './feed-list';
+
+export const ENDED_ADVANCE_SECONDS = 5;
+
+type Props = {
+  item: FeedItem;
+  height: number;
+  /** On screen: plays (when playback is allowed). */
+  active: boolean;
+  /** Mounted with a player: the visible card and its neighbours (preloading). */
+  mounted: boolean;
+  playbackAllowed: boolean;
+  muted: boolean;
+  onMutedChange: (muted: boolean) => void;
+  /** Space above the bottom of the card that the tab bar covers. */
+  bottomInset: number;
+  reducedMotion: boolean;
+  onFollow: (item: FeedItem) => void;
+  /** Tap on the streamer's avatar or name: the mini-profile (W4). */
+  onOpenProfile: (item: FeedItem) => void;
+  onEnded: (streamId: string) => void;
+  /** The on-screen card's video is playing (the feed's dev-only first-frame timing, #25). */
+  onPlaying?: (streamId: string) => void;
+  onAdvance: () => void;
+};
+
+/**
+ * One full-screen stream in the feed (P2-APP-04, wireframe W1). Portrait streams fill the card;
+ * landscape ones play fitted to width over the game's color (decision 011: nothing is cropped,
+ * the feed stays portrait). Ended streams show "Stream ended" and move on (P2-VID-03).
+ */
+export function StreamCard({
+  item,
+  height,
+  active,
+  mounted,
+  playbackAllowed,
+  muted,
+  onMutedChange,
+  bottomInset,
+  reducedMotion,
+  onFollow,
+  onOpenProfile,
+  onEnded,
+  onPlaying,
+  onAdvance,
+}: Props) {
+  const [aspect, setAspect] = useState<number | undefined>(undefined);
+  const landscape = isLandscape(item.orientation, aspect);
+
+  return (
+    <View style={[styles.card, { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface }]}>
+      {mounted && item.playback_url && !item.ended ? (
+        <StreamPlayer
+          uri={item.playback_url}
+          active={active && playbackAllowed}
+          muted={muted}
+          onMutedChange={o
+… [14,945 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-31 && grep -n -E "signIn|sign-in|auth/|router|onFollow|bottomInset|StreamCard|useWindowDimensions|Platform|activeIndex|active=" src/features/feed/live-feed.tsx | head -50; cat src/theme/tokens.ts | head -120
+```
+- **description**: `See how the feed handles sign-in prompts, and read theme tokens`
+
+<details><summary>Result</summary>
+
+```
+3:import { router, useLocalSearchParams } from 'expo-router';
+8:  Platform,
+23:import { useAuth } from '@/features/auth/session';
+32:import { StreamCard } from './stream-card';
+85:  const activeIndex = found === -1 ? 0 : found;
+86:  const active = onEndCard ? undefined : items[activeIndex];
+134:    router.setParams({ stream: undefined });
+208:    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
+225:    const next = items[activeIndex + 1];
+226:    if (next) listRef.current?.scrollToIndex({ index: activeIndex + 1, animated: !reducedMotion });
+228:  }, [items, activeIndex, reducedMotion, refresh]);
+233:        router.push('/auth/sign-up');
+249:        router.push('/auth/sign-up');
+277:          <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+278:          <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
+289:            <NobodyLive rows={usuallyLive.rows} onFollow={followUsuallyLive} topInset={insets.top + minTouchTarget + spacing.lg} />
+298:            <StreamCard
+301:              active={!onEndCard && index === activeIndex}
+302:              mounted={Math.abs(index - activeIndex) <= 1}
+306:              bottomInset={0}
+308:              onFollow={follow}
+322:                onFollow={followUsuallyLive}
+342:          removeClippedSubviews={Platform.OS === 'android'}
+356:                  {activeIndex + 1} of {items.length} live
+390:      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
+/**
+ * GameTime design tokens, from the product plan's "Theming & UI design" section.
+ * The app is dark-only for the MVP; a light theme (#F7F7FB background) is a v2 item.
+ */
+
+export const colors = {
+  background: '#0B0B12',
+  surface: '#16161F',
+  surfaceRaised: '#20202C',
+  border: '#2A2A38',
+  primary: '#7C5CFF',
+  live: '#FF3B5C',
+  mint: '#2EF2C3',
+  text: '#FFFFFF',
+  textSecondary: '#A1A1B5',
+  scrim: 'rgba(11, 11, 18, 0.72)',
+} as const;
+
+export type ColorToken = keyof typeof colors;
+
+export const spacing = {
+  xxs: 2,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  xxxl: 48,
+} as const;
+
+export const radius = {
+  sm: 6,
+  md: 12,
+  lg: 20,
+  pill: 999,
+} as const;
+
+/** Font family names registered in src/app/_layout.tsx. */
+export const fonts = {
+  display: 'SpaceGrotesk_700Bold',
+  displayMedium: 'SpaceGrotesk_500Medium',
+  body: 'Inter_400Regular',
+  bodyMedium: 'Inter_500Medi
+… [1,026 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:49)
+
+Still waiting on the #35 agent. Meanwhile I'm starting #43's data side (loading, sending and live messages, with tests), since that doesn't depend on the visual design.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -q -b feat/chat-overlay /c/Users/sncha/gametime-wt-43 origin/main && cd /c/Users/sncha/gametime-wt-43 && sed -n '1,257p' src/test/supabase.ts | head -120; ls src/features/feed/__tests__ src/features/go-live/__tests__; cat package.json | grep -E '"(test|lint|typecheck|jest)'
+```
+- **description**: `Create the #43 worktree and read the Supabase test mock`
+
+<details><summary>Result</summary>
+
+```
+import type { Session } from '@supabase/supabase-js';
+
+/**
+ * A fake Supabase client for Jest (P2-OPS-03). A test file swaps it in for the app's client:
+ *
+ *   jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+ *
+ * then answers the calls it expects with `fakeSupabase.onRpc()` and `fakeSupabase.onTable()`, and
+ * reads what the app sent from `fakeSupabase.calls`. A call with no answer resolves to an error
+ * (so the screen shows its error state) and is listed in `fakeSupabase.unanswered`.
+ * `fakeSupabase.reset()` runs before every test (see `src/test/setup.ts`).
+ */
+
+export type FakeError = { message: string; code?: string };
+export type FakeResult = { data?: unknown; error?: FakeError | null; count?: number | null };
+
+export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+
+/** One query the app built with `from(table)`, as the fake saw it. */
+export type TableQuery = {
+  table: string;
+  action: TableAction;
+  /** The rows passed to insert, upsert or update. */
+  values?: unknown;
+  /** Filters in the order they were added, for example `{ op: 'eq', column: 'user_id', value: 'u1' }`. */
+  filters: { op: string; column: string; value: unknown }[];
+  /** `single()` or `maybeSingle()`, if the query ended with one. */
+  single?: 'single' | 'maybeSingle';
+};
+
+type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
+type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
+type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
+type AuthListener = (event: string, session: Session | null) => void;
+type ChangeFilter = { event: string; schema?: string; table?: string };
+type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
+type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[] };
+
+const FILTERS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'match', 'not', 'or'];
+const MODIFIERS = ['order', 'limit', 'range', 'abortSignal'];
+
+function createState() {
+  return {
+    rpc: new Map<string, RpcHandler>(),
+    tables: new Map<string, TableHandler>(),
+    functions: new Map<string, FunctionHandler>(),
+    session: null as Session | null,
+    listeners: new Set<AuthListener>(),
+    channels: [] as FakeChannel[],
+    calls: {
+      rpc: [] as { name: string; args: Record<string, unknown> | undefined }[],
+      from
+… [2,930 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && sed -n '120,257p' src/test/supabase.ts; ls node_modules >/dev/null 2>&1 && echo has_node_modules || echo no_node_modules; ls /c/Users/sncha/gametime/node_modules | wc -l
+```
+- **description**: `Read the rest of the mock and check installed modules`
+
+<details><summary>Result</summary>
+
+```
+function createClient() {
+  const channel = (topic: string) => {
+    state.calls.channels.push(topic);
+    const fake: FakeChannel = { topic, open: true, changes: [] };
+    state.channels.push(fake);
+    const ch = {
+      topic,
+      fake,
+      on: (type: string, filter: ChangeFilter, callback: ChangeListener['callback']) => {
+        if (type === 'postgres_changes') fake.changes.push({ filter, callback });
+        return ch;
+      },
+      subscribe: () => ch,
+      unsubscribe: async () => 'ok',
+      send: async () => 'ok',
+      track: async () => 'ok',
+    };
+    return ch;
+  };
+  return {
+    rpc: (name: string, args?: Record<string, unknown>) => {
+      state.calls.rpc.push({ name, args });
+      const handler = state.rpc.get(name);
+      return Promise.resolve(handler ? handler(args) : noAnswer(`rpc('${name}')`)).then(settle);
+    },
+    from: (table: string) => queryBuilder(table),
+    functions: {
+      invoke: (name: string, options: { body?: unknown } = {}) => {
+        state.calls.functions.push({ name, body: options.body });
+        const handler = state.functions.get(name);
+        return Promise.resolve(handler ? handler(options.body) : noAnswer(`functions.invoke('${name}')`)).then(settle);
+      },
+    },
+    channel,
+    removeChannel: async (ch: { fake?: FakeChannel }) => {
+      if (ch.fake) ch.fake.open = false;
+      return 'ok';
+    },
+    auth: {
+      getSession: jest.fn(async () => ({ data: { session: state.session }, error: null })),
+      onAuthStateChange: jest.fn((listener: AuthListener) => {
+        state.listeners.add(listener);
+        return { data: { subscription: { unsubscribe: () => state.listeners.delete(listener) } } };
+      }),
+      signUp: jest.fn(async (_credentials: unknown): Promise<{ data: unknown; error: unknown }> => ({
+        data: { user: null, session: null },
+        error: null,
+      })),
+      signInWithPassword: [redacted] (_credentials: unknown): Promise<{ data: unknown; error: unknown }> => ({
+        data: { user: null, session: null },
+        error: null,
+      })),
+      signOut: jest.fn(async () => {
+        emit('SIGNED_OUT', null);
+        return { error: null };
+      }),
+      startAutoRefresh: jest.fn(),
+      stopAutoRefresh: jest.fn(),
+    },
+  };
+}
+
+let client = createClient();
+
+export const fakeSupabase = {
+  /** The client `getSupabase()` returns; its `auth` methods are `jest.fn()`s. */
+  get client() {
+    return client;
+  },
+  get calls() {
+    return state.calls;
+  },
+  /** Ca
+… [2,397 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && npm ci --no-audit --no-fund --loglevel=error > /c/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad/npmci43.log 2>&1; echo exit=$?; tail -3 /c/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad/npmci43.log
+```
+- **description**: `Install dependencies in the #43 worktree`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && cat src/features/feed/api.ts | head -60; grep -n -A12 "chat_messages: {" src/lib/database.types.ts | head -16; grep -n "blocks: {" -A6 src/lib/database.types.ts | head -8; cat src/components/ui/button.tsx | head -30; grep -n "sign-up\|followRequiresAccount\|Sign up to" src/features/feed/live-feed.tsx | head
+```
+- **description**: `Read feed api patterns, DB types and the sign-up prompt`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b26p7ewnz. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\b26p7ewnz.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+import type { FeedMode, FeedRow } from './feed-list';
+
+export const FEED_PAGE_SIZE = 10;
+
+/** One page of the ranked feed (`get_feed`, P2-DATA-02). */
+export async function fetchFeedPage(options: {
+  mode: FeedMode;
+  cursor: string | null;
+  favoriteGameIds: string[];
+}): Promise<FeedRow[]> {
+  const { data, error } = await getSupabase().rpc('get_feed', {
+    mode: options.mode,
+    cursor: options.cursor ?? undefined,
+    page_size: FEED_PAGE_SIZE,
+    favorite_game_ids: options.favoriteGameIds.length ? options.favoriteGameIds : undefined,
+  });
+  if (error) throw error;
+  return data ?? [];
+}
+
+/**
+ * One live stream as a feed row, for opening the feed at a stream that isn't in the loaded pages
+ * (a profile's LIVE badge, P2-APP-06). Null if it isn't live any more.
+ */
+export async function fetchFeedRow(streamId: string, viewerId: string | undefined): Promise<FeedRow | null> {
+  const supabase = getSupabase();
+  const { data: s, error } = await supabase
+    .from('streams')
+    .select(
+      'id, user_id, title, status, playback_id, playback_url, viewer_count, started_at, orientation, game_id, games(name, color), profiles(username, avatar_url)',
+    )
+    .eq('id', streamId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!s || s.status !== 'live' || !s.playback_url) return null;
+  let isFollowed = false;
+  if (viewerId && viewerId !== s.user_id) {
+    const { count, error: followError } = await supabase
+      .from('follows')
+      .select('followee_id', { count: 'exact', head: true })
+      .eq('follower_id', viewerId)
+      .eq('followee_id', s.user_id);
+    if (followError) throw followError;
+    isFollowed = (count ?? 0) > 0;
+  }
+  return {
+    stream_id: s.id,
+    streamer_id: s.user_id,
+    streamer_username: s.profiles?.username ?? '',
+    streamer_avatar_url: s.profiles?.avatar_url ?? '',
+    title: s.title,
+    game_id: s.game_id,
+    game_name: s.games?.name ?? '',
+    game_color: s.games?.color ?? '#7C5CFF',
+    playback_id: s.playback_id ?? '',
+    playback_url: s.playback_url,
+    viewer_count: s.viewer_count,
+    started_at: s.started_at ?? '',
+import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { AppText } from './app-text';
+
+type ButtonVariant = 'primary' | 'live' | 'secondary';
+
+export type ButtonProps = Omit<Press
+… [866 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && grep -n "chat_messages\|      blocks" src/lib/database.types.ts | head; sed -n "$(grep -n 'chat_messages' src/lib/database.types.ts | head -1 | cut -d: -f1),+40p" src/lib/database.types.ts | head -45; sed -n 225,260p src/features/feed/live-feed.tsx
+```
+- **description**: `Read chat_messages types and the follow sign-up prompt`
+
+<details><summary>Result</summary>
+
+```
+66:                },"chat_messages": {
+79:      foreignKeyName: "chat_messages_stream_id_fkey"
+85:      foreignKeyName: "chat_messages_user_id_fkey"
+                },"chat_messages": {
+                  Row: {
+                    "created_at": string,"id": number,"stream_id": string,"text": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"stream_id": string,"text": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"stream_id"?: string,"text"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_messages_stream_id_fkey"
+      columns: ["stream_id"]
+isOneToOne: false
+      referencedRelation: "streams"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_messages_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"favorite_games": {
+                  Row: {
+                    "created_at": string,"game_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"game_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"game_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "favorite_games_game_id_fkey"
+      columns: ["game_id"]
+    const next = items[activeIndex + 1];
+    if (next) listRef.current?.scrollToIndex({ index: activeIndex + 1, animated: !reducedMotion });
+    else refresh();
+  }, [items, activeIndex, reducedMotion, refresh]);
+
+  const follow = useCallback(
+    (item: FeedItem) => {
+      if (!session) {
+        router.push('/auth/sign-up');
+        return;
+      }
+      const next = !item.is_followed;
+      setFollowed(item.streamer_id, next);
+      setFollowing(session.user.id, item.streamer_id, next).catch((error) => {
+        console.warn('Follow failed', error);
+        setFollowed(item.streamer_id, !next);
+      });
+    },
+    [session, setFollowed],
+  );
+
+  const followUsuallyLive = useCallback(
+    (row: UsuallyLiveRow) => {
+      if (!session) {
+        router.push('/auth/sign-up');
+   
+… [396 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:49)
+
+Writing #43's data layer: the pure message-list logic, the API calls and the Realtime hook.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\chat-list.ts`
+- **content**:
+
+```
+/** One chat message with its author, as the overlay and panel show it (P3-APP-05). */
+export type ChatMessage = {
+  id: number;
+  stream_id: string;
+  user_id: string;
+  username: string;
+  avatar_url: string;
+  text: string;
+  created_at: string;
+};
+
+/** `chat_messages.text` is 1–300 characters (`char_length`, so code points, not UTF-16 units). */
+export const CHAT_MAX_CHARS = 300;
+/** Messages loaded when a stream's chat opens. */
+export const CHAT_HISTORY = 50;
+/** Messages kept in memory per stream; older ones drop off the top of the panel. */
+export const CHAT_KEEP = 200;
+/** The collapsed overlay shows at most this many recent messages… */
+export const OVERLAY_MAX = 4;
+/** …each for this long after it arrives (the overlay fades them out). */
+export const OVERLAY_SHOW_MS = 10_000;
+
+/** Characters as Postgres's `char_length` counts them (an emoji is one, not two). */
+export function charCount(text: string): number {
+  return [...text].length;
+}
+
+export type DraftProblem = 'empty' | 'too-long';
+
+/** Why a draft can't be sent, or null when it can. Leading and trailing spaces don't count. */
+export function draftProblem(text: string): DraftProblem | null {
+  const trimmed = text.trim();
+  if (!trimmed) return 'empty';
+  if (charCount(trimmed) > CHAT_MAX_CHARS) return 'too-long';
+  return null;
+}
+
+function compare(a: ChatMessage, b: ChatMessage): number {
+  if (a.created_at !== b.created_at) return a.created_at < b.created_at ? -1 : 1;
+  return a.id - b.id;
+}
+
+/**
+ * Adds messages to a stream's list, oldest first. A message already there (history and Realtime
+ * can both deliver it, and so can the reply to a send) is kept once. Keeps the newest CHAT_KEEP.
+ */
+export function mergeMessages(current: ChatMessage[], incoming: ChatMessage[]): ChatMessage[] {
+  if (!incoming.length) return current;
+  const byId = new Map<number, ChatMessage>();
+  for (const m of current) byId.set(m.id, m);
+  for (const m of incoming) byId.set(m.id, m);
+  const merged = [...byId.values()].sort(compare);
+  return merged.length > CHAT_KEEP ? merged.slice(merged.length - CHAT_KEEP) : merged;
+}
+
+export function removeMessage(current: ChatMessage[], id: number): ChatMessage[] {
+  return current.some((m) => m.id === id) ? current.filter((m) => m.id !== id) : current;
+}
+
+/** Hides messages from people the viewer has blocked (P3-APP-11's blocks). */
+export function withoutBlocked(messages: ChatMessage[], blockedIds: ReadonlySet<string>): ChatMessage[] {
+  if (!blockedIds.size) return messages;
+  return messages.filter((m) => !blockedIds.has(m.user_id));
+}
+
+/**
+ * What the collapsed overlay shows: the newest few messages that arrived in the last
+ * OVERLAY_SHOW_MS. `arrivedAt` is when this device received each one (history counts as old).
+ */
+export function overlayMessages(
+  messages: ChatMessage[],
+  arrivedAt: ReadonlyMap<number, number>,
+  now: number,
+): ChatMessage[] {
+  const recent = messages.filter((m) => {
+    const at = arrivedAt.get(m.id);
+    return at !== undefined && now - at < OVERLAY_SHOW_MS;
+  });
+  return recent.slice(-OVERLAY_MAX);
+}
+```
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\api.ts`
+- **content**:
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+import { CHAT_HISTORY, type ChatMessage } from './chat-list';
+
+type Author = { username: string; avatar_url: string };
+
+type MessageRow = {
+  id: number;
+  stream_id: string;
+  user_id: string;
+  text: string;
+  created_at: string;
+  profiles?: { username: string; avatar_url: string | null } | null;
+};
+
+const MESSAGE_COLUMNS = 'id, stream_id, user_id, text, created_at, profiles(username, avatar_url)';
+
+function toMessage(row: MessageRow): ChatMessage {
+  return {
+    id: row.id,
+    stream_id: row.stream_id,
+    user_id: row.user_id,
+    text: row.text,
+    created_at: row.created_at,
+    username: row.profiles?.username ?? '',
+    avatar_url: row.profiles?.avatar_url ?? '',
+  };
+}
+
+/** The stream's newest CHAT_HISTORY messages, oldest first. Chat is public to read. */
+export async function fetchRecentMessages(streamId: string): Promise<ChatMessage[]> {
+  const { data, error } = await getSupabase()
+    .from('chat_messages')
+    .select(MESSAGE_COLUMNS)
+    .eq('stream_id', streamId)
+    .order('created_at', { ascending: false })
+    .limit(CHAT_HISTORY);
+  if (error) throw error;
+  return ((data ?? []) as MessageRow[]).map(toMessage).reverse();
+}
+
+/** Usernames for messages that arrive over Realtime (its rows carry only `user_id`). */
+const authors = new Map<string, Promise<Author>>();
+
+export function fetchAuthor(userId: string): Promise<Author> {
+  let author = authors.get(userId);
+  if (!author) {
+    author = (async () => {
+      const { data, error } = await getSupabase()
+        .from('profiles')
+        .select('username, avatar_url')
+        .eq('id', userId)
+        .maybeSingle();
+      if (error) throw error;
+      return { username: data?.username ?? '', avatar_url: data?.avatar_url ?? '' };
+    })();
+    // A failed lookup is retried next time rather than remembered.
+    author.catch(() => authors.delete(userId));
+    authors.set(userId, author);
+  }
+  return author;
+}
+
+/** For tests: forget the cached usernames. */
+export function clearAuthorCache() {
+  authors.clear();
+}
+
+/** Accounts the viewer has blocked; their messages are hidden. */
+export async function fetchBlockedIds(viewerId: string): Promise<Set<string>> {
+  const { data, error } = await getSupabase().from('blocks').select('blocked_id').eq('blocker_id', viewerId);
+  if (error) throw error;
+  return new Set(((data ?? []) as { blocked_id: string }[]).map((b) => b.blocked_id));
+}
+
+/** Posts a message as the signed-in viewer and returns it as saved. */
+export async function sendMessage(
+  streamId: string,
+  viewerId: string,
+  text: string,
+  author: Author,
+): Promise<ChatMessage> {
+  const { data, error } = await getSupabase()
+    .from('chat_messages')
+    .insert({ stream_id: streamId, user_id: viewerId, text })
+    .select('id, stream_id, user_id, text, created_at')
+    .single();
+  if (error) throw error;
+  return { ...(data as MessageRow), ...author };
+}
+
+/**
+ * What to tell the viewer when a send fails. RLS refuses a send to a stream that isn't live, or
+ * from someone the streamer blocked (42501). A streamer's chat filter (P3-DATA-02) rejects with
+ * its own message (a `raise exception`, P0001), which is shown as it is.
+ */
+export function sendErrorText(error: unknown): string {
+  const e = (error ?? {}) as { code?: string; message?: string };
+  if (e.code === 'P0001' && e.message) return e.message;
+  if (e.code === '42501') return "You can't chat in this stream.";
+  return "Your message didn't send. Check your connection and try again.";
+}
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\chat-list.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\api.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\use-chat.ts`
+- **content**:
+
+```
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
+import { draftProblem, mergeMessages, removeMessage, withoutBlocked, type ChatMessage } from './chat-list';
+
+export type ChatStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export type SendResult = { ok: true } | { ok: false; reason: 'signed-out' } | { ok: false; reason: 'error'; message: string };
+
+type InsertRow = { id: number; stream_id: string; user_id: string; text: string; created_at: string };
+
+/**
+ * One stream's chat (P3-APP-05): the recent history, then new messages over Realtime
+ * (`chat_messages` is in the publication). Only while `active` (the card on screen): the channel
+ * is closed when the card leaves the screen, and the history is loaded again when it comes back.
+ * Messages from accounts the viewer has blocked are left out.
+ */
+export function useChat(streamId: string, active: boolean) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id;
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [status, setStatus] = useState<ChatStatus>('idle');
+  const [blocked, setBlocked] = useState<ReadonlySet<string>>(() => new Set());
+  const blockedRef = useRef(blocked);
+  // When this device received each message, for the collapsed overlay's fade (history is old).
+  const [arrivedAt] = useState(() => new Map<number, number>());
+  const [reloadKey, setReloadKey] = useState(0);
+  const instance = useId();
+
+  useEffect(() => {
+    blockedRef.current = blocked;
+  }, [blocked]);
+
+  useEffect(() => {
+    if (!active || !isSupabaseConfigured) return;
+    let live = true;
+    // Loading is the point of this effect; state updates arrive after the requests.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStatus('loading');
+    setMessages([]);
+    arrivedAt.clear();
+
+    const add = (message: ChatMessage) => {
+      if (!live || blockedRef.current.has(message.user_id)) return;
+      if (!arrivedAt.has(message.id)) arrivedAt.set(message.id, Date.now());
+      setMessages((current) => mergeMessages(current, [message]));
+    };
+
+    const supabase = getSupabase();
+    // Subscribe before loading the history, so nothing sent in between is missed (duplicates are
+    // merged by id).
+    const channel = supabase
+      .channel(`chat-${streamId}-${instance}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `stream_id=eq.${streamId}` },
+        (payload) => {
+          const row = payload.new as InsertRow;
+          if (row.stream_id !== streamId) return;
+          fetchAuthor(row.user_id)
+            .then((author) => add({ ...row, ...author }))
+            .catch((error) => console.warn('Loading a chat username failed', error));
+        },
+      )
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'chat_messages' }, (payload) => {
+        // A DELETE carries only the key (`old`); a deleted message from another stream is ignored.
+        const row = ((payload as { old?: { id?: number } }).old ?? payload.new) as { id?: number } | undefined;
+        if (live && row?.id !== undefined) setMessages((current) => removeMessage(current, row.id as number));
+      })
+      .subscribe();
+
+    (async () => {
+      try {
+        const [history, blockedIds] = await Promise.all([
+          fetchRecentMessages(streamId),
+          viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
+        ]);
+        if (!live) return;
+        blockedRef.current = blockedIds;
+        setBlocked(blockedIds);
+        setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
+        setStatus('ready');
+      } catch (error) {
+        if (!live) return;
+        console.warn('Loading chat failed', error);
+        setStatus('error');
+      }
+    })();
+
+    return () => {
+      live = false;
+      supabase.removeChannel(channel);
+    };
+  }, [active, streamId, viewerId, instance, arrivedAt, reloadKey]);
+
+  /** Sends a message as the viewer. The text is trimmed; check `draftProblem` first. */
+  const send = useCallback(
+    async (draft: string): Promise<SendResult> => {
+      if (!viewerId) return { ok: false, reason: 'signed-out' };
+      const text = draft.trim();
+      if (draftProblem(text)) return { ok: false, reason: 'error', message: 'Messages are 1 to 300 characters.' };
+      try {
+        const author = await fetchAuthor(viewerId);
+        const saved = await sendMessage(streamId, viewerId, text, author);
+        if (!arrivedAt.has(saved.id)) arrivedAt.set(saved.id, Date.now());
+        setMessages((current) => mergeMessages(current, [saved]));
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, reason: 'error', message: sendErrorText(error) };
+      }
+    },
+    [viewerId, streamId, arrivedAt],
+  );
+
+  const retry = useCallback(() => setReloadKey((k) => k + 1), []);
+
+  return useMemo(
+    () => ({ messages, status, arrivedAt, signedIn: !!viewerId, send, retry }),
+    [messages, status, arrivedAt, viewerId, send, retry],
+  );
+}
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\use-chat.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && cat src/test/render.tsx src/test/setup.ts; head -50 src/features/feed/__tests__/feed-states.test.tsx`
+- **description**: `Read the test render helper and an existing screen test`
+
+<details><summary>Result</summary>
+
+```
+import type { Session } from '@supabase/supabase-js';
+import { render } from '@testing-library/react-native';
+import type { ReactElement, ReactNode } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { AuthProvider } from '@/features/auth/session';
+
+import { fakeSupabase } from './supabase';
+
+const metrics = {
+  frame: { x: 0, y: 0, width: 390, height: 844 },
+  insets: { top: 47, left: 0, right: 0, bottom: 34 },
+};
+
+function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaProvider initialMetrics={metrics}>
+      <AuthProvider>{children}</AuthProvider>
+    </SafeAreaProvider>
+  );
+}
+
+/**
+ * Renders `ui` the way the app does: inside the auth provider (reading the fake client's session)
+ * and a safe-area provider with a phone's metrics. `screen.rerender()` keeps both. Needs
+ * `@/lib/supabase` mocked with `@/test/supabase`.
+ */
+export async function renderWithApp(ui: ReactElement, { session = null }: { session?: Session | null } = {}) {
+  fakeSupabase.setSession(session);
+  return render(ui, { wrapper: AppProviders });
+}
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import { resetMockRouter } from './expo-router';
+import { fakeSupabase } from './supabase';
+
+// Runs before every test file (jest.config.js → setupFilesAfterEnv). AsyncStorage has no native
+// module under Jest, so every test gets the package's in-memory mock, emptied before each test.
+jest.mock('@react-native-async-storage/async-storage', () =>
+  jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+beforeEach(async () => {
+  fakeSupabase.reset();
+  resetMockRouter();
+  await AsyncStorage.clear();
+});
+import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { FlatList } from 'react-native';
+
+import { setLocalFavorites } from '@/features/favorites/store';
+import { EndCard, NobodyLive } from '@/features/feed/cold-start';
+import { LiveFeed } from '@/features/feed/live-feed';
+import { mockRouter } from '@/test/expo-router';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModul
+… [2,007 more characters cut]
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\chat-list.test.ts`
+- **content**:
+
+```
+import {
+  CHAT_KEEP,
+  charCount,
+  draftProblem,
+  mergeMessages,
+  OVERLAY_MAX,
+  OVERLAY_SHOW_MS,
+  overlayMessages,
+  removeMessage,
+  withoutBlocked,
+  type ChatMessage,
+} from '../chat-list';
+
+function msg(id: number, overrides: Partial<ChatMessage> = {}): ChatMessage {
+  return {
+    id,
+    stream_id: 'stream-1',
+    user_id: `user-${id}`,
+    username: `viewer${id}`,
+    avatar_url: '',
+    text: `message ${id}`,
+    created_at: new Date(Date.UTC(2026, 11, 12, 20, 0, id)).toISOString(),
+    ...overrides,
+  };
+}
+
+describe('drafts (300 characters, as Postgres counts them)', () => {
+  it('counts an emoji as one character', () => {
+    expect(charCount('gg 🔥')).toBe(4);
+    expect('gg 🔥'.length).toBe(5);
+  });
+
+  it('refuses empty and whitespace-only drafts', () => {
+    expect(draftProblem('')).toBe('empty');
+    expect(draftProblem('   \n ')).toBe('empty');
+  });
+
+  it('allows exactly 300 characters, not 301, and ignores surrounding spaces', () => {
+    expect(draftProblem('a'.repeat(300))).toBeNull();
+    expect(draftProblem('a'.repeat(301))).toBe('too-long');
+    expect(draftProblem(`  ${'a'.repeat(300)}  `)).toBeNull();
+    expect(draftProblem('🔥'.repeat(300))).toBeNull();
+  });
+});
+
+describe('mergeMessages', () => {
+  it('keeps one copy of a message delivered twice and sorts oldest first', () => {
+    const merged = mergeMessages([msg(2), msg(1)], [msg(3), msg(2)]);
+    expect(merged.map((m) => m.id)).toEqual([1, 2, 3]);
+  });
+
+  it('breaks a timestamp tie by id', () => {
+    const at = '2026-12-12T20:00:00.000Z';
+    const merged = mergeMessages([msg(5, { created_at: at })], [msg(4, { created_at: at })]);
+    expect(merged.map((m) => m.id)).toEqual([4, 5]);
+  });
+
+  it(`keeps only the newest ${CHAT_KEEP}`, () => {
+    const many = Array.from({ length: CHAT_KEEP + 5 }, (_, i) => msg(i + 1, { created_at: `2026-12-12T20:${String(i).padStart(4, '0')}` }));
+    const merged = mergeMessages([], many);
+    expect(merged).toHaveLength(CHAT_KEEP);
+    expect(merged[0].id).toBe(6);
+  });
+
+  it('returns the same list when nothing is added', () => {
+    const current = [msg(1)];
+    expect(mergeMessages(current, [])).toBe(current);
+  });
+});
+
+describe('removeMessage and withoutBlocked', () => {
+  it('removes a deleted message and leaves the list alone for an unknown id', () => {
+    const current = [msg(1), msg(2)];
+    expect(removeMessage(current, 1).map((m) => m.id)).toEqual([2]);
+    expect(removeMessage(current, 9)).toBe(current);
+  });
+
+  it("hides blocked accounts' messages", () => {
+    const shown = withoutBlocked([msg(1), msg(2), msg(3)], new Set(['user-2']));
+    expect(shown.map((m) => m.id)).toEqual([1, 3]);
+  });
+});
+
+describe('overlayMessages (collapsed chat)', () => {
+  it(`shows the newest ${OVERLAY_MAX} that arrived in the last ${OVERLAY_SHOW_MS / 1000} s; history never shows`, () => {
+    const now = 100_000;
+    const messages = [msg(1), msg(2), msg(3), msg(4), msg(5), msg(6), msg(7)];
+    const arrivedAt = new Map<number, number>([
+      // 1 is history (no arrival time); 2 arrived too long ago.
+      [2, now - OVERLAY_SHOW_MS - 1],
+      [3, now - 9_000],
+      [4, now - 5_000],
+      [5, now - 3_000],
+      [6, now - 2_000],
+      [7, now - 1_000],
+    ]);
+    expect(overlayMessages(messages, arrivedAt, now).map((m) => m.id)).toEqual([4, 5, 6, 7]);
+  });
+
+  it('is empty when nothing new arrived', () => {
+    expect(overlayMessages([msg(1)], new Map(), 0)).toEqual([]);
+  });
+});
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\chat-list.test.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\chat-list.test.ts`
+- **old_string**: const many = Array.from({ length: CHAT_KEEP + 5 }, (_, i) => msg(i + 1, { created_at: `2026-12-12T20:${String(i).padStart(4, '0')}` }));
+- **new_string**: `const many = Array.from({ length: CHAT_KEEP + 5 }, (_, i) => msg(i + 1));`
+
+<details><summary>Result</summary>
+
+```
+The file C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\chat-list.test.ts has been updated successfully. (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\use-chat.test.tsx`
+- **content**:
+
+```
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
+import { Text } from 'react-native';
+
+import { clearAuthorCache } from '@/features/chat/api';
+import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+type Chat = ReturnType<typeof useChat>;
+let latest: Chat;
+
+function Harness({ streamId, active }: { streamId: string; active: boolean }) {
+  const chat = useChat(streamId, active);
+  useEffect(() => {
+    latest = chat;
+  });
+  return (
+    <>
+      <Text testID="status">{chat.status}</Text>
+      <Text testID="messages">{chat.messages.map((m) => `${m.username}: ${m.text}`).join(' | ')}</Text>
+    </>
+  );
+}
+
+const historyRows = [
+  // Newest first, as the query asks for.
+  { id: 2, stream_id: 's1', user_id: 'u2', text: 'nice block', created_at: '2026-12-12T20:00:02Z', profiles: { username: 'kartqueen', avatar_url: null } },
+  { id: 1, stream_id: 's1', user_id: 'u1', text: 'hi', created_at: '2026-12-12T20:00:01Z', profiles: { username: 'nightowl', avatar_url: null } },
+];
+
+function answerProfiles() {
+  fakeSupabase.onTable('profiles', (q: TableQuery) => {
+    const id = q.filters.find((f) => f.column === 'id')?.value;
+    return { data: { username: id === 'me' ? 'sudip' : `user_${id}`, avatar_url: null } };
+  });
+}
+
+beforeEach(() => {
+  clearAuthorCache();
+});
+
+it('loads the history oldest first, then adds live messages for this stream only', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />);
+
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+  expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi | kartqueen: nice block');
+  expect(fakeSupabase.unanswered).toEqual([]);
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 3, stream_id: 's1', user_id: 'u3', text: 'gg', created_at: '2026-12-12T20:00:03Z' });
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 4, stream_id: 'other', user_id: 'u4', text: 'wrong stream', created_at: '2026-12-12T20:00:04Z' });
+  });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('user_u3: gg'));
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('wrong stream');
+  // A live message counts as new for the collapsed overlay; history doesn't.
+  expect(latest.arrivedAt.has(3)).toBe(true);
+  expect(latest.arrivedAt.has(1)).toBe(false);
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'DELETE', { id: 1 });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nightowl: hi');
+});
+
+it('hides messages from accounts the viewer blocked, in history and live', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', { data: [{ blocked_id: 'u2' }] });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+  expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi');
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nice block');
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u2', text: 'still blocked', created_at: '2026-12-12T20:00:05Z' });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('still blocked');
+});
+
+it('only listens while active: the channel closes when the card leaves the screen', async () => {
+  fakeSupabase.onTable('chat_messages', { data: [] });
+  const view = await renderWithApp(<Harness streamId="s1" active={false} />);
+  expect(fakeSupabase.openChannels).toEqual([]);
+  expect(screen.getByTestId('status')).toHaveTextContent('idle');
+
+  await view.rerender(<Harness streamId="s1" active />);
+  await waitFor(() => expect(fakeSupabase.openChannels).toHaveLength(1));
+  expect(fakeSupabase.openChannels[0]).toMatch(/^chat-s1-/);
+
+  await view.rerender(<Harness streamId="s1" active={false} />);
+  expect(fakeSupabase.openChannels).toEqual([]);
+});
+
+it('shows the error state when the history fails, and retries', async () => {
+  fakeSupabase.onTable('chat_messages', { error: { message: 'offline' } });
+  await renderWithApp(<Harness streamId="s1" active />);
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('error'));
+
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  await act(async () => latest.retry());
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+});
+
+describe('send', () => {
+  it('asks a signed-out viewer to sign in, without calling the server', async () => {
+    fakeSupabase.onTable('chat_messages', { data: [] });
+    await renderWithApp(<Harness streamId="s1" active />);
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+
+    let result: SendResult | undefined;
+    await act(async () => {
+      result = await latest.send('hello');
+    });
+    expect(result).toEqual({ ok: false, reason: 'signed-out' });
+    expect(fakeSupabase.calls.from.filter((q) => q.action === 'insert')).toEqual([]);
+  });
+
+  it('posts the trimmed text as the viewer and shows it straight away', async () => {
+    fakeSupabase.onTable('chat_messages', (q: TableQuery) =>
+      q.action === 'insert'
+        ? { data: { id: 9, stream_id: 's1', user_id: 'me', text: 'hello 🔥', created_at: '2026-12-12T20:01:00Z' } }
+        : { data: [] },
+    );
+    fakeSupabase.onTable('blocks', { data: [] });
+    answerProfiles();
+    await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+    await wait
+… [1,798 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\use-chat.test.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:51)
+
+#43's data layer and its tests are written: loading history, live messages, hiding blocked accounts, sending, and the error messages. Waiting for the install to finish so I can run them.
+
+**Tool call — `Bash`**
+
+- **command**: `cat "C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\b26p7ewnz.output" 2>/dev/null | tail -3`
+- **description**: `Check whether the dependency install finished`
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:51)
+
+The install is still running. Meanwhile I'm reading the wireframes' chat screens, so the overlay matches the agreed layout.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && sed -n 540,748p docs/wireframes/index.html | grep -i -E "chat|send|sign|react|emoji|message" | sed -E 's/<[^>]+>/ /g; s/ +/ /g' | head -60`
+- **description**: `Pull the chat parts of the wireframes' Watch flow`
+
+<details><summary>Result</summary>
+
+```
+Swipe up for the next stream → tap to show chat → double-tap to react → tap avatar to follow. Landscape OBS streams (16:9) sit inside the vertical feed, fitted to width, with a blurred copy of the stream filling the space Q1 . 
+ W1 Live feed · For You (chat collapsed) /(tabs)/index 
+ 
+ Say something… 
+ Action rail , thumb side. Avatar → mini-profile W4 ; the + badge follows in one tap (haptic tick, badge becomes ✓). ♥ sends a heart. Share opens the system share sheet with the stream's web link. ⋯ → W5 . Every button ≥ 44 pt with a label ("Follow nova", "Send a heart, 3.4 thousand"). Gift and Play with me are v2: not drawn. 
+ Chat overlay, collapsed. The last 4 messages over the lower third; each fades after ~6 s. Tap the messages or the input → W2 . Long-press a message → R0 . 
+ Swipe up / down = next / previous stream, snapping in under 300 ms with a haptic tick. Screen readers get custom actions instead: "Next stream", "Previous stream", "Send heart". 
+ tap chat 
+ W2 Chat expanded /(tabs)/index · chat panel 
+ Chat filters are on · Be kind 
+ ↓ 12 new messages 2 
+ Collapse with ⌄, a swipe down on the panel, or the back gesture → W1 . Feed swiping is paused while chat is open. Streamer's own messages are violet. 
+ Auto-scrolls to new messages unless the viewer has scrolled up; then a "↓ 12 new" pill appears. 
+ Messages are 1–300 characters (schema). ☺ opens a small emoji picker. Signed out: tapping the field → A1 . The keyboard pushes the input up; the video stays visible. 
+ A message caught by the streamer's chat filters isn't shown to anyone; the sender sees "Not sent: blocked by the streamer's chat filters" Q6 . 
+ Messages from users you've blocked are hidden. Long-press any message → R0 . 
+ Signed out: "Follow streamers to see them here" + Sign up ( A1 ). Following nobody yet: "Follow streamers you like" + Watch For You. 
+ No push notifications in the MVP (v2), so this list is the only "who's live" signal. 
+ nova Kart racing every weeknight. Be nice in chat. 
+ Kart Racing Puzzle Just Chatting 
+ Follow / Following (tap again to unfollow, no confirm). Signed out → A1 . Counts update optimistically. 
+ → R1 with target = stream. Signed out → A1 . 
+ Confirm dialog: "Block nova? They won't be able to see your chat messages and you won't see their streams." Then skip to the next stream. 
+ Auto-advances after 5 s, counting down. Any touch cancels the countdown. Reduced motion: no countdown; the button just says "Next stream". Chat goes read-only.
+Shell cwd was 
+… [39 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:51)
+
+The wireframes say the collapsed overlay fades after about 6 seconds, not 10. Updating that, and the test.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && sed -i 's/export const OVERLAY_SHOW_MS = 10_000;/export const OVERLAY_SHOW_MS = 6_000;/; s|/\*\* …each for this long after it arrives (the overlay fades them out). \*/|/** …each for this long after it arrives, then fades (wireframe W1: "each fades after ~6 s"). */|' src/features/chat/chat-list.ts && sed -i 's/\[3, now - 9_000\],/[3, now - 5_500],/; s/\[4, now - 5_000\],/[4, now - 4_000],/' src/features/chat/__tests__/chat-list.test.ts && grep -n "OVERLAY_SHOW_MS =\|fades" src/features/chat/chat-list.ts && grep -n "now - " src/features/chat/__tests__/chat-list.test.ts
+```
+- **description**: `Set the overlay fade to 6 seconds and adjust the test`
+
+<details><summary>Result</summary>
+
+```
+20:/** …each for this long after it arrives, then fades (wireframe W1: "each fades after ~6 s"). */
+21:export const OVERLAY_SHOW_MS = 6_000;
+90:      [2, now - OVERLAY_SHOW_MS - 1],
+91:      [3, now - 5_500],
+92:      [4, now - 4_000],
+93:      [5, now - 3_000],
+94:      [6, now - 2_000],
+95:      [7, now - 1_000],
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 2 files you've previously read: ..\gametime-wt-43\src\features\chat\chat-list.ts, ..\gametime-wt-43\src\features\chat\__tests__\chat-list.test.ts. Call Read before editing.]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:51)
+
+Progress so far:
+- **#31:** [PR #197](https://github.com/rresnik2/gametime/pull/197) is open. It updates the playtest kit so the phone viewer watches in the real app through Reece's demo setup. Running the playtest with classmates is still Reece's job, in person.
+- **#35:** a subagent is building the high-fidelity mockups in its own worktree and will open a PR when it's done.
+- **#43:** the chat data layer and its tests are written on `feat/chat-overlay`: history, live messages, hiding blocked accounts, sending, and the 300-character limit. The tests haven't run yet because dependencies are still installing. The overlay and panel UI come next, once the #35 design is in.
+
+I'll continue when the install or the #35 agent finishes.
+
+### 🧑 Me (2026-12-13 07:52)
+
+<task-notification>
+<task-id>b26p7ewnz</task-id>
+<tool-use-id>toolu_017rqnMa657nWGz5akqugNgr</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\b26p7ewnz.output</output-file>
+<status>completed</status>
+<summary>Background command "Install dependencies in the #43 worktree" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && npx jest src/features/chat 2>&1 | tail -40`
+- **description**: `Run the chat tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+[0m [90m 86 |[39m       } [36mcatch[39m (error) {
+     [90m 87 |[39m         [36mif[39m ([33m![39mlive) [36mreturn[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 88 |[39m         console[33m.[39mwarn([32m'Loading chat failed'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 89 |[39m         setStatus([32m'error'[39m)[33m;[39m
+     [90m 90 |[39m       }
+     [90m 91 |[39m     })()[33m;[39m[0m
+
+      at warn (src/features/chat/use-chat.ts:88:17)
+          at Generator.throw (<anonymous>)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _throw (node_modules/@babel/runtime/helpers/asyncToGenerator.js:20:9)
+
+  ● loads the history oldest first, then adds live messages for this stream only
+
+    expect(instance).toHaveTextContent()
+
+    Expected instance to have text content:
+      user_u3: gg
+    Received:
+      nightowl: hi | kartqueen: nice block | user_u3: gg
+
+    [0m [90m 56 |[39m     fakeSupabase[33m.[39mrealtime([32m'chat_messages'[39m[33m,[39m [32m'INSERT'[39m[33m,[39m { id[33m:[39m [35m4[39m[33m,[39m stream_id[33m:[39m [32m'other'[39m[33m,[39m user_id[33m:[39m [32m'u4'[39m[33m,[39m text[33m:[39m [32m'wrong stream'[39m[33m,[39m created_at[33m:[39m [32m'2026-12-12T20:00:04Z'[39m })[33m;[39m
+     [90m 57 |[39m   })[33m;[39m
+    [31m[1m>[22m[39m[90m 58 |[39m   [36mawait[39m waitFor(() [33m=>[39m expect(screen[33m.[39mgetByTestId([32m'messages'[39m))[33m.[39mtoHaveTextContent([32m'user_u3: gg'[39m))[33m;[39m
+     [90m    |[39m                [31m[1m^[22m[39m
+     [90m 59 |[39m   expect(screen[33m.[39mgetByTestId([32m'messages'[39m))[33m.[39mnot[33m.[39mtoHaveTextContent([32m'wrong stream'[39m)[33m;[39m
+     [90m 60 |[39m   [90m// A live message counts as new for the collapsed overlay; history doesn't.[39m
+     [90m 61 |[39m   expect(latest[33m.[39marrivedAt[33m.[39mhas([35m3[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m[0m
+
+      at Object.<anonymous> (src/features/chat/__tests__/use-chat.test.tsx:58:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 19 passed, 20 total
+Snapshots:   0 total
+Time:        15.683 s
+Ran all test suites matching src/fe
+… [66 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:53)
+
+The test assertion was too strict: `toHaveTextContent` with a string matches the whole text exactly. Switching those to partial matches.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+import re
+p='src/features/chat/__tests__/use-chat.test.tsx'
+s=open(p,encoding='utf-8').read()
+s=re.sub(r"getByTestId\('messages'\)\)(\.not)?\.toHaveTextContent\('([^']*)'\)", lambda m:"getByTestId('messages'))%s.toHaveTextContent('%s', { exact: false })"%(m.group(1) or '', m.group(2)), s)
+s=s.replace("""it('shows the error state when the history fails, and retries', async () => {
+""","""it('shows the error state when the history fails, and retries', async () => {
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+""")
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+grep -c "exact: false" src/features/chat/__tests__/use-chat.test.tsx; npx jest src/features/chat 2>&1 | tail -8
+```
+- **description**: `Use partial text matches and rerun the chat tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+8
+
+Test Suites: 2 passed, 2 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        7.838 s, estimated 14 s
+Ran all test suites matching src/features/chat.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:53)
+
+All 20 chat tests pass. Running the typecheck and lint next.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && npx tsc --noEmit 2>&1 | tail -15; npx eslint src/features/chat 2>&1 | tail -15`
+- **description**: `Typecheck and lint the chat code`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:54)
+
+#43's data layer is done: 20 tests pass, and the typecheck and lint are clean. The overlay and panel UI come next, once the #35 design is in.
+
+### 🧑 Me (2026-12-13 07:55)
+
+start the chat UI without waiting for 35 if its safe to do so
+
+### 🤖 Claude (2026-12-13 07:55)
+
+Yes, it's safe. The wireframes already settle the chat layout (W1 collapsed overlay, W2 expanded panel), the app's theme gives the look, and #35's mockups are built from the same two sources. I'll check the result against the mockups once they're in. Starting with how the feed list is laid out.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && sed -n 60,130p src/features/feed/live-feed.tsx; sed -n 290,360p src/features/feed/live-feed.tsx; cat src/components/ui/text-field.tsx | head -60`
+- **description**: `Read the feed list layout and the text field component`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Merge PR #19 and log it",
+  "status": "completed"
+ },
+ {
+  "content": "Read #31, #35 and #43 and the code they touch",
+  "status": "completed"
+ },
+ {
+  "content": "Issue #31: playtest #1",
+  "status": "completed"
+ },
+ {
+  "content": "Issue #43: chat data layer and tests",
+  "status": "completed"
+ },
+ {
+  "content": "Issue #43: chat overlay and panel UI",
+  "status": "in_progress"
+ },
+ {
+  "content": "Issue #35: review the agent's hi-fi PR",
+  "status": "pending"
+ },
+ {
+  "content": "Open #43 PR, update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (7 steps). Send "scope" with the next whole list: "first_task", "continuation" or "new_task" (what this request is to the session).
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+const reducedMotion = useReducedMotion();
+  const playbackAllowed = usePlaybackAllowed();
+  const [mode, setMode] = useState<FeedMode>('for_you');
+  const feed = useFeed(mode, playbackAllowed);
+  const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
+  // `/?stream=<id>` (a profile's LIVE badge or "Watch live") opens the feed at that stream.
+  const { stream: streamParam } = useLocalSearchParams<{ stream?: string }>();
+  // The streamer whose mini-profile (W4) is open over the feed.
+  const [sheetFor, setSheetFor] = useState<string | null>(null);
+  const [height, setHeight] = useState(0);
+  // The card on screen, remembered with the load it belongs to: after a full reload (log in or
+  // out, retry) the new list starts at the top, so an older choice no longer applies.
+  const [selected, setSelected] = useState<{ id: string; listKey: number } | undefined>(undefined);
+  const activeId = selected?.listKey === feed.listKey ? selected.id : undefined;
+  const { listKey } = feed;
+  const setActiveId = useCallback(
+    (id: string | undefined) => setSelected(id ? { id, listKey } : undefined),
+    [listKey],
+  );
+  const [muted, setMuted] = useState(true);
+  const [hint, setHint] = useState(false);
+  const [onEndCard, setOnEndCard] = useState(false);
+  const listRef = useRef<FlatList<FeedItem>>(null);
+
+  const found = items.findIndex((i) => i.stream_id === activeId);
+  const activeIndex = found === -1 ? 0 : found;
+  const active = onEndCard ? undefined : items[activeIndex];
+  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
+  useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
+
+  // Dev-only first-frame timing (#25): the clock starts when a card is on screen and may play.
+  const activeStreamId = active?.stream_id;
+  const activeEnded = !!active?.ended;
+  useEffect(() => {
+    if (firstFrame && activeStreamId && !activeEnded && playbackAllowed) firstFrame.start(activeStreamId);
+  }, [activeStreamId, activeEnded, playbackAllowed]);
+  const onPlaying = useCallback(
+    (streamId: string) => {
+      const ms = firstFrame?.playing(streamId);
+      if (ms !== undefined) console.log(`[feed] first frame ${Math.round(ms)} ms`);
+    },
+    [],
+  );
+  // Cold start (P2-APP-08): with 0–2 streams live, For You ends with "Usually live" streamers
+  // and the Go Live call to action instead of a blank screen or a loop.
+  const coldStart = mode === 'for_you' && feed.status === 'ready' && it
+… [5,515 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && cat src/components/ui/app-text.tsx; sed -n 1,60p src/features/feed/__tests__/stream-card.test.tsx; sed -n 360,457p src/features/feed/live-feed.tsx; grep -n "useWindowDimensions\|sidebarBreakpoint" -r src | head
+```
+- **description**: `Read AppText, the stream card test and the rest of the feed layout`
+
+<details><summary>Result</summary>
+
+```
+import { Text, type TextProps } from 'react-native';
+
+import { colors, typography, type ColorToken, type TypographyVariant } from '@/theme/tokens';
+
+export type AppTextProps = TextProps & {
+  variant?: TypographyVariant;
+  color?: ColorToken;
+};
+
+export function AppText({ variant = 'body', color = 'text', style, ...props }: AppTextProps) {
+  return <Text style={[typography[variant], { color: colors[color] }, style]} {...props} />;
+}
+import { act, render, screen, userEvent } from '@testing-library/react-native';
+
+import { ENDED_ADVANCE_SECONDS, StreamCard } from '@/features/feed/stream-card';
+import type { FeedItem } from '@/features/feed/feed-list';
+import { feedRow } from '@/test/fixtures';
+
+type PlayerProps = { uri: string; active: boolean; muted: boolean; onPhaseChange?: (phase: string) => void };
+
+// The real player needs expo-video's native view; the card only decides what it should do.
+const mockPlayer = jest.fn<void, [PlayerProps]>();
+jest.mock('@/features/player/stream-player', () => {
+  const { View } = jest.requireActual('react-native');
+  const { createElement } = jest.requireActual('react');
+  return {
+    StreamPlayer: (props: PlayerProps) => {
+      mockPlayer(props);
+      return createElement(View, { testID: 'player' });
+    },
+  };
+});
+
+const lastPlayer = () => mockPlayer.mock.calls[mockPlayer.mock.calls.length - 1][0];
+
+function renderCard(item: FeedItem = feedRow(), overrides: Partial<Parameters<typeof StreamCard>[0]> = {}) {
+  const props = {
+    item,
+    height: 800,
+    active: true,
+    mounted: true,
+    playbackAllowed: true,
+    muted: true,
+    onMutedChange: jest.fn(),
+    bottomInset: 0,
+    reducedMotion: false,
+    onFollow: jest.fn(),
+    onOpenProfile: jest.fn(),
+    onEnded: jest.fn(),
+    onAdvance: jest.fn(),
+    ...overrides,
+  };
+  return { props, result: render(<StreamCard {...props} />) };
+}
+
+describe('feed card (W1, P2-APP-04)', () => {
+  beforeEach(() => mockPlayer.mockClear());
+
+  it('shows the streamer, the title and the game', async () => {
+    await renderCard().result;
+
+    expect(screen.getByText('pixelpilot')).toBeOnTheScreen();
+    expect(screen.getByText('Ringward speedruns')).toBeOnTheScreen();
+    expect(screen.getByText('Ringward')).toBeOnTheScreen();
+  });
+
+  it('opens the mini-profile from the avatar or name', async () => {
+    const item = feedRow();
+    const { props, result } = renderCard(item);
+    await result;
+    await userEvent.setup().press(screen.getByRole('button', { name: "pix
+… [4,474 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && sed -n 1,58p src/features/feed/live-feed.tsx; sed -n 262,292p src/features/feed/live-feed.tsx`
+- **description**: `Read the feed's imports and the start of its layout`
+
+<details><summary>Result</summary>
+
+```
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Haptics from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { LivePill } from '@/components/ui/live-pill';
+import { useAuth } from '@/features/auth/session';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { fetchFeedRow, setFollowing } from './api';
+import { EndCard, NobodyLive } from './cold-start';
+import type { FeedItem, FeedMode } from './feed-list';
+import { createFirstFrameTimer, summarize } from './first-frame-timer';
+import { StreamCard } from './stream-card';
+import { useFeed } from './use-feed';
+import { usePlaybackAllowed } from './use-playback-allowed';
+import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+import { useViewerHeartbeat } from './viewer-heartbeat';
+
+// Dev only (P2-VID-02, #25): time from a swipe settling to the new card's video playing. Logged as
+// "[feed] first frame N ms" and readable as `globalThis.__feedFirstFrame.summary()`. One timer for
+// every feed: only one card plays at a time.
+const firstFrame = __DEV__ ? createFirstFrameTimer(() => performance.now()) : undefined;
+if (firstFrame) {
+  (globalThis as { __feedFirstFrame?: unknown }).__feedFirstFrame = {
+    samples: firstFrame.samples,
+    reset: firstFrame.reset,
+    summary: () => summarize(firstFrame.samples()),
+  };
+}
+
+const HINT_KEY = 'gametime.swipeHintSeen';
+
+/**
+ * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
+ * visible card plays; its neighbours mount their players paused so the next swipe starts fast,
+ * and everything further away has no player at all (P2-VID-02).
+ */
+export function LiveFeed() {
+  const { session } = useAuth();
+  const jumpTo = useCallback(
+    (index: number) => listRef.current?.scrollToIndex({ index, animated: !reducedMotion }),
+    [reducedMo
+… [1,438 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:55)
+
+Writing the chat UI: the collapsed overlay (W1) and the expanded or docked panel (W2).
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\chat-overlay.tsx`
+- **content**:
+
+```
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { OVERLAY_SHOW_MS, overlayMessages, type ChatMessage } from './chat-list';
+
+/** The last second of a message's time on the overlay is its fade. */
+const FADE_MS = 1_000;
+const TICK_MS = 250;
+
+type Props = {
+  messages: ChatMessage[];
+  arrivedAt: ReadonlyMap<number, number>;
+  streamerId: string;
+  reducedMotion: boolean;
+  /** The stream ended: chat is read-only, so there's no "Say something…" field. */
+  readOnly: boolean;
+  onOpen: () => void;
+};
+
+/**
+ * Chat, collapsed (wireframe W1, P3-APP-05): the newest few messages over the lower third of the
+ * card, each fading out after a few seconds, and a "Say something…" field. Tapping either opens
+ * the panel (W2). With reduced motion messages disappear instead of fading.
+ */
+export function ChatOverlay({ messages, arrivedAt, streamerId, reducedMotion, readOnly, onOpen }: Props) {
+  const [now, setNow] = useState(() => Date.now());
+  const shown = overlayMessages(messages, arrivedAt, now);
+  const ticking = shown.length > 0;
+
+  // A new message restarts the clock; while any is on screen, tick so they fade and go.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNow(Date.now());
+  }, [messages]);
+  useEffect(() => {
+    if (!ticking) return;
+    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
+    return () => clearInterval(timer);
+  }, [ticking]);
+
+  return (
+    <View pointerEvents="box-none" style={styles.wrap}>
+      {shown.length ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open chat"
+          accessibilityHint="Shows every message and the message box"
+          onPress={onOpen}
+          style={styles.lines}>
+          {shown.map((m) => {
+            const left = OVERLAY_SHOW_MS - (now - (arrivedAt.get(m.id) ?? now));
+            const opacity = reducedMotion ? 1 : Math.max(0, Math.min(1, left / FADE_MS));
+            return (
+              <View key={m.id} style={[styles.line, { opacity }]}>
+                <AppText variant="caption" numberOfLines={2}>
+                  <AppText variant="caption" style={m.user_id === streamerId ? styles.streamer : styles.name}>
+                    {m.username}
+                  </AppText>
+                  {'  '}
+                  {m.text}
+                </AppText>
+              </View>
+            );
+          })}
+        </Pressable>
+      ) : null}
+      {readOnly ? null : (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Say something in chat"
+          onPress={onOpen}
+          style={styles.field}>
+          <AppText color="textSecondary">Say something…</AppText>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: spacing.sm, alignItems: 'flex-start' },
+  lines: { gap: spacing.xs, alignItems: 'flex-start', maxWidth: '100%' },
+  line: {
+    backgroundColor: colors.scrim,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    maxWidth: '100%',
+  },
+  name: { color: colors.mint },
+  streamer: { color: colors.primary },
+  field: {
+    minHeight: minTouchTarget,
+    alignSelf: 'stretch',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.pill,
+    backgroundColor: colors.scrim,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+});
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\chat-overlay.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\chat-panel.tsx`
+- **content**:
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { CHAT_MAX_CHARS, charCount, draftProblem, type ChatMessage } from './chat-list';
+import type { ChatStatus, SendResult } from './use-chat';
+
+/** The character count shows once a draft gets this close to the limit. */
+const COUNT_FROM = CHAT_MAX_CHARS - 50;
+/** Scrolled up more than this from the newest message: new ones don't scroll the list. */
+const AT_END_SLOP = 48;
+
+export type ChatState = {
+  messages: ChatMessage[];
+  status: ChatStatus;
+  signedIn: boolean;
+  send: (draft: string) => Promise<SendResult>;
+  retry: () => void;
+};
+
+type Props = {
+  chat: ChatState;
+  streamerId: string;
+  /** The stream ended: the history stays readable, nothing can be sent. */
+  readOnly: boolean;
+  /**
+   * `sheet`: over the lower part of the card on phones, with a close button (W2).
+   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).
+   */
+  variant: 'sheet' | 'docked';
+  onClose?: () => void;
+};
+
+/** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Props) {
+  const { messages, status, signedIn } = chat;
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const [atEnd, setAtEnd] = useState(true);
+  const [unseen, setUnseen] = useState(0);
+  const lastCount = useRef(messages.length);
+  const [draft, setDraft] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // New messages: follow them when the viewer is at the newest one, otherwise count them for the
+  // "↓ N new" pill.
+  useEffect(() => {
+    const added = messages.length - lastCount.current;
+    lastCount.current = messages.length;
+    if (added <= 0) return;
+    if (atEnd) requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    else setUnseen((n) => n + added);
+  }, [messages, atEnd]);
+
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
+    setAtEnd(end);
+    if (end) setUnseen(0);
+  }, []);
+
+  const jumpToNewest = useCallback(() => {
+    listRef.current?.scrollToEnd({ animated: true });
+    setUnseen(0);
+    setAtEnd(true);
+  }, []);
+
+  const problem = draftProblem(draft);
+  const count = charCount(draft.trim());
+  const submit = useCallback(async () => {
+    if (problem || sending) return;
+    setSending(true);
+    setError(null);
+    const result = await chat.send(draft);
+    setSending(false);
+    if (result.ok) {
+      setDraft('');
+      jumpToNewest();
+    } else if (result.reason === 'signed-out') router.push('/auth/sign-up');
+    else setError(result.message);
+  }, [problem, sending, chat, draft, jumpToNewest]);
+
+  const body = (
+    <View style={[styles.panel, variant === 'docked' ? styles.docked : styles.sheet]}>
+      <View style={styles.header}>
+        <View style={styles.headerText}>
+          <AppText variant="heading" accessibilityRole="header">
+            Chat
+          </AppText>
+          <AppText variant="caption" color="textSecondary">
+            Be kind. Chat is public.
+          </AppText>
+        </View>
+        {onClose ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close chat"
+            onPress={onClose}
+            hitSlop={spacing.sm}
+            style={styles.iconButton}>
+            <Ionicons name="chevron-down" size={26} color={colors.text} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      <View style={styles.listWrap}>
+        {status === 'loading' || status === 'idle' ? (
+          <View style={styles.center} accessibilityLabel="Loading chat">
+            <ActivityIndicator color={colors.textSecondary} />
+          </View>
+        ) : status === 'error' ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">Chat didn&apos;t load.</AppText>
+            <Button label="Try again" variant="secondary" onPress={chat.retry} />
+          </View>
+        ) : messages.length === 0 ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">{readOnly ? 'Nobody chatted in this stream.' : 'No messages yet. Say hi!'}</AppText>
+          </View>
+        ) : (
+          <FlatList
+            ref={listRef}
+            data={messages}
+            keyExtractor={(m) => String(m.id)}
+            renderItem={({ item }) => <Line message={item} streamer={item.user_id === streamerId} />}
+            onScroll={onScroll}
+            scrollEventThrottle={32}
+            onContentSizeChange={() => {
+              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
+            }}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+          />
+        )}
+        {unseen > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${unseen} new ${unseen === 1 ? 'message' : 'messages'}, show them`}
+            onPress={jumpToNewest}
+            style={styles.newPill}>
+            <AppText variant="caption">↓ {unseen} new</AppText>
+          </Pressable>
+        ) : null}
+      </View>
+
+      {readOnly ? (
+        <AppText color="textSecondary" style={styles.closed}
+… [5,198 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\chat-panel.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:56)
+
+I used a `primaryText` color that isn't in the theme. Checking whether the theme's own violet is readable on the panel background.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I -c "
+def L(h):
+  c=[int(h[i:i+2],16)/255 for i in (1,3,5)]
+  c=[x/12.92 if x<=0.03928 else ((x+0.055)/1.055)**2.4 for x in c]
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]
+def cr(a,b):
+  la,lb=sorted([L(a),L(b)],reverse=True); return (la+0.05)/(lb+0.05)
+for fg in ['#7C5CFF','#A08BFF','#B3A1FF','#2EF2C3','#FF3B5C','#A1A1B5']:
+  print(fg, round(cr(fg,'#16161F'),2), round(cr(fg,'#0B0B12'),2), 'white on', round(cr('#FFFFFF',fg),2))
+"
+```
+- **description**: `Compute color contrast ratios for chat text`
+
+<details><summary>Result</summary>
+
+```
+#7C5CFF 4.13 4.51 white on 4.35
+#A08BFF 6.53 7.13 white on 2.75
+#B3A1FF 8.09 8.83 white on 2.22
+#2EF2C3 12.5 13.64 white on 1.44
+#FF3B5C 5.16 5.63 white on 3.48
+#A1A1B5 7.09 7.73 white on 2.54
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+p='src/theme/tokens.ts'
+s=open(p,encoding='utf-8').read()
+a="  primary: '#7C5CFF',\n"
+assert s.count(a)==1
+s=s.replace(a,a+"  /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.5:1 (chat's streamer name). */\n  primaryText: '#A08BFF',\n")
+open(p,'w',encoding='utf-8',newline='').write(s)
+p='src/features/chat/chat-overlay.tsx'
+s=open(p,encoding='utf-8').read()
+s=s.replace("streamer: { color: colors.primary },","streamer: { color: colors.primaryText },")
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+grep -rn "primaryText" src | head
+```
+- **description**: `Add a readable violet text token and use it in chat`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/chat-overlay.tsx:94:  streamer: { color: colors.primaryText },
+src/features/chat/chat-panel.tsx:274:  streamerName: { color: colors.primaryText },
+src/theme/tokens.ts:13:  primaryText: '#A08BFF',
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:57)
+
+Now wiring the overlay and panel into the feed card and the feed. On wide screens the panel docks to the right of the stream.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+def patch(p, pairs):
+    s=open(p,encoding='utf-8').read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s)
+
+patch('src/features/chat/chat-panel.tsx',[
+("  ActivityIndicator,\n  FlatList,","  ActivityIndicator,\n  BackHandler,\n  FlatList,"),
+("  const problem = draftProblem(draft);",
+"""  // Android's back gesture closes the sheet (W2) instead of leaving the feed.
+  useEffect(() => {
+    if (variant !== 'sheet' || !onClose) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    return () => sub.remove();
+  }, [variant, onClose]);
+
+  const problem = draftProblem(draft);"""),
+])
+
+patch('src/features/feed/stream-card.tsx',[
+("import { StreamPlayer } from '@/features/player/stream-player';",
+ "import { ChatOverlay } from '@/features/chat/chat-overlay';\nimport { ChatPanel, type ChatState } from '@/features/chat/chat-panel';\nimport { StreamPlayer } from '@/features/player/stream-player';"),
+("  onAdvance: () => void;\n};",
+"""  onAdvance: () => void;
+  /** The on-screen card's chat (P3-APP-05); other cards have none. */
+  chat?: ChatState & { arrivedAt: ReadonlyMap<number, number> };
+  /** Chat is expanded over this card (W2). */
+  chatOpen?: boolean;
+  /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
+  chatDocked?: boolean;
+  onChatOpenChange?: (open: boolean) => void;
+};"""),
+("  onPlaying,\n  onAdvance,\n}: Props) {",
+ "  onPlaying,\n  onAdvance,\n  chat,\n  chatOpen = false,\n  chatDocked = false,\n  onChatOpenChange,\n}: Props) {"),
+("        <View style={styles.meta}>\n          <Pressable",
+"""        <View style={styles.meta} pointerEvents="box-none">
+          {chat && !chatDocked && !chatOpen ? (
+            <ChatOverlay
+              messages={chat.messages}
+              arrivedAt={chat.arrivedAt}
+              streamerId={item.streamer_id}
+              reducedMotion={reducedMotion}
+              readOnly={!!item.ended}
+              onOpen={() => onChatOpenChange?.(true)}
+            />
+          ) : null}
+          <Pressable"""),
+("""          onAdvance={onAdvance}
+        />
+      ) : null}
+    </View>
+  );
+}""","""          onAdvance={onAdvance}
+        />
+      ) : null}
+
+      {chat && chatOpen && !chatDocked ? (
+        <ChatPanel
+          chat={chat}
+          streamerId={item.streamer_id}
+          readOnly={!!item.ended}
+          variant="sheet"
+          onClose={() => onChatOpenChange?.(false)}
+        />
+      ) : null}
+    </View>
+  );
+}"""),
+])
+
+patch('src/features/feed/live-feed.tsx',[
+("  StyleSheet,\n  View,\n  type LayoutChangeEvent,","  StyleSheet,\n  useWindowDimensions,\n  View,\n  type LayoutChangeEvent,"),
+("import { useAuth } from '@/features/auth/session';",
+ "import { useAuth } from '@/features/auth/session';\nimport { ChatPanel } from '@/features/chat/chat-panel';\nimport { useChat } from '@/features/chat/use-chat';"),
+("const HINT_KEY = 'gametime.swipeHintSeen';",
+ "const HINT_KEY = 'gametime.swipeHintSeen';\n\n/** From this window width chat is a column beside the stream instead of an overlay (web, tablets). */\nexport const CHAT_DOCK_MIN_WIDTH = 1024;\n/** The docked chat column's width. */\nconst CHAT_DOCK_WIDTH = 360;"),
+("""  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).""",
+"""  // Chat for the card on screen (P3-APP-05): one Realtime channel, closed while the tab is away.
+  const { width } = useWindowDimensions();
+  const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
+  const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
+  const [chatOpenFor, setChatOpenFor] = useState<string | null>(null);
+  const chatOpen = !chatDocked && !!active && chatOpenFor === active.stream_id;
+  const setChatOpen = useCallback(
+    (open: boolean) => setChatOpenFor(open && active ? active.stream_id : null),
+    [active],
+  );
+  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027)."""),
+("""  return (
+    <View style={styles.root} onLayout={onLayout}>""","""  return (
+    <View style={styles.row}>
+    <View style={styles.root} onLayout={onLayout}>"""),
+("""              onPlaying={onPlaying}
+              onAdvance={advance}
+            />
+          )}""","""              onPlaying={onPlaying}
+              onAdvance={advance}
+              chat={index === activeIndex && !onEndCard ? chat : undefined}
+              chatOpen={index === activeIndex && chatOpen}
+              chatDocked={chatDocked}
+              onChatOpenChange={setChatOpen}
+            />
+          )}"""),
+("          pagingEnabled\n","          // Swiping to another stream is paused while chat is open (W2).\n          scrollEnabled={!chatOpen}\n          pagingEnabled\n"),
+("""      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
+    </View>
+  );
+}""","""      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
+    </View>
+    {chatDocked && active && feed.status === 'ready' ? (
+      <View style={styles.dock}>
+        <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
+      </View>
+    ) : null}
+    </View>
+  );
+}"""),
+("  root: { flex: 1, backgroundColor: colors.background },",
+ "  row: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },\n  root: { flex: 1, backgroundColor: colors.background },\n  dock: { width: CHAT_DOCK_WIDTH, paddingTop: spacing.lg },"),
+])
+EOF
+npx prettier --write src/features/feed/live-feed.tsx src/features/feed/stream-card.tsx src/features/chat/*.tsx src/theme/tokens.ts >/dev/null 2>&1; npx tsc --noEmit 2>&1 | tail; npx eslint src/features/chat src/features/feed src/theme 2>&1 | tail -20
+```
+- **description**: `Wire chat into the card and feed, then typecheck and lint`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-43\src\features\chat\chat-panel.tsx
+  83:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 2 files you've previously read: ..\gametime-wt-43\src\features\chat\chat-panel.tsx, ..\gametime-wt-43\src\features\chat\chat-overlay.tsx. Call Read before editing.]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && npx eslint --fix src/features/chat/chat-panel.tsx && git diff --stat && ls .prettierrc* prettier.config.* 2>/dev/null; grep -n prettier package.json | head -3`
+- **description**: `Fix the lint warning and check how much prettier changed`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/feed/live-feed.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/stream-card.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/theme/tokens.ts', LF will be replaced by CRLF the next time Git touches it
+ src/features/feed/live-feed.tsx   | 534 +++++++++++++++++++++++++-------------
+ src/features/feed/stream-card.tsx | 170 ++++++++----
+ src/theme/tokens.ts               |  34 +--
+ 3 files changed, 493 insertions(+), 245 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-43\src\features\chat\chat-panel.tsx. Call Read before editing.]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:58)
+
+Prettier reformatted whole files with its defaults, and this repo doesn't use Prettier. I'm reverting those three files and reapplying only my changes.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && head -3 src/features/chat/chat-panel.tsx src/features/chat/chat-overlay.tsx | head -8; git checkout -- src/features/feed/live-feed.tsx src/features/feed/stream-card.tsx src/theme/tokens.ts && git status -s
+```
+- **description**: `Revert the reformatted files and check chat file quoting`
+
+<details><summary>Result</summary>
+
+```
+==> src/features/chat/chat-panel.tsx <==
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+==> src/features/chat/chat-overlay.tsx <==
+import { useEffect, useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+?? src/features/chat/
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 07:58)
+
+The chat components also came out in double quotes. I'm reformatting them in the repo's style (single quotes, 120 columns), then reapplying the card and feed changes with proper indentation.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && npx prettier --single-quote --print-width 120 --bracket-same-line --write src/features/chat/chat-panel.tsx src/features/chat/chat-overlay.tsx >/dev/null && head -2 src/features/chat/chat-panel.tsx && grep -n "BackHandler\|eslint-disable" src/features/chat/chat-panel.tsx | head
+```
+- **description**: `Reformat the chat components in the repo's style`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+6:  BackHandler,
+88:    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 2 files you've previously read: ..\gametime-wt-43\src\features\chat\chat-overlay.tsx, ..\gametime-wt-43\src\features\chat\chat-panel.tsx. Call Read before editing.]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+def patch(p, pairs):
+    s=open(p,encoding='utf-8').read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s)
+    return s
+
+patch('src/theme/tokens.ts',[("  primary: '#7C5CFF',\n","  primary: '#7C5CFF',\n  /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.5:1 (chat's streamer name). */\n  primaryText: '#A08BFF',\n")])
+
+patch('src/features/feed/stream-card.tsx',[
+("import { StreamPlayer } from '@/features/player/stream-player';",
+ "import { ChatOverlay } from '@/features/chat/chat-overlay';\nimport { ChatPanel, type ChatState } from '@/features/chat/chat-panel';\nimport { StreamPlayer } from '@/features/player/stream-player';"),
+("  onAdvance: () => void;\n};",
+"""  onAdvance: () => void;
+  /** The on-screen card's chat (P3-APP-05); other cards have none. */
+  chat?: ChatState & { arrivedAt: ReadonlyMap<number, number> };
+  /** Chat is expanded over this card (W2). */
+  chatOpen?: boolean;
+  /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
+  chatDocked?: boolean;
+  onChatOpenChange?: (open: boolean) => void;
+};"""),
+("  onPlaying,\n  onAdvance,\n}: Props) {",
+ "  onPlaying,\n  onAdvance,\n  chat,\n  chatOpen = false,\n  chatDocked = false,\n  onChatOpenChange,\n}: Props) {"),
+("        <View style={styles.meta}>\n          <Pressable",
+"""        <View style={styles.meta} pointerEvents="box-none">
+          {chat && !chatDocked && !chatOpen ? (
+            <ChatOverlay
+              messages={chat.messages}
+              arrivedAt={chat.arrivedAt}
+              streamerId={item.streamer_id}
+              reducedMotion={reducedMotion}
+              readOnly={!!item.ended}
+              onOpen={() => onChatOpenChange?.(true)}
+            />
+          ) : null}
+          <Pressable"""),
+("""          onAdvance={onAdvance}
+        />
+      ) : null}
+    </View>
+  );
+}""","""          onAdvance={onAdvance}
+        />
+      ) : null}
+
+      {chat && chatOpen && !chatDocked ? (
+        <ChatPanel
+          chat={chat}
+          streamerId={item.streamer_id}
+          readOnly={!!item.ended}
+          variant="sheet"
+          onClose={() => onChatOpenChange?.(false)}
+        />
+      ) : null}
+    </View>
+  );
+}"""),
+])
+
+p='src/features/feed/live-feed.tsx'
+s=patch(p,[
+("  StyleSheet,\n  View,\n  type LayoutChangeEvent,","  StyleSheet,\n  useWindowDimensions,\n  View,\n  type LayoutChangeEvent,"),
+("import { useAuth } from '@/features/auth/session';",
+ "import { useAuth } from '@/features/auth/session';\nimport { ChatPanel } from '@/features/chat/chat-panel';\nimport { useChat } from '@/features/chat/use-chat';"),
+("const HINT_KEY = 'gametime.swipeHintSeen';",
+ "const HINT_KEY = 'gametime.swipeHintSeen';\n\n/** From this window width chat is a column beside the stream instead of an overlay (web, tablets). */\nexport const CHAT_DOCK_MIN_WIDTH = 1024;\n/** The docked chat column's width. */\nconst CHAT_DOCK_WIDTH = 360;"),
+("""  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).""",
+"""  // Chat for the card on screen (P3-APP-05): one Realtime channel, closed while the tab is away.
+  const { width } = useWindowDimensions();
+  const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
+  const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
+  const [chatOpenFor, setChatOpenFor] = useState<string | null>(null);
+  const chatOpen = !chatDocked && !!active && chatOpenFor === active.stream_id;
+  const setChatOpen = useCallback(
+    (open: boolean) => setChatOpenFor(open && active ? active.stream_id : null),
+    [active],
+  );
+  // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027)."""),
+("""              onPlaying={onPlaying}
+              onAdvance={advance}
+            />""","""              onPlaying={onPlaying}
+              onAdvance={advance}
+              chat={index === activeIndex && !onEndCard ? chat : undefined}
+              chatOpen={index === activeIndex && chatOpen}
+              chatDocked={chatDocked}
+              onChatOpenChange={setChatOpen}
+            />"""),
+("          pagingEnabled\n","          // Swiping to another stream is paused while chat is open (W2).\n          scrollEnabled={!chatOpen}\n          pagingEnabled\n"),
+("  root: { flex: 1, backgroundColor: colors.background },",
+ "  row: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },\n  root: { flex: 1, backgroundColor: colors.background },\n  dock: { width: CHAT_DOCK_WIDTH, paddingTop: spacing.lg },"),
+])
+# wrap and indent the root view
+start="  return (\n    <View style={styles.root} onLayout={onLayout}>"
+end_="      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />\n    </View>\n  );\n}"
+i=s.index(start)+len("  return (\n"); j=s.index(end_)+len("      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />\n    </View>\n")
+block=s[i:j]
+block=''.join(('  '+l if l.strip() else l) for l in block.splitlines(True))
+dock="""      {chatDocked && active && feed.status === 'ready' ? (
+        <View style={styles.dock}>
+          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
+        </View>
+      ) : null}
+"""
+s=s[:i]+"    <View style={styles.row}>\n"+block+dock+"    </View>\n"+s[j:]
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+git diff --stat; npx tsc --noEmit 2>&1 | tail; npx eslint src/features src/theme 2>&1 | tail -8
+```
+- **description**: `Reapply the card, feed and theme changes without reformatting`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/feed/live-feed.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/stream-card.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/theme/tokens.ts', LF will be replaced by CRLF the next time Git touches it
+ src/features/feed/live-feed.tsx   | 259 +++++++++++++++++++++-----------------
+ src/features/feed/stream-card.tsx |  35 +++++-
+ src/theme/tokens.ts               |   2 +
+ 3 files changed, 182 insertions(+), 114 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:00)
+
+Typecheck and lint are clean. The feed's diff looks big only because the list moved one level deeper; ignoring whitespace it's small. Now tests for the overlay and panel.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\chat-ui.test.tsx`
+- **content**:
+
+```
+import { act, render, screen, userEvent } from '@testing-library/react-native';
+
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
+import { ChatOverlay } from '@/features/chat/chat-overlay';
+import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';
+import { mockRouter } from '@/test/expo-router';
+
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+function msg(id: number, overrides: Partial<ChatMessage> = {}): ChatMessage {
+  return {
+    id,
+    stream_id: 's1',
+    user_id: `u${id}`,
+    username: `viewer${id}`,
+    avatar_url: '',
+    text: `message ${id}`,
+    created_at: new Date(Date.UTC(2026, 11, 12, 20, 0, id)).toISOString(),
+    ...overrides,
+  };
+}
+
+function chatState(overrides: Partial<ChatState> = {}): ChatState {
+  return {
+    messages: [msg(1), msg(2, { user_id: 'streamer', username: 'pixelpilot', text: 'thanks for watching' })],
+    status: 'ready',
+    signedIn: true,
+    send: jest.fn(async () => ({ ok: true as const })),
+    retry: jest.fn(),
+    ...overrides,
+  };
+}
+
+describe('collapsed chat (W1)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('shows messages that just arrived, then lets them go; history never shows', async () => {
+    const now = Date.now();
+    const arrivedAt = new Map([[2, now]]);
+    await render(
+      <ChatOverlay
+        messages={[msg(1), msg(2)]}
+        arrivedAt={arrivedAt}
+        streamerId="streamer"
+        reducedMotion={false}
+        readOnly={false}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('message 2')).toBeOnTheScreen();
+    expect(screen.queryByText('message 1')).not.toBeOnTheScreen();
+
+    await act(async () => {
+      jest.advanceTimersByTime(OVERLAY_SHOW_MS + 500);
+    });
+    expect(screen.queryByText('message 2')).not.toBeOnTheScreen();
+  });
+
+  it('opens the panel from the messages or the field; no field once the stream ended', async () => {
+    const onOpen = jest.fn();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const props = {
+      messages: [msg(1)],
+      arrivedAt: new Map([[1, Date.now()]]),
+      streamerId: 'streamer',
+      reducedMotion: true,
+      readOnly: false,
+      onOpen,
+    };
+    const view = await render(<ChatOverlay {...props} />);
+
+    await user.press(screen.getByRole('button', { name: 'Open chat' }));
+    await user.press(screen.getByRole('button', { name: 'Say something in chat' }));
+    expect(onOpen).toHaveBeenCalledTimes(2);
+
+    await view.rerender(<ChatOverlay {...props} readOnly />);
+    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+  });
+});
+
+describe('chat panel (W2)', () => {
+  it("lists messages and marks the streamer's", async () => {
+    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+    expect(screen.getByRole('header', { name: 'Chat' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('viewer1: message 1')).toBeOnTheScreen();
+    expect(screen.getByLabelText('pixelpilot, streamer: thanks for watching')).toBeOnTheScreen();
+  });
+
+  it('sends the draft, clears it, and closes with the chevron', async () => {
+    const chat = chatState();
+    const onClose = jest.fn();
+    const user = userEvent.setup();
+    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="sheet" onClose={onClose} />);
+
+    const send = screen.getByRole('button', { name: 'Send' });
+    expect(send).toBeDisabled();
+    await user.type(screen.getByLabelText('Message'), 'gg');
+    await user.press(screen.getByRole('button', { name: 'Send' }));
+    expect(chat.send).toHaveBeenCalledWith('gg');
+    expect(screen.getByLabelText('Message')).toHaveDisplayValue('');
+
+    await user.press(screen.getByRole('button', { name: 'Close chat' }));
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it("shows why a send was refused (a streamer's filter) and keeps the draft", async () => {
+    const chat = chatState({
+      send: jest.fn(async () => ({ ok: false as const, reason: 'error' as const, message: 'That word is filtered in this chat.' })),
+    });
+    const user = userEvent.setup();
+    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+
+    await user.type(screen.getByLabelText('Message'), 'bad word');
+    await user.press(screen.getByRole('button', { name: 'Send' }));
+    expect(screen.getByText('That word is filtered in this chat.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Message')).toHaveDisplayValue('bad word');
+  });
+
+  it('counts down near the 300-character limit and refuses a longer draft', async () => {
+    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly={false} variant="docked" />);
+    const input = screen.getByLabelText('Message');
+
+    await act(async () => input.props.onChangeText('a'.repeat(260)));
+    expect(screen.getByText('40 left')).toBeOnTheScreen();
+    await act(async () => input.props.onChangeText('a'.repeat(303)));
+    expect(screen.getByText('3 over the limit')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
+    // Docked: no close button.
+    expect(screen.queryByRole('button', { name: 'Close chat' })).not.toBeOnTheScreen();
+  });
+
+  it('signed out: no message box, a Sign up button instead', async () => {
+    const user = userEvent.setup();
+    await render(<ChatPanel chat={chatState({ signedIn: false })} streamerId="streamer" readOnly={false} variant="docked" />);
+    expect(screen.queryByLabelText('Message')).not.toBeOnTheScreen();
+    await user.press(screen.getByRole('button', { name: 'Sign up' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');
+  });
+
+  it('ended stream: read-only', async () => {
+    await render(<ChatPanel chat
+… [1,018 more characters cut]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && grep -n "push\|navigate" src/test/expo-router.tsx | head -5; npx jest src/features/chat src/features/feed 2>&1 | grep -E "✓|✕|●|Tests:|Suites:" | grep -v "✓" | head -40
+```
+- **description**: `Run the chat and feed tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-43\src\features\chat\__tests__\chat-ui.test.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+16:  push: jest.fn(),
+18:  navigate: jest.fn(),
+35:/** `<Link href asChild>`: pressing the child pushes (or replaces) the href. */
+37:  const go = () => (replace ? mockRouter.replace(href) : mockRouter.push(href));
+  ● collapsed chat (W1) › shows messages that just arrived, then lets them go; history never shows
+Test Suites: 1 failed, 7 passed, 8 total
+Tests:       1 failed, 65 passed, 66 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && npx jest src/features/chat/__tests__/chat-ui.test.tsx -t "history never shows" 2>&1 | grep -A25 "●" | head -40`
+- **description**: `Show the failing overlay test's error`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+● collapsed chat (W1) › shows messages that just arrived, then lets them go; history never shows
+
+    Unable to find an element with text: message 2
+
+    [36m<View[39m
+      [33mpointerEvents[39m=[32m"box-none"[39m
+    [36m>[39m
+      [36m<View[39m
+        [33maccessibilityHint[39m=[32m"Shows every message and the message box"[39m
+        [33maccessibilityLabel[39m=[32m"Open chat"[39m
+        [33maccessibilityRole[39m=[32m"button"[39m
+        [33maccessible[39m=[32m{true}[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<Text>[39m
+            [36m<Text>[39m
+              [0mviewer2[0m
+            [36m</Text>[39m
+            [0m  [0m
+            [0mmessage 2[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+      [36m<View[39m
+        [33maccessibilityLabel[39m=[32m"Say something in chat"[39m
+        [33maccessibilityRole[39m=[32m"button"[39m
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && sed -i "s/getByText('message 2')/getByText('message 2', { exact: false })/; s/queryByText('message 1')/queryByText('message 1', { exact: false })/; s/queryByText('message 2')/queryByText('message 2', { exact: false })/" src/features/chat/__tests__/chat-ui.test.tsx && npx jest 2>&1 | grep -E "✕|●|Tests:|Suites:" | head -20
+```
+- **description**: `Fix the text match and run the whole test suite`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+Test Suites: 1 failed, 22 passed, 23 total
+Tests:       2 failed, 161 passed, 163 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-43\src\features\chat\__tests__\chat-ui.test.tsx. Call Read before editing.]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:02)
+
+The only failures are two legal-document checks, which my change doesn't touch. Checking whether they also fail on an unchanged `main` checkout here (Windows line endings would explain it).
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && file docs/legal/terms.md; git diff --name-only origin/main -- docs src/features/legal | head`
+- **description**: `Check the legal docs' line endings and whether I changed them`
+
+<details><summary>Result</summary>
+
+```
+docs/legal/terms.md: exported SGML document, ASCII text, with very long lines (314), with CRLF line terminators
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && tail -5 src/features/feed/__tests__/stream-card.test.tsx && cat >> src/features/feed/__tests__/stream-card.test.tsx <<'EOF'
+
+describe('chat on the card (P3-APP-05)', () => {
+  const chat = {
+    messages: [],
+    arrivedAt: new Map<number, number>(),
+    status: 'ready' as const,
+    signedIn: true,
+    send: jest.fn(async () => ({ ok: true as const })),
+    retry: jest.fn(),
+  };
+
+  it('the on-screen card shows the collapsed chat and opens it', async () => {
+    const onChatOpenChange = jest.fn();
+    const { result } = renderCard(feedRow(), { chat, onChatOpenChange });
+    await result;
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Say something in chat' }));
+    expect(onChatOpenChange).toHaveBeenCalledWith(true);
+  });
+
+  it('open: the panel replaces the collapsed chat and closes again', async () => {
+    const onChatOpenChange = jest.fn();
+    const { result } = renderCard(feedRow(), { chat, chatOpen: true, onChatOpenChange });
+    await result;
+    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Close chat' }));
+    expect(onChatOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it('docked beside the feed, or not the card on screen: no chat on the card', async () => {
+    const view = renderCard(feedRow(), { chat, chatDocked: true });
+    await view.result;
+    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+    await view.result.then(() => undefined);
+  });
+});
+EOF
+npx jest src/features/feed/__tests__/stream-card.test.tsx 2>&1 | grep -E "✕|●|Tests:" | head; npx tsc --noEmit | tail -5; npx eslint src/features 2>&1 | tail -5
+```
+- **description**: `Add card-level chat tests and rerun checks`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+expect(props.onFollow).toHaveBeenCalledWith(item);
+      expect(screen.queryByRole('button', { name: 'Turn sound on' })).not.toBeOnTheScreen();
+    });
+  });
+});
+Tests:       16 passed, 16 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+p='src/features/feed/__tests__/stream-card.test.tsx'
+s=open(p,encoding='utf-8').read()
+old="""  it('docked beside the feed, or not the card on screen: no chat on the card', async () => {
+    const view = renderCard(feedRow(), { chat, chatDocked: true });
+    await view.result;
+    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+    await view.result.then(() => undefined);
+  });"""
+new="""  it.each([
+    ['docked beside the feed', { chat, chatDocked: true }],
+    ['not the card on screen (no chat)', {}],
+  ])('%s: no chat on the card', async (_, overrides) => {
+    await renderCard(feedRow(), overrides).result;
+    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();
+  });"""
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+npx jest src/features/feed/__tests__/stream-card.test.tsx 2>&1 | grep -E "✕|Tests:"; npx tsc --noEmit | tail -3
+```
+- **description**: `Tidy the last card test and rerun it`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       17 passed, 17 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:05)
+
+All tests pass, and the typecheck is clean. Next: the notes the repo's rules ask for in the same PR, then commit and push.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && grep -n "^| Viewer counts\|^| Feed\|^| Live feed\|features/feed" AGENTS.md | head -5; grep -n "Not started\|#43\|P3-APP-05" PHASE_3_PLAN.md | head`
+- **description**: `Find where to note the chat work in AGENTS.md and the plan`
+
+<details><summary>Result</summary>
+
+```
+117:| Viewer counts | Decision 027: the feed calls `heartbeat_stream()` every 20 s for the card on screen (`src/features/feed/viewer-heartbeat.ts`); pg_cron job `snapshot-viewer-counts` runs `private.snapshot_viewer_counts()` every 30 s into `streams.viewer_count` and `peak_viewer_count` |
+120:| Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
+125:| App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
+126:| Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocked_me(other)` (signed in only: has this person blocked me?); tests in `supabase/tests/feed.test.sql` and `rls.test.sql` |
+121:**Not started:** all of Reece's Phase 3 tickets.
+137:| 6 (Dec 21–25) | **Review Sudip's open PRs first** (the rest merged Dec 11, 2026): #180, #143 → #145, #181, #193, #177. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until then every hosted deploy and secret is Reece's), the Biosphere Vercel project (#139). **Tickets:** #186 P3-OPS-05 custom SMTP · #185 P3-APP-17 contact channel · #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety (decision 016: first, the screens below need it) · #54 P3-DATA-02 chat filters · **#43 P3-APP-05 chat** (on seed streams) · **#39 P3-APP-01 Go Live setup** |
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+def patch(p,a,b):
+    s=open(p,encoding='utf-8').read(); assert s.count(a)==1,a[:40]; s=s.replace(a,b); open(p,'w',encoding='utf-8',newline='').write(s)
+patch('AGENTS.md',"| Feed and profile RPCs |",
+"| Chat | `src/features/chat/` (P3-APP-05, #43): `use-chat.ts` (the on-screen card's history, then Realtime INSERT/DELETE on `chat_messages`; closed when the card leaves the screen), `chat-overlay.tsx` (W1, collapsed: newest 4, each fades after 6 s), `chat-panel.tsx` (W2: sheet on phones, docked column from 1024 px wide), pure logic in `chat-list.ts` (300 characters as `char_length` counts them). One `useChat` in `live-feed.tsx` for the active card. A filter's `raise exception` (P0001, P3-DATA-02) is shown to the sender as it is |\n| Feed and profile RPCs |")
+patch('PHASE_3_PLAN.md',"**Not started:** all of Reece's Phase 3 tickets.",
+"""**In review: Reece's tickets taken by Sudip (Dec 12–13, 2026)**
+- [ ] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
+  1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
+  limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
+  wireframes and tokens before #35's hi-fi; adds `colors.primaryText` (#A08BFF, readable violet).
+  **Left:** the joined landscape view's lower-left placement (needs #93), long-press → report
+  (#49), the ☺ emoji picker (the system keyboard has emoji), and a check against #35's hi-fi
+
+**Not started:** the rest of Reece's Phase 3 tickets.""")
+EOF
+git add -A && git status -s && git commit -q -m "Chat overlay and panel: history, Realtime, sending, blocked users hidden (P3-APP-05, #43)" && git log -1 --format='%h %ae'
+```
+- **description**: `Add the notes and commit the chat work`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/stream-card.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/live-feed.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/stream-card.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/theme/tokens.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/__tests__/chat-list.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/__tests__/chat-ui.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/__tests__/use-chat.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/chat-list.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/chat-overlay.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/chat-panel.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/use-chat.ts', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+A  src/features/chat/__tests__/chat-list.test.ts
+A  src/features/chat/__tests__/chat-ui.test.tsx
+A  src/features/chat/__tests__/use-chat.test.tsx
+A  src/features/chat/api.ts
+A  src/features/chat/chat-list.ts
+A  src/features/chat/chat-overlay.tsx
+A  src/features/chat/chat-panel.tsx
+A  src/features/chat/use-chat.ts
+M  src/features/feed/__tests__/stream-card.test.tsx
+M  src/features/feed/live-feed.tsx
+M  src/features/feed/stream-card.tsx
+M  src/theme/tokens.ts
+2fd62be 73497429+SudipKing@users.noreply.github.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && git push -q -u origin feat/chat-overlay 2>&1 | grep -v "^remote:" ; cat > ../pr43.md <<'EOF'
+Part of #43.
+
+Reece's ticket, taken while #35's hi-fi is in progress. It's built from the wireframes (W1 collapsed chat, W2 expanded) and `src/theme/tokens.ts`, and should be checked against #35's mockups once they're up.
+
+## What it does
+- **Collapsed (W1):** over the lower third of the card on screen, the newest 4 messages that just arrived, each fading after 6 s (with reduced motion they just disappear), and a "Say something…" field. Tapping either opens the panel. History never shows on the overlay.
+- **Panel (W2):** a sheet over the lower 60% of the card on phones, closed with the chevron or Android's back gesture. Swiping to another stream is paused while it's open. From 1024 px wide (web, tablets) it's a 360 px column beside the stream and always open. The list follows new messages unless you've scrolled up, in which case a "↓ N new" pill shows. The streamer's own messages are violet and say "streamer".
+- **Data (`use-chat.ts`):** only for the card on screen, one Realtime channel on `chat_messages` (INSERT filtered to the stream, plus DELETE). It subscribes first, then loads the newest 50, and merges by id so nothing is lost or shown twice. The channel closes when the card leaves the screen or the Live tab is out of view. Usernames for live messages come from `profiles`, cached.
+- **Sending:** 1–300 characters, counted the way Postgres's `char_length` counts them (an emoji is 1). The count shows from 250, and Send is disabled when the draft is empty or too long. Signed out, the message box is replaced by "Sign up to chat". On an ended stream, chat is read-only.
+- **Refusals:** a streamer's chat filter (P3-DATA-02, #54) that rejects with `raise exception` (P0001) has its message shown to the sender as it is. RLS refusals (not live, or blocked by the streamer) say "You can't chat in this stream." Anything else is a connection message. The draft is kept in every case.
+- **Blocked accounts:** messages from accounts the viewer blocked are hidden, both in the history and when they arrive live.
+- **Theme:** adds `colors.primaryText` (`#A08BFF`). `primary` is only 4.1:1 on `surface`, which is too low for the streamer's name in the panel; `primaryText` is 6.5:1.
+
+## Left (why this says "Part of")
+- In the joined landscape view, chat goes in the lower left. That view (#93) doesn't exist yet.
+- Long-press a message to report it (R0), which needs #49.
+- The ☺ emoji picker from the wireframe. The system keyboard's emoji work now.
+- A check against #35's hi-fi, and one run against a real Supabase stack (no Docker here, so everything is tested with the fake client).
+
+## Checks
+- `npx jest`: 163 tests, 2 failing. The new ones are `chat-list`, `use-chat`, `chat-ui` and three in `stream-card`. The 2 failures are the legal-document checks: they fail locally because Windows checks those files out with CRLF line endings, and they pass on CI.
+- `npx tsc --noEmit` and `npx eslint src/features src/theme` are clean.
+- Notes: an AGENTS.md "Chat" row, and a PHASE_3_PLAN.md Status entry.
+EOF
+gh pr create --repo rresnik2/gametime --base main --head feat/chat-overlay --title "Chat overlay and panel (P3-APP-05, #43)" --body-file ../pr43.md; rm ../pr43.md
+```
+- **description**: `Push the chat branch and open its PR`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/198
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && npx jest 2>&1 | grep -E "^Tests:"`
+- **description**: `Get the final test count`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       2 failed, 165 passed, 167 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh pr view 198 --repo rresnik2/gametime --json body --jq .body > /tmp/b.md && sed -i 's/- `npx jest`: 163 tests, 2 failing\./- `npx jest`: 167 tests, 2 failing./' /tmp/b.md && grep -c "167 tests" /tmp/b.md && gh pr edit 198 --repo rresnik2/gametime --body-file /tmp/b.md >/dev/null && rm /tmp/b.md; gh pr checks 198 --repo rresnik2/gametime 2>&1 | grep -v -i vercel
+```
+- **description**: `Correct the test count in the PR and check CI`
+
+<details><summary>Result</summary>
+
+```
+1
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989102207	
+Edge Functions (Deno lint, check)	pass	8s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989102041	
+Engine (session rules, Biosphere end to end)	pass	19s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989102053	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989101751	
+Game (Ringward typecheck, test, build)	pass	11s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989101987
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:07)
+
+[PR #198](https://github.com/rresnik2/gametime/pull/198) is open for #43. I'm watching the App CI job (lint, tests, web build) in the background.
+
+**Tool call — `Bash`**
+
+- **command**: `gh pr checks 198 --repo rresnik2/gametime --watch --required --interval 20 >/dev/null 2>&1; gh pr checks 198 --repo rresnik2/gametime 2>&1 | grep -v -i vercel`
+- **description**: `Wait for PR 198's required CI checks`
+- **timeout**: `600000`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: be42wpgmx. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\be42wpgmx.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 7 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:07)
+
+The chat UI is built and in [PR #198](https://github.com/rresnik2/gametime/pull/198) (part of #43). It has the collapsed overlay, the expanded panel on phones, and a docked column on wide screens. All of its new tests pass locally, and CI is still running. I'm now waiting on two things: CI on #198, and the #35 agent's mockups. Once the mockups are in, I'll check the chat UI against them.
+
+### 🧑 Me (2026-12-13 08:09)
+
+<task-notification>
+<task-id>be42wpgmx</task-id>
+<tool-use-id>toolu_01FsRFcEm2KqQGLpbMrPGCtR</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\be42wpgmx.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for PR 198's required CI checks" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `cat "C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\f9a02837-9301-48cd-bf8f-1cf97065d817\tasks\be42wpgmx.output"`
+- **description**: `Read PR 198's CI results`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass	3m3s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989102207	
+Database (migrations, seed, RLS tests)	pass	2m22s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989101751	
+Edge Functions (Deno lint, check)	pass	8s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989102041	
+Engine (session rules, Biosphere end to end)	pass	19s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989102053	
+Game (Ringward typecheck, test, build)	pass	11s	https://github.com/rresnik2/gametime/actions/runs/49085256447/job/150989101987	
+
+[exited with code 0]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:09)
+
+All required CI checks pass on [PR #198](https://github.com/rresnik2/gametime/pull/198), including the App job, which runs lint, typecheck, the tests and the web build. The legal-document checks that fail on this Windows PC passed on CI's Linux runner. Now I'm waiting for the #35 agent's mockups, so I can check the chat UI against them.
+
+### 🤖 Claude (2026-12-13 08:10)
+
+The #35 agent opened [PR #199](https://github.com/rresnik2/gametime/pull/199). I'm checking it: CI, no personal info, and whether its chat frames match what I built in #198.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-35 && git log --format='%h %ae %s' origin/main..HEAD; git diff --stat origin/main..HEAD; git grep -n -i -E "sncha|sudipc|@gmail|C:\\\\Users|[account redacted]|[project-ref]|Co-Authored|Generated with" HEAD -- docs/hifi .claude AGENTS.md PHASE_3_PLAN.md | head; grep -n -i -o -E "(--[a-z-]*(violet|primary|live)[a-z-]*: *#[0-9a-f]{6})|proposed[^<]{0,80}" docs/hifi/index.html | head -12; grep -n -i -E "fade|6 s|360|1024|docked|most recent|4 messages|last 4" docs/hifi/index.html | head -20; gh pr checks 199 --repo rresnik2/gametime 2>&1 | grep -v -i vercel
+```
+- **description**: `Check PR 199's commits, privacy, chat specs and CI`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `false`
+
+<details><summary>Result</summary>
+
+```
+5900f5b 73497429+SudipKing@users.noreply.github.com High-fidelity mockups: Go Live, chat, Discover, safety, raids (P2-DES-04, #35)
+ .claude/launch.json  |    1 +
+ AGENTS.md            |    1 +
+ PHASE_3_PLAN.md      |   11 +-
+ docs/hifi/REVIEW.md  |  106 +++
+ docs/hifi/index.html | 1833 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 1950 insertions(+), 2 deletions(-)
+HEAD:AGENTS.md:106:| Database | Supabase project `[project-ref]` (us-west-1), GameTime org |
+HEAD:AGENTS.md:166:  `supabase/.temp/` from the main checkout or run `npx supabase link --project-ref [project-ref]`.
+19:--primary:#7C5CFF
+19:--live:#FF3B5C
+20:proposed contrast fixes (section #a11y); ?asbuilt resets them to the tokens */
+21:--primaryFill:#6A48F5
+21:--primaryText:#9B82FF
+21:--liveFill:#E0204A
+27:--primaryFill:#7C5CFF
+27:--primaryText:#7C5CFF
+27:--liveFill:#FF3B5C
+327:Proposed for contrast
+1655:proposed values, and 
+234:.sheet.side{left:auto;top:0;width:360px;border-radius:20px 0 0 20px;padding:20px 24px 20px}
+738:        <li>Last 4 messages on 72% scrim chips over the lower third, above the caption; each fades after ~6 s (reduced motion: no fade, they just drop off). Tap a message or Chat → W2.</li>
+1573:      <figcaption class="fh"><span class="id">X1</span>Desktop web: watching, chat docked right<span class="st new">New · P3-APP-05, P2-APP-09</span></figcaption>
+1645:        <li>Same content as G3 in #193's 560 pt column, with chat docked right like viewers see it. The browser tab title reads "● LIVE · GameTime" so it's easy to find next to OBS.</li>
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49085589593/job/150990177005	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49085589593/job/150990176994	
+Edge Functions (Deno lint, check)	pass	8s	https://github.com/rresnik2/gametime/actions/runs/49085589593/job/150990176797	
+Engine (session rules, Biosphere end to end)	pass	16s	https://github.com/rresnik2/gametime/actions/runs/49085589593/job/150990177000	
+Game (Ringward typecheck, test, build)	pass	11s	https://github.com/rresnik2/gametime/actions/runs/49085589593/job/150990177143
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Pass {"items": [...]} (whole plan), {"advance": true}, or {"done": [n], "start": m}.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-35 && sed -n 700,745p docs/hifi/index.html | sed -E 's/<[^>]+>/ /g; s/ +/ /g' | grep -v "^ *$" | head -40; python -I -c "
+def L(h):
+  c=[int(h[i:i+2],16)/255 for i in (1,3,5)]
+  c=[x/12.92 if x<=0.03928 else ((x+0.055)/1.055)**2.4 for x in c]
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]
+la,lb=L('#9B82FF'),L('#16161F'); print(round((la+0.05)/(lb+0.05),2))"
+```
+- **description**: `Read the hi-fi collapsed chat frame and check the proposed violet`
+
+<details><summary>Result</summary>
+
+```
+Flow 2 · Chat, reactions and the action rail 
+ The feed card as built ( stream-card.tsx : caption with avatar, name, title and game chip over the bottom ~17%, the rail on the right edge) plus what Phase 3 adds: chat collapsed over the lower third, expanded to a panel, hearts, and the ⋯ menu. Landscape streams stay fitted to width in the vertical feed with a Full screen button (decision 011). Chat is P3-APP-05 #43, reactions P3-APP-06 #44, follow P3-APP-07 #45, signed-out prompts P3-APP-14 #52. 
+ W1 Feed card, chat collapsed Built card + new chat, rail 
+ Full screen 
+ LIVE 1.2K Following For You 
+ blockhead what seed is this? 
+ scroller first time here 👋 
+ kartqueen gg that was close 
+ Streamer nova one more cup 
+ N nova 
+ Ranked grind to diamond, then viewer races 
+ Kart Racing 
+ Follow 
+ 3.4K 
+ Chat 
+ Sound on 
+ More 
+ Last 4 messages on 72% scrim chips over the lower third, above the caption; each fades after ~6 s (reduced motion: no fade, they just drop off). Tap a message or Chat → W2. 
+ Recommend: rail order Follow · Heart · Chat · Sound · More (built: Follow, Sound). Share is cut (decision 032). The Raid or Omen button joins above Follow on original-game streams (RD1, OM1). 
+ W2 Chat expanded New · P3-APP-05 
+6.02
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+def patch(p, pairs):
+    s=open(p,encoding='utf-8').read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,a[:70]); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s)
+patch('src/theme/tokens.ts',[("  /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.5:1 (chat's streamer name). */\n  primaryText: '#A08BFF',",
+ "  /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.0:1 (hi-fi #35's proposal). */\n  primaryText: '#9B82FF',")])
+s=open('src/features/chat/chat-overlay.tsx',encoding='utf-8').read()
+print(s[s.index('type Props'):s.index('export function')])
+print(s[s.index('      {readOnly'):s.index('const styles')])
+EOF
+```
+- **description**: `Switch the violet to the hi-fi value and look at the overlay's field code`
+
+<details><summary>Result</summary>
+
+```
+type Props = {
+  messages: ChatMessage[];
+  arrivedAt: ReadonlyMap<number, number>;
+  streamerId: string;
+  reducedMotion: boolean;
+  /** The stream ended: chat is read-only, so there's no "Say something�" field. */
+  readOnly: boolean;
+  onOpen: () => void;
+};
+
+/**
+ * Chat, collapsed (wireframe W1, P3-APP-05): the newest few messages over the lower third of the
+ * card, each fading out after a few seconds, and a "Say something�" field. Tapping either opens
+ * the panel (W2). With reduced motion messages disappear instead of fading.
+ */
+
+      {readOnly ? null : (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Say something in chat"
+          onPress={onOpen}
+          style={styles.field}>
+          <AppText color="textSecondary">Say something�</AppText>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+import re
+p='src/features/chat/chat-overlay.tsx'
+s=open(p,encoding='utf-8').read()
+s=s.replace("""  reducedMotion: boolean;
+  /** The stream ended: chat is read-only, so there's no "Say something…" field. */
+  readOnly: boolean;
+  onOpen""","""  reducedMotion: boolean;
+  onOpen""")
+s=s.replace("""card, each fading out after a few seconds, and a "Say something…" field. Tapping either opens
+ * the panel (W2). With reduced motion messages disappear instead of fading.""","""card, each fading out after a few seconds (hi-fi W1, #35). Tapping them, or the rail's Chat
+ * button, opens the panel (W2). With reduced motion messages disappear instead of fading.""")
+s=s.replace("reducedMotion, readOnly, onOpen }","reducedMotion, onOpen }")
+i=s.index("      {readOnly ? null : ("); j=s.index("      )}\n",i)+len("      )}\n")
+s=s[:i]+s[j:]
+s=re.sub(r"  field: \{.*?\n  \},\n","",s,flags=re.S)
+s=s.replace("import { colors, minTouchTarget, radius, spacing }","import { colors, radius, spacing }")
+open(p,'w',encoding='utf-8',newline='').write(s)
+
+p='src/features/feed/stream-card.tsx'
+s=open(p,encoding='utf-8').read()
+a="""              readOnly={!!item.ended}
+              onOpen={() => onChatOpenChange?.(true)}
+            />"""
+assert s.count(a)==1
+s=s.replace(a,"""              onOpen={() => onChatOpenChange?.(true)}
+            />""")
+a="""          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}"""
+assert s.count(a)==1
+s=s.replace(a,"""          {chat && !chatDocked ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Chat"
+              accessibilityHint="Shows every message and the message box"
+              onPress={() => onChatOpenChange?.(true)}
+              style={styles.railButton}>
+              <Ionicons name="chatbubble-ellipses-outline" size={28} color={colors.text} />
+              <AppText variant="caption">Chat</AppText>
+            </Pressable>
+          ) : null}
+"""+a)
+open(p,'w',encoding='utf-8',newline='').write(s)
+
+p='src/features/chat/__tests__/chat-ui.test.tsx'
+s=open(p,encoding='utf-8').read()
+old=s[s.index("  it('opens the panel from the messages or the field"):s.index("describe('chat panel (W2)'")]
+new="""  it('opens the panel when the messages are tapped', async () => {
+    const onOpen = jest.fn();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await render(
+      <ChatOverlay
+        messages={[msg(1)]}
+        arrivedAt={new Map([[1, Date.now()]])}
+        streamerId="streamer"
+        reducedMotion
+        onOpen={onOpen}
+      />,
+    );
+    await user.press(screen.getByRole('button', { name: 'Open chat' }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+});
+
+"""
+s=s.replace(old,new)
+s=s.replace("        reducedMotion={false}\n        readOnly={false}\n","        reducedMotion={false}\n")
+open(p,'w',encoding='utf-8',newline='').write(s)
+
+p='src/features/feed/__tests__/stream-card.test.tsx'
+s=open(p,encoding='utf-8').read()
+s=s.replace("it('the on-screen card shows the collapsed chat and opens it'","it('the on-screen card has a Chat button on the rail that opens chat'")
+s=s.replace("await userEvent.setup().press(screen.getByRole('button', { name: 'Say something in chat' }));","await userEvent.setup().press(screen.getByRole('button', { name: 'Chat' }));")
+s=s.replace("expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();\n    await userEvent","expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();\n    await userEvent")
+s=s.replace("""    await renderCard(feedRow(), overrides).result;
+    expect(screen.queryByRole('button', { name: 'Say something in chat' })).not.toBeOnTheScreen();""","""    await renderCard(feedRow(), overrides).result;
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();""")
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+grep -rn "Say something in chat\|readOnly" src/features/chat/chat-overlay.tsx src/features/feed src/features/chat/__tests__/chat-ui.test.tsx | head; npx tsc --noEmit | tail -5; npx eslint src/features src/theme | tail -5; npx jest src/features/chat src/features/feed 2>&1 | grep -E "✕|●|Tests:"
+```
+- **description**: `Add the rail Chat button, drop the overlay field, update tests and rerun checks`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+src/features/feed/live-feed.tsx:419:          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
+src/features/feed/stream-card.tsx:178:          readOnly={!!item.ended}
+src/features/chat/__tests__/chat-ui.test.tsx:79:    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+src/features/chat/__tests__/chat-ui.test.tsx:89:    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="sheet" onClose={onClose} />);
+src/features/chat/__tests__/chat-ui.test.tsx:107:    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+src/features/chat/__tests__/chat-ui.test.tsx:116:    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:130:    await render(<ChatPanel chat={chatState({ signedIn: false })} streamerId="streamer" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:137:    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:144:    const view = await render(<ChatPanel chat={chatState({ status: 'loading' })} streamerId="s" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:148:    await view.rerender(<ChatPanel chat={chat} streamerId="s" readOnly={false} variant="docked" />);
+  ● chat on the card (P3-APP-05) › open: the panel replaces the collapsed chat and closes again
+Tests:       1 failed, 69 passed, 70 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:12)
+
+That test assumed the rail button disappears while chat is open, but the rail stays. I'll have it check for the open panel instead.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && python -I - <<'EOF'
+p='src/features/feed/__tests__/stream-card.test.tsx'
+s=open(p,encoding='utf-8').read()
+a="it('open: the panel replaces the collapsed chat and closes again'"
+assert s.count(a)==1
+s=s.replace(a,"it('open: the panel shows over the card and closes again'")
+a="    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();\n    await userEvent.setup().press(screen.getByRole('button', { name: 'Close chat' }));"
+assert s.count(a)==1
+s=s.replace(a,"    expect(screen.getByRole('header', { name: 'Chat' })).toBeOnTheScreen();\n    await userEvent.setup().press(screen.getByRole('button', { name: 'Close chat' }));")
+open(p,'w',encoding='utf-8',newline='').write(s)
+for p,a,b in [('AGENTS.md',"`chat-overlay.tsx` (W1, collapsed: newest 4, each fades after 6 s)","`chat-overlay.tsx` (W1, collapsed: newest 4, each fades after 6 s; the rail's Chat button opens it)"),
+ ('PHASE_3_PLAN.md',"wireframes and tokens before #35's hi-fi; adds `colors.primaryText` (#A08BFF, readable violet).","wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`\n  (#9B82FF, the hi-fi's readable violet)."),
+ ('PHASE_3_PLAN.md',", the ☺ emoji picker (the system keyboard has emoji), and a check against #35's hi-fi",", and the ☺ emoji picker (the system keyboard has emoji)")]:
+    s=open(p,encoding='utf-8').read(); assert s.count(a)==1,a[:40]; s=s.replace(a,b); open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+npx jest src/features/chat src/features/feed 2>&1 | grep -E "✕|●|Tests:"; npx eslint src/features | tail -3; git add -A && git commit -q -m "Chat: match #35's hi-fi (rail Chat button, #9B82FF violet)" && git push -q && git log -1 --format='%h %ae'
+```
+- **description**: `Fix the test, update notes, commit and push to PR 198`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       70 passed, 70 total
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/__tests__/chat-ui.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/chat/chat-overlay.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/stream-card.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/stream-card.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/theme/tokens.ts', LF will be replaced by CRLF the next time Git touches it
+e4adb17 73497429+SudipKing@users.noreply.github.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad" && gh pr view 198 --repo rresnik2/gametime --json body --jq .body > b198.md && python -I - <<'EOF'
+p='b198.md'
+s=open(p,encoding='utf-8').read()
+reps=[
+("It's built from the wireframes (W1 collapsed chat, W2 expanded) and `src/theme/tokens.ts`, and should be checked against #35's mockups once they're up.",
+ "It's built from the wireframes (W1 collapsed chat, W2 expanded) and `src/theme/tokens.ts`, then matched to #35's hi-fi in #199: a Chat button on the rail, and its readable violet."),
+("each fading after 6 s (with reduced motion they just disappear), and a \"Say something…\" field. Tapping either opens the panel. History never shows on the overlay.",
+ "each fading after 6 s (with reduced motion they just disappear). Tapping them, or the new **Chat** button on the rail (between Follow and Sound, as hi-fi W1 shows), opens the panel. History never shows on the overlay."),
+("adds `colors.primaryText` (`#A08BFF`). `primary` is only 4.1:1 on `surface`, which is too low for the streamer's name in the panel; `primaryText` is 6.5:1.",
+ "adds `colors.primaryText` (`#9B82FF`, #199's proposed value). `primary` is only 4.1:1 on `surface`, which is too low for the streamer's name in the panel; `primaryText` is 6.0:1."),
+("- A check against #35's hi-fi, and one run against a real Supabase stack","- One run against a real Supabase stack"),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:50]; s=s.replace(a,b)
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+gh pr edit 198 --repo rresnik2/gametime --body-file b198.md >/dev/null && rm b198.md && echo edited
+```
+- **description**: `Update PR 198's description for the hi-fi changes`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Merge PR #19 and log it",
+  "status": "completed"
+ },
+ {
+  "content": "Issue #31: playtest kit PR",
+  "status": "completed"
+ },
+ {
+  "content": "Issue #43: chat data layer, UI, PR #198",
+  "status": "completed"
+ },
+ {
+  "content": "Issue #35: review hi-fi PR #199 and align chat",
+  "status": "completed"
+ },
+ {
+  "content": "Check CI on #198 and #199",
+  "status": "in_progress"
+ },
+ {
+  "content": "Update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+edited
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps). App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for p in 199 198 197; do gh pr checks $p --repo rresnik2/gametime --watch --required --interval 20 >/dev/null 2>&1; echo "PR $p:"; gh pr checks $p --repo rresnik2/gametime 2>&1 | grep -v -i vercel | awk -F'\t' '{print "  "$1": "$2}'; done
+```
+- **description**: `Wait for CI on PRs 197, 198 and 199`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+PR 199:
+  App (lint, typecheck, test, web build): pass
+  Database (migrations, seed, RLS tests): pass
+  Edge Functions (Deno lint, check): pass
+  Engine (session rules, Biosphere end to end): pass
+  Game (Ringward typecheck, test, build): pass
+PR 198:
+  App (lint, typecheck, test, web build): pass
+  Database (migrations, seed, RLS tests): pass
+  Edge Functions (Deno lint, check): pass
+  Engine (session rules, Biosphere end to end): pass
+  Game (Ringward typecheck, test, build): pass
+PR 197:
+  App (lint, typecheck, test, web build): pass
+  Database (migrations, seed, RLS tests): pass
+  Edge Functions (Deno lint, check): pass
+  Engine (session rules, Biosphere end to end): pass
+  Game (Ringward typecheck, test, build): pass
+```
+
+</details>
+
+### 🤖 Claude (2026-12-13 08:15)
+
+All required CI checks pass on #197, #198 and #199. Last step: the GameTime log and the history files.
+
+**Tool call — `Bash`**
+
+- **command**: `awk '/^## 4. Features/{f=1} /^## 5/{f=0} f' logs/artifact-5-gametime.md | head -8`
+- **description**: `Look at the log's Features table format`
+
+<details><summary>Result</summary>
+
+```
+## 4. Features
+
+Mine first, then Reece's main features for context.
+
+| Feature | What it does | Added (date, commit) |
+|---|---|---|
+| The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
+| Shared session engine | Roles (host, players, viewers, AIs) and twelve house rules any game can use through an adapter; tested on Biosphere | Nov 22, `a0cbc88` ([#114](https://github.com/rresnik2/gametime/pull/114)) |
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - <<'EOF'
+import re
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a[:60]; s=s.replace(a,b)
+phase="""
+### Phase 14: Starting on Reece's top three, #31, #35 and #43 (Dec 12–13)
+
+I asked Claude to start on Reece's three top-ranked issues in order: #31, then #35, then #43. Running playtest #1 is in-person work, so #31's part was the kit. #35 went to a subagent in its own worktree. Partway through I said to start the chat UI without waiting for #35 if it was safe. It was, because the wireframes already settle the layout, so Claude built it and then matched it to the mockups when they arrived.
+
+- **Changed:** [#197](https://github.com/rresnik2/gametime/pull/197) (part of #31). The playtest kit now has the phone viewer watch Ringward in the real GameTime feed through Reece's demo setup (decision 033), with the video call as the fallback.
+- **Added:** [#199](https://github.com/rresnik2/gametime/pull/199) (closes #35). `docs/hifi/index.html` is one page with 44 phone frames, plus landscape and desktop frames: Go Live, chat, reactions and the action rail, Discover and the game page, report and block, chat filters, and the raid and omen sheets. Search results are drawn and marked v2. `docs/hifi/REVIEW.md` lists the decisions and Reece's open questions. White on the violet and red buttons, and violet text on cards, fall below 4.5:1, so the mockups propose three new colours instead.
+- **Added:** [#198](https://github.com/rresnik2/gametime/pull/198) (part of #43), chat:
+  - The collapsed chat shows the newest 4 messages over the lower third, each fading after 6 seconds.
+  - On phones the panel is a sheet, and swiping to another stream pauses while it's open. From 1024 px wide it's a docked column. The rail has a Chat button.
+  - It loads history and then live messages over Realtime for the card on screen only, and closes the channel when the card leaves the screen.
+  - It hides blocked accounts' messages, has a 300-character limit counted the way Postgres counts characters, and handles signed-out and ended streams. A chat filter's rejection message is shown to the sender.
+  - It adds `colors.primaryText` (`#9B82FF`, 6.0:1). After the mockups came in, I matched it to them: the rail button and their violet.
+  - 167 tests. **Left:** the landscape placement (needs #93), long-press to report (#49), an emoji picker, and a run against a real Supabase.
+- **Fixed (process):** Prettier rewrote whole files in its default style, and this repo doesn't use it. I reverted those files and reapplied only my changes. The two legal-document tests fail on this PC only because Windows checks those files out with CRLF line endings; they pass on CI.
+- All three PRs have required CI green and wait on Reece's review.
+"""
+rep("\n## 4. Features", phase+"\n## 4. Features")
+rep("| Feature | What it does | Added (date, commit) |\n|---|---|---|\n",
+ "| Feature | What it does | Added (date, commit) |\n|---|---|---|\n| Chat overlay and panel (Reece's #43, in review) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |\n| Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |\n")
+s=re.sub(r"\*\*Last updated:\*\*[^\n]*","**Last updated:** 2026-12-13 (#197, #198 and #199 opened for Reece's #31, #43 and #35)",s,count=1)
+rep("## 8. Where it stands / next\n","## 8. Where it stands / next\n\n**Reece's tickets I opened PRs for (Dec 13, CI green):** [#197](https://github.com/rresnik2/gametime/pull/197) playtest kit (#31; the playtest itself is Reece's, before Dec 15), [#199](https://github.com/rresnik2/gametime/pull/199) hi-fi (closes #35), [#198](https://github.com/rresnik2/gametime/pull/198) chat (part of #43). Next in the ranking: #186 SMTP, then the safety pair #54 and #49.\n")
+s=s.rstrip("\n")+"\n| 2026-12-13 | Phase 14: #197 (playtest kit), #199 (hi-fi), #198 (chat) for Reece's #31, #35, #43 |\n"
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+git commit -q -am "Artifact 5 log: #197, #198, #199 for Reece's #31, #43, #35" && git push -q origin artifact-logs && git log -1 --format='%h %ae'
+for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; do python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "$r" >/dev/null 2>&1; echo "$r leftover: $(grep -c -E "[redacted]|[redacted]|[account redacted]|[account redacted]|[org redacted]|[policy redacted]|[project-ref]" "$r/HISTORY.md")"; done
+```
+- **description**: `Log Phase 14, push, and refresh both history files`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
 
 ---
