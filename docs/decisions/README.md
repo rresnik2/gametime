@@ -34,6 +34,8 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [028](028-stream-caps-and-housekeeping.md) | Stream caps (Basic, 720p at 2,500 Kbps, 4 hours) and cutting off over-cap broadcasts | Decided (Dec 9, 2026, amended the same day: the webhook stops unclaimed broadcasts; not yet tried against IVS) |
 | [030](030-viewer-functions.md) | Viewer actions go through Edge Functions with a cooldown in Postgres | **Proposed** |
 | [032](032-phase-3-dates-and-scope.md) | Phase 3: straight through the holidays, search and share cut, SMTP and contact channel added | Decided |
+| [033](033-demo-streams-without-ivs.md) | Demo live streams from the presenter's computer until IVS is available | Decided (temporary) |
+| [034](034-built-in-chat-filter.md) | How the built-in chat filter matches: whole words, swaps undone, private list | Proposed |
 
 ## Adding a record
 
