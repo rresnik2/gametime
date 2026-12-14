@@ -5,8 +5,9 @@ import { ChatPanel } from '@/features/chat/chat-panel';
 import type { ChatMessage } from '@/features/chat/chat-list';
 import { onBlockChange, reportReasonText, reportTitle, type ReportTarget } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
-import { BlockedAccountsScreen, SettingsScreen } from '@/features/safety/settings-screens';
+import { BlockedAccountsScreen, ChatFiltersScreen, SettingsScreen } from '@/features/safety/settings-screens';
 import { mockRouter } from '@/test/expo-router';
+import { birthDateForAge } from '@/test/fixtures';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase } from '@/test/supabase';
 
@@ -233,3 +234,50 @@ describe('Settings (P4) and Blocked accounts (P5)', () => {
   });
 });
 
+describe('chat filters (P6, P3-APP-13)', () => {
+  it('shows the row in Settings for accounts that can stream', async () => {
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(20) } });
+    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('link', { name: 'Chat filters for my streams' })).toBeOnTheScreen();
+  });
+
+  it('leaves the row out for 13–15-year-olds', async () => {
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(15) } });
+    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'account_details')).toBe(true));
+    expect(screen.getByRole('link', { name: 'Blocked accounts' })).toBeOnTheScreen();
+    expect(screen.queryByRole('link', { name: 'Chat filters for my streams' })).toBeNull();
+  });
+
+  it('starts from the defaults when there is no row, and saves a switch at once', async () => {
+    fakeSupabase.onTable('chat_filters', (q) => (q.action === 'select' ? { data: null } : { error: null }));
+    await renderWithApp(<ChatFiltersScreen />, { session: fakeSession(VIEWER) });
+
+    const list = await screen.findByTestId('Hide slurs and insults');
+    expect(list).toHaveProp('value', true);
+    const links = screen.getByTestId('Hide messages with links');
+    expect(links).toHaveProp('value', false);
+
+    fireEvent(links, 'valueChange', true);
+    await waitFor(() => expect(screen.getByTestId('Hide messages with links')).toHaveProp('value', true));
+    const save = fakeSupabase.calls.from.find((q) => q.table === 'chat_filters' && q.action === 'upsert');
+    expect(save?.values).toEqual({ user_id: VIEWER, use_builtin_list: true, block_links: true });
+    expect(screen.getByText(/Changes apply to the next message/)).toBeOnTheScreen();
+  });
+
+  it('shows the saved values and flips back when saving fails', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fakeSupabase.onTable('chat_filters', (q) =>
+      q.action === 'select' ? { data: { use_builtin_list: false, block_links: true } } : { error: { message: 'offline' } },
+    );
+    await renderWithApp(<ChatFiltersScreen />, { session: fakeSession(VIEWER) });
+
+    const list = await screen.findByTestId('Hide slurs and insults');
+    expect(list).toHaveProp('value', false);
+    fireEvent(list, 'valueChange', true);
+
+    expect(await screen.findByText("Couldn't save. Try again.")).toBeOnTheScreen();
+    expect(screen.getByTestId('Hide slurs and insults')).toHaveProp('value', false);
+    warn.mockRestore();
+  });
+});
