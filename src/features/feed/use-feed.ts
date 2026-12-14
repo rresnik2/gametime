@@ -4,6 +4,8 @@ import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
+import { onBlockChange } from '@/features/safety/api';
+
 import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
 import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
 
@@ -122,6 +124,16 @@ export function useFeed(mode: FeedMode, live = true) {
 
   // A follow saved anywhere else (a profile page) shows on this feed's cards too.
   useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+
+  // Blocking a streamer takes their streams out of the feed at once (`get_feed` leaves them out
+  // from the next load); the card on screen gives way to the next one (P3-APP-11).
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        if (blocked) setItems((current) => current.filter((i) => i.streamer_id !== userId));
+      }),
+    [],
+  );
 
   /** The player reached the end of the stream (an HLS end tag) before Realtime reported it. */
   const markEnded = useCallback((streamId: string) => {
