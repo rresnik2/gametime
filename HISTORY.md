@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `e8d38b3 HISTORY.md: redact email fragment (2026-12-13)`
-- **Last updated:** 2026-12-13, 12 Claude Code session(s) in this file
+- **Branch when this file was last updated:** `sudip/history`, latest commit `59e1086 HISTORY.md: Dec 13 session, through #202 report and block (2026-12-13)`
+- **Last updated:** 2026-12-14, 12 Claude Code session(s) in this file
 - **Most recently active session:** "Gametime weekly reflection" (last active 2026-12-14)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -35,7 +35,7 @@ The full step-by-step record follows, oldest session first.
 | 9 | Next issue | 2026-12-08 → 2026-12-11 | 24 |
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
-| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 14 |
+| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 
 ## Where each session ended
 
@@ -267,7 +267,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> CI is green on #202. Updating the log and HISTORY.md:
+> That "Fixed" bullet overstates what I found. The switch tests failed only when they ran after the test that mounted Settings twice. Correcting the wording:
 
 ---
 
@@ -56213,7 +56213,7 @@ for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; 
 ## Session: Gametime weekly reflection
 
 - Transcript id: `ba53eb0a-9302-4bea-9074-e85d0a7f4b07`
-- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 07:43
+- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 08:01
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 04:44)
@@ -62869,5 +62869,1535 @@ d3edd5a Artifact 5 log: #202 report and block
 python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i -E 's/session_id=[0-9a-f-]+[^ "]*/session_id=[redacted]/g; s/[redacted]/[redacted]/g; s/[project-ref]/[project-ref]/g; s/[ref-prefix]/[ref-prefix]/g; s/[redacted]|[redacted]|[redacted]|[redacted]/[redacted]/g; s/cli_Sudip@[redacted]_[0-9]+/[token-name]/g; s/[redacted]/[redacted]/g; s/[email-user]/[email-user]/gI' HISTORY.md && echo "left: $(grep -ciE '[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|[email-user]|@uw\.edu' HISTORY.md)" && sed -i '14s/#201 chat filters in `gametime-wt-54`, plus/#201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), plus/' HISTORY.md && git commit -qam "HISTORY.md: Dec 13 session, through #202 report and block" && git log --oneline -1
 ```
 - **description**: `Refresh, redact and commit HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 12 session(s), 2.76 MB; updated 'Gametime weekly reflection' from ba53eb0a-9302-4bea-9074-e85d0a7f4b07.jsonl
+left: 0
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+59e1086 HISTORY.md: Dec 13 session, through #202 report and block
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The log is merged to main (PR #7). Report and block for Reece's #49 is open as PR #202, stacked on #198, with CI green; it hasn't been tried by hand. The log and HISTORY.md updates are committed locally, not pushed.
+```
+- **ask**: `Start on #51, the chat filter settings screen?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Start #51"
+ },
+ {
+  "label": "Not now"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:44)
+
+**Merge:** the log branch is in `main` through [SudipKing/Sudip-Portfolio#7](https://github.com/SudipKing/Sudip-Portfolio/pull/7).
+
+**Next issue:** report and block (#49) is open as [rresnik2/gametime#202](https://github.com/rresnik2/gametime/pull/202), with every CI check green. It's built on top of the chat PR (#198), because the long-press on a chat message needs that code. Once #198 merges, the PR's base needs switching to `main`.
+
+What it adds, following the hi-fi mockups:
+- **Report:** you can report a stream (a new **More** button on the feed's side buttons), a person (⋯ on their profile) or a chat message (long-press, or a screen-reader action). The report has two steps: pick one of seven reasons, then optionally add details and tick "Also block". A failed send keeps your text so you can retry.
+- **Block:** blocking asks for confirmation first. Afterwards that streamer's cards leave the feed, their chat messages disappear right away, and an open profile updates.
+- **Settings:** a gear on your own profile opens Settings, with Blocked accounts, the Terms, the Community Guidelines and Log out. Blocked accounts lists who you've blocked, with Unblock and then Undo. Signed out, Settings shows only the Terms and Guidelines.
+- **Signed out:** anyone who tries to report or block is sent to sign up.
+
+All of it lives in one shared component, so the feed, chat and profiles behave the same. There are 16 new tests. Everything passes here except the two legal-document tests that always fail on Windows. A few tests failed once under load in a full run but passed when re-run one file at a time.
+
+**Not done yet:**
+- The PR says "Part of #49": the chat filters row in Settings comes with #51.
+- The "Blocked · Undo" message after blocking from the feed isn't built, since the app has no pop-up message component yet.
+- Copy on your own chat messages is missing, because there's no clipboard support yet.
+- Nobody has tried it in the app or against a real Supabase.
+
+**Logs:** the Artifact 5 log (`d3edd5a`) and HISTORY.md (`59e1086`, with your login details and email redacted) are committed but not pushed.
+
+### 🧑 Me (2026-12-14 07:45)
+
+Start #51
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll read #51, then build the chat filter settings screen on top of #202, with #201's table brought in.`
+- **items**:
+
+```
+[
+ {
+  "content": "Read #51 and set up the branch",
+  "status": "in_progress"
+ },
+ {
+  "content": "Build the chat filters screen and Settings row",
+  "status": "pending"
+ },
+ {
+  "content": "Write tests and run checks",
+  "status": "pending"
+ },
+ {
+  "content": "Push, open the PR, check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update GameTime log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && gh issue view 51 --repo rresnik2/gametime --json body --jq .body; git worktree add -q ../gametime-wt-51 -b feat/chat-filter-settings feat/report-and-block && cd ../gametime-wt-51 && git merge -q --no-edit feat/chat-filters 2>&1 | tail -3; git log --oneline -4 --graph; git diff --stat HEAD~1 | tail -2
+```
+- **description**: `Read #51 and create its branch from #202 with #201 merged in`
+
+<details><summary>Result</summary>
+
+```
+- **Size:** S · **Owner:** Reece · **Depends on:** P3-DATA-02 · **Blocked on:** — · **Tags:** safety
+
+- [ ] Streamers toggle the built-in word list and "block links", from settings and the live dashboard (their own blocked words are v2, decision 023)
+- [ ] Changes apply to the next message without restarting the stream
+
+---
+Ticket `P3-APP-13` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+Auto-merging PHASE_3_PLAN.md
+CONFLICT (content): Merge conflict in PHASE_3_PLAN.md
+Automatic merge failed; fix conflicts and then commit the result.
+* 7f07aec Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)
+* e4adb17 Chat: match #35's hi-fi (rail Chat button, #9B82FF violet)
+* 2fd62be Chat overlay and panel: history, Realtime, sending, blocked users hidden (P3-APP-05, #43)
+* 981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+ supabase/tests/chat_filters.test.sql               |  89 +++++
+ 24 files changed, 1528 insertions(+), 25 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:45)
+
+The merge only conflicts in PHASE_3_PLAN.md, where #201 and #202 each added a status entry in the same spot. Keeping both:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && grep -n "^<<<<<<<\|^=======\|^>>>>>>>" PHASE_3_PLAN.md; sed -n "$(grep -n '^<<<<<<<' PHASE_3_PLAN.md | head -1 | cut -d: -f1),+20p" PHASE_3_PLAN.md | cut -c1-120`
+- **description**: `Show the PHASE_3_PLAN.md conflict`
+
+<details><summary>Result</summary>
+
+```
+98:<<<<<<< HEAD
+104:=======
+110:>>>>>>> feat/chat-filters
+<<<<<<< HEAD
+- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026, stacked on #198 (chat):** report a
+  stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reaso
+  details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
+  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
+  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, and a run against a real Supabase
+=======
+- [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
+  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
+  `20261213000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+>>>>>>> feat/chat-filters
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
+  Dec 11, 2026):
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+  IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && sed -i '/^<<<<<<< HEAD$/d; /^=======$/d; /^>>>>>>> feat\/chat-filters$/d' PHASE_3_PLAN.md && ! grep -n "^<<<<<<<\|^>>>>>>>" -r . --include=*.md --include=*.ts --include=*.tsx --include=*.sql -l 2>/dev/null | grep -v node_modules && git add PHASE_3_PLAN.md && git commit -q --no-edit && git log --oneline -1 && git diff --stat feat/report-and-block | tail -1
+```
+- **description**: `Keep both plan entries and finish the merge`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+./AGENTS.md
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && git status --short | head; grep -n "^<<<<<<<\|^=======\|^>>>>>>>" AGENTS.md`
+- **description**: `Check for a conflict in AGENTS.md`
+
+<details><summary>Result</summary>
+
+```
+UU AGENTS.md
+UU PHASE_3_PLAN.md
+A  docs/decisions/034-built-in-chat-filter.md
+M  docs/decisions/README.md
+M  src/lib/database.types.ts
+A  supabase/migrations/20261213000100_chat_filters.sql
+A  supabase/tests/chat_filters.test.sql
+128:<<<<<<< HEAD
+130:=======
+132:>>>>>>> feat/chat-filters
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:45)
+
+Same kind of conflict in AGENTS.md, where both branches added a row after the same line. Keeping both rows:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && sed -i '/^<<<<<<< HEAD\r\?$/d; /^=======\r\?$/d; /^>>>>>>> feat\/chat-filters\r\?$/d' AGENTS.md && sed -n 126,131p AGENTS.md | cut -c1-80 && git add AGENTS.md PHASE_3_PLAN.md && git commit -q --no-edit && git log --oneline -1 && git diff --stat feat/report-and-block | tail -1
+```
+- **description**: `Keep both AGENTS.md rows and finish the merge`
+
+<details><summary>Result</summary>
+
+```
+| Chat | `src/features/chat/` (P3-APP-05, #43): `use-chat.ts` (the on-screen car
+| Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weigh
+| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvi
+| Chat filters | P3-DATA-02 (#54, migration `20261213000100`, [decision 034](doc
+| Device favorites and onboarding flag | `src/features/favorites/store.ts` (Asyn
+| Terms and Community Guidelines | `src/features/legal/documents.ts` is the only
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+ca3ea3c Merge branch 'feat/chat-filters' into feat/chat-filter-settings
+ 7 files changed, 323 insertions(+)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:45)
+
+The branch now has #202 and #201 together. Now the screen. Settings should show the chat filters row only to accounts that can stream, so I'm checking how Go Live decides that:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && cat src/features/go-live/eligibility.ts | head -50; grep -rn "eligib\|useGoLiveEligibility\|canStream" src --include=*.tsx | grep -v __tests__ | head -8`
+- **description**: `Read how Go Live decides who can stream`
+
+<details><summary>Result</summary>
+
+```
+import { ageOn, STREAMING_AGE } from '@/features/auth/validation';
+
+/**
+ * Who may open Go Live (P2-APP-02, decision 005). The database's `can_stream()` enforces the
+ * same rule when a stream is created; this only decides which screen to show.
+ */
+export type StreamEligibility = 'signed-out' | 'needs-birth-date' | 'too-young' | 'eligible';
+
+export function streamEligibility(signedIn: boolean, birthDate: string | null, today: Date): StreamEligibility {
+  if (!signedIn) return 'signed-out';
+  if (!birthDate) return 'needs-birth-date';
+  return ageOn(birthDate, today) < STREAMING_AGE ? 'too-young' : 'eligible';
+}
+src/features/go-live/go-live-gate.tsx:15:import { streamEligibility } from './eligibility';
+src/features/go-live/go-live-gate.tsx:77:    case 'eligible':
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && sed -n 1,76p src/features/go-live/go-live-gate.tsx | grep -n "birth\|account_details\|useEffect\|fetch" | head -15`
+- **description**: `See how the Go Live gate loads the birth date`
+
+<details><summary>Result</summary>
+
+```
+2:import { useEffect, useState, type ReactNode } from 'react';
+7:import { BirthDateInput } from '@/components/ui/birth-date-input';
+14:import { saveOwnBirthDate, useOwnBirthDate } from './birth-date';
+19: * Signed-out visitors get a sign-up prompt, accounts with no birth date are asked for one,
+20: * and 13–15-year-olds see "Streaming is for 16+". The birth date itself is never shown.
+47:  const birthDate = state.status === 'ready' ? state.birthDate : null;
+48:  switch (streamEligibility(!!userId, birthDate, new Date())) {
+62:    case 'needs-birth-date':
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && grep -n "export function useOwnBirthDate" -A30 src/features/go-live/birth-date.ts | head -40; sed -n 38,50p src/features/go-live/go-live-gate.tsx`
+- **description**: `Read the useOwnBirthDate hook`
+
+<details><summary>Result</summary>
+
+```
+14:export function useOwnBirthDate(userId: string | undefined) {
+15-  const [state, setState] = useState<BirthDateState>({ status: 'loading' });
+16-
+17-  const load = useCallback(async () => {
+18-    if (!userId) return;
+19-    setState({ status: 'loading' });
+20-    const { data, error } = await getSupabase()
+21-      .from('account_details')
+22-      .select('birth_date')
+23-      .eq('user_id', userId)
+24-      .maybeSingle();
+25-    setState(error ? { status: 'error' } : { status: 'ready', birthDate: data?.birth_date ?? null });
+26-  }, [userId]);
+27-
+28-  useEffect(() => {
+29-    // Loading is the point of this effect; the state updates arrive after the fetch.
+30-    // eslint-disable-next-line react-hooks/set-state-in-effect
+31-    load();
+32-  }, [load]);
+33-
+34-  return { state, reload: load };
+35-}
+36-
+37-export type SaveBirthDateResult = 'saved' | 'too-young' | 'failed';
+38-
+39-/** Adds a birth date to an account that has none. It can't be changed afterwards. */
+40-export async function saveOwnBirthDate(userId: string, birthDate: string): Promise<SaveBirthDateResult> {
+41-  const { error } = await getSupabase().from('account_details').insert({ user_id: userId, birth_date: birthDate });
+42-  if (!error) return 'saved';
+43-  // The minimum-age trigger raises check_violation for under-13s.
+44-  return error.code === '23514' ? 'too-young' : 'failed';
+        <AppText variant="title" accessibilityRole="header">
+          Couldn&apos;t load Go Live
+        </AppText>
+        <AppText color="textSecondary">Check your connection and try again.</AppText>
+        <Button label="Try again" onPress={reload} />
+      </Shell>
+    );
+  }
+
+  const birthDate = state.status === 'ready' ? state.birthDate : null;
+  switch (streamEligibility(!!userId, birthDate, new Date())) {
+    case 'signed-out':
+      return (
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:46)
+
+I'll reuse the Go Live gate's birth-date check, so the Settings row only shows for accounts 16 and over. Writing the data functions and the screen:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-51\src\features\safety\chat-filters.ts`
+- **content**:
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * A streamer's chat filters (P3-DATA-02, decision 034). The database applies them to every
+ * message on insert, so a change counts from the next message, even mid-stream.
+ */
+export type ChatFilters = { useBuiltinList: boolean; blockLinks: boolean };
+
+/** What a streamer with no `chat_filters` row gets (the migration's defaults, hi-fi P6). */
+export const DEFAULT_CHAT_FILTERS: ChatFilters = { useBuiltinList: true, blockLinks: false };
+
+export async function fetchChatFilters(userId: string): Promise<ChatFilters> {
+  const { data, error } = await getSupabase()
+    .from('chat_filters')
+    .select('use_builtin_list, block_links')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return DEFAULT_CHAT_FILTERS;
+  const row = data as { use_builtin_list: boolean; block_links: boolean };
+  return { useBuiltinList: row.use_builtin_list, blockLinks: row.block_links };
+}
+
+/** Saves both switches (an upsert: the first save creates the row). */
+export async function saveChatFilters(userId: string, filters: ChatFilters): Promise<void> {
+  const { error } = await getSupabase()
+    .from('chat_filters')
+    .upsert(
+      { user_id: userId, use_builtin_list: filters.useBuiltinList, block_links: filters.blockLinks },
+      { onConflict: 'user_id' },
+    );
+  if (error) throw new Error(error.message);
+}
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && grep -n "upsert" src/test/supabase.ts | head -3; grep -n "^function Row\|^export function SettingsScreen" -A3 src/features/safety/settings-screens.tsx | head -12`
+- **description**: `Check the fake upsert and the Settings Row component`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-51\src\features\safety\chat-filters.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+17:export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+23:  /** The rows passed to insert, upsert or update. */
+87:  builder.upsert = (values: unknown) => setAction('upsert', values);
+51:function Row({ label, href }: { label: string; href: Href }) {
+52-  return (
+53-    <Pressable
+54-      accessibilityRole="link"
+--
+68:export function SettingsScreen() {
+69-  const { session, signOut } = useAuth();
+70-  const [signingOut, setSigningOut] = useState(false);
+71-
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:46)
+
+Now the screen itself, plus the Settings row:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io
+p='src/features/safety/settings-screens.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+def rep(old,new):
+    global s
+    old=old.replace('\n',nl); new=new.replace('\n',nl)
+    assert s.count(old)==1,old[:60]; s=s.replace(old,new)
+rep("import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';",
+    "import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';")
+rep("import { useAuth } from '@/features/auth/session';\n",
+    "import { useAuth } from '@/features/auth/session';\nimport { useOwnBirthDate } from '@/features/go-live/birth-date';\nimport { streamEligibility } from '@/features/go-live/eligibility';\n")
+rep("import { blockUser, fetchBlockedAccounts, unblockUser, type BlockedAccount } from './api';\n",
+    "import { blockUser, fetchBlockedAccounts, unblockUser, type BlockedAccount } from './api';\nimport { DEFAULT_CHAT_FILTERS, fetchChatFilters, saveChatFilters, type ChatFilters } from './chat-filters';\n")
+rep("/**\n * Settings (hi-fi P4, P3-APP-11), a stack screen over Profile. Signed out: only About. The chat\n * filter row comes with its screen (P3-APP-13, #51), the contact row with P3-APP-17 (#185).\n */\nexport function SettingsScreen() {\n  const { session, signOut } = useAuth();\n  const [signingOut, setSigningOut] = useState(false);\n",
+    "/**\n * Settings (hi-fi P4, P3-APP-11), a stack screen over Profile. Signed out: only About. Chat filters\n * (P3-APP-13) only for accounts that can stream (16+, decision 005). The contact row comes with\n * P3-APP-17 (#185).\n */\nexport function SettingsScreen() {\n  const { session, signOut } = useAuth();\n  const [signingOut, setSigningOut] = useState(false);\n  const { state: birth } = useOwnBirthDate(session?.user.id);\n  const canStream =\n    birth.status === 'ready' && streamEligibility(!!session, birth.birthDate, new Date()) === 'eligible';\n")
+rep("          <Row label=\"Blocked accounts\" href=\"/settings/blocked\" />\n",
+    "          <Row label=\"Blocked accounts\" href=\"/settings/blocked\" />\n          {canStream ? <Row label=\"Chat filters for my streams\" href=\"/settings/chat-filters\" /> : null}\n")
+screen='''
+type FiltersState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; filters: ChatFilters };
+
+function SwitchRow({
+  label,
+  detail,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  detail?: string;
+  value: boolean;
+  disabled: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  return (
+    <View style={styles.row}>
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{label}</AppText>
+        {detail ? (
+          <AppText variant="caption" color="textSecondary">
+            {detail}
+          </AppText>
+        ) : null}
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        accessibilityLabel={label}
+        trackColor={{ false: colors.border, true: colors.primary }}
+        thumbColor={colors.text}
+      />
+    </View>
+  );
+}
+
+/**
+ * Chat filters (hi-fi P6, P3-APP-13): the streamer's two switches from decision 023. Each switch
+ * saves at once and flips back with "Couldn't save. Try again." if the save fails. The database
+ * applies them to the next message, even while live (P3-DATA-02).
+ */
+export function ChatFiltersScreen() {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [state, setState] = useState<FiltersState>({ status: 'loading' });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    if (!viewerId) return;
+    setState({ status: 'loading' });
+    try {
+      setState({ status: 'ready', filters: await fetchChatFilters(viewerId) });
+    } catch (e) {
+      console.warn('Loading chat filters failed', e);
+      setState({ status: 'error' });
+    }
+  }, [viewerId]);
+
+  useEffect(() => {
+    // Loading is the point of this effect; state updates arrive after the request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load();
+  }, [load]);
+
+  const change = async (next: ChatFilters) => {
+    if (!viewerId || state.status !== 'ready') return;
+    const before = state.filters;
+    setState({ status: 'ready', filters: next });
+    setSaving(true);
+    setError(null);
+    try {
+      await saveChatFilters(viewerId, next);
+    } catch (e) {
+      console.warn('Saving chat filters failed', e);
+      setState({ status: 'ready', filters: before });
+      setError("Couldn't save. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  let content: ReactNode;
+  if (!viewerId) {
+    content = <AppText color="textSecondary">Log in to change the chat filters for your streams.</AppText>;
+  } else if (state.status === 'loading') {
+    content = <ActivityIndicator color={colors.primary} accessibilityLabel="Loading chat filters" />;
+  } else if (state.status === 'error') {
+    content = (
+      <View style={styles.section}>
+        <AppText color="textSecondary">Couldn&apos;t load your chat filters.</AppText>
+        <Button label="Try again" variant="secondary" onPress={load} />
+      </View>
+    );
+  } else {
+    const f = state.filters;
+    content = (
+      <>
+        <View style={styles.group}>
+          <SwitchRow
+            label="Hide slurs and insults"
+            detail="Our built-in word list"
+            value={f.useBuiltinList}
+            disabled={saving}
+            onChange={(v) => change({ ...f, useBuiltinList: v })}
+          />
+          <SwitchRow
+            label="Hide messages with links"
+            value={f.blockLinks}
+            disabled={saving}
+            onChange={(v) => change({ ...f, blockLinks: v })}
+          />
+        </View>
+        {error ? (
+          <AppText style={styles.danger} accessibilityLiveRegion="polite">
+            {e
+… [1,316 more characters cut]
+```
+- **description**: `Add the chat filters screen, its Settings row and its route`
+
+<details><summary>Result</summary>
+
+```
+59:            <Stack.Screen name="settings/index" />
+60:            <Stack.Screen name="settings/blocked" />
+61:            <Stack.Screen name="settings/chat-filters" />
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:46)
+
+I left in a pointless re-export of the defaults. Removing it:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io
+p='src/features/safety/settings-screens.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+for old,new in [(nl+"/** The defaults, for screens that show the filters before they load (none yet). */"+nl+"export { DEFAULT_CHAT_FILTERS };"+nl, nl),
+                ("import { DEFAULT_CHAT_FILTERS, fetchChatFilters,","import { fetchChatFilters,")]:
+    assert s.count(old)==1, old[:40]; s=s.replace(old,new)
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+ls node_modules >/dev/null 2>&1 && echo has-deps || echo no-deps
+```
+- **description**: `Remove the unused re-export`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+AssertionError: 
+/** The defaults, for screens that sho
+no-deps
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && grep -n "DEFAULT_CHAT_FILTERS\|The defaults, for screens" src/features/safety/settings-screens.tsx; python -c "b=open('src/features/safety/settings-screens.tsx','rb').read();print(b.count(b'\r\n'),b.count(b'\n'))"
+```
+- **description**: `Find the re-export lines and check line endings`
+
+<details><summary>Result</summary>
+
+```
+16:import { DEFAULT_CHAT_FILTERS, fetchChatFilters, saveChatFilters, type ChatFilters } from './chat-filters';
+370:/** The defaults, for screens that show the filters before they load (none yet). */
+371:export { DEFAULT_CHAT_FILTERS };
+386 386
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && sed -i '370,371d' src/features/safety/settings-screens.tsx && sed -i '16s/import { DEFAULT_CHAT_FILTERS, fetchChatFilters,/import { fetchChatFilters,/' src/features/safety/settings-screens.tsx && sed -n 366,372p src/features/safety/settings-screens.tsx && grep -c DEFAULT_CHAT_FILTERS src/features/safety/settings-screens.tsx
+```
+- **description**: `Delete the re-export and its import`
+
+<details><summary>Result</summary>
+
+```
+</Screen>
+  );
+}
+
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+0
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && sed -i '369{/^\r\?$/d}' src/features/safety/settings-screens.tsx && sed -n 366,370p src/features/safety/settings-screens.tsx | cat -A | cut -c1-40`
+- **description**: `Remove the extra blank line`
+
+<details><summary>Result</summary>
+
+```
+</Screen>$
+  );$
+}$
+$
+const styles = StyleSheet.create({$
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:47)
+
+The screen is written. To skip another three-minute install, I'll point this worktree at #49's `node_modules` with a junction; `package.json` is the same in both.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Set-Location C:\Users\sncha\gametime-wt-51; git diff --quiet feat/report-and-block -- package.json package-lock.json; "pkg-same=$LASTEXITCODE"; New-Item -ItemType Junction -Path node_modules -Target C:\Users\sncha\gametime-wt-49\node_modules | Out-Null; Test-Path node_modules\.bin\tsc.cmd
+```
+- **description**: `Link #49's node_modules into this worktree`
+
+<details><summary>Result</summary>
+
+```
+pkg-same=0
+True
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:47)
+
+Now the tests for the screen and the Settings row:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && grep -n "birthDateForAge" -A8 src/test/fixtures.ts | head -10; python - <<'EOF'
+import io
+p='src/features/safety/__tests__/safety.test.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+s=s.replace("import { BlockedAccountsScreen, SettingsScreen } from '@/features/safety/settings-screens';",
+            "import { BlockedAccountsScreen, ChatFiltersScreen, SettingsScreen } from '@/features/safety/settings-screens';",1)
+s=s.replace("import { mockRouter } from '@/test/expo-router';","import { mockRouter } from '@/test/expo-router';"+nl+"import { birthDateForAge } from '@/test/fixtures';",1)
+tests='''
+describe('chat filters (P6, P3-APP-13)', () => {
+  it('shows the row in Settings only for accounts that can stream', async () => {
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(15) } });
+    const view = await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'account_details')).toBe(true));
+    expect(screen.queryByRole('link', { name: 'Chat filters for my streams' })).toBeNull();
+    view.unmount();
+
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(20) } });
+    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('link', { name: 'Chat filters for my streams' })).toBeOnTheScreen();
+  });
+
+  it('starts from the defaults when there is no row, and saves a switch at once', async () => {
+    fakeSupabase.onTable('chat_filters', (q) => (q.action === 'select' ? { data: null } : { error: null }));
+    const user = userEvent.setup();
+    await renderWithApp(<ChatFiltersScreen />, { session: fakeSession(VIEWER) });
+
+    const list = await screen.findByRole('switch', { name: 'Hide slurs and insults' });
+    expect(list).toHaveProp('value', true);
+    const links = screen.getByRole('switch', { name: 'Hide messages with links' });
+    expect(links).toHaveProp('value', false);
+
+    fireEvent(links, 'valueChange', true);
+    await waitFor(() => expect(screen.getByRole('switch', { name: 'Hide messages with links' })).toHaveProp('value', true));
+    const save = fakeSupabase.calls.from.find((q) => q.table === 'chat_filters' && q.action === 'upsert');
+    expect(save?.values).toEqual({ user_id: VIEWER, use_builtin_list: true, block_links: true });
+    expect(screen.getByText(/Changes apply to the next message/)).toBeOnTheScreen();
+    void user;
+  });
+
+  it('shows the saved values and flips back when saving fails', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fakeSupabase.onTable('chat_filters', (q) =>
+      q.action === 'select' ? { data: { use_builtin_list: false, block_links: true } } : { error: { message: 'offline' } },
+    );
+    await renderWithApp(<ChatFiltersScreen />, { session: fakeSession(VIEWER) });
+
+    const list = await screen.findByRole('switch', { name: 'Hide slurs and insults' });
+    expect(list).toHaveProp('value', false);
+    fireEvent(list, 'valueChange', true);
+
+    expect(await screen.findByText("Couldn't save. Try again.")).toBeOnTheScreen();
+    expect(screen.getByRole('switch', { name: 'Hide slurs and insults' })).toHaveProp('value', false);
+    warn.mockRestore();
+  });
+});
+'''
+s=s.rstrip()+nl+tests.replace('\n',nl)
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+sed -i 's/^    const user = userEvent.setup();\n    await renderWithApp(<ChatFiltersScreen/X/' src/features/safety/__tests__/safety.test.tsx
+```
+- **description**: `Add chat filter screen tests`
+
+<details><summary>Result</summary>
+
+```
+46:export function birthDateForAge(years: number): string {
+47-  const d = new Date();
+48-  d.setUTCDate(1);
+49-  d.setUTCMonth(d.getUTCMonth() - 1);
+50-  d.setUTCFullYear(d.getUTCFullYear() - years);
+51-  return d.toISOString().slice(0, 10);
+52-}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:47)
+
+Cleaning up an unused variable I left in one test, then running the checks:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io,re
+p='src/features/safety/__tests__/safety.test.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+a="    fakeSupabase.onTable('chat_filters', (q) => (q.action === 'select' ? { data: null } : { error: null }));"+nl+"    const user = userEvent.setup();"+nl
+assert s.count(a)==1; s=s.replace(a,a.replace("    const user = userEvent.setup();"+nl,""))
+b="    void user;"+nl; assert s.count(b)==1; s=s.replace(b,"")
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+npm run -s typecheck 2>&1 | tail -5 && echo typecheck-ok; npm run -s lint 2>&1 | tail -5; npx jest src/features/safety > /tmp/s51.txt 2>&1; grep -E "^Tests:|✕" /tmp/s51.txt; grep -A25 "●.*›" /tmp/s51.txt | head -50
+```
+- **description**: `Typecheck, lint and run the safety tests`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+typecheck-ok
+Tests:       2 failed, 15 passed, 17 total
+  ● chat filters (P6, P3-APP-13) › starts from the defaults when there is no row, and saves a switch at once
+
+    Unable to find an element with role: switch, name: Hide slurs and insults
+
+    [0m [90m 252 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 253 |[39m
+    [31m[1m>[22m[39m[90m 254 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByRole([32m'switch'[39m[33m,[39m { name[33m:[39m [32m'Hide slurs and insults'[39m })[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 255 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 256 |[39m     [36mconst[39m links [33m=[39m screen[33m.[39mgetByRole([32m'switch'[39m[33m,[39m { name[33m:[39m [32m'Hide messages with links'[39m })[33m;[39m
+     [90m 257 |[39m     expect(links)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m[0m
+
+      at Object.findByRole (src/features/safety/__tests__/safety.test.tsx:254:31)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● chat filters (P6, P3-APP-13) › shows the saved values and flips back when saving fails
+
+    Unable to find an element with role: switch, name: Hide slurs and insults
+
+    [0m [90m 271 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 272 |[39m
+    [31m[1m>[22m[39m[90m 273 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByRole([32m'switch'[39m[33m,[39m { name[33m:[39m [32m'Hide slurs and insults'[39m })[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 274 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m
+     [90m 275 |[39m     fireEvent(list[33m,[39m [32m'valueChange'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 276 |[39m[0m
+
+      at Object.findByRole (src/features/safety/__tests__/safety.test.tsx:273:31)
+      a
+… [419 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:49)
+
+The test renderer doesn't give React Native's `Switch` a "switch" role by default. Setting the role explicitly, which also helps screen readers:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io
+p='src/features/safety/settings-screens.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+old="        accessibilityLabel={label}\n        trackColor="
+assert s.count(old)==1
+s=s.replace(old,"        accessibilityLabel={label}\n        accessibilityRole=\"switch\"\n        accessibilityState={{ checked: value, disabled }}\n        trackColor=")
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+npx jest src/features/safety > /tmp/s51.txt 2>&1; grep -E "^Tests:" /tmp/s51.txt; grep -A12 "●.*›" /tmp/s51.txt | head -30
+```
+- **description**: `Give the switches an explicit role and rerun the tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       2 failed, 15 passed, 17 total
+  ● chat filters (P6, P3-APP-13) › starts from the defaults when there is no row, and saves a switch at once
+
+    Unable to find an element with role: switch, name: Hide slurs and insults
+
+    [0m [90m 252 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 253 |[39m
+    [31m[1m>[22m[39m[90m 254 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByRole([32m'switch'[39m[33m,[39m { name[33m:[39m [32m'Hide slurs and insults'[39m })[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 255 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 256 |[39m     [36mconst[39m links [33m=[39m screen[33m.[39mgetByRole([32m'switch'[39m[33m,[39m { name[33m:[39m [32m'Hide messages with links'[39m })[33m;[39m
+     [90m 257 |[39m     expect(links)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m[0m
+
+      at Object.findByRole (src/features/safety/__tests__/safety.test.tsx:254:31)
+--
+  ● chat filters (P6, P3-APP-13) › shows the saved values and flips back when saving fails
+
+    Unable to find an element with role: switch, name: Hide slurs and insults
+
+    [0m [90m 271 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 272 |[39m
+    [31m[1m>[22m[39m[90m 273 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByRole([32m'switch'[39m[33m,[39m { name[33m:[39m [32m'Hide slurs and insults'[39m })[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 274 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m
+     [90m 275 |[39m     fireEvent(list[33m,[39m [32m'valueChange'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 276 |[39m[0m
+
+      at Object.findByRole (src/features/safety/__tests__/safety.test.tsx:273:31)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:50)
+
+The switches never appear, so the screen may be stuck loading or showing an error. Checking what it rendered:
+
+**Tool call — `Bash`**
+
+- **command**: `grep -n -i "couldn.t load your chat\|Loading chat filters\|Log in to change\|console.warn\|No fake answer" /tmp/s51.txt | head -10`
+- **description**: `Look for the screen's state in the test output`
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && cat > /tmp/dbg.test.tsx <<'EOF'
+EOF
+mkdir -p src/features/safety/__tests__/tmp && cat > src/features/safety/__tests__/tmp/dbg.test.tsx <<'EOF'
+import { screen, waitFor } from '@testing-library/react-native';
+import { ChatFiltersScreen } from '@/features/safety/settings-screens';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+it('dbg', async () => {
+  fakeSupabase.onTable('chat_filters', { data: null });
+  await renderWithApp(<ChatFiltersScreen />, { session: fakeSession('v') });
+  await waitFor(() => expect(fakeSupabase.calls.from.length).toBeGreaterThan(0));
+  await new Promise((r) => setTimeout(r, 50));
+  screen.debug({ message: 'TREE' });
+});
+EOF
+npx jest src/features/safety/__tests__/tmp 2>&1 | grep -v "^\s*$" | grep -iE "switch|Hide|loading|TREE|accessib" | head -20; rm -rf src/features/safety/__tests__/tmp
+```
+- **description**: `Render the screen once and print its tree`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+● TREE
+              [33maccessibilityLabel[39m=[32m"Back"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33maccessibilityRole[39m=[32m"header"[39m
+                        [0mHide slurs and insults[0m
+                    [36m<RCTSwitch[39m
+                      [33maccessibilityLabel[39m=[32m"Hide slurs and insults"[39m
+                      [33maccessibilityRole[39m=[32m"switch"[39m
+                      [33maccessibilityState[39m=[32m{
+                        [0mHide messages with links[0m
+                    [36m<RCTSwitch[39m
+                      [33maccessibilityLabel[39m=[32m"Hide messages with links"[39m
+                      [33maccessibilityRole[39m=[32m"switch"[39m
+                      [33maccessibilityState[39m=[32m{
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:50)
+
+The switches do render. The test library just doesn't count React Native's switch as an accessible element for role queries. I'll find them by label instead:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && sed -i -E "s/screen\.findByRole\('switch', \{ name: ('[^']+') \}\)/screen.findByLabelText(\1)/g; s/screen\.getByRole\('switch', \{ name: ('[^']+') \}\)/screen.getByLabelText(\1)/g" src/features/safety/__tests__/safety.test.tsx && grep -c "Role('switch'" src/features/safety/__tests__/safety.test.tsx; npx jest src/features/safety > /tmp/s51.txt 2>&1; grep -E "^Tests:" /tmp/s51.txt; grep -A15 "●.*›" /tmp/s51.txt | head -30
+```
+- **description**: `Query the switches by label and rerun the tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+0
+Tests:       2 failed, 15 passed, 17 total
+  ● chat filters (P6, P3-APP-13) › starts from the defaults when there is no row, and saves a switch at once
+
+    Unable to find an element with accessibility label: Hide slurs and insults
+
+    [0m [90m 252 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 253 |[39m
+    [31m[1m>[22m[39m[90m 254 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByLabelText([32m'Hide slurs and insults'[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 255 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 256 |[39m     [36mconst[39m links [33m=[39m screen[33m.[39mgetByLabelText([32m'Hide messages with links'[39m)[33m;[39m
+     [90m 257 |[39m     expect(links)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m[0m
+
+      at Object.findByLabelText (src/features/safety/__tests__/safety.test.tsx:254:31)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● chat filters (P6, P3-APP-13) › shows the saved values and flips back when saving fails
+
+    Unable to find an element with accessibility label: Hide slurs and insults
+
+    [0m [90m 271 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 272 |[39m
+    [31m[1m>[22m[39m[90m 273 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByLabelText([32m'Hide slurs and insults'[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 274 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m
+     [90m 275 |[39m     fireEvent(list[33m,[39m [32m'valueChange'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 276 |[39m[0m
+
+      at Object.findByLabelText (src/features/safety/__tests__/safety.test.tsx:273:31)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+Shell cwd was reset to C:\Users\
+… [21 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:51)
+
+It renders when run alone, so I'm running just these tests to see whether the problem is timing:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && npx jest src/features/safety -t "chat filters" > /tmp/s51b.txt 2>&1; grep -E "^Tests:|✓|✕" /tmp/s51b.txt`
+- **description**: `Run only the chat filter tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       2 failed, 14 skipped, 1 passed, 17 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:51)
+
+That wasn't timing: label queries also skip React Native's host switch. I'll give each switch a `testID` and query by that:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io
+p='src/features/safety/settings-screens.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+old="        accessibilityRole=\"switch\"\n"
+assert s.count(old)==1
+s=s.replace(old, old+"        testID={label}\n")
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+sed -i -E "s/screen\.findByLabelText\(('Hide [^']+')\)/screen.findByTestId(\1)/g; s/screen\.getByLabelText\(('Hide [^']+')\)/screen.getByTestId(\1)/g" src/features/safety/__tests__/safety.test.tsx && npx jest src/features/safety > /tmp/s51.txt 2>&1; grep -E "^Tests:" /tmp/s51.txt; grep -A15 "●.*›" /tmp/s51.txt | head -30
+```
+- **description**: `Add testIDs to the switches and rerun the tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       2 failed, 15 passed, 17 total
+  ● chat filters (P6, P3-APP-13) › starts from the defaults when there is no row, and saves a switch at once
+
+    Unable to find an element with testID: Hide slurs and insults
+
+    [0m [90m 252 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 253 |[39m
+    [31m[1m>[22m[39m[90m 254 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByTestId([32m'Hide slurs and insults'[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 255 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 256 |[39m     [36mconst[39m links [33m=[39m screen[33m.[39mgetByTestId([32m'Hide messages with links'[39m)[33m;[39m
+     [90m 257 |[39m     expect(links)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m[0m
+
+      at Object.findByTestId (src/features/safety/__tests__/safety.test.tsx:254:31)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● chat filters (P6, P3-APP-13) › shows the saved values and flips back when saving fails
+
+    Unable to find an element with testID: Hide slurs and insults
+
+    [0m [90m 271 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mChatFiltersScreen[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+     [90m 272 |[39m
+    [31m[1m>[22m[39m[90m 273 |[39m     [36mconst[39m list [33m=[39m [36mawait[39m screen[33m.[39mfindByTestId([32m'Hide slurs and insults'[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 274 |[39m     expect(list)[33m.[39mtoHaveProp([32m'value'[39m[33m,[39m [36mfalse[39m)[33m;[39m
+     [90m 275 |[39m     fireEvent(list[33m,[39m [32m'valueChange'[39m[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 276 |[39m[0m
+
+      at Object.findByTestId (src/features/safety/__tests__/safety.test.tsx:273:31)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:52)
+
+The query isn't the problem; the screen isn't reaching its loaded state in these tests. Reproducing the failing test exactly, with its tree printed:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && mkdir -p src/features/safety/__tests__/tmp && cat > src/features/safety/__tests__/tmp/dbg.test.tsx <<'EOF'
+import { screen } from '@testing-library/react-native';
+import { ChatFiltersScreen } from '@/features/safety/settings-screens';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+it('dbg', async () => {
+  fakeSupabase.onTable('chat_filters', (q) => (q.action === 'select' ? { data: null } : { error: null }));
+  await renderWithApp(<ChatFiltersScreen />, { session: fakeSession('viewer-1') });
+  try { await screen.findByTestId('Hide slurs and insults'); console.log('FOUND'); }
+  catch { console.log('NOTFOUND', JSON.stringify(fakeSupabase.calls.from), JSON.stringify(fakeSupabase.unanswered)); screen.debug({message:'TREE'}); }
+});
+EOF
+npx jest src/features/safety/__tests__/tmp 2>&1 | grep -E "FOUND|NOTFOUND|testID|Loading|Log in|Couldn" | head; rm -rf src/features/safety/__tests__/tmp
+```
+- **description**: `Reproduce the failing test and print its state`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+FOUND
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:53)
+
+It passes on its own, so an earlier test in the file must be interfering. Narrowing it down:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && npx jest src/features/safety -t "starts from the defaults" 2>&1 | grep -E "^Tests:"; grep -n "describe('chat filters" -A14 src/features/safety/__tests__/safety.test.tsx | head -16
+```
+- **description**: `Run the defaults test alone and reread the test above it`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       16 skipped, 1 passed, 17 total
+237:describe('chat filters (P6, P3-APP-13)', () => {
+238-  it('shows the row in Settings only for accounts that can stream', async () => {
+239-    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(15) } });
+240-    const view = await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+241-    await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'account_details')).toBe(true));
+242-    expect(screen.queryByRole('link', { name: 'Chat filters for my streams' })).toBeNull();
+243-    view.unmount();
+244-
+245-    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(20) } });
+246-    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+247-    expect(await screen.findByRole('link', { name: 'Chat filters for my streams' })).toBeOnTheScreen();
+248-  });
+249-
+250-  it('starts from the defaults when there is no row, and saves a switch at once', async () => {
+251-    fakeSupabase.onTable('chat_filters', (q) => (q.action === 'select' ? { data: null } : { error: null }));
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:53)
+
+It only fails after the Settings-row test, which mounts the screen twice in one test. Splitting that into two separate tests:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io
+p='src/features/safety/__tests__/safety.test.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+old="""  it('shows the row in Settings only for accounts that can stream', async () => {
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(15) } });
+    const view = await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'account_details')).toBe(true));
+    expect(screen.queryByRole('link', { name: 'Chat filters for my streams' })).toBeNull();
+    view.unmount();
+
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(20) } });
+    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('link', { name: 'Chat filters for my streams' })).toBeOnTheScreen();
+  });
+""".replace('\n',nl)
+new="""  it('shows the row in Settings for accounts that can stream', async () => {
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(20) } });
+    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('link', { name: 'Chat filters for my streams' })).toBeOnTheScreen();
+  });
+
+  it('leaves the row out for 13–15-year-olds', async () => {
+    fakeSupabase.onTable('account_details', { data: { birth_date: birthDateForAge(15) } });
+    await renderWithApp(<SettingsScreen />, { session: fakeSession(VIEWER) });
+    await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'account_details')).toBe(true));
+    expect(screen.getByRole('link', { name: 'Blocked accounts' })).toBeOnTheScreen();
+    expect(screen.queryByRole('link', { name: 'Chat filters for my streams' })).toBeNull();
+  });
+""".replace('\n',nl)
+assert s.count(old)==1; s=s.replace(old,new)
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+npx jest src/features/safety > /tmp/s51.txt 2>&1; grep -E "^Tests:" /tmp/s51.txt; grep -E "●.*›" /tmp/s51.txt
+```
+- **description**: `Split the Settings-row test in two and rerun`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       18 passed, 18 total
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:54)
+
+All 18 safety tests pass now. Running the full checks:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && npm run -s typecheck 2>&1 | tail -3 && echo typecheck-ok; npm run -s lint 2>&1 | tail -3; echo lint-exit=$?; npx jest --runInBand > /tmp/all51.txt 2>&1; grep -E "^Tests:|^Test Suites:" /tmp/all51.txt; grep -E "●.*›" /tmp/all51.txt | sort -u
+```
+- **description**: `Typecheck, lint and run all Jest tests serially`
+- **timeout**: `600000`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 3
+]
+```
+- **start**: `4`
+
+<details><summary>Result</summary>
+
+```
+typecheck-ok
+lint-exit=0
+Test Suites: 1 failed, 24 passed, 25 total
+Tests:       2 failed, 185 passed, 187 total
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: steps 1, 4 of 5 are in progress; keep one and send {"done": [n]} for any you finished. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python - <<'EOF'
+import io
+def edit(p, old, new):
+    s=io.open(p,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in s else '\n'
+    old=old.replace('\n',nl); new=new.replace('\n',nl)
+    assert s.count(old)==1,(p,old[:50]); io.open(p,'w',encoding='utf-8',newline='').write(s.replace(old,new))
+edit('AGENTS.md', "Tests in `supabase/tests/chat_filters.test.sql` |",
+ "Tests in `supabase/tests/chat_filters.test.sql`. The streamer's screen (P3-APP-13, #51) is `/settings/chat-filters` (`ChatFiltersScreen`, data in `src/features/safety/chat-filters.ts`), linked from Settings for 16+ accounts; each switch upserts at once |")
+edit('PHASE_3_PLAN.md', "- [ ] **P3-APP-11 report and block (#49)",
+ "- [ ] **P3-APP-13 chat filter settings (#51), Reece's ticket taken by Sudip Dec 13, 2026, stacked on #202 with #201 merged in:**\n  `/settings/chat-filters` (hi-fi P6) with the two switches, each saved at once (flips back with \"Couldn't save. Try again.\"\n  on failure), and a \"Chat filters for my streams\" row in Settings for 16+ accounts. **Left:** the live dashboard's\n  \"Filters\" link, once #193 and this are both in `main`\n- [ ] **P3-APP-11 report and block (#49)")
+EOF
+git status --short; git check-ignore -q node_modules && echo node_modules-ignored
+```
+- **description**: `Update AGENTS.md and the plan for #51`
+
+<details><summary>Result</summary>
+
+```
+M AGENTS.md
+ M PHASE_3_PLAN.md
+ M src/app/_layout.tsx
+ M src/features/safety/__tests__/safety.test.tsx
+ M src/features/safety/settings-screens.tsx
+?? src/app/settings/chat-filters.tsx
+?? src/features/safety/chat-filters.ts
+node_modules-ignored
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && git add -A && for f in $(git diff --cached --name-only); do python -c "import sys;b=open(sys.argv[1],'rb').read();c=b.count(b'\r\n');n=b.count(b'\n');print(('MIXED ' if 0<c<n else '')+sys.argv[1])" "$f"; done | grep MIXED || echo no-mixed; git commit -q -m "Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)" && git push -q -u origin feat/chat-filter-settings 2>&1 | grep -v "^remote:"; git log --oneline -2
+```
+- **description**: `Commit and push the chat filter settings branch`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/_layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/__tests__/safety.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/settings-screens.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/settings/chat-filters.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/chat-filters.ts', LF will be replaced by CRLF the next time Git touches it
+no-mixed
+c593f9d Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)
+ca3ea3c Merge branch 'feat/chat-filters' into feat/chat-filter-settings
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && gh pr create --repo rresnik2/gametime --base feat/report-and-block --head feat/chat-filter-settings --title "Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)" --body "$(cat <<'EOF'
+Part of #51. Reece's ticket.
+
+**Stacked on #202 (report and block, itself on #198) with #201 (chat filters) merged in**, because the screen hangs off #202's Settings and needs #201's `chat_filters` table. Until #201 is in `main`, this PR's diff also shows #201's files; review those in #201. Merge order: #198 → #202 → #201 → this, switching each base to `main` as the one under it merges.
+
+## What it does (hi-fi P6)
+- **`/settings/chat-filters`**: "These apply to chat on your streams.", then **Hide slurs and insults** (our built-in word list) and **Hide messages with links**. It starts from the saved row or, if there's none, the defaults (list on, links allowed).
+- **Each switch saves at once** (an upsert on `chat_filters`). If the save fails, the switch flips back with "Couldn't save. Try again." The database checks every message as it's inserted, so a change counts from the next message, even mid-stream, with no restart.
+- **Settings row** "Chat filters for my streams", shown only to accounts that can stream (16+, the same birth-date check as Go Live).
+
+## Tests
+4 new tests in `src/features/safety/__tests__/safety.test.tsx`: the row for 16+ and not for 15, the defaults and an immediate save with the right values, and the saved values plus the flip-back on a failed save. Typecheck and lint pass. Jest passes apart from the two legal-document tests that fail only on Windows (CRLF).
+
+## Not done
+- **The live dashboard's "Filters" link** (the ticket's "and the live dashboard"): the dashboard is #193, on another branch, so the link goes in once both are in `main`. That's why this says "Part of".
+- Not tried against a real Supabase or by hand.
+EOF
+)"
+```
+- **description**: `Open the chat filter settings PR`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/203
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && sleep 20; gh pr checks 203 --repo rresnik2/gametime --watch --interval 20 >/dev/null 2>&1; gh pr checks 203 --repo rresnik2/gametime 2>&1 | grep -v -i vercel | cut -f1,2
+```
+- **description**: `Wait for PR #203's CI checks`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 08:01)
+
+CI is green on #203. Updating the log and HISTORY.md:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio/logs && python - <<'EOF'
+import io,re
+p='artifact-5-gametime.md'
+s=io.open(p,encoding='utf-8').read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:50]; s=s.replace(old,new)
+rep("- Left for later: the chat filters row in Settings (#51), the \"Blocked · Undo\" toast, Copy on your own messages (no clipboard module yet), and a run against a real Supabase.\n",
+"- Left for later: the chat filters row in Settings (#51), the \"Blocked · Undo\" toast, Copy on your own messages (no clipboard module yet), and a run against a real Supabase.\n"
+"- *\"Start #51\"* (Dec 13–14). **Added:** [#203](https://github.com/rresnik2/gametime/pull/203) (`c593f9d`, part of #51), the streamer's chat filter screen: the two switches from the mockup, each saved at once and flipped back with \"Couldn't save. Try again.\" if the save fails, plus a \"Chat filters for my streams\" row in Settings shown only to 16+ accounts (the same birth-date check as Go Live). It needed both #202's Settings and #201's table, so I branched from #202 and merged #201 in; the merge only conflicted where both PRs had added a line to the same notes. Merge order: #198 → #202 → #201 → #203. 4 new tests; CI green. Left: the live dashboard's \"Filters\" link, which waits until #193 and this are both in `main`.\n"
+"- **Fixed (tests):** React Native's switch isn't found by role, label or test ID queries in a test that runs after one that mounts a screen twice, so I split that test in two.\n")
+rep("| Report and block (Reece's #49, in review)", "| Chat filter settings (Reece's #51, in review) | The streamer's two switches, saved at once; Settings row for 16+ | Dec 14, `c593f9d` ([#203](https://github.com/rresnik2/gametime/pull/203), stacked on #202 with #201) |\n| Report and block (Reece's #49, in review)")
+rep("Next: #51 the filter settings screen, which also adds the Settings row.", "[#203](https://github.com/rresnik2/gametime/pull/203) chat filter settings (part of #51, CI green). Merge order: #198 → #202 → #201 → #203. Next in the ranking: #56 the moderation runbook, #185 the contact row, #52 signed-out prompts.")
+rep("| 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |","| 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |\n| 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |")
+s=re.sub(r"\*\*Last updated:\*\* .*","**Last updated:** 2026-12-14 (#203 chat filter settings for Reece's #51)",s,count=1)
+io.open(p,'w',encoding='utf-8',newline='\r\n').write(s)
+EOF
+cd .. && git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: #203 chat filter settings" && git log --oneline -1
+```
+- **description**: `Add #203 to the GameTime log and commit`
+
+<details><summary>Result</summary>
+
+```
+408a3c9 Artifact 5 log: #203 chat filter settings
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 08:01)
+
+That "Fixed" bullet overstates what I found. The switch tests failed only when they ran after the test that mounted Settings twice. Correcting the wording:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python - <<'EOF'
+import io
+p='logs/artifact-5-gametime.md'
+s=io.open(p,encoding='utf-8').read()
+old="- **Fixed (tests):** React Native's switch isn't found by role, label or test ID queries in a test that runs after one that mounts a screen twice, so I split that test in two.\n"
+assert s.count(old)==1
+s=s.replace(old,"- **Fixed (tests):** the new switch tests passed on their own but failed when they ran after a test that mounted Settings twice in one test, so I split that test in two.\n")
+io.open(p,'w',encoding='utf-8',newline='\r\n').write(s)
+EOF
+git commit -qam "Artifact 5 log: correct the #203 test note" && git log --oneline -1; python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i -E 's/session_id=[0-9a-f-]+[^ "]*/session_id=[redacted]/g; s/[redacted]/[redacted]/g; s/[project-ref]/[project-ref]/g; s/[ref-prefix]/[ref-prefix]/g; s/[redacted]|[redacted]|[redacted]|[redacted]/[redacted]/g; s/cli_Sudip@[redacted]_[0-9]+/[token-name]/g; s/[redacted]/[redacted]/g; s/[email-user]/[email-user]/gI' HISTORY.md && echo "left: $(grep -ciE '[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|[email-user]|@uw\.edu' HISTORY.md)" && sed -i '14s/#202 report and block in `gametime-wt-49` (stacked on #198), plus/#202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus/' HISTORY.md && git commit -qam "HISTORY.md: Dec 13–14 session, through #203 chat filter settings" && git log --oneline -1
+```
+- **description**: `Fix the log note, then refresh, redact and commit HISTORY.md`
 
 ---
