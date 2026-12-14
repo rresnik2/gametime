@@ -21,7 +21,7 @@ Update this list in the same PR as the work.
 
 **Done**
 - [x] **Demo streams without IVS** (Dec 12, 2026, [decision 033](docs/decisions/033-demo-streams-without-ivs.md)):
-  `scripts/demo-live/` streams OBS and two looping replays into the production feed from Reece's Mac
+  `scripts/demo-live/` streams OBS and two looping replays into the production feed from the presenter's Mac or Windows PC
   for the Dec 13 demo, while `gametime-streaming` waits on AWS verification. Temporary
 - [x] **Migrations `20261209000100`–`000700` pushed to the hosted project** (Dec 12, 2026). The Edge
   Functions `stop-streams`, `ringward-launch`, `biosphere-omen` and the updated `video-webhook` are
