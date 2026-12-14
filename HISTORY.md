@@ -57177,7 +57177,7 @@ I can't start the demo yet. Your Supabase account can only see your own project,
 - **command**:
 
 ```
-python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && git diff -U0 | grep '^+' | grep -ciE "[redacted]|session_id=|[ref-prefix]|yguerbp|bggafay"
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && git diff -U0 | grep '^+' | grep -ciE "[redacted]|session_id=|[ref-prefix]|[redacted]|[redacted]"
 ```
 - **description**: `Refresh HISTORY.md and check for leaked login codes or IDs`
 
