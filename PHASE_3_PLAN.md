@@ -100,6 +100,11 @@ one's base is `main` before merging, see AGENTS.md)
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
   Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
   filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, and a run against a real Supabase
+- [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
+  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
+  `20261213000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
   Dec 11, 2026):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
