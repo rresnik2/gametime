@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `abfe9a2 HISTORY.md: Dec 13 session, through the message draft (2026-12-13)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `e8d38b3 HISTORY.md: redact email fragment (2026-12-13)`
 - **Last updated:** 2026-12-13, 12 Claude Code session(s) in this file
 - **Most recently active session:** "Gametime weekly reflection" (last active 2026-12-14)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -35,7 +35,7 @@ The full step-by-step record follows, oldest session first.
 | 9 | Next issue | 2026-12-08 → 2026-12-11 | 24 |
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
-| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 11 |
+| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 14 |
 
 ## Where each session ended
 
@@ -267,7 +267,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The log uses CRLF line endings. Rerunning with that handled:
+> CI is green on #202. Updating the log and HISTORY.md:
 
 ---
 
@@ -56213,7 +56213,7 @@ for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; 
 ## Session: Gametime weekly reflection
 
 - Transcript id: `ba53eb0a-9302-4bea-9074-e85d0a7f4b07`
-- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 06:47
+- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 07:43
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 04:44)
@@ -59570,5 +59570,3304 @@ cfe8306 Artifact 5 log: #201 chat filters, demo blocked on Supabase access
 python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i -E 's/session_id=[0-9a-f-]+[^ "]*/session_id=[redacted]/g; s/[redacted]/[redacted]/g; s/[project-ref]/[project-ref]/g; s/[ref-prefix]/[ref-prefix]/g; s/[redacted]|[redacted]|[redacted]|[redacted]/[redacted]/g; s/cli_Sudip@[redacted]_[0-9]+/[token-name]/g; s/[redacted]/[redacted]/g' HISTORY.md && echo "left: $(grep -ciE '[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|[email-user]@|@uw\.edu' HISTORY.md)" && sed -i '14s/the Windows demo set up in `gametime-wt-demo`, plus/the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, plus/' HISTORY.md && sed -n 14p HISTORY.md | cut -c1-400 && git commit -qam "HISTORY.md: Dec 13 session, through #201 chat filters" && git log --oneline -1
 ```
 - **description**: `Refresh HISTORY.md, redact, update the pick-up note and commit`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 12 session(s), 2.61 MB; updated 'Gametime weekly reflection' from ba53eb0a-9302-4bea-9074-e85d0a7f4b07.jsonl
+left: 2
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, 
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+956478a HISTORY.md: Dec 13 session, through #201 chat filters
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:48)
+
+Two matches were still left after redaction, and that commit went in anyway. Checking what they are:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-history && grep -noiE ".{50}([ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|[email-user]@|@uw\.edu).{30}" HISTORY.md`
+- **description**: `Show the two remaining matches`
+
+<details><summary>Result</summary>
+
+```
+57001:n/artifact-logs | grep '^+' | grep -niE "@uw\.edu|[email-user]@|ghp_|sk-ant|eyJhbGci|AKIA[0-9
+59570:efix]|[redacted]|[redacted]|[redacted]|[redacted]|[email-user]@|@uw\.edu' HISTORY.md)" && sed
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:48)
+
+Both are my own search commands, but they include the first half of your email address. Redacting that too:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && grep -ci "[email-user]" HISTORY.md; sed -i 's/[email-user]/[email-user]/gI' HISTORY.md && grep -ciE "[email-user]|[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]" HISTORY.md; git commit -qam "HISTORY.md: redact email fragment" && git log --oneline -1
+```
+- **description**: `Redact the email fragment and commit`
+
+<details><summary>Result</summary>
+
+```
+8
+0
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+e8d38b3 HISTORY.md: redact email fragment
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+PR #201 adds streamer chat filters for Reece's #54. Every CI check is green, including the 26 new database tests and the types check, and it waits on Reece's review. The log and HISTORY.md are committed locally but not pushed.
+```
+- **ask**: `Push the log and HISTORY.md updates?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Push both"
+ },
+ {
+  "label": "Not yet"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:48)
+
+#54 is done and in review as [rresnik2/gametime#201](https://github.com/rresnik2/gametime/pull/201), with every CI check green. The database tests ran in CI, not on this PC. The PR says "Closes #54" because every checklist item in the issue is done.
+
+**What it does:**
+- **Settings:** each streamer gets a `chat_filters` row with two switches. The built-in word list is on and links are allowed by default, as in the hi-fi mockup. Only the streamer can read or change their own row.
+- **The check:** before any chat message is saved, the database checks it against the stream owner's switches. A filtered message is refused with "Not sent: blocked by the streamer's chat filters", which the chat in #198 already shows as-is. No app can get around it.
+- **Word list:** 34 terms (slurs, harsh insults, telling someone to hurt themselves), stored where no app or user can read it.
+- **Matching:**
+  - It works on whole words and ignores case.
+  - It undoes number and symbol swaps (r3t4rd), lets letters repeat (retaaard), and catches plurals and phrases split by spaces or hyphens.
+  - "Scunthorpe", "therapist" and "retardant" still go through.
+- **Links:** a link is `http(s)://`, `www.`, or a name ending in a common domain like `discord.gg` or `.com`. Things like "e.g." and "gg.wp" go through.
+
+**Two fixes while building it:**
+- **Stretched letters:** squeezing repeated letters down to one would have turned "Niger" into a slur match. Instead, each letter in a term may repeat.
+- **Exclamation marks:** I dropped `!` from the symbol swaps, because it made "retard!" slip through.
+
+**Decision 034 (proposed):** I wrote up these choices for Reece to accept or change in review. Spaced-out letters and look-alike Unicode characters still get through, and report and block (#49) is meant to cover those.
+
+**Testing:** there are 26 database tests. Docker Desktop is installed but was never set up here, and finishing that means accepting Docker's terms, so I skipped it. CI ran the migration and tests for the first time, and its generated types matched the ones I edited by hand.
+
+**Logs and history:** I added Phase 16 to the Artifact 5 log (`cfe8306`) and updated HISTORY.md (`956478a`, `e8d38b3`). While redacting, I found 8 places in HISTORY.md with the first part of your email address, inside my own search commands. Some of those were already in the commits pushed earlier today. The current file has none, but they're still in the pushed history of `sudip/history`.
+
+### 🧑 Me (2026-12-14 07:19)
+
+Push both
+
+**Tool call — `Bash`**
+
+- **command**: `git push 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && git push 2>&1 | tail -1`
+- **description**: `Push the log branch and the history branch`
+
+<details><summary>Result</summary>
+
+```
+1a2d885..cfe8306  artifact-logs -> artifact-logs
+   abfe9a2..e8d38b3  sudip/history -> sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `Both are pushed: artifact-logs is at cfe8306 and sudip/history at e8d38b3. The log update isn't on main yet; it needs another merge like PR #6.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:20)
+
+I pushed both.
+
+- **Log:** the `artifact-logs` branch of Sudip-Portfolio is now at `cfe8306`. It isn't on `main` yet; that would take another merge like PR #6.
+- **History:** the `sudip/history` branch of GameTime is now at `e8d38b3`, so [rresnik2/gametime#196](https://github.com/rresnik2/gametime/pull/196) now includes the chat filters work.
+
+### 🧑 Me (2026-12-14 07:22)
+
+merge the artifact-logs branch into main then start on the next issue
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll merge the log branch through a PR, then start #49 report and block.`
+- **items**:
+
+```
+[
+ {
+  "content": "Merge artifact-logs into main via PR",
+  "status": "in_progress"
+ },
+ {
+  "content": "Read #49, the mockups and the safety schema",
+  "status": "pending"
+ },
+ {
+  "content": "Build report and block on a new branch",
+  "status": "pending"
+ },
+ {
+  "content": "Test, push, open the PR, check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update GameTime log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+git fetch -q origin && git log --oneline origin/main..origin/artifact-logs && git diff --stat origin/main origin/artifact-logs && gh pr create --base main --head artifact-logs --title "Artifact 5 log: #200, the demo blocker and #201" --body "Brings main up to date with the artifact-logs branch: Artifact 5 log phases 15–16 (approving #200 and the Windows demo setup, the demo blocked on Supabase org access, #201 chat filters for #54)." && gh pr merge artifact-logs --merge && git fetch -q origin && git log --oneline -1 origin/main
+```
+- **description**: `Open and merge a PR from artifact-logs into main`
+
+<details><summary>Result</summary>
+
+```
+cfe8306 Artifact 5 log: #201 chat filters, demo blocked on Supabase access
+ logs/artifact-5-gametime.md | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+https://github.com/SudipKing/Sudip-Portfolio/pull/7
+8f687a4 Merge pull request #7 from SudipKing/artifact-logs
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:22)
+
+Merged as [SudipKing/Sudip-Portfolio#7](https://github.com/SudipKing/Sudip-Portfolio/pull/7). Now #49:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && gh issue view 49 --repo rresnik2/gametime --json body,comments --jq '.body, (.comments[]|.author.login+": "+.body)'; git fetch -q origin; git show origin/main:supabase/migrations/20261115000000_initial_schema.sql | sed -n '/Safety/,/^-- -----.*$/p' | head -5; git show origin/main:supabase/migrations/20261115000000_initial_schema.sql | grep -n -i "report\|blocks" | head -40
+```
+- **description**: `Read issue #49 and the reports and blocks schema`
+
+<details><summary>Result</summary>
+
+```
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-DES-04 · **Blocked on:** — · **Tags:** safety
+
+Report button and block user are MVP safety basics. The tables and RLS already exist.
+
+- [ ] Report a stream (action rail "…" menu), a user (profile) or a chat message (long-press), with a reason; confirmation afterwards
+- [ ] Block from a profile or a chat message; blocked users' chat is hidden and their streams leave your feed
+- [ ] Settings screen: block list with unblock, chat filter settings (P3-APP-13 links here), terms and guidelines, log out
+- [ ] Signed-out users are prompted to sign in
+
+---
+Ticket `P3-APP-11` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+-- Safety
+-- ---------------------------------------------------------------------------
+18:create type public.report_target as enum ('user', 'stream', 'chat_message');
+19:create type public.report_status as enum ('open', 'reviewed', 'actioned', 'dismissed');
+201:create table public.reports (
+203:  reporter_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+204:  target_type public.report_target not null,
+207:  status public.report_status not null default 'open',
+211:create table public.blocks (
+229:    select 1 from public.blocks where blocker_id = blocker and blocked_id = blocked
+246:alter table public.reports enable row level security;
+247:alter table public.blocks enable row level security;
+334:-- reports: insert-only for users; reviewed by the team with the service role.
+335:create policy "Users file reports as themselves" on public.reports
+336:  for insert to authenticated with check ((select auth.uid()) = reporter_id);
+338:-- blocks: users see and manage only their own block list.
+339:create policy "Users see their own blocks" on public.blocks
+341:create policy "Users block as themselves" on public.blocks
+343:create policy "Users unblock as themselves" on public.blocks
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && git fetch -q origin && git log --oneline -1 origin/feat/chat-overlay && git log --oneline origin/main..origin/feat/chat-overlay | wc -l && find app -type f | sort && ls src/features && grep -rln "blocks" src --include=*.ts --include=*.tsx | head -20
+```
+- **description**: `Map the app's routes, features and block usage on the chat branch`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 128
+fatal: ambiguous argument 'origin/feat/chat-overlay': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && gh pr view 198 --repo rresnik2/gametime --json headRefName,headRefOid,baseRefName,state,reviewDecision --jq '"\(.headRefName) \(.headRefOid[0:7]) base=\(.baseRefName) \(.state) \(.reviewDecision)"'; git status -sb | head -1; git log --oneline -1
+```
+- **description**: `Check PR #198's branch and the local chat worktree`
+
+<details><summary>Result</summary>
+
+```
+feat/chat-overlay e4adb17 base=main OPEN REVIEW_REQUIRED
+## feat/chat-overlay
+e4adb17 Chat: match #35's hi-fi (rail Chat button, #9B82FF violet)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && find app -type f | sort | tr '\n' ' '; echo; ls src/features; echo; grep -rln "blocks\|has_blocked_me\|blocked" src app --include=*.ts --include=*.tsx | grep -v __tests__; echo; git show origin/main:supabase/migrations/20261203000200_ranked_feed.sql 2>/dev/null | grep -n -i "block" | head
+```
+- **description**: `List routes, features and code that touches blocks`
+
+<details><summary>Result</summary>
+
+```
+find: 'app': No such file or directory
+
+auth
+chat
+favorites
+feed
+games
+go-live
+legal
+onboarding
+player
+profile
+
+grep: app: No such file or directory
+src/features/chat/api.ts
+src/features/chat/chat-list.ts
+src/features/chat/use-chat.ts
+src/features/go-live/go-live-gate.tsx
+src/features/legal/documents.ts
+src/features/legal/legal-document-view.tsx
+src/features/player/player-state.ts
+src/features/player/stream-player.tsx
+src/features/player/types.ts
+src/features/player/video-surface.web.tsx
+src/features/profile/api.ts
+src/features/profile/full-profile.tsx
+src/features/profile/mini-profile-sheet.tsx
+src/lib/database.types.ts
+
+87:        or (not public.is_blocked_by(caller, s.user_id) and not public.is_blocked_by(s.user_id, caller))
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && find src/app -type f | sort | tr '\n' ' '; echo; grep -n -i "block\|report" src/features/profile/api.ts src/features/profile/full-profile.tsx src/features/profile/mini-profile-sheet.tsx | head -40
+```
+- **description**: `List routes and what the profile code already does for block and report`
+
+<details><summary>Result</summary>
+
+```
+src/app/(tabs)/_layout.tsx src/app/(tabs)/discover.tsx src/app/(tabs)/go-live.tsx src/app/(tabs)/index.tsx src/app/(tabs)/profile.tsx src/app/_layout.tsx src/app/auth/_layout.tsx src/app/auth/log-in.tsx src/app/auth/sign-up.tsx src/app/auth/too-young.tsx src/app/dev/player.tsx src/app/legal/community-guidelines.tsx src/app/legal/terms.tsx src/app/onboarding.tsx src/app/spike.tsx src/app/u/[username].tsx 
+src/features/profile/api.ts:32:  /** The viewer blocked this person. */
+src/features/profile/api.ts:33:  blockedByViewer: boolean;
+src/features/profile/api.ts:34:  /** This person blocked the viewer. */
+src/features/profile/api.ts:35:  blockedViewer: boolean;
+src/features/profile/api.ts:43: * games and streams are public under RLS (schema v1). Blocks: the viewer's own are their rows in
+src/features/profile/api.ts:44: * `blocks`; whether this person blocked the viewer comes from `has_blocked_me`, which answers only
+src/features/profile/api.ts:45: * for the caller (block lists stay private, #158). Resolves to null when there's no such user.
+src/features/profile/api.ts:62:  const [counts, streamCount, games, streams, followed, blockedByViewer, blockedViewer] = await Promise.all([
+src/features/profile/api.ts:81:      ? supabase.from('blocks').select('blocked_id', { count: 'exact', head: true }).eq('blocker_id', other).eq('blocked_id', id)
+src/features/profile/api.ts:83:    other ? supabase.rpc('has_blocked_me', { other: id }) : Promise.resolve({ data: false, error: null }),
+src/features/profile/api.ts:85:  for (const r of [counts, streamCount, games, streams, followed, blockedByViewer, blockedViewer]) {
+src/features/profile/api.ts:113:    blockedByViewer: (blockedByViewer.count ?? 0) > 0,
+src/features/profile/api.ts:114:    blockedViewer: !!blockedViewer.data,
+src/features/profile/full-profile.tsx:62:    // Someone who blocked the viewer shows nothing of theirs, not even the name in the bar.
+src/features/profile/full-profile.tsx:63:    if (!profile.blockedViewer) title = `@${profile.username}`;
+src/features/profile/full-profile.tsx:64:    if (profile.blockedViewer) {
+src/features/profile/full-profile.tsx:65:      // They blocked the viewer: show nothing of theirs (decision 005's blocking rules).
+src/features/profile/full-profile.tsx:71:    } else if (profile.blockedByViewer) {
+src/features/profile/full-profile.tsx:72:      // Wireframe P2: avatar and name only. Unblocking comes with Settings → Blocked accounts (P3-APP-11).
+src/features/profile/full-profile.tsx
+… [314 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:22)
+
+The profile already handles the blocked states; it just has no buttons to block or report yet. Reading the safety screens in the hi-fi mockups:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-35 && grep -n 'class="fh"><span class="id">' docs/hifi/index.html | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep -iE " (R[0-9]|W4|P[0-9]|S[0-9])" | head -30`
+- **description**: `List the safety and settings frames in the mockups`
+
+<details><summary>Result</summary>
+
+```
+653: G5 End-of-stream summary New · P3-APP-04 
+744: W2 Chat expanded New · P3-APP-05 
+819: W2d Signed out: sign-up prompt New · P3-APP-14 
+868: W3 Double-tap to react New · P3-APP-06 
+906: W4 More (⋯) menu New · P3-APP-11 
+935: D1 Discover New · P3-APP-08 
+987: D3 Game page, original game New · P3-APP-09 
+1093: R0 Long-press a chat message New 
+1118: R1 Report: pick a reason New 
+1142: R2 Report: details, also block New 
+1162: R3 Report sent New 
+1199: P4 Settings New · P3-APP-11 
+1223: P5 Blocked accounts New 
+1240: P6 Chat filters (streamer) New · P3-APP-13 
+1300: RD2 Raid sheet, pick a slot New · P3-APP-15 
+1428: OM2 Omen sheet New · P3-APP-16 
+1518: L1 Joined landscape, chat lower-left New · P2-APP-10 #93 
+1573: X1 Desktop web: watching, chat docked right New · P3-APP-05, P2-APP-09
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-35 && for r in "906,934" "1080,1240"; do sed -n "${r}p" docs/hifi/index.html | sed 's/<[^>]*>/ /g' | tr -s ' \t' | grep -v '^ *$'; echo ====; done`
+- **description**: `Read the W4 menu and the report, block and settings frames`
+
+<details><summary>Result</summary>
+
+```
+W4 More (⋯) menu New · P3-APP-11 
+ nova · Ranked grind to diamond 
+ Report stream 
+ Block nova 
+ View profile 
+ Cancel 
+ Report stream → R1; Block nova → B1. Signed out → W2d. Esc or a tap on the dim area closes. 
+ "Share stream" from the wireframes is gone: share is v2 (decision 032). 
+ Flow 4 · Discover and the game page 
+ Discover → a game tile → the game page → a stream opens the feed filtered to that game. Decision 032 cut the search bar and search results (#48) to v2, so Discover is game tiles plus a "Live now" row. Search results are still drawn once at the end, marked v2, so the layout is ready when it comes back. Discover is P3-APP-08 #46, the game page P3-APP-09 #47, data from P3-DATA-03 #55. 
+====
+ Debounced from 2 characters; no results: "Nothing for 'kartt'. Check the spelling or browse games." 
+ Report, block and chat filters 
+ One report flow for three targets (stream, user, chat message), blocking from a stream, profile or message, the block list in Settings, and the streamer's chat filters. Report and block are P3-APP-11 #49, filters P3-APP-13 #51 on P3-DATA-02 #54. Signed-out viewers get the sign-up sheet (W2d). Reason list and "Also block" unticked by default are from decision 023. 
+ R0 Long-press a chat message New 
+ Chat 
+ kartqueen gg that was close troll_42 [rude message] 
+ Message from troll_42 
+ Report message 
+ Block troll_42 
+ View profile 
+ Cancel 
+ Screen readers get these as actions on each message (no long-press). On web: right-click or the ⋯ that appears on hover. 
+ Your own message: Copy only (no delete in the MVP). 
+ R1 Report: pick a reason New 
+ Report message 1 of 2 
+ Why are you reporting this? 
+ Spam or scam 
+ Harassment or hate 
+ Sexual content 
+ Violence or threats 
+ Self-harm 
+ Someone under 13 
+ Something else 
+ Next 
+ The title names the target: "Report stream", "Report @nova", "Report message". Next is disabled until a reason is picked. 
+ Self-harm adds: "If someone is in danger, contact local emergency services." above Next. 
+ R2 Report: details, also block New 
+ Report message 2 of 2 
+ Harassment or hate 
+ Anything else we should know? (optional) Add details 0 / 450 
+ Also block troll_42 They won't be able to chat in your streams or see you in chat. 
+ Couldn't send. Try again. 
+ Submit report 
+ 450 here plus the category stays inside the schema's 500-character reason . On failure the red line shows and the text is kept; "Sending…" while it runs. 
+ R3 Report sent New 
+ Thanks for telling us 
+ We'll review it. t
+… [1,626 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -q ../gametime-wt-49 -b feat/report-and-block feat/chat-overlay 2>&1; cd ../gametime-wt-49 && git log --oneline -1 && wc -l src/features/feed/*.tsx src/features/chat/*.tsx src/features/profile/*.tsx src/app/\(tabs\)/profile.tsx src/app/u/*.tsx src/app/_layout.tsx | sort -n | tail -30; ls src/components src/lib 2>/dev/null | tr '\n' ' '
+```
+- **description**: `Create the #49 worktree on top of #198 and size the relevant files`
+
+<details><summary>Result</summary>
+
+```
+e4adb17 Chat: match #35's hi-fi (rail Chat button, #9B82FF violet)
+    9 src/app/u/[username].tsx
+   61 src/app/_layout.tsx
+   82 src/app/(tabs)/profile.tsx
+   84 src/features/chat/chat-overlay.tsx
+  125 src/features/profile/mini-profile-sheet.tsx
+  154 src/features/profile/full-profile.tsx
+  160 src/features/profile/profile-parts.tsx
+  174 src/features/feed/cold-start.tsx
+  279 src/features/feed/stream-card.tsx
+  343 src/features/chat/chat-panel.tsx
+  490 src/features/feed/live-feed.tsx
+ 1961 total
+src/components: navigation spike ui  src/lib: database.types.ts supabase.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && ls src/components/ui src/components/navigation; cat src/features/profile/mini-profile-sheet.tsx`
+- **description**: `List UI components and read the mini-profile sheet`
+
+<details><summary>Result</summary>
+
+```
+src/components/navigation:
+app-tabs.tsx
+
+src/components/ui:
+__tests__
+app-text.tsx
+avatar.tsx
+birth-date-input.tsx
+birth-date-input.types.ts
+birth-date-input.web.tsx
+button.tsx
+game-chip.tsx
+live-pill.tsx
+screen-placeholder.tsx
+text-field.tsx
+import { router } from 'expo-router';
+import { useMemo } from 'react';
+import { ActivityIndicator, Modal, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, radius, spacing } from '@/theme/tokens';
+
+import { ProfileGames, ProfileHeader } from './profile-parts';
+import { useProfile } from './use-profile';
+
+type Props = {
+  /** The streamer to show; null closes the sheet. */
+  streamerId: string | null;
+  onClose: () => void;
+  /** Keeps the feed card's Follow button in step with the sheet's. */
+  onFollowChange: (streamerId: string, followed: boolean) => void;
+};
+
+/**
+ * Wireframe W4: a half-height sheet over the feed. The stream keeps playing above it; swipe down,
+ * tap outside or press back to close. Follow updates at once; View profile opens P2.
+ */
+export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props) {
+  const insets = useSafeAreaInsets();
+  // Follow changes made here (and a rollback after a failed write) reach the feed card too.
+  const { state, reload, toggleFollow, viewerId, isOwn } = useProfile(streamerId ? { id: streamerId } : null, {
+    onFollowChange,
+  });
+
+  // Swipe down on the sheet to close it. `onClose` should be stable (useCallback). The capture
+  // phase lets the sheet take a downward drag even when it starts on a button or the avatar, which
+  // would otherwise keep the touch.
+  const pan = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onMoveShouldSetPanResponderCapture: (_e, g) => g.dy > 12 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderRelease: (_e, g) => {
+          if (g.dy > 60 || g.vy > 0.8) onClose();
+        },
+      }),
+    [onClose],
+  );
+
+  const profile = state.status === 'ready' ? state.profile : null;
+  const hidden = profile && (profile.blockedByViewer || profile.blockedViewer);
+
+  return (
+    <Modal visible={!!streamerId} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+      <Pressable style={styles.bac
+… [2,978 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:23)
+
+Signed-out users go to `/auth/sign-up`, so I'll reuse that. Now the feed card's action rail and the chat panel's message rows:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 1,60p src/features/feed/stream-card.tsx; grep -n "rail\|Rail\|onChat\|onShare\|Props\|=>.*void" src/features/feed/stream-card.tsx | head -40`
+- **description**: `Read the stream card's props and action rail`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { ChatOverlay } from '@/features/chat/chat-overlay';
+import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';
+import { StreamPlayer } from '@/features/player/stream-player';
+import type { PlayerPhase } from '@/features/player/player-state';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { isLandscape, type FeedItem } from './feed-list';
+
+export const ENDED_ADVANCE_SECONDS = 5;
+
+type Props = {
+  item: FeedItem;
+  height: number;
+  /** On screen: plays (when playback is allowed). */
+  active: boolean;
+  /** Mounted with a player: the visible card and its neighbours (preloading). */
+  mounted: boolean;
+  playbackAllowed: boolean;
+  muted: boolean;
+  onMutedChange: (muted: boolean) => void;
+  /** Space above the bottom of the card that the tab bar covers. */
+  bottomInset: number;
+  reducedMotion: boolean;
+  onFollow: (item: FeedItem) => void;
+  /** Tap on the streamer's avatar or name: the mini-profile (W4). */
+  onOpenProfile: (item: FeedItem) => void;
+  onEnded: (streamId: string) => void;
+  /** The on-screen card's video is playing (the feed's dev-only first-frame timing, #25). */
+  onPlaying?: (streamId: string) => void;
+  onAdvance: () => void;
+  /** The on-screen card's chat (P3-APP-05); other cards have none. */
+  chat?: ChatState & { arrivedAt: ReadonlyMap<number, number> };
+  /** Chat is expanded over this card (W2). */
+  chatOpen?: boolean;
+  /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
+  chatDocked?: boolean;
+  onChatOpenChange?: (open: boolean) => void;
+};
+
+/**
+ * One full-screen stream in the feed (P2-APP-04, wireframe W1). Portrait streams fill the card;
+ * landscape ones play fitted to width over the game's color (decision 011: nothing is cropped,
+ * the feed stays portrait). Ended streams show "Stream ended" and move on (P2-VID-03).
+ */
+export function StreamCard({
+  item,
+  height,
+  active,
+  mounted,
+  playbackAllowed,
+  muted,
+  onMutedChange,
+19:type Props = {
+28:  onMutedChange: (muted: boolean) => void;
+32:  onFollow: (item: FeedItem) => void;
+34:  onOpenProfile: (item: FeedItem)
+… [754 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 100,195p src/features/feed/stream-card.tsx`
+- **description**: `Read the stream card's render of the rail and chat`
+
+<details><summary>Result</summary>
+
+```
+</View>
+
+      {/* Under the "Stream ended" overlay these are covered, so screen readers skip them too
+          (the overlay has its own Follow button). */}
+      <View
+        pointerEvents="box-none"
+        aria-hidden={!!item.ended}
+        style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+        <View style={styles.meta} pointerEvents="box-none">
+          {chat && !chatDocked && !chatOpen ? (
+            <ChatOverlay
+              messages={chat.messages}
+              arrivedAt={chat.arrivedAt}
+              streamerId={item.streamer_id}
+              reducedMotion={reducedMotion}
+              onOpen={() => onChatOpenChange?.(true)}
+            />
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${item.streamer_username}'s profile`}
+            onPress={() => onOpenProfile(item)}
+            hitSlop={spacing.xs}
+            style={styles.streamer}>
+            <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
+            <AppText variant="bodyStrong" numberOfLines={1}>
+              {item.streamer_username}
+            </AppText>
+          </Pressable>
+          <AppText numberOfLines={2}>{item.title}</AppText>
+          <GameChip name={item.game_name} color={item.game_color} />
+        </View>
+        <View style={styles.rail}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
+            accessibilityState={{ selected: item.is_followed }}
+            onPress={() => onFollow(item)}
+            style={styles.railButton}>
+            <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
+            <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
+          </Pressable>
+          {chat && !chatDocked ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Chat"
+              accessibilityHint="Shows every message and the message box"
+              onPress={() => onChatOpenChange?.(true)}
+              style={styles.railButton}>
+              <Ionicons name="chatbubble-ellipses-outline" size={28} color={colors.text} />
+              <AppText variant="caption">Chat</AppText>
+            </Pressable>
+          ) : null}
+          <Pressable
+            accessibilityRole="butto
+… [1,080 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && grep -n "blocked\|Blocked\|export type ChatState\|function MessageRow\|renderItem\|onLongPress\|accessibilityActions\|viewerId\|useAuth" src/features/chat/*.ts src/features/chat/*.tsx src/features/feed/live-feed.tsx | head -40
+```
+- **description**: `Find chat state, blocked handling and message rows`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/api.ts:69:/** Accounts the viewer has blocked; their messages are hidden. */
+src/features/chat/api.ts:70:export async function fetchBlockedIds(viewerId: string): Promise<Set<string>> {
+src/features/chat/api.ts:71:  const { data, error } = await getSupabase().from('blocks').select('blocked_id').eq('blocker_id', viewerId);
+src/features/chat/api.ts:73:  return new Set(((data ?? []) as { blocked_id: string }[]).map((b) => b.blocked_id));
+src/features/chat/api.ts:79:  viewerId: string,
+src/features/chat/api.ts:85:    .insert({ stream_id: streamId, user_id: viewerId, text })
+src/features/chat/api.ts:94: * from someone the streamer blocked (42501). A streamer's chat filter (P3-DATA-02) rejects with
+src/features/chat/chat-list.ts:60:/** Hides messages from people the viewer has blocked (P3-APP-11's blocks). */
+src/features/chat/chat-list.ts:61:export function withoutBlocked(messages: ChatMessage[], blockedIds: ReadonlySet<string>): ChatMessage[] {
+src/features/chat/chat-list.ts:62:  if (!blockedIds.size) return messages;
+src/features/chat/chat-list.ts:63:  return messages.filter((m) => !blockedIds.has(m.user_id));
+src/features/chat/use-chat.ts:3:import { useAuth } from '@/features/auth/session';
+src/features/chat/use-chat.ts:6:import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
+src/features/chat/use-chat.ts:7:import { draftProblem, mergeMessages, removeMessage, withoutBlocked, type ChatMessage } from './chat-list';
+src/features/chat/use-chat.ts:19: * Messages from accounts the viewer has blocked are left out.
+src/features/chat/use-chat.ts:22:  const { session } = useAuth();
+src/features/chat/use-chat.ts:23:  const viewerId = session?.user.id;
+src/features/chat/use-chat.ts:26:  const [blocked, setBlocked] = useState<ReadonlySet<string>>(() => new Set());
+src/features/chat/use-chat.ts:27:  const blockedRef = useRef(blocked);
+src/features/chat/use-chat.ts:34:    blockedRef.current = blocked;
+src/features/chat/use-chat.ts:35:  }, [blocked]);
+src/features/chat/use-chat.ts:47:      if (!live || blockedRef.current.has(message.user_id)) return;
+src/features/chat/use-chat.ts:77:        const [history, blockedIds] = await Promise.all([
+src/features/chat/use-chat.ts:79:          viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
+src/features/chat/use-chat.ts:82:        blockedRef.current = blockedIds;
+src/features/chat/use-chat.ts:83:        setBlocked(blockedIds);
+src/features/chat/
+… [1,273 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 1,60p src/features/chat/chat-panel.tsx; sed -n 140,175p src/features/chat/chat-panel.tsx; grep -n "^function Line" -A40 src/features/chat/chat-panel.tsx`
+- **description**: `Read ChatState and the chat message Line component`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  BackHandler,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { CHAT_MAX_CHARS, charCount, draftProblem, type ChatMessage } from './chat-list';
+import type { ChatStatus, SendResult } from './use-chat';
+
+/** The character count shows once a draft gets this close to the limit. */
+const COUNT_FROM = CHAT_MAX_CHARS - 50;
+/** Scrolled up more than this from the newest message: new ones don't scroll the list. */
+const AT_END_SLOP = 48;
+
+export type ChatState = {
+  messages: ChatMessage[];
+  status: ChatStatus;
+  signedIn: boolean;
+  send: (draft: string) => Promise<SendResult>;
+  retry: () => void;
+};
+
+type Props = {
+  chat: ChatState;
+  streamerId: string;
+  /** The stream ended: the history stays readable, nothing can be sent. */
+  readOnly: boolean;
+  /**
+   * `sheet`: over the lower part of the card on phones, with a close button (W2).
+   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).
+   */
+  variant: 'sheet' | 'docked';
+  onClose?: () => void;
+};
+
+/** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Props) {
+  const { messages, status, signedIn } = chat;
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const [atEnd, setAtEnd] = useState(true);
+  const [unseen, setUnseen] = useState(0);
+  const lastCount = useRef(messages.length);
+  const [draft, setDraft] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+            <AppText color="textSecondary">Chat didn&apos;t load.</AppText>
+            <Button label="Try again" variant="secondary" onPress={chat.retry} />
+          </View>
+        ) : messages.length === 0 ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">
+              {readOnly ? 'Nobody chatted in this stream.' : 'No messages yet. Say hi!'}
+            </AppText>
+          </View>
+     
+… [2,330 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && cat src/app/_layout.tsx; sed -n 1,40p src/app/\(tabs\)/profile.tsx; grep -n "useState<\|setItems\|setFeed\|const \[" src/features/feed/live-feed.tsx | head -20; grep -n "export" src/features/auth/session.tsx 2>/dev/null || ls src/features/auth
+```
+- **description**: `Read the root layout, profile tab, feed state and auth exports`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 40,154p src/features/profile/full-profile.tsx; cat src/theme/tokens.ts | head -70; grep -n "variant\|Props = {" -A1 src/components/ui/button.tsx | head -20`
+- **description**: `Read the full profile render, theme tokens and Button variants`
+
+<details><summary>Result</summary>
+
+```
+let content: ReactNode;
+  let title = 'Profile';
+  if (state.status === 'loading') {
+    content = <ActivityIndicator color={colors.primary} style={styles.center} accessibilityLabel="Loading profile" />;
+  } else if (state.status === 'error') {
+    content = (
+      <View style={styles.message}>
+        <AppText variant="heading">Couldn&apos;t load this profile</AppText>
+        <AppText color="textSecondary">Check your connection and try again.</AppText>
+        <Button label="Try again" onPress={reload} />
+      </View>
+    );
+  } else if (state.status === 'not-found') {
+    content = (
+      <View style={styles.message}>
+        <AppText variant="heading">No one here</AppText>
+        <AppText color="textSecondary">This account doesn&apos;t exist, or it was deleted.</AppText>
+      </View>
+    );
+  } else {
+    const { profile } = state;
+    // Someone who blocked the viewer shows nothing of theirs, not even the name in the bar.
+    if (!profile.blockedViewer) title = `@${profile.username}`;
+    if (profile.blockedViewer) {
+      // They blocked the viewer: show nothing of theirs (decision 005's blocking rules).
+      content = (
+        <View style={styles.message}>
+          <AppText variant="heading">This profile isn&apos;t available</AppText>
+        </View>
+      );
+    } else if (profile.blockedByViewer) {
+      // Wireframe P2: avatar and name only. Unblocking comes with Settings → Blocked accounts (P3-APP-11).
+      content = (
+        <View style={styles.message}>
+          <Avatar username={profile.username} uri={profile.avatarUrl} size={72} />
+          <AppText variant="title">{profile.username}</AppText>
+          <AppText color="textSecondary">You blocked @{profile.username}. Their streams don&apos;t appear in your feed.</AppText>
+        </View>
+      );
+    } else {
+      const live = profile.live;
+      content = (
+        <View style={styles.body}>
+          <ProfileHeader profile={profile} />
+          {isOwn ? null : (
+            <View style={styles.actions}>
+              {live ? (
+                <Button label="Watch live" variant="live" style={styles.action} onPress={() => watchLive(live.id)} />
+              ) : null}
+              <Button
+                label={profile.isFollowed ? 'Following' : 'Follow'}
+                variant={profile.isFollowed ? 'secondary' : 'primary'}
+                accessibilityState={{ selected: profile.isFollowed }}
+                style={styles.action}
+                onPress={() => (viewerId ? togg
+… [4,475 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+import {
+  SpaceGrotesk_500Medium,
+  SpaceGrotesk_700Bold,
+} from '@expo-google-fonts/space-grotesk';
+import { useFonts } from 'expo-font';
+import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+
+import { AuthProvider } from '@/features/auth/session';
+import { colors } from '@/theme/tokens';
+
+SplashScreen.preventAutoHideAsync();
+
+const navigationTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    primary: colors.primary,
+    background: colors.background,
+    card: colors.surface,
+    text: colors.text,
+    border: colors.border,
+    notification: colors.live,
+  },
+};
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    SpaceGrotesk_500Medium,
+    SpaceGrotesk_700Bold,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+  });
+
+  const ready = fontsLoaded || !!fontError;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <AuthProvider>
+      <ThemeProvider value={navigationTheme}>
+        <StatusBar style="light" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="onboarding" />
+          <Stack.Screen name="auth" />
+          <Stack.Screen name="u/[username]" />
+        </Stack>
+      </ThemeProvider>
+    </AuthProvider>
+  );
+}
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { LegalLinks } from '@/features/legal/legal-links';
+import { FullProfile } from '@/features/profile/full-profile';
+import { colors, spacing } from '@/theme/tokens';
+
+/**
+ * The Profile tab (P2-APP-06, wireframe P1). Signed out: the way into sign-up and log-in. Signed
+ * in: your own profile. Edit profile (P2-APP-07) and Settings (P3-APP-11) are Phase 3; until then
+ * Log out and the terms 
+… [1,639 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -n 1,10p src/components/ui/button.tsx; sed -n 1,39p src/features/profile/full-profile.tsx; sed -n 60,75p src/features/feed/live-feed.tsx; grep -n "useFeed\|feed\.\(items\|reload\|state\)\|function use" src/features/feed/*.ts* | head -20
+```
+- **description**: `Read Button variants, FullProfile props and how the feed loads`
+
+<details><summary>Result</summary>
+
+```
+import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { AppText } from './app-text';
+
+type ButtonVariant = 'primary' | 'live' | 'secondary';
+
+export type ButtonProps = Omit<PressableProps, 'children'> & {
+  label: string;
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { ProfileGames, ProfileHeader, RecentStreams, watchLive } from './profile-parts';
+import { useProfile } from './use-profile';
+
+const MAX_WIDTH = 640;
+
+type Props = {
+  who: { username: string } | { id: string };
+  /** Shows a back button (another user's profile, P2). */
+  showBack?: boolean;
+  /**
+   * Shown under the profile whatever its state, loading and errors included: the Profile tab's
+   * Log out and terms, which must never depend on the profile loading.
+   */
+  footer?: ReactNode;
+};
+
+/** P1 (your own profile) and P2 (someone else's), from one loader. */
+export function FullProfile({ who, showBack = false, footer }: Props) {
+  const { state, reload, refresh, toggleFollow, viewerId, isOwn } = useProfile(who);
+
+  // Coming back to the screen (another tab, or back from a stream) refreshes the counts and the
+  // LIVE badge without a spinner.
+  const focused = useIsFocused();
+  const wasFocused = useRef(focused);
+  useEffect(() => {
+    if (focused && !wasFocused.current) refresh();
+    wasFocused.current = focused;
+  }, [focused, refresh]);
+/**
+ * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
+ * visible card plays; its neighbours mount their players paused so the next swipe starts fast,
+ * and everything further away has no player at all (P2-VID-02).
+ */
+export function LiveFeed() {
+  const { session } = useAuth();
+  const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
+  const playbackAllowed = usePlaybackAllowed();
+  const [mode, setMode] = useState<FeedMode>('for_you');
+  const feed = useFeed(mode, playbackAllowed);
+  const { i
+… [884 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && cat src/features/feed/use-feed.ts; grep -n "onOpenProfile\|pruneEnded\|markEnded\|<StreamCard" -A2 src/features/feed/live-feed.tsx | head -40`
+- **description**: `Read the feed hook and how LiveFeed wires the card`
+
+<details><summary>Result</summary>
+
+```
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getLocalFavorites } from '@/features/favorites/store';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
+import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
+
+export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
+
+/**
+ * The Live tab's list (P2-APP-04): pages of `get_feed` for the mode, kept up to date by Realtime
+ * (`streams` is in the publication): viewer counts change and ended streams are marked
+ * (P2-VID-03). Signed-out viewers send their device's favorite games (decision 004).
+ * `live` is false while the Live tab is out of view; the Realtime channel is closed then.
+ * The returned object and its functions keep their identity between renders.
+ */
+export function useFeed(mode: FeedMode, live = true) {
+  const { session, loading: authLoading } = useAuth();
+  const signedIn = !!session;
+  const [items, setItems] = useState<FeedItem[]>([]);
+  const [status, setStatus] = useState<FeedStatus>('loading');
+  const [refreshing, setRefreshing] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+  const loadingMore = useRef(false);
+  const generation = useRef(0);
+  // Counts full loads. Each one shows the skeleton and then a new list scrolled to the top, so
+  // anything remembered about the old list (the active card) is stale.
+  const [listKey, setListKey] = useState(0);
+
+  const load = useCallback(
+    /** Resolves true when the list was replaced with a fresh first page. */
+    async (kind: 'initial' | 'refresh'): Promise<boolean> => {
+      if (authLoading) return false;
+      const gen = ++generation.current;
+      if (mode === 'following' && !signedIn) {
+        setItems([]);
+        setStatus('signed-out');
+        setRefreshing(false);
+        return false;
+      }
+      if (kind === 'initial') {
+        setStatus('loading');
+        setListKey((k) => k + 1);
+      } else setRefreshing(true);
+      try {
+        const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
+        const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
+        if (gen !== generation.current) return false;
+        setItems(page);
+        setHasMore(page.length === FEED_PAGE_S
+… [4,513 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:24)
+
+I'll follow the feed's existing `onFollowSaved` pattern: a small block-change event that the feed, chat and profile each listen to. Checking the test helpers and which tests cover the profile tab:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && find src -path '*__tests__*' -name '*.ts*' | sort | tr '\n' ' '; echo; grep -rln "Log out" src --include=*.test.tsx; grep -n "onFollowSaved" -B2 -A12 src/features/feed/api.ts | head -30; ls src/test* test* jest* 2>/dev/null; grep -n "fakeSupabase\|jest.mock('@/lib/supabase'" -r src --include=*.ts* | head -5
+```
+- **description**: `List tests, find Log out tests, read the follow event and test helpers`
+
+<details><summary>Result</summary>
+
+```
+src/components/ui/__tests__/live-pill.test.tsx src/features/auth/__tests__/age-check.test.ts src/features/auth/__tests__/errors.test.ts src/features/auth/__tests__/sign-up-screen.test.tsx src/features/auth/__tests__/validation.test.ts src/features/chat/__tests__/chat-list.test.ts src/features/chat/__tests__/chat-ui.test.tsx src/features/chat/__tests__/use-chat.test.tsx src/features/favorites/__tests__/store.test.ts src/features/feed/__tests__/feed-list.test.ts src/features/feed/__tests__/feed-states.test.tsx src/features/feed/__tests__/first-frame-timer.test.ts src/features/feed/__tests__/stream-card.test.tsx src/features/feed/__tests__/viewer-heartbeat.test.ts src/features/go-live/__tests__/connect-obs.test.tsx src/features/go-live/__tests__/eligibility.test.ts src/features/go-live/__tests__/go-live-gate.test.tsx src/features/go-live/__tests__/stream-setup.test.tsx src/features/legal/__tests__/documents.test.ts src/features/player/__tests__/player-state.test.ts src/features/player/__tests__/video-surface.test.tsx src/features/profile/__tests__/format.test.ts src/features/profile/__tests__/profile-screens.test.tsx 
+src/features/profile/__tests__/profile-screens.test.tsx
+73- * mini-profile, a profile page), so every list on screen shows the same state. Returns the unsubscribe.
+74- */
+75:export function onFollowSaved(listener: FollowListener): () => void {
+76-  followListeners.add(listener);
+77-  return () => {
+78-    followListeners.delete(listener);
+79-  };
+80-}
+81-
+82-export async function setFollowing(followerId: string, followeeId: string, follow: boolean): Promise<void> {
+83-  const follows = getSupabase().from('follows');
+84-  const { error } = follow
+85-    ? await follows.insert({ follower_id: followerId, followee_id: followeeId })
+86-    : await follows.delete().eq('follower_id', followerId).eq('followee_id', followeeId);
+87-  // 23505: already following (a double tap), which is the state we wanted.
+jest.config.js
+
+src/test:
+birth-date-input.tsx
+expo-router.tsx
+fixtures.ts
+render.tsx
+setup.ts
+supabase.ts
+src/features/auth/__tests__/sign-up-screen.test.tsx:8:import { fakeSession, fakeSupabase } from '@/test/supabase';
+src/features/auth/__tests__/sign-up-screen.test.tsx:10:jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+src/features/auth/__tests__/sign-up-screen.test.tsx:32:    fakeSupabase.onRpc('is_username_available', { data: true });
+src/features/auth/__tests__/sign-up-screen.test.tsx:48:    fakeSupabase.o
+… [309 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && cat src/test/supabase.ts | head -120; cat src/test/render.tsx; grep -n "Log out" -B3 -A3 src/features/profile/__tests__/profile-screens.test.tsx | head -30`
+- **description**: `Read the fake Supabase, render helper and the Log out test`
+
+<details><summary>Result</summary>
+
+```
+import type { Session } from '@supabase/supabase-js';
+
+/**
+ * A fake Supabase client for Jest (P2-OPS-03). A test file swaps it in for the app's client:
+ *
+ *   jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+ *
+ * then answers the calls it expects with `fakeSupabase.onRpc()` and `fakeSupabase.onTable()`, and
+ * reads what the app sent from `fakeSupabase.calls`. A call with no answer resolves to an error
+ * (so the screen shows its error state) and is listed in `fakeSupabase.unanswered`.
+ * `fakeSupabase.reset()` runs before every test (see `src/test/setup.ts`).
+ */
+
+export type FakeError = { message: string; code?: string };
+export type FakeResult = { data?: unknown; error?: FakeError | null; count?: number | null };
+
+export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+
+/** One query the app built with `from(table)`, as the fake saw it. */
+export type TableQuery = {
+  table: string;
+  action: TableAction;
+  /** The rows passed to insert, upsert or update. */
+  values?: unknown;
+  /** Filters in the order they were added, for example `{ op: 'eq', column: 'user_id', value: 'u1' }`. */
+  filters: { op: string; column: string; value: unknown }[];
+  /** `single()` or `maybeSingle()`, if the query ended with one. */
+  single?: 'single' | 'maybeSingle';
+};
+
+type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
+type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
+type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
+type AuthListener = (event: string, session: Session | null) => void;
+type ChangeFilter = { event: string; schema?: string; table?: string };
+type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
+type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[] };
+
+const FILTERS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'match', 'not', 'or'];
+const MODIFIERS = ['order', 'limit', 'range', 'abortSignal'];
+
+function createState() {
+  return {
+    rpc: new Map<string, RpcHandler>(),
+    tables: new Map<string, TableHandler>(),
+    functions: new Map<string, FunctionHandler>(),
+    session: null as Session | null,
+    listeners: new Set<AuthListener>(),
+    channels: [] as FakeChannel[],
+    calls: {
+      rpc: [] as { name: string; args: R
+… [4,557 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:24)
+
+I'll keep Log out on the Profile tab: the tests show it's meant to stay usable even when the profile fails to load. Settings will be a gear in the profile bar. Writing the safety API first:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-49\src\features\safety\api.ts`
+- **content**:
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+/** Someone who can be reported or blocked. */
+export type SafetyUser = { id: string; username: string };
+
+/** What a report is about (`reports.target_type`), and who's behind it. */
+export type ReportTarget =
+  | { type: 'stream'; streamId: string; user: SafetyUser }
+  | { type: 'user'; user: SafetyUser }
+  | { type: 'chat_message'; messageId: number; user: SafetyUser };
+
+/** Hi-fi R1's reasons, in its order (decision 023). */
+export const REPORT_REASONS = [
+  'Spam or scam',
+  'Harassment or hate',
+  'Sexual content',
+  'Violence or threats',
+  'Self-harm',
+  'Someone under 13',
+  'Something else',
+] as const;
+
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/** The optional details (R2): with the reason, inside the schema's 500-character `reports.reason`. */
+export const REPORT_DETAILS_MAX = 450;
+
+/** "Report stream", "Report @nova", "Report message" (R1's title). */
+export function reportTitle(target: ReportTarget): string {
+  if (target.type === 'stream') return 'Report stream';
+  if (target.type === 'chat_message') return 'Report message';
+  return `Report @${target.user.username}`;
+}
+
+/** `reports.reason`: the reason, then the details if there are any. */
+export function reportReasonText(reason: ReportReason, details: string): string {
+  const extra = details.trim().slice(0, REPORT_DETAILS_MAX);
+  return extra ? `${reason}: ${extra}` : reason;
+}
+
+function targetId(target: ReportTarget): string {
+  if (target.type === 'stream') return target.streamId;
+  if (target.type === 'chat_message') return String(target.messageId);
+  return target.user.id;
+}
+
+/** Files a report as the signed-in user (`reports`: insert-only for users, decision 023). */
+export async function fileReport(target: ReportTarget, reason: ReportReason, details: string): Promise<void> {
+  const { error } = await getSupabase()
+    .from('reports')
+    .insert({ target_type: target.type, target_id: targetId(target), reason: reportReasonText(reason, details) });
+  if (error) throw new Error(error.message);
+}
+
+type BlockListener = (userId: string, blocked: boolean) => void;
+const blockListeners = new Set<BlockListener>();
+
+/**
+ * Tells every screen that's showing this person (the feed, chat, a profile) that they were blocked
+ * or unblocked here. Returns the unsubscribe.
+ */
+export function onBlockChange(listener: BlockListener): () => void {
+  blockListeners.add(listener);
+  return () => {
+    blockListeners.delete(listener);
+  };
+}
+
+function emitBlockChange(userId: string, blocked: boolean) {
+  for (const listener of blockListeners) listener(userId, blocked);
+}
+
+export async function blockUser(viewerId: string, userId: string): Promise<void> {
+  const { error } = await getSupabase().from('blocks').insert({ blocker_id: viewerId, blocked_id: userId });
+  // 23505: already blocked (another device, a double tap), which is the state we wanted.
+  if (error && error.code !== '23505') throw new Error(error.message);
+  emitBlockChange(userId, true);
+}
+
+export async function unblockUser(viewerId: string, userId: string): Promise<void> {
+  const { error } = await getSupabase().from('blocks').delete().eq('blocker_id', viewerId).eq('blocked_id', userId);
+  if (error) throw new Error(error.message);
+  emitBlockChange(userId, false);
+}
+
+export type BlockedAccount = { id: string; username: string; avatarUrl: string | null; blockedAt: string };
+
+/** P5's list: the viewer's blocks, newest first. */
+export async function fetchBlockedAccounts(viewerId: string): Promise<BlockedAccount[]> {
+  const { data, error } = await getSupabase()
+    .from('blocks')
+    .select('blocked_id, created_at, profile:profiles!blocks_blocked_id_fkey(username, avatar_url)')
+    .eq('blocker_id', viewerId)
+    .order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  type Row = { blocked_id: string; created_at: string; profile: { username: string; avatar_url: string | null } | null };
+  return ((data ?? []) as unknown as Row[])
+    .filter((r) => r.profile)
+    .map((r) => ({ id: r.blocked_id, username: r.profile!.username, avatarUrl: r.profile!.avatar_url, blockedAt: r.created_at }));
+}
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-49\src\features\safety\api.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -n 40,66p src/lib/database.types.ts | grep -E "Row|created_at|foreignKeyName" ; grep -n "check (blocker_id" supabase/migrations/20261115000000_initial_schema.sql; sed -n 211,218p supabase/migrations/20261115000000_initial_schema.sql
+```
+- **description**: `Check the blocks columns and foreign key names`
+
+<details><summary>Result</summary>
+
+```
+Row: {
+                    "blocked_id": string,"blocker_id": string,"created_at": string
+                    "blocked_id": string,"blocker_id": string,"created_at"?: string
+                    "blocked_id"?: string,"blocker_id"?: string,"created_at"?: string
+      foreignKeyName: "blocks_blocked_id_fkey"
+      foreignKeyName: "blocks_blocker_id_fkey"
+216:  check (blocker_id <> blocked_id)
+create table public.blocks (
+  blocker_id uuid not null references public.profiles (id) on delete cascade,
+  blocked_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (blocker_id, blocked_id),
+  check (blocker_id <> blocked_id)
+);
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:24)
+
+Now the shared provider, which holds the ⋯ menu (W4/R0), the two-step report flow (R1–R3) and the block dialog (B1):
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-49\src\features\safety\safety-provider.tsx`
+- **content**:
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import {
+  blockUser,
+  fileReport,
+  REPORT_DETAILS_MAX,
+  REPORT_REASONS,
+  reportTitle,
+  type ReportReason,
+  type ReportTarget,
+  type SafetyUser,
+} from './api';
+
+type ActionsOptions = { onViewProfile?: () => void };
+
+type Safety = {
+  /** The ⋯ menu for a stream (W4), a chat message (R0) or a profile: report, block, view profile. */
+  openActions: (target: ReportTarget, options?: ActionsOptions) => void;
+  /** The report flow (R1 → R2 → R3). */
+  report: (target: ReportTarget) => void;
+  /** "Block nova?" (B1). */
+  block: (user: SafetyUser) => void;
+};
+
+const SafetyContext = createContext<Safety | null>(null);
+
+type Open =
+  | { kind: 'actions'; target: ReportTarget; options: ActionsOptions }
+  | { kind: 'report'; target: ReportTarget }
+  | { kind: 'block'; user: SafetyUser }
+  | null;
+
+/**
+ * Report and block (P3-APP-11), from anywhere in the app: one menu, one report flow and one block
+ * dialog, so every place that offers them (the feed's ⋯, a chat message, a profile) behaves the
+ * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
+ * block through `onBlockChange` (./api).
+ */
+export function SafetyProvider({ children }: { children: ReactNode }) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [open, setOpen] = useState<Open>(null);
+  const close = useCallback(() => setOpen(null), []);
+
+  const guard = useCallback(
+    (next: Exclude<Open, null>) => {
+      if (!viewerId) {
+        setOpen(null);
+        router.push('/auth/sign-up');
+        return;
+      }
+      setOpen(next);
+    },
+    [viewerId],
+  );
+
+  const value = useMemo<Safety>(
+    () => ({
+      openActions: (target, options = {}) => guard({ kind: 'actions', target, options }),
+      report: (target) => guard({ kind: 'report', target }),
+      block: (user) => guard({ kind: 'block', user }),
+    }),
+    [guard],
+  );
+
+  return (
+    <SafetyContext.Provider value={value}>
+      {children}
+      {open?.kind === 'actions' ? (
+        <ActionsSheet
+          target={open.target}
+          onViewProfile={open.options.onViewProfile}
+          onReport={() => setOpen({ kind: 'report', target: open.target })}
+          onBlock={() => setOpen({ kind: 'block', user: open.target.user })}
+          onClose={close}
+        />
+      ) : null}
+      {open?.kind === 'report' && viewerId ? <ReportFlow target={open.target} viewerId={viewerId} onClose={close} /> : null}
+      {open?.kind === 'block' && viewerId ? <BlockDialog user={open.user} viewerId={viewerId} onClose={close} /> : null}
+    </SafetyContext.Provider>
+  );
+}
+
+export function useSafety(): Safety {
+  const safety = useContext(SafetyContext);
+  if (!safety) throw new Error('useSafety needs a SafetyProvider (src/app/_layout.tsx)');
+  return safety;
+}
+
+function Sheet({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+      <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
+      <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]} accessibilityViewIsModal aria-label={label}>
+        <View style={styles.handle} />
+        {children}
+      </View>
+    </Modal>
+  );
+}
+
+function MenuRow({ label, icon, danger, onPress }: { label: string; icon: keyof typeof Ionicons.glyphMap; danger?: boolean; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+      <Ionicons name={icon} size={22} color={danger ? colors.live : colors.text} />
+      <AppText variant="bodyStrong" style={danger ? styles.danger : undefined}>
+        {label}
+      </AppText>
+    </Pressable>
+  );
+}
+
+function ActionsSheet({
+  target,
+  onViewProfile,
+  onReport,
+  onBlock,
+  onClose,
+}: {
+  target: ReportTarget;
+  onViewProfile?: () => void;
+  onReport: () => void;
+  onBlock: () => void;
+  onClose: () => void;
+}) {
+  const name = target.user.username;
+  const heading = target.type === 'chat_message' ? `Message from ${name}` : name;
+  return (
+    <Sheet label={heading} onClose={onClose}>
+      <AppText variant="heading" style={styles.sheetTitle} numberOfLines={1}>
+        {heading}
+      </AppText>
+      <MenuRow label={reportTitle(target)} icon="flag-outline" danger onPress={onReport} />
+      <MenuRow label={`Block ${name}`} icon="ban-outline" danger onPress={onBlock} />
+      {onViewProfile ? (
+        <MenuRow
+          label="View profile"
+          icon="person-circle-outline"
+          onPress={() => {
+            onClose();
+            onViewProfile();
+          }}
+        />
+      ) : null}
+      <Button label="Cancel" variant="secondary" onPress={onClose} />
+    </Sheet>
+  );
+}
+
+type ReportStep = { step: 1 } | { step: 2; reason: ReportReason } | { step: 3; blocked: boolean };
+
+function ReportFlow({ target, viewerId, onClose }: { target: ReportTarget; viewerId: string; onClose: () => void }) {
+  const [state, setState] = useState<ReportStep>({ step: 1 });
+  const [reason, setReason] = useState<ReportReason | null>(null);
+  const [details, setDetails] = useState('');
+  const [alsoBlock, setAlsoBlock] = useState(false);
+  const [sending, setSending] = useS
+… [8,642 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-49\src\features\safety\safety-provider.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:25)
+
+Now wiring it in. First, how the chat and feed tests render, so the provider doesn't break them:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && grep -n "render(\|renderWithApp(" src/features/chat/__tests__/*.tsx src/features/feed/__tests__/*.tsx src/features/profile/__tests__/*.tsx | head -20; sed -n 1,30p src/test/expo-router.tsx
+```
+- **description**: `See how chat, feed and profile tests render`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/__tests__/chat-ui.test.tsx:42:    await render(
+src/features/chat/__tests__/chat-ui.test.tsx:63:    await render(
+src/features/chat/__tests__/chat-ui.test.tsx:79:    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+src/features/chat/__tests__/chat-ui.test.tsx:89:    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="sheet" onClose={onClose} />);
+src/features/chat/__tests__/chat-ui.test.tsx:107:    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+src/features/chat/__tests__/chat-ui.test.tsx:116:    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:130:    await render(<ChatPanel chat={chatState({ signedIn: false })} streamerId="streamer" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:137:    await render(<ChatPanel chat={chatState()} streamerId="streamer" readOnly variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:144:    const view = await render(<ChatPanel chat={chatState({ status: 'loading' })} streamerId="s" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:148:    await view.rerender(<ChatPanel chat={chat} streamerId="s" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/chat-ui.test.tsx:152:    await view.rerender(<ChatPanel chat={chatState({ messages: [] })} streamerId="s" readOnly={false} variant="docked" />);
+src/features/chat/__tests__/use-chat.test.tsx:48:  await renderWithApp(<Harness streamId="s1" active />);
+src/features/chat/__tests__/use-chat.test.tsx:74:  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+src/features/chat/__tests__/use-chat.test.tsx:88:  const view = await renderWithApp(<Harness streamId="s1" active={false} />);
+src/features/chat/__tests__/use-chat.test.tsx:92:  await view.rerender(<Harness streamId="s1" active />);
+src/features/chat/__tests__/use-chat.test.tsx:96:  await view.rerender(<Harness streamId="s1" active={false} />);
+src/features/chat/__tests__/use-chat.test.tsx:103:  await renderWithApp(<Harness streamId="s1" active />);
+src/features/chat/__tests__/use-chat.test.tsx:114:    await renderWithApp(<Harness streamId="s1" active />);
+src/features/chat/__tests__/use-chat.test.tsx:133:    await re
+… [1,175 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+def edit(p, pairs):
+    s=io.open(p,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in s else '\n'
+    for old,new in pairs:
+        old=old.replace('\n',nl); new=new.replace('\n',nl)
+        assert s.count(old)==1,(p,old[:60])
+        s=s.replace(old,new)
+    io.open(p,'w',encoding='utf-8',newline='').write(s)
+
+edit('src/app/_layout.tsx',[
+("import { AuthProvider } from '@/features/auth/session';\n","import { AuthProvider } from '@/features/auth/session';\nimport { SafetyProvider } from '@/features/safety/safety-provider';\n"),
+("    <AuthProvider>\n      <ThemeProvider value={navigationTheme}>","    <AuthProvider>\n      <SafetyProvider>\n      <ThemeProvider value={navigationTheme}>"),
+("          <Stack.Screen name=\"u/[username]\" />\n        </Stack>\n      </ThemeProvider>\n    </AuthProvider>","          <Stack.Screen name=\"u/[username]\" />\n          <Stack.Screen name=\"settings/index\" />\n          <Stack.Screen name=\"settings/blocked\" />\n        </Stack>\n      </ThemeProvider>\n      </SafetyProvider>\n    </AuthProvider>"),
+])
+edit('src/test/render.tsx',[
+("import { AuthProvider } from '@/features/auth/session';\n","import { AuthProvider } from '@/features/auth/session';\nimport { SafetyProvider } from '@/features/safety/safety-provider';\n"),
+("      <AuthProvider>{children}</AuthProvider>","      <AuthProvider>\n        <SafetyProvider>{children}</SafetyProvider>\n      </AuthProvider>"),
+])
+EOF
+npx prettier --check src/app/_layout.tsx 2>&1 | tail -1
+```
+- **description**: `Add SafetyProvider to the root layout and the test wrapper`
+
+<details><summary>Result</summary>
+
+```
+[[33mwarn[39m] Code style issues found in the above file. Run Prettier with --write to fix.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:26)
+
+The repo doesn't use Prettier, so I'll ignore that warning and just fix the indentation by hand:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+p='src/app/_layout.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+L=s.split(nl)
+a=next(i for i,l in enumerate(L) if l.strip()=='<SafetyProvider>')
+b=next(i for i,l in enumerate(L) if l.strip()=='</SafetyProvider>')
+for i in range(a+1,b): L[i]='  '+L[i]
+io.open(p,'w',encoding='utf-8',newline='').write(nl.join(L))
+EOF
+sed -n '/return (/,/^}/p' src/app/_layout.tsx
+```
+- **description**: `Indent the layout's children under SafetyProvider`
+
+<details><summary>Result</summary>
+
+```
+return (
+    <AuthProvider>
+      <SafetyProvider>
+        <ThemeProvider value={navigationTheme}>
+          <StatusBar style="light" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="onboarding" />
+            <Stack.Screen name="auth" />
+            <Stack.Screen name="u/[username]" />
+            <Stack.Screen name="settings/index" />
+            <Stack.Screen name="settings/blocked" />
+          </Stack>
+        </ThemeProvider>
+      </SafetyProvider>
+    </AuthProvider>
+  );
+}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:26)
+
+Now the chat side: a long-press (and screen-reader actions) on a message, and hiding messages as soon as someone is blocked.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 1,60p src/features/chat/use-chat.ts; sed -n 98,125p src/features/chat/use-chat.ts`
+- **description**: `Read use-chat's state and return value`
+
+<details><summary>Result</summary>
+
+```
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
+import { draftProblem, mergeMessages, removeMessage, withoutBlocked, type ChatMessage } from './chat-list';
+
+export type ChatStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export type SendResult = { ok: true } | { ok: false; reason: 'signed-out' } | { ok: false; reason: 'error'; message: string };
+
+type InsertRow = { id: number; stream_id: string; user_id: string; text: string; created_at: string };
+
+/**
+ * One stream's chat (P3-APP-05): the recent history, then new messages over Realtime
+ * (`chat_messages` is in the publication). Only while `active` (the card on screen): the channel
+ * is closed when the card leaves the screen, and the history is loaded again when it comes back.
+ * Messages from accounts the viewer has blocked are left out.
+ */
+export function useChat(streamId: string, active: boolean) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id;
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [status, setStatus] = useState<ChatStatus>('idle');
+  const [blocked, setBlocked] = useState<ReadonlySet<string>>(() => new Set());
+  const blockedRef = useRef(blocked);
+  // When this device received each message, for the collapsed overlay's fade (history is old).
+  const [arrivedAt] = useState(() => new Map<number, number>());
+  const [reloadKey, setReloadKey] = useState(0);
+  const instance = useId();
+
+  useEffect(() => {
+    blockedRef.current = blocked;
+  }, [blocked]);
+
+  useEffect(() => {
+    if (!active || !isSupabaseConfigured) return;
+    let live = true;
+    // Loading is the point of this effect; state updates arrive after the requests.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStatus('loading');
+    setMessages([]);
+    arrivedAt.clear();
+
+    const add = (message: ChatMessage) => {
+      if (!live || blockedRef.current.has(message.user_id)) return;
+      if (!arrivedAt.has(message.id)) arrivedAt.set(message.id, Date.now());
+      setMessages((current) => mergeMessages(current, [message]));
+    };
+
+    const supabase = getSupabase();
+    // Subscribe before loading the history, so nothing sent in between is missed (duplicates are
+    // merged by id).
+    const channel = 
+… [1,362 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+def edit(p, pairs):
+    s=io.open(p,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in s else '\n'
+    for old,new in pairs:
+        old=old.replace('\n',nl); new=new.replace('\n',nl)
+        assert s.count(old)==1,(p,old[:60])
+        s=s.replace(old,new)
+    io.open(p,'w',encoding='utf-8',newline='').write(s)
+
+edit('src/features/chat/use-chat.ts',[
+("import { useAuth } from '@/features/auth/session';\n","import { useAuth } from '@/features/auth/session';\nimport { onBlockChange } from '@/features/safety/api';\n"),
+(" * Messages from accounts the viewer has blocked are left out.\n */"," * Messages from accounts the viewer has blocked are left out, including someone blocked while the\n * chat is open (P3-APP-11).\n */"),
+("  useEffect(() => {\n    blockedRef.current = blocked;\n  }, [blocked]);\n",
+ "  useEffect(() => {\n    blockedRef.current = blocked;\n  }, [blocked]);\n\n  // Blocked here (a chat message, a profile): their messages go at once. Unblocked: new ones show\n  // again; older ones come back with the next history load.\n  useEffect(\n    () =>\n      onBlockChange((userId, isBlocked) => {\n        const next = new Set(blockedRef.current);\n        if (isBlocked) next.add(userId);\n        else next.delete(userId);\n        blockedRef.current = next;\n        setBlocked(next);\n        if (isBlocked) setMessages((current) => withoutBlocked(current, next));\n      }),\n    [],\n  );\n"),
+("    () => ({ messages, status, arrivedAt, signedIn: !!viewerId, send, retry }),","    () => ({ messages, status, arrivedAt, signedIn: !!viewerId, viewerId: viewerId ?? null, send, retry }),"),
+])
+edit('src/features/chat/chat-panel.tsx',[
+("  signedIn: boolean;\n  send:","  signedIn: boolean;\n  /** The signed-in viewer: their own messages have no report or block. */\n  viewerId?: string | null;\n  send:"),
+("  onClose?: () => void;\n};\n","  onClose?: () => void;\n  /** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */\n  onMessageActions?: (message: ChatMessage) => void;\n};\n"),
+("export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Props) {","export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {"),
+("            renderItem={({ item }) => <Line message={item} streamer={item.user_id === streamerId} />}",
+ "            renderItem={({ item }) => (\n              <Line\n                message={item}\n                streamer={item.user_id === streamerId}\n                onActions={onMessageActions && item.user_id !== chat.viewerId ? () => onMessageActions(item) : undefined}\n              />\n            )}"),
+("function Line({ message, streamer }: { message: ChatMessage; streamer: boolean }) {\n  return (\n    <AppText\n      style={styles.line}\n      accessibilityLabel={`${message.username}${streamer ? ', streamer' : ''}: ${message.text}`}>\n      <AppText variant=\"bodyStrong\" style={streamer ? styles.streamerName : styles.name}>\n        {message.username}\n        {streamer ? ' · streamer' : ''}\n      </AppText>\n      {'  '}\n      {message.text}\n    </AppText>\n  );\n}",
+ "function Line({ message, streamer, onActions }: { message: ChatMessage; streamer: boolean; onActions?: () => void }) {\n  const label = `${message.username}${streamer ? ', streamer' : ''}: ${message.text}`;\n  const text = (\n    <AppText style={styles.line} accessibilityLabel={onActions ? undefined : label}>\n      <AppText variant=\"bodyStrong\" style={streamer ? styles.streamerName : styles.name}>\n        {message.username}\n        {streamer ? ' · streamer' : ''}\n      </AppText>\n      {'  '}\n      {message.text}\n    </AppText>\n  );\n  if (!onActions) return text;\n  // Long-press opens R0's menu. Screen readers get Report and Block as actions instead (hi-fi R0:\n  // long-press is never the only way); both open the same menu.\n  return (\n    <Pressable\n      onLongPress={onActions}\n      accessible\n      accessibilityLabel={label}\n      accessibilityHint=\"Long-press for report and block\"\n      accessibilityActions={[\n        { name: 'longpress', label: 'Report or block' },\n        { name: 'activate', label: 'Report or block' },\n      ]}\n      onAccessibilityAction={onActions}>\n      {text}\n    </Pressable>\n  );\n}"),
+])
+EOF
+echo done
+```
+- **description**: `Add block handling to use-chat and long-press actions to chat lines`
+
+<details><summary>Result</summary>
+
+```
+done
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:26)
+
+Now the feed: a "More" (⋯) button on the action rail, and removing a streamer's cards from the feed once they're blocked.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && grep -n "<ChatPanel" -A8 src/features/feed/live-feed.tsx; grep -n "const openProfile\|router\b\|^import" src/features/feed/live-feed.tsx | head -30; sed -n 315,345p src/features/feed/live-feed.tsx; grep -n "  onChatOpenChange,\n}" src/features/feed/stream-card.tsx; sed -n 60,75p src/features/feed/stream-card.tsx
+```
+- **description**: `Read where LiveFeed renders cards and the docked chat`
+
+<details><summary>Result</summary>
+
+```
+419:          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
+420-        </View>
+421-      ) : null}
+422-    </View>
+423-  );
+424-}
+425-
+426-function SkeletonCard() {
+427-  return (
+1:import AsyncStorage from '@react-native-async-storage/async-storage';
+2:import * as Haptics from 'expo-haptics';
+3:import { router, useLocalSearchParams } from 'expo-router';
+4:import { useCallback, useEffect, useRef, useState } from 'react';
+5:import {
+19:import { useSafeAreaInsets } from 'react-native-safe-area-context';
+21:import { AppText } from '@/components/ui/app-text';
+22:import { Button } from '@/components/ui/button';
+23:import { LivePill } from '@/components/ui/live-pill';
+24:import { useAuth } from '@/features/auth/session';
+25:import { ChatPanel } from '@/features/chat/chat-panel';
+26:import { useChat } from '@/features/chat/use-chat';
+27:import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+28:import { useReducedMotion } from '@/hooks/use-reduced-motion';
+29:import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+31:import { fetchFeedRow, setFollowing } from './api';
+32:import { EndCard, NobodyLive } from './cold-start';
+33:import type { FeedItem, FeedMode } from './feed-list';
+34:import { createFirstFrameTimer, summarize } from './first-frame-timer';
+35:import { StreamCard } from './stream-card';
+36:import { useFeed } from './use-feed';
+37:import { usePlaybackAllowed } from './use-playback-allowed';
+38:import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+39:import { useViewerHeartbeat } from './viewer-heartbeat';
+152:    router.setParams({ stream: undefined });
+177:  const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);
+251:        router.push('/auth/sign-up');
+267:        router.push('/auth/sign-up');
+296:            <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+297:            <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
+            keyExtractor={(i) => i.stream_id}
+            renderItem={({ item, index }) => (
+              <StreamCard
+                item={item}
+                height={height}
+                active={!onEndCard && index === activeIndex}
+                mounted={Math.abs(index - activeIndex) <= 1}
+                playbackAllowed={playbackAllowed}
+                muted={muted}
+                onMutedChange={setMuted}
+              
+… [1,212 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+def edit(p, pairs):
+    s=io.open(p,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in s else '\n'
+    for old,new in pairs:
+        old=old.replace('\n',nl); new=new.replace('\n',nl)
+        assert s.count(old)==1,(p,old[:60])
+        s=s.replace(old,new)
+    io.open(p,'w',encoding='utf-8',newline='').write(s)
+
+edit('src/features/feed/stream-card.tsx',[
+("  onChatOpenChange?: (open: boolean) => void;\n};","  onChatOpenChange?: (open: boolean) => void;\n  /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */\n  onMore?: (item: FeedItem) => void;\n  /** Long-press on a chat message: report or block its author (R0). */\n  onMessageActions?: ChatPanelProps['onMessageActions'];\n};"),
+("import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';","import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';"),
+("  onChatOpenChange,\n}: Props) {","  onChatOpenChange,\n  onMore,\n  onMessageActions,\n}: Props) {"),
+("            <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />\n            <AppText variant=\"caption\">{muted ? 'Sound off' : 'Sound on'}</AppText>\n          </Pressable>\n",
+ "            <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />\n            <AppText variant=\"caption\">{muted ? 'Sound off' : 'Sound on'}</AppText>\n          </Pressable>\n          {onMore ? (\n            <Pressable\n              accessibilityRole=\"button\"\n              accessibilityLabel=\"More\"\n              accessibilityHint={`Report or block ${item.streamer_username}`}\n              onPress={() => onMore(item)}\n              style={styles.railButton}>\n              <Ionicons name=\"ellipsis-horizontal\" size={28} color={colors.text} />\n              <AppText variant=\"caption\">More</AppText>\n            </Pressable>\n          ) : null}\n"),
+("          variant=\"sheet\"\n          onClose={() => onChatOpenChange?.(false)}","          variant=\"sheet\"\n          onClose={() => onChatOpenChange?.(false)}\n          onMessageActions={onMessageActions}"),
+])
+edit('src/features/chat/chat-panel.tsx',[("type Props = {\n  chat: ChatState;","export type ChatPanelProps = Props;\n\ntype Props = {\n  chat: ChatState;")])
+
+edit('src/features/feed/live-feed.tsx',[
+("import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';","import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';\nimport type { ChatMessage } from '@/features/chat/chat-list';\nimport { useSafety } from '@/features/safety/safety-provider';"),
+("  const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);",
+ "  const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);\n\n  // Report and block (P3-APP-11): the rail's ⋯ (W4) and a long-press on a chat message (R0).\n  const safety = useSafety();\n  const viewerId = session?.user.id;\n  const openStreamActions = useCallback(\n    (item: FeedItem) =>\n      safety.openActions(\n        { type: 'stream', streamId: item.stream_id, user: { id: item.streamer_id, username: item.streamer_username } },\n        { onViewProfile: () => openProfile(item) },\n      ),\n    [safety, openProfile],\n  );\n  const openMessageActions = useCallback(\n    (m: ChatMessage) =>\n      safety.openActions(\n        { type: 'chat_message', messageId: m.id, user: { id: m.user_id, username: m.username } },\n        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },\n      ),\n    [safety],\n  );"),
+("                onChatOpenChange={setChatOpen}\n              />","                onChatOpenChange={setChatOpen}\n                onMore={item.streamer_id === viewerId ? undefined : openStreamActions}\n                onMessageActions={openMessageActions}\n              />"),
+("          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant=\"docked\" />",
+ "          <ChatPanel\n            chat={chat}\n            streamerId={active.streamer_id}\n            readOnly={!!active.ended}\n            variant=\"docked\"\n            onMessageActions={openMessageActions}\n          />"),
+])
+edit('src/features/feed/use-feed.ts',[
+("import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';","import { onBlockChange } from '@/features/safety/api';\n\nimport { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';"),
+("  // A follow saved anywhere else (a profile page) shows on this feed's cards too.\n  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);",
+ "  // A follow saved anywhere else (a profile page) shows on this feed's cards too.\n  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);\n\n  // Blocking a streamer takes their streams out of the feed at once (`get_feed` leaves them out\n  // from the next load); the card on screen gives way to the next one (P3-APP-11).\n  useEffect(\n    () =>\n      onBlockChange((userId, blocked) => {\n        if (blocked) setItems((current) => current.filter((i) => i.streamer_id !== userId));\n      }),\n    [],\n  );"),
+])
+EOF
+cd /c/Users/sncha/gametime-wt-49 && npx tsc --noEmit -p . 2>&1 | head -20
+```
+- **description**: `Add the More button and chat actions to the feed, and typecheck`
+
+<details><summary>Result</summary>
+
+```
+npm warn exec The following package was not found and will be installed: tsc@2.0.4
+npm warn deprecated tsc@2.0.4: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+[41m                                                                               [0m
+[41m[37m                This is not the tsc command you are looking for                [0m
+[41m                                                                               [0m
+
+To get access to the TypeScript compiler, [34mtsc[0m, from the command line either:
+
+- Use [1mnpm install typescript[0m to first add TypeScript to your project [1mbefore[0m using npx
+- Use [1myarn[0m to avoid accidentally running code from un-installed packages
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:27)
+
+This worktree has no `node_modules` yet. Installing in the background while I write the Settings screens:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && npm ci --no-audit --no-fund 2>&1 | tail -2`
+- **description**: `Install the #49 worktree's dependencies`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 40,82p src/app/\(tabs\)/profile.tsx; cat src/features/legal/legal-links.tsx | head -40; cat src/app/legal/terms.tsx`
+- **description**: `Read the profile tab footer, legal links and the terms route`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b72vvpzcj. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\b72vvpzcj.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
+          </View>
+          <LegalLinks />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <FullProfile
+      who={{ id: session.user.id }}
+      footer={
+        <View style={styles.footer}>
+          <AppText variant="caption" color="textSecondary">
+            Signed in as {session.user.email}
+          </AppText>
+          <Button
+            label={signingOut ? 'Logging out…' : 'Log out'}
+            variant="secondary"
+            disabled={signingOut}
+            onPress={async () => {
+              setSigningOut(true);
+              try {
+                await signOut();
+              } finally {
+                setSigningOut(false);
+              }
+            }}
+          />
+          <LegalLinks />
+        </View>
+      }
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
+  safe: { flex: 1, backgroundColor: colors.background },
+  signedOut: { flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.md, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  actions: { gap: spacing.md, marginTop: spacing.md },
+  footer: { gap: spacing.md, marginTop: spacing.xl },
+});
+import { Link } from 'expo-router';
+import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { minTouchTarget, spacing } from '@/theme/tokens';
+
+/** Links to the Terms of Service and the Community Guidelines (P2-DES-03). */
+export function LegalLinks({ style }: { style?: ViewStyle }) {
+  return (
+    <View style={[styles.row, style]}>
+      <Link href="/legal/terms" asChild>
+        <Pressable accessibilityRole="link" accessibilityLabel="Terms of Service" hitSlop={spacing.xs} style={styles.link}>
+          <AppText variant="caption" color="primary">
+            Terms of Service
+          </AppText>
+        </Pressable>
+      </Link>
+      <AppText variant="caption" color="textSecondary" importantForAccessibility="no" accessibilityElementsHidden>
+        ·
+      </AppText>
+      <Link href="/legal/community-guidelines" asChild>
+        <Pressable accessibilityRole="link" accessibilityLabel="Community Guidelines" hitSlop={spacing.xs} style={styles.link}>
+          <AppText variant="caption" color="primary">
+            Community Guidelines
+          </AppText>
+  
+… [619 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:27)
+
+Writing the Settings (P4) and Blocked accounts (P5) screens:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-49\src\features\safety\settings-screens.tsx`
+- **content**:
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, type Href } from 'expo-router';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { blockUser, fetchBlockedAccounts, unblockUser, type BlockedAccount } from './api';
+
+const MAX_WIDTH = 640;
+
+function Screen({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <View style={styles.bar}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/profile'))}
+          hitSlop={spacing.sm}
+          style={styles.barButton}>
+          <Ionicons name="chevron-back" size={26} color={colors.text} />
+        </Pressable>
+        <AppText variant="heading" accessibilityRole="header" numberOfLines={1} style={styles.barTitle}>
+          {title}
+        </AppText>
+      </View>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.column}>{children}</View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <AppText variant="caption" color="textSecondary" accessibilityRole="header">
+        {title}
+      </AppText>
+      <View style={styles.group}>{children}</View>
+    </View>
+  );
+}
+
+function Row({ label, href }: { label: string; href: Href }) {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={label}
+      onPress={() => router.push(href)}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+      <AppText style={styles.flex}>{label}</AppText>
+      <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+    </Pressable>
+  );
+}
+
+/**
+ * Settings (hi-fi P4, P3-APP-11), a stack screen over Profile. Signed out: only About. The chat
+ * filter row comes with its screen (P3-APP-13, #51), the contact row with P3-APP-17 (#185).
+ */
+export function SettingsScreen() {
+  const { session, signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+
+  return (
+    <Screen title="Settings">
+      {session ? (
+        <Section title="Safety">
+          <Row label="Blocked accounts" href="/settings/blocked" />
+        </Section>
+      ) : null}
+      <Section title="About">
+        <Row label="Terms of Service" href="/legal/terms" />
+        <Row label="Community Guidelines" href="/legal/community-guidelines" />
+      </Section>
+      {session ? (
+        <Button
+          label={signingOut ? 'Logging out…' : 'Log out'}
+          variant="secondary"
+          disabled={signingOut}
+          onPress={async () => {
+            setSigningOut(true);
+            try {
+              await signOut();
+              router.replace('/profile');
+            } finally {
+              setSigningOut(false);
+            }
+          }}
+        />
+      ) : null}
+    </Screen>
+  );
+}
+
+type ListState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; accounts: BlockedAccount[] };
+
+function blockedOn(iso: string): string {
+  return `Blocked ${new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+}
+
+/**
+ * Blocked accounts (hi-fi P5): the viewer's block list, newest first. Unblock is immediate and the
+ * row offers Undo until the screen is left. Blocking happens elsewhere (the ⋯ menu, a chat
+ * message, a profile).
+ */
+export function BlockedAccountsScreen() {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [state, setState] = useState<ListState>({ status: 'loading' });
+  // Unblocked on this visit: the row stays with Undo.
+  const [unblocked, setUnblocked] = useState<ReadonlySet<string>>(() => new Set());
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    if (!viewerId) return;
+    setState({ status: 'loading' });
+    try {
+      setState({ status: 'ready', accounts: await fetchBlockedAccounts(viewerId) });
+    } catch (e) {
+      console.warn('Loading blocked accounts failed', e);
+      setState({ status: 'error' });
+    }
+  }, [viewerId]);
+
+  useEffect(() => {
+    // Loading is the point of this effect; state updates arrive after the request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load();
+  }, [load]);
+
+  const toggle = async (account: BlockedAccount) => {
+    if (!viewerId) return;
+    const undo = unblocked.has(account.id);
+    setBusy(account.id);
+    setError(null);
+    try {
+      if (undo) await blockUser(viewerId, account.id);
+      else await unblockUser(viewerId, account.id);
+      setUnblocked((current) => {
+        const next = new Set(current);
+        if (undo) next.delete(account.id);
+        else next.add(account.id);
+        return next;
+      });
+    } catch (e) {
+      console.warn('Changing a block failed', e);
+      setError(undo ? `Couldn't block ${account.username} again. Try again.` : `Couldn't unblock ${account.username}. Try again.`);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  let content: ReactNode;
+  if (!viewerId) {
+    content = <AppText color="textSecondary">Log in to see the accounts you&apos;ve blocked.</AppText>;
+  } else if (state.status === 'loading') {
+    content = <ActivityIndicator color={colors.primary} accessibilityLabel="Loading blocked accounts" />;
+  } else if (state.status === 'error') {
+    content = (
+     
+… [2,773 more characters cut]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && mkdir -p src/app/settings && printf "import { SettingsScreen } from '@/features/safety/settings-screens';\n\nexport default SettingsScreen;\n" > src/app/settings/index.tsx && printf "import { BlockedAccountsScreen } from '@/features/safety/settings-screens';\n\nexport default BlockedAccountsScreen;\n" > src/app/settings/blocked.tsx && grep -n "Avatar\b.*Props\|uri" src/components/ui/avatar.tsx | head -3; grep -rn "export default" src/app/u/\[username\].tsx
+```
+- **description**: `Add the settings routes and check the Avatar props`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-49\src\features\safety\settings-screens.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+10:  uri?: string | null;
+14:export function Avatar({ username, uri, size = 40 }: AvatarProps) {
+16:  if (uri) {
+6:export default function UserProfileScreen() {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:27)
+
+Now the profile: a ⋯ button for other people's profiles, a gear for your own that opens Settings, and a link to the block list on a profile you've blocked.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 15,40p src/features/profile/api.ts`
+- **description**: `Read the Profile type`
+
+<details><summary>Result</summary>
+
+```
+};
+
+export type Profile = {
+  id: string;
+  username: string;
+  avatarUrl: string | null;
+  bio: string | null;
+  followerCount: number;
+  followingCount: number;
+  /** Streams that went live, ever (live now included). */
+  streamCount: number;
+  games: ProfileGame[];
+  /** The stream on air now, if any. */
+  live: ProfileStream | null;
+  /** Most recent first, live now included. */
+  recent: ProfileStream[];
+  isFollowed: boolean;
+  /** The viewer blocked this person. */
+  blockedByViewer: boolean;
+  /** This person blocked the viewer. */
+  blockedViewer: boolean;
+};
+
+type GameRow = { id: string; name: string; color: string } | null;
+const toGame = (g: GameRow): ProfileGame => g ?? { id: '', name: 'Unknown game', color: '#7C5CFF' };
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+def edit(p, pairs):
+    s=io.open(p,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in s else '\n'
+    for old,new in pairs:
+        old=old.replace('\n',nl); new=new.replace('\n',nl)
+        assert s.count(old)==1,(p,old[:60])
+        s=s.replace(old,new)
+    io.open(p,'w',encoding='utf-8',newline='').write(s)
+
+edit('src/features/profile/full-profile.tsx',[
+("import { colors, minTouchTarget, spacing } from '@/theme/tokens';\n","import { onBlockChange } from '@/features/safety/api';\nimport { useSafety } from '@/features/safety/safety-provider';\nimport { colors, minTouchTarget, spacing } from '@/theme/tokens';\n"),
+("    wasFocused.current = focused;\n  }, [focused, refresh]);\n",
+ "    wasFocused.current = focused;\n  }, [focused, refresh]);\n\n  // Blocked or unblocked from the ⋯ menu here or in Settings: show the new state.\n  const shownId = state.status === 'ready' ? state.profile.id : null;\n  useEffect(\n    () =>\n      onBlockChange((userId) => {\n        if (userId === shownId) refresh();\n      }),\n    [shownId, refresh],\n  );\n  const safety = useSafety();\n  let barAction: ReactNode = null;\n"),
+("          <AppText color=\"textSecondary\">You blocked @{profile.username}. Their streams don&apos;t appear in your feed.</AppText>\n",
+ "          <AppText color=\"textSecondary\">You blocked @{profile.username}. Their streams don&apos;t appear in your feed.</AppText>\n          {viewerId ? (\n            <Button label=\"Blocked accounts\" variant=\"secondary\" onPress={() => router.push('/settings/blocked')} />\n          ) : null}\n"),
+("    } else {\n      const live = profile.live;\n",
+ "    } else {\n      const live = profile.live;\n      // Report or block someone else (P3-APP-11); signed-out viewers are sent to sign up.\n      if (!isOwn) {\n        const user = { id: profile.id, username: profile.username };\n        barAction = (\n          <Pressable\n            accessibilityRole=\"button\"\n            accessibilityLabel=\"More\"\n            accessibilityHint={`Report or block ${profile.username}`}\n            onPress={() => safety.openActions({ type: 'user', user })}\n            hitSlop={spacing.sm}\n            style={styles.barButton}>\n            <Ionicons name=\"ellipsis-horizontal\" size={24} color={colors.text} />\n          </Pressable>\n        );\n      }\n"),
+("        <AppText variant=\"heading\" numberOfLines={1} style={styles.barTitle}>\n          {title}\n        </AppText>\n      </View>",
+ "        <AppText variant=\"heading\" numberOfLines={1} style={styles.barTitle}>\n          {title}\n        </AppText>\n        {isOwn && viewerId ? (\n          <Pressable\n            accessibilityRole=\"button\"\n            accessibilityLabel=\"Settings\"\n            onPress={() => router.push('/settings')}\n            hitSlop={spacing.sm}\n            style={styles.barButton}>\n            <Ionicons name=\"settings-outline\" size={24} color={colors.text} />\n          </Pressable>\n        ) : (\n          barAction\n        )}\n      </View>"),
+])
+EOF
+grep -n "Unblocking comes with" src/features/profile/full-profile.tsx
+```
+- **description**: `Add the More and Settings buttons to the profile bar`
+
+<details><summary>Result</summary>
+
+```
+86:      // Wireframe P2: avatar and name only. Unblocking comes with Settings → Blocked accounts (P3-APP-11).
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -i 's|// Wireframe P2: avatar and name only. Unblocking comes with Settings → Blocked accounts (P3-APP-11).|// Wireframe P2: avatar and name only. Unblocking is in Settings → Blocked accounts (P3-APP-11).|' src/features/profile/full-profile.tsx && python - <<'EOF'
+import io
+p='src/app/(tabs)/profile.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+old=" * in: your own profile. Edit profile (P2-APP-07) and Settings (P3-APP-11) are Phase 3; until then"+nl+" * Log out and the terms sit at the bottom."
+assert s.count(old)==1
+s=s.replace(old," * in: your own profile, with Settings (P3-APP-11) behind the bar's gear. Log out and the terms"+nl+" * also stay at the bottom, so they work even when the profile doesn't load.")
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+echo ok
+```
+- **description**: `Update two comments about Settings`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:28)
+
+Now tests. Checking the test helpers' API first:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -n 1,45p src/features/profile/__tests__/profile-screens.test.tsx; grep -n "onTable\|export function fakeSession\|setSession" src/test/supabase.ts | head; grep -n "longPress\|fireEvent" -r src --include=*.test.tsx | head -3
+```
+- **description**: `Read the profile test's setup and fake client helpers`
+
+<details><summary>Result</summary>
+
+```
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+
+import ProfileScreen from '@/app/(tabs)/profile';
+import { onFollowSaved } from '@/features/feed/api';
+import { FullProfile } from '@/features/profile/full-profile';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+const VIEWER = 'viewer-1';
+const ALICE = { id: 'alice-id', username: 'alice', avatar_url: null, bio: null };
+const BOB = { id: 'bob-id', username: 'bob', avatar_url: null, bio: null };
+const ME = { id: VIEWER, username: 'me_myself', avatar_url: null, bio: null };
+
+const filter = (q: TableQuery, column: string) => q.filters.find((f) => f.column === column)?.value;
+
+/**
+ * Answers every read `fetchProfile` makes. `profileRow` can hold the answer back (a slow network).
+ */
+function answerProfiles({
+  people = [ALICE, BOB, ME],
+  profileRow,
+  hasBlockedMe = false,
+}: {
+  people?: (typeof ALICE)[];
+  profileRow?: (row: (typeof ALICE) | null) => FakeResult | Promise<FakeResult>;
+  hasBlockedMe?: boolean;
+} = {}) {
+  fakeSupabase.onTable('profiles', (q) => {
+    const id = filter(q, 'id');
+    const username = filter(q, 'username');
+    const row = people.find((p) => p.id === id || p.username === username) ?? null;
+    return profileRow ? profileRow(row) : { data: row };
+  });
+  fakeSupabase.onRpc('get_profile_counts', { data: [{ follower_count: 12, following_count: 3 }] });
+  fakeSupabase.onTable('streams', { data: [], count: 0 });
+  fakeSupabase.onTable('favorite_games', { data: [] });
+  fakeSupabase.onTable('follows', (q) => (q.action === 'select' ? { count: 0 } : { error: null }));
+  fakeSupabase.onTable('blocks', { count: 0 });
+  fakeSupabase.onRpc('has_blocked_me', { data: hasBlockedMe });
+}
+
+8: * then answers the calls it expects with `fakeSupabase.onRpc()` and `fakeSupabase.onTable()`, and
+199:  onTable(table: string, handler: TableHandler | FakeResult) {
+207:  setSession(session: Session | null) {
+241:export function fakeSession(userId = 'user-1', email = 'viewer@gametime.test'): Session {
+src/features/feed/__tests__/feed-states.test.tsx:1:import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-libr
+… [344 more characters cut]
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-49\src\features\safety\__tests__\safety.test.tsx`
+- **content**:
+
+```
+import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { Pressable, Text } from 'react-native';
+
+import { ChatPanel } from '@/features/chat/chat-panel';
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { onBlockChange, reportReasonText, reportTitle, type ReportTarget } from '@/features/safety/api';
+import { useSafety } from '@/features/safety/safety-provider';
+import { BlockedAccountsScreen, SettingsScreen } from '@/features/safety/settings-screens';
+import { mockRouter } from '@/test/expo-router';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+const VIEWER = 'viewer-1';
+const TROLL = { id: 'troll-id', username: 'troll_42' };
+const MESSAGE: ReportTarget = { type: 'chat_message', messageId: 42, user: TROLL };
+
+/** A button that opens the safety UI the way a screen does. */
+function Opener({ action, target = MESSAGE }: { action: 'actions' | 'report' | 'block'; target?: ReportTarget }) {
+  const safety = useSafety();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() =>
+        action === 'actions' ? safety.openActions(target) : action === 'report' ? safety.report(target) : safety.block(target.user)
+      }>
+      <Text>Open</Text>
+    </Pressable>
+  );
+}
+
+describe('report text', () => {
+  it('names the target in the title', () => {
+    expect(reportTitle({ type: 'stream', streamId: 's', user: TROLL })).toBe('Report stream');
+    expect(reportTitle({ type: 'user', user: TROLL })).toBe('Report @troll_42');
+    expect(reportTitle(MESSAGE)).toBe('Report message');
+  });
+
+  it('puts the reason first and keeps the details inside the 500-character column', () => {
+    expect(reportReasonText('Spam or scam', '  ')).toBe('Spam or scam');
+    expect(reportReasonText('Spam or scam', ' free skins ')).toBe('Spam or scam: free skins');
+    const long = reportReasonText('Something else', 'x'.repeat(600));
+    expect(long.length).toBeLessThanOrEqual(500);
+  });
+});
+
+describe('report flow (R1–R3)', () => {
+  it('sends the report with the reason and details, blocks when asked, and says thanks', async () => {
+    fakeSupabase.onTable('reports', { error: null });
+    fakeSupabase.onTable('blocks', { error: null });
+    const heard = jest.fn();
+    const off = onBlockChange(heard);
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="report" />, { session: fakeSession(VIEWER) });
+
+    await user.press(screen.getByRole('button', { name: 'Open' }));
+    expect(screen.getByText('Report message')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+    await user.press(screen.getByRole('radio', { name: 'Harassment or hate' }));
+    await user.press(screen.getByRole('button', { name: 'Next' }));
+    await user.type(screen.getByLabelText('Details (optional)'), 'rude every stream');
+    await user.press(screen.getByRole('checkbox', { name: 'Also block troll_42' }));
+    await user.press(screen.getByRole('button', { name: 'Submit report' }));
+
+    expect(await screen.findByText('Thanks for telling us')).toBeOnTheScreen();
+    const report = fakeSupabase.calls.from.find((q) => q.table === 'reports');
+    expect(report?.values).toEqual({ target_type: 'chat_message', target_id: '42', reason: 'Harassment or hate: rude every stream' });
+    const block = fakeSupabase.calls.from.find((q) => q.table === 'blocks');
+    expect(block?.values).toEqual({ blocker_id: VIEWER, blocked_id: TROLL.id });
+    expect(heard).toHaveBeenCalledWith(TROLL.id, true);
+    off();
+  });
+
+  it('shows the self-harm note', async () => {
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="report" />, { session: fakeSession(VIEWER) });
+    await user.press(screen.getByRole('button', { name: 'Open' }));
+    await user.press(screen.getByRole('radio', { name: 'Self-harm' }));
+    expect(screen.getByText('If someone is in danger, contact local emergency services.')).toBeOnTheScreen();
+  });
+
+  it('keeps the details and shows an error when sending fails, and does not block', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fakeSupabase.onTable('reports', { error: { message: 'offline' } });
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="report" />, { session: fakeSession(VIEWER) });
+    await user.press(screen.getByRole('button', { name: 'Open' }));
+    await user.press(screen.getByRole('radio', { name: 'Spam or scam' }));
+    await user.press(screen.getByRole('button', { name: 'Next' }));
+    await user.type(screen.getByLabelText('Details (optional)'), 'link spam');
+    await user.press(screen.getByRole('checkbox', { name: 'Also block troll_42' }));
+    await user.press(screen.getByRole('button', { name: 'Submit report' }));
+
+    expect(await screen.findByText("Couldn't send. Try again.")).toBeOnTheScreen();
+    expect(screen.getByDisplayValue('link spam')).toBeOnTheScreen();
+    expect(fakeSupabase.calls.from.some((q) => q.table === 'blocks')).toBe(false);
+    warn.mockRestore();
+  });
+});
+
+describe('menu and block (W4, R0, B1)', () => {
+  it('sends signed-out viewers to sign up', async () => {
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="actions" />);
+    await user.press(screen.getByRole('button', { name: 'Open' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');
+    expect(screen.queryByText('Report message')).toBeNull();
+  });
+
+  it('goes from the menu to "Block troll_42?" and blocks', async () => {
+    fakeSupabase.onTable('blocks', { error: null });
+    const heard = jest.fn();
+    const off = onBlockChange(heard);
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="actions" />
+… [5,612 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-49\src\features\safety\__tests__\safety.test.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:29)
+
+That last test checks nothing useful, so I'm replacing it with real ones in the existing chat test:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+p='src/features/safety/__tests__/safety.test.tsx'
+s=io.open(p,encoding='utf-8').read()
+i=s.index("\ndescribe('blocking updates what is on screen'")
+s=s[:i]+"\n"
+s=s.replace("import { act, fireEvent,","import { fireEvent,")
+io.open(p,'w',encoding='utf-8').write(s)
+EOF
+sed -n 1,75p src/features/chat/__tests__/use-chat.test.tsx
+```
+- **description**: `Drop the empty test and read the use-chat test harness`
+
+<details><summary>Result</summary>
+
+```
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
+import { Text } from 'react-native';
+
+import { clearAuthorCache } from '@/features/chat/api';
+import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+type Chat = ReturnType<typeof useChat>;
+let latest: Chat;
+
+function Harness({ streamId, active }: { streamId: string; active: boolean }) {
+  const chat = useChat(streamId, active);
+  useEffect(() => {
+    latest = chat;
+  });
+  return (
+    <>
+      <Text testID="status">{chat.status}</Text>
+      <Text testID="messages">{chat.messages.map((m) => `${m.username}: ${m.text}`).join(' | ')}</Text>
+    </>
+  );
+}
+
+const historyRows = [
+  // Newest first, as the query asks for.
+  { id: 2, stream_id: 's1', user_id: 'u2', text: 'nice block', created_at: '2026-12-12T20:00:02Z', profiles: { username: 'kartqueen', avatar_url: null } },
+  { id: 1, stream_id: 's1', user_id: 'u1', text: 'hi', created_at: '2026-12-12T20:00:01Z', profiles: { username: 'nightowl', avatar_url: null } },
+];
+
+function answerProfiles() {
+  fakeSupabase.onTable('profiles', (q: TableQuery) => {
+    const id = q.filters.find((f) => f.column === 'id')?.value;
+    return { data: { username: id === 'me' ? 'sudip' : `user_${id}`, avatar_url: null } };
+  });
+}
+
+beforeEach(() => {
+  clearAuthorCache();
+});
+
+it('loads the history oldest first, then adds live messages for this stream only', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />);
+
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+  expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi | kartqueen: nice block', { exact: false });
+  expect(fakeSupabase.unanswered).toEqual([]);
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 3, stream_id: 's1', user_id: 'u3', text: 'gg', created_at: '2026-12-12T20:00:03Z' });
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 4, stream_id: 'other', user_id: 'u4', text: 'wrong stream', created_at: '2026-12-12T20:00:04Z' });
+  });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('user_u3: gg', { exact: false }
+… [857 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+p='src/features/chat/__tests__/use-chat.test.tsx'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+s=s.replace("import { useChat, type SendResult } from '@/features/chat/use-chat';","import { useChat, type SendResult } from '@/features/chat/use-chat';"+nl+"import { blockUser } from '@/features/safety/api';",1)
+test='''
+it('hides someone blocked while the chat is open, now and from then on (P3-APP-11)', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) => (q.action === 'select' ? { data: [] } : { error: null }));
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi', { exact: false }));
+
+  await act(async () => {
+    await blockUser('me', 'u1');
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nightowl', { exact: false });
+  expect(screen.getByTestId('messages')).toHaveTextContent('kartqueen: nice block', { exact: false });
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u1', text: 'still here', created_at: '2026-12-12T20:00:05Z' });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('still here', { exact: false });
+});
+'''.replace('\n',nl)
+s=s.rstrip()+nl+test
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+echo ok
+```
+- **description**: `Add a use-chat test for blocking while chat is open`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:29)
+
+Adding one more test for the feed side: blocking a streamer removes their cards. Checking the fixtures:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && grep -n "export" src/test/fixtures.ts; grep -n "rpc(" src/features/feed/api.ts | head -3`
+- **description**: `Check feed fixtures and the feed RPC name`
+
+<details><summary>Result</summary>
+
+```
+5:export function feedRow(overrides: Partial<FeedItem> = {}): FeedItem {
+28:export function usuallyLiveRow(overrides: Partial<UsuallyLiveRow> = {}): UsuallyLiveRow {
+46:export function birthDateForAge(years: number): string {
+13:  const { data, error } = await getSupabase().rpc('get_feed', {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-49\src\features\feed\__tests__\use-feed-block.test.tsx`
+- **content**:
+
+```
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { Text } from 'react-native';
+
+import { useFeed } from '@/features/feed/use-feed';
+import { blockUser } from '@/features/safety/api';
+import { feedRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+function Harness() {
+  const feed = useFeed('for_you');
+  return <Text testID="items">{feed.items.map((i) => i.streamer_username).join(',')}</Text>;
+}
+
+it("takes a blocked streamer's streams out of the feed at once (P3-APP-11)", async () => {
+  fakeSupabase.onRpc('get_feed', {
+    data: [
+      feedRow({ stream_id: 's1', streamer_id: 'nova-id', streamer_username: 'nova' }),
+      feedRow({ stream_id: 's2', streamer_id: 'kq-id', streamer_username: 'kartqueen' }),
+    ],
+  });
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWithApp(<Harness />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('items')).toHaveTextContent('nova,kartqueen'));
+
+  await act(async () => {
+    await blockUser('me', 'nova-id');
+  });
+  expect(screen.getByTestId('items')).toHaveTextContent('kartqueen');
+});
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-49\src\features\feed\__tests__\use-feed-block.test.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:29)
+
+Running typecheck, lint and the tests now. The dependency install should be done:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && ls node_modules/.bin/tsc >/dev/null 2>&1 && echo deps-ok; npm run -s typecheck 2>&1 | tail -20`
+- **description**: `Typecheck the #49 changes`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+'tsc' is not recognized as an internal or external command,
+operable program or batch file.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:29)
+
+Still installing. I'll wait for it to finish.
+
+**Tool call — `Bash`**
+
+- **command**: `cat "C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\b72vvpzcj.output" 2>/dev/null | tail -3`
+- **description**: `Check the install output so far`
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:29)
+
+The install is still running. I'll carry on once it finishes.
+
+### 🧑 Me (2026-12-14 07:30)
+
+<task-notification>
+<task-id>b72vvpzcj</task-id>
+<tool-use-id>toolu_01TEUKdbKgdYioL9GGBr66hB</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\b72vvpzcj.output</output-file>
+<status>completed</status>
+<summary>Background command "Install the #49 worktree's dependencies" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && npm run -s typecheck 2>&1 | tail -20; echo "--- lint"; npm run -s lint 2>&1 | tail -20`
+- **description**: `Typecheck and lint the #49 changes`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+src/features/safety/__tests__/safety.test.tsx(153,5): error TS2741: Property 'avatar_url' is missing in type '{ id: number; stream_id: string; user_id: string; username: string; text: string; created_at: string; }' but required in type 'ChatMessage'.
+src/features/safety/__tests__/safety.test.tsx(154,5): error TS2741: Property 'avatar_url' is missing in type '{ id: number; stream_id: string; user_id: string; username: string; text: string; created_at: string; }' but required in type 'ChatMessage'.
+--- lint
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -i "s/username: TROLL.username, text: 'rude', created_at/username: TROLL.username, avatar_url: null, text: 'rude', created_at/; s/username: 'me', text: 'mine', created_at/username: 'me', avatar_url: null, text: 'mine', created_at/" src/features/safety/__tests__/safety.test.tsx && npm run -s typecheck 2>&1 | tail -5 && echo typecheck-ok && npx jest src/features/safety src/features/chat src/features/feed src/features/profile 2>&1 | grep -E "✕|●.*›|^Tests:|^Test Suites:" | head -30
+```
+- **description**: `Fix the test fixture type and run the affected tests`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+src/features/safety/__tests__/safety.test.tsx(153,75): error TS2322: Type 'null' is not assignable to type 'string'.
+src/features/safety/__tests__/safety.test.tsx(154,63): error TS2322: Type 'null' is not assignable to type 'string'.
+typecheck-ok
+  ● Profile tab (P1, P2-APP-06) › keeps Log out when your profile fails to load
+  ● report flow (R1–R3) › sends the report with the reason and details, blocks when asked, and says thanks
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › shows C0 when nobody is live, with the device’s games for a signed-out viewer
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › ends a short feed with C2 instead of looping
+Test Suites: 3 failed, 9 passed, 12 total
+Tests:       4 failed, 90 passed, 94 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-49\src\features\safety\__tests__\safety.test.tsx. Call Read before editing.]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -i "s/avatar_url: null, text: 'rude'/avatar_url: '', text: 'rude'/; s/avatar_url: null, text: 'mine'/avatar_url: '', text: 'mine'/" src/features/safety/__tests__/safety.test.tsx && npx jest src/features/safety -t "sends the report" 2>&1 | grep -A30 "●.*sends the report" | head -45
+```
+- **description**: `Show why the report flow test fails`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-49\src\features\safety\__tests__\safety.test.tsx. Call Read before editing.]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && npx jest src/features/safety 2>&1 | grep -E "✓|✕|●" | head -30; npx jest src/features/safety 2>&1 | grep -B5 -A25 "● report flow" | head -60`
+- **description**: `Run the safety tests and show any failure`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && npx jest src/features/safety > /tmp/safety-jest.txt 2>&1; tail -40 /tmp/safety-jest.txt`
+- **description**: `Run the safety tests and show the end of the output`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        14.787 s, estimated 15 s
+Ran all test suites matching src/features/safety.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:36)
+
+The safety tests all pass when run on their own, so the earlier report-flow failure came from load. Now checking the feed and profile failures:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && npx jest src/features/feed/__tests__/feed-states.test.tsx src/features/profile > /tmp/fp.txt 2>&1; grep -E "^Tests:|✕" /tmp/fp.txt; grep -A30 "●.*›" /tmp/fp.txt | head -70
+```
+- **description**: `Run the feed-states and profile tests and show failures`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       20 passed, 20 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:36)
+
+Those pass on their own too. Running the whole suite one file at a time to confirm nothing fails except the known CRLF legal tests:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && npx jest --runInBand > /tmp/all.txt 2>&1; grep -E "^Tests:|^Test Suites:" /tmp/all.txt; grep -E "●.*›" /tmp/all.txt | sort -u; npm run -s lint 2>&1 | tail -5; echo lint-exit=$?
+```
+- **description**: `Run all Jest tests serially and lint`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Test Suites: 1 failed, 24 passed, 25 total
+Tests:       2 failed, 181 passed, 183 total
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+lint-exit=0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:39)
+
+Everything passes except the two legal-document tests, which fail only on Windows because of CRLF line endings. Lint is clean. Now the notes: an AGENTS.md entry and the plan status.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && python - <<'EOF'
+import io
+def edit(p, old, new):
+    s=io.open(p,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in s else '\n'
+    old=old.replace('\n',nl); new=new.replace('\n',nl)
+    assert s.count(old)==1,(p,old[:50]); io.open(p,'w',encoding='utf-8',newline='').write(s.replace(old,new))
+s=io.open('AGENTS.md',encoding='utf-8',newline='').read()
+row=[l for l in s.splitlines() if l.startswith('| Feed and profile RPCs')][0]
+edit('AGENTS.md', row, row+"\n| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp`) owns the ⋯ menu, the report flow and the block dialog; screens call `useSafety().openActions/report/block`, and signed-out viewers go to `/auth/sign-up`. Reports insert into `reports` with `reason` = \"<reason>: <details>\" (details up to 450 characters). `blockUser`/`unblockUser` emit `onBlockChange`, which the feed (drops that streamer's cards), chat (hides their messages) and profiles (refresh) listen to. Settings is `/settings` (gear on your own profile), the block list `/settings/blocked`. Chat messages take long-press or screen-reader actions (`ChatPanel`'s `onMessageActions`) |")
+edit('PHASE_3_PLAN.md', "**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each\none's base is `main` before merging, see AGENTS.md)\n",
+"**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each\none's base is `main` before merging, see AGENTS.md)\n- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026, stacked on #198 (chat):** report a\n  stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,\n  details and \"Also block\"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;\n  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat\n  filter row (#51), the contact row (#185), the \"Blocked nova · Undo\" toast, and a run against a real Supabase\n")
+s=io.open('PHASE_3_PLAN.md',encoding='utf-8').read()
+if '## Status (updated Dec 12, 2026)' in s: edit('PHASE_3_PLAN.md','## Status (updated Dec 12, 2026)','## Status (updated Dec 13, 2026)')
+EOF
+git add -A && git status --short
+```
+- **description**: `Add the AGENTS.md entry and plan status for #49`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/profile/full-profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/settings/blocked.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/settings/index.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/use-feed-block.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/__tests__/safety.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/safety-provider.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/settings-screens.tsx', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+M  src/app/(tabs)/profile.tsx
+M  src/app/_layout.tsx
+A  src/app/settings/blocked.tsx
+A  src/app/settings/index.tsx
+M  src/features/chat/__tests__/use-chat.test.tsx
+M  src/features/chat/chat-panel.tsx
+M  src/features/chat/use-chat.ts
+A  src/features/feed/__tests__/use-feed-block.test.tsx
+M  src/features/feed/live-feed.tsx
+M  src/features/feed/stream-card.tsx
+M  src/features/feed/use-feed.ts
+M  src/features/profile/full-profile.tsx
+A  src/features/safety/__tests__/safety.test.tsx
+A  src/features/safety/api.ts
+A  src/features/safety/safety-provider.tsx
+A  src/features/safety/settings-screens.tsx
+M  src/test/render.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:39)
+
+Checking that none of the edited files ended up with mixed line endings:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && for f in $(git diff --cached --name-only); do python -c "import sys;b=open(sys.argv[1],'rb').read();c=b.count(b'\r\n');n=b.count(b'\n');print(('MIXED ' if 0<c<n else '')+sys.argv[1],c,n)" "$f"; done | grep MIXED || echo "no mixed endings"
+```
+- **description**: `Check staged files for mixed line endings`
+
+<details><summary>Result</summary>
+
+```
+no mixed endings
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && git commit -q -m "Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)" && git push -q -u origin feat/report-and-block 2>&1 | grep -v "^remote:" ; git log --oneline -1
+```
+- **description**: `Commit and push the report-and-block branch`
+
+<details><summary>Result</summary>
+
+```
+7f07aec Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && gh pr create --repo rresnik2/gametime --base feat/chat-overlay --head feat/report-and-block --title "Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)" --body "$(cat <<'EOF'
+Part of #49. Reece's ticket. **Stacked on #198 (chat)** because long-press on a chat message builds on that branch: merge #198 first, then switch this PR's base to `main`.
+
+## What it does (hi-fi #199: W4, R0–R3, B1, P4, P5)
+- **One safety provider** (`src/features/safety/`, mounted in `src/app/_layout.tsx`) owns the ⋯ menu, the report flow and the block dialog, so every place that offers them behaves the same. Signed-out viewers are sent to sign up.
+- **Report** a stream (new **More** button on the feed's action rail), a person (⋯ in their profile's bar) or a chat message (long-press; screen readers get it as an action). R1 has the seven reasons (Next disabled until one is picked; the self-harm note), R2 has optional details (450 characters, so reason + details fit `reports.reason`'s 500) and **Also block** (unticked), and R3 says thanks. A failed send keeps the text and shows "Couldn't send. Try again."; a retry after a failed block doesn't send the report twice.
+- **Block** with B1's confirm. `blockUser` emits `onBlockChange`: the feed drops that streamer's cards at once (the next card slides in), the open chat hides their messages and ignores new ones, and a profile on screen refreshes. "Already blocked" (23505) counts as done.
+- **Settings** (gear on your own profile): Blocked accounts, Terms, Community Guidelines, Log out; signed out shows only About. **Blocked accounts** lists who you blocked (newest first, "Blocked Dec 10"), Unblock is immediate and the row offers Undo. A profile you blocked now links there too.
+- Your own stream has no More button, and your own chat messages have no menu.
+
+## Tests
+14 new tests in `src/features/safety/__tests__/safety.test.tsx` (report text, the whole report flow with also-block, the self-harm note, send failure, signed-out redirect, menu → block, 23505, block failure, long-press on someone else's message but not your own, Settings signed in and out, the block list with Unblock/Undo, the empty list), plus one each for the feed and chat reacting to a block. Typecheck and lint pass. Jest passes apart from the two legal-document tests that fail only on Windows (CRLF).
+
+## Not done
+- **Chat filters row** in Settings: comes with its screen in #51 (P3-APP-13), which is why this says "Part of".
+- The "Blocked nova · Undo" toast after blocking from the feed (there's no toast component yet), the contact row (#185), and Reduce motion / Rotate settings (not in this ticket).
+- **Own messages: Copy** from R0 is left out, because the app has no clipboard module yet.
+- I haven't run it against a real Supabase or tried it by hand on a phone; the `reports` and `blocks` tables and RLS were already in the initial schema, so there's no migration.
+EOF
+)"
+```
+- **description**: `Open the report-and-block PR stacked on #198`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/202
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sleep 20; gh pr checks 202 --repo rresnik2/gametime --watch --interval 20 >/dev/null 2>&1; gh pr checks 202 --repo rresnik2/gametime 2>&1 | grep -v -i vercel | cut -f1,2
+```
+- **description**: `Wait for PR #202's CI checks`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 07:43)
+
+CI is green on #202. Updating the log and HISTORY.md:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 3,
+ 4
+]
+```
+- **start**: `5`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio/logs && python - <<'EOF'
+import io,re
+p='artifact-5-gametime.md'
+s=io.open(p,encoding='utf-8').read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:50]; s=s.replace(old,new)
+rep("It waits on Reece's review.\n",
+"It waits on Reece's review.\n"
+"- I merged the log branch into Sudip-Portfolio's `main` again ([SudipKing/Sudip-Portfolio#7](https://github.com/SudipKing/Sudip-Portfolio/pull/7)).\n"
+"- *\"start on the next issue\"*. **Added:** [#202](https://github.com/rresnik2/gametime/pull/202) (`7f07aec`, part of #49), report and block. It's stacked on #198 because a long-press on a chat message builds on that branch. One shared safety provider owns the ⋯ menu, the two-step report flow (the seven reasons, optional details, \"Also block\") and the block confirm, so the feed's new More button, a profile's ⋯ and a chat message all behave the same, and signed-out viewers go to sign up. Blocking tells the feed to drop that streamer's cards, the chat to hide their messages, and an open profile to refresh. Settings (a gear on your own profile) has Blocked accounts with Unblock and Undo, the terms and Log out. 16 new tests; CI green.\n"
+"- Left for later: the chat filters row in Settings (#51), the \"Blocked · Undo\" toast, Copy on your own messages (no clipboard module yet), and a run against a real Supabase.\n")
+rep("| Chat filters (Reece's #54, in review)", "| Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |\n| Chat filters (Reece's #54, in review)")
+rep("- **Whole-word chat filtering with a private list", "- **One shared safety provider for report and block (Dec 13).** Every place that offers report and block opens the same menu and flow, and a block event updates the feed, chat and profiles, instead of each screen keeping its own modals and state.\n- **Whole-word chat filtering with a private list")
+rep("Next: #49 report and block, then #51 the filter settings screen.", "[#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). Next: #51 the filter settings screen, which also adds the Settings row.")
+rep("| 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |","| 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |\n| 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |")
+s=re.sub(r"\*\*Last updated:\*\* .*","**Last updated:** 2026-12-13 (#202 report and block for Reece's #49)",s,count=1)
+io.open(p,'w',encoding='utf-8',newline='\r\n').write(s)
+EOF
+cd .. && git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: #202 report and block" && git log --oneline -1
+```
+- **description**: `Add #202 to the GameTime log and commit`
+
+<details><summary>Result</summary>
+
+```
+d3edd5a Artifact 5 log: #202 report and block
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i -E 's/session_id=[0-9a-f-]+[^ "]*/session_id=[redacted]/g; s/[redacted]/[redacted]/g; s/[project-ref]/[project-ref]/g; s/[ref-prefix]/[ref-prefix]/g; s/[redacted]|[redacted]|[redacted]|[redacted]/[redacted]/g; s/cli_Sudip@[redacted]_[0-9]+/[token-name]/g; s/[redacted]/[redacted]/g; s/[email-user]/[email-user]/gI' HISTORY.md && echo "left: $(grep -ciE '[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|[email-user]|@uw\.edu' HISTORY.md)" && sed -i '14s/#201 chat filters in `gametime-wt-54`, plus/#201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), plus/' HISTORY.md && git commit -qam "HISTORY.md: Dec 13 session, through #202 report and block" && git log --oneline -1
+```
+- **description**: `Refresh, redact and commit HISTORY.md`
 
 ---
