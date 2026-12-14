@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `8c37221 History: Dec 14 demo run (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `9414cb0 History: Dec 14 live check (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-14)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-14 | 3 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-14 | 4 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Your stream is in the database. Checking that its video is coming through the tunnel too.
+> Your Biosphere scene in OBS has no sources in it, so OBS is sending a blank canvas. I'll serve the game locally so you can add it as a Browser source.
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-14 23:50
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-14 23:52
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -65753,5 +65753,204 @@ git commit -qam "Artifact 5 log: my OBS stream is live in the demo" && git log -
 cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" 2>&1 | tail -1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 live check" && git log --oneline -1
 ```
 - **description**: `Refresh and commit HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 13 session(s), 2.88 MB; updated 'Supabase access, demo clips and AWS retry' from 0e858a17-5b07-4189-a02c-ad65ff4b33e3.jsonl
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+9414cb0 History: Dec 14 live check
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+You're live: your stream has been in the production feed since 3:49:57 PM, next to both replays, and its video loads through the tunnel. OBS is sending about 6.4 Mbps, above the guide's 2,500 Kbps. Notes are committed but not pushed.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 23:50)
+
+Yes, you're live, as of 3:49:57 PM.
+
+- **The script:** it printed "you're live" for `sudip`.
+- **The database:** production now has three live streams: yours ("The Biosphere Realm: live", landscape), plus the Ringward and Biosphere replays.
+- **The video:** your stream loads through the tunnel at 1280x720 and 30 fps, with sound.
+
+I didn't open the app to watch your card in the feed, so take a quick look on your phone or in a browser to be sure. Your card should be at the top, about 10 seconds behind OBS.
+
+One thing to fix: OBS is sending about 6.4 Mbps, but `docs/obs-setup.md` says to use 2,500 Kbps. It plays fine on this setup, but phones on mobile data may struggle, and the real streaming service (IVS) caps input at 3.5 Mbps. To fix it, go to OBS → Settings → Output and set Rate Control to CBR, Bitrate to 2500 and Keyframe Interval to 2.
+
+When you're done, press Stop Streaming, and your card goes away about 15 seconds later. Then press Ctrl-C in the [GameTime demo](#terminal/c1) tab to end the replays.
+
+I added this to the log (`1ddf051`) and HISTORY.md (`9414cb0`). Neither is pushed.
+
+### 🧑 Me (2026-12-14 23:51)
+
+the screen in black. Also how do i check on my phone if its running
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && ffmpeg -v error -y -i https://surface-seasons-identified-edges.trycloudflare.com/sudip/index.m3u8 -frames:v 1 sudip.png && ffmpeg -v info -i sudip.png -vf signalstats,metadata=print:key=lavfi.signalstats.YAVG -f null - 2>&1 | grep YAVG
+```
+- **description**: `Grab a frame from my stream and measure brightness`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+[Parsed_metadata_1 @ 000001af55c96680] lavfi.signalstats.YAVG=16
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 23:51)
+
+The stream itself is black (the frame's brightness is 16, which is pure black), so the problem is in OBS, not the app. Checking what your OBS scene is capturing.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio/basic/scenes" && ls -t && python -I - *.json <<'EOF'
+import sys,json
+for f in sys.argv[1:]:
+    d=json.load(open(f,encoding='utf-8'))
+    print("==",f,"current:",d.get("current_scene"))
+    for s in d.get("sources",[]):
+        st=s.get("settings",{})
+        print(s["id"],"|",s["name"],"| enabled",s.get("enabled"),"|",{k:st[k] for k in ("window","method","capture_mode","monitor","url","priority") if k in st})
+EOF
+```
+- **description**: `Read the OBS scene sources and capture settings`
+
+<details><summary>Result</summary>
+
+```
+Untitled.json
+Untitled.json.bak
+== Untitled.json current: Biosphere
+scene | Scene | enabled True | {}
+scene | Biosphere | enabled True | {}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio/basic/scenes" && ls -l --time-style=+%H:%M Untitled.json && python -I - Untitled.json <<'EOF'
+import sys,json
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+for s in d["sources"]:
+    print(s["name"], [i.get("name") for i in s.get("settings",{}).get("items",[])])
+EOF
+```
+- **description**: `List the items inside each OBS scene`
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 6032 15:51 Untitled.json
+Scene []
+Biosphere []
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 23:51)
+
+Your Biosphere scene in OBS has no sources in it, so OBS is sending a blank canvas. I'll serve the game locally so you can add it as a Browser source.
+
+**Tool call — `Bash`**
+
+- **command**: `ls C:/Users/sncha/gametime-wt-demo/games/the-biosphere-realm | head; curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8092/`
+- **description**: `Check the game folder and whether port 8092 is free`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 7
+README.md
+build-web.mjs
+build.py
+cover.png
+index.html
+shots.html
+src
+style.css
+test
+tools
+000
+```
+
+</details>
+
+**Tool call — `mcp__terminal__run_in_terminal`**
+
+- **command**: `Set-Location C:\Users\sncha\gametime-wt-demo; py -m http.server 8092 --bind 127.0.0.1 --directory games`
+- **cwd**: `C:\Users\sncha\Sudip-Portfolio`
+- **title**: `Biosphere game server`
+
+<details><summary>Result</summary>
+
+```
+{"tab_id":"c2","cwd":"C:\\Users\\sncha\\Sudip-Portfolio"}
+Started in new terminal tab "c2" (cwd C:\Users\sncha\Sudip-Portfolio). Read its output with read_terminal {"tab_id": "c2", "wait_for_output_ms": 2000}; stop it with stop_terminal_tab {"tab_id": "c2"} (the user can too, with Ctrl-C in that tab).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:8092/the-biosphere-realm/?session&host&players=2&ai=2&viewers=40"`
+- **description**: `Confirm the game page is served`
+
+<details><summary>Result</summary>
+
+```
+200
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Fixed (setup):** *"the screen in black"*. A frame grabbed from my stream was pure black, and my OBS "Biosphere" scene turned out to have no sources at all. I served `games/` on 127.0.0.1:8092 so the game can go in as an OBS Browser source.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: black OBS stream, empty scene" -q; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 OBS black screen" && git log --oneline -1
+```
+- **description**: `Log the black-screen fix and refresh history`
 
 ---
