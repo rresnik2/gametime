@@ -11,7 +11,7 @@ images are left out, and emails or token-like strings are redacted.
 - **Branch when this file was last updated:** `sudip/history`, latest commit `c4472d5 HISTORY.md: update Dec 12–13 session (2026-12-13)`
 - **Last updated:** 2026-12-13, 12 Claude Code session(s) in this file
 - **Most recently active session:** "Weekly reflection and Windows demo setup" (last active 2026-12-14)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
