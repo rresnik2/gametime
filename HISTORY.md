@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `08d5e64 HISTORY.md: redact remaining ID prefixes (2026-12-13)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `abfe9a2 HISTORY.md: Dec 13 session, through the message draft (2026-12-13)`
 - **Last updated:** 2026-12-13, 12 Claude Code session(s) in this file
 - **Most recently active session:** "Gametime weekly reflection" (last active 2026-12-14)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -35,7 +35,7 @@ The full step-by-step record follows, oldest session first.
 | 9 | Next issue | 2026-12-08 → 2026-12-11 | 24 |
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
-| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 8 |
+| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 11 |
 
 ## Where each session ended
 
@@ -267,7 +267,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Refreshing HISTORY.md with the latest turns first, then redacting and pushing:
+> The log uses CRLF line endings. Rerunning with that handled:
 
 ---
 
@@ -56213,7 +56213,7 @@ for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; 
 ## Session: Gametime weekly reflection
 
 - Transcript id: `ba53eb0a-9302-4bea-9074-e85d0a7f4b07`
-- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 06:03
+- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 06:47
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 04:44)
@@ -57378,5 +57378,2197 @@ Refreshing HISTORY.md with the latest turns first, then redacting and pushing:
 python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i -E 's/session_id=[0-9a-f-]+[^ "]*/session_id=[redacted]/g; s/[redacted]/[redacted]/g; s/[project-ref]/[project-ref]/g; s/[ref-prefix]/[ref-prefix]/g; s/[redacted]|[redacted]|[redacted]|[redacted]/[redacted]/g; s/cli_Sudip@[redacted]_[0-9]+/[token-name]/g; s/[redacted]/[redacted]/g' HISTORY.md && echo "left: $(grep -ciE '[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|@uw\.edu' HISTORY.md)" && git commit -qam "HISTORY.md: Dec 13 session, through the message draft" ; git push 2>&1 | tail -1
 ```
 - **description**: `Refresh, redact, commit and push HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 12 session(s), 2.50 MB; updated 'Gametime weekly reflection' from ba53eb0a-9302-4bea-9074-e85d0a7f4b07.jsonl
+left: 0
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+   7dabfe7..abfe9a2  sudip/history -> sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `HISTORY.md is pushed to sudip/history (abfe9a2) and runs through the message draft for Reece, so PR #196 now has it. Your Supabase login code, login link and personal project and org IDs are redacted.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:03)
+
+I pushed the history to `sudip/history` (`abfe9a2`), so it's now in [rresnik2/gametime#196](https://github.com/rresnik2/gametime/pull/196). Before pushing I updated it to cover this session up to the message draft for Reece.
+
+It needed redacting again, because rebuilding the file brings back the raw transcript. I replaced your Supabase login link, the verification code, the token name, and the IDs of both projects and your own org. After that, a search found none of them in the file.
+
+One small thing in the commits pushed with it: an earlier one still had the first 7–8 characters of your own project and org IDs, left over from my search commands. They're partial IDs, and the current file has none of them.
+
+### 🧑 Me (2026-12-14 06:26)
+
+merge the artifact-logs branch into main. and then which of reece's issue can we start while we wait for supabase.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll check whether artifact-logs has anything new for main, then sort Reece's open issues by what doesn't need Supabase access.`
+- **items**:
+
+```
+[
+ {
+  "content": "Merge artifact-logs into main if it has new commits",
+  "status": "in_progress"
+ },
+ {
+  "content": "List Reece's open issues and their blockers",
+  "status": "pending"
+ },
+ {
+  "content": "Pick the ones we can start now",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `git fetch -q origin && git status -sb | head -1 && echo "ahead of main: $(git rev-list --count origin/main..artifact-logs)" && git log --oneline origin/main..artifact-logs`
+- **description**: `Check for commits on artifact-logs not yet on main`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && gh issue list --repo rresnik2/gametime --assignee rresnik2 --state open --limit 100 --json number,title,labels,body --jq '.[]|"#\(.number) \(.title) [\([.labels[].name]|join(","))] DEP: \((.body|capture("(?i)depends on:?\\s*(?<d>[^\\n]*)").d) // "-")"' ; echo ---; gh pr list --repo rresnik2/gametime --state open --json number,title,author --jq '.[]|"PR #\(.number) \(.author.login) \(.title)"'
+```
+- **description**: `List Reece's open issues with dependencies and open PRs`
+
+<details><summary>Result</summary>
+
+```
+## artifact-logs...origin/artifact-logs
+ahead of main: 0
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+#186 [P3-OPS-05] Custom SMTP for auth email [safety,size:S,ws:devops-qa] DEP: ** — · **Blocked on:** — · **Tags:** safety
+#185 [P3-APP-17] Contact the GameTime team [ws:app,safety,size:S] DEP: ** P2-DES-03 · **Blocked on:** — · **Tags:** safety
+#127 [P3-APP-16] Omen button and sheet (The Biosphere Realm) [ws:app,size:M] DEP: ** P3-DATA-09, P3-APP-15, P3-APP-14 · **Blocked on:** —
+#106 [P3-APP-15] Raid button and sheet [ws:app,size:M] DEP: ** P3-DATA-07, P2-APP-04, P2-DES-04, P3-APP-14 · **Blocked on:** —
+#93 [P2-APP-10] Join a landscape stream in landscape full screen [ws:app,size:L] DEP: ** P2-APP-04, P2-VID-01, P2-DATA-07 · **Blocked on:** —
+#90 [P4-OPS-06] Final handover notes [size:S,ws:devops-qa] DEP: ** P4-OPS-03 · **Blocked on:** —
+#89 [P4-OPS-05] Demo-day setup and dry runs [size:M,ws:devops-qa,demo] DEP: ** P4-OPS-03, P4-DES-02 · **Blocked on:** — · **Tags:** demo
+#87 [P4-OPS-03] Production release [size:M,ws:devops-qa] DEP: ** P4-OPS-02 · **Blocked on:** —
+#86 [P4-OPS-02] Bug bash [size:S,ws:devops-qa] DEP: ** P4-OPS-01 · **Blocked on:** —
+#85 [P4-OPS-01] Test plan and regression pass [size:M,ws:devops-qa] DEP: ** Phase 3 complete · **Blocked on:** —
+#84 [P4-DES-03] Store-style screenshots and demo assets [size:S,ws:design,demo] DEP: ** P4-APP-02 · **Blocked on:** — · **Tags:** demo
+#83 [P4-DES-02] Demo script and slides [size:M,ws:design,demo] DEP: ** — · **Blocked on:** — · **Tags:** demo
+#82 [P4-DES-01] Team streaming schedule [size:S,cold-start,ws:design] DEP: ** P2-DATA-05 · **Blocked on:** — · **Tags:** cold-start
+#78 [P4-DATA-02] Safety verification [safety,size:S,ws:backend] DEP: ** P3-APP-11, P3-DATA-02, P3-DATA-04 · **Blocked on:** — · **Tags:** safety
+#77 [P4-DATA-01] Production streamers and schedule [size:S,cold-start,ws:backend] DEP: ** P2-DATA-05, P4-DES-01 · **Blocked on:** — · **Tags:** cold-start
+#76 [P4-APP-03] Performance pass [ws:app,size:M] DEP: ** Phase 3 complete · **Blocked on:** —
+#75 [P4-APP-02] Polish pass [ws:app,size:M] DEP: ** Phase 3 complete · **Blocked on:** —
+#74 [P4-APP-01] Accessibility audit and fixes [accessibility,ws:app,size:M] DEP: ** Phase 3 complete · **Blocked on:** — · **Tags:** accessibility
+#73 [P3-OPS-04] Mid-quarter preview builds [size:S,ws:devops-qa] DEP: ** P3-APP-03 · **Blocked on:** —
+#72 [P3-OPS-03] Web end-to-end smoke test [size:M,ws:devops-qa] DEP: ** P2-APP-04, P3-APP-05 · **Blocked on:** —
+#69 [P3-DES-02] Usability test of the full loop [size:S,ws:design] DEP: ** P3-APP-05, P3-APP-03 · 
+… [2,924 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+There was nothing to merge: main already has every artifact-logs commit from PR #6. I sorted Reece's 39 open issues by whether they need the GameTime Supabase org. #54 chat filters, then #49 report and block, can start now.
+```
+- **ask**: `Start on #54, the streamer chat filters?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Start #54"
+ },
+ {
+  "label": "Start #49 instead"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:26)
+
+**Merge:** there was nothing to merge. `artifact-logs` has no commits that aren't already on `main`, since everything went in with [SudipKing/Sudip-Portfolio#6](https://github.com/SudipKing/Sudip-Portfolio/pull/6). The HISTORY.md pushes went to GameTime's `sudip/history`, a different repo.
+
+**Reece's issues we can start without Supabase access.** These all work on a branch: CI runs the migrations and pgTAP tests against its own database, so we only need the GameTime project to deploy. In order:
+
+1. **[#54](https://github.com/rresnik2/gametime/issues/54) Streamer chat filters** (backend, safety). It has no dependencies and comes next in the ranking we made Dec 12. It also fits right after chat: [#198](https://github.com/rresnik2/gametime/pull/198) already shows a filter's rejection message to the sender, so this adds the rule behind it.
+2. **[#49](https://github.com/rresnik2/gametime/issues/49) Report and block** (app, safety). It depends on the hi-fi mockups, which are drawn in my [#199](https://github.com/rresnik2/gametime/pull/199), so I can build from those. It also covers the long-press to report that #198 left open.
+3. **[#51](https://github.com/rresnik2/gametime/issues/51) Chat filter settings** (small). It's the streamer's screen for #54, so it comes right after it.
+4. Smaller ones we could fit in: [#185](https://github.com/rresnik2/gametime/issues/185) "Contact the GameTime team" and [#45](https://github.com/rresnik2/gametime/issues/45) follow and unfollow. After those, [#44](https://github.com/rresnik2/gametime/issues/44) reactions and [#55](https://github.com/rresnik2/gametime/issues/55) Discover RPCs, the backend [#46](https://github.com/rresnik2/gametime/issues/46) Discover needs.
+
+**Ones to leave for now:**
+- **Need access to the GameTime Supabase org:** [#186](https://github.com/rresnik2/gametime/issues/186) SMTP (its settings are in the dashboard), [#77](https://github.com/rresnik2/gametime/issues/77) production streamers, and [#78](https://github.com/rresnik2/gametime/issues/78) safety verification.
+- **Waiting on my open PRs:** [#42](https://github.com/rresnik2/gametime/issues/42) needs #193, and [#106](https://github.com/rresnik2/gametime/issues/106) and [#127](https://github.com/rresnik2/gametime/issues/127) need [#52](https://github.com/rresnik2/gametime/issues/52) and the raid and omen PRs.
+- **Cut or later:** [#48](https://github.com/rresnik2/gametime/issues/48) and [#50](https://github.com/rresnik2/gametime/issues/50) were cut to v2. #32, #17, #15, #20 and #93 are first to cut in the plan, and the Phase 4 tickets (#73–#90) wait until after Jan 8.
+
+### 🧑 Me (2026-12-14 06:32)
+
+Start #54
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll read #54 and the chat schema, then build the filters on a new branch with tests and open a PR.`
+- **items**:
+
+```
+[
+ {
+  "content": "Read #54, AGENTS.md and the chat schema",
+  "status": "in_progress"
+ },
+ {
+  "content": "Create a worktree and branch off main",
+  "status": "pending"
+ },
+ {
+  "content": "Write the migration and pgTAP tests",
+  "status": "pending"
+ },
+ {
+  "content": "Update types, notes and docs",
+  "status": "pending"
+ },
+ {
+  "content": "Push, open the PR, check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update GameTime log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && gh issue view 54 --repo rresnik2/gametime --json body,comments --jq '.body, (.comments[]|.author.login+": "+.body)'; git fetch -q origin main; git ls-tree -r --name-only origin/main supabase/migrations | tail -25; git grep -n -i "chat_filter\|chat filter\|blocked_words\|filter" origin/main -- supabase/migrations docs/decisions | head -30
+```
+- **description**: `Read issue #54 and find related migrations and decisions`
+
+<details><summary>Result</summary>
+
+```
+- **Size:** M · **Owner:** Reece · **Depends on:** — · **Blocked on:** — · **Tags:** safety
+
+Streamer-controlled chat filters are an MVP safety basic. Enforced in the database so no client
+can skip them.
+
+- [ ] `chat_filters` (streamer, built-in list on/off, block links on/off) owned by the streamer; RLS so only they read and edit theirs. A streamer's own blocked words and followers-only chat are v2 (decision 023)
+- [ ] A trigger on `chat_messages` insert rejects messages that match the built-in list or contain a link, per the stream owner's switches, with a clear error
+- [ ] pgTAP tests for matching, case-insensitivity and the "block links" switch
+
+---
+Ticket `P3-DATA-02` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+supabase/migrations/20261115000000_initial_schema.sql
+supabase/migrations/20261129000000_game_sessions_and_realtime.sql
+supabase/migrations/20261203000100_stream_orientation.sql
+supabase/migrations/20261203000200_ranked_feed.sql
+supabase/migrations/20261203000300_profile_counts.sql
+supabase/migrations/20261203000400_usually_live.sql
+supabase/migrations/20261206000100_private_is_blocked_by.sql
+supabase/migrations/20261207000100_stream_key_ingest.sql
+supabase/migrations/20261207000200_apply_stream_event.sql
+supabase/migrations/20261208000100_has_blocked_me.sql
+supabase/migrations/20261208000200_production_games.sql
+supabase/migrations/20261208000300_biosphere_sessions_and_realtime.sql
+supabase/migrations/20261208000400_viewer_heartbeats.sql
+supabase/migrations/20261208000500_private_ringward_channel_check.sql
+supabase/migrations/20261209000100_stream_housekeeping.sql
+supabase/migrations/20261209000200_stream_summary.sql
+supabase/migrations/20261209000300_viewer_cooldowns.sql
+supabase/migrations/20261209000500_unclaimed_broadcasts.sql
+supabase/migrations/20261209000700_ringward_cover_art.sql
+origin/main:docs/decisions/015-team-and-ownership.md:17:| Area | The Expo app and everything users touch: feed, in-app playback, auth, onboarding, profiles, chat, reactions, Discover, the Go Live screens, safety UI. The app's data: feed ranking, profiles, search, chat filters, schedule. Design, QA, release and the demo | The original game (Ringward, decision 009) and everything that happens when someone goes live: provider and ingest, the start/end webhook, stream cleanup, viewer-count snapshots, summary stats, OBS settings and the OBS guide's co
+… [586 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git show origin/main:supabase/migrations/20261115000000_initial_schema.sql | grep -n -i -B2 -A30 "create table public.chat_messages" | head -60; git grep -n -i "chat_messages" origin/main -- supabase/migrations supabase/tests | grep -v initial_schema | head -20
+```
+- **description**: `Show the chat_messages table and its other references`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-43 && git log --oneline -1 && grep -rn -i "not sent\|filter\|P0001\|errcode\|23514" src/features/chat --include=*.ts --include=*.tsx | head -20`
+- **description**: `See how the chat PR handles filter rejections`
+
+<details><summary>Result</summary>
+
+```
+175-create index follows_by_followee on public.follows (followee_id);
+176-
+177:create table public.chat_messages (
+178-  id bigint generated always as identity primary key,
+179-  stream_id uuid not null references public.streams (id) on delete cascade,
+180-  user_id uuid not null references public.profiles (id) on delete cascade,
+181-  text text not null check (char_length(text) between 1 and 300),
+182-  created_at timestamptz not null default now()
+183-);
+184-
+185-create index chat_messages_by_stream on public.chat_messages (stream_id, created_at desc);
+186-
+187-create table public.reactions (
+188-  id bigint generated always as identity primary key,
+189-  stream_id uuid not null references public.streams (id) on delete cascade,
+190-  user_id uuid not null references public.profiles (id) on delete cascade,
+191-  type text not null default 'heart' check (type in ('heart')),
+192-  created_at timestamptz not null default now()
+193-);
+194-
+195-create index reactions_by_stream on public.reactions (stream_id, created_at desc);
+196-
+197--- ---------------------------------------------------------------------------
+198--- Safety
+199--- ---------------------------------------------------------------------------
+200-
+201-create table public.reports (
+202-  id uuid primary key default gen_random_uuid(),
+203-  reporter_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+204-  target_type public.report_target not null,
+205-  target_id text not null,
+206-  reason text not null check (char_length(reason) between 1 and 500),
+207-  status public.report_status not null default 'open',
+origin/main:supabase/migrations/20261206000100_private_is_blocked_by.sql:33:drop policy "Users chat as themselves in live streams" on public.chat_messages;
+origin/main:supabase/migrations/20261206000100_private_is_blocked_by.sql:34:create policy "Users chat as themselves in live streams" on public.chat_messages
+origin/main:supabase/migrations/20261209000200_stream_summary.sql:4:-- an error. It's security invoker: every table it reads (streams, follows, chat_messages,
+origin/main:supabase/migrations/20261209000200_stream_summary.sql:56:    (select count(*)::integer from public.chat_messages c where c.stream_id = s.id),
+origin/main:supabase/tests/rls.test.sql:35:  $$ insert into public.chat_messages (stream_id, user_id, text)
+origin/main:supabase/tests/rls.test.sql:42:  $$ insert into public.chat_messages (stream_id, user_id, text)
+origin/main:supabase/tests/r
+… [469 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+e4adb17 Chat: match #35's hi-fi (rail Chat button, #9B82FF violet)
+src/features/chat/api.ts:94: * from someone the streamer blocked (42501). A streamer's chat filter (P3-DATA-02) rejects with
+src/features/chat/api.ts:95: * its own message (a `raise exception`, P0001), which is shown as it is.
+src/features/chat/api.ts:99:  if (e.code === 'P0001' && e.message) return e.message;
+src/features/chat/chat-list.ts:57:  return current.some((m) => m.id === id) ? current.filter((m) => m.id !== id) : current;
+src/features/chat/chat-list.ts:63:  return messages.filter((m) => !blockedIds.has(m.user_id));
+src/features/chat/chat-list.ts:75:  const recent = messages.filter((m) => {
+src/features/chat/use-chat.ts:59:        { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `stream_id=eq.${streamId}` },
+src/features/chat/__tests__/chat-ui.test.tsx:102:  it("shows why a send was refused (a streamer's filter) and keeps the draft", async () => {
+src/features/chat/__tests__/chat-ui.test.tsx:104:      send: jest.fn(async () => ({ ok: false as const, reason: 'error' as const, message: 'That word is filtered in this chat.' })),
+src/features/chat/__tests__/chat-ui.test.tsx:111:    expect(screen.getByText('That word is filtered in this chat.')).toBeOnTheScreen();
+src/features/chat/__tests__/use-chat.test.tsx:36:    const id = q.filters.find((f) => f.column === 'id')?.value;
+src/features/chat/__tests__/use-chat.test.tsx:122:    expect(fakeSupabase.calls.from.filter((q) => q.action === 'insert')).toEqual([]);
+src/features/chat/__tests__/use-chat.test.tsx:149:    expect(latest.messages.filter((m) => m.id === 9)).toHaveLength(1);
+src/features/chat/__tests__/use-chat.test.tsx:153:    [{ code: 'P0001', message: 'That word is filtered in this chat.' }, 'That word is filtered in this chat.'],
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:32)
+
+The chat PR already expects a filter rejection as a `raise exception` (P0001) and shows its message as-is. Checking the hi-fi copy and the repo's conventions:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-35 && grep -n -i -o ".\{0,120\}\(not sent\|filtered\|hide links\|built-in\).\{0,160\}" docs/hifi/index.html docs/hifi/REVIEW.md | head -20; cd /c/Users/sncha/gametime && git show origin/main:AGENTS.md | grep -n -i "migration\|pgtap\|database.types\|same PR\|PHASE_3\|decision" | head -40
+```
+- **description**: `Find filter copy in the mockups and repo conventions`
+
+<details><summary>Result</summary>
+
+```
+docs/hifi/index.html:806:<div class="row-f" style="gap:6px;margin-top:-6px"><i class="ic s16 ltx" data-i="warn"></i><span class="t-cap ltx grow">Not sent: blocked by the streamer's chat filters</span><span class="lnk" style="font-size:13px">Edit</span></div>
+docs/hifi/index.html:814:        <li>Other failures: "Not sent. Check your connection." + Retry on the same line.</li>
+docs/hifi/index.html:931:  <p class="lede">Discover → a game tile → the game page → a stream opens the feed filtered to that game. Decision 032 cut the search bar and search results (#48) to v2, so Discover is game tiles plus a "Live now" row. Search results are still drawn o
+docs/hifi/index.html:1005:        <li>Rows → the feed filtered to Ringward at that stream (D4). Live streams only (decision 023). Go live with… → G1 with <code>?game=</code>.</li>
+docs/hifi/index.html:1031:s a favorite (signed out: kept on the device, decision 004). Usually-live rows reuse <code>get_usually_live</code> (C0) filtered to the game.</li>
+docs/hifi/index.html:1036:      <figcaption class="fh"><span class="id">D4</span>Feed filtered to a game<span class="st new">New</span></figcaption>
+docs/hifi/index.html:1245: style="min-height:64px"><div class="grow"><div class="t-strong">Hide slurs and insults</div><div class="t-cap mut">Our built-in word list</div></div><span class="sw2 on"></span></div>
+docs/hifi/index.html:1247:          <div class="t-cap mut" style="margin-top:8px">Filtered messages aren't shown to anyone. The sender sees "Not sent". Changes apply to the next message, even while you're live.</div>
+docs/hifi/index.html:1671:; slots "Throw from 3 o'clock"; omen tiles "Rain, more food for the kingdom"; status changes (place in line, Raid full, Not sent) are live regions. Chat messages carry Report and Block as actions; long-press is never the only way.</li>
+docs/hifi/REVIEW.md:30:over, game page, search results | D1, D1b (Discover with loading and error), D3, D3b (game page, nobody live), D4 (feed filtered to a game), D2 (search results, marked v2) |
+8:- [PHASE_3_PLAN.md](PHASE_3_PLAN.md): the next phase, Go live and chat (drafted Dec 10, 2026; dates in its heading): order of work, **status** and risks
+11:- [docs/decisions/](docs/decisions/): decisions already made, and why
+26:| `docs/decisions/NNN-short-name.md` | One record per decision: context, decision, why, consequences |
+32:every note that's now wrong or incomplete, **in the same PR as the work**:
+36:2. **Did you or the user make a decision*
+… [12,004 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-35 && sed -n 1225,1265p docs/hifi/index.html | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep -v '^ *$'; cd /c/Users/sncha/gametime && git show origin/main:AGENTS.md | sed -n 28,70p; git show origin/main:AGENTS.md | sed -n 88,100p
+```
+- **description**: `Read the filter settings mockup and AGENTS.md rules`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git show origin/main:PHASE_3_PLAN.md | grep -n -i "54\|DATA-02\|chat filter" | head; git show origin/main:supabase/tests/stream_summary.test.sql | head -45; git show origin/main:src/lib/database.types.ts | grep -n "chat_messages: {" -A 30 | head -40
+```
+- **description**: `Read plan status, a pgTAP test, and the generated types for chat`
+
+<details><summary>Result</summary>
+
+```
+Blocked accounts 
+ Blocked people can't chat in your streams, and you won't see their streams, chat or profile. They aren't told. 
+ T troll_42 Blocked Dec 10 Unblock 
+ S spambot9000 Blocked Dec 3 Unblock 
+ Unblocked rude_dude Undo 
+ Unblock is immediate with a 5 s Undo toast (stays until dismissed with reduced motion). Empty: "You haven't blocked anyone." 
+ Blocking happens elsewhere (W4, R0, R2, profiles); this list is for undoing. 
+ P6 Chat filters (streamer) New · P3-APP-13 
+ Chat filters 
+ These apply to chat on your streams. 
+ Hide slurs and insults Our built-in word list 
+ Hide messages with links 
+ Filtered messages aren't shown to anyone. The sender sees "Not sent". Changes apply to the next message, even while you're live. 
+ Your own blocked words and followers-only chat are coming later. 
+ Also opened from the live dashboard's "Filters" link (G3). A switch saves at once; on failure it flips back with "Couldn't save. Try again." 
+ Enforced by the insert trigger (P3-DATA-02), so a modified client can't skip it. 
+ Raids (Ringward) and omens (The Biosphere Realm) 
+ Viewers act on an original game from the stream (decision 010, decision 017). The app answers at once; the stream shows the result a few seconds later with the viewer's name on it. Raid sheet P3-APP-15 #106 calls ringward-launch : 12 slots in the same layout as the barrel's rim (slot 0 at the top, clockwise), 4 s cooldown per viewer (decision 030), the host queues at most 8. Omen sheet P3-APP-16 #127 reuses its pieces and calls biosphere-omen : five omen kinds, lightning only with chaos on, 5 s cooldown ( docs/game/hosting-and-interaction.md ; host side in decision 031, PR #181). 
+
+### Directions for any agent (or person)
+
+Before you finish a task, and before you open or update a PR, go through this list and update
+every note that's now wrong or incomplete, **in the same PR as the work**:
+
+1. **Did you finish or start a tracked item?** Tick or add it in the plan's Status section, and
+   update the "updated" date in its heading.
+2. **Did you or the user make a decision** (a choice between options, a scope change, a vendor,
+   a name, a region, an account)? Add `docs/decisions/NNN-short-name.md` using the next free
+   number and the format of the existing records, then link it from the Status section. If it
+   replaces an older decision, mark the old record "Superseded by NNN".
+3. **Did something cost time** (a CLI default, a confusing error, a workaround, a test that
+   caught a real bug)? 
+… [2,604 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+137:| 6 (Dec 21–25) | **Review Sudip's open PRs first** (the rest merged Dec 11, 2026): #180, #143 → #145, #181, #193, #177. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until then every hosted deploy and secret is Reece's), the Biosphere Vercel project (#139). **Tickets:** #186 P3-OPS-05 custom SMTP · #185 P3-APP-17 contact channel · #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety (decision 016: first, the screens below need it) · #54 P3-DATA-02 chat filters · **#43 P3-APP-05 chat** (on seed streams) · **#39 P3-APP-01 Go Live setup** |
+138:| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-11 report and block · #51 P3-APP-13 filter settings · #56 P3-DATA-04 moderation runbook · #52 P3-APP-14 signed-out prompts · #45 P3-APP-07 follow (partly built in #154/#156: check what's left) |
+143:new scope decision). The safety tickets (#54, #49, #56) and #186 stay ahead of the usability test.
+175:- **Safety before strangers.** Chat goes in front of people for the first time: chat filters
+176:  (#54), report and block (#49), the moderation runbook (#56) and a contact channel (#185) land
+-- get_stream_summary (P3-DATA-05, #57): only the streamer gets it, and the numbers are right.
+-- Run with `npm run db:test`. Uses scroller (...b006, adult, not live in the seed).
+begin;
+select plan(10);
+
+-- scroller's stream ran from 2 hours ago until 30 minutes ago, with a peak of 7 viewers.
+insert into public.streams (user_id, title, game_id, status, playback_id, started_at, ended_at, peak_viewer_count)
+values ('00000000-0000-4000-b000-000000000006', 'Summary test', '00000000-0000-4000-a000-000000000001', 'ended', 'st-sum',
+        now() - interval '2 hours', now() - interval '30 minutes', 7);
+-- And one live now, started 10 minutes ago.
+insert into public.streams (user_id, title, game_id, status, playback_id, started_at)
+values ('00000000-0000-4000-b000-000000000006', 'Summary live', '00000000-0000-4000-a000-000000000001', 'live', 'st-live',
+        now() - interval '10 minutes');
+-- squadseeker tapped Go Live and never connected.
+insert into public.streams (user_id, title, game_id)
+values ('00000000-0000-4000-b000-000000000007', 'Summary pending', '00000000-0000-4000-a000-000000000001');
+
+create temp table ids as
+select
+  (select id from public.streams where title = 'Summary test') as ended,
+  (select id from public.streams
+… [1,728 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && for b in 193 198 181 180 177 143 145 199 197; do echo "PR $b: $(gh pr diff $b --repo rresnik2/gametime --name-only | grep -E 'migrations|tests/.*sql|database.types' | tr '\n' ' ')"; done; git show origin/main:supabase/seed.sql | grep -n -i "chat_messages" -A12 | head -30; git show origin/main:src/lib/database.types.ts | grep -n "chat_messages" | head -3
+```
+- **description**: `Check open PRs for migration numbers and the seed's chat rows`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-35 && grep -n "Hide messages with links" docs/hifi/index.html | cut -c1-400; cd /c/Users/sncha/gametime && git show origin/main:supabase/tests/rls.test.sql | sed -n 1,60p`
+- **description**: `Check the links switch default and how RLS tests sign in`
+
+<details><summary>Result</summary>
+
+```
+PR 193: src/lib/database.types.ts supabase/migrations/20261210000100_end_my_stream.sql supabase/tests/end_my_stream.test.sql 
+PR 198: 
+PR 181: 
+PR 180: 
+PR 177: 
+PR 143: 
+PR 145: 
+PR 199: 
+PR 197: 
+136:insert into public.chat_messages (stream_id, user_id, text)
+137-select s.id, m.user_id, m.text
+138-from public.streams s
+139-cross join (values
+140-  ('00000000-0000-4000-b000-000000000006'::uuid, 'that flick was insane'),
+141-  ('00000000-0000-4000-b000-000000000007'::uuid, 'gg'),
+142-  ('00000000-0000-4000-b000-000000000002'::uuid, 'Diamond tonight for sure')
+143-) as m (user_id, text)
+144-where s.user_id = '00000000-0000-4000-b000-000000000001' and s.status = 'live';
+145-
+146--- Bios for the profile screens (P2-APP-06).
+147-update public.profiles as p set bio = b.bio
+148-from (values
+66:                },"chat_messages": {
+79:      foreignKeyName: "chat_messages_stream_id_fkey"
+85:      foreignKeyName: "chat_messages_user_id_fkey"
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1246:          <div class="item" style="min-height:64px"><div class="grow"><div class="t-strong">Hide messages with links</div></div><span class="sw2"></span></div>
+-- Row-level security and age-gate tests. Run with `npm run db:test` (needs the local stack).
+-- Uses the users and streams from supabase/seed.sql.
+begin;
+select plan(22);
+
+-- Seed user ids
+--   pixelpilot  ...b001 (adult, has a live stream)
+--   scroller    ...b006 (adult viewer)
+--   minor13     ...b008 (14 years old)
+
+-- ---------------------------------------------------------------------------
+-- Signed-out viewers
+-- ---------------------------------------------------------------------------
+set local role anon;
+set local request.jwt.claims = '{"role": "anon"}';
+
+select is((select count(*)::int from public.get_live_feed()), 5, 'anon sees the 5 seeded live streams');
+select is((select count(*)::int from public.stream_keys), 0, 'anon cannot read stream keys');
+select is((select count(*)::int from public.account_details), 0, 'anon cannot read birth dates');
+select throws_ok(
+  $$ insert into public.follows (follower_id, followee_id)
+     values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-b000-000000000001') $$,
+  '42501', null, 'anon cannot follow'
+);
+
+-- ---------------------------------------------------------------------------
+-- Signed in as scroller (adult viewer)
+-- ---------------------------------------------------------------------------
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+
+select is((select count(*)::int from public.account_details), 1, 'users see only their own birth date');
+
+select lives_ok(
+  $$ insert into public.chat_messages (stream_id, user_id, text)
+     select id, '00000000-0000-4000-b000-000000000006', 'hello'
+     from public.streams where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live' $$,
+  'users can chat in a live stream'
+);
+
+select throws_ok(
+  $$ insert into public.chat_messages (stream_id, user_id, text)
+     select id, '00000000-0000-4000-b000-000000000007', 'impersonating'
+     from public.streams where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live' $$,
+  '42501', null, 'users cannot chat as someone else'
+);
+
+select throws_ok(
+  $$ insert into public.chat_messages (stream_id, user_id, text)
+     select id, '00000000-0000-4000-b000-000000000006', 'too late'
+     from public.streams where status = 'ended' 
+… [313 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:33)
+
+Defaults come from the mockup: the built-in list is on and links are allowed. Two more checks, how the `private` schema is set up and the format of the types file:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git show origin/main:supabase/migrations/20261206000100_private_is_blocked_by.sql | head -45; git show origin/main:src/lib/database.types.ts | sed -n 1,20p; git show origin/main:src/lib/database.types.ts | grep -n "account_details: {" -A 28
+```
+- **description**: `Read the private-schema migration and a types entry`
+
+<details><summary>Result</summary>
+
+```
+-- #158: `public.is_blocked_by()` is `security definer` and lived in the API-exposed `public`
+-- schema with the default execute grant to PUBLIC, so anyone could call
+-- `/rest/v1/rpc/is_blocked_by` and learn whether any user had blocked any other. Block lists are
+-- private to the blocker.
+--
+-- The helper moves to a `private` schema that the Data API doesn't expose (config.toml
+-- `api.schemas` lists only `public` and `graphql_public`). Policies and `security invoker`
+-- functions still call it with the caller's rights, so `anon` and `authenticated` keep usage on
+-- the schema and execute on the function; they just can't reach it over HTTP.
+
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to anon, authenticated, service_role;
+
+-- Block lists are private to the blocker, so policies that check "has X blocked me?" must
+-- read them with elevated rights. This only ever answers yes/no for one pair.
+create function private.is_blocked_by(blocker uuid, blocked uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.blocks where blocker_id = blocker and blocked_id = blocked
+  );
+$$;
+
+revoke execute on function private.is_blocked_by(uuid, uuid) from public;
+grant execute on function private.is_blocked_by(uuid, uuid) to anon, authenticated, service_role;
+
+-- Chat: unchanged apart from the helper's schema (initial schema).
+drop policy "Users chat as themselves in live streams" on public.chat_messages;
+create policy "Users chat as themselves in live streams" on public.chat_messages
+  for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and exists (
+      select 1 from public.streams s
+      where s.id = stream_id
+        and s.status = 'live'
+        and not private.is_blocked_by(s.user_id, (select auth.uid()))
+    )
+  );
+
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime && git show origin/main:src/lib/database.types.ts | sed -n 60,100p | cat -A | cut -c1-200 | head -45`
+- **description**: `Show the exact format of the chat_messages types entry`
+
+<details><summary>Result</summary>
+
+```
+columns: ["blocker_id"]$
+isOneToOne: false$
+      referencedRelation: "profiles"$
+      referencedColumns: ["id"]$
+    }$
+                  ]$
+                },"chat_messages": {$
+                  Row: {$
+                    "created_at": string,"id": number,"stream_id": string,"text": string,"user_id": string$
+                  }$
+                  ComputedFields: never$
+                  Insert: {$
+                    "created_at"?: string,"id"?: never,"stream_id": string,"text": string,"user_id": string$
+                  }$
+                  Update: {$
+                    "created_at"?: string,"id"?: never,"stream_id"?: string,"text"?: string,"user_id"?: string$
+                  }$
+                  Relationships: [$
+                    {$
+      foreignKeyName: "chat_messages_stream_id_fkey"$
+      columns: ["stream_id"]$
+isOneToOne: false$
+      referencedRelation: "streams"$
+      referencedColumns: ["id"]$
+    },{$
+      foreignKeyName: "chat_messages_user_id_fkey"$
+      columns: ["user_id"]$
+isOneToOne: false$
+      referencedRelation: "profiles"$
+      referencedColumns: ["id"]$
+    }$
+                  ]$
+                },"favorite_games": {$
+                  Row: {$
+                    "created_at": string,"game_id": string,"user_id": string$
+                  }$
+                  ComputedFields: never$
+                  Insert: {$
+                    "created_at"?: string,"game_id": string,"user_id": string$
+                  }$
+                  Update: {$
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git show origin/main:src/lib/database.types.ts | grep -n "isOneToOne: true" -B4 -A3 | head -20; git show origin/main:src/lib/database.types.ts | grep -n '^                },"\|Tables: {' | head -20
+```
+- **description**: `Find a one-to-one relationship example and table order`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -q ../gametime-wt-54 -b feat/chat-filters origin/main && cd ../gametime-wt-54 && git log --oneline -1 && ls supabase/tests && git show HEAD:PHASE_3_PLAN.md | grep -n -i "status\|updated" | head -10
+```
+- **description**: `Create the feat/chat-filters worktree and look at tests and plan status`
+
+<details><summary>Result</summary>
+
+```
+167-      referencedColumns: ["id"]
+168-    },{
+169-      foreignKeyName: "game_sessions_stream_id_fkey"
+170-      columns: ["stream_id"]
+171:isOneToOne: true
+172-      referencedRelation: "streams"
+173-      referencedColumns: ["id"]
+174-    }
+--
+261-                  Relationships: [
+262-                    {
+263-      foreignKeyName: "stream_keys_user_id_fkey"
+264-      columns: ["user_id"]
+265:isOneToOne: true
+266-      referencedRelation: "profiles"
+267-      referencedColumns: ["id"]
+268-    }
+7:          Tables: {
+25:          Tables: {
+40:                },"blocks": {
+66:                },"chat_messages": {
+92:                },"favorite_games": {
+118:                },"follows": {
+144:                },"game_sessions": {
+176:                },"games": {
+190:                },"profiles": {
+204:                },"reactions": {
+230:                },"reports": {
+250:                },"stream_keys": {
+270:                },"stream_viewers": {
+290:                },"streams": {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 6 is in progress.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+biosphere_sessions.test.sql
+feed.test.sql
+game_sessions.test.sql
+games.test.sql
+rls.test.sql
+stream_events.test.sql
+stream_housekeeping.test.sql
+stream_keys.test.sql
+stream_summary.test.sql
+viewer_cooldowns.test.sql
+viewer_counts.test.sql
+13:progress**; this file holds the order, the status summary and the risks. Phase 2's open items stay
+26:## Status (updated Dec 12, 2026)
+50:updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS secrets (#180)
+73:  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
+77:  for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
+154:- Go Live (#39–#41, Reece) calls `create-live-stream` and watches `streams.status`, which the
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-54 && sed -n 26,100p PHASE_3_PLAN.md; ls docs/decisions | tail -3`
+- **description**: `Read the plan's Status section`
+
+<details><summary>Result</summary>
+
+```
+## Status (updated Dec 12, 2026)
+
+Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
+Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
+
+**Decided**
+- [x] **Dates, scope and the AWS cut-off** (Dec 10, 2026, [decision 032](docs/decisions/032-phase-3-dates-and-scope.md)):
+  straight through Dec 21, 2026 – Jan 8, 2027; #48 search results and #50 share cut to v2; two new
+  tickets for Reece, custom SMTP (#186) and a contact channel (#185); if `gametime-streaming` isn't
+  verified by Fri Dec 18, 2026, escalate to AWS Support and decide between waiting and Mux
+
+**Done before the phase started** (Phase 3 tickets started early; details in PHASE_2_PLAN.md)
+- [x] **P3-DATA-08 (#128)** Biosphere session channel and Realtime policies, merged and pushed Dec 8, 2026
+- [x] **P3-GAME-02 (#64)** Ringward sound, moved into Phase 2 (decision 021), merged Dec 7, 2026
+- [x] **P3-GAME-04 (#66)** Ringward production deploy and `play_url`, closed Dec 8, 2026
+- [x] **P3-VID-01 (#59) and P3-VID-02 (#60): code merged Dec 8, 2026** (#163, #164), migrations
+  pushed. Both reopened: **not deployed or run against IVS** (needs the IVS channel, #71's secrets
+  and the EventBridge destination)
+- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
+  (merged Dec 11, 2026; migration `20261209000700` is on the hosted project); The Biosphere Realm's comes later
+
+**Merged Dec 11, 2026** (Sudip's PRs, reviewed and merged by Reece). Their five migrations
+(`20261209000100`, `000200`, `000300`, `000500`, `000700`) are on the hosted project (checked Dec 12,
+2026). **No Edge Function is deployed yet:** `stop-streams`, `ringward-launch`, `biosphere-omen` and the
+updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS secrets (#180)
+- [x] #173 Edge Functions in CI and the deploy runbook (#70)
+- [x] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+  Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
+  Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
+  4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
+  minute) ends pending streams after 30 min and live streams past the cap, and asks the new
+  `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so O
+… [3,719 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:34)
+
+Now writing the migration: a `chat_filters` settings table, a private word list, and a trigger that rejects filtered messages.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql`
+- **content**:
+
+```
+-- P3-DATA-02 (#54): streamer chat filters, enforced in the database so no client can skip them
+-- (decision 023: the built-in word list and "hide links" only; a streamer's own blocked words
+-- and followers-only chat are v2). Decision 034 has the details.
+--
+-- - `public.chat_filters`: one row per streamer, theirs alone to read and edit. No row means
+--   the defaults, the same as the hi-fi mockup (P6): built-in list on, links allowed.
+-- - `private.chat_filter_terms`: the built-in list. It lives outside the Data API and no client
+--   role can read it, so nobody can page through the list to find what gets past it.
+-- - A `before insert` trigger on `public.chat_messages` rejects a message that the stream
+--   owner's switches filter, with `raise exception` (P0001) and the text the sender sees. The
+--   app shows a P0001 message as it is (src/features/chat/api.ts, #198).
+
+-- ---------------------------------------------------------------------------
+-- A streamer's switches
+-- ---------------------------------------------------------------------------
+
+create table public.chat_filters (
+  user_id uuid primary key default auth.uid() references public.profiles (id) on delete cascade,
+  use_builtin_list boolean not null default true,
+  block_links boolean not null default false
+);
+
+alter table public.chat_filters enable row level security;
+
+create policy "Streamers read their own chat filters" on public.chat_filters
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "Streamers create their own chat filters" on public.chat_filters
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "Streamers change their own chat filters" on public.chat_filters
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy "Streamers reset their own chat filters" on public.chat_filters
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+revoke all on public.chat_filters from anon;
+
+-- ---------------------------------------------------------------------------
+-- The built-in list
+-- ---------------------------------------------------------------------------
+
+-- Terms are lowercase words separated by single spaces, so they can go into a regular
+-- expression as they are. A term also matches with an "s" on the end.
+create table private.chat_filter_terms (
+  term text primary key check (term ~ '^[a-z]+( [a-z]+)*$')
+);
+
+revoke all on private.chat_filter_terms from public, anon, authenticated;
+
+-- Slurs, the harshest insults, and telling someone to hurt themselves. Kept short on purpose:
+-- whole words only, so "Scunthorpe", "therapist" and "grape" pass. Add terms in a new
+-- migration.
+insert into private.chat_filter_terms (term) values
+  ('nigger'), ('nigga'), ('chink'), ('gook'), ('spic'), ('wetback'), ('beaner'), ('kike'),
+  ('coon'), ('raghead'), ('towelhead'), ('paki'), ('jigaboo'), ('porch monkey'),
+  ('faggot'), ('fag'), ('dyke'), ('tranny'),
+  ('retard'), ('retarded'), ('spaz'),
+  ('cunt'), ('twat'), ('whore'), ('slut'), ('rape'), ('rapist'),
+  ('kys'), ('kill yourself'), ('kill urself'), ('kill yourselves'), ('neck yourself'),
+  ('hang yourself'), ('slit your wrists');
+
+-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger); other
+-- punctuation to spaces (kill-yourself → kill yourself); a letter repeated 3 or more times
+-- down to two (faggggot → faggot).
+create function private.normalize_chat_text(t text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select regexp_replace(
+    regexp_replace(translate(lower(t), '013457@$!', 'oieastasi'), '[^a-z0-9\s]', ' ', 'g'),
+    '([a-z])\1{2,}', '\1\1', 'g'
+  );
+$$;
+
+create function private.chat_text_has_filtered_term(t text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from private.chat_filter_terms ft
+    where private.normalize_chat_text(t) ~ ('\m' || replace(ft.term, ' ', '\s+') || 's?\M')
+  );
+$$;
+
+-- A web address: a scheme, "www.", or a name ending in a common top-level domain
+-- (discord.gg/abc, example.com). Plain dots like "e.g." or "gg.wp" pass.
+create function private.chat_text_has_link(t text)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select lower(t) ~ ('(https?://|www\.|\m[a-z0-9][a-z0-9-]*\.'
+    || '(com|net|org|io|gg|tv|co|me|ly|app|dev|xyz|link|ru|info|biz|us|uk|ca|de|to|sh|cc|ai|so'
+    || '|site|online|store|shop|live|stream|club|fun|top)\M)');
+$$;
+
+revoke execute on function private.normalize_chat_text(text) from public;
+revoke execute on function private.chat_text_has_filtered_term(text) from public;
+revoke execute on function private.chat_text_has_link(text) from public;
+
+-- ---------------------------------------------------------------------------
+-- The check on every chat message
+-- ---------------------------------------------------------------------------
+
+-- Security definer: it reads the stream owner's switches (theirs alone under RLS) and the
+-- private list. It applies to everyone in the chat, the streamer included.
+create function private.enforce_chat_filters()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  use_list boolean := true;
+  links_off boolean := false;
+begin
+  select cf.use_builtin_list, cf.block_links into use_list, links_off
+  from public.streams s
+  join public.chat_filters cf on cf.user_id = s.user_id
+  where s.id = new.stream_id;
+
+  -- No row: the defaults.
+  if not found then
+    use_list := true;
+    links_off := false;
+  end if;
+
+  if (use_list and private.chat_text_has_filtered_term(new.text))
+     or (links_off and private.chat_text_has_link(new.text)) then
+    raise exception 'Not sent: blocked by the streamer''s chat filters'
+      using errcode = 'P0001', hint = 'chat_filter';
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke execute on function private.enforce_chat_filters() from pu
+… [146 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:35)
+
+One fix first: mapping `!` to `i` would make "retard!" read as "retardi" and slip past the filter, so I'm dropping that swap.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && sed -i "s/translate(lower(t), '013457@\$!', 'oieastasi')/translate(lower(t), '013457@\$', 'oieastas')/; s/^-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger); other/-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, \$ → s); other/" supabase/migrations/20261213000100_chat_filters.sql && grep -n "translate\|^-- Lowercase" supabase/migrations/20261213000100_chat_filters.sql
+```
+- **description**: `Drop the ! swap from the normalizer`
+
+<details><summary>Result</summary>
+
+```
+68:-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s); other
+78:    regexp_replace(translate(lower(t), '013457@$', 'oieastas'), '[^a-z0-9\s]', ' ', 'g'),
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql. Call Read before editing.]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:35)
+
+Now the pgTAP tests:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\tests\chat_filters.test.sql`
+- **content**:
+
+```
+-- Chat filters (P3-DATA-02, #54): the built-in list and "block links", enforced on insert, and
+-- each streamer's switches private to them. Run with `npm run db:test`.
+-- Seed users: pixelpilot ...b001 (adult, has a live stream), scroller ...b006 (adult viewer).
+begin;
+select plan(26);
+
+create temp table ids as
+select (select id from public.streams
+        where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live' limit 1) as live;
+grant select on ids to anon, authenticated;
+
+-- Chat in pixelpilot's live stream as scroller.
+create function pg_temp.say(msg text) returns void language sql as $$
+  insert into public.chat_messages (stream_id, user_id, text)
+  values ((select live from ids), '00000000-0000-4000-b000-000000000006', msg);
+$$;
+
+-- ---------------------------------------------------------------------------
+-- No settings row: built-in list on, links allowed
+-- ---------------------------------------------------------------------------
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+
+select throws_ok($$ select pg_temp.say('you retard') $$,
+  'P0001', 'Not sent: blocked by the streamer''s chat filters', 'a listed word is refused with the text the sender sees');
+select throws_ok($$ select pg_temp.say('YOU RETARD') $$, 'P0001', null, 'matching ignores case');
+select throws_ok($$ select pg_temp.say('r3t4rd lol') $$, 'P0001', null, 'number swaps are undone');
+select throws_ok($$ select pg_temp.say('retards everywhere') $$, 'P0001', null, 'a plural matches');
+select throws_ok($$ select pg_temp.say('retard!') $$, 'P0001', null, 'punctuation after a word still matches');
+select throws_ok($$ select pg_temp.say('just kill   yourself') $$, 'P0001', null, 'a phrase matches across extra spaces');
+select throws_ok($$ select pg_temp.say('kill-yourself') $$, 'P0001', null, 'a phrase matches across punctuation');
+select throws_ok($$ select pg_temp.say('retaaaard') $$, 'P0001', null, 'a stretched letter matches');
+select throws_ok($$ select pg_temp.say('kys') $$, 'P0001', null, 'a short term matches on its own');
+
+select lives_ok($$ select pg_temp.say('Scunthorpe won on penalties') $$, 'a listed word inside another word passes');
+select lives_ok($$ select pg_temp.say('my therapist plays this, grape flavour') $$, 'therapist and grape pass');
+select lives_ok($$ select pg_temp.say('flame retardant armor is broken') $$, 'retardant passes');
+select lives_ok($$ select pg_temp.say('clip it: example.com/gg') $$, 'links are allowed by default');
+
+-- ---------------------------------------------------------------------------
+-- The switches are the streamer's alone
+-- ---------------------------------------------------------------------------
+select throws_ok(
+  $$ insert into public.chat_filters (user_id, block_links) values ('00000000-0000-4000-b000-000000000001', true) $$,
+  '42501', null, 'nobody can set another streamer''s filters');
+
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+select lives_ok($$ insert into public.chat_filters (block_links) values (true) $$, 'a streamer turns on "block links"');
+select is((select count(*)::int from public.chat_filters), 1, 'the streamer sees their own row');
+
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+select is((select count(*)::int from public.chat_filters), 0, 'others can''t read a streamer''s filters');
+update public.chat_filters set block_links = false;
+select throws_ok($$ select pg_temp.say('https://cheats.example') $$, 'P0001', null,
+  'others can''t switch a streamer''s filters off');
+select throws_ok($$ select * from private.chat_filter_terms $$, '42501', null, 'clients can''t read the built-in list');
+
+-- ---------------------------------------------------------------------------
+-- "Block links" on
+-- ---------------------------------------------------------------------------
+select throws_ok($$ select pg_temp.say('free skins at www.example.net') $$, 'P0001', null, 'www. is a link');
+select throws_ok($$ select pg_temp.say('join DISCORD.GG/abc') $$, 'P0001', null, 'a bare domain is a link, in any case');
+select lives_ok($$ select pg_temp.say('gg.wp, e.g. that last round') $$, 'dots that aren''t addresses pass');
+
+-- ---------------------------------------------------------------------------
+-- Built-in list off
+-- ---------------------------------------------------------------------------
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+update public.chat_filters set use_builtin_list = false, block_links = false;
+
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+select lives_ok($$ select pg_temp.say('retard') $$, 'with the list off, listed words pass');
+select lives_ok($$ select pg_temp.say('https://example.com') $$, 'with links allowed again, links pass');
+
+-- ---------------------------------------------------------------------------
+-- Signed out
+-- ---------------------------------------------------------------------------
+set local role anon;
+set local request.jwt.claims = '{"role": "anon"}';
+select throws_ok($$ select count(*) from public.chat_filters $$, '42501', null, 'signed-out visitors can''t read filters');
+
+-- The streamer's own row can go back to the defaults.
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+delete from public.chat_filters;
+select is((select count(*)::int from public.chat_filters), 0, 'a streamer can reset to the defaults');
+
+select * from finish();
+rollback;
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-54\supabase\tests\chat_filters.test.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql`
+- **offset**: `52`
+- **limit**: `40`
+
+<details><summary>Result</summary>
+
+```
+52	);
+53	
+54	revoke all on private.chat_filter_terms from public, anon, authenticated;
+55	
+56	-- Slurs, the harshest insults, and telling someone to hurt themselves. Kept short on purpose:
+57	-- whole words only, so "Scunthorpe", "therapist" and "grape" pass. Add terms in a new
+58	-- migration.
+59	insert into private.chat_filter_terms (term) values
+60	  ('nigger'), ('nigga'), ('chink'), ('gook'), ('spic'), ('wetback'), ('beaner'), ('kike'),
+61	  ('coon'), ('raghead'), ('towelhead'), ('paki'), ('jigaboo'), ('porch monkey'),
+62	  ('faggot'), ('fag'), ('dyke'), ('tranny'),
+63	  ('retard'), ('retarded'), ('spaz'),
+64	  ('cunt'), ('twat'), ('whore'), ('slut'), ('rape'), ('rapist'),
+65	  ('kys'), ('kill yourself'), ('kill urself'), ('kill yourselves'), ('neck yourself'),
+66	  ('hang yourself'), ('slit your wrists');
+67	
+68	-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s); other
+69	-- punctuation to spaces (kill-yourself → kill yourself); a letter repeated 3 or more times
+70	-- down to two (faggggot → faggot).
+71	create function private.normalize_chat_text(t text)
+72	returns text
+73	language sql
+74	immutable
+75	set search_path = ''
+76	as $$
+77	  select regexp_replace(
+78	    regexp_replace(translate(lower(t), '013457@$', 'oieastas'), '[^a-z0-9\s]', ' ', 'g'),
+79	    '([a-z])\1{2,}', '\1\1', 'g'
+80	  );
+81	$$;
+82	
+83	create function private.chat_text_has_filtered_term(t text)
+84	returns boolean
+85	language sql
+86	stable
+87	security definer
+88	set search_path = ''
+89	as $$
+90	  select exists (
+91	    select 1 from private.chat_filter_terms ft
+```
+
+</details>
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql`
+- **old_string**:
+
+```
+-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s); other
+-- punctuation to spaces (kill-yourself → kill yourself); a letter repeated 3 or more times
+-- down to two (faggggot → faggot).
+create function private.normalize_chat_text(t text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select regexp_replace(
+    regexp_replace(translate(lower(t), '013457@$', 'oieastas'), '[^a-z0-9\s]', ' ', 'g'),
+    '([a-z])\1{2,}', '\1\1', 'g'
+  );
+$$;
+```
+- **new_string**:
+
+```
+-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s);
+-- other punctuation to spaces (kill-yourself → kill yourself).
+create function private.normalize_chat_text(t text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select regexp_replace(translate(lower(t), '013457@$', 'oieastas'), '[^a-z0-9\s]', ' ', 'g');
+$$;
+
+-- A term as a pattern: each letter one or more times (retaaard matches retard, but niger
+-- doesn't match nigger), any run of spaces between words, an optional plural, whole words.
+create function private.chat_term_pattern(term text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select '\m' || replace(regexp_replace(term, '([a-z])', '\1+', 'g'), ' ', '\s+') || 's*\M';
+$$;
+```
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql`
+- **offset**: `89`
+- **limit**: `30`
+
+<details><summary>Result</summary>
+
+```
+The file C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql has been updated successfully.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+89	
+90	create function private.chat_text_has_filtered_term(t text)
+91	returns boolean
+92	language sql
+93	stable
+94	security definer
+95	set search_path = ''
+96	as $$
+97	  select exists (
+98	    select 1 from private.chat_filter_terms ft
+99	    where private.normalize_chat_text(t) ~ ('\m' || replace(ft.term, ' ', '\s+') || 's?\M')
+100	  );
+101	$$;
+102	
+103	-- A web address: a scheme, "www.", or a name ending in a common top-level domain
+104	-- (discord.gg/abc, example.com). Plain dots like "e.g." or "gg.wp" pass.
+105	create function private.chat_text_has_link(t text)
+106	returns boolean
+107	language sql
+108	immutable
+109	set search_path = ''
+110	as $$
+111	  select lower(t) ~ ('(https?://|www\.|\m[a-z0-9][a-z0-9-]*\.'
+112	    || '(com|net|org|io|gg|tv|co|me|ly|app|dev|xyz|link|ru|info|biz|us|uk|ca|de|to|sh|cc|ai|so'
+113	    || '|site|online|store|shop|live|stream|club|fun|top)\M)');
+114	$$;
+115	
+116	revoke execute on function private.normalize_chat_text(text) from public;
+117	revoke execute on function private.chat_text_has_filtered_term(text) from public;
+118	revoke execute on function private.chat_text_has_link(text) from public;
+```
+
+</details>
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql`
+- **old_string**:
+
+```
+where private.normalize_chat_text(t) ~ ('\m' || replace(ft.term, ' ', '\s+') || 's?\M')
+  );
+$$;
+```
+- **new_string**:
+
+```
+where private.normalize_chat_text(t) ~ private.chat_term_pattern(ft.term)
+  );
+$$;
+```
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql`
+- **old_string**: `revoke execute on function private.normalize_chat_text(text) from public;`
+- **new_string**:
+
+```
+revoke execute on function private.normalize_chat_text(text) from public;
+revoke execute on function private.chat_term_pattern(text) from public;
+```
+
+<details><summary>Result</summary>
+
+```
+The file C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql has been updated successfully.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+The file C:\Users\sncha\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql has been updated successfully.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:35)
+
+Checking whether there's any Postgres or Docker here to run the tests before CI:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for t in docker psql postgres pg_ctl; do where $t 2>/dev/null || echo "no $t"; done; ls "/c/Program Files/PostgreSQL" 2>/dev/null; cd /c/Users/sncha/gametime-wt-54 && ls node_modules 2>/dev/null | head -1; grep -n "pglite\|pg-mem" package.json
+```
+- **description**: `Look for a local Postgres, Docker or node_modules`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker
+C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe
+no psql
+no postgres
+no pg_ctl
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:36)
+
+Docker Desktop is installed now. Checking whether it's running:
+
+**Tool call — `Bash`**
+
+- **command**: `docker info --format '{{.ServerVersion}} {{.OperatingSystem}}' 2>&1 | tail -2; docker ps --format '{{.Names}}' 2>&1 | head`
+- **description**: `Check whether the Docker daemon is running`
+
+<details><summary>Result</summary>
+
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:36)
+
+Docker isn't running. I'll start Docker Desktop and install the worktree's dependencies at the same time, so I can run the real database tests and generate the types here.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$exe = "C:\Program Files\Docker\Docker\Docker Desktop.exe"; if (-not (Test-Path $exe)) { $exe = "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe" }; Test-Path $exe; Start-Process $exe; "started"
+```
+- **description**: `Start Docker Desktop`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-54 && npm ci --no-audit --no-fund 2>&1 | tail -2`
+- **description**: `Install the worktree's npm dependencies`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+True
+started
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b3wfrenwy. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\b3wfrenwy.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:36)
+
+While those run, I'm writing the notes: decision 034, the AGENTS.md entry and the plan's status line.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && cat docs/decisions/033-demo-streams-without-ivs.md | head -12; tail -5 docs/decisions/README.md; grep -n "^| Feed and profile RPCs" AGENTS.md | cut -c1-60; grep -n "In review: Sudip" PHASE_3_PLAN.md
+```
+- **description**: `Read decision format, index and note anchors`
+
+<details><summary>Result</summary>
+
+````
+# 033. Demo live streams from the presenter's Mac until IVS is available
+
+- **Status:** Decided (temporary; ends when IVS works)
+- **Date:** Dec 12, 2026
+- **Decided by:** Reece (project lead)
+
+## Context
+Reece needs a working demo of going live on Dec 13, 2026. IVS (decision 019) still has no channel:
+the `gametime-streaming` AWS account is pending verification. The app plays any HLS URL in
+`streams.playback_url` (decision 022), so only the provider's part is missing: OBS ingest to HLS,
+and the webhook that marks a stream live. The demo doesn't need to work for everyone.
+
+The reasons, and the options we rejected.
+
+## Consequences
+What this changes or constrains, and what to revisit later.
+```
+126:| Feed and profile RPCs | `get_feed` (ranked: For You an
+96:**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+````
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-54 && grep -n "033\|032" docs/decisions/README.md | head; grep -c "Status:\*\* Proposed" docs/decisions/*.md | grep -v ":0" | head -3`
+- **description**: `Check the decisions index and how proposed decisions are marked`
+
+<details><summary>Result</summary>
+
+```
+36:| [032](032-phase-3-dates-and-scope.md) | Phase 3: straight through the holidays, search and share cut, SMTP and contact channel added | Decided |
+docs/decisions/014-game-session-engine.md:1
+docs/decisions/030-viewer-functions.md:1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-54\docs\decisions\034-built-in-chat-filter.md`
+- **content**:
+
+```
+# 034. How the built-in chat filter matches
+
+- **Status:** Proposed (Sudip; for Reece to accept in review of P3-DATA-02)
+- **Date:** Dec 13, 2026
+- **Decided by:** Sudip, while building #54 (Reece's ticket)
+
+## Context
+Decision 023 kept chat filters to two switches per streamer, the built-in word list and "hide
+links", enforced in the database, with the sender seeing "Not sent". The ticket (P3-DATA-02, #54)
+and the hi-fi mockup (P6, #35) leave open what the list holds, how it matches, what counts as a
+link, what the switches default to and whether the streamer's own messages are filtered.
+
+## Decision
+- **Defaults** follow the mockup: built-in list on, links allowed. A streamer with no
+  `chat_filters` row gets the defaults; deleting the row resets them.
+- **The list** is a short one in `private.chat_filter_terms`: slurs, the harshest insults and
+  telling someone to hurt themselves (34 terms). Clients can't read it. New terms go in a new
+  migration.
+- **Matching** is on whole words, ignoring case, after undoing common swaps (0→o, 1→i, 3→e, 4→a,
+  5→s, 7→t, @→a, $→s) and turning other punctuation into spaces. Each letter in a term matches
+  one or more times (retaaard), a trailing "s" is allowed, and words in a phrase can be split by
+  any spaces or punctuation. So "Scunthorpe", "therapist" and "retardant" pass.
+- **A link** is a scheme (`http://`, `https://`), `www.`, or a name ending in one of about 30
+  common top-level domains (`discord.gg/abc`, `example.com`). "e.g." and "gg.wp" pass.
+- **Everyone is filtered,** the streamer included: the switches describe the chat, not the
+  viewers.
+- **The sender sees one message** for both switches, "Not sent: blocked by the streamer's chat
+  filters" (the mockup's copy), so it doesn't say which word was caught.
+
+## Why
+- Whole words with letter runs catch the common dodges without the Scunthorpe problem, and need
+  no extension or external service.
+- A private list can't be paged through to find what gets past it.
+- One message keeps the list private and matches the mockup.
+- Rejected: matching inside words (blocks too much ordinary chat); squeezing repeated letters
+  to one (turns "Niger" into a slur match); a third-party moderation API (cost, latency, and
+  chat text leaving Supabase).
+
+## Consequences
+- Spaced-out letters ("r e t a r d") and look-alike Unicode characters get through. The report
+  and block tools (P3-APP-11) and the moderation runbook (P3-DATA-04) cover what the list misses.
+- A link with an uncommon top-level domain gets through; add it to `private.chat_text_has_link`
+  in a new migration if it shows up.
+- The streamer's settings screen is P3-APP-13 (#51); it upserts `chat_filters`.
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-54\docs\decisions\034-built-in-chat-filter.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && python - <<'EOF'
+import io
+def edit(p, old, new):
+    s = io.open(p, encoding='utf-8', newline='').read()
+    assert s.count(old) == 1, (p, old[:40])
+    io.open(p, 'w', encoding='utf-8', newline='').write(s.replace(old, new))
+
+# Decisions index
+p='docs/decisions/README.md'
+s=io.open(p,encoding='utf-8',newline='').read()
+row32=[l for l in s.splitlines() if l.startswith('| [032]')][0]
+edit(p, row32, row32 + "\n| [033](033-demo-streams-without-ivs.md) | Demo live streams from the presenter's computer until IVS is available | Decided (temporary) |\n| [034](034-built-in-chat-filter.md) | How the built-in chat filter matches: whole words, swaps undone, private list | Proposed |")
+
+# AGENTS.md: new row after the feed RPCs row
+p='AGENTS.md'
+s=io.open(p,encoding='utf-8',newline='').read()
+row=[l for l in s.splitlines() if l.startswith('| Feed and profile RPCs')][0]
+edit(p, row, row + "\n| Chat filters | P3-DATA-02 (#54, migration `20261213000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (one row per streamer, theirs alone under RLS: `use_builtin_list` default on, `block_links` default off; no row = defaults). Trigger `chat_messages_filter` (`private.enforce_chat_filters()`) rejects a filtered message with P0001 \"Not sent: blocked by the streamer's chat filters\", which the app shows as it is. The built-in list is `private.chat_filter_terms` (no client can read it; add terms in a new migration); matching in `private.normalize_chat_text` and `private.chat_term_pattern`, links in `private.chat_text_has_link`. Tests in `supabase/tests/chat_filters.test.sql` |")
+
+# PHASE_3_PLAN.md: entry before "In review: Sudip's PRs"
+p='PHASE_3_PLAN.md'
+edit(p, "**In review: Sudip's PRs**", "- [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`\n  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on\n  `chat_messages` that refuses filtered messages with \"Not sent: blocked by the streamer's chat filters\".\n  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration\n  `20261213000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51\n\n**In review: Sudip's PRs**")
+edit(p, "## Status (updated Dec 12, 2026)", "## Status (updated Dec 13, 2026)")
+EOF
+git diff --stat
+```
+- **description**: `Add the decisions index rows, AGENTS.md entry and plan status`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/README.md', LF will be replaced by CRLF the next time Git touches it
+ AGENTS.md                | 1 +
+ PHASE_3_PLAN.md          | 8 +++++++-
+ docs/decisions/README.md | 2 ++
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:36)
+
+The plan entry landed at the end of the "Merged Dec 11" list. It belongs under "In review", unticked. Moving it:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-54 && grep -n "P3-DATA-02 chat filters\|In review: Sudip\|one's base is" PHASE_3_PLAN.md`
+- **description**: `Locate the plan entry and the In review header`
+
+<details><summary>Result</summary>
+
+```
+96:- [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+102:**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+103:one's base is `main` before merging, see AGENTS.md)
+143:| 6 (Dec 21–25) | **Review Sudip's open PRs first** (the rest merged Dec 11, 2026): #180, #143 → #145, #181, #193, #177. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until then every hosted deploy and secret is Reece's), the Biosphere Vercel project (#139). **Tickets:** #186 P3-OPS-05 custom SMTP · #185 P3-APP-17 contact channel · #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety (decision 016: first, the screens below need it) · #54 P3-DATA-02 chat filters · **#43 P3-APP-05 chat** (on seed streams) · **#39 P3-APP-01 Go Live setup** |
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && python - <<'EOF'
+import io
+p='PHASE_3_PLAN.md'
+L=io.open(p,encoding='utf-8',newline='').read().split('\n')
+i=next(k for k,l in enumerate(L) if 'P3-DATA-02 chat filters (#54)' in l)
+block=L[i:i+6]  # 5 entry lines + blank
+assert block[5].strip()=='' , block
+del L[i:i+6]
+block=block[:5]; block[0]=block[0].replace('- [x]','- [ ]',1)
+j=next(k for k,l in enumerate(L) if "one's base is `main` before merging" in l)
+L[j+1:j+1]=block
+io.open(p,'w',encoding='utf-8',newline='').write('\n'.join(L))
+EOF
+sed -n 94,110p PHASE_3_PLAN.md
+```
+- **description**: `Move the #54 entry under In review, unticked`
+
+<details><summary>Result</summary>
+
+```
+usage, Reece checks the budget and spend cap
+
+**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
+  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
+  `20261213000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
+  Dec 11, 2026):
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+  IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:37)
+
+Notes are done. Checking on Docker:
+
+**Tool call — `Bash`**
+
+- **command**: `for i in $(seq 1 20); do docker info --format '{{.ServerVersion}}' 2>/dev/null && break; sleep 6; done; docker info --format 'server {{.ServerVersion}}' 2>&1 | tail -1`
+- **description**: `Wait up to two minutes for the Docker daemon`
+- **timeout**: `180000`
+
+<details><summary>Result</summary>
+
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:40)
+
+npm install finished, but Docker still isn't up after two minutes. Checking whether Docker Desktop is stuck on a first-run screen:
+
+**Tool call — `PowerShell`**
+
+- **command**: `Get-Process | Where-Object { $_.ProcessName -match 'docker|com.docker' } | Select-Object ProcessName, Id, StartTime | Format-Table -AutoSize | Out-String; wsl -l -v 2>&1 | Out-String`
+- **description**: `List Docker processes and WSL distros`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 255
+Windows Subsystem for Linux has no installed distributions.
+
+You can resolve this by installing a distribution with the instructions below:
+
+
+
+Use 'wsl.exe --list --online' to list available distributions
+
+and 'wsl.exe --install <Distro>' to install.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && python - <<'EOF'
+import io
+p='src/lib/database.types.ts'
+s=io.open(p,encoding='utf-8',newline='').read()
+anchor='                },"chat_messages": {\n'
+assert s.count(anchor)==1
+block=('                },"chat_filters": {\n'
+'                  Row: {\n'
+'                    "block_links": boolean,"use_builtin_list": boolean,"user_id": string\n'
+'                  }\n'
+'                  ComputedFields: never\n'
+'                  Insert: {\n'
+'                    "block_links"?: boolean,"use_builtin_list"?: boolean,"user_id"?: string\n'
+'                  }\n'
+'                  Update: {\n'
+'                    "block_links"?: boolean,"use_builtin_list"?: boolean,"user_id"?: string\n'
+'                  }\n'
+'                  Relationships: [\n'
+'                    {\n'
+'      foreignKeyName: "chat_filters_user_id_fkey"\n'
+'      columns: ["user_id"]\n'
+'isOneToOne: true\n'
+'      referencedRelation: "profiles"\n'
+'      referencedColumns: ["id"]\n'
+'    }\n'
+'                  ]\n')
+s=s.replace(anchor, block+anchor)
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+npm run -s typecheck 2>&1 | tail -3; npm run -s lint 2>&1 | tail -3; npx jest --silent 2>&1 | grep -E "^Tests:|^Test Suites:|●.*›" | head
+```
+- **description**: `Add chat_filters to the types and run typecheck, lint and Jest`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● sign-up (A2) › shows what is wrong with a field once the user leaves it
+Test Suites: 2 failed, 18 passed, 20 total
+Tests:       3 failed, 131 passed, 134 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:42)
+
+The anchor didn't match because this checkout uses CRLF line endings. Retrying with them:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && python - <<'EOF'
+import io
+p='src/lib/database.types.ts'
+s=io.open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'
+lines=['                },"chat_filters": {','                  Row: {',
+'                    "block_links": boolean,"use_builtin_list": boolean,"user_id": string','                  }',
+'                  ComputedFields: never','                  Insert: {',
+'                    "block_links"?: boolean,"use_builtin_list"?: boolean,"user_id"?: string','                  }',
+'                  Update: {','                    "block_links"?: boolean,"use_builtin_list"?: boolean,"user_id"?: string',
+'                  }','                  Relationships: [','                    {',
+'      foreignKeyName: "chat_filters_user_id_fkey"','      columns: ["user_id"]','isOneToOne: true',
+'      referencedRelation: "profiles"','      referencedColumns: ["id"]','    }','                  ]']
+anchor='                },"chat_messages": {'+nl
+assert s.count(anchor)==1, repr(nl)
+s=s.replace(anchor, nl.join(lines)+nl+anchor)
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+print('ok', repr(nl))
+EOF
+npm run -s typecheck 2>&1 | tail -3 && echo typecheck-ok; npx jest src/features/auth 2>&1 | grep -E "●|Tests:" | head -5
+```
+- **description**: `Insert the chat_filters types with CRLF and rerun checks`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+ok '\r\n'
+typecheck-ok
+Tests:       30 passed, 30 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:43)
+
+Typecheck passes. The sign-up test passes when run on its own, so its earlier failure came from load. The two legal-document failures are the known CRLF issue on this PC. Committing and pushing:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && git config user.name; git config user.email | sed 's/^[^@]*@/…@/'; git add -A && git status --short && git commit -q -m "Chat filters: built-in list and block links, enforced on insert (P3-DATA-02, #54)" && git push -q -u origin feat/chat-filters 2>&1 | tail -2; git log --oneline -1
+```
+- **description**: `Commit the chat filters change and push the branch`
+
+<details><summary>Result</summary>
+
+```
+sudip
+…@users.noreply.github.com
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/034-built-in-chat-filter.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/migrations/20261213000100_chat_filters.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/tests/chat_filters.test.sql', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+A  docs/decisions/034-built-in-chat-filter.md
+M  docs/decisions/README.md
+M  src/lib/database.types.ts
+A  supabase/migrations/20261213000100_chat_filters.sql
+A  supabase/tests/chat_filters.test.sql
+remote:      https://github.com/rresnik2/gametime/pull/new/feat/chat-filters        
+remote: 
+be9b0aa Chat filters: built-in list and block links, enforced on insert (P3-DATA-02, #54)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-54 && gh pr create --repo rresnik2/gametime --base main --head feat/chat-filters --title "Chat filters: built-in list and block links, enforced on insert (P3-DATA-02, #54)" --body "$(cat <<'EOF'
+Closes #54. Reece's ticket, taken while I'm waiting on Supabase org access for the demo.
+
+## What it does
+- **`public.chat_filters`**: one row per streamer, `use_builtin_list` (default on) and `block_links` (default off), the same as the hi-fi mockup (P6, #199). No row means the defaults; deleting it resets them. RLS lets a streamer read, create, change and delete only their own row; signed-out users get nothing.
+- **Trigger `chat_messages_filter`** (`before insert`, `private.enforce_chat_filters()`, security definer): looks up the stream owner's switches and refuses a filtered message with P0001 **"Not sent: blocked by the streamer's chat filters"**. That's the mockup's copy, and the chat UI in #198 already shows a P0001 message as it is. Everyone in the chat is filtered, the streamer too.
+- **Built-in list** in `private.chat_filter_terms` (34 terms: slurs, the harshest insults, telling someone to hurt themselves). No client role can read it, so it can't be paged through.
+- **Matching:** whole words, any case, after undoing common swaps (0→o, 1→i, 3→e, 4→a, 5→s, 7→t, @→a, $→s) and turning punctuation into spaces. Each letter may repeat (retaaard), an "s" plural matches, and phrase words can be split by spaces or punctuation. "Scunthorpe", "therapist", "grape" and "retardant" pass.
+- **Links:** `http(s)://`, `www.`, or a name with one of ~30 common TLDs (`discord.gg/abc`, `example.com`). "e.g." and "gg.wp" pass.
+
+The choices above are written up as **decision 034 (proposed)**. Accept, change or reject it in review. I also added the missing decision 033 row to the decisions index.
+
+## Tests
+`supabase/tests/chat_filters.test.sql`, 26 pgTAP checks: the exact message, case, number swaps, plurals, punctuation, phrases with extra spaces or hyphens, stretched letters, words inside other words, the links switch on and off, the list switch off, RLS (others can't read, set or switch off a streamer's filters; signed-out users can't read), the list unreadable by clients, and resetting to the defaults.
+
+**Not run locally:** Docker isn't set up on my PC, so CI's Database job runs the migration and these tests for the first time, and I edited `database.types.ts` by hand. Typecheck passes; lint and Jest pass apart from the two legal-document tests that fail only on Windows (CRLF).
+
+## Not in this PR
+- The streamer's settings screen is #51 (P3-APP-13); it upserts `chat_filters`.
+- Spaced-out letters and look-alike Unicode get through (see decision 034's consequences); report and block (#49) and the moderation runbook (#56) cover those.
+- Migration `20261213000100` needs pushing to the hosted project after merge.
+EOF
+)" && sleep 5 && gh pr checks feat/chat-filters --repo rresnik2/gametime 2>&1 | grep -v -i vercel | head
+```
+- **description**: `Open the chat filters PR and show its first checks`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/201
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49229362763/job/151449390180	
+Edge Functions (Deno lint, check)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49229362763/job/151449390238	
+Game (Ringward typecheck, test, build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49229362763/job/151449390203	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49229362763/job/151449390360	
+Engine (session rules, Biosphere end to end)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49229362763/job/151449389968
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:44)
+
+PR [#201](https://github.com/rresnik2/gametime/pull/201) is open. The Database job is the first real run of the migration and tests, so I'm watching it:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-54 && gh pr checks 201 --repo rresnik2/gametime --watch --interval 20 >/dev/null 2>&1; gh pr checks 201 --repo rresnik2/gametime 2>&1 | grep -v -i vercel | cut -f1,2`
+- **description**: `Wait for PR #201's CI checks to finish`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bq0j19z9q. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\bq0j19z9q.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:44)
+
+CI is running on #201. I'll report back once the database tests finish.
+
+### 🧑 Me (2026-12-14 06:46)
+
+<task-notification>
+<task-id>bq0j19z9q</task-id>
+<tool-use-id>toolu_01HqKQ61AurEQnx6bFicumSE</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\bq0j19z9q.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for PR #201's CI checks to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `cat "C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\ba53eb0a-9302-4bea-9074-e85d0a7f4b07\tasks\bq0j19z9q.output"`
+- **description**: `Read the CI result`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+
+[exited with code 0]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:47)
+
+Every check passed. Confirming the new test file actually ran in the Database job:
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-54 && gh run view 49229362763 --repo rresnik2/gametime --log 2>/dev/null | grep -iE "chat_filters|database.types|Files=|Result:" | sed 's/^.*Z //' | head`
+- **description**: `Find the chat filters test result in the CI log`
+
+<details><summary>Result</summary>
+
+```
+Applying migration 20261213000100_chat_filters.sql...
+/home/runner/work/gametime/gametime/supabase/tests/chat_filters.test.sql ......... ok
+Files=12, Tests=236,  0 wallclock secs ( 0.05 usr  0.02 sys +  0.08 cusr  0.06 csys =  0.21 CPU)
+Result: PASS
+##[group]Run npx supabase gen types typescript --local > src/lib/database.types.ts
+^[[36;1mnpx supabase gen types typescript --local > src/lib/database.types.ts^[[0m
+^[[36;1mgit diff --exit-code src/lib/database.types.ts^[[0m
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:47)
+
+The migration applied, all 26 chat filter checks passed, and the generated types match my hand edit. Now updating the log and HISTORY.md:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/Sudip-Portfolio/logs && grep -n "Phase 15\|^| Phase 3 hi-fi\|^- \*\*Put my session history\|^\*\*Demo without IVS" artifact-5-gametime.md | cut -c1-90`
+- **description**: `Find anchors in the GameTime log`
+
+<details><summary>Result</summary>
+
+```
+188:### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+203:| Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, 
+283:- **Put my session history on its own branch (Dec 12).** It's a team repo, so the hist
+287:**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/g
+323:| 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `sed -n 188,196p artifact-5-gametime.md; sed -n 287,289p artifact-5-gametime.md`
+- **description**: `Read Phase 15 and the demo status line`
+
+<details><summary>Result</summary>
+
+```
+### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+
+Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes decision 033's demo script run on Windows too, and asked me to set it up from its README's "Windows" section and approve the PR.
+
+- **Analysis (review):** I checked the PR out in its own worktree (`gametime-wt-demo`, `d830bb8`) so my other branches stayed as they were. `run.mjs` now looks for `mediamtx.exe` and the other tools in `scripts/demo-live/bin/` before PATH, and runs the repo's Supabase CLI through Node instead of `npx`, which avoids the shell problem on Windows. `record-clip.mjs` finds Chrome on Windows. The README says only one person can present at a time, because each run ends the earlier demo streams. All 8 checks were green, so I approved it.
+- **Changed (setup):** `npm install` in the worktree, cloudflared from winget (ffmpeg was already installed), and MediaMTX v1.22.1 from its GitHub release in `scripts/demo-live/bin/`.
+- Not done yet: the Supabase CLI login and link (a browser sign-in), the two replay clips from Reece, the run itself and the OBS settings.
+
+## 4. Features
+**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo`; before I can present I still need the Supabase login and link and Reece's two clips. Only one of us can run it at a time.
+
+**Reece's tickets I opened PRs for (Dec 13, CI green):** [#197](https://github.com/rresnik2/gametime/pull/197) playtest kit (#31; the playtest itself is Reece's, before Dec 15), [#199](https://github.com/rresnik2/gametime/pull/199) hi-fi (closes #35), [#198](https://github.com/rresnik2/gametime/pull/198) chat (part of #43). Next in the ranking: #186 SMTP, then the safety pair #54 and #49.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python - <<'EOF'
+import io,re
+p='artifact-5-gametime.md'
+s=io.open(p,encoding='utf-8',newline='').read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:50]
+    s=s.replace(old,new)
+rep("- Not done yet: the Supabase CLI login and link (a browser sign-in), the two replay clips from Reece, the run itself and the OBS settings.\n",
+"- Not done yet: the Supabase CLI login and link (a browser sign-in), the two replay clips from Reece, the run itself and the OBS settings.\n"
+"- *\"start the demo with run.mjs, i also signed into supabase in the terminal\"*. My Supabase login worked, but `supabase link` was refused for lack of privileges: my account only sees my own project, not GameTime's, so `run.mjs` can't write the stream rows. The clips weren't on my PC yet either, so I didn't start it. Claude drafted a message asking Reece to add me to the GameTime org and send the clips. The demo is blocked until he does.\n"
+"\n### Phase 16: Chat filters while I wait on Supabase (Dec 13)\n\n"
+"*\"which of reece's issue can we start while we wait for supabase\"*. Claude sorted Reece's 39 open issues by whether they need the GameTime Supabase org. CI runs migrations and pgTAP tests against its own database, so backend work can still go on a branch. Next were #54 chat filters, then #49 report and block and #51 the filter settings screen. #186 SMTP, #77 and #78 need the org.\n\n"
+"- **Added:** [#201](https://github.com/rresnik2/gametime/pull/201) (`be9b0aa`, closes #54), streamer chat filters. A `chat_filters` row per streamer (built-in list on and links allowed by default, as in the hi-fi mockup; RLS: the streamer's own row only), and a `before insert` trigger on `chat_messages` that refuses a filtered message with \"Not sent: blocked by the streamer's chat filters\", which #198's chat already shows. The 34-term list is in a private table no client can read. Matching is on whole words, ignoring case, with number and symbol swaps undone, stretched letters and plurals, so \"Scunthorpe\", \"therapist\" and \"retardant\" pass. Links are a scheme, `www.` or a common top-level domain. I wrote the choices up as decision 034 (proposed) for Reece.\n"
+"- **Analysis:** my first idea squeezed repeated letters to catch \"retaaard\", but it would also have turned \"Niger\" into a slur match. Instead each letter in a term may repeat (`r+e+t+a+r+d+`). I also dropped `!` from the swaps, since it made \"retard!\" read as \"retardi\" and slip through.\n"
+"- **Verification:** 26 pgTAP checks. Docker isn't set up on my PC (finishing it means accepting Docker's terms), so CI ran the migration and tests for the first time: all checks passed, and its type generation matched my hand-edited `database.types.ts`. It waits on Reece's review.\n")
+# features
+rep("| Phase 3 hi-fi mockups (Reece's #35, in review)", "| Chat filters (Reece's #54, in review) | Built-in word list and \"block links\" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |\n| Phase 3 hi-fi mockups (Reece's #35, in review)")
+# decisions
+rep("- **Put my session history on its own branch (Dec 12).**", "- **Whole-word chat filtering with a private list (Dec 13, decision 034, proposed).** It catches the common dodges without blocking ordinary words, and nobody can read the list to find what gets past it. Spaced-out letters and look-alike Unicode still get through; report and block cover those.\n- **Put my session history on its own branch (Dec 12).**")
+# where it stands
+rep("**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo`; before I can present I still need the Supabase login and link and Reece's two clips. Only one of us can run it at a time.",
+"**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo` and I'm signed in to the Supabase CLI, but the link is refused until Reece adds me to the GameTime org, and I still need his two clips. Only one of us can run it at a time.\n\n**While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). Next: #49 report and block, then #51 the filter settings screen.")
+rep("| 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |","| 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |\n| 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |")
+s=re.sub(r"\*\*Last updated:\*\* .*","**Last updated:** 2026-12-13 (#201 chat filters for Reece's #54; demo blocked on Supabase org access)",s,count=1)
+io.open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+cd .. && git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: #201 chat filters, demo blocked on Supabase access" && git log --oneline -1
+```
+- **description**: `Add Phase 16 to the GameTime log and commit`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "<stdin>", line 6, in rep
+AssertionError: - Not done yet: the Supabase CLI login and link (a
+On branch artifact-logs
+Your branch is up to date with 'origin/artifact-logs'.
+
+nothing to commit, working tree clean
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `python -c "s=open('artifact-5-gametime.md','rb').read(); print(s.count(b'\r\n'), s.count(b'\n'))"`
+- **description**: `Check the log's line endings`
+
+<details><summary>Result</summary>
+
+```
+323 323
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 06:47)
+
+The log uses CRLF line endings. Rerunning with that handled:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python - <<'EOF'
+import io,re
+p='artifact-5-gametime.md'
+s=io.open(p,encoding='utf-8').read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:50]
+    s=s.replace(old,new)
+rep("- Not done yet: the Supabase CLI login and link (a browser sign-in), the two replay clips from Reece, the run itself and the OBS settings.\n",
+"- Not done yet: the Supabase CLI login and link (a browser sign-in), the two replay clips from Reece, the run itself and the OBS settings.\n"
+"- *\"start the demo with run.mjs, i also signed into supabase in the terminal\"*. My Supabase login worked, but `supabase link` was refused for lack of privileges: my account only sees my own project, not GameTime's, so `run.mjs` can't write the stream rows. The clips weren't on my PC yet either, so I didn't start it. Claude drafted a message asking Reece to add me to the GameTime org and send the clips. The demo is blocked until he does.\n"
+"\n### Phase 16: Chat filters while I wait on Supabase (Dec 13)\n\n"
+"*\"which of reece's issue can we start while we wait for supabase\"*. Claude sorted Reece's 39 open issues by whether they need the GameTime Supabase org. CI runs migrations and pgTAP tests against its own database, so backend work can still go on a branch. Next were #54 chat filters, then #49 report and block and #51 the filter settings screen. #186 SMTP, #77 and #78 need the org.\n\n"
+"- **Added:** [#201](https://github.com/rresnik2/gametime/pull/201) (`be9b0aa`, closes #54), streamer chat filters. A `chat_filters` row per streamer (built-in list on and links allowed by default, as in the hi-fi mockup; RLS: the streamer's own row only), and a `before insert` trigger on `chat_messages` that refuses a filtered message with \"Not sent: blocked by the streamer's chat filters\", which #198's chat already shows. The 34-term list is in a private table no client can read. Matching is on whole words, ignoring case, with number and symbol swaps undone, stretched letters and plurals, so \"Scunthorpe\", \"therapist\" and \"retardant\" pass. Links are a scheme, `www.` or a common top-level domain. I wrote the choices up as decision 034 (proposed) for Reece.\n"
+"- **Analysis:** my first idea squeezed repeated letters to catch \"retaaard\", but it would also have turned \"Niger\" into a slur match. Instead each letter in a term may repeat (`r+e+t+a+r+d+`). I also dropped `!` from the swaps, since it made \"retard!\" read as \"retardi\" and slip through.\n"
+"- **Verification:** 26 pgTAP checks. Docker isn't set up on my PC (finishing it means accepting Docker's terms), so CI ran the migration and tests for the first time: all checks passed, and its type generation matched my hand-edited `database.types.ts`. It waits on Reece's review.\n")
+rep("| Phase 3 hi-fi mockups (Reece's #35, in review)", "| Chat filters (Reece's #54, in review) | Built-in word list and \"block links\" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |\n| Phase 3 hi-fi mockups (Reece's #35, in review)")
+rep("- **Put my session history on its own branch (Dec 12).**", "- **Whole-word chat filtering with a private list (Dec 13, decision 034, proposed).** It catches the common dodges without blocking ordinary words, and nobody can read the list to find what gets past it. Spaced-out letters and look-alike Unicode still get through; report and block cover those.\n- **Put my session history on its own branch (Dec 12).**")
+rep("**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo`; before I can present I still need the Supabase login and link and Reece's two clips. Only one of us can run it at a time.",
+"**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo` and I'm signed in to the Supabase CLI, but the link is refused until Reece adds me to the GameTime org, and I still need his two clips. Only one of us can run it at a time.\n\n**While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). Next: #49 report and block, then #51 the filter settings screen.")
+rep("| 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |","| 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |\n| 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |")
+s=re.sub(r"\*\*Last updated:\*\* .*","**Last updated:** 2026-12-13 (#201 chat filters for Reece's #54; demo blocked on Supabase org access)",s,count=1)
+io.open(p,'w',encoding='utf-8',newline='\r\n').write(s)
+EOF
+cd .. && git diff --stat && git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: #201 chat filters, demo blocked on Supabase access" && git log --oneline -1
+```
+- **description**: `Add Phase 16 to the GameTime log with CRLF and commit`
+
+<details><summary>Result</summary>
+
+```
+logs/artifact-5-gametime.md | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+cfe8306 Artifact 5 log: #201 chat filters, demo blocked on Supabase access
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i -E 's/session_id=[0-9a-f-]+[^ "]*/session_id=[redacted]/g; s/[redacted]/[redacted]/g; s/[project-ref]/[project-ref]/g; s/[ref-prefix]/[ref-prefix]/g; s/[redacted]|[redacted]|[redacted]|[redacted]/[redacted]/g; s/cli_Sudip@[redacted]_[0-9]+/[token-name]/g; s/[redacted]/[redacted]/g' HISTORY.md && echo "left: $(grep -ciE '[ref-prefix]|[redacted]|[redacted]|[redacted]|[redacted]|sudipc@|@uw\.edu' HISTORY.md)" && sed -i '14s/the Windows demo set up in `gametime-wt-demo`, plus/the Windows demo set up in `gametime-wt-demo` (blocked on Supabase org access), #201 chat filters in `gametime-wt-54`, plus/' HISTORY.md && sed -n 14p HISTORY.md | cut -c1-400 && git commit -qam "HISTORY.md: Dec 13 session, through #201 chat filters" && git log --oneline -1
+```
+- **description**: `Refresh HISTORY.md, redact, update the pick-up note and commit`
 
 ---
