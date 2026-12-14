@@ -8,9 +8,9 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `c4472d5 HISTORY.md: update Dec 12–13 session (2026-12-13)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `7dabfe7 HISTORY.md: refresh pick-up note (2026-12-13)`
 - **Last updated:** 2026-12-13, 12 Claude Code session(s) in this file
-- **Most recently active session:** "Weekly reflection and Windows demo setup" (last active 2026-12-14)
+- **Most recently active session:** "Gametime weekly reflection" (last active 2026-12-14)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
@@ -35,7 +35,7 @@ The full step-by-step record follows, oldest session first.
 | 9 | Next issue | 2026-12-08 → 2026-12-11 | 24 |
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
-| 12 | Weekly reflection and Windows demo setup | 2026-12-14 → 2026-12-14 | 3 |
+| 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 6 |
 
 ## Where each session ended
 
@@ -259,7 +259,7 @@ The full step-by-step record follows, oldest session first.
 
 > All required CI checks pass on #197, #198 and #199. Last step: the GameTime log and the history files.
 
-### 12. Weekly reflection and Windows demo setup
+### 12. Gametime weekly reflection
 
 **First prompt:**
 
@@ -267,7 +267,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Now the log and HISTORY.md.
+> I can't start the demo yet. Your Supabase account can only see your own project, not GameTime's, and run.mjs writes to GameTime's database. Saving this session to HISTORY.md before I stop:
 
 ---
 
@@ -31969,7 +31969,7 @@ cd "/c/Users/sncha/AppData/Local/Temp/claude/s/538961858385/scratchpad/gametime"
 ```
 4660b79 Notes: AWS access portal URL and Builder ID sign-in (#155)
 Cannot find project ref. Have you run supabase link?
-{"projects":[{"id":"yguerbpctpcupabemmrh","ref":"yguerbpctpcupabemmrh","organization_id":"bggafaykctrfipguqrbt","organization_slug":"bggafaykctrfipguqrbt","name":"SudipKing's Project 0","region":"us-west-2","created_at":"2026-08-22T22:28:19.747369Z","status":"INACTIVE","database":{"host":"db.yguerbpctpcupabemmrh.supabase.co","version":"17.6.1.155","postgres_engine":"17","release_channel":"ga"},"linked":false}],"message":""}
+{"projects":[{"id":"[redacted]","ref":"[redacted]","organization_id":"[redacted]","organization_slug":"[redacted]","name":"SudipKing's Project 0","region":"us-west-2","created_at":"2026-08-22T22:28:19.747369Z","status":"INACTIVE","database":{"host":"db.[redacted].supabase.co","version":"17.6.1.155","postgres_engine":"17","release_channel":"ga"},"linked":false}],"message":""}
   Local by default. Pass --remote for the linked project, or --remote=<ref|branch|url>.
   --remote[=<ref|branch|url>]    Target a remote database: the linked project, or --remote=<ref|branch|url>.
   --password, -p string          Database password for the project selected with --remote. Not used for the local database or a database URL.
@@ -31999,7 +31999,7 @@ cd "/c/Users/sncha/AppData/Local/Temp/claude/s/538961858385/scratchpad/gametime"
 ```
 Target: project [project-ref]
 {"target":{"kind":"linked","project_ref":"[project-ref]","environment":"unverified"},"_tag":"Error","error":{"code":"DbConfigIpv6Error","message":"IPv6 is not supported on your current network","suggestion":"Pass the project's connection pooler URL with --remote=<pooler db-url> to connect over IPv4."}}
-{"organizations":[{"id":"bggafaykctrfipguqrbt","slug":"bggafaykctrfipguqrbt","name":"SudipKing Test"}],"message":""}
+{"organizations":[{"id":"[redacted]","slug":"[redacted]","name":"SudipKing Test"}],"message":""}
 Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 ```
 
@@ -56210,10 +56210,10 @@ for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; 
 
 ---
 
-## Session: Weekly reflection and Windows demo setup
+## Session: Gametime weekly reflection
 
 - Transcript id: `ba53eb0a-9302-4bea-9074-e85d0a7f4b07`
-- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 05:19
+- Dates (UTC): 2026-12-14 04:44 → 2026-12-14 05:48
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 04:44)
@@ -56782,5 +56782,403 @@ git diff --stat && git add artifact-5-gametime.md && git commit -qm "Artifact 5 
 cd /c/Users/sncha/Sudip-Portfolio && python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --title "Weekly reflection and Windows demo setup" 2>&1 | tail -3; cd /c/Users/sncha/gametime-wt-history && grep -nE "ptswfeem|@uw\.edu|sudipc" HISTORY.md | head; git status --short
 ```
 - **description**: `Add this session to GameTime HISTORY.md and scan for secrets`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 12 session(s), 2.47 MB; updated 'Weekly reflection and Windows demo setup' from ba53eb0a-9302-4bea-9074-e85d0a7f4b07.jsonl
+55722:cd /c/Users/sncha/gametime-wt-35 && git log --format='%h %ae %s' origin/main..HEAD; git diff --stat origin/main..HEAD; git grep -n -i -E "sncha|sudipc|@gmail|C:\\\\Users|[account redacted]|[project-ref]|Co-Authored|Generated with" HEAD -- docs/hifi .claude AGENTS.md PHASE_3_PLAN.md | head; grep -n -i -o -E "(--[a-z-]*(violet|primary|live)[a-z-]*: *#[0-9a-f]{6})|proposed[^<]{0,80}" docs/hifi/index.html | head -12; grep -n -i -E "fade|6 s|360|1024|docked|most recent|4 messages|last 4" docs/hifi/index.html | head -20; gh pr checks 199 --repo rresnik2/gametime 2>&1 | grep -v -i vercel
+56782:cd /c/Users/sncha/Sudip-Portfolio && python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --title "Weekly reflection and Windows demo setup" 2>&1 | tail -3; cd /c/Users/sncha/gametime-wt-history && grep -nE "ptswfeem|@uw\.edu|sudipc" HISTORY.md | head; git status --short
+ M HISTORY.md
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:19)
+
+The only matches are my own grep patterns, not leaked values. The project ref was redacted. Committing:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && grep -n "\*\*Note:\*\*" HISTORY.md | head -5; git add HISTORY.md && git commit -qm "HISTORY.md: add Dec 13 reflection and Windows demo session" && git log --oneline -1
+```
+- **description**: `Commit HISTORY.md on sudip/history`
+
+<details><summary>Result</summary>
+
+```
+14:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+50358:14:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+50392:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+83e9a5b HISTORY.md: add Dec 13 reflection and Windows demo session
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\gametime-wt-history\HISTORY.md`
+- **old_string**: Dec 12 session: D1 still pending, Reece's #194 and #195 merged, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **new_string**:
+
+```
+Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+```
+
+<details><summary>Result (error)</summary>
+
+```
+Found 2 matches of the string to replace, but replace_all is false. To replace all occurrences, set replace_all to true. To replace only one occurrence, please provide more context to uniquely identify the instance.
+String: Dec 12 session: D1 still pending, Reece's #194 and #195 merged, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && sed -i '14s/#195 merged, plus/#195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo`, plus/' HISTORY.md && sed -n 14p HISTORY.md && git commit -qam "HISTORY.md: refresh pick-up note" && git log --oneline -1
+```
+- **description**: `Refresh the pick-up note in HISTORY.md and commit`
+
+<details><summary>Result</summary>
+
+```
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo`, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+7dabfe7 HISTORY.md: refresh pick-up note
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+You've approved PR #200 on GitHub. Its branch is checked out in gametime-wt-demo with npm dependencies, ffmpeg, cloudflared and MediaMTX v1.22.1 in place. The Supabase login and link, the two clips, the run and OBS are still to do. Log and HISTORY.md are committed locally, not pushed.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:19)
+
+I approved [#200](https://github.com/rresnik2/gametime/pull/200) and set up most of the Windows demo on your PC. I haven't done a live run with OBS yet.
+
+**The PR:** The changes are small. The script now finds `mediamtx.exe` in `scripts\demo-live\bin\` and runs Supabase through Node instead of npx, which avoids a Windows problem. All 8 CI checks passed, so I approved it with a short note that I haven't done a full run.
+
+**Setup so far:** Your main `gametime` checkout is on a feature branch, so I put #200's branch in a separate folder, `C:\Users\sncha\gametime-wt-demo`. In it:
+- `npm install` finished.
+- ffmpeg was already installed, and I installed cloudflared with winget.
+- `mediamtx.exe` v1.22.1 is in `scripts\demo-live\bin\`. I downloaded it from the official GitHub release.
+
+**What you still need to do** (Reece's steps, with the paths changed to that folder):
+
+1. Open a **new** PowerShell window so cloudflared is on your PATH.
+2. Log in to Supabase. It opens a browser sign-in, so I can't do it for you:
+   ```powershell
+   cd C:\Users\sncha\gametime-wt-demo; npx supabase login
+   ```
+   ```powershell
+   npx supabase link --project-ref [project-ref]
+   ```
+3. Put Reece's `ringward.mp4` and `biosphere.mp4` in `scripts\demo-live\clips\`. They aren't on your PC yet.
+4. Check with Reece that he isn't running his demo. Starting yours ends his streams. Then:
+   ```powershell
+   node scripts/demo-live/run.mjs --streamer sudip --title "The Biosphere Realm: live" --game the-biosphere-realm --orientation landscape
+   ```
+5. In OBS, set the custom server to `rtmp://127.0.0.1:1935` and the stream key to `sudip`. Set the Window Capture method to "Windows 10 (1903 and up)", then click Start Streaming. Ignore the app's Go Live screen.
+
+**Logs:** I added a Phase 15 entry to the Artifact 5 log (`1a2d885`) and this session to GameTime's `HISTORY.md` on `sudip/history` (`83e9a5b`, `7dabfe7`). Both are committed locally, not pushed.
+
+### 🧑 Me (2026-12-14 05:32)
+
+push the log and history
+
+**Tool call — `Bash`**
+
+- **command**: `git status -sb | head -2 && git push 2>&1 | tail -2; cd /c/Users/sncha/gametime-wt-history && git status -sb | head -1 && git push 2>&1 | tail -2`
+- **description**: `Push the portfolio log branch and GameTime history branch`
+
+<details><summary>Result</summary>
+
+```
+## artifact-logs...origin/artifact-logs [ahead 4]
+To https://github.com/SudipKing/Sudip-Portfolio.git
+   7e26dea..1a2d885  artifact-logs -> artifact-logs
+## sudip/history
+To https://github.com/rresnik2/gametime
+   c4472d5..7dabfe7  sudip/history -> sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `The log and history are both pushed: artifact-logs in Sudip-Portfolio is now at 1a2d885, and sudip/history in GameTime is at 7dabfe7. Open PR #196 now includes the Dec 13 session.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:33)
+
+I pushed both.
+
+- **Log:** the `artifact-logs` branch of Sudip-Portfolio is now at `1a2d885`. That push sent 4 commits: the 3 log commits from earlier sessions that were still local, plus today's Phase 15 entry.
+- **History:** the `sudip/history` branch of GameTime is now at `7dabfe7`. That's the branch of your open PR [#196](https://github.com/rresnik2/gametime/pull/196), so the PR now includes today's session for Reece to review.
+
+### 🧑 Me (2026-12-14 05:35)
+
+merge the artifact-logs branch into main
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+git fetch -q origin && git status -sb | head -1 && git log --oneline origin/main..origin/artifact-logs | wc -l && git log --oneline origin/artifact-logs..origin/main | head && gh pr list --head artifact-logs --state all --json number,state,title --jq '.[]|"\(.number) \(.state) \(.title)"'
+```
+- **description**: `Compare artifact-logs with main and look for an existing PR`
+
+<details><summary>Result</summary>
+
+```
+## artifact-logs...origin/artifact-logs
+12
+5 MERGED Add HISTORY.md and log the session-history work
+4 MERGED Artifact logs
+3 MERGED Split the project log into five per-artifact logs
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `git diff --stat origin/main origin/artifact-logs | tail -8 && gh pr view 5 --json mergeCommit,body --jq '.body' | head -5`
+- **description**: `Show which files the merge would change and how the last PR looked`
+
+<details><summary>Result</summary>
+
+```
+HISTORY.md                                 | 7306 +++++++++++++++++++++++++++-
+ logs/artifact-1-portfolio.md               |   10 +-
+ logs/artifact-4-genome-phase-transition.md |   36 +-
+ logs/artifact-5-gametime.md                |   49 +-
+ 4 files changed, 7387 insertions(+), 14 deletions(-)
+Adds HISTORY.md with the full record of my three portfolio Claude Code sessions, and updates the logs for Artifacts 1, 2 and 5 with the Dec 12 session-history work.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:35)
+
+The diff only touches docs: three logs and HISTORY.md. Earlier merges into main went through PRs, so I'll do the same. First, a quick scan for anything private:
+
+**Tool call — `Bash`**
+
+- **command**: `git diff origin/main origin/artifact-logs | grep '^+' | grep -niE "@uw\.edu|sudipc@|ghp_|sk-ant|eyJhbGci|AKIA[0-9A-Z]{12}|[0-9]{12}" | grep -v "redacted" | head`
+- **description**: `Scan the incoming changes for emails, tokens or account IDs`
+
+<details><summary>Result</summary>
+
+```
+351:+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad" && gh issue list --repo rresnik2/gametime --state open --limit 300 --json number,title,labels,assignees,milestone,blockedBy,body > issues.json && python -I - <<'EOF'
+406:+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad" && python -I - <<'EOF'
+445:+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad" && PYTHONIOENCODING=utf-8 python -I - <<'EOF'
+502:+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad" && python -I - <<'EOF'
+908:+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/158028594480/scratchpad" && python -I - <<'EOF'
+984:+- **Cover art**: `games/ringward/public/cover.png` (512 × 512 PNG, since the tiles use `expo-image`), served at https://ringward-umber.vercel.app/cover.png once this deploys. The onboarding tile draws the name bottom-left and "Made for GameTime" top-left over it, so the cover has no lettering. Migration `20261209000700_ringward_cover_art.sql` sets Ringward's `cover_art_url`; the seed and `games.test.sql` match.
+1008:+origin/main:AGENTS.md:131:| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; final art drawn in code since Dec 10, 2026, see its README; Vite + TypeScript, own `package.json`, CI job "Game" publishes `ringward-dist`, its own Vercel project with Root Directory `games/ringward` (config in `games/ringward/vercel.json`), production at https://ringward-umber.vercel.app from `main`; cover art for the app at `/cover.png`, from `games/ringward/public/`, made with the dev-only scene page `shots.html?scene=cover`). Also `games/the-biosphere-realm/`, Sudip's god-simulation reworked for streaming with the session adapter and tests (decision 014), in the MVP too (decision 017): plain static page, `build-web.mjs` copies it and the engine into `dist/web/` (CI job "Engine" tests it and publishes `biosphere-dist`), its own Vercel project `the-biosphere-realm` with Root Directory `games/the-biosphere-realm` (config in `games/the-biosphere-realm/vercel.json`; setup steps below and in the README), production URL: not created yet (#130; only Reece, whose team owns the Vercel projects, or Sudip in a browser can create it). Once the URL exists, a follow-up migration sets the `the-biosphere-realm` row's `games.play_url` (migration `20261208000200` left it null, P3-DATA-06). **This copy is its source of t
+… [408 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:35)
+
+Nothing private turned up: the 12-digit hits are scratch-folder paths, migration timestamps and a CI run ID. Opening the PR and merging it:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh pr create --base main --head artifact-logs --title "Artifact logs: Dec 12–13 updates" --body "Brings main up to date with the artifact-logs branch: Artifact 4 log (seed 11 long run, PR #20), Artifact 5 log (Reece's #31, #35, #43 PRs and approving #200 with the Windows demo setup), Artifact 1 log, and HISTORY.md for the Dec 12–13 sessions." && gh pr merge artifact-logs --merge && git fetch -q origin && git log --oneline -1 origin/main && git status -sb | head -1
+```
+- **description**: `Open a PR from artifact-logs to main and merge it`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/SudipKing/Sudip-Portfolio/pull/6
+03de325 Merge pull request #6 from SudipKing/artifact-logs
+## artifact-logs...origin/artifact-logs
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `PR #6 merged artifact-logs into main in Sudip-Portfolio, and main is now at 03de325 with all 12 log and history commits. The artifact-logs branch is still there, and your local checkout stays on it.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:35)
+
+The `artifact-logs` branch is now merged into `main` through [SudipKing/Sudip-Portfolio#6](https://github.com/SudipKing/Sudip-Portfolio/pull/6), the same way your earlier log merges went (#3–#5). It brought in 12 commits, and `main` is now at `03de325`.
+
+- **What changed on `main`:** only the logs for Artifacts 1, 4 and 5 and `HISTORY.md`, no site files.
+- **Privacy check:** before merging I scanned the incoming changes for emails, tokens and account IDs. Nothing turned up.
+- **The branch:** I kept `artifact-logs`, and your local checkout is still on it, so future log commits go there as before.
+
+### 🧑 Me (2026-12-14 05:47)
+
+start the demo with run.mjs, i also signed into supabase in the terminal
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `0`
+- **lines**: `60`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll check the Supabase link and clips, make sure no one else's demo is live, then start run.mjs in a terminal tab.`
+- **items**:
+
+```
+[
+ {
+  "content": "Check Supabase link, clips and live demo rows",
+  "status": "in_progress"
+ },
+ {
+  "content": "Start run.mjs in a terminal tab",
+  "status": "pending"
+ },
+ {
+  "content": "Confirm streams show in the feed",
+  "status": "pending"
+ },
+ {
+  "content": "Update GameTime log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\sncha\Sudip-Portfolio> cd C:\Users\sncha\gametime-wt-demo; npx supabase login
+Hello from Supabase! Press Enter to open browser and login automatically.
+│
+◇
+│
+Here is your login link in case browser did not open https://supabase.com/dashboard/cli/login?session_id=[redacted]
+
+│
+◇  Enter your verification code:
+│  [redacted]
+Token [token-name] created successfully.
+
+You are now logged in. Happy coding!
+A new version of Supabase CLI is available: v3.6.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+PS C:\Users\sncha\gametime-wt-demo> npx supabase link --project-ref [project-ref]
+Target: project [project-ref]
+Unexpected error retrieving remote project status: {"message":"Your account does not have the necessary privileges to access this endpoint. For more details, refer to our documentation https://supabase.com/docs/guides/platform/access-control"}
+Try rerunning the command with --debug to troubleshoot the error.
+PS C:\Users\sncha\gametime-wt-demo> node scripts/demo-live/run.mjs --streamer sudip --title "The Biosphere Realm: live" --game the-biosphere-realm --orientation landscape
+cloudflared isn't installed; see "Windows" in scripts/demo-live/README.md
+PS C:\Users\sncha\gametime-wt-demo>
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan shown (4 steps).
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Set-Location C:\Users\sncha\gametime-wt-demo; npx supabase projects list 2>&1 | Select-Object -First 8; npx supabase db query --remote --read-only --output-format json "select count(*) from public.streams where playback_url like '%trycloudflare.com%' and status <> 'ended'" 2>&1 | Select-Object -First 6; Get-ChildItem scripts\demo-live\clips | Select-Object Name
+```
+- **description**: `Test Supabase CLI access and look for clips`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+node.exe : Cannot find project ref. Have you run supabase link?
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cannot find pro... supabase link?:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"projects":[{"id":"[redacted]","ref":"[redacted]","organization_id":"[redacted]","organization_slug":"[redacted]","name":"SudipKing's Project 0","region":"us-west-2","created_at":"2026-08-22T22:28:19.747369Z","status":"INACTIVE","database":{"host":"db.[redacted].supabase.co","version":"17.6.1.155","postgres_engine":"17","release_channel":"ga"},"linked":false}],"message":""}
+A new version of Supabase CLI is available: v3.6.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: 
+https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+{"_tag":"Error","error":{"code":"ProjectRefNotLinkedError","message":"Cannot find project ref. Have you run supabase link?"}}
+
+Name      
+----      
+.gitignore
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 05:48)
+
+I can't start the demo yet. Your Supabase account can only see your own project, not GameTime's, and run.mjs writes to GameTime's database. Saving this session to HISTORY.md before I stop:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && git diff -U0 | grep '^+' | grep -ciE "[redacted]|session_id=|ptswfeem|yguerbp|bggafay"
+```
+- **description**: `Refresh HISTORY.md and check for leaked login codes or IDs`
 
 ---
