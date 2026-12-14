@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `9414cb0 History: Dec 14 live check (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `f7c3d15 History: Dec 14 OBS black screen (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-14)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-14 | 4 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-14 | 5 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Your Biosphere scene in OBS has no sources in it, so OBS is sending a blank canvas. I'll serve the game locally so you can add it as a Browser source.
+> The stream now shows the game. Checking the segment lengths to see where the 20-second delay comes from.
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-14 23:52
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-14 23:58
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -65952,5 +65952,218 @@ EOF
 git commit -qam "Artifact 5 log: black OBS stream, empty scene" -q; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 OBS black screen" && git log --oneline -1
 ```
 - **description**: `Log the black-screen fix and refresh history`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+f7c3d15 History: Dec 14 OBS black screen
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Your stream was black because the OBS Biosphere scene had no sources. The game is now served at 127.0.0.1:8092, ready to add as an OBS Browser source. I haven't checked the stream again after that change.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 23:52)
+
+**Why it's black:** your OBS "Biosphere" scene is empty. It has no sources, so OBS is sending a blank canvas. I grabbed a frame from your stream to check, and it's pure black. The connection itself is fine, there's just nothing in the picture yet.
+
+**Fix: add the game to the scene**
+I started a small local server for the game in the [Biosphere game server](#terminal/c2) tab. Leave it running.
+
+1. In OBS, select the **Biosphere** scene. Under **Sources**, click **+** → **Browser** → name it "Biosphere game".
+2. Paste this URL:
+   `http://127.0.0.1:8092/the-biosphere-realm/?session&host&players=2&ai=2&viewers=40`
+3. Set Width **1280** and Height **720**, then click OK.
+4. If it doesn't fill the canvas, right-click it → **Transform → Fit to screen**.
+
+You should see the game in OBS's preview right away. Your stream shows it about 10 seconds later, so you don't need to stop streaming. A Browser source avoids the black-window problem you can get when capturing Chrome.
+
+**Checking on your phone**
+1. Open **https://gametime-gold.vercel.app** in your phone's browser. It works on mobile data or any Wi-Fi, since the stream goes through the internet tunnel.
+2. If it shows "What do you play?", pick any 3 games, including **The Biosphere Realm**, then continue. You can also tap **Log in** and sign in as `sudip`.
+3. The feed should show three live cards: yours ("The Biosphere Realm: live") and the Ringward and Biosphere replays. Tap yours to watch. It runs about 10 seconds behind OBS.
+
+Once you've added the source, tell me and I'll grab another frame to make sure the stream isn't black anymore.
+
+### 🧑 Me (2026-12-14 23:57)
+
+i added the browser source, check again. Also on mobile, i can see it as well but its like 20sec behind
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && ffmpeg -v error -y -i https://surface-seasons-identified-edges.trycloudflare.com/sudip/index.m3u8 -frames:v 1 sudip2.png && ffmpeg -v info -i sudip2.png -vf signalstats,metadata=print:key=lavfi.signalstats.YAVG -f null - 2>&1 | grep -o "YAVG=.*"; curl -s https://surface-seasons-identified-edges.trycloudflare.com/sudip/main_stream.m3u8 -L | head -20; grep -n -E "segment|part|hls" C:/Users/sncha/gametime-wt-demo/scripts/demo-live/mediamtx.yml
+```
+- **description**: `Grab a new frame and inspect HLS segment settings`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+YAVG=50.3994
+{"status":"error","error":"session not found"}13:# Viewers: HLS over the tunnel. MPEG-TS segments play on iOS (AVPlayer), Android and hls.js.
+14:hls: yes
+15:hlsAddress: 127.0.0.1:8888
+16:hlsAllowOrigins: ['*']
+17:hlsVariant: mpegts
+18:hlsSegmentCount: 7
+19:hlsSegmentDuration: 2s
+20:hlsAlwaysRemux: yes
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\sudip2.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 23:58)
+
+The stream now shows the game. Checking the segment lengths to see where the 20-second delay comes from.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=https://surface-seasons-identified-edges.trycloudflare.com/sudip; U=$(curl -s -o /dev/null -w "%{redirect_url}" $B/index.m3u8); S=${U#*\?}; curl -s "$B/main_stream.m3u8?$S" | grep -E "TARGETDURATION|EXTINF" | head -10; echo; U2=$(curl -s -o /dev/null -w "%{redirect_url}" https://surface-seasons-identified-edges.trycloudflare.com/biosphere_replay/index.m3u8); curl -s "https://surface-seasons-identified-edges.trycloudflare.com/biosphere_replay/main_stream.m3u8?${U2#*\?}" | grep -E "TARGETDURATION|EXTINF" | head -4
+```
+- **description**: `Compare segment durations of my stream and a replay`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=https://surface-seasons-identified-edges.trycloudflare.com/sudip; curl -s -D - -o /dev/null $B/index.m3u8 | grep -i -E "^HTTP|location"; curl -s -L -c /dev/null -w "\nfinal: %{url_effective}\n" $B/index.m3u8 | tail -3
+```
+- **description**: `See how the playlist redirect works`
+
+<details><summary>Result</summary>
+
+```
+HTTP/1.1 302 Found
+Location: /sudip/index.m3u8?cookieCheck=1
+main_stream.m3u8
+
+final: https://surface-seasons-identified-edges.trycloudflare.com/sudip/index.m3u8?cookieCheck=1
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+J=$(mktemp); for p in sudip biosphere_replay; do B=https://surface-seasons-identified-edges.trycloudflare.com/$p; curl -s -L -b $J -c $J $B/index.m3u8 >/dev/null; echo "== $p"; curl -s -b $J -c $J $B/main_stream.m3u8 | grep -E "TARGETDURATION|EXTINF" | head -8; done
+```
+- **description**: `Fetch segment playlists using a cookie session`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+== sudip
+#EXT-X-TARGETDURATION:8
+#EXTINF:8.33322,
+#EXTINF:8.33356,
+#EXTINF:8.33322,
+#EXTINF:8.33322,
+#EXTINF:8.33356,
+#EXTINF:8.33316,
+#EXTINF:8.33329,
+== biosphere_replay
+#EXT-X-TARGETDURATION:2
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio/basic/profiles" && for d in */; do echo "== $d"; grep -h -E "^(Mode|VBitrate|ABitrate|StreamEncoder|RecEncoder|FPSCommon)=" "$d/basic.ini"; cat "$d"/streamEncoder.json 2>/dev/null; echo; done
+```
+- **description**: `Read OBS output and encoder settings`
+
+<details><summary>Result</summary>
+
+```
+== Untitled/
+Mode=Simple
+VBitrate=6000
+ABitrate=160
+StreamEncoder=x264
+RecEncoder=x264
+RecEncoder=none
+FPSCommon=30
+{}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- After I added the game as a Browser source, a new frame showed the Biosphere map, so the stream works. *"on mobile ... its like 20sec behind"*. **Analysis:** my stream's segments were 8.3 s long while the replays' are 2 s. OBS was in Simple output mode at 6,000 Kbps, where the keyframe interval falls back to 250 frames (8.3 s at 30 fps), and players start about three segments back from the live edge. The fix is OBS's Advanced output mode with the guide's settings (CBR, 2,500 Kbps, 2 s keyframes), which should bring it to about the 10 s the README expects.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: demo stream works, 20 s delay traced to OBS keyframes" ; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 stream delay" && git log --oneline -1
+```
+- **description**: `Log the delay finding and refresh history`
 
 ---
