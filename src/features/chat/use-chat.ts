@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
+import { onBlockChange } from '@/features/safety/api';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
@@ -16,7 +17,8 @@ type InsertRow = { id: number; stream_id: string; user_id: string; text: string;
  * One stream's chat (P3-APP-05): the recent history, then new messages over Realtime
  * (`chat_messages` is in the publication). Only while `active` (the card on screen): the channel
  * is closed when the card leaves the screen, and the history is loaded again when it comes back.
- * Messages from accounts the viewer has blocked are left out.
+ * Messages from accounts the viewer has blocked are left out, including someone blocked while the
+ * chat is open (P3-APP-11).
  */
 export function useChat(streamId: string, active: boolean) {
   const { session } = useAuth();
@@ -33,6 +35,21 @@ export function useChat(streamId: string, active: boolean) {
   useEffect(() => {
     blockedRef.current = blocked;
   }, [blocked]);
+
+  // Blocked here (a chat message, a profile): their messages go at once. Unblocked: new ones show
+  // again; older ones come back with the next history load.
+  useEffect(
+    () =>
+      onBlockChange((userId, isBlocked) => {
+        const next = new Set(blockedRef.current);
+        if (isBlocked) next.add(userId);
+        else next.delete(userId);
+        blockedRef.current = next;
+        setBlocked(next);
+        if (isBlocked) setMessages((current) => withoutBlocked(current, next));
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (!active || !isSupabaseConfigured) return;
@@ -118,7 +135,7 @@ export function useChat(streamId: string, active: boolean) {
   const retry = useCallback(() => setReloadKey((k) => k + 1), []);
 
   return useMemo(
-    () => ({ messages, status, arrivedAt, signedIn: !!viewerId, send, retry }),
+    () => ({ messages, status, arrivedAt, signedIn: !!viewerId, viewerId: viewerId ?? null, send, retry }),
     [messages, status, arrivedAt, viewerId, send, retry],
   );
 }

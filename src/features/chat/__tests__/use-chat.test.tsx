@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 
 import { clearAuthorCache } from '@/features/chat/api';
 import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { blockUser } from '@/features/safety/api';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
 
@@ -166,4 +167,23 @@ describe('send', () => {
     });
     expect(result).toEqual({ ok: false, reason: 'error', message: text });
   });
+});
+
+it('hides someone blocked while the chat is open, now and from then on (P3-APP-11)', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) => (q.action === 'select' ? { data: [] } : { error: null }));
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi', { exact: false }));
+
+  await act(async () => {
+    await blockUser('me', 'u1');
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nightowl', { exact: false });
+  expect(screen.getByTestId('messages')).toHaveTextContent('kartqueen: nice block', { exact: false });
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u1', text: 'still here', created_at: '2026-12-12T20:00:05Z' });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('still here', { exact: false });
 });

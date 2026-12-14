@@ -25,6 +25,8 @@ import { useAuth } from '@/features/auth/session';
 import { ChatPanel } from '@/features/chat/chat-panel';
 import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { useSafety } from '@/features/safety/safety-provider';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
@@ -175,6 +177,26 @@ export function LiveFeed() {
 
   const closeSheet = useCallback(() => setSheetFor(null), []);
   const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);
+
+  // Report and block (P3-APP-11): the rail's ⋯ (W4) and a long-press on a chat message (R0).
+  const safety = useSafety();
+  const viewerId = session?.user.id;
+  const openStreamActions = useCallback(
+    (item: FeedItem) =>
+      safety.openActions(
+        { type: 'stream', streamId: item.stream_id, user: { id: item.streamer_id, username: item.streamer_username } },
+        { onViewProfile: () => openProfile(item) },
+      ),
+    [safety, openProfile],
+  );
+  const openMessageActions = useCallback(
+    (m: ChatMessage) =>
+      safety.openActions(
+        { type: 'chat_message', messageId: m.id, user: { id: m.user_id, username: m.username } },
+        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },
+      ),
+    [safety],
+  );
 
   // The list as last rendered, for work that runs after a delay (settle).
   const itemsRef = useRef(items);
@@ -334,6 +356,8 @@ export function LiveFeed() {
                 chatOpen={index === activeIndex && chatOpen}
                 chatDocked={chatDocked}
                 onChatOpenChange={setChatOpen}
+                onMore={item.streamer_id === viewerId ? undefined : openStreamActions}
+                onMessageActions={openMessageActions}
               />
             )}
             ListFooterComponent={
@@ -416,7 +440,13 @@ export function LiveFeed() {
       </View>
       {chatDocked && active && feed.status === 'ready' ? (
         <View style={styles.dock}>
-          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
+          <ChatPanel
+            chat={chat}
+            streamerId={active.streamer_id}
+            readOnly={!!active.ended}
+            variant="docked"
+            onMessageActions={openMessageActions}
+          />
         </View>
       ) : null}
     </View>

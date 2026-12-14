@@ -7,7 +7,7 @@ import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { GameChip } from '@/components/ui/game-chip';
 import { ChatOverlay } from '@/features/chat/chat-overlay';
-import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';
+import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
 import type { PlayerPhase } from '@/features/player/player-state';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
@@ -43,6 +43,10 @@ type Props = {
   /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
   chatDocked?: boolean;
   onChatOpenChange?: (open: boolean) => void;
+  /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */
+  onMore?: (item: FeedItem) => void;
+  /** Long-press on a chat message: report or block its author (R0). */
+  onMessageActions?: ChatPanelProps['onMessageActions'];
 };
 
 /**
@@ -69,6 +73,8 @@ export function StreamCard({
   chatOpen = false,
   chatDocked = false,
   onChatOpenChange,
+  onMore,
+  onMessageActions,
 }: Props) {
   const [aspect, setAspect] = useState<number | undefined>(undefined);
   const landscape = isLandscape(item.orientation, aspect);
@@ -158,6 +164,17 @@ export function StreamCard({
             <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />
             <AppText variant="caption">{muted ? 'Sound off' : 'Sound on'}</AppText>
           </Pressable>
+          {onMore ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="More"
+              accessibilityHint={`Report or block ${item.streamer_username}`}
+              onPress={() => onMore(item)}
+              style={styles.railButton}>
+              <Ionicons name="ellipsis-horizontal" size={28} color={colors.text} />
+              <AppText variant="caption">More</AppText>
+            </Pressable>
+          ) : null}
         </View>
       </View>
 
@@ -178,6 +195,7 @@ export function StreamCard({
           readOnly={!!item.ended}
           variant="sheet"
           onClose={() => onChatOpenChange?.(false)}
+          onMessageActions={onMessageActions}
         />
       ) : null}
     </View>
