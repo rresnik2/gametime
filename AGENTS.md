@@ -351,6 +351,12 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   slows it further; measure without it. Opening the dev-client URL while the app runs can crash it
   ("App react context shouldn't be created before"): `am force-stop` first. expo-video's docs say
   Android buffers 20 s ahead; the code default is 50 s (Dec 8, 2026, #25).
+- **Low-latency HLS on iOS needs HTTP/2.** AVPlayer plays MediaMTX's `hlsVariant: lowLatency` over
+  plain HTTP/1.1 (`http://127.0.0.1:8888`) but stays about 6 s behind, like ordinary HLS; through
+  the Cloudflare tunnel (HTTP/2) it's about 2 s. Measure the demo's delay through the tunnel. A new
+  quick tunnel's hostname can take a minute to resolve on this Mac (curl exit 6, Safari stuck
+  loading); wait and retry. MediaMTX also answers a first playlist request with a cookie-check
+  redirect, so use `curl -L -c jar -b jar` (Dec 14, 2026).
 - **A full-screen canvas fill with `globalCompositeOperation = 'multiply'` drops frames** (55–57
   fps at 1080p on an AMD Vega 10 laptop iGPU; Ringward's sepia wash, Nov 29, 2026). Do the blend
   in CSS instead (`mix-blend-mode: multiply` on an overlay element, as in

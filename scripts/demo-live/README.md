@@ -48,7 +48,8 @@ node scripts/demo-live/run.mjs --streamer <your username> --title "Ringward: fir
 2. OBS → Settings → Stream: Service **Custom…**, Server `rtmp://127.0.0.1:1935`, Stream Key = your
    username. Output settings as in [docs/obs-setup.md](../../docs/obs-setup.md) (720p, 2 s keyframes).
 3. **Start Streaming.** About 5–10 s later "you're live" prints and your card is at the top of the
-   feed; it trails OBS by about 10 s. Stop Streaming ends your stream 15 s later.
+   feed; it trails OBS by about 2–4 s (low-latency HLS; it was about 10 s before Dec 14, 2026).
+   Stop Streaming ends your stream 15 s later.
 4. **Ctrl-C** ends every demo stream. If the script was killed instead, run
    `node scripts/demo-live/run.mjs --clean`.
 

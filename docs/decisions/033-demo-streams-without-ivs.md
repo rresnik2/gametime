@@ -27,5 +27,8 @@ and the webhook that marks a stream live. The demo doesn't need to work for ever
 - An exception to "never push seed data to production": demo rows are written there. They are
   marked by a `trycloudflare.com` playback URL and ended by Ctrl-C or `run.mjs --clean`; the two
   house accounts remain.
+- Since Dec 14, 2026 MediaMTX serves low-latency HLS: viewers are about 2 s behind MediaMTX
+  through the tunnel on web (hls.js) and iOS (AVPlayer), down from about 7 s with MPEG-TS HLS.
+  Android (ExoPlayer) supports it too but wasn't measured.
 - It only works while the presenter's computer runs the script, and the in-app Go Live screen still needs IVS.
 - Delete `scripts/demo-live/` (and the house accounts) once IVS streams work.
