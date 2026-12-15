@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `09c20f6 History: Dec 14 #131 phone test (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `c934f86 History: Dec 14 Ringward demo (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 15 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 18 |
 
 ## Where each session ended
 
@@ -278,7 +278,22 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Ringward demo is up, and the first replay went live at 4:49 PM. Waiting for the second, then updating the log.
+> You're live, and the game itself is now portrait. But OBS's **canvas is still landscape** (1920x1080), so the stream is still 1280x720. The tall game sits in the left third and the other two-thirds are black. On your phone that will show up as a small column with black beside it.
+> 
+> The Video settings change didn't save: OBS still has 1920x1080 / 1280x720 on disk, and its log shows no video change since 4:10.
+> 
+> **Try this exactly:**
+> 1. **Stop Streaming.** The Video settings are greyed out while you're live.
+> 2. **Settings → Video**:
+>    - Click in the **Base (Canvas) Resolution** box, delete what's there and type `1080x1920`, with a small x and no spaces.
+>    - Do the same in **Output (Scaled) Resolution**: `720x1280`.
+>    - Click **Apply**, then **OK**.
+> 3. The preview should now be tall and narrow, with the game filling the left part. Right-click **Browser 2** → **Transform → Fit to screen** so it fills the whole tall preview.
+> 4. **Start Streaming.**
+> 
+> If OBS shows a red error under the resolution box after you type, tell me what it says.
+> 
+> When the preview is a tall rectangle filled with the curtains and the ring, tell me and I'll check the stream.
 
 ---
 
@@ -64416,7 +64431,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:49
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:06
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -69737,5 +69752,414 @@ EOF
 git commit -qam "Artifact 5 log: demo switched to Ringward"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 Ringward demo" && git log --oneline -1
 ```
 - **description**: `Log the Ringward switch and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+c934f86 History: Dec 14 Ringward demo
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `The demo is running again for Ringward in portrait, with both replays live since 4:49 PM. It's waiting for you to switch OBS to a portrait canvas with Ringward and start streaming.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:49)
+
+The demo is running for Ringward in portrait in the [GameTime demo (Ringward)](#terminal/c6) tab, with both replays live since 4:49 PM. The first try failed because the tunnel didn't come up, so I restarted it.
+
+**Set up OBS for Ringward:**
+1. **Stop Streaming** first; OBS locks the video settings while live.
+2. **Settings → Video:**
+   - Base (Canvas) Resolution: **1080x1920**
+   - Output (Scaled) Resolution: **720x1280**
+   - FPS: **30**
+   - Click Apply. This is also OBS screenshot 2b for #68 if you want it now.
+3. Double-click the **Browser** source and change:
+   - URL: `https://ringward-umber.vercel.app/?autopilot&sound`
+   - Width **1080**, Height **1920**
+   - Tick **Control audio via OBS**.
+   - Clear the `.gt-session` line from Custom CSS. It's harmless, but it was only for Biosphere.
+   - Click OK, then right-click Browser → **Transform → Fit to screen**.
+4. **Start Streaming.**
+
+The preview should be tall and narrow, with Ringward playing itself. Tell me when it's live and I'll grab a frame. Then, as with Biosphere:
+- take 2 phone screenshots: your card in the feed, and tapped in,
+- write notes on anything hard to read,
+- run the 5-second test with someone new if you can,
+
+and put the screenshots in `C:\Users\sncha\Downloads\gametime-shots`.
+
+### 🧑 Me (2026-12-15 00:52)
+
+its streaming now, check if its live
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **lines**: `3`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && B=https://spot-stereo-inform-plans.trycloudflare.com/sudip; J=$(mktemp); curl -s -L -b $J -c $J $B/index.m3u8 | grep -o "RESOLUTION=[^,]*\|BANDWIDTH=[0-9]*" | head -2; curl -s -b $J -c $J $B/main_stream.m3u8 | grep EXTINF | head -2; ffmpeg -v error -y -i $B/index.m3u8 -frames:v 1 ring1.png && echo ok
+```
+- **description**: `Check the Ringward stream's playlist and grab a frame`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+Server      rtmp://127.0.0.1:1935
+        Stream Key  sudip
+  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+BANDWIDTH=2887680
+BANDWIDTH=2813992
+#EXTINF:3.99987,
+#EXTINF:2.00000,
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\ring1.png`
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **wait_for_output_ms**: `10000`
+- **lines**: `3`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[waited 10000ms — no new output; the watcher may not have reacted yet, or nothing is watching]
+
+  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.
+
+4:52:52 PM you're live: https://spot-stereo-inform-plans.trycloudflare.com/sudip/index.m3u8
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio" && grep -h -E "^(BaseCX|BaseCY|OutputCX|OutputCY)=" basic/profiles/Untitled/basic.ini; python -I - basic/scenes/Untitled.json <<'EOF'
+import sys,json
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+for s in d["sources"]:
+    if s["id"]!="scene": print(s["name"],{k:s["settings"].get(k) for k in ("url","width","height")})
+EOF
+```
+- **description**: `Check OBS canvas and Browser source size`
+
+<details><summary>Result</summary>
+
+```
+BaseCX=1920
+BaseCY=1080
+OutputCX=1280
+OutputCY=720
+Browser 2 {'url': 'https://ringward-umber.vercel.app/?autopilot&sound', 'width': 1920, 'height': 1080}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Ringward is live in the feed since 4:52 PM and plays well, but OBS is still sending a landscape 1280x720 picture. The demo registered your stream as portrait, so the canvas and Browser source need switching to portrait before the #30 screenshots.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:53)
+
+You're live: the demo printed "you're live" at 4:52 PM. Ringward is playing itself in the frame I grabbed: score 3375, timer 1:21, a ×5 combo, and "PERFECT! +125" pop-ups. All of it reads clearly.
+
+**But it's still landscape.** OBS is sending 1280x720: the canvas is still 1920x1080, and the new "Browser 2" source is 1920x1080 too. The game ends up as a circle in the middle with curtains filling both sides. #30 is about Ringward streamed **portrait**, and the demo registered your stream as portrait, so the app may also crop or letterbox it oddly.
+
+**Switch to portrait:**
+1. **Stop Streaming.**
+2. **Settings → Video:** set Base (Canvas) Resolution to **1080x1920**, Output (Scaled) Resolution to **720x1280**, FPS **30**. Click **Apply**, then **OK**. Typing directly into those boxes works.
+3. Double-click **Browser 2** and set Width **1080** and Height **1920**. Click OK.
+4. Right-click Browser 2 → **Transform → Fit to screen**.
+5. **Start Streaming.**
+
+The OBS preview should turn tall and narrow, with the score and timer near the top and the ring filling the width. Tell me when it's streaming again and I'll check the frame. Then take the phone screenshots.
+
+### 🧑 Me (2026-12-15 01:01)
+
+done, check again
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && B=https://spot-stereo-inform-plans.trycloudflare.com/sudip; J=$(mktemp); curl -s -L -b $J -c $J $B/index.m3u8 | grep -o "RESOLUTION=[^,]*" | head -1; ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 $B/index.m3u8; ffmpeg -v error -y -i $B/index.m3u8 -frames:v 1 -vf scale=-1:900 ring2.png && echo ok
+```
+- **description**: `Check the stream's resolution and grab a frame`
+- **timeout**: `60000`
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **lines**: `4`
+
+<details><summary>Result</summary>
+
+```
+RESOLUTION=1280x720
+1280,720
+
+1280,720
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+4:54:08 PM OBS stopped: your stream ended
+4:56:38 PM you're live: https://spot-stereo-inform-plans.trycloudflare.com/sudip/index.m3u8
+5:01:23 PM OBS stopped: your stream ended
+5:02:00 PM you're live: https://spot-stereo-inform-plans.trycloudflare.com/sudip/index.m3u8
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio" && ls -l --time-style=+%H:%M:%S basic/profiles/Untitled/basic.ini; grep -h -E "^(BaseCX|BaseCY|OutputCX|OutputCY)=" basic/profiles/Untitled/basic.ini; ls basic/profiles/; grep -h -i "profile\|^\[Basic\]" -A2 global.ini user.ini 2>/dev/null | head -8; L=$(ls -t logs/*.txt | head -1); grep -n -i -E "base resolution|output resolution|video settings reset|profile" "$L" | tail -8
+```
+- **description**: `Check OBS's saved video settings and log for resolution changes`
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 1955 16:54:45 basic/profiles/Untitled/basic.ini
+BaseCX=1920
+BaseCY=1080
+OutputCX=1280
+OutputCY=720
+Untitled
+Profiles=C:\\Users\\sncha\\AppData\\Roaming
+PluginManagerSettings=C:\\Users\\sncha\\AppData\\Roaming
+
+--
+[Basic]
+Profile=Untitled
+ProfileDir=Untitled
+SceneCollection=Untitled
+61:16:10:44.970: video settings reset:
+62:16:10:44.970: 	base resolution:   1920x1080
+63:16:10:44.970: 	output resolution: 1280x720
+86:16:10:45.408: [obs-browser]: Chrome Runtime Default profile detected. No migration necessary.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\ring2.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Ringward is live and the Browser source is now portrait, but OBS's canvas is still landscape 1920x1080. The stream shows the game as a narrow column on the left with black filling the rest. The canvas has to change in Settings → Video before the #30 phone screenshots.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:02)
+
+You're live, and the game itself is now portrait. But OBS's **canvas is still landscape** (1920x1080), so the stream is still 1280x720. The tall game sits in the left third and the other two-thirds are black. On your phone that will show up as a small column with black beside it.
+
+The Video settings change didn't save: OBS still has 1920x1080 / 1280x720 on disk, and its log shows no video change since 4:10.
+
+**Try this exactly:**
+1. **Stop Streaming.** The Video settings are greyed out while you're live.
+2. **Settings → Video**:
+   - Click in the **Base (Canvas) Resolution** box, delete what's there and type `1080x1920`, with a small x and no spaces.
+   - Do the same in **Output (Scaled) Resolution**: `720x1280`.
+   - Click **Apply**, then **OK**.
+3. The preview should now be tall and narrow, with the game filling the left part. Right-click **Browser 2** → **Transform → Fit to screen** so it fills the whole tall preview.
+4. **Start Streaming.**
+
+If OBS shows a red error under the resolution box after you type, tell me what it says.
+
+When the preview is a tall rectangle filled with the curtains and the ring, tell me and I'll check the stream.
+
+### 🧑 Me (2026-12-15 01:05)
+
+done, check again
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && B=https://spot-stereo-inform-plans.trycloudflare.com/sudip; ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 $B/index.m3u8 | head -1; ffmpeg -v error -y -i $B/index.m3u8 -frames:v 1 -vf scale=-1:900 ring3.png && echo ok; grep -h -E "^(BaseCX|BaseCY|OutputCX|OutputCY)=" "$APPDATA/obs-studio/basic/profiles/Untitled/basic.ini"
+```
+- **description**: `Check stream resolution and grab a frame`
+- **timeout**: `60000`
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **lines**: `3`
+
+<details><summary>Result</summary>
+
+```
+720,1280
+ok
+BaseCX=1080
+BaseCY=1920
+OutputCX=720
+OutputCY=1280
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+5:03:36 PM OBS stopped: your stream ended
+5:05:08 PM you're live: https://spot-stereo-inform-plans.trycloudflare.com/sudip/index.m3u8
+[mediamtx] 2026/12/14 17:04:40 WAR [HLS] [muxer sudip] segment duration changed from 2s to 4s - this will cause an error in iOS clients
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\ring3.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `B=https://spot-stereo-inform-plans.trycloudflare.com/sudip; J=$(mktemp); curl -s -L -b $J -c $J $B/index.m3u8 >/dev/null; curl -s -b $J -c $J $B/main_stream.m3u8 | grep EXTINF | sort | uniq -c`
+- **description**: `Check the current segment lengths`
+
+<details><summary>Result</summary>
+
+```
+1 #EXTINF:2.00000,
+      1 #EXTINF:2.00004,
+      3 #EXTINF:3.99998,
+      2 #EXTINF:4.00000,
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd "$APPDATA/obs-studio/basic/profiles/Untitled" && cat streamEncoder.json; echo; grep -h -E "^(Mode|FPSCommon|FPSType)=" basic.ini`
+- **description**: `Read OBS's encoder settings`
+
+<details><summary>Result</summary>
+
+```
+{"keyint_sec":2,"bitrate":2500}
+Mode=Advanced
+FPSType=0
+FPSCommon=30
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- Getting Ringward to stream portrait took two tries: the first time OBS's Video settings didn't save, so a portrait page sat in a landscape canvas. Since 5:05 PM it's 720x1280 portrait, with the score, timer and combo clear in the frame. MediaMTX logged segments going from 2 s to 4 s even though OBS is set to 2 s keyframes, so the delay may be a few seconds longer than with Biosphere.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: Ringward streaming portrait"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 Ringward portrait" && git log --oneline -1
+```
+- **description**: `Log the portrait stream and refresh HISTORY.md`
 
 ---
