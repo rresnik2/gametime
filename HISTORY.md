@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `e22011c History: Dec 14 demo restart (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `4e4b53e History: Dec 14 Biosphere OBS stream (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 13 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 14 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> That's what it should look like. I'm adding this frame to #204 as the "after" OBS shot.
+> I've added the phone shots and the test result to #204. Now I'm updating the log and history.
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:30
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:45
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -69048,5 +69048,248 @@ EOF
 git commit -qam "Artifact 5 log: Biosphere OBS stream fixed, frame in #204"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 Biosphere OBS stream" && git log --oneline -1
 ```
 - **description**: `Log the OBS fixes and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+4e4b53e History: Dec 14 Biosphere OBS stream
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `Your Biosphere stream now looks right: the full game, the status banner and no session box. That frame is in PR #204. Still to do for #131: the phone screenshot, notes and the 5-second test.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:31)
+
+It looks right now. The new frame from your stream shows the whole game edge to edge, with no session box. The banner across the top reads clearly: "Year 11 · 7 kingdoms · 1 war", then the largest kingdom and the war, then a gold line about a peace. I added that frame to [PR #204](https://github.com/rresnik2/gametime/pull/204) as the OBS "after" shot. The PR description also notes the Custom CSS workaround for OBS's cached copy.
+
+**Now, for #131:**
+1. **Phone screenshot:** open your stream in the app on your phone and take 2 screenshots:
+   - one of your card in the feed,
+   - one after tapping in, with the phone turned sideways (full screen).
+2. **Notes:** jot down anything that was hard to read on the phone. For example: can you read the banner's second and third lines in the feed card? Are the kingdom names readable full screen?
+3. **5-second test:** if someone's around who hasn't seen the game, show them the stream for 5 seconds and ask what they think is happening. Write down what they say. If nobody's around now, it can wait for playtest #2.
+
+Put the screenshots in `C:\Users\sncha\Downloads\gametime-shots` and send me your notes. I'll add them to #204.
+
+When you're done with Biosphere, tell me and I'll restart the demo for Ringward in portrait for #30.
+
+I added this to the log and HISTORY.md (`4e4b53e`). The #204 branch is pushed; the log and history commits aren't.
+
+### 🧑 Me (2026-12-15 00:43)
+
+its in there, everyhting is hard to read but once i zoom in, it clears up. I had another person look at it and he said ' looks like some game is being played. The sound is clear, i can see the cursor and the bombs being dropped. it doesnt seem laggy even though there is some delay. Overall pretty good simulation.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Look at the phone screenshots",
+  "status": "in_progress"
+ },
+ {
+  "content": "Add shots and notes to #204",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Adding your phone screenshots and the 5-second test to #204.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `ls -la --time-style=+%H:%M ~/Downloads/gametime-shots/ 2>&1; for f in ~/Downloads/gametime-shots/*; do ffprobe -v error -show_entries stream=width,height -of csv=p=0 "$f" 2>/dev/null | head -1; done`
+- **description**: `List the screenshots and their sizes`
+
+<details><summary>Result</summary>
+
+```
+total 1832
+drwxr-xr-x 1 Sudip 197121      0 16:39 .
+drwxr-xr-x 1 Sudip 197121      0 16:39 ..
+-rw-r--r-- 1 Sudip 197121 690318 16:34 one after tapping in, with the phone turned sideways (full screen)..jpg
+-rw-r--r-- 1 Sudip 197121 655108 16:34 one of your card in the feed.jpg
+2400,1080
+1080,2400
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd ~/Downloads/gametime-shots && S="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad"; ffmpeg -v error -y -i "one of your card in the feed.jpg" -vf scale=540:-1 "$S/phone_card.png" && ffmpeg -v error -y -i "one after tapping in, with the phone turned sideways (full screen)..jpg" -vf scale=1200:-1 "$S/phone_land.png" && echo ok
+```
+- **description**: `Make smaller copies of the phone shots to view`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\phone_card.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\phone_land.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-131 && D=~/Downloads/gametime-shots; ffmpeg -v error -y -i "$D/one of your card in the feed.jpg" -vf scale=540:-1 -q:v 4 docs/game/art/biosphere-phone-card.jpg && ffmpeg -v error -y -i "$D/one after tapping in, with the phone turned sideways (full screen)..jpg" -vf scale=1200:-1 -q:v 4 docs/game/art/biosphere-phone-landscape.jpg && ls -la docs/game/art/biosphere-phone-* && git add docs/game/art/biosphere-phone-*.jpg && git commit -q -m "Biosphere: phone screenshots of the OBS stream in the app (#131)" && git push -q && git rev-parse HEAD
+```
+- **description**: `Resize and commit the phone screenshots to #204`
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 72456 Dec 14 16:44 docs/game/art/biosphere-phone-card.jpg
+-rw-r--r-- 1 Sudip 197121 65287 Dec 14 16:44 docs/game/art/biosphere-phone-landscape.jpg
+af532195987dafea33d7dc7566564090721d849c
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr204.md"; cd C:/Users/sncha/gametime-wt-131 && gh pr view 204 --json body --jq .body > "$P" && python -I - "$P" af532195987dafea33d7dc7566564090721d849c <<'EOF'
+import sys
+p,s=sys.argv[1],sys.argv[2]; b=open(p,encoding='utf-8').read()
+start=b.index("## Left on #131 (in person)"); end=b.index("## Checks")
+new=f'''## On a phone (Android, Chrome, the production web app)
+
+| Feed card (portrait) | Tapped in, phone turned sideways |
+|---|---|
+| ![phone card](https://github.com/rresnik2/gametime/raw/{s}/docs/game/art/biosphere-phone-card.jpg) | ![phone landscape](https://github.com/rresnik2/gametime/raw/{s}/docs/game/art/biosphere-phone-landscape.jpg) |
+
+**My notes:** everything is hard to read at first, but once I pinch-zoom it clears up. In the card, only the banner's first line (*Year 24 · 7 kingdoms · 1 war*) can be read without zooming; the two lines under it and the kingdom labels need a zoom.
+
+**What I see in the screenshots:**
+- **Sideways, the web app keeps its sidebar** (Live, Discover, Go Live, Profile), so the video gets only about 60% of the screen width, and the "LIVE · 0" and "Following / For You" overlays sit on top of the banner (they cover the end of "1 war"). The streamer row covers the bottom left of the map. That's the app's layout at landscape phone width, not the game: a note for #43/#93 (Reece).
+- The video fits the card's width, so a 16:9 game uses about a third of a portrait screen, as #190 expected.
+
+**5-second test** (someone who hadn't seen the game, watching on my phone): *"looks like some game is being played. The sound is clear, I can see the cursor and the bombs being dropped. It doesn't seem laggy even though there is some delay. Overall pretty good simulation."*
+- **Partly passes.** They could tell it's a live simulation with things happening (the bombs, the cursor) and it felt smooth, but they didn't mention kingdoms, a war or the year, so the banner's status line didn't reach them in 5 seconds at this size.
+- Possible fixes (not in this PR, so it stays "Part of"): a larger banner first line for the card, or the app's landscape view going truly full screen so the banner reads at about 0.4× as `shots.html` shows. I'd like Reece's view on which side should change.
+
+'''
+b=b[:start]+new+b[end:]
+open(p,'w',encoding='utf-8').write(b)
+EOF
+gh pr edit 204 --body-file "$P" >/dev/null && echo updated
+```
+- **description**: `Put the phone shots and 5-second test in #204's description`
+
+<details><summary>Result</summary>
+
+```
+updated
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:44)
+
+I've added the phone shots and the test result to #204. Now I'm updating the log and history.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 3 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Analysis (#131 on a phone):** I took two screenshots on my phone (the feed card, and tapped in sideways) and added them to [#204](https://github.com/rresnik2/gametime/pull/204) (`af53219`). My note: *"everything is hard to read but once i zoom in, it clears up."* Only the banner's first line reads in the card. Sideways, the web app keeps its sidebar, so the video gets about 60% of the width and the "LIVE" and "Following / For You" overlays cover the end of the banner. That's the app's layout, so it's a note for Reece. The 5-second test with someone new: *"looks like some game is being played ... I can see the cursor and the bombs being dropped. it doesnt seem laggy even though there is some delay. Overall pretty good simulation."* So it partly passes: they saw a live simulation but not the kingdoms or war. #204 stays "Part of #131" until we decide whether the fix is a bigger banner or a truly full-screen landscape view.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: #131 phone shots and 5-second test"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #131 phone test" && git log --oneline -1
+```
+- **description**: `Log the phone test and refresh HISTORY.md`
 
 ---
