@@ -80117,7 +80117,7 @@ The scan found only seed IDs, migration timestamps and the scratchpad folder num
 - **command**:
 
 ```
-cd C:/Users/sncha/gametime-wt-history && git diff | grep "^+" | grep -c -E "[org redacted]|[policy redacted]|df7ba9ab490d9241|[redacted]"; git diff | grep "^+" | grep -o -E ".{0,40}([org redacted]|[policy redacted]|df7ba9ab490d9241|[redacted]).{0,20}" | head -5
+cd C:/Users/sncha/gametime-wt-history && git diff | grep "^+" | grep -c -E "[org redacted]|[policy redacted]|<id>|[redacted]"; git diff | grep "^+" | grep -o -E ".{0,40}([org redacted]|[policy redacted]|<id>|[redacted]).{0,20}" | head -5
 ```
 - **description**: `Look for the AWS org ID, policy ID and email in the history diff`
 
@@ -80140,7 +80140,7 @@ Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 - **command**:
 
 ```
-cd C:/Users/sncha/gametime-wt-history && sed -i -E 's/[org redacted]/o-<org>/g; s/[policy redacted]/p-<policy>/g; s/AdministratorAccess_<id>/AdministratorAccess_<id>/g' HISTORY.md && grep -c -E "[org redacted]|[policy redacted]|df7ba9ab490d9241" HISTORY.md; sed -i '14s/#208 Biosphere load-order fix in `gametime-wt-sessionload`;/#208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40);/' HISTORY.md; git commit -qam "History: Dec 14 PR conflicts and review changes" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
+cd C:/Users/sncha/gametime-wt-history && sed -i -E 's/[org redacted]/o-<org>/g; s/[policy redacted]/p-<policy>/g; s/AdministratorAccess_<id>/AdministratorAccess_<id>/g' HISTORY.md && grep -c -E "[org redacted]|[policy redacted]|<id>" HISTORY.md; sed -i '14s/#208 Biosphere load-order fix in `gametime-wt-sessionload`;/#208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40);/' HISTORY.md; git commit -qam "History: Dec 14 PR conflicts and review changes" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
 ```
 - **description**: `Mask the AWS IDs, update the note, commit and push history`
 
@@ -80465,7 +80465,7 @@ Log pushed. Final HISTORY.md refresh for the session, with the same ID masking a
 - **command**:
 
 ```
-cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i -E 's/[org redacted]/o-<org>/g; s/[policy redacted]/p-<policy>/g; s/AdministratorAccess_<id>/AdministratorAccess_<id>/g' HISTORY.md; grep -c -E "[org redacted]|[policy redacted]|df7ba9ab490d9241" HISTORY.md; git diff | grep "^+" | grep -o -E "eyJ[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{12,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|edu)" | sort -u; sed -n 14p HISTORY.md | cut -c1-200; git commit -qam "History: Dec 14 wrap-up and reflection" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
+cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i -E 's/[org redacted]/o-<org>/g; s/[policy redacted]/p-<policy>/g; s/AdministratorAccess_<id>/AdministratorAccess_<id>/g' HISTORY.md; grep -c -E "[org redacted]|[policy redacted]|<id>" HISTORY.md; git diff | grep "^+" | grep -o -E "eyJ[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{12,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|edu)" | sort -u; sed -n 14p HISTORY.md | cut -c1-200; git commit -qam "History: Dec 14 wrap-up and reflection" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
 ```
 - **description**: `Refresh, mask, scan, commit and push HISTORY.md`
 
