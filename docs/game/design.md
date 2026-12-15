@@ -202,6 +202,18 @@ only there. A **landscape** 1920×1080 capture fitted to a 390 px feed card shri
 about 120 px wide, too small to read: stream portrait, or crop to the column. Full screen on a
 landscape phone (the joined view) it reads fine.
 
+**Through OBS on a phone** (P2-GAME-04, Dec 14, 2026, Sudip): streamed from OBS on Windows
+(1080×1920 canvas, 720×1280 out, `?autopilot&sound` Browser source) through the no-IVS demo
+(decision 033) into the production web app on an Android phone. In the feed card everything reads
+without zooming: the score, timer and multiplier sit between the app's LIVE and Following / For
+You chips and the barrel, and the streamer caption and rail sit below the bubbles. 5-second test,
+someone who hadn't seen it: they could see the game, the audio was clear, the visuals nice and it
+looked smooth with no lag. **App note (not the game):** with the phone sideways, the web app keeps
+its sidebar and fills the rest with the portrait video cropped to cover, so the score, timer and
+barrel edge are cut off; the column should be fitted (contain) there, as decision 011 expects.
+Screenshots: [card](art/ringward-obs-phone-card.jpg), [sideways](art/ringward-obs-phone-landscape.jpg),
+[a frame of the stream](art/ringward-obs-frame.jpg).
+
 ## What a viewer sees in the first 5 seconds
 A sepia-toned old postcard come to life: a round wooden barrel of lagoon water filling the phone,
 an orange goldfish with red lips in the middle swinging a purple shield on a stick, and
