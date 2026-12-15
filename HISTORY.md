@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `c934f86 History: Dec 14 Ringward demo (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `ef4149f History: Dec 14 Ringward portrait (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 18 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 19 |
 
 ## Where each session ended
 
@@ -278,22 +278,19 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> You're live, and the game itself is now portrait. But OBS's **canvas is still landscape** (1920x1080), so the stream is still 1280x720. The tall game sits in the left third and the other two-thirds are black. On your phone that will show up as a small column with black beside it.
+> Ringward is streaming properly in portrait now, at 720x1280, live since 5:05 PM. The frame I grabbed fills the screen top to bottom. The timer (1:27), the big score (2500) and the ×5 combo sit across the top, the ring fills the width, and the "PERFECT! +125" pop-ups and the three lives at the bottom are all easy to see.
 > 
-> The Video settings change didn't save: OBS still has 1920x1080 / 1280x720 on disk, and its log shows no video change since 4:10.
+> One small thing: the video server is cutting the stream into 4-second chunks instead of 2, even though OBS is set to 2-second keyframes. The delay on your phone may be a few seconds longer than Biosphere's. It doesn't matter for these screenshots.
 > 
-> **Try this exactly:**
-> 1. **Stop Streaming.** The Video settings are greyed out while you're live.
-> 2. **Settings → Video**:
->    - Click in the **Base (Canvas) Resolution** box, delete what's there and type `1080x1920`, with a small x and no spaces.
->    - Do the same in **Output (Scaled) Resolution**: `720x1280`.
->    - Click **Apply**, then **OK**.
-> 3. The preview should now be tall and narrow, with the game filling the left part. Right-click **Browser 2** → **Transform → Fit to screen** so it fills the whole tall preview.
-> 4. **Start Streaming.**
+> **Now, for #30:**
+> 1. Open the app on your phone and take 2 screenshots:
+>    - your card in the feed,
+>    - tapped in. Portrait should already fill the screen, so no need to turn the phone.
+> 2. Note anything that's hard to read.
+> 3. If someone new is around, show them 5 seconds and write down what they think is happening.
+> 4. Put the screenshots in `C:\Users\sncha\Downloads\gametime-shots` and send me your notes.
 > 
-> If OBS shows a red error under the resolution box after you type, tell me what it says.
-> 
-> When the preview is a tall rectangle filled with the curtains and the ring, tell me and I'll check the stream.
+> I'll open the #30 PR with them, the same way I added the Biosphere ones to #204.
 
 ---
 
@@ -64431,7 +64428,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:06
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:12
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -70161,5 +70158,334 @@ EOF
 git commit -qam "Artifact 5 log: Ringward streaming portrait"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 Ringward portrait" && git log --oneline -1
 ```
 - **description**: `Log the portrait stream and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+ef4149f History: Dec 14 Ringward portrait
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `Ringward is live in portrait (720x1280) since 5:05 PM, with the score, timer and combo clearly visible. Still to do for #30: the phone screenshots, your notes and the 5-second test.`
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:06)
+
+Ringward is streaming properly in portrait now, at 720x1280, live since 5:05 PM. The frame I grabbed fills the screen top to bottom. The timer (1:27), the big score (2500) and the ×5 combo sit across the top, the ring fills the width, and the "PERFECT! +125" pop-ups and the three lives at the bottom are all easy to see.
+
+One small thing: the video server is cutting the stream into 4-second chunks instead of 2, even though OBS is set to 2-second keyframes. The delay on your phone may be a few seconds longer than Biosphere's. It doesn't matter for these screenshots.
+
+**Now, for #30:**
+1. Open the app on your phone and take 2 screenshots:
+   - your card in the feed,
+   - tapped in. Portrait should already fill the screen, so no need to turn the phone.
+2. Note anything that's hard to read.
+3. If someone new is around, show them 5 seconds and write down what they think is happening.
+4. Put the screenshots in `C:\Users\sncha\Downloads\gametime-shots` and send me your notes.
+
+I'll open the #30 PR with them, the same way I added the Biosphere ones to #204.
+
+### 🧑 Me (2026-12-15 01:10)
+
+its in there. Everythig is clear to read. another person said - they can see the game, audio is also clear, visuals are nice, everyhting looks smooth, no lag can be seen.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Look at the Ringward phone screenshots",
+  "status": "in_progress"
+ },
+ {
+  "content": "Open the #30 PR with shots and notes",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Opening the #30 PR with your Ringward screenshots and notes.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+ls -la --time-style=+%H:%M ~/Downloads/gametime-shots/; S="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad"; i=0; for f in ~/Downloads/gametime-shots/*; do [ $(stat -c %Y "$f") -gt $(date -d "17:00" +%s) ] || continue; i=$((i+1)); echo "$i: $f $(ffprobe -v error -show_entries stream=width,height -of csv=p=0 "$f")"; ffmpeg -v error -y -i "$f" -vf scale=-1:1000 "$S/r_phone_$i.png"; done
+```
+- **description**: `List the new screenshots and make small copies`
+
+<details><summary>Result</summary>
+
+```
+total 2924
+drwxr-xr-x 1 Sudip 197121      0 17:09 .
+drwxr-xr-x 1 Sudip 197121      0 17:09 ..
+-rw-r--r-- 1 Sudip 197121 690318 16:34 one after tapping in, with the phone turned sideways (full screen)..jpg
+-rw-r--r-- 1 Sudip 197121 655108 16:34 one of your card in the feed.jpg
+-rw-r--r-- 1 Sudip 197121 482124 17:08 ringward - going horizontal.jpg
+-rw-r--r-- 1 Sudip 197121 630979 17:07 ringward - your card in the feed.jpg
+1: /c/Users/sncha/Downloads/gametime-shots/ringward - going horizontal.jpg 2400,1080
+2: /c/Users/sncha/Downloads/gametime-shots/ringward - your card in the feed.jpg 1080,2400
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\r_phone_2.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\r_phone_1.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime && git fetch -q origin && git worktree add -q -b docs/ringward-obs-phone-check ../gametime-wt-30 origin/main && cd ../gametime-wt-30 && sed -n 180,215p docs/game/design.md`
+- **description**: `Create a #30 worktree and read the design doc's readability part`
+
+<details><summary>Result</summary>
+
+```
+at the end, a record scratch and steel-drum sting for FRENZY, and a ragtime oom-pah bed that speeds
+up in FRENZY; details in the game README.
+
+## Orientation: portrait (decision 011)
+Streamed **portrait (9:16)**, so it fills the phone in GameTime's vertical feed instead of a third
+of it. Everything lives in a centred 9:16 column: the time, score and multiplier above the barrel,
+the bubbles below it, and the barrel (rim included) at most 92% of the column's width. In a
+landscape window the same column sits in the middle (the crop-safe rule decision 011 keeps for
+portrait games).
+
+For streaming, the OBS canvas is portrait (1080×1920, or 720×1280 to save bandwidth). The
+streamer plays in a tall browser window, or full screen and crops the capture to the column;
+press **G** (or add `?guides`) to show it. Check it in the OBS stream test.
+
+**Readability pass** (P2-GAME-04, Dec 10, 2026, [screenshots](art/)): a 1080×1920 capture scaled
+into a 390 px wide phone keeps the score about 55 px tall, the timer and multiplier about 25 px and
+names about 12 px, all ink-outlined. Fixed then: the time, multiplier, BONK! and the score pops had
+no outline and sank into the water or stripes; the bubbles were small and a popped one nearly
+vanished; FRENZY! and the raid line sat in the bottom 17% of the screen, under the app's streamer
+and title caption (the mockups' `?zones`), so they now share one line just under the bubbles.
+The app's chat and right rail still cover the barrel's lower corners; nothing that matters lives
+only there. A **landscape** 1920×1080 capture fitted to a 390 px feed card shrinks the column to
+about 120 px wide, too small to read: stream portrait, or crop to the column. Full screen on a
+landscape phone (the joined view) it reads fine.
+
+## What a viewer sees in the first 5 seconds
+A sepia-toned old postcard come to life: a round wooden barrel of lagoon water filling the phone,
+an orange goldfish with red lips in the middle swinging a purple shield on a stick, and
+cannonballs trailing smoke flying in from the rim. A huge cream score above, the time left beside
+it, three bubbles below; bruises, a black eye and band-aids on the fish show how it's doing. Within a second or two a ball either
+bounces off the shield with a "+25" or BONKs the fish: a viewer swiping in gets the whole game
+without sound or explanation. In a raid, the balls carry other viewers' names and "12 throwing"
+sits under the barrel, so the next thing the viewer wants is the Raid button.
+
+## 
+… [180 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-30 && D=~/Downloads/gametime-shots; S="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad"; ffmpeg -v error -y -i "$D/ringward - your card in the feed.jpg" -vf scale=540:-1 -q:v 4 docs/game/art/ringward-obs-phone-card.jpg && ffmpeg -v error -y -i "$D/ringward - going horizontal.jpg" -vf scale=1200:-1 -q:v 4 docs/game/art/ringward-obs-phone-landscape.jpg && ffmpeg -v error -y -i https://spot-stereo-inform-plans.trycloudflare.com/sudip/index.m3u8 -frames:v 1 -q:v 4 docs/game/art/ringward-obs-frame.jpg 2>/dev/null || ffmpeg -v error -y -i "$S/ring3.png" -q:v 4 docs/game/art/ringward-obs-frame.jpg; ls -la docs/game/art/ringward-obs-*; python -I - <<'EOF'
+p='docs/game/design.md'; s=open(p,encoding='utf-8').read()
+old="landscape phone (the joined view) it reads fine.\n"
+new=old+'''
+**Through OBS on a phone** (P2-GAME-04, Dec 14, 2026, Sudip): streamed from OBS on Windows
+(1080×1920 canvas, 720×1280 out, `?autopilot&sound` Browser source) through the no-IVS demo
+(decision 033) into the production web app on an Android phone. In the feed card everything reads
+without zooming: the score, timer and multiplier sit between the app's LIVE and Following / For
+You chips and the barrel, and the streamer caption and rail sit below the bubbles. 5-second test,
+someone who hadn't seen it: they could see the game, the audio was clear, the visuals nice and it
+looked smooth with no lag. **App note (not the game):** with the phone sideways, the web app keeps
+its sidebar and fills the rest with the portrait video cropped to cover, so the score, timer and
+barrel edge are cut off; the column should be fitted (contain) there, as decision 011 expects.
+Screenshots: [card](art/ringward-obs-phone-card.jpg), [sideways](art/ringward-obs-phone-landscape.jpg),
+[a frame of the stream](art/ringward-obs-frame.jpg).
+'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w',encoding='utf-8').write(s)
+EOF
+git add -A && git status --short
+```
+- **description**: `Add Ringward phone shots, a stream frame and notes to the design doc`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 70288 Dec 14 17:11 docs/game/art/ringward-obs-frame.jpg
+-rw-r--r-- 1 Sudip 197121 61796 Dec 14 17:11 docs/game/art/ringward-obs-phone-card.jpg
+-rw-r--r-- 1 Sudip 197121 49454 Dec 14 17:11 docs/game/art/ringward-obs-phone-landscape.jpg
+A  docs/game/art/ringward-obs-frame.jpg
+A  docs/game/art/ringward-obs-phone-card.jpg
+A  docs/game/art/ringward-obs-phone-landscape.jpg
+M  docs/game/design.md
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-30 && git commit -q -m "Ringward: OBS-to-phone readability check and 5-second test (P2-GAME-04, #30)" && git push -q -u origin docs/ringward-obs-phone-check 2>&1 | grep -v "^remote:" ; S=$(git rev-parse HEAD); P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr30.md"; cat > "$P" <<EOF
+Closes #30
+
+The last part of the stream readability pass: Ringward streamed through OBS into the app on a phone, with screenshots, notes and the 5-second test. The browser part (orientation, outlines, sizes, the caption zone) was done in #188.
+
+## How I streamed it (Dec 14)
+OBS on Windows: a portrait canvas of 1080×1920 output at 720×1280, 30 fps, CBR 2,500 Kbps, 2 s keyframes. The source was a Browser source with \`https://ringward-umber.vercel.app/?autopilot&sound\`. It went through the no-IVS demo (decision 033, \`run.mjs --game ringward\`) into the production web app, and I watched it in Chrome on an Android phone.
+
+| A frame of the stream (720×1280) | Feed card on the phone | Phone turned sideways |
+|---|---|---|
+| ![frame](https://github.com/rresnik2/gametime/raw/$S/docs/game/art/ringward-obs-frame.jpg) | ![card](https://github.com/rresnik2/gametime/raw/$S/docs/game/art/ringward-obs-phone-card.jpg) | ![sideways](https://github.com/rresnik2/gametime/raw/$S/docs/game/art/ringward-obs-phone-landscape.jpg) |
+
+## Notes
+- **Everything reads in the feed card without zooming:** the score, timer and ×5, the PERFECT! +125 pops and the bubbles. The app's LIVE and Following / For You chips sit above the score, and the streamer caption and right rail sit below the bubbles, so nothing important is covered.
+- **5-second test** (someone who hadn't seen the game): *they can see the game, the audio is clear, the visuals are nice, everything looks smooth, no lag can be seen.* Passes.
+- **App note (not the game, for Reece):** with the phone sideways, the web app keeps its sidebar and fills the rest with the portrait video **cropped to cover**. The score, timer and barrel edge are cut off and the fish is zoomed in. Decision 011 expects a portrait stream to sit as a fitted column there (contain). Probably the player's \`contentFit\` at landscape width (#43/#93's area).
+- The HLS segments came out at 4 s even though OBS sends 2 s keyframes (MediaMTX warned "segment duration changed from 2s to 4s"), so the delay was a few seconds longer than Biosphere's 2 s segments. That's for the demo, not IVS.
+
+## Changes
+- \`docs/game/design.md\`: an "Through OBS on a phone" paragraph under Orientation, with the notes above.
+- \`docs/game/art/ringward-obs-*.jpg\`: the three shots.
+
+Docs and images only, so no code changes or tests.
+EOF
+gh pr create --base main --head docs/ringward-obs-phone-check --title "Ringward: OBS-to-phone readability check and 5-second test (P2-GAME-04, #30)" --body-file "$P"
+```
+- **description**: `Commit, push and open the #30 PR`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/205
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 3 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Added:** [#205](https://github.com/rresnik2/gametime/pull/205) (closes #30), Ringward through OBS on my phone: a frame of the stream, my feed-card and sideways screenshots, and a paragraph in the design doc. My note: *"Everythig is clear to read."* 5-second test with someone new: *"they can see the game, audio is also clear, visuals are nice, everyhting looks smooth, no lag can be seen"*, so it passes. **App note for Reece:** sideways, the web app keeps its sidebar and crops the portrait video to cover, cutting off the score and timer, when decision 011 expects a fitted column.
+'''
+s=s.replace(old, add+old,1)
+s=s.replace("| 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131; IVS still pending verification |","| 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131, #205 closes #30; IVS still pending verification |",1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+grep -n "^## 4. Features" artifact-5-gametime.md | head -1; grep -n "| Report and block (Reece's #49" artifact-5-gametime.md | head -1
+```
+- **description**: `Log #205 in the timeline`
+
+<details><summary>Result</summary>
+
+```
+231:## 4. Features
+239:| Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+anchor=[l for l in s.split('\n') if l.startswith("| Report and block (Reece's #49")][0]+'\n'
+rows='''| Biosphere stream view without the session panel (#131, in review) | The `?session` test panel is hidden in the stream view; OBS URL in the demo notes; OBS and phone shots plus the 5-second test | Dec 14, `af53219` ([#204](https://github.com/rresnik2/gametime/pull/204)) |
+| Ringward OBS-to-phone check (closes #30, in review) | Stream frame, phone screenshots, 5-second test and an app note in the design doc | Dec 14 ([#205](https://github.com/rresnik2/gametime/pull/205)) |
+'''
+s=s.replace(anchor,anchor+rows,1)
+old="**Mine, in person:** the 60 fps check on the OBS machine (#28), OBS and phone readability tests and the 5-second test (#30, #131), the 10 OBS screenshots (#68),"
+new="**Mine, in person:** the 60 fps check on the OBS machine (#28), the 10 OBS screenshots (#68; Settings shots can be taken now that OBS is set up), deciding #131's last fix with Reece (a bigger banner or a full-screen landscape view; #204 has the phone test), #30's done in #205,"
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: #205 closes #30, Ringward OBS phone check"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/#204 Biosphere stream panel in `gametime-wt-131`;/#204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`;/' HISTORY.md && git commit -qam "History: Dec 14 #205" && git log --oneline -1
+```
+- **description**: `Add feature rows, refresh status, commit log and history`
 
 ---
