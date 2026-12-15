@@ -1,0 +1,37 @@
+# MediaMTX config for the no-IVS demo (decision 033). OBS and the replay loops publish RTMP on this
+# Mac only; viewers read HLS through a Cloudflare quick tunnel to port 8888.
+logLevel: warn
+
+# The control API, local only: run.mjs polls it to see when OBS is publishing.
+api: yes
+apiAddress: 127.0.0.1:9997
+
+# Publishing is only possible from this Mac.
+rtmp: yes
+rtmpAddress: 127.0.0.1:1935
+
+# Viewers: HLS over the tunnel. MPEG-TS segments play on iOS (AVPlayer), Android and hls.js.
+hls: yes
+hlsAddress: 127.0.0.1:8888
+hlsAllowOrigins: ['*']
+hlsVariant: mpegts
+hlsSegmentCount: 7
+hlsSegmentDuration: 2s
+hlsAlwaysRemux: yes
+
+rtsp: no
+webrtc: no
+srt: no
+
+authInternalUsers:
+  - user: any
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: api
+      - action: playback
+
+paths:
+  all_others:
+moq: no

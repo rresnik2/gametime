@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ringward scenes</title>
+    <link rel="icon" href="data:," />
+    <!-- Dev only (not in the build): fixed game states for screenshots and the cover art. See README. -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #17110D; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      #film {
+        position: fixed; inset: 0; pointer-events: none;
+        background: rgba(232, 206, 160, 0.35); mix-blend-mode: multiply;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="film" aria-hidden="true"></div>
+    <script type="module" src="/src/shots.ts"></script>
+  </body>
+</html>

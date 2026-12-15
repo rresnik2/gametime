@@ -1,5 +1,6 @@
 /**
- * Draws a Game onto a canvas. Greybox: code-drawn placeholder art in the game's own palette, no assets.
+ * Draws a Game onto a canvas: the scene from art.ts, the feedback effects from fx.ts, the HUD,
+ * the title screen and the result cards.
  *
  * Theme (decision 009): fish in a barrel, seen from above, tropical. The arena is a wooden barrel
  * of lagoon water; the "core" is the goldfish (two in duo) in the middle, each holding a shield;
@@ -10,7 +11,6 @@ import {
   CORE_R,
   MAX_CRACKS,
   PERFECT_HALF_ARC,
-  RAID_SLOTS,
   SHARD_R,
   SHIELD_HALF_ARC,
   SHIELD_R,
@@ -19,87 +19,30 @@ import {
   isOverdrive,
   multiplier,
   nearestShieldIndex,
-  slotAngle,
   timeLeft,
   topRaiders,
   type Game,
 } from './game.ts';
-
-/** The app's tokens (src/theme/tokens.ts), kept for reference; the game draws with VINTAGE and THEME. */
-export const palette = {
-  background: '#0B0B12',
-  surface: '#16161F',
-  border: '#2A2A38',
-  primary: '#7C5CFF',
-  live: '#FF3B5C',
-  mint: '#2EF2C3',
-  text: '#FFFFFF',
-  textSecondary: '#A1A1B5',
-};
-
-/**
- * The look on screen: old-timey and nostalgic (project lead, Nov 17, 2026). Same keys as the app
- * palette, pushed towards a faded postcard: ink instead of black, cream instead of white, a
- * faded GameTime purple for P1's shield.
- */
-const VINTAGE = {
-  background: '#17110D',
-  surface: '#2A2018',
-  border: '#4A3A2C',
-  primary: '#8E6CC4',
-  live: '#D2483C',
-  mint: '#8CC7A8',
-  text: '#F4E7C8',
-  textSecondary: '#C9B591',
-  ink: '#1A1410',
-  stripe: '#211812',
-};
-
-/** Player 1's shield is GameTime purple; player 2's (duo) is white, so they never blur together. */
-const SHIELD_COLORS = [
-  { body: VINTAGE.primary, perfect: '#BBA2E6' },
-  { body: '#E9DCBE', perfect: '#FFF8E6' },
-];
-
-/**
- * The game's own theme colours (each game has its own palette; project lead, Nov 17, 2026):
- * an orange goldfish with bright red lips in a wooden barrel. The HUD and UI stay in the VINTAGE.
- */
-const THEME = {
-  water: '#3F7F78',
-  waterEdge: '#1F3E3E',
-  lilyPad: '#6E9452',
-  leaf: '#789F55',
-  leafVein: '#4C6B34',
-  rope: '#D8B37A',
-  ropeDark: '#A9834E',
-  blush: 'rgba(255,92,138,0.5)',
-  lashes: '#0B0B12',
-  bandAid: '#F2C79B',
-  bandAidPad: '#E7AE7E',
-  bruise: 'rgba(96,62,140,0.55)',
-  blackEye: '#3B2A4E',
-  sweat: '#9FE3FF',
-  /** P1 wears a pink hibiscus, P2 a white plumeria (matching the white P2 shield). */
-  flowers: [
-    { petal: '#E0708E', centre: '#E3B04B' },
-    { petal: '#F4E7C8', centre: '#E3B04B' },
-  ],
-  /** Cartoon cannonballs: dark iron with a light rim so they stand out on the water. */
-  cannonball: '#1A1410',
-  cannonballRim: '#C9C9D6',
-  smoke: 'rgba(244,231,200,0.35)',
-  fish: '#E98A3C',
-  fishShade: '#C96A28',
-  fishBump: '#F2B27A',
-  lips: '#D8323A',
-  wood: '#8A5A2E',
-  woodJoint: '#5A3818',
-  woodSlot: '#C89A64',
-};
-
-/** Slab-serif poster lettering for the old-timey look; falls back to Georgia. */
-const DISPLAY_FONT = 'Rockwell, "Roboto Slab", Georgia, "Times New Roman", serif';
+import {
+  RIM,
+  SHIELD_COLORS,
+  THEME,
+  VINTAGE,
+  drawBackdrop,
+  drawBarrel,
+  drawBurst,
+  drawCannonball,
+  drawFish,
+  drawLogo,
+  drawRope,
+  drawShield,
+  drawStar,
+  drawWarning,
+  font,
+  inkText,
+  type FishSpot,
+} from './art.ts';
+import { FX_SECONDS, countdownPulse, createFx, easeOutBack, popScale, progress, sinceRoundEnd, trackFx } from './fx.ts';
 
 export interface Layout {
   width: number;
@@ -117,10 +60,6 @@ export function computeLayout(width: number, height: number): Layout {
   // The rim and hoop add 7% outside r; together they stay within 92% of the column's width.
   const r = Math.min(column * 0.43, height * 0.315);
   return { width, height, cx: width / 2, cy: height / 2, r, column };
-}
-
-function font(px: number, weight = 700): string {
-  return `${weight} ${Math.round(px)}px ${DISPLAY_FONT}`;
 }
 
 function polar(l: Layout, angle: number, dist: number): [number, number] {
@@ -149,25 +88,23 @@ export interface RenderOptions {
   now: number;
 }
 
+/** One page draws one game, so the effects' state lives here rather than in main.ts. */
+const fx = createFx();
+
 export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: RenderOptions): void {
   const { cx, cy, r } = l;
   const overdrive = isOverdrive(game);
   const recentBonk = game.events.find((e) => e.kind === 'crack' && e.age < 0.25);
-  const labelPx = Math.max(11, l.column * 0.032);
+  const labelPx = Math.max(12, l.column * 0.034);
   placedLabels.length = 0;
+  trackFx(fx, game, o.now);
+  const ended = sinceRoundEnd(fx, game, o.now);
 
   ctx.save();
-  ctx.fillStyle = VINTAGE.background;
-  ctx.fillRect(0, 0, l.width, l.height);
-  // Faded carnival-tent stripes behind the barrel.
-  const stripeW = Math.max(18, l.column / 9);
-  ctx.fillStyle = VINTAGE.stripe;
-  for (let sx = (l.cx % (stripeW * 2)) - stripeW * 2; sx < l.width; sx += stripeW * 2) {
-    ctx.fillRect(sx, 0, stripeW, l.height);
-  }
+  drawBackdrop(ctx, l.width, l.height, cx, l.column);
 
   if (overdrive) {
-    const pulse = 0.08 + 0.06 * Math.sin(o.now * 8);
+    const pulse = 0.1 + 0.07 * Math.sin(o.now * 8);
     const g = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, Math.max(l.width, l.height) * 0.7);
     g.addColorStop(0, 'rgba(210,72,60,0)');
     g.addColorStop(1, `rgba(210,72,60,${pulse})`);
@@ -175,23 +112,21 @@ export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: 
     ctx.fillRect(0, 0, l.width, l.height);
   }
 
-  if (recentBonk) {
-    const shake = r * 0.03 * (1 - recentBonk.age / 0.25);
-    ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-  }
+  // Screen shake: a short jolt on each bonk, a bigger one when the last bubble goes.
+  const lostJolt = game.phase === 'lost' && ended >= 0 && ended < 0.4 ? 1 - ended / 0.4 : 0;
+  const shake = recentBonk ? r * 0.03 * (1 - recentBonk.age / 0.25) : r * 0.05 * lostJolt;
+  if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
 
-  drawBarrel(ctx, l, overdrive, o.now);
+  drawBarrel(ctx, cx, cy, r);
+  drawWaterLife(ctx, l, o.now);
+  if (overdrive) drawRope(ctx, cx, cy, r, VINTAGE.live, '#8E2F27');
 
-  // Incoming cannonballs: a red ring on the rim first (the warning), then the ball.
+  // Incoming cannonballs: a red target on the rim first (the warning), then the ball.
   for (const s of game.shards) {
     if (s.state === 'warning') {
       const t = Math.max(0, 1 - s.warning / WARNING_SECONDS);
       const [x, y] = polar(l, s.angle, 0.97);
-      ctx.beginPath();
-      ctx.arc(x, y, r * (0.03 + 0.06 * t), 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(210,72,60,${0.35 + 0.6 * t})`;
-      ctx.lineWidth = Math.max(2, r * 0.018);
-      ctx.stroke();
+      drawWarning(ctx, x, y, r, t);
       if (s.by) drawName(ctx, l, s.angle, 0.82, s.by, labelPx);
       continue;
     }
@@ -200,29 +135,9 @@ export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: 
     if (bounced && s.dist > 0.95) continue;
     const [x, y] = polar(l, s.angle, s.dist);
     const k = SHARD_R * r;
-    const fade = bounced ? Math.max(0, Math.min(1, (0.95 - s.dist) / 0.25)) : 1;
-    // Smoke puffs trailing behind the cannonball.
-    for (let p = 1; p <= 3; p++) {
-      const [px, py] = polar(l, s.angle, bounced ? s.dist - 0.06 * p : s.dist + 0.06 * p);
-      ctx.beginPath();
-      ctx.arc(px, py, k * (0.45 + 0.18 * p), 0, Math.PI * 2);
-      ctx.fillStyle = THEME.smoke;
-      ctx.globalAlpha = fade * (1 - p * 0.25);
-      ctx.fill();
-    }
-    ctx.globalAlpha = fade;
-    // The cannonball: dark iron, a light rim for contrast, a red warning ring while incoming.
-    ctx.beginPath();
-    ctx.arc(x, y, k, 0, Math.PI * 2);
-    ctx.fillStyle = bounced ? VINTAGE.textSecondary : THEME.cannonball;
-    ctx.fill();
-    ctx.strokeStyle = bounced ? THEME.cannonballRim : VINTAGE.live;
-    ctx.lineWidth = Math.max(1.5, k * 0.22);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(x - k * 0.35, y - k * 0.35, k * 0.32, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.fill();
+    ctx.globalAlpha = bounced ? Math.max(0, Math.min(1, (0.95 - s.dist) / 0.25)) : 1;
+    const trail: [number, number][] = [1, 2, 3].map((p) => polar(l, s.angle, bounced ? s.dist - 0.06 * p : s.dist + 0.06 * p));
+    drawCannonball(ctx, x, y, k, bounced, trail);
     ctx.globalAlpha = 1;
     if (s.by && !bounced) drawName(ctx, l, s.angle, s.dist, s.by, labelPx, k * 2.6);
   }
@@ -230,37 +145,25 @@ export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: 
   // Shields, each on a stick held by its fish.
   const fish = fishPositions(l, game);
   game.shields.forEach((a, i) => {
-    const color = SHIELD_COLORS[i] ?? SHIELD_COLORS[0];
     const f = fish[i] ?? fish[0];
-    const [hx, hy] = polar(l, a, SHIELD_R - 0.03);
-    ctx.beginPath();
-    // The stick starts at the fish's front fin (below the lips) and ends at the shield.
     const fin = f.size * 0.45;
-    ctx.moveTo(f.x + Math.cos(a) * f.size * 0.55 - Math.sin(a) * fin, f.y + Math.sin(a) * f.size * 0.55 + Math.cos(a) * fin);
-    ctx.lineTo(hx, hy);
-    ctx.strokeStyle = color.body;
-    ctx.lineWidth = Math.max(2, r * 0.016);
-    ctx.lineCap = 'round';
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, SHIELD_R * r, a - SHIELD_HALF_ARC, a + SHIELD_HALF_ARC);
-    ctx.strokeStyle = color.body;
-    ctx.lineWidth = r * 0.07;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, SHIELD_R * r, a - PERFECT_HALF_ARC, a + PERFECT_HALF_ARC);
-    ctx.strokeStyle = color.perfect;
-    ctx.lineCap = 'butt';
-    ctx.stroke();
+    // The stick starts at the fish's front fin (below the lips) and ends at the shield.
+    const stick = {
+      x: f.x + Math.cos(a) * f.size * 0.55 - Math.sin(a) * fin,
+      y: f.y + Math.sin(a) * f.size * 0.55 + Math.cos(a) * fin,
+    };
+    drawShield(ctx, cx, cy, SHIELD_R * r, a, SHIELD_HALF_ARC, PERFECT_HALF_ARC, r * 0.07, stick, SHIELD_COLORS[i] ?? SHIELD_COLORS[0]);
     if (isDuo(game)) {
-      const [px, py] = polar(l, a, SHIELD_R + 0.13);
-      ctx.fillStyle = color.body;
-      ctx.font = font(r * 0.075);
+      const [px, py] = polar(l, a, SHIELD_R + 0.14);
+      ctx.font = font(r * 0.08);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`P${i + 1}`, px, py);
+      inkText(ctx, `P${i + 1}`, px, py, r * 0.08, (SHIELD_COLORS[i] ?? SHIELD_COLORS[0]).body);
     }
   });
+
+  // Sparks off the shield and splashes round the fish, under the fish and the text.
+  drawBursts(ctx, l, o.now);
 
   // The fish themselves, drawn last in the water so they sit on top of their sticks.
   // Only the fish that took the hit flashes; each fish shows its own injuries.
@@ -270,32 +173,127 @@ export function render(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: 
     drawFish(ctx, f, i, game.hurt[i] ?? game.cracks, game.phase === 'lost', i === flashed ? flash : 0, o.now),
   );
 
-  // Popups: points for blocks, BONK! when a ball gets through.
+  drawPopups(ctx, l, game);
+  ctx.restore();
+
+  drawHud(ctx, l, game, o, ended);
+  drawOldFilm(ctx, l, o.now);
+  if (o.soundNote) drawSoundNote(ctx, l, o.soundNote);
+  if (o.showGuides) drawGuides(ctx, l);
+}
+
+/** Ripples spreading from the fish and a few bubbles rising: the only live parts of the water. */
+function drawWaterLife(ctx: CanvasRenderingContext2D, l: Layout, now: number): void {
+  const { cx, cy, r } = l;
+  ctx.lineWidth = Math.max(1, r * 0.008);
+  for (let i = 0; i < 2; i++) {
+    const phase = (now * 0.25 + i * 0.5) % 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * (0.25 + 0.55 * phase), 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(244,231,200,${0.14 * (1 - phase)})`;
+    ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(244,231,200,0.35)';
+  for (let i = 0; i < 4; i++) {
+    const life = (now * 0.3 + i * 0.27) % 1;
+    const [x, y] = polar(l, i * 1.7 + 0.4, 0.58 + 0.08 * Math.sin(i * 3));
+    ctx.globalAlpha = 1 - life;
+    ctx.beginPath();
+    ctx.arc(x + Math.sin(now * 2 + i) * r * 0.01, y - life * r * 0.06, r * (0.008 + 0.01 * life), 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** Hits: sparks off the shield for blocks (more, and a ring, for a perfect), a splash for a bonk. */
+function drawBursts(ctx: CanvasRenderingContext2D, l: Layout, now: number): void {
+  const { r } = l;
+  ctx.lineCap = 'round';
+  for (const b of fx.bursts) {
+    if (b.kind === 'crack') {
+      const t = progress(now, b.at, FX_SECONDS.bonk);
+      if (t < 0) continue;
+      const [x, y] = polar(l, b.angle, CORE_R + 0.02);
+      ctx.globalAlpha = 1 - t;
+      ctx.strokeStyle = VINTAGE.text;
+      ctx.lineWidth = Math.max(2, r * 0.012);
+      for (const k of [1, 0.6]) {
+        ctx.beginPath();
+        ctx.arc(x, y, r * (0.05 + 0.22 * t * k), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      // Droplets thrown outwards.
+      ctx.fillStyle = THEME.sweat;
+      for (let i = 0; i < 7; i++) {
+        const a = b.angle + Math.PI + (i - 3) * 0.35;
+        const d = r * (0.06 + 0.2 * t);
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d - r * 0.08 * t * (1 - t) * 4, r * 0.014 * (1 - t * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      continue;
+    }
+    const t = progress(now, b.at, FX_SECONDS.spark);
+    if (t < 0) continue;
+    const perfect = b.kind === 'perfect';
+    const [x, y] = polar(l, b.angle, SHIELD_R + SHARD_R);
+    ctx.globalAlpha = 1 - t;
+    ctx.strokeStyle = perfect ? VINTAGE.bulb : VINTAGE.text;
+    ctx.lineWidth = Math.max(2, r * (perfect ? 0.014 : 0.01));
+    const sparks = perfect ? 9 : 6;
+    for (let i = 0; i < sparks; i++) {
+      // Sparks fly back out towards the rim, in a fan.
+      const a = b.angle + (i - (sparks - 1) / 2) * (perfect ? 0.32 : 0.36);
+      const d0 = r * (0.03 + 0.12 * t);
+      const d1 = d0 + r * 0.05 * (1 - t);
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a) * d0, y + Math.sin(a) * d0);
+      ctx.lineTo(x + Math.cos(a) * d1, y + Math.sin(a) * d1);
+      ctx.stroke();
+    }
+    if (perfect) {
+      ctx.beginPath();
+      ctx.arc(x, y, r * (0.03 + 0.12 * t), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** Score pops for blocks ("+25", and PERFECT! for a perfect) and BONK! on a comic burst. */
+function drawPopups(ctx: CanvasRenderingContext2D, l: Layout, game: Game): void {
+  const { r } = l;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const e of game.events) {
     const t = e.age / 1.2;
-    ctx.globalAlpha = 1 - t;
+    const scale = popScale(t);
+    ctx.globalAlpha = t < 0.7 ? 1 : 1 - (t - 0.7) / 0.3;
     if (e.kind === 'crack') {
-      const [x, y] = polar(l, e.angle, CORE_R + 0.12 + t * 0.1);
-      ctx.fillStyle = VINTAGE.live;
-      ctx.font = font(r * 0.12);
-      ctx.fillText('BONK!', x, y);
+      const [x, y] = polar(l, e.angle, CORE_R + 0.2 + t * 0.06);
+      const px = r * 0.13 * scale;
+      drawBurst(ctx, x, y, px * 1.2, VINTAGE.live, e.age * 0.6);
+      ctx.font = font(px, 800);
+      inkText(ctx, 'BONK!', x, y + px * 0.04, px, VINTAGE.text);
     } else {
-      const [x, y] = polar(l, e.angle, SHIELD_R + 0.12 + t * 0.15);
-      ctx.fillStyle = e.kind === 'perfect' ? VINTAGE.mint : VINTAGE.text;
-      ctx.font = font(r * (e.kind === 'perfect' ? 0.12 : 0.09));
-      ctx.fillText(`+${e.points}`, x, y);
+      // Pops rise from the shield towards the rim, to the side of the ball's path.
+      const [x0, y0] = polar(l, e.angle, SHIELD_R + 0.2 + t * 0.14);
+      // Opposite side to the thrower's name pill (drawName), so a pop never hides a name.
+      const side = -r * 0.1;
+      const x = x0 - Math.sin(e.angle) * side;
+      const y = y0 + Math.cos(e.angle) * side;
+      const perfect = e.kind === 'perfect';
+      const px = r * (perfect ? 0.13 : 0.1) * scale;
+      ctx.font = font(px, 800);
+      inkText(ctx, `+${e.points}`, x, y, px, perfect ? VINTAGE.mint : VINTAGE.text);
+      if (perfect) {
+        const small = r * 0.055 * scale;
+        ctx.font = font(small, 800);
+        inkText(ctx, 'PERFECT!', x, y - px * 0.85, small, VINTAGE.bulb);
+      }
     }
-    ctx.globalAlpha = 1;
   }
-
-  ctx.restore();
-
-  drawHud(ctx, l, game, o);
-  drawOldFilm(ctx, l, o.now);
-  if (o.soundNote) drawSoundNote(ctx, l, o.soundNote);
-  if (o.showGuides) drawGuides(ctx, l);
+  ctx.globalAlpha = 1;
 }
 
 /** The volume or "sound off" note after M, - or =: a dark pill at the bottom of the column. */
@@ -333,11 +331,14 @@ function drawOldFilm(ctx: CanvasRenderingContext2D, l: Layout, now: number): voi
   ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, l.width, l.height);
 
-  // Grain: a few hundred specks, different every frame.
-  const specks = Math.round((l.width * l.height) / 2500);
-  for (let i = 0; i < specks; i++) {
-    ctx.fillStyle = Math.random() < 0.5 ? 'rgba(244,231,200,0.07)' : 'rgba(23,17,13,0.12)';
-    ctx.fillRect(Math.random() * l.width, Math.random() * l.height, 1.5, 1.5);
+  // Grain: a few hundred specks, different every frame, in two batched fills (light and dark)
+  // instead of one fill per speck.
+  const specks = Math.round((l.width * l.height) / 5000);
+  for (const color of ['rgba(244,231,200,0.07)', 'rgba(23,17,13,0.12)']) {
+    ctx.beginPath();
+    for (let i = 0; i < specks; i++) ctx.rect(Math.random() * l.width, Math.random() * l.height, 1.5, 1.5);
+    ctx.fillStyle = color;
+    ctx.fill();
   }
   // A scratch now and then.
   if (Math.sin(now * 13.7) > 0.6) {
@@ -351,130 +352,6 @@ function drawOldFilm(ctx: CanvasRenderingContext2D, l: Layout, now: number): voi
   ctx.restore();
 }
 
-/** Top-down barrel: water inside, a thick rim of staves, a hoop around it. */
-function drawBarrel(ctx: CanvasRenderingContext2D, l: Layout, overdrive: boolean, now: number): void {
-  const { cx, cy, r } = l;
-  const rimWidth = r * 0.07;
-
-  // Lagoon-coloured water, lighter in the middle, with two slow ripples and a few lily pads.
-  const water = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r);
-  water.addColorStop(0, THEME.water);
-  water.addColorStop(1, THEME.waterEdge);
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = water;
-  ctx.fill();
-  for (let i = 0; i < 2; i++) {
-    const phase = (now * 0.25 + i * 0.5) % 1;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * (0.25 + 0.65 * phase), 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(244,231,200,${0.12 * (1 - phase)})`;
-    ctx.lineWidth = Math.max(1, r * 0.008);
-    ctx.stroke();
-  }
-  for (const [a, d, k] of [[0.5, 0.78, 0.07], [2.6, 0.72, 0.055], [4.1, 0.8, 0.06]]) {
-    const [px, py] = polar(l, a + now * 0.02, d);
-    ctx.beginPath();
-    ctx.moveTo(px, py);
-    ctx.arc(px, py, r * k, a + 0.12, a + Math.PI * 2 - 0.12);
-    ctx.closePath();
-    ctx.fillStyle = THEME.lilyPad;
-    ctx.globalAlpha = 0.85;
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    // Veins radiating from the notch, so it reads as a leaf.
-    ctx.strokeStyle = THEME.leafVein;
-    ctx.lineWidth = Math.max(1, r * 0.005);
-    for (const v of [1.6, 3.14, 4.7]) {
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(px + Math.cos(a + v) * r * k * 0.85, py + Math.sin(a + v) * r * k * 0.85);
-      ctx.stroke();
-    }
-  }
-
-  // Rim: a thick band, split into staves. The 12 throw slots sit on stave joints and match the
-  // slot ring in the app's Raid sheet.
-  ctx.beginPath();
-  ctx.arc(cx, cy, r + rimWidth / 2, 0, Math.PI * 2);
-  ctx.strokeStyle = THEME.wood;
-  ctx.lineWidth = rimWidth;
-  ctx.stroke();
-  for (let i = 0; i < RAID_SLOTS * 2; i++) {
-    const a = slotAngle(0) + (i * Math.PI) / RAID_SLOTS;
-    const slot = i % 2 === 0;
-    const [x1, y1] = polar(l, a, 1);
-    const [x2, y2] = polar(l, a, 1 + rimWidth / r);
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.strokeStyle = slot ? THEME.woodSlot : THEME.woodJoint;
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = Math.max(1, r * (slot ? 0.012 : 0.008));
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
-  // Rope hoop: two twisted strands.
-  const ropeWidth = Math.max(2, r * 0.018);
-  ctx.beginPath();
-  ctx.arc(cx, cy, r + rimWidth, 0, Math.PI * 2);
-  ctx.strokeStyle = overdrive ? VINTAGE.live : THEME.rope;
-  ctx.lineWidth = ropeWidth;
-  ctx.stroke();
-  if (!overdrive) {
-    ctx.setLineDash([ropeWidth * 0.8, ropeWidth * 1.2]);
-    ctx.strokeStyle = THEME.ropeDark;
-    ctx.lineWidth = ropeWidth * 0.6;
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // Tropical leaves hanging over the rim.
-  for (const a of [-2.35, -0.75, 1.95]) drawLeaf(ctx, l, a, r * 0.16);
-
-  // The track the shields move along.
-  ctx.beginPath();
-  ctx.arc(cx, cy, SHIELD_R * r, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(201,181,145,0.15)';
-  ctx.lineWidth = Math.max(1, r * 0.006);
-  ctx.stroke();
-}
-
-/** A broad tropical leaf hooked over the rim at angle a, pointing into the barrel. */
-function drawLeaf(ctx: CanvasRenderingContext2D, l: Layout, a: number, size: number): void {
-  const [x, y] = polar(l, a, 1.04);
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(a + Math.PI);
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.quadraticCurveTo(size * 0.55, -size * 0.55, size * 1.25, 0);
-  ctx.quadraticCurveTo(size * 0.55, size * 0.55, 0, 0);
-  ctx.fillStyle = THEME.leaf;
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(size * 1.15, 0);
-  for (let i = 1; i <= 3; i++) {
-    const vx = size * 0.28 * i;
-    ctx.moveTo(vx, 0);
-    ctx.lineTo(vx + size * 0.18, -size * 0.22);
-    ctx.moveTo(vx, 0);
-    ctx.lineTo(vx + size * 0.18, size * 0.22);
-  }
-  ctx.strokeStyle = THEME.leafVein;
-  ctx.lineWidth = Math.max(1, size * 0.05);
-  ctx.stroke();
-  ctx.restore();
-}
-
-interface FishSpot {
-  x: number;
-  y: number;
-  size: number;
-  facing: number;
-}
-
 /** One big fish in the middle (solo), or two smaller ones nudged towards their shields (duo). */
 function fishPositions(l: Layout, game: Game): FishSpot[] {
   if (!isDuo(game)) {
@@ -485,277 +362,6 @@ function fishPositions(l: Layout, game: Game): FishSpot[] {
     const [x, y] = polar(l, a, CORE_R * 0.8);
     return { x, y, size: CORE_R * l.r * 0.62, facing: a };
   });
-}
-
-/**
- * A round cartoon goldfish facing its shield: orange, bright red lips, lashes, blush and a
- * tropical flower (P1 hibiscus, P2 plumeria). Bonks add bumps; when the round is lost it's dizzy.
- */
-function drawFish(
-  ctx: CanvasRenderingContext2D,
-  f: FishSpot,
-  player: number,
-  bonks: number,
-  dizzy: boolean,
-  /** 1 right after a bonk, fading to 0: the fish flashes and squashes. */
-  flash: number,
-  now: number,
-): void {
-  const { x, y, size } = f;
-  const hurt = Math.min(bonks, MAX_CRACKS);
-  const flower = THEME.flowers[player] ?? THEME.flowers[0];
-  const wiggle = Math.sin(now * 6 + player) * 0.12;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(f.facing);
-  // Facing left, mirror so the fin and flower stay on top instead of turning upside down.
-  if (Math.cos(f.facing) < 0) ctx.scale(1, -1);
-  // Squash on impact.
-  if (flash > 0) ctx.scale(1 + 0.12 * flash, 1 - 0.18 * flash);
-
-  // Tail (behind the body), flicking gently, with fin lines.
-  ctx.save();
-  ctx.translate(-size * 0.7, 0);
-  ctx.rotate(wiggle);
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.quadraticCurveTo(-size * 0.5, -size * 0.85, -size * 0.75, -size * 0.6);
-  ctx.quadraticCurveTo(-size * 0.45, 0, -size * 0.75, size * 0.6);
-  ctx.quadraticCurveTo(-size * 0.5, size * 0.85, 0, 0);
-  ctx.fillStyle = THEME.fishShade;
-  ctx.fill();
-  ctx.strokeStyle = VINTAGE.ink;
-  ctx.lineWidth = Math.max(1.5, size * 0.06);
-  ctx.stroke();
-  ctx.strokeStyle = THEME.fish;
-  ctx.lineWidth = Math.max(1, size * 0.04);
-  for (const t of [-0.35, 0, 0.35]) {
-    ctx.beginPath();
-    ctx.moveTo(-size * 0.08, 0);
-    ctx.lineTo(-size * 0.55, size * t);
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Dorsal fin on top.
-  ctx.beginPath();
-  ctx.moveTo(-size * 0.45, -size * 0.55);
-  ctx.quadraticCurveTo(-size * 0.1, -size * 1.05, size * 0.25, -size * 0.62);
-  ctx.closePath();
-  ctx.fillStyle = THEME.fishShade;
-  ctx.fill();
-
-  // Body, with an ink outline like an old cartoon.
-  ctx.beginPath();
-  ctx.ellipse(0, 0, size, size * 0.72, 0, 0, Math.PI * 2);
-  ctx.fillStyle = THEME.fish;
-  ctx.fill();
-  ctx.strokeStyle = VINTAGE.ink;
-  ctx.lineWidth = Math.max(1.5, size * 0.06);
-  ctx.stroke();
-
-  // A few scale arcs.
-  ctx.strokeStyle = THEME.fishShade;
-  ctx.lineWidth = Math.max(1, size * 0.035);
-  for (const [sx, sy] of [[-0.35, -0.1], [-0.15, 0.15], [-0.5, 0.2], [-0.25, -0.35]]) {
-    ctx.beginPath();
-    ctx.arc(size * sx, size * sy, size * 0.12, -Math.PI / 2, Math.PI / 2);
-    ctx.stroke();
-  }
-
-  // Side fin.
-  ctx.beginPath();
-  ctx.ellipse(-size * 0.05, size * 0.38, size * 0.3, size * 0.14, 0.5 + wiggle, 0, Math.PI * 2);
-  ctx.fillStyle = THEME.fishShade;
-  ctx.fill();
-
-  // Injuries that build up with each bonk: slapstick bruises and band-aids, never blood.
-  if (hurt >= 1) {
-    drawBruise(ctx, -size * 0.35, size * 0.18, size * 0.24);
-    drawBandAid(ctx, -size * 0.3, -size * 0.1, size * 0.5, 0.6);
-    drawBandAid(ctx, -size * 0.3, -size * 0.1, size * 0.5, -0.6);
-  }
-  if (hurt >= 2) {
-    drawBruise(ctx, size * 0.15, size * 0.42, size * 0.18);
-    drawBandAid(ctx, size * 0.1, -size * 0.58, size * 0.42, 0.15);
-  }
-  if (hurt >= 3) {
-    drawBruise(ctx, -size * 0.7, -size * 0.2, size * 0.2);
-    drawBandAid(ctx, size * 0.78, size * 0.32, size * 0.32, -0.9);
-  }
-
-  // Cheek blush.
-  ctx.beginPath();
-  ctx.ellipse(size * 0.55, size * 0.12, size * 0.13, size * 0.08, 0, 0, Math.PI * 2);
-  ctx.fillStyle = THEME.blush;
-  ctx.fill();
-
-  // Bright red lips, puckered at the front.
-  ctx.fillStyle = THEME.lips;
-  ctx.beginPath();
-  ctx.ellipse(size * 0.98, -size * 0.1, size * 0.17, size * 0.11, 0.35, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(size * 0.98, size * 0.1, size * 0.17, size * 0.11, -0.35, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Eye with lashes, or a dizzy spiral. From the second bonk it's a black eye.
-  const ex = size * 0.45;
-  const ey = -size * 0.22;
-  if (hurt >= 2) {
-    ctx.beginPath();
-    ctx.ellipse(ex, ey + size * 0.02, size * 0.27, size * 0.24, 0, 0, Math.PI * 2);
-    ctx.fillStyle = THEME.blackEye;
-    ctx.fill();
-  }
-  if (dizzy) {
-    ctx.beginPath();
-    for (let t = 0; t < 4 * Math.PI; t += 0.3) {
-      const rr = (size * 0.16 * t) / (4 * Math.PI);
-      const px = ex + Math.cos(t + now * 6) * rr;
-      const py = ey + Math.sin(t + now * 6) * rr;
-      if (t === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = VINTAGE.background;
-    ctx.lineWidth = Math.max(1.5, size * 0.06);
-    ctx.stroke();
-  } else {
-    ctx.beginPath();
-    ctx.arc(ex, ey, size * 0.17, 0, Math.PI * 2);
-    ctx.fillStyle = VINTAGE.text;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(ex + size * 0.04, ey, size * 0.11, 0, Math.PI * 2);
-    ctx.fillStyle = VINTAGE.background;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(ex + size * 0.07, ey - size * 0.04, size * 0.04, 0, Math.PI * 2);
-    ctx.fillStyle = VINTAGE.text;
-    ctx.fill();
-    if (hurt >= 2) {
-      // A droopy lid over the top half of the eye.
-      ctx.beginPath();
-      ctx.arc(ex, ey, size * 0.18, Math.PI, 0);
-      ctx.closePath();
-      ctx.fillStyle = THEME.fishShade;
-      ctx.fill();
-    }
-    ctx.strokeStyle = THEME.lashes;
-    ctx.lineWidth = Math.max(1, size * 0.04);
-    const lashRise = hurt >= 2 ? 0.02 : 0;
-    for (const t of [-0.6, -0.15, 0.3]) {
-      ctx.beginPath();
-      ctx.moveTo(ex + Math.sin(t) * size * 0.17, ey - Math.cos(t) * size * (0.17 + lashRise));
-      ctx.lineTo(ex + Math.sin(t) * size * 0.28, ey - Math.cos(t) * size * (0.28 + lashRise));
-      ctx.stroke();
-    }
-  }
-
-  // A sweat drop once it's been hit.
-  if (hurt >= 1) {
-    const dx = size * 0.85;
-    const dy = -size * 0.7;
-    ctx.beginPath();
-    ctx.moveTo(dx, dy - size * 0.16);
-    ctx.quadraticCurveTo(dx + size * 0.11, dy, dx, dy + size * 0.06);
-    ctx.quadraticCurveTo(dx - size * 0.11, dy, dx, dy - size * 0.16);
-    ctx.fillStyle = THEME.sweat;
-    ctx.fill();
-  }
-
-  // White flash right after a bonk.
-  if (flash > 0) {
-    ctx.beginPath();
-    ctx.ellipse(0, 0, size, size * 0.72, 0, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,248,230,${0.6 * flash})`;
-    ctx.fill();
-  }
-
-  // Bumps on the head, one per bonk.
-  for (let i = 0; i < Math.min(bonks, MAX_CRACKS); i++) {
-    ctx.beginPath();
-    ctx.arc(size * (0.05 - i * 0.28), -size * 0.66, size * 0.13, Math.PI, 0);
-    ctx.fillStyle = THEME.fishBump;
-    ctx.fill();
-  }
-
-  // The flower, tucked behind the eye; it loses petals as the fish gets bonked.
-  drawFlower(ctx, size * 0.05, -size * 0.6, size * 0.3, flower.petal, flower.centre, 5 - hurt);
-  ctx.restore();
-
-  // Stars circling the head: one at two bonks, three when dizzy.
-  const stars = dizzy ? 3 : hurt >= 2 ? 1 : 0;
-  if (stars > 0) {
-    for (let i = 0; i < stars; i++) {
-      const a = now * 3 + (i * Math.PI * 2) / 3;
-      drawStar(ctx, x + Math.cos(a) * size * 1.2, y - size * 0.9 + Math.sin(a) * size * 0.35, size * 0.16);
-    }
-  }
-}
-
-/** A soft purple bruise. */
-function drawBruise(ctx: CanvasRenderingContext2D, x: number, y: number, s: number): void {
-  ctx.fillStyle = THEME.bruise;
-  for (const [dx, dy, k] of [[0, 0, 1], [s * 0.35, -s * 0.2, 0.7], [-s * 0.3, s * 0.15, 0.6]]) {
-    ctx.beginPath();
-    ctx.ellipse(x + dx, y + dy, s * k, s * k * 0.75, 0.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-/** A band-aid strip of length len, rotated by rot, centred on (x, y). */
-function drawBandAid(ctx: CanvasRenderingContext2D, x: number, y: number, len: number, rot: number): void {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.beginPath();
-  ctx.roundRect(-len / 2, -len * 0.16, len, len * 0.32, len * 0.16);
-  ctx.fillStyle = THEME.bandAid;
-  ctx.fill();
-  ctx.strokeStyle = VINTAGE.ink;
-  ctx.lineWidth = Math.max(1, len * 0.04);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.rect(-len * 0.14, -len * 0.12, len * 0.28, len * 0.24);
-  ctx.fillStyle = THEME.bandAidPad;
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawFlower(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  s: number,
-  petal: string,
-  centre: string,
-  petals = 5,
-): void {
-  ctx.fillStyle = petal;
-  for (let i = 0; i < Math.max(2, petals); i++) {
-    const a = (i * Math.PI * 2) / 5;
-    ctx.beginPath();
-    ctx.ellipse(x + Math.cos(a) * s * 0.5, y + Math.sin(a) * s * 0.5, s * 0.42, s * 0.28, a, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.beginPath();
-  ctx.arc(x, y, s * 0.22, 0, Math.PI * 2);
-  ctx.fillStyle = centre;
-  ctx.fill();
-}
-
-function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, s: number): void {
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const rr = i % 2 === 0 ? s : s * 0.45;
-    if (i === 0) ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-    else ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-  }
-  ctx.closePath();
-  ctx.fillStyle = VINTAGE.text;
-  ctx.fill();
 }
 
 /** Name pills drawn this frame, so later ones can step aside instead of overlapping. */
@@ -778,71 +384,111 @@ function drawName(
   let y = sy + Math.cos(angle) * side;
   const text = shortName(name);
   ctx.font = font(px, 600);
-  const w = ctx.measureText(text).width + 10;
-  const h = px + 6;
+  const w = ctx.measureText(text).width + px * 0.9;
+  const h = px * 1.45;
   // Step towards the centre of the barrel until this pill clears the ones already drawn.
   const step = (y > l.cy ? -1 : 1) * (h + 2);
   const hits = (yy: number) =>
     placedLabels.some((p) => Math.abs(p.x - x) < (p.w + w) / 2 && Math.abs(p.y - yy) < (p.h + h) / 2);
   for (let i = 0; i < 4 && hits(y); i++) y += step;
   placedLabels.push({ x, y, w, h });
-  ctx.fillStyle = 'rgba(23,17,13,0.85)';
+  ctx.fillStyle = 'rgba(23,17,13,0.88)';
   ctx.beginPath();
   ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
   ctx.fill();
+  ctx.strokeStyle = 'rgba(244,231,200,0.35)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
   ctx.fillStyle = VINTAGE.text;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, x, y + 1);
 }
 
-function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: RenderOptions): void {
+/** Petal confetti for a win: where petal i is at time t (deterministic, so no state). */
+function petal(i: number, t: number, l: Layout): { x: number; y: number; a: number } {
+  const seed = Math.sin(i * 91.7) * 43758.5453;
+  const rand = seed - Math.floor(seed);
+  const left = l.cx - l.column / 2;
+  const x = left + rand * l.column + Math.sin(t * 3 + i) * l.column * 0.03;
+  const y = -l.height * 0.05 + (t * (0.45 + rand * 0.35) + rand * 0.15) * l.height;
+  return { x, y, a: t * (2 + rand * 3) + i };
+}
+
+function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: RenderOptions, ended: number): void {
   const { cx, cy, r, column } = l;
-  const top = cy - r - r * 0.07;
-  const bottom = cy + r + r * 0.07;
+  const top = cy - r - r * RIM;
+  const bottom = cy + r + r * RIM;
   const unit = column / 100;
   const raiders = topRaiders(game, 1);
   const raiderCount = Object.keys(game.raiders).length;
   const rowY = top - Math.max(12, unit * 4);
+  const playing = game.phase === 'playing';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
 
-  // Top row: time left, score, multiplier.
-  ctx.fillStyle = VINTAGE.text;
-  ctx.font = font(Math.min(unit * 14, (top - 8) * 0.6));
-  ctx.fillText(String(game.score), cx, rowY);
-  if (game.phase === 'playing') {
-    ctx.fillStyle = VINTAGE.textSecondary;
-    ctx.font = font(unit * 6);
-    ctx.fillText(formatTime(timeLeft(game)), cx - column * 0.36, rowY);
-  }
-  const mult = multiplier(game.combo);
-  if (game.phase === 'playing' && mult > 1) {
-    ctx.fillStyle = VINTAGE.mint;
-    ctx.font = font(unit * 6);
-    ctx.fillText(`x${mult}`, cx + column * 0.36, rowY);
+  if (game.phase === 'ready') {
+    drawTitle(ctx, l, game, o);
+    return;
   }
 
-  // Bubbles below the barrel: one pops per bonk.
-  const bubble = unit * 3.2;
-  const gap = bubble * 3.2;
-  const bubbleY = bottom + Math.max(20, unit * 8);
+  // Top row: time left, score, multiplier. Inked, so they read over the tent stripes.
+  const scorePx = Math.min(unit * 14, (top - 8) * 0.6);
+  ctx.font = font(scorePx, 800);
+  inkText(ctx, String(game.score), cx, rowY, scorePx, VINTAGE.text);
+  if (playing) {
+    const pulse = countdownPulse(game);
+    const late = timeLeft(game) <= 10 || isOverdrive(game);
+    const px = unit * 6.5 * (1 + 0.25 * pulse);
+    ctx.font = font(px, 800);
+    inkText(ctx, formatTime(timeLeft(game)), cx - column * 0.36, rowY, px, late ? VINTAGE.live : VINTAGE.textSecondary);
+  }
+  const mult = multiplier(game.combo);
+  if (playing && mult > 1) {
+    const t = progress(o.now, fx.multAt, FX_SECONDS.multiplier);
+    const px = unit * 6.5 * (t >= 0 ? popScale(t) : 1);
+    ctx.font = font(px, 800);
+    inkText(ctx, `x${mult}`, cx + column * 0.36, rowY, px, VINTAGE.mint);
+  }
+
+  // Bubbles below the barrel: one pops per bonk, with a burst when it goes.
+  const bubble = unit * 3.6;
+  const gap = bubble * 3;
+  const bubbleY = bottom + Math.max(18, unit * 5.2);
   for (let i = 0; i < MAX_CRACKS; i++) {
     const x = cx + (i - (MAX_CRACKS - 1) / 2) * gap;
     const popped = i >= MAX_CRACKS - game.cracks;
+    const burst = i === fx.bubble ? progress(o.now, fx.bubbleAt, FX_SECONDS.bubble) : -1;
     ctx.beginPath();
     ctx.arc(x, bubbleY, bubble, 0, Math.PI * 2);
     if (popped) {
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = VINTAGE.border;
+      ctx.strokeStyle = 'rgba(201,181,145,0.45)';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.setLineDash([]);
+      if (burst >= 0) {
+        ctx.globalAlpha = 1 - burst;
+        ctx.strokeStyle = VINTAGE.mint;
+        ctx.lineWidth = Math.max(2, unit * 0.6);
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4;
+          const d0 = bubble * (0.9 + burst);
+          ctx.beginPath();
+          ctx.moveTo(x + Math.cos(a) * d0, bubbleY + Math.sin(a) * d0);
+          ctx.lineTo(x + Math.cos(a) * (d0 + bubble * 0.5), bubbleY + Math.sin(a) * (d0 + bubble * 0.5));
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
     } else {
-      ctx.fillStyle = 'rgba(140,199,168,0.25)';
+      ctx.fillStyle = 'rgba(140,199,168,0.3)';
       ctx.fill();
+      ctx.strokeStyle = VINTAGE.ink;
+      ctx.lineWidth = Math.max(3, unit * 0.9);
+      ctx.stroke();
       ctx.strokeStyle = VINTAGE.mint;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = Math.max(2, unit * 0.5);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(x - bubble * 0.35, bubbleY - bubble * 0.35, bubble * 0.25, 0, Math.PI * 2);
@@ -851,81 +497,194 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
     }
   }
 
-  if (game.phase === 'playing') {
-    const lineY = bottom + Math.max(48, unit * 17);
-    if (isOverdrive(game)) {
-      ctx.fillStyle = VINTAGE.live;
-      ctx.font = font(unit * 5.5);
-      ctx.fillText('FRENZY!', cx, lineY);
-    }
+  if (playing) {
+    // One status line under the bubbles, kept above the app's caption at the bottom of the feed
+    // card (docs/game/mockups, ?zones): FRENZY! and the raid count share it.
+    const lineY = bubbleY + bubble + unit * 4.6;
+    const parts: { text: string; color: string; px: number }[] = [];
+    if (isOverdrive(game)) parts.push({ text: 'FRENZY!', color: VINTAGE.live, px: unit * 5.2 * (1 + 0.06 * Math.sin(o.now * 8)) });
     if (raiderCount > 0) {
-      ctx.fillStyle = VINTAGE.textSecondary;
-      ctx.font = font(unit * 4, 500);
       const lead = raiders[0];
       const leader = lead && lead.cracks > 0 ? ` · top: ${shortName(lead.by)} (${lead.cracks})` : '';
-      ctx.fillText(`${raiderCount} throwing${leader}`, cx, lineY + unit * 7, column * 0.92);
+      parts.push({ text: `${parts.length ? '  ' : ''}${raiderCount} throwing${leader}`, color: VINTAGE.text, px: unit * 4.2 });
     }
+    const widths = parts.map((p) => {
+      ctx.font = font(p.px, 700);
+      return ctx.measureText(p.text).width;
+    });
+    const total = widths.reduce((a, b) => a + b, 0);
+    const fit = Math.min(1, (column * 0.94) / Math.max(1, total));
+    let x = cx - (total * fit) / 2;
+    ctx.textAlign = 'left';
+    parts.forEach((p, i) => {
+      ctx.font = font(p.px * fit, 700);
+      inkText(ctx, p.text, x, lineY, p.px * fit, p.color);
+      x += widths[i] * fit;
+    });
+    ctx.textAlign = 'center';
     return;
   }
 
-  // Title card across the middle of the barrel. Result cards sit in its lower part instead, so
-  // the fish (dizzy and bandaged, or still swimming) stays in view above them.
-  ctx.fillStyle = 'rgba(23,17,13,0.85)';
-  if (game.phase === 'ready') ctx.fillRect(0, cy - r * 0.62, l.width, r * 1.24);
-  else ctx.fillRect(0, cy + r * 0.3, l.width, r * 0.82);
-  ctx.textBaseline = 'middle';
-  if (game.phase === 'ready') {
-    ctx.fillStyle = VINTAGE.text;
-    ctx.font = font(unit * 12);
-    ctx.fillText('RINGWARD', cx, cy - r * 0.3, column * 0.92);
-    ctx.fillStyle = VINTAGE.mint;
-    ctx.font = font(unit * 4.6, 600);
-    ctx.fillText('~ fish in a barrel ~', cx, cy - r * 0.1, column * 0.92);
-    ctx.strokeStyle = VINTAGE.textSecondary;
-    ctx.lineWidth = 1;
-    for (const dy of [-0.56, -0.53, 0.53, 0.56]) {
-      ctx.beginPath();
-      ctx.moveTo(cx - column * 0.42, cy + r * dy);
-      ctx.lineTo(cx + column * 0.42, cy + r * dy);
-      ctx.stroke();
-    }
-    ctx.fillStyle = VINTAGE.textSecondary;
-    ctx.font = font(unit * 4.6, 500);
-    ctx.fillText(isDuo(game) ? 'Keep both fish safe for 2:00' : 'Keep your fish safe for 2:00', cx, cy + r * 0.05, column * 0.92);
-    ctx.fillText(isDuo(game) ? 'P1: mouse or A/D · P2: ← / →' : 'Mouse, A/D or ← / → swing the shield', cx, cy + r * 0.18, column * 0.92);
-    ctx.fillText('Click, Space or Enter to start · R restarts', cx, cy + r * 0.31, column * 0.92);
-    ctx.fillText('M mutes · - and = set the volume', cx, cy + r * 0.44, column * 0.92);
-  } else {
-    const won = game.phase === 'won';
-    const viewersWon = !won && game.coreBreaker !== null;
-    ctx.fillStyle = won ? VINTAGE.mint : VINTAGE.live;
-    ctx.font = font(unit * 9.5);
-    ctx.fillText(won ? 'STILL SWIMMING' : viewersWon ? 'VIEWERS WIN' : 'DIZZY!', cx, cy + r * 0.44, column * 0.92);
-    ctx.fillStyle = VINTAGE.text;
-    ctx.font = font(unit * 5.2, 500);
-    const detail = viewersWon
-      ? `Final bonk by ${shortName(game.coreBreaker ?? '')}`
-      : won && raiderCount > 0
-        ? `Score ${game.score} · beat ${raiderCount} thrower${raiderCount === 1 ? '' : 's'}`
-        : `Score ${game.score} · lasted ${formatTime(game.elapsed)}`;
-    ctx.fillText(detail, cx, cy + r * 0.64, column * 0.92);
-    ctx.fillStyle = VINTAGE.textSecondary;
-    ctx.font = font(unit * 4.2, 500);
-    // Every card ends with this session's best. A raid loss also names the throwers and, since
-    // "Final bonk by" leaves it out, the score; other cards already show the score above.
-    const best = o.newBest ? 'NEW BEST!' : `best ${o.best}`;
-    const stats = raiderCount > 0 && !won
-      ? `${raiderCount} throwers · score ${game.score} · ${best}`
-      : `${game.perfects} perfect · ${game.blocks} blocks · ${best}`;
-    if (o.newBest) ctx.fillStyle = VINTAGE.mint;
-    ctx.fillText(stats, cx, cy + r * 0.81, column * 0.92);
-    ctx.fillStyle = VINTAGE.textSecondary;
-    ctx.fillText('Click, Space or R to play again', cx, cy + r * 0.98, column * 0.92);
-  }
+  drawResult(ctx, l, game, o, ended, raiderCount);
   if (o.autopilot) {
     ctx.fillStyle = VINTAGE.textSecondary;
     ctx.font = font(unit * 3.4, 500);
-    ctx.fillText('AUTOPILOT', cx, bottom + Math.max(48, unit * 17));
+    ctx.fillText('AUTOPILOT', cx, bubbleY + bubble + unit * 5.5);
+  }
+}
+
+/**
+ * The title screen: the logo over the barrel, the fish idling in the middle, and a cream ticket
+ * with how to play. Drawn over the live scene, so the water and fish keep moving behind it.
+ */
+function drawTitle(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: RenderOptions): void {
+  const { cx, cy, r, column } = l;
+  const unit = column / 100;
+  ctx.fillStyle = 'rgba(23,17,13,0.3)';
+  ctx.fillRect(0, 0, l.width, l.height);
+
+  // Tails included, the logo stays inside the 9:16 column.
+  drawLogo(ctx, cx, cy - r * 1.18, column * 0.74, o.now);
+
+  // A carnival ticket: cream card, ink text, notched corners, double rule.
+  const w = column * 0.84;
+  const h = r * 0.74;
+  const x0 = cx - w / 2;
+  const y0 = cy + r * 0.42;
+  const notch = unit * 3;
+  const ticket = () => {
+    ctx.beginPath();
+    ctx.moveTo(x0 + notch, y0);
+    ctx.lineTo(x0 + w - notch, y0);
+    ctx.arc(x0 + w, y0, notch, Math.PI, Math.PI / 2, true);
+    ctx.lineTo(x0 + w, y0 + h - notch);
+    ctx.arc(x0 + w, y0 + h, notch, -Math.PI / 2, Math.PI, true);
+    ctx.lineTo(x0 + notch, y0 + h);
+    ctx.arc(x0, y0 + h, notch, 0, -Math.PI / 2, true);
+    ctx.lineTo(x0, y0 + notch);
+    ctx.arc(x0, y0, notch, Math.PI / 2, 0, true);
+    ctx.closePath();
+  };
+  ticket();
+  ctx.fillStyle = VINTAGE.text;
+  ctx.fill();
+  ctx.strokeStyle = VINTAGE.ink;
+  ctx.lineWidth = Math.max(2, unit * 0.6);
+  ctx.stroke();
+  ctx.strokeStyle = VINTAGE.ribbon;
+  ctx.lineWidth = Math.max(1, unit * 0.3);
+  ctx.setLineDash([unit * 1.2, unit * 0.8]);
+  ctx.strokeRect(x0 + notch * 1.2, y0 + notch * 0.6, w - notch * 2.4, h - notch * 1.2);
+  ctx.setLineDash([]);
+
+  const lines = [
+    { text: isDuo(game) ? 'Keep both fish safe for 2:00' : 'Keep your fish safe for 2:00', px: unit * 5, weight: 800, color: VINTAGE.ribbon },
+    { text: isDuo(game) ? 'P1: mouse or A/D · P2: ← / →' : 'Mouse, A/D or ← / → swing the shield', px: unit * 4.1, weight: 600, color: VINTAGE.ink },
+    { text: 'Block cannonballs · centre hits score more', px: unit * 4.1, weight: 600, color: VINTAGE.ink },
+    { text: 'R restarts · M mutes · - and = set the volume', px: unit * 3.5, weight: 500, color: '#5A4632' },
+  ];
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  lines.forEach((line, i) => {
+    ctx.fillStyle = line.color;
+    ctx.font = font(line.px, line.weight);
+    ctx.fillText(line.text, cx, y0 + h * (0.2 + i * 0.2), w * 0.88);
+  });
+
+  // The call to action, pulsing gently under the ticket.
+  const pulse = 1 + 0.05 * Math.sin(o.now * 4);
+  const px = unit * 5.4 * pulse;
+  ctx.font = font(px, 800);
+  inkText(ctx, 'CLICK OR PRESS SPACE', cx, y0 + h + unit * 9, px, VINTAGE.bulb, column * 0.92);
+  if (o.autopilot) {
+    ctx.fillStyle = VINTAGE.textSecondary;
+    ctx.font = font(unit * 3.4, 500);
+    ctx.fillText('AUTOPILOT', cx, y0 + h + unit * 15);
+  }
+}
+
+/**
+ * Result card in the lower part of the barrel, so the fish (dizzy and bandaged, or still
+ * swimming) stays in view above it. It drops in with a bounce; a win rains petals, a loss
+ * jolts the screen (in render) and spins stars.
+ */
+function drawResult(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: RenderOptions, ended: number, raiderCount: number): void {
+  const { cx, cy, r, column } = l;
+  const unit = column / 100;
+  const won = game.phase === 'won';
+  const viewersWon = !won && game.coreBreaker !== null;
+
+  if (won && ended >= 0) {
+    const colors = [THEME.flowers[0].petal, VINTAGE.text, THEME.flowers[0].centre, VINTAGE.mint];
+    for (let i = 0; i < 48; i++) {
+      const p = petal(i, ended, l);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.a);
+      ctx.globalAlpha = Math.min(1, (1 - ended / FX_SECONDS.roundEnd) * 3);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.beginPath();
+      ctx.ellipse(0, 0, unit * 1.4, unit * 0.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const drop = ended >= 0 ? easeOutBack(Math.min(1, ended / 0.45)) : 1;
+  const cardY = cy + r * 0.3;
+  const cardH = r * 0.78;
+  ctx.save();
+  ctx.translate(0, (1 - drop) * -r * 0.5);
+  ctx.globalAlpha = Math.min(1, Math.max(0, drop));
+  ctx.fillStyle = 'rgba(23,17,13,0.9)';
+  ctx.fillRect(0, cardY, l.width, cardH);
+  ctx.strokeStyle = VINTAGE.textSecondary;
+  ctx.lineWidth = 1;
+  for (const dy of [unit * 0.8, unit * 1.6]) {
+    for (const yy of [cardY + dy, cardY + cardH - dy]) {
+      ctx.beginPath();
+      ctx.moveTo(cx - column * 0.44, yy);
+      ctx.lineTo(cx + column * 0.44, yy);
+      ctx.stroke();
+    }
+  }
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  const headPx = unit * 10;
+  ctx.font = font(headPx, 800);
+  inkText(ctx, won ? 'STILL SWIMMING' : viewersWon ? 'VIEWERS WIN' : 'DIZZY!', cx, cardY + cardH * 0.2, headPx, won ? VINTAGE.mint : VINTAGE.live, column * 0.92);
+  ctx.fillStyle = VINTAGE.text;
+  ctx.font = font(unit * 5.4, 600);
+  const detail = viewersWon
+    ? `Final bonk by ${shortName(game.coreBreaker ?? '')}`
+    : won && raiderCount > 0
+      ? `Score ${game.score} · beat ${raiderCount} thrower${raiderCount === 1 ? '' : 's'}`
+      : `Score ${game.score} · lasted ${formatTime(game.elapsed)}`;
+  ctx.fillText(detail, cx, cardY + cardH * 0.43, column * 0.92);
+  ctx.font = font(unit * 4.3, 500);
+  // Every card ends with this session's best. A raid loss also names the throwers and, since
+  // "Final bonk by" leaves it out, the score; other cards already show the score above.
+  const best = o.newBest ? 'NEW BEST!' : `best ${o.best}`;
+  const stats = raiderCount > 0 && !won
+    ? `${raiderCount} throwers · score ${game.score} · ${best}`
+    : `${game.perfects} perfect · ${game.blocks} blocks · ${best}`;
+  ctx.fillStyle = o.newBest ? VINTAGE.mint : VINTAGE.textSecondary;
+  ctx.fillText(stats, cx, cardY + cardH * 0.62, column * 0.92);
+  ctx.fillStyle = VINTAGE.textSecondary;
+  ctx.fillText('Click, Space or R to play again', cx, cardY + cardH * 0.8, column * 0.92);
+  ctx.restore();
+
+  // A loss: stars burst out from the fish as the card lands.
+  if (!won && ended >= 0 && ended < 1.2) {
+    const t = ended / 1.2;
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3 + t * 2;
+      const d = r * (0.25 + 0.4 * t);
+      ctx.globalAlpha = 1 - t;
+      drawStar(ctx, cx + Math.cos(a) * d, cy - r * 0.05 + Math.sin(a) * d * 0.7, r * 0.05, VINTAGE.bulb);
+    }
+    ctx.globalAlpha = 1;
   }
 }
 

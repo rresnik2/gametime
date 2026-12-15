@@ -1,0 +1,27 @@
+{
+  "BudgetName": "gametime-streaming-monthly",
+  "BudgetType": "COST",
+  "TimeUnit": "MONTHLY",
+  "BudgetLimit": {
+    "Amount": "25",
+    "Unit": "USD"
+  },
+  "CostFilters": {
+    "LinkedAccount": [
+      "GAMETIME_STREAMING_ACCOUNT_ID"
+    ]
+  },
+  "CostTypes": {
+    "IncludeCredit": false,
+    "IncludeRefund": false,
+    "IncludeTax": true,
+    "IncludeSubscription": true,
+    "IncludeRecurring": true,
+    "IncludeOtherSubscription": true,
+    "IncludeSupport": true,
+    "IncludeDiscount": true,
+    "UseBlended": false,
+    "UseAmortized": false,
+    "IncludeUpfront": true
+  }
+}
