@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `12fd22c History: Dec 14 #204 (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `e22011c History: Dec 14 demo restart (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 8 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 13 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> While the tunnel comes up: the game server in the other tab serves the demo copy, which doesn't have #204's fix. I'm switching it to the #204 branch so your phone screenshot shows the fixed version.
+> That's what it should look like. I'm adding this frame to #204 as the "after" OBS shot.
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:12
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:30
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -68407,5 +68407,646 @@ EOF
 git commit -qam "Artifact 5 log: demo restarted for the Biosphere phone shots"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 demo restart" && git log --oneline -1
 ```
 - **description**: `Log the restart and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+e22011c History: Dec 14 demo restart
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The demo is running again for Biosphere, with both replays live and the game server on #204's fixed version. It's waiting for you to start streaming in OBS. No phone screenshots or OBS shots have been taken yet.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:12)
+
+The demo is running again in the [GameTime demo (Biosphere)](#terminal/c3) tab, and both replays are live. The game server now serves the #204 version, so your stream gets the fixed stream view.
+
+One correction: the 10 screenshots aren't phone screenshots. There are two kinds of pictures.
+
+**1. Phone screenshots (2 total)**
+- **#131:** 1 screenshot of your Biosphere stream in the app on your phone. Do this one now.
+- **#30:** 1 screenshot of your Ringward stream in portrait, after I switch the demo to Ringward.
+- For each one, also write a line or two on anything that was hard to read. If you can, get someone who hasn't seen the game to watch 5 seconds and say what they think is happening, and note what they said.
+
+**2. OBS screenshots on the PC (#68, about 10)**
+These are pictures of OBS's own windows for the in-app guide, taken with **Win+Shift+S → Window**, not on your phone. The list in `docs/obs-setup.md` covers the Video, Output and Stream settings, the Sources menu, Start and Stop Streaming, and so on. Don't add highlights or resize them; I'll do that.
+
+**What to do with the pictures:** put them all in `C:\Users\sncha\Downloads\gametime-shots`. For the phone ones, email them to yourself, use Google Drive or Phone Link, or plug in the phone. Name them anything; just tell me which is which. Once they're there, I'll:
+- add the phone screenshots and your notes to the PRs ([#204](https://github.com/rresnik2/gametime/pull/204) for #131, a new one for #30),
+- add the purple highlights to the OBS shots, resize them to 1200 px, save them to `assets/obs-guide/` and open the #68 PR.
+
+**Right now, for the Biosphere run:**
+1. In OBS, change the Browser source URL to
+   `http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40`
+2. Under Settings → Output, set Advanced mode with CBR, 2500 Kbps and 2 s keyframes. This is also OBS screenshot #3.
+3. Click **Start Streaming**, then open gametime-gold.vercel.app on your phone and take the screenshot.
+
+Tell me when you're done with Biosphere and I'll switch the demo to Ringward.
+
+### 🧑 Me (2026-12-15 00:15)
+
+im streaming biosphere now, check if its live
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c3`
+- **lines**: `6`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && B=https://hammer-assists-parliament-fixed.trycloudflare.com/sudip; J=$(mktemp); curl -s -L -b $J -c $J $B/index.m3u8 | grep -o "RESOLUTION=[^,]*\|BANDWIDTH=[0-9]*" | head -2; curl -s -b $J -c $J $B/main_stream.m3u8 | grep EXTINF | head -3; ffmpeg -v error -y -i $B/index.m3u8 -frames:v 1 sudip3.png && echo frame-ok
+```
+- **description**: `Check my stream's playlist, segments and grab a frame`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+4:11:55 PM live: biosphere_replay → https://hammer-assists-parliament-fixed.trycloudflare.com/biosphere_replay/index.m3u8
+
+  OBS → Settings → Stream:  Service "Custom…"
+        Server      rtmp://127.0.0.1:1935
+        Stream Key  sudip
+  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 127
+[in#0 @ 0000022d88155540] Error opening input: Server returned 404 Not Found
+Error opening input file https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8.
+Error opening input files: Server returned 404 Not Found
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:15)
+
+Not live yet: the script hasn't seen your stream, and the tunnel has no `sudip` path. Checking OBS's stream settings and log:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio" && python -I -c "import json,sys;d=json.load(open(sys.argv[1]));s=d.get('settings',{});print(d.get('type'),s.get('server'),'key_len',len(s.get('key','')),'key_is_sudip',s.get('key')=='sudip')" basic/profiles/Untitled/service.json; L=$(ls -t logs/*.txt | head -1); echo $L; grep -n -i -E "rtmp|stream|output|connect|fail|error|keyint|bitrate" "$L" | tail -25
+```
+- **description**: `Read OBS's stream settings and recent log lines`
+
+<details><summary>Result</summary>
+
+```
+rtmp_custom rtmp://127.0.0.1:1935 key_len 5 key_is_sudip True
+logs/2026-12-14 16-10-41.txt
+35:16:10:44.381: 	  output 0:
+59:16:10:44.501: D3D11 GPU priority setup failed (not admin?)
+63:16:10:44.970: 	output resolution: 1280x720
+74:16:10:45.020: Failed to initialize module 'aja.dll'
+76:16:10:45.038: Failed to initialize module 'aja-output-ui.dll'
+79:16:10:45.063: Failed to initialize module 'decklink.dll'
+80:16:10:45.066: Failed to load 'en-US' text for module: 'decklink-captions.dll'
+81:16:10:45.083: Failed to load 'en-US' text for module: 'decklink-output-ui.dll'
+82:16:10:45.158: Failed to get C:\Program Files\NVIDIA Corporation\NVIDIA Audio Effects SDK\NVAudioEffects.dll version info size
+84:16:10:45.158: Failed to get C:\Program Files\NVIDIA Corporation\NVIDIA Video Effects\NVVideoEffects.dll version info size
+89:16:10:45.784: LoadLibrary failed for 'nvEncodeAPI64.dll': The specified module could not be found.
+92:16:10:45.784: Failed to initialize module 'obs-nvenc.dll'
+106:16:10:46.021:     rtmp-services.dll
+114:16:10:46.021:     obs-outputs.dll
+121:16:10:46.021:     decklink-output-ui.dll
+144:16:10:46.155: Device for 'Audio Output Capture' source Desktop Audio is also used for audio monitoring.
+162:16:10:46.192: Device for 'Audio Output Capture' source Desktop Audio is also used for audio monitoring.
+166:16:10:51.267: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+173:16:12:11.549: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio/logs" && L=$(ls -t *.txt | head -1); tail -8 "$L"; cd C:/Users/sncha/gametime-wt-131/games/the-biosphere-realm && sed -n 590,604p src/ui.js; grep -n "src=\"src/\(ui\|session\|session-local\|stream\)" index.html
+```
+- **description**: `Tail the OBS log and read ui.js around line 599`
+
+<details><summary>Result</summary>
+
+```
+16:10:51.267: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+16:11:15.068: User switched to scene 'Biosphere'
+16:11:26.749: Switched to scene 'Scene 2'
+16:11:26.766: User Removed scene 'Biosphere'
+16:11:27.801: User switched to scene 'Scene'
+16:11:29.552: Switched to scene 'Scene 2'
+16:11:29.570: User Removed scene 'Scene'
+16:12:11.549: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+    return l.x!=null?`<button class="ml" data-x="${l.x}" data-y="${l.wy}" style="border-left-color:${css(l.c)}" title="Go there">${t}</button>`
+      :`<p class="ml" style="border-left-color:${css(l.c)}">${t}</p>`}).join(''):'<p class="ml empty">Nothing has happened yet.</p>';
+}
+$('miniLog').addEventListener('click',e=>{const b=e.target.closest('button.ml');if(b){follow=false;flyTo(+b.dataset.x,+b.dataset.y,Math.max(cam.tpz,3*dpr))}});
+
+/* a power or a frame that throws must never stop the world: the error is reported once and play goes on */
+let errAt=0;const errSeen=new Set();
+function reportErr(e,where){
+  const m=(e&&e.message)||String(e);
+  if(!errSeen.has(m)){errSeen.add(m);console.error(`[${where}]`,e)}
+  if(performance.now()-errAt>6000){errAt=performance.now();toast('Something went wrong there, but the world carries on.')}
+}
+/* time warp: the hourglass queues years that run in slices of a frame, so the page never freezes,
+   however often it is tapped. At most WARP_MAX years wait in the queue; Esc stops it */
+let warpLeft=0,warpTotal=0;const WARP_MAX=20,WARP_MS=24;
+171:<script src="src/stream.js"></script>
+172:<script src="src/ui.js"></script>
+175:<script src="src/session.js"></script>
+176:<script src="src/session-local.js"></script>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+date +%H:%M:%S; cd "$APPDATA/obs-studio/basic/scenes" && python -I - Untitled.json <<'EOF'
+import sys,json
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+print("current:",d.get("current_scene"))
+by={s["name"]:s for s in d["sources"]}
+for s in d["sources"]:
+    if s["id"]=="scene": print("scene",s["name"],[i.get("name") for i in s["settings"].get("items",[])])
+    else: print("source",s["id"],s["name"],{k:s["settings"].get(k) for k in ("url","width","height")})
+EOF
+tasklist | grep -i -E "obs64|mediamtx"
+```
+- **description**: `Check the time, OBS scenes and running processes`
+
+<details><summary>Result</summary>
+
+```
+16:15:48
+current: Scene 2
+source browser_source Browser {'url': 'http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40', 'width': None, 'height': None}
+scene Scene 2 ['Browser']
+mediamtx.exe                  7908 Console                    4     87,916 K
+obs64.exe                    14076 Console                    4    284,520 K
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio" && grep -h -E "^(Mode|VBitrate|BaseCX|BaseCY|OutputCX|OutputCY)=" basic/profiles/Untitled/basic.ini; cat basic/profiles/Untitled/streamEncoder.json 2>/dev/null; echo; L=$(ls -t logs/*.txt | head -1); tail -4 "$L"; ls -t logs | head -3
+```
+- **description**: `Check OBS output mode and the newest log lines`
+
+<details><summary>Result</summary>
+
+```
+Mode=Simple
+VBitrate=6000
+BaseCX=1920
+BaseCY=1080
+OutputCX=1280
+OutputCY=720
+{}
+16:11:27.801: User switched to scene 'Scene'
+16:11:29.552: Switched to scene 'Scene 2'
+16:11:29.570: User Removed scene 'Scene'
+16:12:11.549: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+2026-12-14 16-10-41.txt
+2026-12-14 15-47-10.txt
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+You're not live yet: OBS hasn't started streaming since it opened at 4:10 PM, and the demo is still waiting for it. The scene and stream settings are right, but the output is still Simple at 6000 Kbps and the Browser source is at its default size.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:16)
+
+You're not live yet. As of 4:15 PM, OBS hasn't started streaming since you reopened it at 4:10. Its log doesn't show a streaming start, the demo hasn't printed "you're live", and the tunnel has no `sudip` stream.
+
+**What's set up right:**
+- Server `rtmp://127.0.0.1:1935` and Stream Key `sudip`.
+- "Scene 2" has a Browser source with the correct `?stream` URL.
+- The demo and the game server are both running.
+
+**What to fix in OBS:**
+1. **Output settings didn't save.** OBS is still in Simple mode at 6000 Kbps. If the Settings window is still open, click **Apply** and then **OK**. Under Settings → Output, set Output Mode to **Advanced**, then on the Streaming tab set:
+   - Rate Control: **CBR**
+   - Bitrate: **2500**
+   - Keyframe Interval: **2**
+2. **The Browser source is at its default size (800x600).** Double-click "Browser" and set Width **1920** and Height **1080**, which matches your canvas. Click OK. If it doesn't fill the preview, right-click it → Transform → Fit to screen.
+3. Click **Start Streaming** in the Controls box at the bottom right. The button should change to "Stop Streaming", with a green square and kb/s at the bottom.
+
+Tell me once it says Stop Streaming and I'll check again. It usually shows up in the feed 5–10 seconds later.
+
+Separately, OBS's log shows the game threw `SESSION is not defined` once while loading. The game catches it and keeps running, so it doesn't affect this test. It looks like a load-order bug in `ui.js`; I'll take a look after the phone screenshots.
+
+### 🧑 Me (2026-12-15 00:18)
+
+ok its streaming now, check again
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c3`
+- **lines**: `4`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && B=https://hammer-assists-parliament-fixed.trycloudflare.com/sudip; J=$(mktemp); curl -s -L -b $J -c $J $B/index.m3u8 | grep -o "RESOLUTION=[^,]*\|BANDWIDTH=[0-9]*" | head -2; curl -s -b $J -c $J $B/main_stream.m3u8 | grep EXTINF | head -3; ffmpeg -v error -y -i $B/index.m3u8 -frames:v 1 sudip3.png && echo frame-ok; cd "$APPDATA/obs-studio" && grep -h -E "^(Mode|VBitrate)=" basic/profiles/Untitled/basic.ini; cat basic/profiles/Untitled/streamEncoder.json
+```
+- **description**: `Check playlist, segment length, frame and OBS output settings`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+Stream Key  sudip
+  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.
+
+4:16:47 PM you're live: https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+BANDWIDTH=2803456
+BANDWIDTH=2799373
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+#EXTINF:2.00000,
+frame-ok
+Mode=Advanced
+VBitrate=6000
+{"keyint_sec":2,"bitrate":2500}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\sudip3.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:19)
+
+You're live, and the output settings are right now: 2-second segments at about 2.8 Mbps, which should bring your phone delay down to about 10 seconds. A frame from your stream shows three problems before it's worth a screenshot, though:
+
+1. **The page is zoomed in and cut off.** The game is still rendering at the Browser source's default 800x600 and being stretched to fill the canvas.
+2. **The "Shared session" panel is still showing.** #204 hides it, and the stream banner is on, so OBS is almost certainly showing an old cached copy of the game's style file from the earlier server.
+3. **The welcome box ("A world is waking...") is open** over the middle of the map.
+
+**Fix all three in OBS (you can keep streaming):**
+1. Double-click the **Browser** source. Set **Width 1920** and **Height 1080**, then click **Refresh cache of current page** at the bottom. Click OK.
+2. If it doesn't fill the preview: right-click it → **Transform → Fit to screen**.
+3. Right-click the source → **Interact**. In the window that opens, click **Start playing**, then close that window.
+
+The preview should then look like the "after" shot in #204: the big status banner across the top, the map underneath, and no session panel. Tell me when it does and I'll grab another frame before you take the phone screenshot.
+
+### 🧑 Me (2026-12-15 00:23)
+
+done, check again. I opened it on vercel on my phone and its live and worrks
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && ffmpeg -v error -y -i https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8 -frames:v 1 sudip4.png && echo ok
+```
+- **description**: `Grab a fresh frame from my stream`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\sudip4.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio/basic/scenes" && python -I - Untitled.json <<'EOF'
+import sys,json
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+for s in d["sources"]:
+    if s["id"]=="scene":
+        for i in s["settings"].get("items",[]): print("item",i.get("name"),"scale",i.get("scale"),"pos",i.get("pos"),"bounds",i.get("bounds_type"),i.get("bounds"),"crop",[i.get(k) for k in ("crop_left","crop_top","crop_right","crop_bottom")])
+    else: print("source",s["name"],{k:s["settings"].get(k) for k in ("url","width","height","css","restart_when_active","shutdown")})
+EOF
+L=$(ls -t ../../logs/*.txt | head -1); grep -n -i "browser\|stream" "$L" | tail -8; curl -s http://127.0.0.1:8092/the-biosphere-realm/style.css | grep -c "gt-session{display:none}"
+```
+- **description**: `Read the Browser source size and scene transform`
+
+<details><summary>Result</summary>
+
+```
+source Browser {'url': 'http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40', 'width': None, 'height': None, 'css': None, 'restart_when_active': None, 'shutdown': None}
+item Browser scale {'x': 1.0, 'y': 1.0} pos {'x': 0.0, 'y': 0.0} bounds 2 {'x': 1920.0, 'y': 1080.0} crop [0, 0, 0, 0]
+177:16:16:27.031: [x264 encoder: 'advanced_video_stream'] preset: veryfast
+178:16:16:27.035: [x264 encoder: 'advanced_video_stream'] settings:
+190:16:16:27.055: [FFmpeg aac encoder: 'adv_stream_audio'] bitrate: 160, channels: 2, channel_layout: stereo, track: 1
+192:16:16:27.068: [rtmp stream: 'adv_stream'] Connecting to RTMP URL rtmp://127.0.0.1:1935...
+194:16:16:27.086: [rtmp stream: 'adv_stream'] Interface: Software Loopback Interface 1 (type 0, 1073↓/1073↑ mbps)
+196:16:16:27.093: [rtmp stream: 'adv_stream'] Connection to rtmp://127.0.0.1:1935 (127.0.0.1) successful
+197:16:16:27.095: [rtmp stream: 'adv_stream'] Socket send buffer is 65536 bytes
+198:16:16:27.139: ==== Streaming Start ===============================================
+1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$APPDATA/obs-studio" && ls plugin_config/obs-websocket 2>/dev/null && python -I -c "import json,sys;d=json.load(open(sys.argv[1]));print({k:d.get(k) for k in ('server_enabled','server_port','auth_required')})" plugin_config/obs-websocket/config.json 2>/dev/null; ls -l --time-style=+%H:%M:%S basic/scenes/Untitled.json
+```
+- **description**: `Check whether OBS's websocket is on and when scenes were saved`
+
+<details><summary>Result</summary>
+
+```
+config.json
+{'server_enabled': False, 'server_port': 4455, 'auth_required': True}
+-rw-r--r-- 1 Sudip 197121 8439 16:16:27 basic/scenes/Untitled.json
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Your stream is live and plays on your phone with the new 2-second keyframes. The picture is still zoomed in, and the old session panel still shows, so the Browser source's size and cache changes haven't taken effect. No phone screenshot yet.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:23)
+
+Your stream works on your phone. The 2-second keyframes are in effect, so the delay should be about 10 seconds now. The picture isn't ready for the #131 screenshot yet, though. A frame I just grabbed still has two problems:
+
+- **It's still zoomed in.** The tool tray fills the left side, the map is cut off on the right, and half the banner is hidden. The game is still rendering at 800 pixels wide and being stretched.
+- **The session panel is still in the top right.** OBS is still using its old cached copy of the game's style file.
+
+Both mean the Browser source changes didn't take effect. OBS's saved settings still show no width or height for the source.
+
+**Please try once more:**
+1. In the **Sources** box, double-click **Browser**. You can also right-click it → **Properties**.
+2. In that window, find **Width** and **Height** just under the URL. They probably say 800 and 600. Change them to **1920** and **1080**.
+3. Scroll to the bottom of the same window and click **Refresh cache of current page**.
+4. Click **OK**. The page reloads.
+5. If the welcome box comes back: right-click Browser → **Interact** → **Start playing**, then close that window.
+
+**Check it yourself:** OBS's preview should show the whole game. That means the top bar, the big banner ("Year … · … kingdoms · …") across the top of the map, the full map, and no "Shared session" box. That's the moment to take the phone screenshot.
+
+Tell me when it looks like that and I'll grab one more frame to confirm.
+
+### 🧑 Me (2026-12-15 00:26)
+
+I can see the entire game on OBS and on mobile, how do i remove the shared session box
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && ffmpeg -v error -y -i https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8 -frames:v 1 sudip5.png && echo ok; tail -5 "$(ls -t "$APPDATA"/obs-studio/logs/*.txt | head -1)"
+```
+- **description**: `Grab a fresh frame and read OBS's latest log lines`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+ok
+16:16:27.139: ==== Streaming Start ===============================================
+16:18:58.683: Max audio buffering reached!
+16:18:58.683: adding 960 milliseconds of audio buffering, total audio buffering is now 960 milliseconds (source: Desktop Audio)
+16:18:58.683: 
+16:18:58.702: Source Desktop Audio audio is lagging (over by 432945.42 ms) at max audio buffering. Restarting source audio.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\sudip5.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Your stream is live and plays on your phone, but the "Shared session" box still shows because OBS is using an old cached copy of the game's style file. In the stream frame the game also sits off-centre, with black on the left and the right edge cut off.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:26)
+
+The box shows up because OBS is still using an old cached copy of the game's style file, from before #204's fix. The surest way to remove it is to have OBS hide it directly.
+
+**Remove the Shared session box:**
+1. Double-click the **Browser** source to open its Properties.
+2. Find the **Custom CSS** box. It already has a line starting with `body { background-color...`.
+3. Add this on a new line below it:
+   ```css
+   .gt-session { display: none !important; }
+   ```
+4. Click **OK**. The page reloads without the box.
+
+**One more thing in the frame I just grabbed:** the game sits off to the right. About a quarter of the picture on the left is black, and the right edge of the map and top bar is cut off. If your OBS preview looks like that too:
+- Right-click **Browser** → **Transform → Reset Transform**, then right-click again → **Transform → Fit to screen**.
+
+After that the preview should fill edge to edge: the top bar, the banner ("Year … · … kingdoms · …") across the top of the map, the whole map, and no session box. Then take the phone screenshot for #131. Tell me when, and I'll grab a frame to confirm.
+
+### 🧑 Me (2026-12-15 00:29)
+
+done, check again
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" && ffmpeg -v error -y -i https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8 -frames:v 1 sudip6.png && echo ok
+```
+- **description**: `Grab a fresh frame from my stream`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\sudip6.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:30)
+
+That's what it should look like. I'm adding this frame to #204 as the "after" OBS shot.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-131 && ffmpeg -v error -y -i "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/sudip6.png" -q:v 3 docs/game/art/biosphere-obs-frame-stream-view.jpg && git add docs/game/art/biosphere-obs-frame-stream-view.jpg && git commit -q -m "Biosphere: a frame from the OBS stream with the stream view (#131)" && git push -q && S=$(git rev-parse HEAD) && gh pr view 204 --json body --jq .body > "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr204.md" && python -I - "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr204.md" "$S" <<'EOF'
+import sys
+p,s=sys.argv[1],sys.argv[2]; b=open(p,encoding='utf-8').read()
+old="3. **The feed card**"
+add=f'''**After, streamed through OBS** with `?stream` and the panel hidden (1280 × 720, 2 s keyframes, about 2.8 Mbps). It played on my phone in the app:
+![OBS frame with the stream view](https://github.com/rresnik2/gametime/raw/{s}/docs/game/art/biosphere-obs-frame-stream-view.jpg)
+OBS kept a cached copy of `style.css` from before this change, so to hide the panel I added `.gt-session {{ display: none !important; }}` to the Browser source's Custom CSS (Refresh cache of current page didn't seem to take). Reloading after this merges should be enough.
+
+'''
+assert b.count(old)==1; b=b.replace(old,add+old); open(p,'w',encoding='utf-8').write(b)
+EOF
+gh pr edit 204 --body-file "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr204.md" >/dev/null && git log --oneline -1
+```
+- **description**: `Add the OBS frame to #204 and update its description`
+
+<details><summary>Result</summary>
+
+```
+f8cd366 Biosphere: a frame from the OBS stream with the stream view (#131)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- Getting the Biosphere stream right took a few OBS fixes: the output settings hadn't been saved (Apply, then Advanced CBR 2,500 Kbps with 2 s keyframes, so 2 s segments), the Browser source was still at its 800x600 default, and its position was off. OBS also kept a cached `style.css`, so I hid the session panel with Custom CSS. The final frame (banner, the whole map, no panel) is now in [#204](https://github.com/rresnik2/gametime/pull/204) (`f8cd366`), and the stream played on my phone. OBS's log also showed a `SESSION is not defined` error from `ui.js` that the game catches, probably a script load-order bug, so I'll look at it later.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: Biosphere OBS stream fixed, frame in #204"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 Biosphere OBS stream" && git log --oneline -1
+```
+- **description**: `Log the OBS fixes and refresh HISTORY.md`
 
 ---
