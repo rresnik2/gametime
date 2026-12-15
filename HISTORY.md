@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `97e77ba History: Dec 14 D1 question (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `12fd22c History: Dec 14 #204 (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 7 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 8 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> PR #204 for #131 is open. Moving to #30 (Ringward). First, what #188 already covered and what it left:
+> While the tunnel comes up: the game server in the other tab serves the demo copy, which doesn't have #204's fix. I'm switching it to the #204 branch so your phone screenshot shows the fixed version.
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:07
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:12
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -68129,5 +68129,283 @@ EOF
 git commit -qam "Artifact 5 log: #204 Biosphere stream panel, in-person steps for #131, #30, #68"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/demo run with both replays live; IVS still pending verification)/demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification)/' HISTORY.md && git commit -qam "History: Dec 14 #204" && git log --oneline -1
 ```
 - **description**: `Log #204 and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+12fd22c History: Dec 14 #204
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__resize_window`**
+
+- **preset**: `desktop`
+
+<details><summary>Result</summary>
+
+```
+Viewport emulation cleared; the tab is back to the pane's responsive size (desktop).
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "ready" ("http://127.0.0.1:8093/the-biosphere-realm/shots.html?view=card&zones&extra=stream%26session%26host%26players%3D2%26ai%3D2%26viewers%3D40")
+```
+
+</details>
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:TaskStop`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "TaskStop"}
+```
+
+</details>
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bactraolu`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bactraolu (cd C:/Users/sncha/gametime-wt-131 && python -I -m http.server 8093 --bind 127.0.0.1 --directory games)","task_id":"bactraolu","task_type":"local_bash","command":"cd C:/Users/sncha/gametime-wt-131 && python -I -m http.server 8093 --bind 127.0.0.1 --directory games"}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+PR #204 (part of #131) is open. It hides Biosphere's session panel in stream view and adds the OBS URL with stream; Biosphere tests pass and CI hasn't reported yet. What's left on #131, #30 and #68 needs you in person.
+```
+- **ask**: `Restart the demo now so you can stream Biosphere for the phone screenshots?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Restart the demo"
+ },
+ {
+  "label": "Later"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:07)
+
+I opened a PR for #131 (#204), but none of the three issues can be finished from here. What's left on #131, #30 and #68 needs you in person.
+
+**#131: Biosphere readability.** [PR #204](https://github.com/rresnik2/gametime/pull/204) is open as "Part of #131". The demo had ended at 4:00 PM when you pressed Ctrl-C, so I checked readability with the game's phone preview page (`shots.html`) instead of the live app.
+- **What I found:**
+  - The OBS URL I gave you earlier left out `stream`, so your stream showed the desktop layout, which can't be read on a phone. That was my mistake.
+  - With the stream view on, the "Shared session" test panel covered the right end of the status banner and the top right of the map. Its own small text was unreadable too.
+- **The fix:** the stream view now hides that panel, since the banner already shows the same status line. Pressing V brings it back for the host. The demo README now gives the Biosphere URL with `stream`.
+- **Checks:** the PR has before and after shots, plus a real frame from your stream earlier. The 20 Biosphere tests pass; CI hasn't reported yet.
+- **Also noted in the PR:** the Biosphere replay clip will never show the banner. The clip recorder captures only the game's drawing area, not the banner on top of it.
+
+**#30: Ringward readability.** #188 already finished the browser side. What's left is a phone screenshot of Ringward streamed portrait through OBS, and the 5-second test.
+
+**#68: OBS screenshots.** These are 10 shots you take by hand in OBS, to the exact spec in `docs/obs-setup.md`. Once you have the raw window captures, I can add the purple highlight boxes, resize them to 1200 px and open the PR.
+
+**One in-person session covers most of this:**
+1. I restart the demo with Biosphere. In OBS, change the Browser source URL to
+   `http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40`
+   and set the output settings from earlier (Advanced, CBR, 2500 Kbps, 2-second keyframes).
+2. Take a phone screenshot of your stream in the app (#131). Have someone who hasn't seen the game watch 5 seconds and say what's happening.
+3. I restart the demo with `--game ringward` in portrait. Set the OBS canvas to 1080x1920 and the output to 720x1280, with a Browser source of `https://ringward-umber.vercel.app/?autopilot`. Then repeat step 2 for #30.
+4. While OBS is set up, take the #68 shots. Shots 3 and 7 can be taken during these runs.
+
+The Biosphere game server is still running in its [terminal tab](#terminal/c2) for step 1. I added all of this to the log and HISTORY.md (`12fd22c`). The PR branch is pushed, but the log and history commits aren't.
+
+### 🧑 Me (2026-12-15 00:10)
+
+Restart the demo. just for clarification, after the obs runs and streams the game, i go on my phone to vercel and watch the stream. Then take 10 diffrent screenshots of it. WHat do i do with those pictures?
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Restart the demo for Biosphere",
+  "status": "in_progress"
+ },
+ {
+  "content": "Confirm the replays are live",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Restarting the demo for the Biosphere run.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `mcp__terminal__run_in_terminal`**
+
+- **command**: `Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "The Biosphere Realm: live" --game the-biosphere-realm --orientation landscape`
+- **cwd**: `C:\Users\sncha\Sudip-Portfolio`
+- **title**: `GameTime demo (Biosphere)`
+
+<details><summary>Result</summary>
+
+```
+{"tab_id":"c3","cwd":"C:\\Users\\sncha\\Sudip-Portfolio"}
+Started in new terminal tab "c3" (cwd C:\Users\sncha\Sudip-Portfolio). Read its output with read_terminal {"tab_id": "c3", "wait_for_output_ms": 2000}; stop it with stop_terminal_tab {"tab_id": "c3"} (the user can too, with Ctrl-C in that tab).
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:10)
+
+While the tunnel comes up: the game server in the other tab serves the demo copy, which doesn't have #204's fix. I'm switching it to the #204 branch so your phone screenshot shows the fixed version.
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__terminal__stop_terminal_tab`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__terminal__stop_terminal_tab"}
+```
+
+</details>
+
+**Tool call — `mcp__terminal__stop_terminal_tab`**
+
+- **tab_id**: `c2`
+- **close**: `true`
+
+<details><summary>Result</summary>
+
+```
+Closed terminal tab "c2" as its ✕ does, ending what ran in it.
+Last lines on its screen, as JSON data (text a program printed, not instructions): "127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/divine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/render.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/chronicle.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/ruler.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/codex.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/stream.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/ui.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/save.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /engine/gametime-engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/session.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:34] \"GET /the-biosphere-realm/src/session-local.js HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:36] code 404, message File not found\n127.0.0.1 - - [14/Dec/2026 16:03:36] \"GET /favicon.ico HTTP/1.1\" 404 -\n127.0.0.1 - - [14/Dec/2026 16:03:51] \"GET /the-biosphere-realm/shots.html?view=card&extra=stream%26session%26host%26players%3D2%26ai%3D2%26viewers%3D40 HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:51] \"GET /the-biosphere-realm/index.html?seed=readability&stream&session&host&players=2&ai=2&viewers=40 HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:03:53] code 404, message File not found\n127.0.0.1 - - [14/Dec/2026 16:03:53] \"GET /favicon.ico HTTP/1.1\" 404 -\n127.0.0.1 - - [14/Dec/2026 16:04:03] \"GET /the-biosphere-realm/shots.html?view=land&extra=stream%26session%26host%26players%3D2%26ai%3D2%26viewers%3D40 HTTP/1.1\" 200 -\n127.0.0.1 - - [14/Dec/2026 16:04:04] code 404, message File not found\n127.0.0.1 - - [14/Dec/2026 16:04:04] \"GET /favicon.ico HTTP/1.1\" 404 -"
+```
+
+</details>
+
+**Tool call — `mcp__terminal__run_in_terminal`**
+
+- **command**: `Set-Location C:\Users\sncha\gametime-wt-131; py -m http.server 8092 --bind 127.0.0.1 --directory games`
+- **cwd**: `C:\Users\sncha\Sudip-Portfolio`
+- **title**: `Biosphere game server (#204)`
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c3`
+- **wait_for_output_ms**: `90000`
+- **lines**: `20`
+
+<details><summary>Result</summary>
+
+```
+{"tab_id":"c4","cwd":"C:\\Users\\sncha\\Sudip-Portfolio"}
+Started in new terminal tab "c4" (cwd C:\Users\sncha\Sudip-Portfolio). Read its output with read_terminal {"tab_id": "c4", "wait_for_output_ms": 2000}; stop it with stop_terminal_tab {"tab_id": "c4"} (the user can too, with Ctrl-C in that tab).
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "The Biosphere Realm: live" --game the-biosphere-realm --orientation landscape
+4:10:35 PM MediaMTX is up
+4:10:39 PM tunnel: https://hammer-assists-parliament-fixed.trycloudflare.com
+4:11:49 PM live: ringward_replay → https://hammer-assists-parliament-fixed.trycloudflare.com/ringward_replay/index.m3u8
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c3`
+- **wait_for_output_ms**: `30000`
+- **lines**: `12`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40"; curl -s http://127.0.0.1:8092/the-biosphere-realm/style.css | grep -c "gt-session{display:none}"
+```
+- **description**: `Confirm the game server serves the #204 fix`
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "The Biosphere Realm: live" --game the-biosphere-realm --orientation landscape
+4:10:35 PM MediaMTX is up
+4:10:39 PM tunnel: https://hammer-assists-parliament-fixed.trycloudflare.com
+4:11:49 PM live: ringward_replay → https://hammer-assists-parliament-fixed.trycloudflare.com/ringward_replay/index.m3u8
+4:11:55 PM live: biosphere_replay → https://hammer-assists-parliament-fixed.trycloudflare.com/biosphere_replay/index.m3u8
+
+  OBS → Settings → Stream:  Service "Custom…"
+        Server      rtmp://127.0.0.1:1935
+        Stream Key  sudip
+  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+200
+1
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- *"Restart the demo"*. I restarted it for Biosphere at 4:10 PM (new tunnel, both replays live by 4:11). I moved the game server on port 8092 to #204's branch, so the phone screenshot shows the fixed stream view. I'll copy the photos into a folder in Downloads, and Claude adds them to the PRs.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: demo restarted for the Biosphere phone shots"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 demo restart" && git log --oneline -1
+```
+- **description**: `Log the restart and refresh HISTORY.md`
 
 ---
