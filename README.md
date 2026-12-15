@@ -87,6 +87,10 @@ Vercel and EAS (preview and production) already have its URL and publishable key
 - **Auth settings:** edit `supabase/config.toml`; production values live under
   `[remotes.production]`. Preview with `npx supabase config diff`, apply with
   `npx supabase config push`.
+- **Edge Function secrets and the IVS webhook:** set by a person with the scripts in
+  `scripts/streaming-setup/`; steps, checks and undo in [docs/streaming-setup.md](docs/streaming-setup.md).
+  Locally, `cp supabase/functions/.env.example supabase/functions/.env` (git-ignored) before
+  `npx supabase functions serve`.
 - **Stream housekeeping (decision 028):** after the `20261209000100` migration is pushed, deploy
   `stop-streams` and set its secret, then store the same secret and the project URL in Vault.
   The steps are in [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md#consequences).
