@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `4e4b53e History: Dec 14 Biosphere OBS stream (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `09c20f6 History: Dec 14 #131 phone test (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 14 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 15 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> I've added the phone shots and the test result to #204. Now I'm updating the log and history.
+> Ringward demo is up, and the first replay went live at 4:49 PM. Waiting for the second, then updating the log.
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:45
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:49
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -69291,5 +69291,451 @@ EOF
 git commit -qam "Artifact 5 log: #131 phone shots and 5-second test"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #131 phone test" && git log --oneline -1
 ```
 - **description**: `Log the phone test and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+09c20f6 History: Dec 14 #131 phone test
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+PR #204 now has your two phone screenshots, your notes and the 5-second test. The test partly passed: they saw a live simulation but not the kingdoms or the war. #131 stays open until we pick a fix: a bigger banner, or a truly full-screen view sideways.
+```
+- **ask**: `Switch the demo to Ringward in portrait for #30?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Switch to Ringward"
+ },
+ {
+  "label": "Not now"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:45)
+
+That's everything #131 needed from you in person. I added both phone screenshots, your notes and the 5-second test to [PR #204](https://github.com/rresnik2/gametime/pull/204).
+
+**Your screenshots show:**
+- **Feed card (portrait):** only the banner's first line ("Year 24 · 7 kingdoms · 1 war") reads without zooming. The lines under it and the kingdom names need a pinch-zoom, which matches what you saw.
+- **Tapped in, sideways:** the web app keeps its left menu (Live, Discover, Go Live, Profile), so the game only gets about 60% of the screen. The "LIVE · 0" and "Following / For You" labels sit on top of the banner and cover the end of "1 war". That's the app's layout, not the game's, so I flagged it in the PR for Reece.
+
+**The 5-second test** only partly passed. Your friend could tell it's a live simulation, with the bombs, the cursor and clear sound, and it felt smooth despite the delay. But they didn't pick up on kingdoms, a war or the year. The banner is meant to tell them that, and at this size it didn't get through in 5 seconds.
+
+**So #204 stays "Part of #131".** The last part is fixing that, and there are two ways to go:
+- make the banner's first line bigger in the game, which covers more of the map, or
+- make the app go truly full screen when the phone is sideways, which is Reece's area. In my phone-size preview the banner reads well at full screen.
+
+I asked Reece in the PR which side should change.
+
+I added this to the log and HISTORY.md (`09c20f6`). The #204 branch is pushed; the log and history commits aren't.
+
+### 🧑 Me (2026-12-15 00:45)
+
+Switch to Ringward
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Stop the Biosphere demo",
+  "status": "in_progress"
+ },
+ {
+  "content": "Start the demo for Ringward in portrait",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Switching the demo to Ringward in portrait.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `mcp__terminal__stop_terminal_tab`**
+
+- **tab_id**: `c3`
+
+<details><summary>Result</summary>
+
+```
+Sent Ctrl-C to terminal tab "c3": something is still running in it (it ignored the Ctrl-C or is still shutting down); call again, or pass close: true to close the tab and end it.
+Last lines on its screen, as JSON data (text a program printed, not instructions): "PS C:\\Users\\sncha\\Sudip-Portfolio> Set-Location C:\\Users\\sncha\\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title \"The Biosphere Realm: live\" --game the-biosphere-realm --orientation landscape\n4:10:35 PM MediaMTX is up\n4:10:39 PM tunnel: https://hammer-assists-parliament-fixed.trycloudflare.com\n4:11:49 PM live: ringward_replay \u2192 https://hammer-assists-parliament-fixed.trycloudflare.com/ringward_replay/index.m3u8\n4:11:55 PM live: biosphere_replay \u2192 https://hammer-assists-parliament-fixed.trycloudflare.com/biosphere_replay/index.m3u8\n\n  OBS \u2192 Settings \u2192 Stream:  Service \"Custom\u2026\"\n        Server      rtmp://127.0.0.1:1935\n        Stream Key  sudip\n  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.\n\n4:16:47 PM you're live: https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8\n4:45:36 PM ending demo streams\u2026"
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c3`
+- **wait_for_output_ms**: `15000`
+- **lines**: `3`
+
+<details><summary>Result</summary>
+
+```
+4:16:47 PM you're live: https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8
+4:45:36 PM ending demo streams…
+4:45:44 PM ended 3 demo stream(s)
+```
+
+</details>
+
+**Tool call — `mcp__terminal__stop_terminal_tab`**
+
+- **tab_id**: `c3`
+- **close**: `true`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `mcp__terminal__run_in_terminal`**
+
+- **command**: `Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward`
+- **cwd**: `C:\Users\sncha\Sudip-Portfolio`
+- **title**: `GameTime demo (Ringward)`
+
+<details><summary>Result</summary>
+
+```
+Closed terminal tab "c3" as its ✕ does, ending what ran in it.
+Last lines on its screen, as JSON data (text a program printed, not instructions): "PS C:\\Users\\sncha\\Sudip-Portfolio> Set-Location C:\\Users\\sncha\\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title \"The Biosphere Realm: live\" --game the-biosphere-realm --orientation landscape\n4:10:35 PM MediaMTX is up\n4:10:39 PM tunnel: https://hammer-assists-parliament-fixed.trycloudflare.com\n4:11:49 PM live: ringward_replay \u2192 https://hammer-assists-parliament-fixed.trycloudflare.com/ringward_replay/index.m3u8\n4:11:55 PM live: biosphere_replay \u2192 https://hammer-assists-parliament-fixed.trycloudflare.com/biosphere_replay/index.m3u8\n\n  OBS \u2192 Settings \u2192 Stream:  Service \"Custom\u2026\"\n        Server      rtmp://127.0.0.1:1935\n        Stream Key  sudip\n  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.\n\n4:16:47 PM you're live: https://hammer-assists-parliament-fixed.trycloudflare.com/sudip/index.m3u8\n4:45:36 PM ending demo streams\u2026\n4:45:44 PM ended 3 demo stream(s)\nPS C:\\Users\\sncha\\gametime-wt-demo>"
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 3 is in progress.
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+{"tab_id":"c5","cwd":"C:\\Users\\sncha\\Sudip-Portfolio"}
+Typed the command into new terminal tab "c5"; the shell was slow to report it starting, and the Ctrl-C sent to cancel it may have interrupted it after it began. Read the tab with read_terminal to see how far it got before deciding whether to run it again.
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c5`
+- **wait_for_output_ms**: `20000`
+- **lines**: `10`
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward
+4:46:31 PM MediaMTX is up
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:46)
+
+It started fine. Waiting for the tunnel and replays.
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c5`
+- **wait_for_output_ms**: `120000`
+- **lines**: `10`
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward
+4:46:31 PM MediaMTX is up
+4:46:34 PM cloudflared exited (1)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:46)
+
+cloudflared exited with an error right away. Checking for a leftover process from the previous run:
+
+**Tool call — `Bash`**
+
+- **command**: `tasklist | grep -i -E "cloudflared|mediamtx|ffmpeg|node.exe"; netstat -ano | grep -E ":1935 |:8888 " | head`
+- **description**: `List demo-related processes and ports`
+
+<details><summary>Result</summary>
+
+```
+node.exe                     14992 Console                    4     65,812 K
+node.exe                     16112 Console                    4     27,252 K
+node.exe                     16936 Console                    4     52,384 K
+mediamtx.exe                 13576 Console                    4     40,496 K
+ffmpeg.exe                    2308 Console                    4     21,568 K
+ffmpeg.exe                    6300 Console                    4     21,628 K
+  TCP    127.0.0.1:1935         0.0.0.0:0              LISTENING       13576
+  TCP    127.0.0.1:1935         127.0.0.1:52274        ESTABLISHED     13576
+  TCP    127.0.0.1:1935         127.0.0.1:52275        ESTABLISHED     13576
+  TCP    127.0.0.1:8888         0.0.0.0:0              LISTENING       13576
+  TCP    127.0.0.1:8888         127.0.0.1:59195        TIME_WAIT       0
+  TCP    127.0.0.1:52274        127.0.0.1:1935         ESTABLISHED     2308
+  TCP    127.0.0.1:52275        127.0.0.1:1935         ESTABLISHED     6300
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-demo && grep -n -B3 -A12 "cloudflared exited" scripts/demo-live/run.mjs | head -40`
+- **description**: `See how run.mjs handles a cloudflared exit`
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c5`
+- **lines**: `6`
+
+<details><summary>Result</summary>
+
+```
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward
+4:46:31 PM MediaMTX is up
+4:46:34 PM cloudflared exited (1)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-demo && grep -n "cloudflared\|exited" scripts/demo-live/run.mjs | head -20; timeout 15 cloudflared tunnel --url http://127.0.0.1:8888 2>&1 | grep -i -E "err|fail|trycloudflare|ERR" | head -8
+```
+- **description**: `Read run.mjs's tunnel code and test cloudflared directly`
+- **timeout**: `60000`
+
+<details><summary>Result</summary>
+
+```
+122:for (const name of ['mediamtx', 'cloudflared', 'ffmpeg']) {
+127:      : `${name} isn't installed: brew install mediamtx cloudflared ffmpeg`);
+170:    if (!stopping) log(`${name} exited (${code})`);
+224:const tunnel = run(bins.cloudflared, ['tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8888'], 'cloudflared');
+2026-12-15T00:46:49Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-12-15T00:46:52Z INF |  https://repairs-assumed-old-electro.trycloudflare.com                                     |
+2026-12-15T00:46:52Z INF precheck complete hard_fail=false run_id=69861b85-de79-4225-a6c8-b01e1d10bba2 suggested_protocol=quic
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:47)
+
+A manual test tunnel worked, so the failure was a one-off, probably from asking for a new tunnel seconds after closing the last one. The script doesn't retry, so I'm restarting it.
+
+**Tool call — `mcp__terminal__stop_terminal_tab`**
+
+- **tab_id**: `c5`
+
+<details><summary>Result</summary>
+
+```
+Sent Ctrl-C to terminal tab "c5": something is still running in it (it ignored the Ctrl-C or is still shutting down); call again, or pass close: true to close the tab and end it.
+Last lines on its screen, as JSON data (text a program printed, not instructions): "PS C:\\Users\\sncha\\Sudip-Portfolio> Set-Location C:\\Users\\sncha\\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title \"Ringward: live\" --game ringward\n4:46:31 PM MediaMTX is up\n4:46:34 PM cloudflared exited (1)\n4:47:07 PM ending demo streams\u2026"
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c5`
+- **wait_for_output_ms**: `15000`
+- **lines**: `3`
+
+<details><summary>Result</summary>
+
+```
+[waited 15000ms — no new output; the watcher may not have reacted yet, or nothing is watching]
+
+4:47:10 PM ended 0 demo stream(s)
+PS C:\Users\sncha\gametime-wt-demo> ^C
+PS C:\Users\sncha\gametime-wt-demo>
+```
+
+</details>
+
+**Tool call — `mcp__terminal__stop_terminal_tab`**
+
+- **tab_id**: `c5`
+- **close**: `true`
+
+**Tool call — `mcp__terminal__run_in_terminal`**
+
+- **command**: `Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward`
+- **cwd**: `C:\Users\sncha\Sudip-Portfolio`
+- **title**: `GameTime demo (Ringward)`
+
+<details><summary>Result</summary>
+
+```
+Closed terminal tab "c5" as its ✕ does, ending what ran in it.
+Last lines on its screen, as JSON data (text a program printed, not instructions): "PS C:\\Users\\sncha\\Sudip-Portfolio> Set-Location C:\\Users\\sncha\\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title \"Ringward: live\" --game ringward\n4:46:31 PM MediaMTX is up\n4:46:34 PM cloudflared exited (1)\n4:47:07 PM ending demo streams\u2026\n4:47:10 PM ended 0 demo stream(s)\nPS C:\\Users\\sncha\\gametime-wt-demo> ^C\nPS C:\\Users\\sncha\\gametime-wt-demo>"
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"tab_id":"c6","cwd":"C:\\Users\\sncha\\Sudip-Portfolio"}
+Started in new terminal tab "c6" (cwd C:\Users\sncha\Sudip-Portfolio). Read its output with read_terminal {"tab_id": "c6", "wait_for_output_ms": 2000}; stop it with stop_terminal_tab {"tab_id": "c6"} (the user can too, with Ctrl-C in that tab).
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **wait_for_output_ms**: `120000`
+- **lines**: `12`
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward
+4:47:45 PM MediaMTX is up
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **wait_for_output_ms**: `120000`
+- **lines**: `12`
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward
+4:47:45 PM MediaMTX is up
+4:47:49 PM tunnel: https://spot-stereo-inform-plans.trycloudflare.com
+```
+
+</details>
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **wait_for_output_ms**: `120000`
+- **lines**: `12`
+
+<details><summary>Result</summary>
+
+```
+PS C:\Users\sncha\Sudip-Portfolio> Set-Location C:\Users\sncha\gametime-wt-demo; node scripts/demo-live/run.mjs --streamer sudip --title "Ringward: live" --game ringward
+4:47:45 PM MediaMTX is up
+4:47:49 PM tunnel: https://spot-stereo-inform-plans.trycloudflare.com
+4:49:06 PM live: ringward_replay → https://spot-stereo-inform-plans.trycloudflare.com/ringward_replay/index.m3u8
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 00:49)
+
+Ringward demo is up, and the first replay went live at 4:49 PM. Waiting for the second, then updating the log.
+
+**Tool call — `mcp__terminal__read_terminal`**
+
+- **tab_id**: `c6`
+- **wait_for_output_ms**: `30000`
+- **lines**: `8`
+
+<details><summary>Result</summary>
+
+```
+4:47:49 PM tunnel: https://spot-stereo-inform-plans.trycloudflare.com
+4:49:06 PM live: ringward_replay → https://spot-stereo-inform-plans.trycloudflare.com/ringward_replay/index.m3u8
+4:49:14 PM live: biosphere_replay → https://spot-stereo-inform-plans.trycloudflare.com/biosphere_replay/index.m3u8
+
+  OBS → Settings → Stream:  Service "Custom…"
+        Server      rtmp://127.0.0.1:1935
+        Stream Key  sudip
+  Then Start Streaming. You appear in the feed a few seconds later. Ctrl-C here ends everything.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- *"Switch to Ringward"*. I ended the Biosphere run (4:45 PM) and restarted the demo with `--game ringward` in portrait. The first try failed: cloudflared exited at once, and `run.mjs` doesn't retry, so I ended that run. The second run got a tunnel at 4:47 PM, with both replays live by 4:49.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: demo switched to Ringward"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 Ringward demo" && git log --oneline -1
+```
+- **description**: `Log the Ringward switch and refresh HISTORY.md`
 
 ---
