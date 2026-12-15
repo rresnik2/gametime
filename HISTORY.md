@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `a70fb55 History: Dec 14 wrap (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `cb80dba History: Dec 14 #207 (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 26 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 27 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The PR is open and CI is running. In the meantime I'm updating the log and history:
+> #207's database job passes now, all 19 checks. Updating its description, then the log and history:
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 02:10
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 02:17
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -74331,5 +74331,1471 @@ EOF
 grep -c "#207" artifact-5-gametime.md; git commit -qam "Artifact 5 log: #207 moderation runbook, issue assignments" && git push -q 2>&1 | tail -1; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/#206 OBS guide screenshots (closes #68) in `gametime-wt-68`;/#206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`;/' HISTORY.md && git diff | grep "^+" | grep -o -E "sk_live[^ ]*|eyJ[A-Za-z0-9_-]{20,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|edu)" | sort -u; git commit -qam "History: Dec 14 #207" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
 ```
 - **description**: `Log #207, refresh HISTORY.md, scan and push both`
+
+<details><summary>Result</summary>
+
+```
+4
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+sk_live[^
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+cb80dba History: Dec 14 #207
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:10)
+
+The only scan hit is my own search pattern recorded in the transcript, not a secret. Checking CI on #207:
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/207`
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 207,
+    "url": "https://github.com/rresnik2/gametime/pull/207",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "Moderation runbook and open-reports view (P3-DATA-04, #56)",
+    "state": "open",
+    "draft": false,
+    "base": "main",
+    "head": "feat/moderation-runbook",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 0,
+    "failing": 0,
+    "pending": 1,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "reviewDecision": "REVIEW_REQUIRED",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "BLOCKED",
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "The repository doesn't allow auto-merge; an admin can turn on \"Allow auto-merge\" in its settings on GitHub.",
+    "auto_archive_on_close": false
+  },
+  "otherBoundPrs": [
+    {
+      "number": 204,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/204",
+      "title": "The Biosphere Realm: OBS stream readability notes, hide the session panel in the stream view (P3-GAME-07, #131)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 205,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/205",
+      "title": "Ringward: OBS-to-phone readability check and 5-second test (P2-GAME-04, #30)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 206,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/206",
+      "title": "OBS guide screenshots and OBS 33 names (P3-DES-01, #68)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 196,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/196",
+      "title": "Add HISTORY.md: record of my Claude Code sessions on GameTime",
+      "checks": "passed",
+      "auto_fix": false
+    }
+  ]
+}
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:10)
+
+Only one check is listed, so I'm confirming that the CI workflow actually started for this branch:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && gh run list --branch feat/moderation-runbook --limit 5 --json name,status,conclusion,event --jq '.[] | "\(.name) \(.event) \(.status) \(.conclusion)"'; gh pr checks 207 2>&1 | head
+```
+- **description**: `List CI runs and checks for the #207 branch`
+
+<details><summary>Result</summary>
+
+```
+CI pull_request in_progress 
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030452	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030106	
+Edge Functions (Deno lint, check)	pass	8s	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030355	
+Engine (session rules, Biosphere end to end)	pass	17s	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202029723	
+Game (Ringward typecheck, test, build)	pass	29s	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030275	
+Vercel Preview Comments	pass	0	https://vercel.com/github	
+Vercel – gametime	pending	0	https://vercel.com/reeces-projects-2fd1a8e7/gametime/DCnJnqku2p5njGNBZ9TwBrS6ay2W	Vercel is deploying your app
+Vercel – ringward	pending	0	https://vercel.com/reeces-projects-2fd1a8e7/ringward/GekpPxU7QLAMRDJxNRmMy1enqu4G	Vercel is deploying your app
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The log and history are pushed. You're assigned to #49, #51, #54, #158 and #56, and PR #207 for #56 (the moderation runbook, a review view and a database test) is open. Its Database CI job, the first run of the new test, is still going, so the test isn't verified yet.
+```
+- **ask**: `Check #207's database tests and then start the next issue?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Yes, carry on"
+ },
+ {
+  "label": "Stop here"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:11)
+
+The log and history commits are pushed, and I've picked up #56, the moderation runbook. Its PR is open, but its new database test hasn't run yet.
+
+**Issue assignments.** These are Reece's issues that we'd already worked on. You're now assigned on them, with Reece kept on:
+- **#49** Report and block (PR #202)
+- **#51** Chat filter settings (PR #203)
+- **#54** Chat filters (PR #201)
+- **#158** The `is_blocked_by` hole, closed by #159. It had no assignee before.
+
+#39, #40, #41, #43, #31 and #35 were already yours. #50 (share a stream) is still only Reece's: PR #189 for it was closed without merging, since decision 032 moved sharing to v2. Tell me if you want your name on it anyway.
+
+**Next issue: #56 (moderation runbook).** It was Reece's, so I assigned you first. [PR #207](https://github.com/rresnik2/gametime/pull/207) closes it and adds:
+- **`docs/moderation.md`**, the step-by-step runbook:
+  - Who checks reports (both of you): daily, and hourly during a playtest or demo.
+  - How to read the open reports, and a simple table for deciding what to do.
+  - How to remove a message or end a stream. Ending a stream in the database doesn't stop the video: the IVS channel has to be stopped too, and the runbook says how.
+  - How to suspend an account (a Supabase ban, which can take up to an hour to kick in) or close it, and how to mark each report done.
+- **A saved query for open reports** (`private.open_reports`). It shows each report with the reported message, stream or profile. Only the team can read it, not the app.
+- **A database test** that walks through the whole runbook on the sample data. Your issue asked for one trial run of the process.
+
+**Not verified yet.** I couldn't run the database test on your PC: Docker Desktop is installed, but it never finished setting up, because WSL has no Linux distribution. That means CI's database job is the test's first run, and it's still in progress. The other checks that have finished passed. The PR description says this so Reece knows.
+
+**Waiting on Reece:** #204, #205, #206 and #207 (plus #196 for the history).
+
+### 🧑 Me (2026-12-15 02:11)
+
+Yes, carry on
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Check #207's database tests",
+  "status": "in_progress"
+ },
+ {
+  "content": "Pick the next issue and assign myself",
+  "status": "pending"
+ },
+ {
+  "content": "Work the issue and open a PR",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Checking #207's CI, then picking up the next issue.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (4 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-56 && gh pr checks 207 2>&1 | grep -v Vercel`
+- **description**: `Read #207's CI results`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030452	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030106	
+Edge Functions (Deno lint, check)	pass	8s	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030355	
+Engine (session rules, Biosphere end to end)	pass	17s	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202029723	
+Game (Ringward typecheck, test, build)	pass	29s	https://github.com/rresnik2/gametime/actions/runs/49444501599/job/152202030275
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && gh run view 49444501599 --json jobs,createdAt --jq '.createdAt, (.jobs[] | "\(.name) | \(.status) | \(.startedAt) | " + ([.steps[]? | select(.status!="completed") | .name] | join(",")))'; date -u +%H:%M
+```
+- **description**: `See where the database job is`
+
+<details><summary>Result</summary>
+
+```
+2026-12-15T02:10:24Z
+Engine (session rules, Biosphere end to end) | completed | 2026-12-15T02:10:27Z | 
+Database (migrations, seed, RLS tests) | in_progress | 2026-12-15T02:10:27Z | Start Supabase (applies migrations and seed),Lint schema,RLS tests,Generated types are up to date,Post Run actions/setup-node@v5,Post Run actions/checkout@v5
+Game (Ringward typecheck, test, build) | completed | 2026-12-15T02:10:27Z | 
+Edge Functions (Deno lint, check) | completed | 2026-12-15T02:10:27Z | 
+App (lint, typecheck, test, web build) | in_progress | 2026-12-15T02:10:28Z | Build web,Post Run actions/setup-node@v5,Post Run actions/checkout@v5
+02:11
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:11)
+
+The database job is starting Supabase now, which takes a few minutes. Meanwhile I'm looking at what's open:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && python -I - "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" <<'EOF'
+import json,re,sys,os,subprocess
+iss=json.loads(subprocess.run(['gh','issue','list','--state','open','--limit','300','--json','number,title,assignees,body,labels'],capture_output=True,text=True,encoding='utf-8').stdout)
+prs=json.loads(subprocess.run(['gh','pr','list','--state','open','--limit','100','--json','number,body,title'],capture_output=True,text=True,encoding='utf-8').stdout)
+covered={}
+for p in prs:
+    for n in re.findall(r'(?i)(?:closes|fixes|part of)\s+#(\d+)',(p['body'] or '')+p['title']): covered.setdefault(int(n),[]).append(p['number'])
+for i in sorted(iss,key=lambda x:x['number']):
+    b=i['body'] or ''
+    g=lambda k: (re.search(r'\*\*'+k+r':\*\*\s*([^·\n]+)',b) or [None,'?'])[1].strip()
+    a=','.join(x['login'] for x in i['assignees'])
+    print(f"#{i['number']} [{a}] size={g('Size')} blocked={g('Blocked on')} dep={g('Depends on')[:40]} prs={covered.get(i['number'],'')} :: {i['title'][:60]}")
+EOF
+```
+- **description**: `List open issues with owner, blockers and open PRs`
+- **timeout**: `120000`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+#15 [rresnik2] size=M blocked=� dep=P2-APP-06, P2-DATA-03 prs= :: [P2-APP-07] Edit profile
+#17 [rresnik2] size=M blocked=� dep=P2-APP-04 prs= :: [P2-APP-09] Web and tablet feed layout
+#20 [rresnik2] size=S blocked=� dep=� prs= :: [P2-DATA-03] Avatars storage bucket
+#25 [rresnik2] size=M blocked=� dep=P2-VID-01, P2-APP-04 prs= :: [P2-VID-02] Feed playback lifecycle and performance
+#30 [SudipKing] size=S blocked=� dep=P2-GAME-02 prs=[205] :: [P2-GAME-04] Stream readability pass
+#31 [SudipKing] size=S blocked=� dep=P2-GAME-03 prs=[197] :: [P2-GAME-05] Playtest #1
+#32 [rresnik2] size=M blocked=� dep=Phase 1: approved wireframes prs= :: [P2-DES-01] High-fidelity: auth, onboarding, feed, profiles
+#35 [SudipKing] size=M blocked=� dep=P2-DES-01 prs=[199] :: [P2-DES-04] High-fidelity: Go Live, chat, Discover, safety
+#41 [SudipKing] size=M blocked=� dep=P3-APP-01, P3-VID-02, P3-APP-05 prs=[193, 193] :: [P3-APP-03] Live dashboard
+#42 [rresnik2] size=S blocked=� dep=P3-APP-03, P3-DATA-05 prs= :: [P3-APP-04] End-of-stream summary
+#43 [SudipKing] size=L blocked=� dep=P2-APP-04, P2-DES-04 prs=[198] :: [P3-APP-05] Chat overlay and panel
+#44 [rresnik2] size=M blocked=� dep=P2-APP-04 prs= :: [P3-APP-06] Reactions
+#45 [rresnik2] size=S blocked=� dep=P2-APP-06 prs= :: [P3-APP-07] Follow and unfollow
+#46 [rresnik2] size=M blocked=� dep=P3-DATA-03, P2-DES-04 prs= :: [P3-APP-08] Discover tab
+#47 [rresnik2] size=M blocked=� dep=P3-APP-08 prs= :: [P3-APP-09] Game page and filtered feed
+#48 [rresnik2] size=S blocked=� dep=P3-APP-08, P3-DATA-03 prs= :: [P3-APP-10] Search results
+#49 [SudipKing,rresnik2] size=M blocked=� dep=P2-DES-04 prs=[202] :: [P3-APP-11] Report and block
+#50 [rresnik2] size=S blocked=� dep=P2-APP-04 prs= :: [P3-APP-12] Share a stream
+#51 [SudipKing,rresnik2] size=S blocked=� dep=P3-DATA-02 prs=[203] :: [P3-APP-13] Streamer chat filter settings
+#52 [rresnik2] size=S blocked=� dep=P2-DATA-01, P2-APP-01 prs= :: [P3-APP-14] Signed-out prompts and auth hand-off
+#54 [SudipKing,rresnik2] size=M blocked=� dep=� prs=[201] :: [P3-DATA-02] Streamer chat filters
+#55 [rresnik2] size=M blocked=� dep=P2-DATA-02 prs= :: [P3-DATA-03] Discover RPCs
+#56 [SudipKing,rresnik2] size=S blocked=� dep=P3-APP-11 prs=[207] :: [P3-DATA-04] Moderation runbook and report review
+#58 [SudipKing] size=S blocked=� dep=Phase 1: production games list prs= :: [P3-DATA-06] Production games list and original game row
+Traceback (most recent call last):
+  File "<stdi
+… [388 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && PYTHONIOENCODING=utf-8 python -I - <<'EOF' | awk -F'#' '{n=$2+0; if (n>58) print}'
+import json,re,subprocess
+iss=json.loads(subprocess.run(['gh','issue','list','--state','open','--limit','300','--json','number,title,assignees,body'],capture_output=True,text=True,encoding='utf-8').stdout)
+prs=json.loads(subprocess.run(['gh','pr','list','--state','open','--limit','100','--json','number,body,title'],capture_output=True,text=True,encoding='utf-8').stdout)
+covered={}
+for p in prs:
+    for n in re.findall(r'(?i)(?:closes|fixes|part of)\s+#(\d+)',(p['body'] or '')+p['title']): covered.setdefault(int(n),set()).add(p['number'])
+for i in sorted(iss,key=lambda x:x['number']):
+    b=i['body'] or ''
+    g=lambda k: (re.search(r'\*\*'+k+r':\*\*\s*([^·\n]+)',b) or [None,'?'])[1].strip()
+    a=','.join(x['login'] for x in i['assignees'])
+    print(f"#{i['number']} [{a}] size={g('Size')} blocked={g('Blocked on')[:25]} dep={g('Depends on')[:35]} prs={sorted(covered.get(i['number'],[]))} :: {i['title'][:60]}")
+EOF
+```
+- **description**: `List the rest of the open issues`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "C:\Users\sncha\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u26d4' in position 31: character maps to <undefined>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && python -I - <<'EOF' | awk -F'#' '{n=$2+0; if (n>58) print}'
+import json,re,subprocess,sys
+sys.stdout.reconfigure(encoding='utf-8')
+iss=json.loads(subprocess.run(['gh','issue','list','--state','open','--limit','300','--json','number,title,assignees,body'],capture_output=True,text=True,encoding='utf-8').stdout)
+prs=json.loads(subprocess.run(['gh','pr','list','--state','open','--limit','100','--json','number,body,title'],capture_output=True,text=True,encoding='utf-8').stdout)
+covered={}
+for p in prs:
+    for n in re.findall(r'(?i)(?:closes|fixes|part of)\s+#(\d+)',(p['body'] or '')+p['title']): covered.setdefault(int(n),set()).add(p['number'])
+for i in sorted(iss,key=lambda x:x['number']):
+    b=i['body'] or ''
+    g=lambda k: (re.search(r'\*\*'+k+r':\*\*\s*([^·\n]+)',b) or [None,'?'])[1].strip()
+    a=','.join(x['login'] for x in i['assignees'])
+    print(f"#{i['number']} [{a}] size={g('Size')} blocked={g('Blocked on')[:25]} dep={g('Depends on')[:35]} prs={sorted(covered.get(i['number'],[]))} :: {i['title'][:60]}")
+EOF
+```
+- **description**: `List the rest of the open issues`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+#59 [SudipKing] size=M blocked=⛔ D1 dep=Phase 1: video spike prs=[] :: [P3-VID-01] Create-ingest Edge Function
+#60 [SudipKing] size=M blocked=⛔ D1 dep=P3-VID-01 prs=[] :: [P3-VID-02] Video webhook Edge Function
+#61 [SudipKing] size=S blocked=⛔ D1 dep=P3-VID-01 prs=[] :: [P3-VID-03] Stream caps and OBS settings
+#62 [SudipKing] size=S blocked=— dep=P3-VID-02, P3-APP-03 prs=[] :: [P3-VID-04] End-to-end OBS test on every platform
+#65 [SudipKing] size=M blocked=— dep=P2-GAME-05 prs=[] :: [P3-GAME-03] Polish and tuning
+#67 [SudipKing] size=S blocked=— dep=P3-GAME-01, P3-VID-04 prs=[] :: [P3-GAME-05] Playtest #2 through the real Go Live path
+#68 [SudipKing] size=S blocked=— dep=Phase 1: `docs/obs-setup.md` prs=[206] :: [P3-DES-01] In-app OBS guide content
+#69 [rresnik2] size=S blocked=— dep=P3-APP-05, P3-APP-03 prs=[] :: [P3-DES-02] Usability test of the full loop
+#71 [SudipKing] size=S blocked=⛔ D1 dep=P3-VID-01 prs=[180] :: [P3-OPS-02] Provider secrets and webhook URL
+#72 [rresnik2] size=M blocked=— dep=P2-APP-04, P3-APP-05 prs=[] :: [P3-OPS-03] Web end-to-end smoke test
+#73 [rresnik2] size=S blocked=— dep=P3-APP-03 prs=[] :: [P3-OPS-04] Mid-quarter preview builds
+#74 [rresnik2] size=M blocked=— dep=Phase 3 complete prs=[] :: [P4-APP-01] Accessibility audit and fixes
+#75 [rresnik2] size=M blocked=— dep=Phase 3 complete prs=[] :: [P4-APP-02] Polish pass
+#76 [rresnik2] size=M blocked=— dep=Phase 3 complete prs=[] :: [P4-APP-03] Performance pass
+#77 [rresnik2] size=S blocked=— dep=P2-DATA-05, P4-DES-01 prs=[] :: [P4-DATA-01] Production streamers and schedule
+#78 [rresnik2] size=S blocked=— dep=P3-APP-11, P3-DATA-02, P3-DATA-04 prs=[] :: [P4-DATA-02] Safety verification
+#79 [SudipKing] size=M blocked=⛔ D1 dep=P3-VID-02 prs=[177] :: [P4-VID-01] Fallback looping stream for gaps
+#80 [SudipKing] size=M blocked=— dep=P3-GAME-05 prs=[] :: [P4-GAME-01] Game bug fixing and freeze
+#81 [SudipKing] size=S blocked=— dep=P3-GAME-01 prs=[] :: [P4-GAME-02] Record gameplay for the fallback loop and demo
+#82 [rresnik2] size=S blocked=— dep=P2-DATA-05 prs=[] :: [P4-DES-01] Team streaming schedule
+#83 [rresnik2] size=M blocked=— dep=— prs=[] :: [P4-DES-02] Demo script and slides
+#84 [rresnik2] size=S blocked=— dep=P4-APP-02 prs=[] :: [P4-DES-03] Store-style screenshots and demo assets
+#85 [rresnik2] size=M blocked=— dep=Phase 3 complete prs=[] :: [P4-OPS-01] Test plan and regression pass
+#86 [rresnik2] size=S blocked=— dep=P4-OPS-01 prs=[] :: [P4-OPS-02] Bug bash
+#87 [rresnik2] size=
+… [1,675 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:12)
+
+Of the issues without a PR, three are mine and unblocked: #130 (Biosphere public build), #58 (production games list) and #65 (polish). Reading #130 and #58:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for n in 130 58; do echo "######## #$n"; gh issue view $n --json body,comments --jq '.body, ([.comments[] | "--- \(.author.login) \(.createdAt[0:10]): \(.body[0:500])"] | join("\n"))'; done
+```
+- **description**: `Read #130 and #58`
+
+<details><summary>Result</summary>
+
+```
+######## #130
+- **Size:** S · **Owner:** Sudip · **Depends on:** — · **Blocked on:** —
+
+[decision 017](decisions/017-biosphere-in-mvp.md): The Biosphere Realm ships in the MVP alongside Ringward. Ringward keeps priority.
+
+- [ ] A production URL for `games/the-biosphere-realm/` (it loads `../engine/gametime-engine.js`, so deploy `games/` or bundle the engine), recorded in `AGENTS.md`
+- [ ] CI runs `npm run test:games` when `games/the-biosphere-realm/` or `games/engine/` changes
+- [ ] Its production `games` row (P3-DATA-06) points at the URL
+
+---
+Ticket `P3-GAME-06` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+######## #58
+- **Size:** S · **Owner:** Sudip · **Depends on:** Phase 1: production games list · **Blocked on:** —
+
+Production has no games; `supabase/seed.sql` is local-only and must never be pushed.
+
+- [ ] A migration (or a reviewed service-role script) inserts the production games list, including both original games, Ringward and The Biosphere Realm ([decision 017](https://github.com/rresnik2/gametime/blob/main/docs/decisions/017-biosphere-in-mvp.md)), with `is_original = true`, their colors and cover art
+- [ ] Adds a `play_url` column for the original game's web build, if P3-APP-09 needs it
+- [ ] Verified on the hosted project with `--remote`
+
+---
+Ticket `P3-DATA-06` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+--- rresnik2 2026-12-08: Reopened: #140 merged and its list is on the hosted project (Dec 8, 2026; decision 025), checked through production onboarding. Left: cover art (`games.cover_art_url` is null until P3-GAME-01 makes it).
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:AGENTS.md | grep -n -i "ringward\.\|vercel\|biosphere" | cut -c1-200 | head -15; git show origin/main:package.json | grep -n "test:games\|test:engine"; git show origin/main:.github/workflows/ci.yml | grep -n -A12 "name: Engine" | head -30; git show origin/main:supabase/migrations/20261209000700_ringward_cover_art.sql | head -30; ls games 2>/dev/null; git ls-tree --name-only origin/main games/ games/the-biosphere-realm/ | head -30
+```
+- **description**: `Check how Ringward deploys, CI for games, and cover art`
+
+<details><summary>Result</summary>
+
+```
+72:  and a duo mode in Ringward) and decision 017 (The Biosphere Realm ships too). v2 work (Play
+104:| Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
+114:| Demo streams without IVS | `scripts/demo-live/` ([decision 033](docs/decisions/033-demo-streams-without-ivs.md), temporary): OBS → MediaMTX on the presenter's Mac → Cloudflare quick tunnel �
+132:| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; final art drawn in code since Dec 10, 
+133:| Session engine (proposed, decision 014) | `games/engine/gametime-engine.js`: roles (optional host, players, viewers, AIs) and the house rules every game shares; rules and adapter contract in `ga
+134:| Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Rea
+135:| Viewer Edge Functions | `ringward-launch` (P3-DATA-07): viewer launches into a live Ringward stream, sent to the host on `ringward:<stream_id>`; `biosphere-omen` (P3-DATA-09): viewer omens on `b
+139:**Creating The Biosphere Realm's Vercel project (Reece, or Sudip in a browser; #130):** Vercel
+141:`the-biosphere-realm`; Root Directory `games/the-biosphere-realm`; "Include files outside the Root
+144:`vercel.json`); Node.js 24.x; production branch `main`; automatic Git previews on and **Skip
+147:key. Vercel promotes the first deployment to production whatever its branch, so redeploy `main`
+153:Locally they come from `.env` (local Supabase); Vercel (production, preview) and EAS (preview,
+156:a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never with an
+188:  with the number the user sees); Vercel's CLI runs its own device flow. Never ask for or paste
+190:- **Vercel** promotes a new project's first deployment to production regardless of branch.
+58:    "test:games": "node --test \"games/engine/test/*.test.cjs\" \"games/the-biosphere-realm/test/*.test.cjs\"",
+fatal: ambiguous argument 'origin\main;.github\workflows\ci.yml': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+-- Ringward's cover art (P3-GAME-01, #63; the last item of P3-DATA-06, #58).
+--
+-- The image is games/ringward/public/cover.png (512 × 512 PNG, drawn in code by the
+… [865 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:12)
+
+#130 is mostly prepared on main already: the build script, `vercel.json`, the cover image and setup notes in AGENTS.md. Reading what's left:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:AGENTS.md | sed -n 136,150p; git show "origin/main:.github/workflows/ci.yml" > "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/ci.yml"; grep -n -A14 "engine:" "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/ci.yml" | head -22; gh pr list --state all --search "130 in:body" --json number,state,title --jq '.[] | "#\(.number) \(.state) \(.title)"' | head
+```
+- **description**: `Read the Biosphere Vercel notes, the CI job and #130 PRs`
+
+<details><summary>Result</summary>
+
+```
+| Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
+| CI failure triage | `.github/workflows/ci-triage.yml` (runs when CI fails; comments on the PR) and `scripts/ci-triage/` (questions in `questions.mjs`, live check `probe.mjs`, tests `npm run test:scripts`) |
+
+**Creating The Biosphere Realm's Vercel project (Reece, or Sudip in a browser; #130):** Vercel
+dashboard → Add New → Project → import `rresnik2/gametime` again, like Ringward's. Project name
+`the-biosphere-realm`; Root Directory `games/the-biosphere-realm`; "Include files outside the Root
+Directory in the Build Step" **on** (the default; the build copies `../engine/`); Framework Preset
+"Other" with no dashboard overrides (no install, `node build-web.mjs`, output `dist/web` come from its
+`vercel.json`); Node.js 24.x; production branch `main`; automatic Git previews on and **Skip
+deployment** for unaffected changes **off** (an engine-only change is outside the Root Directory);
+no environment variables until host sign-in (#132) needs the public Supabase URL and publishable
+key. Vercel promotes the first deployment to production whatever its branch, so redeploy `main`
+afterwards. Check `<url>/?session&host&players=2&ai=2&viewers=40` (world draws, session panel,
+no console errors, `<url>/engine/gametime-engine.js` is 200), then record the URL in the Original
+games row above and add a migration that sets the row's `play_url`.
+fatal: ambiguous argument 'origin\main;.github\workflows\ci.yml': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+#139 MERGED The Biosphere Realm: deployable build and Vercel config (P3-GAME-06)
+#190 MERGED The Biosphere Realm: stream view for phones and cover art (P3-GAME-07, #58)
+#140 MERGED Production games list and games.play_url (P3-DATA-06)
+#188 MERGED Ringward: final art, title screen, feedback effects, readability pass (#63, #65, #30)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:12)
+
+#130 just needs the Vercel project created in Reece's Vercel team, which is a dashboard step for one of you, not code. Back to #207's database job:
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime && gh pr checks 207 2>&1 | grep -v Vercel | cut -f1,2`
+- **description**: `Read #207's CI results`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:12)
+
+Still running. Reading #65 and Reece's #52 meanwhile:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for n in 65 52; do echo "######## #$n"; gh issue view $n --json body,comments --jq '.body, ([.comments[] | "--- \(.author.login) \(.createdAt[0:10]): \(.body[0:600])"] | join("\n"))'; done; git grep -n -i "sign-up sheet\|SignUpSheet\|requireAuth\|useRequireAccount\|signed.out" origin/main -- src | cut -c1-170 | head -12
+```
+- **description**: `Read #65 and #52 and look for existing sign-up prompts`
+
+<details><summary>Result</summary>
+
+```
+######## #65
+- **Size:** M · **Owner:** Sudip · **Depends on:** P2-GAME-05 · **Blocked on:** —
+
+- [ ] Feedback effects (hits, score pops, round end) that read on a small screen
+- [ ] Difficulty and pacing (round length, or how a long session progresses) tuned from playtest #1; changes noted in `docs/game/playtests.md`
+
+---
+Ticket `P3-GAME-03` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+######## #52
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-01, P2-APP-01 · **Blocked on:** —
+
+Flow 1: sign-up is optional until you chat or follow.
+
+- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+- [ ] After signing up, the user returns to the same stream and the action completes
+- [ ] Favorites picked during onboarding carry over (per D4)
+
+---
+Ticket `P3-APP-14` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+
+origin/main:src/app/(tabs)/profile.tsx:14: * The Profile tab (P2-APP-06, wireframe P1). Signed out: the way into sign-up and log-in. Signed
+origin/main:src/features/auth/session.tsx:8:  /** The signed-in session, or null when signed out. */
+origin/main:src/features/auth/session.tsx:20:  // Without Supabase settings (for example a web export without env vars) everyone is signed out.
+origin/main:src/features/favorites/store.ts:7: * AsyncStorage on native, local storage on web). Signed-out feeds pass them to `get_feed`;
+origin/main:src/features/feed/__tests__/feed-states.test.tsx:80:  it('shows C0 when nobody is live, with the device’s games for a signed-out viewer', async () => {
+origin/main:src/features/feed/__tests__/feed-states.test.tsx:133:  it('asks a signed-out viewer to sign up on Following', async () => {
+origin/main:src/features/feed/live-feed.tsx:275:      ) : feed.status === 'signed-out' ? (
+origin/main:src/features/feed/use-feed.ts:10:export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
+origin/main:src/features/feed/use-feed.ts:15: * (P2-VID-03). Signed-out viewers send their device's favorite games (decision 004).
+origin/main:src/features/feed/use-feed.ts:39:        setStatus('signed-out');
+origin/main:src/features/feed/viewer-heartbeat.ts:15:/** A random version 4 UUID. Not a secret: it only tells one signed-out viewer from another. */
+origin/main:src/features
+… [187 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for b in $(gh pr list --state open --json headRefName --jq '.[].headRefName'); do r=$(git grep -l -i -E "sign.?up sheet|signed.?out|SignUpPrompt|signUpSheet|P3-APP-14" origin/$b -- src 2>/dev/null | grep -v __tests__ | sed "s#origin/$b:##" | tr '\n' ' '); [ -n "$r" ] && echo "$b: $r"; done
+```
+- **description**: `See how open PRs handle signed-out users`
+
+<details><summary>Result</summary>
+
+```
+feat/live-dashboard: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts 
+feat/biosphere-host-omens: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts 
+docs/provider-secrets: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts 
+feat/fallback-loop: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts 
+feat/ringward-online-duo: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts 
+feat/ringward-viewer-raids: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts 
+feat/ringward-host-signin: src/app/(tabs)/profile.tsx src/features/auth/session.tsx src/features/favorites/store.ts src/features/feed/live-feed.tsx src/features/feed/use-feed.ts src/features/feed/viewer-heartbeat.ts src/features/go-live/eligibility.ts src/features/go-live/go-live-gate.tsx src/test/supabase.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for p in 198 202 201 203; do b=$(gh pr view $p --json headRefName --jq .headRefName); git fetch -q origin $b; echo "== #$p $b"; git grep -n -i -E "signed.?out|sign up|sign-up|!session|session == null|useSession" origin/$b -- 'src/features/chat' 'src/features/safety' 'src/app/stream*' 'src/app/(tabs)' 2>/dev/null | grep -v __tests__ | cut -d: -f2- | cut -c1-170 | head -8; done
+```
+- **description**: `Check signed-out handling in the chat and safety PRs`
+
+<details><summary>Result</summary>
+
+```
+== #198 feat/chat-overlay
+== #202 feat/report-and-block
+== #201 feat/chat-filters
+== #203 feat/chat-filter-settings
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for b in feat/chat-overlay feat/report-and-block; do echo "== $b"; git diff --stat origin/main...origin/$b -- src | tail -15; git grep -n -i -E "signed|sign up|sign-up|signUp|log in" origin/$b -- src/features | grep -v __tests__ | grep -v "^origin/$b:src/features/\(feed\|favorites\|auth\|go-live\|onboarding\|profile\)" | cut -d: -f2- | cut -c1-170 | head -8; done
+```
+- **description**: `See what the chat and safety PRs add and their signed-out text`
+
+<details><summary>Result</summary>
+
+```
+== feat/chat-overlay
+fatal: bad revision 'origin/main...origin/feat/chat-overlay'
+fatal: unable to resolve revision: origin/feat/chat-overlay
+== feat/report-and-block
+fatal: bad revision 'origin/main...origin/feat/report-and-block'
+fatal: unable to resolve revision: origin/feat/report-and-block
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for b in feat/chat-overlay feat/report-and-block; do git fetch -q origin "+refs/heads/$b:refs/remotes/origin/$b"; echo "== $b"; git diff --stat origin/main...origin/$b -- src | tail -4; git grep -n -i -E "signed|sign up|sign-up|signUp|log in" origin/$b -- src/features src/app | grep -v __tests__ | grep -E "chat|safety|stream" | cut -d: -f2- | cut -c1-180 | head -8; done
+```
+- **description**: `See what the chat and safety PRs do for signed-out viewers`
+
+<details><summary>Result</summary>
+
+```
+== feat/chat-overlay
+ src/features/feed/live-feed.tsx                  | 259 +++++++++--------
+ src/features/feed/stream-card.tsx                |  45 ++-
+ src/theme/tokens.ts                              |   2 +
+ 12 files changed, 1388 insertions(+), 114 deletions(-)
+src/app/(tabs)/_layout.tsx:12:  // First open on a device: pick games before the feed (O2). Signed-in users skip it, and so does
+src/app/(tabs)/profile.tsx:14: * The Profile tab (P2-APP-06, wireframe P1). Signed out: the way into sign-up and log-in. Signed
+src/app/(tabs)/profile.tsx:33:        <View style={styles.signedOut}>
+src/app/(tabs)/profile.tsx:37:          <AppText color="textSecondary">Sign up to follow streamers and go live.</AppText>
+src/app/(tabs)/profile.tsx:39:            <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+src/app/(tabs)/profile.tsx:40:            <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
+src/app/(tabs)/profile.tsx:54:            Signed in as {session.user.email}
+src/app/(tabs)/profile.tsx:79:  signedOut: { flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.md, maxWidth: 480, width: '100%', alignSelf: 'center' },
+== feat/report-and-block
+ src/features/safety/settings-screens.tsx           | 237 +++++++++++++
+ src/test/render.tsx                                |   5 +-
+ src/theme/tokens.ts                                |   2 +
+ 24 files changed, 2569 insertions(+), 127 deletions(-)
+src/app/(tabs)/profile.tsx:37:          <AppText color="textSecondary">Sign up to follow streamers and go live.</AppText>
+src/features/chat/api.ts:76:/** Posts a message as the signed-in viewer and returns it as saved. */
+src/features/chat/chat-panel.tsx:33:  signedIn: boolean;
+src/features/chat/chat-panel.tsx:34:  /** The signed-in viewer: their own messages have no report or block. */
+src/features/chat/chat-panel.tsx:59:  const { messages, status, signedIn } = chat;
+src/features/chat/chat-panel.tsx:112:    } else if (result.reason === 'signed-out') router.push('/auth/sign-up');
+src/features/chat/chat-panel.tsx:191:      ) : !signedIn ? (
+src/features/chat/chat-panel.tsx:192:        <View style={styles.signedOut}>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:13)
+
+#52 can't land cleanly yet: the chat and report/block screens it changes are still in open PRs (#198, #202), and follow and reactions aren't built. Checking what's left on #65:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && gh pr view 188 --json body --jq .body | grep -n -i -B1 -A3 "#65\|pacing\|difficulty" | head -25; echo ====; gh pr view 197 --json title,state,body --jq '.title, .state, (.body[0:1200])'
+```
+- **description**: `See what #188 did for #65 and what playtest PR #197 holds`
+
+<details><summary>Result</summary>
+
+```
+3-Closes #63
+4:Part of #65
+5-Part of #30
+6-Part of #58
+7-
+--
+26-
+27:## #65 P3-GAME-03 Polish and tuning: effects done, tuning left
+28-Effects (`src/fx.ts`, 9 unit tests): sparks off the shield (more, gold and a ring for a perfect); "+N" pops that punch in and settle beside the ball's path, with PERFECT! over perfect blocks; BONK! on a red comic burst with a splash ring and droplets, flash, squash and shake; the HUD bubble bursts; the multiplier punches in when it rises; the timer turns red and pulses each second in the last 10; the result card drops in with a bounce, with petals for STILL SWIMMING and a jolt and stars for DIZZY! / VIEWERS WIN.
+29-
+30:**Left: tuning from playtest #1 findings** (difficulty and pacing, noted in `docs/game/playtests.md`). Playtest #1 (#31) hasn't run yet; Reece runs it before Dec 15.
+31-
+32-## #30 P2-GAME-04 Stream readability pass: the browser part done
+33-- The design doc already declares **portrait (9:16)** as the primary orientation; I added a readability section.
+====
+Playtest #1 kit: watch in the app through the demo setup (#31)
+OPEN
+Part of #31.
+
+Since #195 (decision 033) merged, the phone viewer in playtest #1 can watch Ringward in the real GameTime feed instead of a video call screen share. That's a closer test of readability and joining partway, because the viewer sees the feed card, its caption and the action rail over the game.
+
+- `docs/game/playtests.md`: the "not tested" note, the checklist (demo-live setup, OBS at 1080×1920, `--no-replays`, a dry run the day before and `--clean` after), the run sheet's joining-partway step, and the findings template's "watched via" line. The video call stays as the fallback.
+- `PHASE_2_PLAN.md`: the #31 status line.
+
+**Left:** running the playtest with 3–5 classmates before Dec 15 and filling in the findings (Reece, in person).
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:13)
+
+#65's remaining part needs playtest #1's findings, which haven't been collected yet. Checking #207's database job again:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && gh pr checks 207 2>&1 | grep Database | cut -f1,2,3; gh run view 49444501599 --json jobs --jq '.jobs[] | select(.name|startswith("Database")) | [.steps[] | "\(.name)=\(.conclusion // .status)"] | join(" | ")'
+```
+- **description**: `Read the database job's step results`
+
+<details><summary>Result</summary>
+
+```
+Database (migrations, seed, RLS tests)	fail	2m21s
+Set up job=success | Run actions/checkout@v5=success | Run actions/setup-node@v5=success | Run npm ci=success | Start Supabase (applies migrations and seed)=success | Lint schema=success | RLS tests=failure | Generated types are up to date=skipped | Post Run actions/setup-node@v5=skipped | Post Run actions/checkout@v5=success | Complete job=success
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime && gh run view 49444501599 --log-failed 2>&1 | sed 's/^.*Z //' | grep -v "^\s*$" | grep -i -E "moderation|not ok|fail|#|error|plan" | head -40`
+- **description**: `Read the failing test output`
+
+<details><summary>Result</summary>
+
+```
+##[group]Run npx supabase test db
+##[endgroup]
+/home/runner/work/gametime/gametime/supabase/tests/moderation.test.sql ........... 
+# Failed test 15: "two actioned, one reviewed, one dismissed"
+#     Results differ beginning at row 1:
+#         have: (actioned,2)
+#         want: (reviewed,1)
+# Looks like you failed 1 test of 19
+Failed 1/19 subtests 
+/home/runner/work/gametime/gametime/supabase/tests/moderation.test.sql         (Wstat: 0 Tests: 19 Failed: 1)
+  Failed test:  15
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.
+##[error]Process completed with exit code 1.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:13)
+
+One of 19 checks failed: the count of closed reports by status came back in a different order than I expected. Checking the status type's definition:
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-56 && git grep -n "report_status" -- supabase/migrations | cut -c1-200`
+- **description**: `Find every definition of the report status type`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261115000000_initial_schema.sql:19:create type public.report_status as enum ('open', 'reviewed', 'actioned', 'dismissed');
+supabase/migrations/20261115000000_initial_schema.sql:207:  status public.report_status not null default 'open',
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && python -I - <<'EOF'
+p='supabase/tests/moderation.test.sql'; s=open(p,encoding='utf-8').read()
+old="""select results_eq(
+  $$ select status::text, count(*)::int from public.reports group by status order by status $$,
+  $$ values ('reviewed', 1), ('actioned', 2), ('dismissed', 1) $$,
+  'two actioned, one reviewed, one dismissed'
+);"""
+new="""select results_eq(
+  $$ select target_type::text, coalesce(nullif(target_id, 'not-an-id'), '') <> '', status::text
+     from public.reports order by target_type, target_id = 'not-an-id' $$,
+  $$ values ('user', true, 'reviewed'), ('user', false, 'dismissed'), ('stream', true, 'actioned'), ('chat_message', true, 'actioned') $$,
+  'the message and the stream are actioned, the account reviewed, the malformed report dismissed'
+);"""
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w',encoding='utf-8').write(s)
+EOF
+grep -n "create type public.report_target" supabase/migrations/20261115000000_initial_schema.sql
+```
+- **description**: `Replace the status count with a per-report check`
+
+<details><summary>Result</summary>
+
+```
+18:create type public.report_target as enum ('user', 'stream', 'chat_message');
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && python -I - <<'EOF'
+p='supabase/tests/moderation.test.sql'; s=open(p,encoding='utf-8').read()
+old="""  $$ select target_type::text, coalesce(nullif(target_id, 'not-an-id'), '') <> '', status::text
+     from public.reports order by target_type, target_id = 'not-an-id' $$,"""
+new="""  $$ select r.target_type::text, r.target_id <> 'not-an-id', r.status::text
+     from public.reports r order by r.target_type, r.target_id = 'not-an-id' $$,"""
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w',encoding='utf-8').write(s)
+EOF
+git -C C:/Users/sncha/gametime-wt-56 diff --stat && cd C:/Users/sncha/gametime-wt-56 && git commit -qam "Moderation test: check each closed report, sort by the enum not its text" && git push -q 2>&1 | grep -v "^remote:"; git log --oneline -1
+```
+- **description**: `Fix the sort, commit and push`
+
+<details><summary>Result</summary>
+
+```
+supabase/tests/moderation.test.sql | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+9cfe098 Moderation test: check each closed report, sort by the enum not its text
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:14)
+
+Pushed; CI is re-running. Meanwhile I'm looking at the Biosphere bug I spotted in the OBS log earlier (`SESSION is not defined` in `ui.js`):
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:games/the-biosphere-realm/src/ui.js | sed -n 585,610p; git show origin/main:games/the-biosphere-realm/index.html | grep -n "<script" ; git grep -n "SESSION\s*=" origin/main -- games/the-biosphere-realm/src | cut -c1-150
+```
+- **description**: `Read the code around ui.js:599 and the script order`
+
+<details><summary>Result</summary>
+
+```
+/* the last few events, quietly, at the foot of the tray; a place-tagged one can be tapped to fly there */
+function renderMiniLog(){
+  const el=$('miniLog');if(!el)return;
+  el.innerHTML=logs.length?logs.slice(0,3).map((l,k)=>{
+    const t=`<span class="yr">Y${l.y}</span> ${l.m}`;
+    return l.x!=null?`<button class="ml" data-x="${l.x}" data-y="${l.wy}" style="border-left-color:${css(l.c)}" title="Go there">${t}</button>`
+      :`<p class="ml" style="border-left-color:${css(l.c)}">${t}</p>`}).join(''):'<p class="ml empty">Nothing has happened yet.</p>';
+}
+$('miniLog').addEventListener('click',e=>{const b=e.target.closest('button.ml');if(b){follow=false;flyTo(+b.dataset.x,+b.dataset.y,Math.max(cam.tpz,3*dpr))}});
+
+/* a power or a frame that throws must never stop the world: the error is reported once and play goes on */
+let errAt=0;const errSeen=new Set();
+function reportErr(e,where){
+  const m=(e&&e.message)||String(e);
+  if(!errSeen.has(m)){errSeen.add(m);console.error(`[${where}]`,e)}
+  if(performance.now()-errAt>6000){errAt=performance.now();toast('Something went wrong there, but the world carries on.')}
+}
+/* time warp: the hourglass queues years that run in slices of a frame, so the page never freezes,
+   however often it is tapped. At most WARP_MAX years wait in the queue; Esc stops it */
+let warpLeft=0,warpTotal=0;const WARP_MAX=20,WARP_MS=24;
+function warpYears(n){
+  const room=WARP_MAX*YEAR-warpLeft;
+  if(room<=0){toast(`Time is already racing ahead ${WARP_MAX} years. Press Esc to stop it.`);return}
+  const add=Math.min(room,n*YEAR);warpLeft+=add;warpTotal+=add;
+}
+function stopWarp(){if(warpLeft>0){warpLeft=0;warpTotal=0;toast('Time slows to its usual pace.')}}
+152:<script src="src/data.js"></script>
+153:<script src="src/core.js"></script>
+154:<script src="src/sim.js"></script>
+155:<script src="src/culture.js"></script>
+156:<script src="src/world.js"></script>
+157:<script src="src/terrain.js"></script>
+158:<script src="src/sprites.js"></script>
+159:<script src="src/props.js"></script>
+160:<script src="src/people.js"></script>
+161:<script src="src/architecture.js"></script>
+162:<script src="src/audio.js"></script>
+163:<script src="src/fauna.js"></script>
+164:<script src="src/powers.js"></script>
+165:<script src="src/threats.js"></script>
+166:<script src="src/divine.js"></script>
+167:<script src="src/render.js"></script>
+168:<script src="src/chronicle.js"></script>
+169:<script src="src/ruler.js"></script>
+170:<script src="src/codex.js"></script>
+171:
+… [395 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for f in ui stream save render divine powers chronicle; do git show origin/main:games/the-biosphere-realm/src/$f.js | grep -n "SESSION" | sed "s/^/$f.js:/" | cut -c1-200; done | head -20; grep -n "SESSION is not defined" "$APPDATA/obs-studio/logs/"*.txt 2>/dev/null | head -3 | cut -c1-250
+```
+- **description**: `Find SESSION uses in scripts loaded before session.js`
+
+<details><summary>Result</summary>
+
+```
+ui.js:645:  if(speed>0||warpLeft>0)SESSION.tick();
+C:\Users\sncha\AppData\Roaming/obs-studio/logs/2026-12-14 15-47-10.txt:228:15:54:47.260: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+C:\Users\sncha\AppData\Roaming/obs-studio/logs/2026-12-14 16-10-41.txt:166:16:10:51.267: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+C:\Users\sncha\AppData\Roaming/obs-studio/logs/2026-12-14 16-10-41.txt:173:16:12:11.549: [obs-browser: 'Browser'] Error: [frame] ReferenceError: SESSION is not defined (http://127.0.0.1:8092/the-biosphere-realm/src/ui.js:599)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:14)
+
+The log line numbers came from the #131 copy; on main it's `ui.js:645`. Reading that frame function and where the loop starts:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:games/the-biosphere-realm/src/ui.js | sed -n 636,650p; git show origin/main:games/the-biosphere-realm/src/ui.js | grep -n "requestAnimationFrame" | head; git show origin/main:games/the-biosphere-realm/src/save.js | grep -n "requestAnimationFrame\|frame(" | head -3; git show origin/main:games/the-biosphere-realm/src/session.js | sed -n 1,20p
+```
+- **description**: `Read the frame loop and how session.js starts`
+
+<details><summary>Result</summary>
+
+```
+world spiral (a slow frame queued more steps, which made the next frame slower), so a crowded world now runs a
+       little under 9x instead of stuttering. The 1x budget is unchanged */
+    const budget=SIM_BUDGET*(speed===1?1:speed===2?1.4:1.6);
+    acc+=dt*SPS[speed]/1000;let n=0;const t0=performance.now();
+    while(acc>=1&&n<12&&(n===0||performance.now()-t0+stepMs<budget)){const s=performance.now();simStep();stepMs+=(performance.now()-s-stepMs)*.1;acc--;n++}
+    if(acc>=1)acc=.99;
+    alpha=acc;
+  }else alpha=1;
+  /* shared-session actions (players, viewers, AIs; src/session.js) land between sim steps, never inside one */
+  if(speed>0||warpLeft>0)SESSION.tick();
+  if(painting&&hover&&BRUSH.has(tool))applyBrush(hover,dt);
+  updEffects(dt);
+  /* a drawing error must not take the panels, the chronicle or the sim loop down with it */
+  try{draw(dt)}catch(e){reportErr(e,'draw')}
+  panelT+=dt;inspT+=dt;
+624:  requestAnimationFrame(frame);
+658:requestAnimationFrame(frame);
+"use strict";
+/* ============ The Biosphere Realm on the GameTime session engine ============
+   The adapter that plugs this game into games/engine (GTEngine): who can do what in a shared,
+   streamed world.
+
+   - Host (optional, the streamer): plays with the whole power tray as usual, and holds the
+     session controls: viewer omens on or off, chaos omens on or off, AI seats on or off, mute,
+     kick, block. The host can also issue an edict for any kingdom.
+   - Players: each rules one kingdom, with the same moves Claude has as a ruler (ruler.js):
+     war, peace, alliances, villages, patronage, plus a festival. One decree a year.
+   - AIs: rule a kingdom like a player, with the same menu and checks. Any decide() works:
+     the local ruler below (no model, offline), or Claude through the ruler bridge.
+   - Viewers: send an omen to a kingdom they name from a list (rain, harvest, festival, a herd;
+     lightning only when the host allows chaos). Viewers pick WHERE, never WHEN, so a stream a
+     few seconds behind can't make an omen miss, and they can't type anything onto the stream.
+
+   The engine applies actions between simulation steps (ui.js calls SESSION.tick()), checks
+   each one when it is sent and again when it is applied, and keeps viewer impact the same at
+   any audience size. Try it locally: index.html?session&players=2&ai=2&viewers=40&host */
+const SESSION=(()=>{
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-131 && git status -sb | head -1; ls games/the-biosphere-realm/test/; grep -n "readFileSync\|ui.js\|vm\.\|runInContext" games/the-biosphere-realm/test/*.cjs | head -12`
+- **description**: `See how the Biosphere tests load the game scripts`
+
+<details><summary>Result</summary>
+
+```
+## feat/biosphere-stream-panel
+build.test.cjs
+load-headless.cjs
+ruler.test.cjs
+session.test.cjs
+stream.test.cjs
+games/the-biosphere-realm/test/build.test.cjs:18:  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+games/the-biosphere-realm/test/build.test.cjs:23:    fs.readFileSync(path.join(out, 'engine', 'gametime-engine.js'), 'utf8'),
+games/the-biosphere-realm/test/build.test.cjs:24:    fs.readFileSync(path.join(__dirname, '..', '..', 'engine', 'gametime-engine.js'), 'utf8'),
+games/the-biosphere-realm/test/build.test.cjs:36:  const png = fs.readFileSync(path.join(out, 'cover.png'));
+games/the-biosphere-realm/test/load-headless.cjs:39:  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+games/the-biosphere-realm/test/load-headless.cjs:53:  vm.createContext(ctx);
+games/the-biosphere-realm/test/load-headless.cjs:57:    vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+games/the-biosphere-realm/test/load-headless.cjs:60:  vm.runInContext(`genWorld(${JSON.stringify(seed)})`, ctx);
+games/the-biosphere-realm/test/load-headless.cjs:61:  return { ctx, run: (code) => vm.runInContext(code, ctx) };
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-131 && sed -n 1,62p games/the-biosphere-realm/test/load-headless.cjs`
+- **description**: `Read the headless loader`
+
+<details><summary>Result</summary>
+
+```
+'use strict';
+/* Loads The Biosphere Realm headless in a Node vm, with a do-nothing DOM, so its real
+   simulation can be tested without a browser. Rendering, audio and input become no-ops. */
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+function stub(name = 'stub') {
+  const store = {};
+  const fn = function () { return proxy; };
+  const proxy = new Proxy(fn, {
+    get(t, k) {
+      if (k === Symbol.toPrimitive) return (hint) => (hint === 'string' ? '' : 0);
+      if (k === 'toString' || k === 'valueOf') return () => '';
+      if (k === Symbol.iterator) return function* () {};
+      if (k === 'then') return undefined;
+      if (k in store) return store[k];
+      if (k === 'length' || k === 'width' || k === 'height' || k === 'clientWidth' || k === 'clientHeight') return 0;
+      if (k === 'data') return (store.data = new Uint8ClampedArray(4));
+      if (k === 'classList') return { add() {}, remove() {}, toggle() {}, contains: () => false };
+      if (k === 'style' || k === 'dataset') return (store[k] = {});
+      if (k === 'children' || k === 'childNodes') return [];
+      if (k === 'contains') return () => false;
+      if (k === 'getBoundingClientRect') return () => ({ left: 0, top: 0, width: 800, height: 600, right: 800, bottom: 600 });
+      if (k === 'querySelectorAll' || k === 'getElementsByTagName') return () => [];
+      if (k === 'createImageData' || k === 'getImageData') return (w = 1, h = 1) => ({ width: w, height: h, data: new Uint8ClampedArray(Math.max(1, (w | 0) * (h | 0) * 4)) });
+      if (k === 'measureText') return () => ({ width: 0 });
+      return proxy;
+    },
+    set(t, k, v) { store[k] = v; return true; },
+    apply() { return proxy; },
+    construct() { return proxy; },
+  });
+  return proxy;
+}
+
+/** Returns a vm context with the whole game loaded (world generated, nothing rendering). */
+function loadBiosphere({ root = path.join(__dirname, '..'), seed = 'gametime-test', extra = [] } = {}) {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+  const doc = stub('document');
+  const ctx = {
+    console, Math, Date, JSON, Promise, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
+    requestAnimationFrame: () => 0, cancelAnimationFrame() {}, performance: { now: () => Date.now() },
+    matchMedia: () => ({ matches: false, addEventListener() {} }), d
+… [1,267 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:15)
+
+The headless loader can reproduce this: load the scripts up to `ui.js`, run one queued frame, and check for the error. I'm doing it on a new branch from main:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git worktree add -q -b fix/biosphere-session-before-load ../gametime-wt-sessionload origin/main && cd ../gametime-wt-sessionload && python -I - <<'EOF'
+p='games/the-biosphere-realm/test/load-headless.cjs'; s=open(p,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a[:40]; s=s.replace(a,b)
+rep("""/** Returns a vm context with the whole game loaded (world generated, nothing rendering). */
+function loadBiosphere({ root = path.join(__dirname, '..'), seed = 'gametime-test', extra = [] } = {}) {""",
+"""/** Returns a vm context with the whole game loaded (world generated, nothing rendering).
+    `stopAfter` loads index.html's scripts only up to that one (as a browser has while it is still
+    fetching the rest), and `frames` collects requestAnimationFrame callbacks instead of dropping them. */
+function loadBiosphere({ root = path.join(__dirname, '..'), seed = 'gametime-test', extra = [], stopAfter, frames } = {}) {""")
+rep("const files = [...html.matchAll(/<script src=\"([^\"]+)\"><\\/script>/g)].map((m) => m[1]);",
+"""let files = [...html.matchAll(/<script src="([^"]+)"><\\/script>/g)].map((m) => m[1]);
+  if (stopAfter) files = files.slice(0, files.indexOf(stopAfter) + 1);""")
+rep("requestAnimationFrame: () => 0,","requestAnimationFrame: (cb) => { if (frames) frames.push(cb); return 0; },")
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git diff --stat; grep -n "^let speed\|speed=" games/the-biosphere-realm/src/ui.js | head -5; grep -n "function frame" games/the-biosphere-realm/src/ui.js
+```
+- **description**: `Create the fix branch and extend the headless loader`
+
+<details><summary>Result</summary>
+
+```
+games/the-biosphere-realm/test/load-headless.cjs | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+350:let speed=1,stepMs=2;const SPS=[0,20,60,180],SIM_BUDGET=10;
+352:function setSpeed(s){speed=s;segBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.speed===s))}
+638:    const budget=SIM_BUDGET*(speed===1?1:speed===2?1.4:1.6);
+622:function frame(t){
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-sessionload && sed -n 618,634p games/the-biosphere-realm/src/ui.js; sed -n 650,660p games/the-biosphere-realm/src/ui.js; head -20 games/the-biosphere-realm/test/stream.test.cjs
+```
+- **description**: `Read the frame wrapper and an existing test's style`
+
+<details><summary>Result</summary>
+
+```
+}else{const n=Math.round(warpTotal/YEAR);warpTotal=0;toast(`${n} ${n===1?'year has':'years have'} passed. It is now year ${year()}.`);renderPanel(true)}
+}
+/* main loop: fixed-rate simulation, rendering interpolated in between */
+let last=performance.now(),acc=0,panelT=0,inspT=0;
+function frame(t){
+  /* the next frame is booked first, so an error below can never end the loop */
+  requestAnimationFrame(frame);
+  const dt=clamp(t-last,0,100);last=t;
+  try{tick(t,dt)}catch(e){reportErr(e,'frame')}
+}
+function tick(t,dt){
+  if(warpLeft>0)runWarp();
+  else if(speed>0){
+    /* the sim gets a time budget per frame: a busy world runs a little slower rather than dropping frames.
+       A step only starts if the average step still fits in what is left of the budget */
+    /* the budget grows with the speed button: with one flat budget a big world (a step costs 5 to 10 ms from about
+       year 50) could afford only one step a frame, so 3x and 9x ran no faster than 1x and the buttons looked dead.
+  panelT+=dt;inspT+=dt;
+  if(panelT>700){panelT=0;renderPanel(false)}
+  if(inspT>450){inspT=0;if(sel&&!inspEl.hidden&&!inspHeld)renderInspect()}
+  if(codexOpen()&&frameN%70===0)renderCodex();
+  if(chronOpen&&frameN%40===0)renderChron();
+  if(regOpen&&frameN%60===0)renderRegistry();
+}
+genWorld();initFlocks();resize();setTool('inspect');renderPanel(true);warmSprites();
+requestAnimationFrame(frame);
+
+/* a people newly awakened by the monolith gets its own tile in the Creatures tab */
+'use strict';
+/* Stream view (P3-GAME-07, #131): the status banner someone who swipes in reads first (decision 012)
+   and the larger map labels. The real game runs headless. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { loadBiosphere } = require('./load-headless.cjs');
+
+const { run } = loadBiosphere({ seed: 'gametime-stream-test' });
+const steps = (n) => run(`for(let i=0;i<${n};i++)simStep()`);
+
+test('the banner says the year, how many kingdoms, war or peace, and the largest kingdom', () => {
+  steps(run('YEAR') * 4);
+  const l = run('STREAM.lines()');
+  const live = run('tribes.filter(t=>t.alive&&t.pop>0).length');
+  const wars = run('wars.length');
+  assert.match(l.main, new RegExp(`^Year ${run('year()')} · ${live} kingdoms? · `));
+  assert.match(l.main, wars ? new RegExp(`${wars} wars?$`) : /at peace$/);
+  const top = run('tribes.filter(t=>t.alive&&t.pop>0).sort((a,b)=>b.pop-a.pop)[0].title');
+  assert.ok(l.detail.startsWith(`Largest
+… [136 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:15)
+
+Writing the test first, to confirm it fails without the fix:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-sessionload && cat > games/the-biosphere-realm/test/load-order.test.cjs <<'EOF'
+'use strict';
+/* index.html loads ui.js, which starts the frame loop, before save.js, the engine and session.js.
+   A browser can run a frame while it is still fetching those, and that frame must not throw: an
+   error there shows the "Something went wrong" toast, which lands on stream (seen through OBS on
+   Dec 14, 2026: "SESSION is not defined"). */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { loadBiosphere } = require('./load-headless.cjs');
+
+test('a frame that runs before session.js has loaded reports no error', () => {
+  const frames = [];
+  const { ctx, run } = loadBiosphere({ seed: 'gametime-load-order-test', stopAfter: 'src/ui.js', frames });
+  const errors = [];
+  ctx.console = { ...console, error: (...a) => errors.push(a.map(String).join(' ')) };
+  run('console=globalThis.console');
+  assert.equal(run('typeof SESSION'), 'undefined', 'session.js is not loaded yet');
+  assert.ok(frames.length > 0, 'ui.js booked a frame');
+  // two frames 16 ms apart, at normal speed, so the sim steps and the session would tick
+  frames.shift()(run('performance.now()') + 16);
+  frames.shift()(run('performance.now()') + 32);
+  assert.deepEqual(errors, []);
+});
+
+test('once session.js has loaded, a frame ticks the session', () => {
+  const frames = [];
+  const { run } = loadBiosphere({ seed: 'gametime-load-order-test', frames });
+  run('globalThis.__ticks=0;const __t=SESSION.tick;SESSION.tick=function(){__ticks++;return __t.apply(this,arguments)}');
+  frames.at(-1)(run('performance.now()') + 16);
+  assert.ok(run('__ticks') > 0);
+});
+EOF
+node --test games/the-biosphere-realm/test/load-order.test.cjs 2>&1 | grep -E "^not ok|^ok|SESSION|error|tests|fail" | head -12
+```
+- **description**: `Write the load-order test and run it before the fix`
+
+<details><summary>Result</summary>
+
+```
+✖ a frame that runs before session.js has loaded reports no error (11460.3109ms)
+ℹ tests 2
+ℹ fail 1
+✖ failing tests:
+✖ a frame that runs before session.js has loaded reports no error (11460.3109ms)
+  +   '[frame] ReferenceError: SESSION is not defined'
+    actual: [ '[frame] ReferenceError: SESSION is not defined' ],
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:15)
+
+The test reproduces the exact error from the OBS log. Now the fix:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-sessionload && python -I - <<'EOF'
+p='games/the-biosphere-realm/src/ui.js'; s=open(p,encoding='utf-8').read()
+old="""  /* shared-session actions (players, viewers, AIs; src/session.js) land between sim steps, never inside one */
+  if(speed>0||warpLeft>0)SESSION.tick();"""
+new="""  /* shared-session actions (players, viewers, AIs; src/session.js) land between sim steps, never inside one.
+     session.js loads after this file, and a frame can run while the browser is still fetching it */
+  if((speed>0||warpLeft>0)&&typeof SESSION!=='undefined')SESSION.tick();"""
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w',encoding='utf-8').write(s)
+EOF
+node --test games/the-biosphere-realm/test/*.test.cjs games/engine/test/*.test.cjs 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+```
+- **description**: `Guard the session tick and run all game tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:16)
+
+All 42 game and engine tests pass. Committing and opening the PR, and checking #207's re-run:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-sessionload && git add -A && git commit -q -m "The Biosphere Realm: a frame before session.js loads no longer throws" && git push -q -u origin fix/biosphere-session-before-load 2>&1 | grep -v "^remote:"; P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/prsess.md"; cat > "$P" <<'EOF'
+A small bug I found in OBS's log during the #131 stream check (Dec 14): `ReferenceError: SESSION is not defined (ui.js)`, logged twice as the page loaded.
+
+**Why:** `index.html` loads `ui.js`, which starts the frame loop, before `save.js`, the engine and `session.js`. While the browser is still fetching those, a frame can run and call `SESSION.tick()`. The frame's `try` caught the error, but `reportErr` also shows the "Something went wrong there, but the world carries on." toast. In OBS that's on stream, in the first second a viewer sees.
+
+**Fix:** `ui.js` ticks the session only once `session.js` has loaded (`typeof SESSION !== 'undefined'`). Nothing else changes. The session's actions still land between sim steps, and the first frames after load tick it as before.
+
+**Test:** `test/load-order.test.cjs` loads `index.html`'s scripts only up to `ui.js` (the headless loader gets `stopAfter` and a `frames` list for `requestAnimationFrame`), runs two frames and checks that nothing is reported. Before the fix it failed with the same `SESSION is not defined`. A second test checks that a frame still ticks the session once everything has loaded. `npm run test:games`: 42 pass.
+
+No issue for this one; it came out of #131's check.
+EOF
+gh pr create --base main --head fix/biosphere-session-before-load --title "The Biosphere Realm: no error toast when a frame runs before session.js loads" --body-file "$P"; gh pr checks 207 2>&1 | grep Database | cut -f1,2
+```
+- **description**: `Commit, push and open the load-order fix PR; check #207`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'games/the-biosphere-realm/test/load-order.test.cjs', LF will be replaced by CRLF the next time Git touches it
+https://github.com/rresnik2/gametime/pull/208
+Database (migrations, seed, RLS tests)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:16)
+
+#207's database job passes now, all 19 checks. Updating its description, then the log and history:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr56.md"; python -I - "$P" <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- I couldn't run `npm run db:test` on my PC, because Docker Desktop isn't set up there (WSL has no distributions), so the Database job in CI is the first run. I'll fix anything it finds."
+new="- I couldn't run `npm run db:test` on my PC, because Docker Desktop isn't set up there (WSL has no distributions), so CI's Database job ran it. The first run failed one check: in `order by status`, `status` meant the text column the query had just produced, so the rows sorted alphabetically. That was a test bug; the view was fine. The second commit checks each closed report instead, and all 19 pass."
+assert s.count(old)==1; open(p,'w',encoding='utf-8').write(s.replace(old,new))
+EOF
+cd C:/Users/sncha/gametime-wt-56 && gh pr edit 207 --body-file "$P" >/dev/null && echo ok
+```
+- **description**: `Note the passing database tests in #207's description`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1,
+ 2,
+ 3
+]
+```
+- **start**: `4`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 4 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Fixed:** #207's first CI run failed one of 19 database checks. The bug was in the test, not the view: in `order by status`, `status` meant the query's own text column, so the rows sorted alphabetically. It now checks each closed report, and all 19 pass (`9cfe098`).
+- **Fixed:** [#208](https://github.com/rresnik2/gametime/pull/208), The Biosphere Realm's `SESSION is not defined`, seen in OBS's log. `ui.js` starts the frame loop before `session.js` loads, so an early frame threw, and the "Something went wrong" toast could land on stream. The session now ticks only once `session.js` is loaded. A new load-order test reproduced it first; 42 game tests pass.
+- **Analysis (what's next):** every issue of mine without a PR is waiting on something outside the code. #130 needs Biosphere's Vercel project created in Reece's Vercel team (steps in AGENTS.md); #58's last item, Biosphere's cover URL, follows from that. #65's tuning needs playtest #1's findings. Reece's #52 (sign-up prompts) changes screens still in #198 and #202, and follow and reactions aren't built, so it waits for those to merge.
+'''
+assert s.count(old)==1; s=s.replace(old, add+old,1)
+anchor=[l for l in s.split('\n') if l.startswith("| Moderation runbook (closes #56")][0]+'\n'
+s=s.replace(anchor, anchor+"| Biosphere load-order fix (in review) | No error toast when a frame runs before `session.js` loads; load-order test | Dec 14 ([#208](https://github.com/rresnik2/gametime/pull/208)) |\n",1)
+row=[l for l in s.split('\n') if l.startswith("| 2026-12-14 |")][0]
+s=s.replace(row, row.replace("#207 closes #56;","#207 closes #56, #208 Biosphere load-order fix;"),1)
+s=s.replace("(#204–#207; IVS still pending)","(#204–#208; IVS still pending)",1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+grep -c "#208" artifact-5-gametime.md; git commit -qam "Artifact 5 log: #207 CI green, #208 Biosphere load-order fix" && git push -q 2>&1 | tail -1; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/#207 moderation runbook (closes #56) in `gametime-wt-56`;/#207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`;/' HISTORY.md && git diff | grep "^+" | grep -o -E "eyJ[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|edu)" | sort -u; git commit -qam "History: Dec 14 #208" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
+```
+- **description**: `Log #208 and refresh, scan and push HISTORY.md`
 
 ---
