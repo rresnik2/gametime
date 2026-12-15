@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `d51e8b9 History: Dec 14 #205 (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `a89db5c History: Dec 14 #68 start (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 20 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 21 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Shot 1 is done. Checking OBS's theme before giving you the steps:
+> Those look right. For the three retakes, I'll open Ringward in a tall Chrome app window with no tabs or address bar, so the capture fills the portrait canvas and no other tab titles show:
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:18
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:41
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -70905,5 +70905,320 @@ EOF
 git commit -qam "Artifact 5 log: #68 started, shot 1 and the highlight script"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #68 start" && git log --oneline -1
 ```
 - **description**: `Log the #68 start and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+a89db5c History: Dec 14 #68 start
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+#68 has started: shot 1 (the OBS download page, highlighted and at 1200 px) is done, and the highlight script works. The other 9 shots are yours to take in OBS; then I'll highlight them and open the PR.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:18)
+
+Shot 1, the OBS download page, is done. I took it with a browser at 1280x800, drew the purple box around the Windows / macOS / Linux buttons, and saved it at 1200 px. The other nine are pictures of OBS itself, so you take those. Follow these steps in order.
+
+**How to take each shot:** press **Win+Shift+S**, choose **Window** mode at the top, then click the window you want. Windows saves each one to `Pictures\Screenshots` by itself. Just take them in order and I'll match them up. **Don't** draw boxes, crop or resize; my script does all of that.
+
+**Setup first**
+1. If you're streaming, **Stop Streaming**. Leave the demo running.
+2. **Profile → New**, name it `GameTime`. If OBS offers the auto-configuration wizard, say No. Then **Scene Collection → New**, name it `GameTime`. This hides your own scenes and settings from the shots.
+
+**Settings shots** (open **Settings**, and snip the Settings window)
+3. **Video:** Base (Canvas) `1920x1080`, Output (Scaled) `1280x720`, Common FPS Values `30`, then **Apply**. Snip → **2a**.
+4. Same tab: change to `1080x1920` and `720x1280`, then **Apply**. Snip → **2b**.
+5. **Output:** Output Mode **Advanced**. On the **Streaming** tab: Rate Control **CBR**, Bitrate **2500**, Keyframe Interval **2**, then **Apply**. Snip → **3**.
+6. **Stream:** Service **Custom...**. Paste placeholder values, never a real key:
+   - Server `rtmps://0000000000.global-contribute.live-video.net:443/app/`
+   - Stream Key `gt-demo-0000000000000000`
+
+   Leave "Use authentication" unticked. Snip → **4**. Click **OK**.
+
+**Main window shots**
+7. In Chrome, open `https://ringward-umber.vercel.app/?autopilot&guides` in its own window.
+8. In OBS, under **Sources**, click **+** so the menu is open. Snip the whole OBS window → **5a**.
+9. Pick **Window Capture**, then OK. In its Properties, set Window to the Chrome window with Ringward and Capture Method to **Windows 10 (1903 and up)**. Snip the Properties dialog → **5b**, then click OK.
+10. Right-click the capture → **Transform → Fit to screen**, so the preview shows Ringward with its guide lines. Snip the OBS window → **5c**.
+11. With nothing else changed, snip the OBS window again → **6**. I'll crop it to the Start Streaming button.
+
+**Live shot**
+12. **Settings → Stream:** temporarily set Server `rtmp://127.0.0.1:1935` and Key `sudip`, then OK. Click **Start Streaming** and wait for the green square and kb/s at the bottom. Snip the OBS window → **7**. Then **Stop Streaming**.
+
+When you're done, tell me "shots taken". I'll find them in `Pictures\Screenshots`, add the highlights, crop, resize, save them to `assets/obs-guide/` and open the #68 PR. If any step looks different from what I described, tell me what you see.
+
+### 🧑 Me (2026-12-15 01:39)
+
+done, i renamed each file with the number
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd ~/Pictures/Screenshots && ls -la --time-style=+%H:%M | tail -15; for f in *; do case "$f" in 2a*|2b*|3*|4*|5a*|5b*|5c*|6*|7*) echo "$f $(ffprobe -v error -show_entries stream=width,height -of csv=p=0 "$f")";; esac; done
+```
+- **description**: `List the renamed OBS screenshots and their sizes`
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121   12456 21:05 ex6_output.png
+-rw-r--r-- 1 Sudip 197121   10636 21:23 ex7_sort_demo.png
+-rw-r--r-- 1 Sudip 197121   52391 15:38 ex7_test_code.png
+-rw-r--r-- 1 Sudip 197121   26102 15:39 ex7_test_output.png
+-rw-r--r-- 1 Sudip 197121    7735 20:10 ex_4 reduce.png
+-rw-r--r-- 1 Sudip 197121   14629 15:37 excercise 4_category_price.png
+-rw-r--r-- 1 Sudip 197121   14834 21:37 excercise 6_rgb_color.png
+-rw-r--r-- 1 Sudip 197121   15765 21:42 excercise 8_count_digits.png
+-rw-r--r-- 1 Sudip 197121   12755 21:53 excercise 9_sum_range.png
+-rw-r--r-- 1 Sudip 197121   17793 15:35 exercise 3_age_to_category.png
+-rw-r--r-- 1 Sudip 197121   32545 21:36 exercise 5_ticket_info.png
+-rw-r--r-- 1 Sudip 197121   26990 21:41 exercise 7_method_allowed.png
+-rw-r--r-- 1 Sudip 197121   30194 15:24 exercise_bmi.png
+-rw-r--r-- 1 Sudip 197121   10868 15:27 exercise_is_even.png
+-rw-r--r-- 1 Sudip 197121   82553 20:19 shap fraction physics.png
+2a.png 1227,952
+2b.png 1227,952
+3.png 1920,1020
+4.png 1227,952
+5a.png 1920,1020
+5b.png 895,755
+5c.png 1920,1020
+6.png 1920,1020
+7.png 1551,450
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:40)
+
+All nine are there. Copying them to the working folder and checking each one:
+
+**Tool call — `Bash`**
+
+- **command**: `cd ~/Pictures/Screenshots && cp 2a.png 2b.png 3.png 4.png 5a.png 5b.png 5c.png 6.png 7.png "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68/" && echo copied`
+- **description**: `Copy the shots to the working folder`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\2a.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\2b.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\3.png`
+
+<details><summary>Result</summary>
+
+```
+copied
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\4.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5a.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5b.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5c.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\6.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\7.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68" && P=../venv/Scripts/python.exe; $P -I finish.py 2a.png step-2-video-landscape.png 1.25 box=482,95,1062,133 box=482,148,1062,186 box=269,252,1202,291 && $P -I finish.py 2b.png step-2-video-portrait.png 1.25 box=482,95,1062,133 box=482,148,1062,186 box=269,252,1202,291 && $P -I finish.py 3.png step-3-output.png 1.25 crop=334,17,1562,970 box=816,71,1547,111 box=894,513,1499,604 box=894,653,1499,692 && $P -I finish.py 4.png step-4-stream.png 1.25 box=482,55,1212,94 box=482,153,1175,246 && $P -I finish.py 6.png step-6-start.png 1.25 crop=1100,655,1920,1020 box=1599,691,1910,730 && $P -I finish.py 7.png step-7-stop.png 1.25 crop=738,80,1551,445 box=1237,117,1548,156
+```
+- **description**: `Highlight, crop and export the six good shots`
+
+<details><summary>Result</summary>
+
+```
+step-2-video-landscape.png (1200, 931) 104 KB
+step-2-video-portrait.png (1200, 931) 105 KB
+step-3-output.png (1200, 931) 176 KB
+step-4-stream.png (1200, 931) 207 KB
+step-6-start.png (820, 365) 21 KB
+step-7-stop.png (813, 365) 24 KB
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-3-output.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-7-stop.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:41)
+
+Those look right. For the three retakes, I'll open Ringward in a tall Chrome app window with no tabs or address bar, so the capture fills the portrait canvas and no other tab titles show:
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Start-Process "C:\Program Files\Google\Chrome\Application\chrome.exe" -ArgumentList '--app=https://ringward-umber.vercel.app/?autopilot&guides','--window-size=540,960','--window-position=60,20','--new-window'; "opened"
+```
+- **description**: `Open Ringward in a tall Chrome app window`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- I took the nine OBS shots. Six were good and are now highlighted and exported (2a, 2b, 3, 4, 6, 7; 6 and 7 cropped to the Controls box and status bar, so about 820 px wide). Three need a retake: 5a (Win+Shift+S closed the + menu), 5b (Capture Method was Automatic, and another tab's title showed), and 5c (a small landscape Chrome window in the portrait canvas). For the retakes, Claude opened Ringward in a tall Chrome app window (`--app`, 540x960) with no tabs.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: #68 six shots done, three retakes"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #68 shots" && git log --oneline -1
+```
+- **description**: `Log the shot progress and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+opened
+```
+
+</details>
 
 ---
