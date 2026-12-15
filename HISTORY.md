@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `61b859c History: Dec 14 #206 (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `a70fb55 History: Dec 14 wrap (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 25 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 26 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> All 20 demo streams are ended and nothing's left running. Closing the game server tab I opened:
+> The PR is open and CI is running. In the meantime I'm updating the log and history:
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:58
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 02:10
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -72213,5 +72213,2123 @@ No shell is running in a terminal tab with id "c4" (there may be no such tab, or
 ```
 
 </details>
+
+<details><summary>Result</summary>
+
+```
+1
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+a70fb55 History: Dec 14 wrap
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Everything is shut down: all 20 demo streams in production are ended and no demo processes are left running. Today's work is in PRs #204, #205 and #206, waiting on Reece; the log and history commits aren't pushed.
+```
+- **ask**: `Push the log and history commits?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Push them"
+ },
+ {
+  "label": "Not now"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:58)
+
+Everything is cleanly shut down. I checked production: all 20 demo streams from today are marked ended, so nothing is left in the feed. There's nothing still running on your PC either: no video server, no tunnel and no replay loops. The game server tab had already closed.
+
+**Where things stand:**
+- **Waiting on Reece:**
+  - [#204](https://github.com/rresnik2/gametime/pull/204): Biosphere readability, part of #131.
+  - [#205](https://github.com/rresnik2/gametime/pull/205): Ringward readability, closes #30.
+  - [#206](https://github.com/rresnik2/gametime/pull/206): OBS screenshots, closes #68.
+  - #131 also needs a decision from you and Reece: a bigger banner in the game, or a truly full-screen view when the phone is sideways.
+- **Still blocked:** the D1 spike. AWS still says the account is pending verification, even with the payment method added.
+- **Ready to reuse:** the no-IVS demo. To stream to it again, switch OBS back to your **Untitled** profile, since the Gametime profile has the placeholder key.
+
+The Artifact 5 log and GameTime's HISTORY.md are up to date. Their commits are local and not pushed yet.
+
+### 🧑 Me (2026-12-15 02:00)
+
+Push them, then start on the next issues. It could be either mine or reece's. If it is reece's could you assign it to me before working on it, that way we can keep track of what im doing. Also any of his that weve already done, also assign it to me as well
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Push the log and history commits",
+  "status": "in_progress"
+ },
+ {
+  "content": "Assign me to Reece's issues I've worked on",
+  "status": "pending"
+ },
+ {
+  "content": "Pick the next issue",
+  "status": "pending"
+ },
+ {
+  "content": "Work the next issue and open a PR",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Pushing, then assigning issues and starting the next one.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio && git status -sb | head -1 && git push -q 2>&1 | tail -2; git status -sb | head -1; cd C:/Users/sncha/gametime-wt-history && git status -sb | head -1 && git push -q 2>&1 | grep -v "^remote:" | tail -2; git status -sb | head -1
+```
+- **description**: `Push the log and history branches`
+
+<details><summary>Result</summary>
+
+```
+## artifact-logs...origin/artifact-logs [ahead 18]
+## artifact-logs...origin/artifact-logs
+## sudip/history
+## sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-history && git fetch -q origin && git branch -vv | grep "^\*"; git log --oneline -1 origin/sudip/history 2>&1; git rev-list --count origin/sudip/history..HEAD 2>&1`
+- **description**: `Check whether the history branch reached GitHub`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 128
+* sudip/history                    a70fb55 History: Dec 14 wrap
+fatal: ambiguous argument 'origin/sudip/history': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: ambiguous argument 'origin/sudip/history..HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime && gh pr view 196 --json state,headRefName,mergedAt --jq '"\(.state) \(.headRefName) \(.mergedAt)"'; git ls-remote --heads origin | grep -i history`
+- **description**: `Check PR #196 and remote history branches`
+
+<details><summary>Result</summary>
+
+```
+OPEN sudip/history null
+a70fb551054616a8cd9e879661d4b105ec055162	refs/heads/sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:00)
+
+Both are pushed. The history branch is on GitHub at `a70fb55`, which updates PR #196. Next, finding Reece's issues that my PRs have worked on:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && ME=$(gh api user --jq .login); echo "me=$ME"; gh pr list --author @me --state all --limit 200 --json number,title,body,state --jq '.[] | "\(.number)|\(.state)|" + ([.body | scan("(?i)(?:closes|fixes|part of|resolves) #([0-9]+)")[] ] | map(.[0]) | unique | join(","))' > /tmp/prs.txt; wc -l < /tmp/prs.txt; cut -d'|' -f3 /tmp/prs.txt | tr ',' '\n' | grep -v '^$' | sort -n | uniq > /tmp/issues.txt; wc -l < /tmp/issues.txt; for n in $(cat /tmp/issues.txt); do gh issue view $n --json number,state,title,assignees --jq '"\(.number)|\(.state)|\([.assignees[].login]|join(","))|\(.title)"' 2>/dev/null; done | awk -F'|' -v me="$ME" '$3 !~ me'
+```
+- **description**: `Find issues my PRs touch that aren't assigned to me`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+me=SudipKing
+51
+8
+1|MERGED||Add Vercel preview deploys for the web app
+2|MERGED||Add EAS build profiles and link the Expo project
+3|MERGED||Configure the hosted Supabase project
+4|MERGED||Add handover notes for agents and teammates
+5|MERGED||Add The Biosphere Realm as a candidate original game
+6|MERGED||Add the GameTime mark, app icons and splash
+7|MERGED||Add the Phases 2–4 backlog and an issue-filing script
+8|MERGED||Game: concepts, Ringward design and greybox with viewer raids and duo (Phase 1 §4F)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:01)
+
+My first pass matched the wrong numbers. Doing it more carefully in Python:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && gh pr list --author @me --state all --limit 300 --json number,title,body,state > "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/myprs.json" && gh issue list --state all --limit 400 --json number,state,title,assignees,body > "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/issues.json" && python -I - "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad" <<'EOF'
+import json,re,sys,os
+d=sys.argv[1]
+prs=json.load(open(os.path.join(d,'myprs.json'),encoding='utf-8'))
+iss={i['number']:i for i in json.load(open(os.path.join(d,'issues.json'),encoding='utf-8'))}
+refs={}
+for p in prs:
+    text=(p['title'] or '')+'\n'+(p['body'] or '')
+    for kw,n in re.findall(r'(?i)\b(closes|closed|fixes|resolves|part of)\s+#(\d+)',text):
+        refs.setdefault(int(n),set()).add((p['number'],p['state'],kw.lower()))
+for n in sorted(refs):
+    i=iss.get(n)
+    if not i: continue
+    a=[x['login'] for x in i['assignees']]
+    owner=re.search(r'\*\*Owner:\*\*\s*([^·\n]+)',i['body'] or '')
+    owner=owner.group(1).strip() if owner else '?'
+    if 'SudipKing' in a: continue
+    print(f"#{n} [{i['state']}] owner={owner} assignees={a} :: {i['title'][:60]} <- " + ', '.join(f"#{p}({s[0]},{k})" for p,s,k in sorted(refs[n])))
+EOF
+```
+- **description**: `Match my PRs to issues not assigned to me`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+#49 [OPEN] owner=Reece assignees=['rresnik2'] :: [P3-APP-11] Report and block <- #202(O,part of)
+#50 [OPEN] owner=Reece assignees=['rresnik2'] :: [P3-APP-12] Share a stream <- #189(C,closes)
+#51 [OPEN] owner=Reece assignees=['rresnik2'] :: [P3-APP-13] Streamer chat filter settings <- #203(O,part of)
+#54 [OPEN] owner=Reece assignees=['rresnik2'] :: [P3-DATA-02] Streamer chat filters <- #201(O,closes)
+#158 [CLOSED] owner=? assignees=[] :: is_blocked_by is callable through the API and exposes anyone <- #159(M,closes)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for n in 31 35 39 40 41 42 43 50 186; do gh issue view $n --json number,state,assignees,title --jq '"#\(.number) [\(.state)] \([.assignees[].login]|join(",")) :: \(.title)"'; done; gh pr view 189 --json state,closedAt,body --jq '.state, (.body|.[0:300])'
+```
+- **description**: `Check assignees of the other Reece issues I worked on`
+
+<details><summary>Result</summary>
+
+```
+#31 [OPEN] SudipKing :: [P2-GAME-05] Playtest #1
+#35 [OPEN] SudipKing :: [P2-DES-04] High-fidelity: Go Live, chat, Discover, safety
+#39 [CLOSED] SudipKing :: [P3-APP-01] Go Live setup
+#40 [CLOSED] SudipKing :: [P3-APP-02] Stream key and OBS guide
+#41 [OPEN] SudipKing :: [P3-APP-03] Live dashboard
+#42 [OPEN] rresnik2 :: [P3-APP-04] End-of-stream summary
+#43 [OPEN] SudipKing :: [P3-APP-05] Chat overlay and panel
+#50 [OPEN] rresnik2 :: [P3-APP-12] Share a stream
+#186 [OPEN] rresnik2 :: [P3-OPS-05] Custom SMTP for auth email
+CLOSED
+> **Heads-up, Reece:** [decision 032](docs/decisions/032-phase-3-dates-and-scope.md) cut #50 to v2. I built it anyway because it was small. Whether it comes back into Phase 3 (that would need a new decision) or waits for v2 is your call. If it waits, please leave this PR open or close it, and don't
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for n in 49 51 54 158; do gh issue edit $n --add-assignee @me >/dev/null && gh issue view $n --json number,assignees --jq '"#\(.number): \([.assignees[].login]|join(", "))"'; done
+```
+- **description**: `Add me as assignee on #49, #51, #54 and #158`
+
+<details><summary>Result</summary>
+
+```
+#49: SudipKing, rresnik2
+#51: SudipKing, rresnik2
+#54: SudipKing, rresnik2
+#158: SudipKing
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:01)
+
+Done. Now picking the next issue. Last time's ranking put #56 (moderation runbook), #185 (contact row) and #52 (signed-out prompts) next, so checking those:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for n in 56 185 52; do echo "######## #$n"; gh issue view $n --json title,state,assignees,body,comments --jq '"\(.title) [\(.state)] \([.assignees[].login]|join(","))\n\(.body)\n" + ([.comments[] | "--- \(.author.login): \(.body[0:400])"] | join("\n"))'; gh pr list --state open --search "$n in:body" --json number,title --jq '.[] | "  open PR mentioning: #\(.number) \(.title)"'; done
+```
+- **description**: `Read #56, #185 and #52 and look for related PRs`
+
+<details><summary>Result</summary>
+
+```
+######## #56
+[P3-DATA-04] Moderation runbook and report review [OPEN] rresnik2
+- **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-11 · **Blocked on:** — · **Tags:** safety
+
+Reports are insert-only for users and reviewed by the team with the service role.
+
+- [ ] `docs/moderation.md`: who checks reports and how often, how to end a stream, how to suspend an account, how to mark a report reviewed/actioned/dismissed
+- [ ] A saved SQL query or view of open reports with the reported content
+- [ ] One test run of the whole process on local data
+
+---
+Ticket `P3-DATA-04` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+  open PR mentioning: #201 Chat filters: built-in list and block links, enforced on insert (P3-DATA-02, #54)
+######## #185
+[P3-APP-17] Contact the GameTime team [OPEN] rresnik2
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DES-03 · **Blocked on:** — · **Tags:** safety
+
+Added Dec 10, 2026 ([decision 032](decisions/032-phase-3-dates-and-scope.md)). The terms tell people
+to "ask the GameTime team to take another look", but there is no address or form.
+
+- [ ] A team contact address (not a personal one) that both Reece and Sudip receive
+- [ ] The terms, the guidelines and the Profile tab's legal links show it; `npm run legal:docs` regenerated
+- [ ] `docs/moderation.md` (P3-DATA-04) says who reads it and how often
+
+---
+Ticket `P3-APP-17` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+  open PR mentioning: #202 Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)
+  open PR mentioning: #146 Ringward online duo partner (P2-GAME-08, #105)
+######## #52
+[P3-APP-14] Signed-out prompts and auth hand-off [OPEN] rresnik2
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-01, P2-APP-01 · **Blocked on:** —
+
+Flow 1: sign-up is optional until you chat or follow.
+
+- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+- [ ] After signing up, the user returns to the same stream and the action completes
+- [ ] Favorites picked during onboarding carry over (per D4)
+
+---
+Ticket `P3-APP-14` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+Shell cwd was reset to C:
+… [28 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && gh issue edit 56 --add-assignee @me >/dev/null && gh issue view 56 --json assignees --jq '[.assignees[].login]|join(", ")'; git fetch -q origin; git grep -n -i -E "create table.*report|reports\b.*\(|suspend|banned|is_suspended|moderation" origin/main -- supabase/migrations | cut -c1-200 | head -30; ls supabase 2>/dev/null; git ls-tree --name-only origin/main docs/ | grep -i -E "moder|runbook|safety"
+```
+- **description**: `Assign #56 and find reports and suspension in the schema`
+
+<details><summary>Result</summary>
+
+```
+SudipKing, rresnik2
+origin/main:supabase/migrations/20261115000000_initial_schema.sql:201:create table public.reports (
+config.toml
+migrations
+seed.sql
+tests
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:supabase/migrations/20261115000000_initial_schema.sql | sed -n 190,240p; git grep -n -i "reports" origin/main -- supabase/migrations | cut -c1-180 | head -20; git ls-tree --name-only origin/main supabase/migrations/ | tail -12; git ls-tree --name-only origin/main docs/ | head -50
+```
+- **description**: `Read the reports table and list migrations and docs`
+
+<details><summary>Result</summary>
+
+```
+user_id uuid not null references public.profiles (id) on delete cascade,
+  type text not null default 'heart' check (type in ('heart')),
+  created_at timestamptz not null default now()
+);
+
+create index reactions_by_stream on public.reactions (stream_id, created_at desc);
+
+-- ---------------------------------------------------------------------------
+-- Safety
+-- ---------------------------------------------------------------------------
+
+create table public.reports (
+  id uuid primary key default gen_random_uuid(),
+  reporter_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  target_type public.report_target not null,
+  target_id text not null,
+  reason text not null check (char_length(reason) between 1 and 500),
+  status public.report_status not null default 'open',
+  created_at timestamptz not null default now()
+);
+
+create table public.blocks (
+  blocker_id uuid not null references public.profiles (id) on delete cascade,
+  blocked_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (blocker_id, blocked_id),
+  check (blocker_id <> blocked_id)
+);
+
+-- Block lists are private to the blocker, so policies that check "has X blocked me?" must
+-- read them with elevated rights. This only ever answers yes/no for one pair.
+create function public.is_blocked_by(blocker uuid, blocked uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.blocks where blocker_id = blocker and blocked_id = blocked
+  );
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Row-level security
+-- ---------------------------------------------------------------------------
+
+alter table public.profiles enable row level security;
+alter table public.account_details enable row level security;
+alter table public.games enable row level security;
+alter table public.favorite_games enable row level security;
+origin/main:supabase/migrations/20261115000000_initial_schema.sql:201:create table public.reports (
+origin/main:supabase/migrations/20261115000000_initial_schema.sql:246:alter table public.reports enable row level security;
+origin/main:supabase/migrations/20261115000000_initial_schema.sql:334:-- reports: insert-only for users; reviewed by the team with the service role.
+origin/main:supabase/migrations/20261115000000_initial_schema.sql:335:create policy "Users file reports as t
+… [1,085 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && M=supabase/migrations/20261115000000_initial_schema.sql; git show origin/main:$M | grep -n -E "create type|report_target|report_status|create table public\.(chat_messages|streams|profiles)" | head; git show origin/main:$M | sed -n '/create type public.report_target/,/;/p;/create type public.report_status/,/;/p;/create table public.chat_messages/,/^);/p;/create table public.profiles/,/^);/p'; git show origin/main:$M | sed -n 330,342p; cd ../gametime-wt-49 && git grep -n -E "from\('reports'\)|target_type|target_id" -- src | cut -c1-200 | head
+```
+- **description**: `Read report enums, chat and profile tables, and how #202 files reports`
+
+<details><summary>Result</summary>
+
+```
+17:create type public.stream_status as enum ('pending', 'live', 'ended');
+18:create type public.report_target as enum ('user', 'stream', 'chat_message');
+19:create type public.report_status as enum ('open', 'reviewed', 'actioned', 'dismissed');
+25:create table public.profiles (
+140:create table public.streams (
+177:create table public.chat_messages (
+204:  target_type public.report_target not null,
+207:  status public.report_status not null default 'open',
+create type public.report_target as enum ('user', 'stream', 'chat_message');
+create type public.report_status as enum ('open', 'reviewed', 'actioned', 'dismissed');
+create type public.report_status as enum ('open', 'reviewed', 'actioned', 'dismissed');
+
+-- ---------------------------------------------------------------------------
+-- Profiles (public) and account details (private)
+-- ---------------------------------------------------------------------------
+
+create table public.profiles (
+create table public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  id uuid primary key references auth.users (id) on delete cascade,
+  username text not null unique
+  username text not null unique
+    check (username ~ '^[a-z0-9_]{3,20}$'),
+    check (username ~ '^[a-z0-9_]{3,20}$'),
+  avatar_url text,
+  avatar_url text,
+  bio text check (char_length(bio) <= 160),
+  bio text check (char_length(bio) <= 160),
+  created_at timestamptz not null default now()
+  created_at timestamptz not null default now()
+);
+);
+create table public.chat_messages (
+  id bigint generated always as identity primary key,
+  stream_id uuid not null references public.streams (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  text text not null check (char_length(text) between 1 and 300),
+  created_at timestamptz not null default now()
+);
+    (select auth.uid()) = user_id
+    and exists (select 1 from public.streams s where s.id = stream_id and s.status = 'live')
+  );
+
+-- reports: insert-only for users; reviewed by the team with the service role.
+create policy "Users file reports as themselves" on public.reports
+  for insert to authenticated with check ((select auth.uid()) = reporter_id);
+
+-- blocks: users see and manage only their own block list.
+create policy "Users see their own blocks" on public.blocks
+  for select to authenticated using ((select auth.uid()) = blocker_id);
+create policy "Users block as themselves" on public.blocks
+  for insert to authenticated w
+… [1,187 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-49 && sed -n '/function targetId/,/^}/p' src/features/safety/api.ts; cd ../gametime && M=supabase/migrations/20261115000000_initial_schema.sql; git show origin/main:$M | sed -n '/create table public.streams/,/^);/p'; git grep -n -E "create (or replace )?function [a-z_.]+" origin/main -- supabase/migrations | sed 's/.*function //' | cut -c1-80; git grep -n -i "ban\|banned_until\|suspend" origin/main -- supabase docs/legal | cut -c1-160 | head
+```
+- **description**: `Read report target ids, streams table and existing functions`
+
+<details><summary>Result</summary>
+
+```
+function targetId(target: ReportTarget): string {
+  if (target.type === 'stream') return target.streamId;
+  if (target.type === 'chat_message') return String(target.messageId);
+  return target.user.id;
+}
+create table public.streams (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 140),
+  game_id uuid not null references public.games (id),
+  status public.stream_status not null default 'pending',
+  playback_id text,
+  -- Full HLS URL. Lets seed data and the client stay provider-agnostic until D1 is decided.
+  playback_url text,
+  -- Periodic snapshot of Realtime Presence on the stream's channel (decision D3).
+  viewer_count integer not null default 0 check (viewer_count >= 0),
+  started_at timestamptz,
+  ended_at timestamptz,
+  created_at timestamptz not null default now()
+);
+public.enforce_minimum_age()
+public.can_stream(uid uuid)
+public.handle_new_user()
+public.is_blocked_by(blocker uuid, blocked uuid)
+public.get_live_feed(page_size integer default 20)
+public.ringward_topic_stream_id(topic text, prefix text)
+public.can_use_ringward_channel(uid uuid, topic text, action text)
+public.get_live_feed(page_size integer default 20)
+public.get_feed(
+public.get_profile_counts(profile_id uuid)
+public.is_username_available(name text)
+public.get_usually_live(
+private.is_blocked_by(blocker uuid, blocked uuid)
+public.get_feed(
+public.get_usually_live(
+public.apply_stream_event(
+public.has_blocked_me(other uuid)
+private.can_use_biosphere_channel(uid uuid, topic text, action text)
+public.heartbeat_stream(target_stream uuid, anon_key uuid default null)
+private.snapshot_viewer_counts()
+private.can_use_ringward_channel(uid uuid, topic text, action text)
+private.max_stream_duration()
+private.pending_stream_timeout()
+private.provider_stop_window()
+private.end_stale_streams()
+private.channels_to_stop()
+private.run_stream_housekeeping()
+public.get_stream_summary(stream_id uuid)
+public.claim_viewer_cooldown(viewer uuid, cooldown text, seconds double precisio
+public.apply_stream_event(
+origin/main:docs/legal/community-guidelines.md:41:- Depending on what happened, we may do nothing, remove a message, end a stream, or suspend or close an accoun
+origin/main:docs/legal/terms.md:50:Anyone with an account can report a stream, a user or a chat message. The GameTime team reviews reports and can remove conten
+Shell cwd was reset to C:\Users\sncha\Sudip
+… [10 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git grep -n -A14 "function public.can_stream" origin/main -- supabase/migrations | cut -c60-220 | head -20; git show origin/main:supabase/migrations/20261209000100_stream_housekeeping.sql | sed -n 1,40p; git show origin/main:supabase/migrations/20261209000500_unclaimed_broadcasts.sql | sed -n 1,25p
+```
+- **description**: `Read can_stream and how streams get ended and stopped`
+
+<details><summary>Result</summary>
+
+```
+ma.sql:59:create function public.can_stream(uid uuid)
+ma.sql-60-returns boolean
+ma.sql-61-language sql
+ma.sql-62-stable
+ma.sql-63-security definer
+ma.sql-64-set search_path = ''
+ma.sql-65-as $$
+ma.sql-66-  select exists (
+ma.sql-67-    select 1 from public.account_details
+ma.sql-68-    where user_id = uid
+ma.sql-69-      and birth_date <= (current_date - interval '16 years')
+ma.sql-70-  );
+ma.sql-71-$$;
+ma.sql-72-
+ma.sql-73--- Create the profile (and account details, if a birth date was given) when someone signs up.
+-- Stream lifecycle housekeeping (P3-DATA-01, #53) and the duration cap (P3-VID-03, #61),
+-- decision 028.
+--
+-- The video webhook (apply_stream_event) moves streams pending → live → ended when IVS reports a
+-- broadcast. This job catches what it can't:
+--   * a pending stream whose broadcast never started is ended 30 minutes after Go Live;
+--   * a live stream past the duration cap is ended, and IVS is asked to cut off the broadcast,
+--     because IVS keeps ingesting (and billing) whatever OBS sends whatever our database says.
+-- Both steps only touch rows that still match, so running the job twice changes nothing.
+--
+-- The provider call goes out through pg_net to the `stop-streams` Edge Function, which calls IVS
+-- StopStream. Its URL and shared secret are Vault secrets (`project_url`,
+-- `stream_housekeeping_secret`); until both are set the job still ends rows but sends nothing
+-- (the local stack and CI never send). Setup steps: decision 028.
+
+create extension if not exists pg_net with schema extensions;
+
+-- ---------------------------------------------------------------------------
+-- The caps (one place each; decision 028)
+-- ---------------------------------------------------------------------------
+
+-- Longest a broadcast may stay live. Change it with a new migration that replaces this function.
+create function private.max_stream_duration()
+returns interval
+language sql
+immutable
+set search_path = ''
+as $$ select interval '4 hours' $$;
+
+-- How long a stream may wait in `pending` (Go Live tapped, no video yet).
+create function private.pending_stream_timeout()
+returns interval
+language sql
+immutable
+set search_path = ''
+as $$ select interval '30 minutes' $$;
+
+-- How long after a cap cut-off the job keeps asking IVS to stop the channel. Covers a failed
+-- request and OBS's automatic reconnect (a new IVS session that the webhook can't match to any
+-- stream), unless the streamer has started a new stream in the app in the meantime.
+-- Uncl
+… [1,215 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:supabase/migrations/20261209000100_stream_housekeeping.sql | sed -n '/function private.end_stale_streams/,/^\$\$;/p;/function private.channels_to_stop/,/^\$\$;/p' | head -90; git show origin/main:supabase/migrations/20261209000100_stream_housekeeping.sql | grep -n -i "ended_reason\|end_reason\|alter table" | head
+```
+- **description**: `Read how stale streams are ended and channels chosen to stop`
+
+<details><summary>Result</summary>
+
+```
+create function private.end_stale_streams()
+returns table (stream_id uuid, reason text)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  return query
+  with ended as (
+    update public.streams s
+    set status = 'ended', ended_at = now()
+    where s.status = 'pending'
+      and s.created_at < now() - private.pending_stream_timeout()
+    returning s.id
+  )
+  select e.id, 'pending_timeout'::text from ended e;
+
+  return query
+  with ended as (
+    update public.streams s
+    set status = 'ended', ended_at = now()
+    where s.status = 'live'
+      and s.playback_id is not null
+      and s.started_at < now() - private.max_stream_duration()
+    returning s.id
+  )
+  select e.id, 'duration_cap'::text from ended e;
+end;
+$$;
+create function private.channels_to_stop()
+returns table (channel_arn text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select distinct k.provider_stream_id
+  from public.streams s
+  join public.stream_keys k on k.user_id = s.user_id
+  where s.status = 'ended'
+    and s.playback_id is not null
+    and s.started_at is not null
+    and s.ended_at >= now() - private.provider_stop_window()
+    and s.ended_at - s.started_at >= private.max_stream_duration()
+    and k.provider = 'ivs'
+    and not exists (
+      select 1 from public.streams o
+      where o.user_id = s.user_id and o.status in ('pending', 'live')
+    );
+$$;
+revoke execute on function private.end_stale_streams() from public, anon, authenticated;
+revoke execute on function private.channels_to_stop() from public, anon, authenticated;
+revoke execute on function private.channels_to_stop() from public, anon, authenticated;
+revoke execute on function private.run_stream_housekeeping() from public, anon, authenticated;
+revoke execute on function private.run_stream_housekeeping() from public, anon, authenticated;
+
+
+select cron.schedule('stream-housekeeping', '* * * * *', 'select private.run_stream_housekeeping()');
+select cron.schedule('stream-housekeeping', '* * * * *', 'select private.run_stream_housekeeping()');
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime && git ls-tree --name-only origin/main supabase/tests/ | head -40; git show origin/main:supabase/tests/stream_housekeeping.test.sql 2>/dev/null | sed -n 1,60p`
+- **description**: `List database tests and read one for its setup style`
+
+<details><summary>Result</summary>
+
+```
+supabase/tests/biosphere_sessions.test.sql
+supabase/tests/feed.test.sql
+supabase/tests/game_sessions.test.sql
+supabase/tests/games.test.sql
+supabase/tests/rls.test.sql
+supabase/tests/stream_events.test.sql
+supabase/tests/stream_housekeeping.test.sql
+supabase/tests/stream_keys.test.sql
+supabase/tests/stream_summary.test.sql
+supabase/tests/viewer_cooldowns.test.sql
+supabase/tests/viewer_counts.test.sql
+-- Stream lifecycle housekeeping (P3-DATA-01, #53; caps from P3-VID-03, #61; decision 028):
+-- stale pending streams and over-cap live streams are ended, IVS is asked to cut off over-cap
+-- channels, and a second run changes nothing. Run with `npm run db:test`.
+begin;
+select plan(24);
+
+-- ---------------------------------------------------------------------------
+-- Access and setup
+-- ---------------------------------------------------------------------------
+
+select ok(not has_function_privilege('anon', 'private.run_stream_housekeeping()', 'execute'), 'anon may not run housekeeping');
+select ok(not has_function_privilege('authenticated', 'private.run_stream_housekeeping()', 'execute'), 'signed-in users may not run housekeeping');
+select ok(not has_function_privilege('authenticated', 'private.end_stale_streams()', 'execute'), 'signed-in users may not end streams');
+select ok(not has_function_privilege('authenticated', 'private.channels_to_stop()', 'execute'), 'signed-in users may not list channels to stop');
+select is((select count(*)::int from cron.job where jobname = 'stream-housekeeping' and schedule = '* * * * *'), 1,
+  'housekeeping runs every minute');
+select is(private.max_stream_duration(), interval '4 hours', 'the duration cap is 4 hours');
+select is(private.pending_stream_timeout(), interval '30 minutes', 'pending streams wait 30 minutes');
+
+-- Ingests for three streamers, as create-live-stream stores them.
+insert into public.stream_keys (user_id, provider, provider_stream_id, stream_key) values
+  ('00000000-0000-4000-b000-000000000001', 'ivs', 'arn:test:channel/pixelpilot', 'sk_test_1'),
+  ('00000000-0000-4000-b000-000000000003', 'ivs', 'arn:test:channel/kartqueen', 'sk_test_3'),
+  ('00000000-0000-4000-b000-000000000006', 'ivs', 'arn:test:channel/scroller', 'sk_test_6');
+
+-- Seed live streams. pixelpilot's real broadcast is a minute over the cap; kartqueen's is a
+-- minute under. combo_king's has no provider session (seed data) and is ten hours old.
+update public.streams set playback_id = 'st-over', started_at = now() - interval '4 hours 1 minute'
+
+… [2,120 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:supabase/tests/rls.test.sql | grep -n -i -B2 -A8 "report" | head -50; git show origin/main:supabase/tests/rls.test.sql | grep -n -E "set local role|request.jwt|set_config" | head -5; git show origin/main:supabase/seed.sql | grep -n -E "b000-00000000000[1-7]'" | head -8; git show origin/main:supabase/seed.sql | grep -n -i "chat_messages" | head -3
+```
+- **description**: `Read how RLS tests switch users and what the seed has`
+
+<details><summary>Result</summary>
+
+```
+60-
+61-select lives_ok(
+62:  $$ insert into public.reports (target_type, target_id, reason)
+63-     values ('user', '00000000-0000-4000-b000-000000000007', 'spam') $$,
+64:  'users can file a report'
+65-);
+66:select is((select count(*)::int from public.reports), 0, 'reports are insert-only for users');
+67-
+68-select lives_ok(
+69-  $$ insert into public.streams (user_id, title, game_id)
+70-     values ('00000000-0000-4000-b000-000000000006', 'My first stream', '00000000-0000-4000-a000-000000000004') $$,
+71-  'adults can create a pending stream'
+72-);
+73-
+74--- ---------------------------------------------------------------------------
+14:set local role anon;
+15:set local request.jwt.claims = '{"role": "anon"}';
+29:set local role authenticated;
+30:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+77:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000008", "role": "authenticated"}';
+45:    ('00000000-0000-4000-b000-000000000001'::uuid, 'pixelpilot@gametime.test',  'pixelpilot',  '2003-04-12'),
+46:    ('00000000-0000-4000-b000-000000000002'::uuid, 'nova@gametime.test',        'nova',        '2001-09-30'),
+47:    ('00000000-0000-4000-b000-000000000003'::uuid, 'kartqueen@gametime.test',   'kartqueen',   '2005-01-22'),
+48:    ('00000000-0000-4000-b000-000000000004'::uuid, 'blockhead@gametime.test',   'blockhead',   '2004-07-04'),
+49:    ('00000000-0000-4000-b000-000000000005'::uuid, 'combo_king@gametime.test',  'combo_king',  '1999-11-11'),
+50:    ('00000000-0000-4000-b000-000000000006'::uuid, 'scroller@gametime.test',    'scroller',    '2006-02-14'),
+51:    ('00000000-0000-4000-b000-000000000007'::uuid, 'squadseeker@gametime.test', 'squadseeker', '2002-06-18'),
+81:  ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-a000-000000000002'),
+136:insert into public.chat_messages (stream_id, user_id, text)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for b in $(gh pr list --state open --json headRefName --jq '.[].headRefName'); do git ls-tree --name-only origin/$b supabase/migrations/ 2>/dev/null | grep -E "202612(1[0-9])" ; done | sort -u; git show origin/main:supabase/seed.sql | sed -n 130,145p
+```
+- **description**: `Find migration names used by open PRs and seed chat`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261210000100_end_my_stream.sql
+   now() - interval '10 days 2 hours', now() - interval '10 days');
+
+-- ---------------------------------------------------------------------------
+-- A little chat on the first stream
+-- ---------------------------------------------------------------------------
+
+insert into public.chat_messages (stream_id, user_id, text)
+select s.id, m.user_id, m.text
+from public.streams s
+cross join (values
+  ('00000000-0000-4000-b000-000000000006'::uuid, 'that flick was insane'),
+  ('00000000-0000-4000-b000-000000000007'::uuid, 'gg'),
+  ('00000000-0000-4000-b000-000000000002'::uuid, 'Diamond tonight for sure')
+) as m (user_id, text)
+where s.user_id = '00000000-0000-4000-b000-000000000001' and s.status = 'live';
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for b in $(gh pr list --state open --json headRefName --jq '.[].headRefName'); do git ls-tree --name-only origin/$b supabase/migrations/ 2>/dev/null | awk -v b=$b '$0 > "supabase/migrations/20261209000700" {print $0, b}'; done | sort -u
+```
+- **description**: `List migrations in open PRs newer than main's latest`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261210000100_end_my_stream.sql feat/live-dashboard
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:03)
+
+No other open PR adds a migration that would clash, so the new one will be `20261214000100_moderation.sql`. Creating the #56 worktree and checking how the `private` schema is locked down:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git worktree add -q -b feat/moderation-runbook ../gametime-wt-56 origin/main && cd ../gametime-wt-56 && git grep -n -E "schema private|on schema private" -- supabase/migrations | cut -c1-200 | head -5; grep -n "db:test\|db:lint\|supabase" package.json | head -8; ls docs/ | head -30; sed -n 1,30p docs/legal/community-guidelines.md | head -0; grep -n -A6 -i "report\|what happens" docs/legal/community-guidelines.md | sed -n 1,30p
+```
+- **description**: `Create the #56 worktree and read private-schema grants and guidelines`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261206000100_private_is_blocked_by.sql:12:revoke all on schema private from public;
+supabase/migrations/20261206000100_private_is_blocked_by.sql:13:grant usage on schema private to anon, authenticated, service_role;
+11:    "@supabase/supabase-js": "^2.119.0",
+45:    "supabase": "^3.1.0",
+57:    "test:functions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"supabase/functions/**/*.test.ts\"",
+64:    "db:start": "supabase start",
+65:    "db:stop": "supabase stop",
+66:    "db:reset": "supabase db reset",
+67:    "db:test": "supabase test db",
+68:    "db:lint": "supabase db lint",
+backlog.md
+brand
+cost-usage-check.md
+decisions
+game
+legal
+obs-setup.md
+wireframes
+17:- Sexual content of any kind, including nudity and sexual comments. Anything sexual involving a minor is reported to the authorities.
+18-- Violence and danger: real violence, threats, or showing or encouraging self-harm, dangerous stunts or drug use.
+19-- Private information: sharing anyone's address, phone number, school, passwords or other personal details, including your own.
+20-- Scams and spam: phishing links, fake giveaways, selling accounts, flooding chat, or asking people for money or passwords.
+21-- Pretending to be someone else, including other streamers or the GameTime team.
+22-- Cheating tools, hacks or anything else that breaks the law or another game's rules in a way that harms other players.
+23-
+--
+33:- Report it. You can report a stream (from the "…" menu on the stream), a user (from their profile) or a chat message (press and hold it), and say what happened.
+34-- Block people you do not want to hear from. We do not tell them. Their chat is hidden for you and their streams leave your feed.
+35-- If someone is in danger right now, contact your local emergency services first.
+36-
+37:## What happens after a report
+38-
+39:- The person you report is not told who reported them.
+40:- The GameTime team reviews reports. GameTime is a small student project, so reviews are not around the clock.
+41-- Depending on what happened, we may do nothing, remove a message, end a stream, or suspend or close an account. Serious or repeated breaks lead to a ban.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:03)
+
+Writing the migration:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-56\supabase\migrations\20261214000100_moderation.sql`
+- **content**:
+
+```
+-- Moderation (P3-DATA-04, #56): the view the team reviews reports with. The steps around it (who
+-- checks, ending a stream, suspending an account, closing a report) are in docs/moderation.md.
+--
+-- Reports stay insert-only for users (initial schema). Only the team reads this view, from the
+-- dashboard's SQL editor or `supabase db query --linked` as the postgres role; nobody signed in to
+-- the app can.
+--
+-- A report's target_id is free text written by the reporter's client, so it is matched as text
+-- (`id::text = target_id`) rather than cast: a malformed id shows up as "content gone" instead of
+-- breaking the view for every other report.
+
+create view private.open_reports
+with (security_invoker = true)
+as
+select
+  r.id as report_id,
+  r.created_at as reported_at,
+  r.target_type,
+  r.target_id,
+  r.reason,
+  reporter.username as reporter,
+  u.id as reported_user_id,
+  u.username as reported_username,
+  -- What was reported, as it is now: the message, the stream's title, or the profile's bio.
+  case r.target_type
+    when 'chat_message' then m.text
+    when 'stream' then s.title
+    when 'user' then u.bio
+  end as content,
+  -- The stream the report is about (a reported stream, or the stream a message was sent in).
+  s.id as stream_id,
+  s.status as stream_status,
+  -- True when the reported message, stream or account no longer exists.
+  case r.target_type
+    when 'chat_message' then m.id is null
+    when 'stream' then s.id is null
+    when 'user' then u.id is null
+  end as content_gone,
+  -- Open reports against the same person, this one included: repeated reports weigh more.
+  count(*) over (partition by u.id) as open_reports_against_user
+from public.reports r
+left join public.profiles reporter on reporter.id = r.reporter_id
+left join public.chat_messages m
+  on r.target_type = 'chat_message' and m.id::text = r.target_id
+left join public.streams s
+  on s.id::text = case r.target_type
+    when 'stream' then r.target_id
+    when 'chat_message' then m.stream_id::text
+  end
+left join public.profiles u
+  on u.id::text = case r.target_type
+    when 'user' then r.target_id
+    when 'stream' then s.user_id::text
+    when 'chat_message' then m.user_id::text
+  end
+where r.status = 'open';
+
+comment on view private.open_reports is
+  'Open reports with the reported content, oldest first when ordered by reported_at. Team only: docs/moderation.md.';
+
+revoke all on private.open_reports from public, anon, authenticated;
+grant select on private.open_reports to service_role;
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-56\supabase\migrations\20261214000100_moderation.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:03)
+
+Now the test, which walks through the runbook's steps in order:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-56\supabase\tests\moderation.test.sql`
+- **content**:
+
+```
+-- Moderation (P3-DATA-04, #56): one run of docs/moderation.md on the seed data. Viewers file
+-- reports from the app, the team reads private.open_reports, removes a message, ends a stream and
+-- closes each report. The statements in the "Team" steps are the runbook's, word for word.
+-- Run with `npm run db:test`.
+begin;
+select plan(19);
+
+-- ---------------------------------------------------------------------------
+-- Access
+-- ---------------------------------------------------------------------------
+
+select ok(not has_table_privilege('anon', 'private.open_reports', 'select'), 'anon may not read open reports');
+select ok(not has_table_privilege('authenticated', 'private.open_reports', 'select'), 'signed-in users may not read open reports');
+select ok(has_table_privilege('service_role', 'private.open_reports', 'select'), 'the service role may read open reports');
+
+create temp table ids as
+select
+  (select id from public.streams where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live') as stream,
+  (select m.id from public.chat_messages m join public.streams s on s.id = m.stream_id
+   where s.user_id = '00000000-0000-4000-b000-000000000001' and m.text = 'gg') as message;
+grant select on ids to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Viewers report, as the app's report flow (#202) does
+-- ---------------------------------------------------------------------------
+
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+
+insert into public.reports (target_type, target_id, reason) values
+  ('chat_message', (select message::text from ids), 'Harassment or hate: keeps saying gg at me'),
+  ('stream', (select stream::text from ids), 'Violence or danger'),
+  ('user', '00000000-0000-4000-b000-000000000007', 'Spam or scams: links in every chat'),
+  ('user', 'not-an-id', 'Something else');
+
+select throws_ok(
+  $$ select * from private.open_reports $$,
+  '42501', null,
+  'the reporter can''t read the review list'
+);
+
+reset role;
+
+-- ---------------------------------------------------------------------------
+-- Team: review
+-- ---------------------------------------------------------------------------
+
+select is((select count(*)::int from private.open_reports), 4, 'all four reports are open');
+
+select results_eq(
+  $$ select reporter, reported_username, content, content_gone
+     from private.open_reports where target_type = 'chat_message' $$,
+  $$ values ('scroller', 'squadseeker', 'gg', false) $$,
+  'a reported message shows its text, its author and who reported it'
+);
+select results_eq(
+  $$ select reported_username, content, stream_id, stream_status::text
+     from private.open_reports where target_type = 'stream' $$,
+  $$ values ('pixelpilot', (select title from public.streams where id = (select stream from ids)), (select stream from ids), 'live') $$,
+  'a reported stream shows its streamer, title and that it is live'
+);
+select is(
+  (select stream_id from private.open_reports where target_type = 'chat_message'),
+  (select stream from ids),
+  'a reported message points at the stream it was sent in'
+);
+select is(
+  (select open_reports_against_user::int from private.open_reports where target_type = 'user' and target_id <> 'not-an-id'),
+  2,
+  'two open reports against squadseeker (the message and the account)'
+);
+select results_eq(
+  $$ select reported_user_id, content, content_gone from private.open_reports where target_id = 'not-an-id' $$,
+  $$ values (null::uuid, null::text, true) $$,
+  'a malformed target id shows as gone instead of breaking the view'
+);
+
+-- ---------------------------------------------------------------------------
+-- Team: act
+-- ---------------------------------------------------------------------------
+
+-- Remove a message.
+delete from public.chat_messages where id = (select message from ids);
+select is(
+  (select content_gone from private.open_reports where target_type = 'chat_message'),
+  true,
+  'the removed message shows as gone'
+);
+
+-- End a stream.
+update public.streams set status = 'ended', ended_at = now()
+where id = (select stream from ids) and status in ('pending', 'live');
+select is(
+  (select stream_status::text from private.open_reports where target_type = 'stream'),
+  'ended',
+  'the ended stream shows as ended'
+);
+select ok(
+  (select id from public.streams where id = (select stream from ids)) not in (select id from public.get_live_feed()),
+  'the ended stream has left the live feed'
+);
+
+-- Close each report.
+update public.reports set status = 'actioned'
+where id = (select report_id from private.open_reports where target_type = 'chat_message');
+update public.reports set status = 'actioned'
+where id = (select report_id from private.open_reports where target_type = 'stream');
+update public.reports set status = 'reviewed'
+where id = (select report_id from private.open_reports where target_type = 'user' and target_id <> 'not-an-id');
+update public.reports set status = 'dismissed'
+where id = (select report_id from private.open_reports where target_id = 'not-an-id');
+
+select is((select count(*)::int from private.open_reports), 0, 'no open reports are left');
+select results_eq(
+  $$ select status::text, count(*)::int from public.reports group by status order by status $$,
+  $$ values ('reviewed', 1), ('actioned', 2), ('dismissed', 1) $$,
+  'two actioned, one reviewed, one dismissed'
+);
+
+-- ---------------------------------------------------------------------------
+-- Users still can't change or read reports
+-- ---------------------------------------------------------------------------
+
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+
+select is((select count(*)::int from public.reports), 0, 'the reporter still sees no reports');
+update public.reports set status = 'open';
+delete from public.reports;
+
+reset role;
+
+select is((
+… [685 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-56\supabase\tests\moderation.test.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+1. Primary Request and Intent:
+   - Session date: 2026-12-14 (Sudip's PC, Windows 11, Claude desktop app Code tab). Working directory: `C:\Users\sncha\Sudip-Portfolio` (branch `artifact-logs`).
+   - Opening message: Reece gave Sudip access to GameTime in Supabase, plus the `biosphere.mp4` and `ringward.mp4` clips (in Downloads), and set up the AWS payment method, so "AWS should be verified by now". Intent: pick up the blocked work (the no-IVS demo and the D1 IVS spike).
+   - Then: "Start the demo" → check if live → fix the black screen and explain phone viewing → check the 20 s delay → ask whether we pass the D1 spike and can finish the blocked issues.
+   - "start on #131 then #30 then #68" (GameTime issues: #131 Biosphere stream readability through OBS, #30 Ringward stream readability pass, #68 in-app OBS guide screenshots).
+   - Restart the demo for Biosphere, stream it, take phone screenshots plus a 5-second test → switch to Ringward and do the same → "Start #68" (the OBS screenshots).
+   - Currently: finishing #68's screenshots. The user just retook shot 5c and said "done, check again".
+
+2. Key Technical Concepts:
+   - The GameTime repo (rresnik2/gametime) has many worktrees (`C:\Users\sncha\gametime-wt-*`). The no-IVS demo (decision 033) is `scripts/demo-live/run.mjs`: MediaMTX on 127.0.0.1:1935/8888, a Cloudflare quick tunnel, an ffmpeg replay loop, and production `streams` rows written via `npx supabase db query --remote` (`--read-only` for reads, `--yes` for writes; plain runs are blocked in agent mode).
+   - OBS 33.0.3 on Windows, profile dir `%APPDATA%\obs-studio\basic\profiles\Untitled` (`basic.ini`, `streamEncoder.json`, `service.json`), scenes in `basic/scenes/*.json`, logs in `logs/`. The OBS websocket is disabled.
+   - HLS segment length follows OBS keyframes: Simple mode gave 8.33 s keyframes (~20 s delay); Advanced CBR 2500 with 2 s keyframes gives 2 s segments. Later Ringward segments came out at 4 s (MediaMTX warned "segment duration changed from 2s to 4s").
+   - Biosphere `?stream` view (`src/stream.js`): a status banner plus larger labels. `?session` adds a simulated session panel `.gt-session`, appended into `.stage` inside `.app`. `shots.html?view=card|land|raw&extra=...` renders phone previews.
+   - `record-clip.mjs` records only the `<canvas>`, so HTML overlays (the banner) never appear in replays.
+   - AWS: SSO profile `gametime` still valid. `ivs create-channel` → PendingVerification (Dec 14, even after the payment method). Nothing was created.
+   - Display: 1920x1080 physical at 125% scaling (1536x864 logical). The spec's 150% won't fit 1280x800 windows, so 125% is used.
+   - A Pillow venv in scratchpad for highlights.
+
+3. Files and Code Sections:
+   - `C:\Users\sncha\gametime-wt-demo` (branch pr-200, `d830bb8`): `supabase link --project-ref [project-ref]` succeeded. Clips copied to `scripts/demo-live/clips/` (git-ignored): ringward.mp4 720x1280 150 s, biosphere.mp4 1280x720 150 s. `package-lock.json` was already modified (untouched).
+   - `C:\Users\sncha\gametime-wt-131`, new branch `feat/biosphere-stream-panel` from origin/main → **PR #204** (https://github.com/rresnik2/gametime/pull/204, "Part of #131"). Commits:
+     - `4b58162`: `games/the-biosphere-realm/style.css` after `.app.stream .stage .tip{display:none}` adds:
+       ```
+       /* the ?session test panel covers the banner and the top right of the map, and its 13 px text can't be
+          read on a phone; the banner already carries its status line. V brings it back for the host. */
+       .app.stream .gt-session{display:none}
+       ```
+       Also: the README stream-view bullet ("the `?session` test panel is hidden too... Press **V** to get it back."); `scripts/demo-live/README.md` Pitfalls gets the Biosphere OBS URL `http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40` and the canvas-only clip note; images `docs/game/art/biosphere-session-before-land.jpg`, `biosphere-session-after-land.jpg`, `biosphere-obs-frame-no-stream-view.jpg`.
+     - `f8cd366`: `docs/game/art/biosphere-obs-frame-stream-view.jpg`.
+     - `af53219`: `docs/game/art/biosphere-phone-card.jpg`, `biosphere-phone-landscape.jpg`.
+     - The PR body was edited (via `gh pr edit --body-file`) to include the OBS frame, the Custom CSS workaround note, the phone section, the 5-second test quote, and the app sidebar/overlay note for Reece.
+     - Tests: `node --test games/the-biosphere-realm/test/*.test.cjs` → 20 pass. CI status not yet reported (get_status showed 0 checks at the time).
+   - `C:\Users\sncha\gametime-wt-30`, new branch `docs/ringward-obs-phone-check` from origin/main → **PR #205** (https://github.com/rresnik2/gametime/pull/205, "Closes #30"). It adds a "**Through OBS on a phone** (P2-GAME-04, Dec 14, 2026, Sudip)" paragraph to `docs/game/design.md` after the Readability pass paragraph, plus `docs/game/art/ringward-obs-frame.jpg`, `ringward-obs-phone-card.jpg`, `ringward-obs-phone-landscape.jpg`. Docs only.
+   - Scratchpad `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\finish.py` (created):
+     ```python
+     # usage: python finish.py <raw.png> <out.png> <scale> [crop=x0,y0,x1,y1] [box=x0,y0,x1,y1 ...]
+     # draws rounded rect #7C5CFF width round(3*scale), pad round(6*scale), radius round(6*scale) around each box (raw coords),
+     # then crops, scales to 1200 wide (never up), saves optimized PNG; quantizes to 256 colors if >300 KB.
+     ```
+     Run with `../venv/Scripts/python.exe -I finish.py ...` (Pillow 13.0.0 in `scratchpad\venv`).
+   - Finished #68 shots in `scratchpad\obs68\`:
+     - `step-1-download.png` (headless Chrome `--window-size=1280,800 --force-device-scale-factor=1.25` of obsproject.com, box=367,468,1233,526; 1200x750, 242 KB)
+     - `step-2-video-landscape.png`, `step-2-video-portrait.png` (boxes 482,95,1062,133 / 482,148,1062,186 / 269,252,1202,291)
+     - `step-3-output.png` (crop=334,17,1562,970; boxes 816,71,1547,111 / 894,513,1499,604 / 894,653,1499,692)
+     - `step-4-stream.png` (boxes 482,55,1212,94 / 482,153,1175,246; placeholder server and key)
+     - `step-6-start.png` (crop=1100,655,1920,1020, box=1599,691,1910,730; 820x365)
+     - `step-7-stop.png` (crop=738,80,1551,445, box=1237,117,1548,156; 813x365; the right edge of the box is slightly clipped)
+     - `step-5-window-capture.png` (from `5a -redo.png`, crop=0,60,1010,995, box=122,714,422,744 around Window Capture in the "Add Source" dialog)
+     - `step-5-window-properties.png` (from `5b -redo.png`, crop=498,112,1399,876, box=703,503,1372,595 around Window `[chrome.exe]: Ringward` and Capture Method `Modern (WGC)`)
+     - Raw shots are in `C:\Users\sncha\Pictures\Screenshots\` (2a, 2b, 3, 4, 5a, 5b, 5c, 6, 7 .png plus "5a -redo.png", "5b -redo.png", "5c - redo.png").
+   - Spec source: `docs/obs-setup.md` on origin/main, "### Screenshots needed" table (files go in `assets/obs-guide/<file>`, 1200 px wide, under 300 KB, highlight 3 px rounded #7C5CFF 6 px outside, alt text from the last column). Shot 5c spec: `step-5-ringward-guides.png`, main window, portrait canvas 1080x1920, Ringward captured with the crop guides on, no highlight, crop to the preview.
+   - `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md`: Phase 17 "Supabase access and the clips arrive, AWS still pending (Dec 14)" was added before `## 4. Features`, with many bullets inserted before the "- **Analysis (D1):** my AWS sign-in still works" bullet. Also updated: section 8 "Demo without IVS (Dec 14)", "Blocked on AWS (checked Dec 14...)", "Mine, in person" line; feature rows for #204 and #205; update-history row "| 2026-12-14 | Phase 17: ... #204 for #131, #205 closes #30; IVS still pending verification |"; Last updated line. Latest log commits on Sudip-Portfolio `artifact-logs`: through "Artifact 5 log: #68 5a and 5b done, OBS 33 naming". None pushed.
+   - `C:\Users\sncha\gametime-wt-history\HISTORY.md` (branch `sudip/history`): refreshed after each step via `python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry"`, with the line-14 Note updated. Latest commit `19d36ad` "History: Dec 14 #68 retakes". Not pushed. Secret scans: only query-boundary hashes and grep patterns were matched; no real secrets.
+   - Memory `gametime-d1-spike-progress.md`: appended "Dec 14: Reece added a payment method, but create-channel still returned PendingVerification."
+
+4. Errors and fixes:
+   - `ffprobe` with two inputs → probed each file separately.
+   - `supabase db query --linked` refused (agent mode needs consent) → used `--remote --read-only`.
+   - Black stream: the OBS scene was empty → served `games/` on 8092 and had the user add a Browser source.
+   - My OBS URL lacked `&stream` (my mistake) → fixed in docs and in the user's OBS.
+   - 20 s delay: Simple output mode gave 8.33 s keyframes → the user switched to Advanced CBR 2500 with 2 s keyframes (verified via `streamEncoder.json {"keyint_sec":2,"bitrate":2500}` and 2 s segments).
+   - OBS settings not saved / Browser source left at its default 800x600 / position offset / OBS caching the old style.css → walked the user through Apply, Width/Height, Reset Transform + Fit to screen, and Custom CSS `.gt-session { display: none !important; }`.
+   - The 8093 server race in the browser pane → retried. Stopped background task `bactraolu` afterwards.
+   - cloudflared exited (1) right after the previous demo ended → Ctrl-C, then restarted (worked).
+   - Ringward canvas stayed landscape (Video settings not applied) → the user retyped 1080x1920 / 720x1280 and Applied; verified 720x1280.
+   - #68: 5a menu closed by Win+Shift+S; 5b Capture Method Automatic plus another tab's title; 5c wide window → retakes. The user saved retakes as "-redo" files (I first re-read the old files by mistake). Chrome `--window-size` was ignored → restored and resized the "Ringward" window via Win32 (ShowWindow 9 + MoveWindow 60,10,486,840).
+   - Note from the user: OBS 33 Capture Method options are "Automatic, Modern and Legacy" (Modern (WGC) = the old "Windows 10 (1903 and up)").
+   - A pre-existing game bug seen in the OBS log: `ReferenceError: SESSION is not defined (ui.js:599)`, caught by reportErr, probably load order (ui.js loads before session.js). Not fixed yet; flagged for later.
+
+5. Problem Solving:
+   - D1 spike NOT passed: the demo bypasses IVS. Issues #59, #60, #61, #62, #71, #79, #88 (and #41, #67, #80) stay blocked.
+   - Biosphere phone findings: only the banner's first line reads in the card. Sideways, the web app keeps its sidebar (~60% width) and LIVE / Following overlays cover the banner end. 5-second test partial pass. Fix decision pending with Reece (a bigger banner vs a full-screen landscape view).
+   - Ringward: everything clear. 5-second test passes. App note: sideways, the web app crops the portrait video to cover (score and timer cut off); decision 011 expects contain.
+   - Running processes: demo tab c6 (`run.mjs --streamer sudip --title "Ringward: live" --game ringward`, tunnel `https://spot-stereo-inform-plans.trycloudflare.com`, replays live since 4:49 PM); game server tab c4 serving `gametime-wt-131/games` on 127.0.0.1:8092. Earlier tabs c1, c2, c3, c5 are closed or done. The OBS profile is now "Gametime" with scene collection "GameTime" (one "Scene" with Window Capture of the "Ringward" Chrome app window).
+
+6. All user messages:
+   - "Reece has given me acess to Gametime in Supabase and also the biosphere and rigward.mp4, which is in the downloads folder. He also set up the payment method so AWS should be verified by now."
+   - "Start the demo"
+   - "i started streaming in obs, check if im live"
+   - "the screen in black. Also how do i check on my phone if its running"
+   - "i added the browser source, check again. Also on mobile, i can see it as well but its like 20sec behind"
+   - "Its alright, so it works now right? so do we pass the d1 spike test? does this mean we can finish those blocked issues now?"
+   - "start on #131 then #30 then #68"
+   - "Restart the demo. just for clarification, after the obs runs and streams the game, i go on my phone to vercel and watch the stream. Then take 10 diffrent screenshots of it. WHat do i do with those pictures?"
+   - "im streaming biosphere now, check if its live"
+   - "ok its streaming now, check again"
+   - "done, check again. I opened it on vercel on my phone and its live and worrks"
+   - "I can see the entire game on OBS and on mobile, how do i remove the shared session box"
+   - "done, check again"
+   - "its in there, everyhting is hard to read but once i zoom in, it clears up. I had another person look at it and he said ' looks like some game is being played. The sound is clear, i can see the cursor and the bombs being dropped. it doesnt seem laggy even though there is some delay. Overall pretty good simulation."
+   - "Switch to Ringward"
+   - "its streaming now, check if its live"
+   - "done, check again"
+   - "done, check again"
+   - "its in there. Everythig is clear to read. another person said - they can see the game, audio is also clear, visuals are nice, everyhting looks smooth, no lag can be seen."
+   - "Start #68"
+   - "done, i renamed each file with the number"
+   - "done, check again. for 5b, the only options for caputre is automatic, modern and legacy."
+   - "so for 5c, u still want the whole  window screen right? or just the obs screen?"
+   - "done, check again"
+
+   Standing constraints from CLAUDE.md and memory (security/process; keep applying):
+   - Update the artifact log (`logs/artifact-5-gametime.md`) on every artifact change; commit the log in Sudip-Portfolio "under my name only (no co-author lines). Push only if I've asked for pushes in that session." (No pushes of log/history were requested; PR branches were pushed to open PRs.)
+   - HISTORY.md: run update_history.py at the end of the session; for GameTime, commit on the `sudip/history` branch (worktree `C:\Users\sncha\gametime-wt-history`), "never on a feature branch or `main`"; scan for emails, tokens, account IDs or secrets before committing.
+   - Never add Claude co-author/footer lines to commits or PRs. Commit as the GitHub noreply identity; keep emails and IDs out of files (`no-personal-info-in-public-repos`).
+   - GameTime: ignore Vercel checks; open PRs, Reece merges and deploys; don't merge. Close issues via "Closes #N" in a PR, never by hand.
+   - Leave hosted database pushes and AWS changes to an explicit go-ahead. Never a real stream key in screenshots (use the placeholder `gt-demo-0000000000000000` and `rtmps://0000000000.global-contribute.live-video.net:443/app/`).
+
+7. Pending Tasks:
+   - #68: check the new 5c retake (likely a file like "5c - redo 2.png" or similar in `Pictures\Screenshots`; find files newer than ~17:36), crop it to the OBS preview (no highlight), and save it as `step-5-ringward-guides.png`.
+   - Then create a branch from origin/main (e.g. a new worktree `gametime-wt-68`), add all 10 PNGs to `assets/obs-guide/` (step-1-download, step-2-video-landscape, step-2-video-portrait, step-3-output, step-4-stream, step-5-window-capture, step-5-window-properties, step-5-ringward-guides, step-6-start, step-7-stop).
+   - Update `docs/obs-setup.md`: OBS 33 Capture Method names (Automatic / Modern (WGC) / Legacy instead of "Windows 10 (1903 and up)", in the Capture section and the shot table), "+" opens an Add Source dialog, the Window name now `[chrome.exe]: Ringward` from a Chrome `--app` window, and 125% scaling instead of 150%. Note that 6 and 7 are ~820 px wide (not upscaled) and 7 streamed to the local demo.
+   - Open the PR (#68 says "Short, illustrated steps (screenshots)" plus error copy; the error copy was done in #182, so likely "Closes #68" if the guide screen P3-APP-02 reads them; otherwise "Part of"). Check get_status for the PR.
+   - Update the artifact log plus HISTORY.md and commit (not pushed).
+   - Later/optional: the `SESSION is not defined` ui.js load-order bug; #131's final fix decision with Reece; stop the demo (tab c6) and game server (tab c4) when done; reset the OBS output/scene state if the user wants.
+
+8. Current Work:
+   Finishing #68's OBS screenshots. Nine of ten are done in `scratchpad\obs68\`. The user asked whether 5c should be the whole window; I answered: "Snip the whole OBS window, the same as before (Win+Shift+S → **Window** → click OBS)... I'll crop it down to that." The user then replied "done, check again", so the next step is to find and verify the newest 5c screenshot in `C:\Users\sncha\Pictures\Screenshots\` (the preview should be filled top to bottom with the portrait Ringward capture with dashed guides, after Transform → Fit to screen with the Ringward window resized to 486x840), then crop to the preview area (in previous 1920x1020 shots the preview canvas spanned roughly x 1061–1396, y 64–570; verify on the new image) and run `finish.py <5c file> step-5-ringward-guides.png 1.25 crop=...` with no box.
+
+9. Optional Next Step:
+   Per the user's latest message "done, check again" (about retaking 5c, after I said "After that I'll finish 5c, add all ten images to `assets/obs-guide/`, update the guide text and open the #68 PR"): locate the new 5c file in `Pictures\Screenshots` (newer than 5c - redo.png at 17:35), view it to confirm the preview is filled with portrait Ringward plus guides, crop to the preview to produce `step-5-ringward-guides.png`, then add all ten images to `assets/obs-guide/` on a new branch from origin/main, update `docs/obs-setup.md` for OBS 33 names and 125% scaling, open the #68 PR, and update the log and HISTORY.md.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\0e858a17-5b07-4189-a02c-ad65ff4b33e3.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:04)
+
+Working on #56, the moderation runbook. The review view and its test are written, so next I'm running them against a local database.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && (docker info --format '{{.ServerVersion}}' 2>&1 | head -1); ls node_modules/.bin/supabase 2>/dev/null || echo "no node_modules"; docker ps --format '{{.Names}}' 2>/dev/null | head
+```
+- **description**: `Check Docker and local Supabase availability`
+
+<details><summary>Result</summary>
+
+```
+no node_modules
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+which docker psql 2>&1; ls "/c/Program Files/Docker/Docker" 2>&1 | head -3; ls "/c/Program Files/PostgreSQL" 2>&1; ls C:/Users/sncha/gametime*/node_modules/.bin/supabase 2>/dev/null | head -3; cd C:/Users/sncha/gametime && git log -1 --format=%h origin/main -- .github/workflows; git show origin/main:.github/workflows/ci.yml 2>/dev/null | grep -n -i -B2 -A6 "db:test\|supabase" | head -40
+```
+- **description**: `Look for Docker, Postgres or a CI database job`
+
+<details><summary>Result</summary>
+
+```
+which: no psql in (/c/Users/sncha/bin:/mingw64/bin:/usr/local/bin:/usr/bin:/bin:/mingw64/bin:/usr/bin:/c/Users/sncha/bin:/c/Program Files/Java/jdk-13.0.2/bin:/c/Program Files/Common Files/Oracle/Java/javapath:/c/Program Files (x86)/Common Files/Oracle/Java/java8path:/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/c/WINDOWS/system32:/c/WINDOWS:/c/WINDOWS/System32/Wbem:/c/WINDOWS/System32/WindowsPowerShell/v1.0:/c/WINDOWS/System32/OpenSSH:/c/Program Files/nodejs:/c/Program Files/Go/bin:/cmd:/c/Program Files/GitHub CLI:/c/Program Files/Calibre2:/c/Program Files/Amazon/AWSCLIV2:/c/Program Files (x86)/cloudflared:/c/Users/sncha/AppData/Local/Programs/Python/Python313/Scripts:/c/Users/sncha/AppData/Local/Programs/Python/Python313:/c/Users/sncha/AppData/Local/Programs/Python/Launcher:/c/Users/sncha/AppData/Local/Microsoft/WindowsApps:/c/Users/sncha/AppData/Local/Programs/Microsoft VS Code/bin:/c/Users/sncha/AppData/Local/Programs/Antigravity/bin:/c/Users/sncha/AppData/Roaming/npm:/c/Users/sncha/go/bin:/c/Program Files/Erlang OTP/bin:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:/c/Users/sncha/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:/c/Users/sncha/AppData/Local/Programs/Python/Python313:/c/Users/sncha/AppData/Local/Programs/Python/Python312:/c/Program Files/nodejs:/mingw64/bin:/c/Program Files/GitHub CLI:/usr/bin/vendor_perl:/usr/bin/core_perl)
+/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin/docker
+ls: cannot access '/c/Program Files/Docker/Docker': No such file or directory
+ls: cannot access '/c/Program Files/PostgreSQL': No such file or directory
+C:/Users/sncha/gametime-wt-128/node_modules/.bin/supabase
+C:/Users/sncha/gametime-wt-39/node_modules/.bin/supabase
+C:/Users/sncha/gametime-wt-40/node_modules/.bin/supabase
+a560300
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker info --format '{{.ServerVersion}}' 2>&1 | tail -2; cd C:/Users/sncha/gametime && git ls-tree --name-only origin/main .github/workflows/; for f in $(git ls-tree --name-only origin/main .github/workflows/); do git show origin/main:$f | grep -n -i "db:test\|supabase start\|test db" ; done
+```
+- **description**: `Check Docker daemon and CI database steps`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+.github/workflows/ci-triage.yml
+.github/workflows/ci.yml
+fatal: ambiguous argument 'origin\main;.github\workflows\ci-triage.yml': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: ambiguous argument 'origin\main;.github\workflows\ci.yml': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:04)
+
+Docker Desktop is installed but not running. Starting it for the local database, and checking whether CI runs the database tests:
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$exe = Get-ChildItem "$env:LOCALAPPDATA\Programs\DockerDesktop" -Filter "Docker Desktop.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1; if ($exe) { Start-Process $exe.FullName; "started $($exe.FullName)" } else { "not found" }; Set-Location C:\Users\sncha\gametime; git show "origin/main:.github/workflows/ci.yml" | Select-String -Pattern "db:test|supabase|name:" | Select-Object -First 25 | ForEach-Object { $_.Line }
+```
+- **description**: `Start Docker Desktop and read the CI steps`
+
+<details><summary>Result</summary>
+
+```
+started C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe
+name: CI
+    name: App (lint, typecheck, test, web build)
+      - name: Lint
+      - name: Typecheck
+      - name: Test
+      - name: Script tests (CI triage)
+      - name: Edge Function tests
+      - name: Build web
+    name: Database (migrations, seed, RLS tests)
+      - name: Start Supabase (applies migrations and seed)
+        run: npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit
+      - name: Lint schema
+        run: npx supabase db lint --fail-on error
+      - name: RLS tests
+        run: npx supabase test db
+      - name: Generated types are up to date
+          npx supabase gen types typescript --local > src/lib/database.types.ts
+  # Edge Functions run on Supabase's Deno runtime (P3-OPS-01). Their logic is tested under Node in
+    name: Edge Functions (Deno lint, check)
+        working-directory: supabase/functions
+      - name: Lint
+      - name: Type-check entries and handlers
+    name: Game (Ringward typecheck, test, build)
+      - name: Test
+      - name: Build (typecheck + Vite)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:04)
+
+CI will also run these tests. While Docker starts, I'm installing packages and drafting the runbook:
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-56 && npm ci --no-audit --no-fund --loglevel=error 2>&1 | tail -3; ls node_modules/.bin/supabase && npx supabase --version`
+- **description**: `Install packages in the #56 worktree`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+added 1360 packages in 4m
+node_modules/.bin/supabase
+3.1.0
+A new version of Supabase CLI is available: v3.6.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `docker info --format '{{.ServerVersion}}' 2>&1 | tail -1; docker ps -a --format '{{.Names}} {{.Status}}' | head; grep -n "project_id" C:/Users/sncha/gametime-wt-56/supabase/config.toml`
+- **description**: `Check Docker is up and any old Supabase containers`
+
+<details><summary>Result</summary>
+
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+6:project_id = "gametime"
+357:# project_id = "my-firebase-project"
+443:project_id = "[project-ref]"
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:08)
+
+Docker still isn't up after four minutes. Checking whether it's stuck on a prompt:
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-Process | Where-Object { $_.Name -like "*docker*" -or $_.Name -like "*wsl*" -or $_.Name -like "vmmem*" } | Select-Object Name, Id, @{n='Win';e={$_.MainWindowTitle}} | Format-Table -AutoSize | Out-String; wsl.exe -l -v 2>$null | Out-String; $log = Get-ChildItem "$env:LOCALAPPDATA\Docker\log\host" -Filter *.log -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if ($log) { Get-Content $log.FullName -Tail 15 }
+```
+- **description**: `Inspect Docker processes, WSL and the latest Docker log`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 255
+Name         Id Win
+----         -- ---
+wslservice 5216    
+
+
+
+Windows Subsystem for Linux has no installed distributions.
+
+You can resolve this by installing a distribution with the instructions below:
+
+
+
+Use 'wsl.exe --list --online' to list available distributions
+
+and 'wsl.exe --install <Distro>' to install.
+
+
+
+-------------------------------------------------------------------------------->8
+[2026-12-14T06:40:06.323794800Z][docker-desktop.exe.ipc] 4d09c54c-docker-desktop-cli -> \\.\pipe\dockerBackendApiServer BackendAPI
+[2026-12-14T06:40:06.332432500Z][docker-desktop.exe.ipc] 2363cad4-docker-desktop-cli -> \\.\pipe\dockerAPIProxyControl proxyControl
+-------------------------------------------------------------------------------->8
+[2026-12-15T02:04:17.796634300Z][docker-desktop.exe.ipc] e32d8069-docker-desktop-cli -> \\.\pipe\dockerBackendApiServer BackendAPI
+[2026-12-15T02:04:17.828170300Z][docker-desktop.exe.ipc] 2156887b-docker-desktop-cli -> \\.\pipe\dockerAPIProxyControl proxyControl
+-------------------------------------------------------------------------------->8
+[2026-12-15T02:04:29.968310100Z][docker-desktop.exe.ipc] ec5c43fe-docker-desktop-cli -> \\.\pipe\dockerBackendApiServer BackendAPI
+[2026-12-15T02:04:29.990477300Z][docker-desktop.exe.ipc] fa714145-docker-desktop-cli -> \\.\pipe\dockerAPIProxyControl proxyControl
+-------------------------------------------------------------------------------->8
+[2026-12-15T02:04:40.273450300Z][docker-desktop.exe.ipc] 2b799b2f-docker-desktop-cli -> \\.\pipe\dockerBackendApiServer BackendAPI
+[2026-12-15T02:04:40.342269400Z][docker-desktop.exe.ipc] 3a6cb0ca-docker-desktop-cli -> \\.\pipe\dockerAPIProxyControl proxyControl
+-------------------------------------------------------------------------------->8
+[2026-12-15T02:08:38.606389200Z][docker-desktop.exe.ipc] e1c870a3-docker-desktop-cli -> \\.\pipe\dockerBackendApiServer BackendAPI
+[2026-12-15T02:08:38.627477000Z][docker-desktop.exe.ipc] 2652394f-docker-desktop-cli -> \\.\pipe\dockerAPIProxyControl proxyControl
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && grep -n "jwt_expiry\|enable_refresh_token_rotation" supabase/config.toml; git grep -n -A6 "function public.get_live_feed" -- supabase/migrations | grep -i "returns\|table\|setof" | head -4; git grep -n -i "stop-stream\|StopStream\|aws ivs" -- docs scripts | cut -c1-160 | head -6; ls docs/decisions | tail -4
+```
+- **description**: `Check token lifetime, feed function shape and IVS stop docs`
+
+<details><summary>Result</summary>
+
+```
+167:jwt_expiry = 3600
+173:enable_refresh_token_rotation = true
+175:# Requires enable_refresh_token_rotation = true.
+supabase/migrations/20261115000000_initial_schema.sql-351-returns table (
+supabase/migrations/20261203000100_stream_orientation.sql-18-returns table (
+docs/decisions/028-stream-caps-and-housekeeping.md:22:  OBS stops or someone calls `StopStream`.
+docs/decisions/028-stream-caps-and-housekeeping.md:44:  `pg_net` to a new Edge Function, `stop-streams`, which calls the existing `stopStream` in
+docs/decisions/028-stream-caps-and-housekeeping.md:48:  started a new stream in the app since. `StopStream` on an idle channel is a no-op.
+docs/decisions/028-stream-caps-and-housekeeping.md:71:  4. Deploy: `npx supabase functions deploy stop-streams` (`verify_jwt = false` comes from
+docs/decisions/028-stream-caps-and-housekeeping.md:96:  IVS `StopStream` on the channel. A failed stop is a 500, so EventBridge retries.
+docs/decisions/028-stream-caps-and-housekeeping.md:102:**Why this rule.** `StopStream` stops whatever is on the channel right now, not one session, so a
+030-viewer-functions.md
+032-phase-3-dates-and-scope.md
+033-demo-streams-without-ivs.md
+README.md
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && sed -n 18,22p supabase/migrations/20261203000100_stream_orientation.sql; git grep -n "ban\b\|banned\|ban_duration" -- src supabase/functions | head -3; grep -n -i "decision 032\|contact\|reece\|sudip" docs/decisions/032-phase-3-dates-and-scope.md | head -8
+```
+- **description**: `Check feed columns, ban handling and contact notes`
+
+<details><summary>Result</summary>
+
+```
+returns table (
+  stream_id uuid,
+  title text,
+  playback_id text,
+  playback_url text,
+src/features/legal/documents.ts:183:          'Depending on what happened, we may do nothing, remove a message, end a stream, or suspend or close an account. Serious or repeated breaks lead to a ban.',
+1:# 032. Phase 3 runs through the holidays, cuts search and share, and adds SMTP and a contact channel
+5:- **Decided by:** Reece (project lead)
+10:plan was drafted (Dec 10, 2026), Reece held 50 points of open Phase 3 tickets (S = 1, M = 2, L = 4;
+11:decision 015), including the 13 moved in by decision 016, and Sudip 31, much of it already in
+14:terms point to a contact channel that doesn't exist.
+22:- **New tickets for Reece:** P3-OPS-05 custom SMTP for auth email (#186) and P3-APP-17 contact the
+32:  playtest #2 (#67). A contact channel is a safety basic once strangers can chat.
+37:- Reece holds 50 points over three holiday weeks; [PHASE_3_PLAN.md](../../PHASE_3_PLAN.md) lists the
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:09)
+
+The feed's column is `stream_id`, not `id`, so I'm fixing that in the test. Then writing the runbook:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && sed -i 's/not in (select id from public.get_live_feed())/not in (select stream_id from public.get_live_feed())/' supabase/tests/moderation.test.sql && grep -n "get_live_feed" supabase/tests/moderation.test.sql
+```
+- **description**: `Use the feed's stream_id column in the test`
+
+<details><summary>Result</summary>
+
+```
+99:  (select id from public.streams where id = (select stream from ids)) not in (select stream_id from public.get_live_feed()),
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-56\docs\moderation.md`
+- **content**:
+
+````
+# Moderation runbook
+
+How the GameTime team reviews reports and acts on them (P3-DATA-04, #56). The rules people are held
+to are the [community guidelines](legal/community-guidelines.md); this page is how we enforce them.
+
+People report a stream (the "…" menu), a user (their profile) or a chat message (press and hold)
+from the app (P3-APP-11, #49). Reports are insert-only for users: nobody can read, change or delete
+a report from the app, including their own. The team reads and closes them with the steps below, as
+the database owner, so they work no matter what row-level security allows.
+
+## Who checks, and how often
+
+- **Reece and Sudip** both review. Whoever checks first handles what's open; there's no rota.
+- **Once a day**, usually in the evening (Pacific). GameTime is a small student project, so reviews
+  aren't around the clock, which the guidelines already say.
+- **While a playtest or demo is running, every hour.** That's when strangers are chatting.
+- Anything about **a minor in sexual content, or someone in danger**, goes first, the moment it's
+  seen: end the stream, suspend the account, then tell the other person. Reporting to the
+  authorities is described in the guidelines; we don't investigate it ourselves.
+- When the team contact address exists (P3-APP-17, #185), check it on the same schedule. Until then,
+  appeals ("take another look") come to whoever the person can reach.
+
+## Where to run things
+
+Everything below is SQL. Run it in the Supabase dashboard (**SQL Editor**, project `gametime`) or
+from a linked checkout:
+
+```sh
+npx supabase db query --linked "select * from private.open_reports order by reported_at"
+```
+
+Both run as the `postgres` role, which owns the tables. Nothing here is possible with the app's
+anon key or a user's session.
+
+## 1. Review open reports
+
+```sql
+select * from private.open_reports order by reported_at;
+```
+
+One row per open report:
+
+| Column | What it is |
+|---|---|
+| `report_id`, `reported_at` | The report, and when it came in |
+| `target_type`, `target_id` | What was reported: `chat_message` (a message id), `stream` (a stream id) or `user` (a user id) |
+| `reason` | The reason the reporter picked, then their own words if they added any |
+| `reporter` | The reporter's username. **Never tell the reported person who it was** |
+| `reported_user_id`, `reported_username` | Whose message, stream or account it is |
+| `content` | The message text, the stream title, or the profile bio, as it is now |
+| `stream_id`, `stream_status` | The reported stream, or the stream the message was sent in, and whether it's still live |
+| `content_gone` | True when the message, stream or account no longer exists (or the id was malformed) |
+| `open_reports_against_user` | Open reports against the same person, this one included |
+
+Look at the **live** ones first (`stream_status = 'live'`), then oldest first. To see the
+person's history, including closed reports:
+
+```sql
+select r.created_at, r.target_type, r.reason, r.status
+from public.reports r
+where r.target_id = '<reported_user_id>'
+   or r.target_id in (select id::text from public.streams where user_id = '<reported_user_id>')
+   or r.target_id in (select id::text from public.chat_messages where user_id = '<reported_user_id>')
+order by r.created_at desc;
+```
+
+The video itself isn't saved anywhere (no recordings in v1), so a stream report about something
+that's already over can only be judged from the reason, the title and the chat.
+
+## 2. Decide
+
+Go by the guidelines. Roughly:
+
+| What happened | Do |
+|---|---|
+| Not against the guidelines, or can't tell | Nothing; mark it **dismissed** |
+| One rude or spammy message | Remove the message; mark it **actioned** |
+| A stream breaking the rules right now | End the stream; mark it **actioned** |
+| Repeated breaks, harassment, scams, or a second warning's worth | Suspend the account for 7 days |
+| Anything sexual involving a minor, threats, doxxing, or a third suspension | Close the account |
+
+When both of us are around, talk it over before suspending or closing an account. When only one of
+us is, act on anything serious and tell the other afterwards.
+
+## 3. Act
+
+### Remove a chat message
+
+```sql
+delete from public.chat_messages where id = <target_id>;
+```
+
+It disappears for everyone on their next load; viewers watching live still have it on screen until
+they reload. The report keeps its `reason`, and `content_gone` turns true.
+
+### End a stream
+
+```sql
+update public.streams set status = 'ended', ended_at = now()
+where id = '<stream_id>' and status in ('pending', 'live');
+```
+
+The stream leaves the feed and its page shows it ended. **That doesn't stop the video**: OBS keeps
+sending and IVS keeps billing until it's stopped there too (decision 028). Stop the channel:
+
+```sql
+select provider_stream_id from public.stream_keys where user_id = '<reported_user_id>';
+```
+
+```sh
+aws ivs stop-stream --channel-arn <provider_stream_id> --profile gametime
+```
+
+If OBS reconnects, the webhook stops it again, because the streamer has no pending or live stream
+(the unclaimed-broadcast rule). A streamer who should not go straight back live also needs a
+suspension.
+
+Demo streams (decision 033) have no IVS channel: ending the row is enough.
+
+### Suspend an account
+
+In the dashboard: **Authentication → Users**, find the user by id, **⋯ → Ban user**, and pick the
+length (7 days for a first suspension). Or with the service role:
+
+```js
+await supabase.auth.admin.updateUserById('<reported_user_id>', { ban_duration: '168h' });
+```
+
+A banned user can't sign in or refresh their session. A session that's already open keeps working
+until its access token expires, **up to an hour** (`jwt_expiry` is 3600), so end their stream
+first. Lift a ban early with `ban_duration: 'none'`.
+
+### Close an account
+
+Dashboard: **Authentication → Users → ⋯ → Delete user**. This is permanent: it deletes their
+profile, streams, chat, follows and stream key (all `on delete cascade`). Reports *about* them stay,
+with `content_
+… [1,417 more characters cut]
+````
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-56\docs\moderation.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:09)
+
+Checking the runbook's claims against the code before committing:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && git grep -n -i "'DELETE'\|event: '\*'\|postgres_changes" -- src | cut -c1-170 | head -8; git grep -n -A3 "create table public.stream_keys\|create table public.follows" -- supabase/migrations | grep -i "user_id\|follower\|cascade" | cut -c1-170; git grep -n -i "status === 'ended'\|ended" -- src/features/watch 2>/dev/null | head -4; ls src/features
+```
+- **description**: `Check chat realtime deletes, cascades and the ended stream page`
+
+<details><summary>Result</summary>
+
+```
+src/features/feed/use-feed.ts:99:      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'streams' }, (payload) => {
+src/test/supabase.ts:17:export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+src/test/supabase.ts:89:  builder.delete = () => setAction('delete');
+src/test/supabase.ts:129:        if (type === 'postgres_changes') fake.changes.push({ filter, callback });
+src/test/supabase.ts:218:  realtime(table: string, event: 'INSERT' | 'UPDATE' | 'DELETE', row: Record<string, unknown>) {
+supabase/migrations/20261115000000_initial_schema.sql-132-  user_id uuid primary key references public.profiles (id) on delete cascade,
+supabase/migrations/20261115000000_initial_schema.sql-168-  follower_id uuid not null references public.profiles (id) on delete cascade,
+supabase/migrations/20261115000000_initial_schema.sql-169-  followee_id uuid not null references public.profiles (id) on delete cascade,
+auth
+favorites
+feed
+games
+go-live
+legal
+onboarding
+player
+profile
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-56 && sed -n 95,110p src/features/feed/use-feed.ts; git grep -n -i "ended" -- src/features/player | cut -c1-160 | head -5; git grep -n -l "chat_messages" -- src | head`
+- **description**: `See how ended streams and chat reach viewers`
+
+<details><summary>Result</summary>
+
+```
+if (!isSupabaseConfigured || !live) return;
+    const supabase = getSupabase();
+    const channel = supabase
+      .channel(`feed-streams-${mode}-${instance}`)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'streams' }, (payload) => {
+        const row = payload.new as { id: string; status: string; viewer_count?: number };
+        setItems((current) => applyStreamUpdate(current, row));
+      })
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [mode, instance, live]);
+
+  /** Removes ended streams that are no longer on screen. */
+  const pruneEnded = useCallback((onScreenId: string | undefined) => {
+src/features/player/__tests__/player-state.test.ts:45:    expect(playerReducer(failed, { type: 'ended' }).phase).toBe('error');
+src/features/player/__tests__/player-state.test.ts:48:    const ended = run({ type: 'firstFrame' }, { type: 'ended' });
+src/features/player/__tests__/player-state.test.ts:49:    expect(playerReducer(ended, { type: 'waiting' }).phase).toBe('ended');
+src/features/player/__tests__/player-state.test.ts:50:    expect(playerReducer(ended, { type: 'error' }).phase).toBe('error');
+src/features/player/__tests__/player-state.test.ts:57:    expect(phaseMessage('ended')).toBe('Stream ended');
+src/lib/database.types.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:09)
+
+Main has no chat screen yet (it's in an open PR), and the player only shows "Stream ended" once the video stops. Correcting those two lines:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && python -I - <<'EOF'
+p='docs/moderation.md'; s=open(p,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a[:50]; s=s.replace(a,b)
+rep("""It disappears for everyone on their next load; viewers watching live still have it on screen until
+they reload. The report keeps its `reason`, and `content_gone` turns true.""",
+"""It's gone from the database at once. Whether viewers who already have it on screen see it vanish
+depends on the chat panel (P3-APP-05, #43), so assume they keep it until they reload. The report
+keeps its `reason`, and `content_gone` turns true.""")
+rep("""The stream leaves the feed and its page shows it ended. **That doesn't stop the video**: OBS keeps
+sending and IVS keeps billing until it's stopped there too (decision 028). Stop the channel:""",
+"""The stream leaves the feed for everyone (the feed listens for stream updates). **That doesn't stop
+the video**: OBS keeps sending, IVS keeps billing, and anyone already watching keeps seeing it until
+the channel is stopped too (decision 028). The player shows "Stream ended" once it is. Stop it:""")
+open(p,'w',encoding='utf-8').write(s)
+EOF
+grep -n "moderation" docs/backlog.md | head -3; git grep -n "P3-DATA-04" -- PHASE_3_PLAN.md HANDOVER.md 2>/dev/null | cut -c1-200 | head
+```
+- **description**: `Fix two runbook lines and find status lines for #56`
+
+<details><summary>Result</summary>
+
+```
+645:- [ ] `docs/moderation.md` (P3-DATA-04) says who reads it and how often
+678:- [ ] `docs/moderation.md`: who checks reports and how often, how to end a stream, how to suspend an account, how to mark a report reviewed/actioned/dismissed
+933:- [ ] Reports are reviewed daily during weeks 9–10 per `docs/moderation.md`
+PHASE_3_PLAN.md:138:| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:10)
+
+The runbook matches the backlog's "reviewed daily" line. Committing and opening the PR so CI can run the test:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-56 && git add docs/moderation.md supabase/migrations/20261214000100_moderation.sql supabase/tests/moderation.test.sql && git status --short && git commit -q -m "Moderation runbook and open-reports view (P3-DATA-04, #56)" && git push -q -u origin feat/moderation-runbook 2>&1 | grep -v "^remote:"; P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr56.md"; cat > "$P" <<'EOF'
+Closes #56
+
+How the team reviews reports and acts on them, for P3-DATA-04.
+
+## What's here
+- **`docs/moderation.md`**, the runbook. It covers:
+  - who checks (both of us), and how often: daily, and hourly during a playtest or demo,
+  - reading the open reports,
+  - a rough decision table built from the guidelines,
+  - removing a message, ending a stream (with the IVS `stop-stream` step, since ending the row alone doesn't stop the video), suspending an account (a Supabase Auth ban), and closing an account,
+  - closing a report as reviewed, actioned or dismissed.
+- **`private.open_reports`**, the saved query: a view of open reports with the reported content (the message text, stream title or bio), whose it is, the reporter, the stream and whether it's live, whether the content is gone, and how many open reports the same person has. It lives in `private` with select for `service_role` only, so the app's anon and signed-in roles can't read it. The team reads it as `postgres` from the SQL editor or `supabase db query --linked`. `target_id` is matched as text, so a malformed id shows up as "content gone" instead of breaking the view.
+- **`supabase/tests/moderation.test.sql`**, the test run on local data. It walks through the runbook on the seed:
+  1. Viewers report a message, a stream and an account, plus one malformed report.
+  2. The view shows each one correctly.
+  3. The team removes the message, ends the stream (which leaves the live feed) and closes the four reports.
+  4. Users still can't read, reopen or delete reports, and a new report shows up as open again.
+
+## Notes
+- I couldn't run `npm run db:test` on my PC, because Docker Desktop isn't set up there (WSL has no distributions), so the Database job in CI is the first run. I'll fix anything it finds.
+- Suspending and closing an account are Supabase Auth actions, not SQL, so the test doesn't cover them. The runbook says to try them on a local account first.
+- The runbook points at the team contact address from #185 (P3-APP-17), which doesn't exist yet. #185's last box ("`docs/moderation.md` says who reads it and how often") can link here once it does.
+- The migration is dated Dec 14 and touches no existing table or policy. It needs a `db push` to production after merge, like the others.
+EOF
+gh pr create --base main --head feat/moderation-runbook --title "Moderation runbook and open-reports view (P3-DATA-04, #56)" --body-file "$P"
+```
+- **description**: `Commit, push and open the #56 PR`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'supabase/migrations/20261214000100_moderation.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/tests/moderation.test.sql', LF will be replaced by CRLF the next time Git touches it
+A  docs/moderation.md
+A  supabase/migrations/20261214000100_moderation.sql
+A  supabase/tests/moderation.test.sql
+https://github.com/rresnik2/gametime/pull/207
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__ccd_pr__get_status,mcp__ccd_pr__bind_pr`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/207`
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 207,
+    "url": "https://github.com/rresnik2/gametime/pull/207",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "Moderation runbook and open-reports view (P3-DATA-04, #56)",
+    "state": "open",
+    "draft": false,
+    "base": "main",
+    "head": "feat/moderation-runbook",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 0,
+    "failing": 0,
+    "pending": 1,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "reviewDecision": "REVIEW_REQUIRED",
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "The repository doesn't allow auto-merge; an admin can turn on \"Allow auto-merge\" in its settings on GitHub.",
+    "auto_archive_on_close": false
+  },
+  "otherBoundPrs": [
+    {
+      "number": 204,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/204",
+      "title": "The Biosphere Realm: OBS stream readability notes, hide the session panel in the stream view (P3-GAME-07, #131)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 205,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/205",
+      "title": "Ringward: OBS-to-phone readability check and 5-second test (P2-GAME-04, #30)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 206,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/206",
+      "title": "OBS guide screenshots and OBS 33 names (P3-DES-01, #68)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 196,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/196",
+      "title": "Add HISTORY.md: record of my Claude Code sessions on GameTime",
+      "checks": "passed",
+      "auto_fix": false
+    }
+  ]
+}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__bind_pr`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/207`
+
+<details><summary>Result</summary>
+
+```
+rresnik2/gametime#207 is already bound to this session.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 02:10)
+
+The PR is open and CI is running. In the meantime I'm updating the log and history:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Changed:** assigned myself to Reece's issues my PRs already work on: #49 (report and block, #202), #51 (chat filter settings, #203), #54 (chat filters, #201) and #158 (closed by #159), so the board shows what I'm doing. From now on I take a Reece issue only after assigning myself.
+- **Added:** [#207](https://github.com/rresnik2/gametime/pull/207) (closes #56, assigned to me first): `docs/moderation.md`, the moderation runbook (who checks and how often, the review query, removing a message, ending a stream including the IVS stop, suspending with a Supabase Auth ban, closing an account, closing reports), a team-only view `private.open_reports`, and `supabase/tests/moderation.test.sql`, which runs the whole process on the seed. Docker Desktop never finished installing on my PC (WSL has no distributions), so CI's Database job is the first run of the test.
+'''
+assert s.count(old)==1
+s=s.replace(old, add+old,1)
+anchor=[l for l in s.split('\n') if l.startswith("| OBS guide screenshots (closes #68")][0]+'\n'
+s=s.replace(anchor, anchor+"| Moderation runbook (closes #56, in review) | `docs/moderation.md`, the `private.open_reports` view and a database test of the whole process | Dec 14 ([#207](https://github.com/rresnik2/gametime/pull/207)) |\n",1)
+s=s.replace("#206 closes #68; IVS still pending verification |","#206 closes #68, #207 closes #56; assigned myself to #49, #51, #54, #158; IVS still pending verification |",1)
+s=s.replace("(#204–#206 from the OBS and phone session; IVS still pending)","(#204–#207; IVS still pending)",1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+grep -c "#207" artifact-5-gametime.md; git commit -qam "Artifact 5 log: #207 moderation runbook, issue assignments" && git push -q 2>&1 | tail -1; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/#206 OBS guide screenshots (closes #68) in `gametime-wt-68`;/#206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`;/' HISTORY.md && git diff | grep "^+" | grep -o -E "sk_live[^ ]*|eyJ[A-Za-z0-9_-]{20,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|edu)" | sort -u; git commit -qam "History: Dec 14 #207" && git push -q 2>&1 | grep -v "^remote:" | tail -1; git log --oneline -1
+```
+- **description**: `Log #207, refresh HISTORY.md, scan and push both`
 
 ---
