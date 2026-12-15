@@ -1,7 +1,7 @@
 -- apply_stream_event (P3-VID-02, #60): the stream lifecycle the video webhook drives.
 -- Run with `npm run db:test` (needs the local stack). Uses scroller (...b006, adult, not live).
 begin;
-select plan(24);
+select plan(27);
 
 -- scroller's ingest, as create-live-stream stores it.
 insert into public.stream_keys (user_id, provider, provider_stream_id, stream_key, ingest_url, playback_url)
@@ -69,8 +69,8 @@ select results_eq(
 select is(public.apply_stream_event('arn:test:channel/scroller', 'end', 'st-A', now() + interval '1 hour'), 'duplicate', 'a repeated end is a no-op');
 select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-A', now()), 'duplicate', 'a late repeated start does not reopen it');
 select is((select status::text from public.streams where id = (select id from current_stream)), 'ended', 'still ended');
-select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-NEW', now()), 'no_pending_stream',
-  'a broadcast with no Go Live in the app changes nothing');
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-NEW', now()), 'unclaimed_broadcast',
+  'a broadcast with no pending or live stream is unclaimed (the webhook stops it at IVS, decision 028)');
 
 -- ---------------------------------------------------------------------------
 -- Out of order: end arrives before start
@@ -107,12 +107,21 @@ update current_stream set id = (select id from s);
 set local role service_role;
 
 select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-C', now() - interval '1 hour'), 'no_pending_stream',
-  'a delayed start from an hour before Go Live is ignored');
+  'a delayed start from an hour before Go Live is ignored, and not unclaimed: a stream is pending');
 select is(public.apply_stream_event('arn:test:channel/scroller', 'end', 'st-C', now() - interval '30 minutes'), 'no_matching_stream',
   'and so is its delayed end');
 select is((select status::text from public.streams where id = (select id from current_stream)), 'pending', 'the stream still waits for OBS');
 select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-D', now() + interval '30 seconds'), 'live',
   'the real start then makes it live');
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-E', now() - interval '20 minutes'), 'no_pending_stream',
+  'a delayed start from another broadcast while live is not unclaimed, so the live broadcast is not stopped');
+select results_eq(
+  $$ select status::text, playback_id from public.streams where id = (select id from current_stream) $$,
+  $$ values ('live', 'st-D') $$,
+  'the live stream keeps its broadcast'
+);
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-B', now()), 'duplicate',
+  'a late repeat of an earlier recorded broadcast is still a duplicate, not unclaimed');
 
 -- Other streamers' streams are untouched.
 select is(

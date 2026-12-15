@@ -54,6 +54,17 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   is a `game_sessions` row like Ringward's (the game must have `is_original`, which P3-DATA-06
   sets), with two more host switches: `omens_enabled` (on by default) and `chaos_enabled` (off by
   default; lightning omens need it). The host sets them at insert and may change them later.
+- **As built (P3-DATA-09, Dec 9, 2026):** `supabase/functions/biosphere-omen/`, the same checks
+  as `ringward-launch` below. The app calls `POST /functions/v1/biosphere-omen` with the viewer's
+  session and `{ stream_id, kind, kingdom }`; `kind` is one of the adapter's omens (`rain`,
+  `harvest`, `festival`, `herd`, `lightning`). Refusals beyond Ringward's: `bad-omen`,
+  `bad-kingdom` (400: empty, over 64 characters, or control and direction characters),
+  `omens-off` (409; also with no `game_sessions` row), `chaos-off` (409: lightning while
+  `chaos_enabled` is off); cooldown 5 s per viewer, the adapter's `viewerCooldownMs`. It sends
+  event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
+  from `profiles`. The host must still check the kingdom against its living kingdoms and run the
+  request through the adapter's `omen` action (its own cooldown and budget). The host side is
+  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16.
 
   **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
   H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
@@ -75,6 +86,18 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   the cooldown. Anonymous viewers (D4) can watch but not raid.
 - **The host still validates everything** with `launch()`: round running, valid slot, cooldown,
   queue of at most 8. Refusals go back as raid events so the app can say "raid full".
+
+- **As built (P3-DATA-07, Dec 9, 2026):** `supabase/functions/ringward-launch/` with the shared
+  checks in `_shared/viewer-action.ts` ([decision 030](../decisions/030-viewer-functions.md)).
+  The app calls `POST /functions/v1/ringward-launch` with the viewer's session and
+  `{ stream_id, slot }`. Answers `{ result: 'sent', request_id }` (200) or a refusal:
+  `signed-out` (401), `anonymous` (403), `bad-request` / `bad-slot` (400), `not-live`,
+  `raids-off` (409; also when the stream has no `game_sessions` row), `blocked`, `no-profile`
+  (403), `cooldown` with `retry_in` seconds (429, 4 s per viewer, kept in Postgres so it
+  survives cold starts), `error` (500). It sends the `launch` event the host reads
+  (`request_id`, `viewer_id`, `username` from `profiles`, `slot`) through Realtime's HTTP
+  broadcast endpoint with the service role; any name in the request is ignored. The host's
+  `launch_result` carries the same `request_id`.
 
 ## Why raids stay fair at any audience size
 A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.

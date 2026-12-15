@@ -60,3 +60,10 @@ test('host settings: none by default; public URL and publishable key when set; s
   assert.match(build({ SUPABASE_URL: 'http://abcd.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'k' }).err, /must be https/);
   assert.match(build({ SUPABASE_URL: 'https://abcd.supabase.co' }).err, /both/);
 });
+
+test('the cover art for the games list ships at /cover.png: a 512 x 512 PNG', () => {
+  const png = fs.readFileSync(path.join(out, 'cover.png'));
+  assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
+  assert.equal(png.readUInt32BE(16), 512, 'width');
+  assert.equal(png.readUInt32BE(20), 512, 'height');
+});
