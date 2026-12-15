@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `350e345 History: Dec 14 #68 shots (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `19d36ad History: Dec 14 #68 retakes (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 22 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 24 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The Ringward window is tall now (486x840). Finishing 5a and 5b while you retake 5c:
+> The app's guide screen doesn't load images yet, so this PR adds the ten images and updates the guide text. Showing them in the app is the guide screen's job, which comes later. Making the doc edits:
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:49
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:56
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -71540,5 +71540,515 @@ EOF
 git commit -qam "Artifact 5 log: #68 5a and 5b done, OBS 33 naming"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #68 retakes" && git log --oneline -1
 ```
 - **description**: `Log the retakes and refresh HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+19d36ad History: Dec 14 #68 retakes
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Nine of #68's ten shots are finished, including the retaken 5a and 5b with Capture Method set to Modern (WGC). Only 5c is left, and the Ringward window is now tall for it. The PR will also update the guide for OBS 33's new names.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:49)
+
+Got them. The first copies I checked were the old files, and your new ones were the "-redo" files. Nine of the ten are finished now. Only 5c is left.
+
+- **5a:** good. In OBS 33, **+** opens an "Add Source" window instead of a small menu, so I boxed **Window Capture** in that list.
+- **5b:** good. **Modern (WGC)** is the right choice. It's the method the guide calls "Windows 10 (1903 and up)"; OBS 33 renamed the options to Automatic / Modern / Legacy. I'll update the guide to the new names in the #68 PR, along with the "+" change.
+- **5c:** still shows a wide Ringward window sitting in the middle of the tall canvas. Chrome ignored the size I asked for because it was already running, so I resized the Ringward window myself. It's tall and narrow now (486x840).
+
+**Retake 5c:**
+1. In OBS, right-click **Window Capture** → **Transform → Fit to screen**. The tall preview should now be filled with the curtains, the score and the ring, plus Ringward's dashed guide lines.
+2. Snip the OBS window with Win+Shift+S → Window, and save it as `5c - redo 2.png` (any name is fine; just tell me).
+
+After that I'll finish 5c, add all ten images to `assets/obs-guide/`, update the guide text and open the #68 PR.
+
+### 🧑 Me (2026-12-15 01:52)
+
+so for 5c, u still want the whole  window screen right? or just the obs screen?
+
+### 🤖 Claude (2026-12-15 01:52)
+
+Snip the whole OBS window, the same as before (Win+Shift+S → **Window** → click OBS). Don't capture the whole screen, and don't crop it yourself.
+
+The guide wants 5c to show only the preview (the tall Ringward picture), and I'll crop it down to that. Taking the full OBS window just gives me the exact edges to crop from.
+
+Before you snip, check that the preview is filled top to bottom with Ringward: the curtains, the score and the ring, with the dashed guide lines.
+
+### 🧑 Me (2026-12-15 01:54)
+
+done, check again
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd ~/Pictures/Screenshots && ls -t --time-style=+%H:%M:%S -l | head -4; f=$(ls -t *.png | head -1); echo "newest: $f"; cp "$f" "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68/5c-r2.png"; ffprobe -v error -show_entries stream=width,height -of csv=p=0 "$f"
+```
+- **description**: `Find and copy the newest 5c shot`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5c-r2.png`
+
+<details><summary>Result</summary>
+
+```
+total 120709
+-rw-r--r-- 1 Sudip 197121  580755 17:53:36 5c - redo2.png
+-rw-r--r-- 1 Sudip 197121  108539 17:47:18 5c - redo.png
+-rw-r--r-- 1 Sudip 197121  274270 17:46:45 5b -redo.png
+newest: 5c - redo2.png
+1920,1020
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68" && ../venv/Scripts/python.exe -I finish.py 5c-r2.png step-5-ringward-guides.png 1.25 crop=1063,64,1395,570 && ls -la step-*.png | awk '{print $5, $NF}'
+```
+- **description**: `Crop 5c to the preview and list all ten finished shots`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-5-ringward-guides.png`
+
+<details><summary>Result</summary>
+
+```
+step-5-ringward-guides.png (332, 506) 112 KB
+248509 step-1-download.png
+276388 step-1-raw.png
+107404 step-2-video-landscape.png
+107530 step-2-video-portrait.png
+180458 step-3-output.png
+212012 step-4-stream.png
+115630 step-5-ringward-guides.png
+62409 step-5-window-capture.png
+107682 step-5-window-properties.png
+22277 step-6-start.png
+24765 step-7-stop.png
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68" && ../venv/Scripts/python.exe -I finish.py 5c-r2.png step-5-ringward-guides.png 1.25 crop=1067,64,1391,570`
+- **description**: `Re-crop 5c to drop OBS's red handles`
+
+<details><summary>Result</summary>
+
+```
+step-5-ringward-guides.png (324, 506) 111 KB
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:54)
+
+All ten are finished. Setting up the #68 branch and finding every spot in the guide that names the old OBS labels:
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 3
+]
+```
+- **start**: `4`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git fetch -q origin && git worktree add -q -b docs/obs-guide-screenshots ../gametime-wt-68 origin/main && cd ../gametime-wt-68 && git grep -n -E "1903|Windows 10|150%|Screenshots needed|obs-guide|\+\*\* menu|Sources.*\+" -- docs src scripts | head -30; gh pr view 192 --json state,headRefName --jq '"\(.state) \(.headRefName)"'
+```
+- **description**: `Create the #68 worktree and find old OBS names`
+
+<details><summary>Result</summary>
+
+```
+fatal: '../gametime-wt-68' already exists
+MERGED feat/stream-key-guide
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd C:/Users/sncha/gametime-wt-68 && git status -sb | head -3; git log --oneline -1; git worktree list | grep wt-68`
+- **description**: `Inspect the existing wt-68 folder`
+
+<details><summary>Result</summary>
+
+```
+## docs/obs-guide-errors
+b5a9fdd Status lines move to PHASE_3_PLAN.md
+C:/Users/sncha/gametime-wt-68                                     b5a9fdd [docs/obs-guide-errors]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:54)
+
+That folder is the old worktree from #182, which is merged and clean, so I'll reuse it on a new branch.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-68 && git switch -q -c docs/obs-guide-screenshots origin/main && git log --oneline -1 && git grep -n -E "1903|Windows 10|150%|obs-guide|Screenshots needed" -- docs src scripts app 2>/dev/null | cut -c1-220 | head -30
+```
+- **description**: `Branch from main and find old OBS names and screenshot references`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 128
+fatal: a branch named 'docs/obs-guide-screenshots' already exists
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git log --oneline -3 docs/obs-guide-screenshots; git branch -r --contains docs/obs-guide-screenshots | head -3; gh pr list --head docs/obs-guide-screenshots --state all --json number,state --jq '.[]|"\(.number) \(.state)"'; git worktree list | grep obs-guide-screenshots
+```
+- **description**: `Check the existing obs-guide-screenshots branch`
+
+<details><summary>Result</summary>
+
+```
+981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+04a7df0 Demo live streams without IVS (decision 033) (#195)
+ce59dd0 Notes: Ringward core loop status, 60 fps check still open (P2-GAME-02, #28) (#137)
+  origin/HEAD -> origin/main
+  origin/main
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:54)
+
+The branch is empty, left over from my earlier attempt: it points at `main` with no commits of its own. Switching to it:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-68 && git switch -q docs/obs-guide-screenshots && git log --oneline -1 && git grep -n -E "1903|Windows 10|150%|obs-guide|Screenshots needed" -- docs src scripts app 2>/dev/null | cut -c1-220 | head -30
+```
+- **description**: `Switch to the branch and find old OBS names`
+
+<details><summary>Result</summary>
+
+```
+981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+docs/obs-setup.md:108:   "Windows 10 (1903 and up)"; on macOS use **macOS Screen Capture** → Window.
+docs/obs-setup.md:236:### Screenshots needed
+docs/obs-setup.md:244:  Theme), language English (USA). Windows display scaling **150%** (Settings → System → Display),
+docs/obs-setup.md:250:  150%).
+docs/obs-setup.md:251:- **Main-window shots:** the OBS main window at **1280×800** logical pixels (1920×1200 px at 150%),
+docs/obs-setup.md:260:  `assets/obs-guide/<file>` (P3-APP-02 reads them from there; the first shot creates the folder).
+docs/obs-setup.md:271:| 5b | `step-5-window-properties.png` | **Properties for 'Window Capture'** dialog | Highlight **Window** (`[chrome.exe]: Ringward - Google Chrome`) and **Capture Method** (`Windows 10 (1903 and up)
+src/features/go-live/__tests__/connect-obs.test.tsx:5:import { obsGuideSteps } from '@/features/go-live/obs-guide';
+src/features/go-live/connect-obs.tsx:10:import { CAPS_LINE, GUIDE_INTRO, GUIDE_TITLE, KEY_WARNING, obsGuideSteps, ORDER_LINE, RESET_QUESTION } from './obs-guide';
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-68 && grep -n -i -E "png|image|require|1903|Windows 10|capture method" src/features/go-live/obs-guide.ts | head; sed -n 236,262p docs/obs-setup.md; sed -n '/^| 5a |/p' docs/obs-setup.md
+```
+- **description**: `Check whether the app guide uses images or old names`
+
+<details><summary>Result</summary>
+
+```
+### Screenshots needed
+
+Sudip takes them by hand in OBS on Windows (OBS Studio 33.0.3 is installed on the capture laptop,
+checked Dec 9, 2026). This list is exact, so a retake matches the rest of the set.
+
+**Every shot:**
+
+- OBS **33.0.x on Windows 11**, theme **Yami** (OBS's default dark theme: Settings → Appearance →
+  Theme), language English (USA). Windows display scaling **150%** (Settings → System → Display),
+  so the shots stay sharp at 2× in the app.
+- A fresh profile and scene collection, both named `GameTime` (Profile → New, Scene Collection →
+  New), so no personal sources, names or other services show.
+- **Settings shots:** the Settings window at **1100×800** logical pixels, captured with
+  Win+Shift+S → Window, so the title bar and the left tab list are in the shot (1650×1200 px at
+  150%).
+- **Main-window shots:** the OBS main window at **1280×800** logical pixels (1920×1200 px at 150%),
+  cropped as each row says.
+- **Highlight** the named fields with a 3 px rounded rectangle in `#7C5CFF` (the app's `primary`,
+  `src/theme/tokens.ts`), 6 px outside the field. No arrows and no text in the image: the app's copy
+  does the explaining.
+- **Never a real stream key.** Type `gt-demo-0000000000000000` in the Stream Key field before the
+  shot (OBS shows it as dots) and the placeholder server
+  `rtmps://0000000000.global-contribute.live-video.net:443/app/`.
+- **Export:** PNG, scaled to **1200 px wide**, under 300 KB each (oxipng or TinyPNG). Save as
+  `assets/obs-guide/<file>` (P3-APP-02 reads them from there; the first shot creates the folder).
+  The app uses the last column as alt text.
+
+| 5a | `step-5-window-capture.png` | Main window with the **Sources** box's **+** menu open | Highlight **Window Capture** in the menu. Crop to the Scenes and Sources boxes plus the open menu | The Sources add menu with Window Capture |
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:55)
+
+The app's guide screen doesn't load images yet, so this PR adds the ten images and updates the guide text. Showing them in the app is the guide screen's job, which comes later. Making the doc edits:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-68 && mkdir -p assets/obs-guide && cp "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68"/step-{1-download,2-video-landscape,2-video-portrait,3-output,4-stream,5-window-capture,5-window-properties,5-ringward-guides,6-start,7-stop}.png assets/obs-guide/ && ls assets/obs-guide | wc -l && python -I - <<'EOF'
+p='docs/obs-setup.md'; s=open(p,encoding='utf-8').read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:60]
+    s=s.replace(old,new)
+rep('"Windows 10 (1903 and up)"; on macOS','**Modern (WGC)** (OBS 33 renamed it; before that it was "Windows 10 (1903 and up)"); on macOS')
+rep('''Sudip takes them by hand in OBS on Windows (OBS Studio 33.0.3 is installed on the capture laptop,
+checked Dec 9, 2026). This list is exact, so a retake matches the rest of the set.
+''','''Sudip takes them by hand in OBS on Windows (OBS Studio 33.0.3 is installed on the capture laptop,
+checked Dec 9, 2026). This list is exact, so a retake matches the rest of the set.
+
+**Taken Dec 14, 2026** (#68): all ten are in `assets/obs-guide/`. Differences from the list below:
+the capture laptop's screen is 1920×1080, where 150% scaling leaves no room for a 1280×800 window,
+so the set was taken at **125%** (Settings shots about 1227×952 px, main window 1920×1020 px, both
+then scaled to 1200 px wide). The cropped shots (5c, 6 and 7) stay at their captured size rather
+than being enlarged. Shot 1 was taken with headless Chrome at 1280×800 and 1.25× scaling. In OBS
+33.0.3 the Sources **+** opens an **Add Source** dialog rather than a menu, and Window Capture's
+methods are Automatic, **Modern (WGC)** and Legacy. 5b and 5c capture Ringward in a tall Chrome
+app window (`chrome --app=<url>?autopilot&guides`, 486×840), so its title is `[chrome.exe]:
+Ringward` and no tabs or address bar show.
+''')
+rep("| Main window with the **Sources** box's **+** menu open | Highlight **Window Capture** in the menu. Crop to the Scenes and Sources boxes plus the open menu | The Sources add menu with Window Capture |",
+    "| Main window with the **Add Source** dialog open (the **Sources** box's **+**; a menu before OBS 33) | Highlight **Window Capture** in the list. Crop to the Scenes and Sources boxes plus the dialog | The Add Source list with Window Capture |")
+open(p,'w',encoding='utf-8').write(s)
+EOF
+sed -n '/^| 5b |/p' docs/obs-setup.md
+```
+- **description**: `Add the ten images and update the guide text`
+
+<details><summary>Result</summary>
+
+```
+10
+| 5b | `step-5-window-properties.png` | **Properties for 'Window Capture'** dialog | Highlight **Window** (`[chrome.exe]: Ringward - Google Chrome`) and **Capture Method** (`Windows 10 (1903 and up)`). Crop to the dialog | Window Capture properties with the Chrome window running Ringward picked |
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-68 && python -I - <<'EOF'
+p='docs/obs-setup.md'; s=open(p,encoding='utf-8').read()
+old="Highlight **Window** (`[chrome.exe]: Ringward - Google Chrome`) and **Capture Method** (`Windows 10 (1903 and up)`). Crop to the dialog"
+new="Highlight **Window** (`[chrome.exe]: Ringward`, the Chrome app window) and **Capture Method** (`Modern (WGC)`; `Windows 10 (1903 and up)` before OBS 33). Crop to the dialog"
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w',encoding='utf-8').write(s)
+EOF
+git grep -n "1903" docs/obs-setup.md | cut -c1-120; git add -A && git status --short
+```
+- **description**: `Update the 5b row and stage everything`
+
+<details><summary>Result</summary>
+
+```
+docs/obs-setup.md:108:   **Modern (WGC)** (OBS 33 renamed it; before that it was "Windows 10 (1903 and up)"); on macOS u
+docs/obs-setup.md:281:| 5b | `step-5-window-properties.png` | **Properties for 'Window Capture'** dialog | Highlight **W
+A  assets/obs-guide/step-1-download.png
+A  assets/obs-guide/step-2-video-landscape.png
+A  assets/obs-guide/step-2-video-portrait.png
+A  assets/obs-guide/step-3-output.png
+A  assets/obs-guide/step-4-stream.png
+A  assets/obs-guide/step-5-ringward-guides.png
+A  assets/obs-guide/step-5-window-capture.png
+A  assets/obs-guide/step-5-window-properties.png
+A  assets/obs-guide/step-6-start.png
+A  assets/obs-guide/step-7-stop.png
+M  docs/obs-setup.md
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime-wt-68 && git commit -q -m "OBS guide screenshots: the ten shots, OBS 33 names in the guide (P3-DES-01, #68)" && git push -q -u origin docs/obs-guide-screenshots 2>&1 | grep -v "^remote:"; S=$(git rev-parse HEAD); P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr68.md"; U="https://github.com/rresnik2/gametime/raw/$S/assets/obs-guide"; cat > "$P" <<EOF
+Closes #68
+
+The last part of P3-DES-01: the ten OBS screenshots from \`docs/obs-setup.md\`'s list, in \`assets/obs-guide/\` for the Connect OBS guide (P3-APP-02). The error copy went in with #182.
+
+## The shots
+| # | Shot | # | Shot |
+|---|---|---|---|
+| 1 | ![1](${U}/step-1-download.png) | 2a | ![2a](${U}/step-2-video-landscape.png) |
+| 2b | ![2b](${U}/step-2-video-portrait.png) | 3 | ![3](${U}/step-3-output.png) |
+| 4 | ![4](${U}/step-4-stream.png) | 5a | ![5a](${U}/step-5-window-capture.png) |
+| 5b | ![5b](${U}/step-5-window-properties.png) | 5c | ![5c](${U}/step-5-ringward-guides.png) |
+| 6 | ![6](${U}/step-6-start.png) | 7 | ![7](${U}/step-7-stop.png) |
+
+Every highlight is a 3 px rounded \`#7C5CFF\` rectangle 6 px outside the field (at 1.25× that's 4 px and 8 px), with no arrows or text. The stream key is the placeholder \`gt-demo-0000000000000000\` (shown as dots), with the placeholder server. Shot 7 was streaming to the local demo server (decision 033), not anyone's IVS key. All PNGs are under 300 KB.
+
+## Where they differ from the list (now written in the doc)
+- **125% display scaling, not 150%.** My laptop's screen is 1920×1080: at 150% it is 1280×720 logical, so a 1280×800 OBS window doesn't fit. The shots were captured larger than 1200 px wide and scaled down, so they're still sharp. The cropped shots (5c, 6 and 7) stay at their captured size (about 320–820 px wide) rather than being enlarged.
+- **OBS 33.0.3 changed two things the guide named:** the Sources **+** now opens an **Add Source** dialog instead of a menu (5a), and Window Capture's methods are now **Automatic / Modern (WGC) / Legacy**. Modern (WGC) is what used to be "Windows 10 (1903 and up)". I updated section 5 and the 5a and 5b rows to match.
+- 5b and 5c capture Ringward in a tall Chrome app window (\`--app\`, 486×840), so it fills the portrait canvas and no tabs show. The window reads \`[chrome.exe]: Ringward\`.
+- Shot 1 was taken with headless Chrome at 1280×800 and 1.25× scaling rather than a snip.
+
+## Left
+- Showing the images in the Connect OBS screen: \`src/features/go-live/obs-guide.ts\` has the steps as text only. That's the app side (P3-APP-02), so it's not in this PR.
+- The \`#5\` Window Capture step in the demo README (#200) still says "Windows 10 (1903 and up)". I'll fix it after #200 merges.
+
+Docs and images only.
+EOF
+gh pr create --base main --head docs/obs-guide-screenshots --title "OBS guide screenshots and OBS 33 names (P3-DES-01, #68)" --body-file "$P"
+```
+- **description**: `Commit, push and open the #68 PR`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/206
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+P="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/pr68.md"; sed -i 's/- The `#5` Window Capture step in the demo README (#200) still says/- The Windows section of the demo README (#200) still says/' "$P" && cd C:/Users/sncha/gametime-wt-68 && gh pr edit 206 --body-file "$P" >/dev/null && echo ok
+```
+- **description**: `Fix a line in the #206 description`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Added:** [#206](https://github.com/rresnik2/gametime/pull/206) (closes #68), the ten OBS guide screenshots in `assets/obs-guide/`, highlighted, under 300 KB, with placeholder key and server. 5c took a third try: Fit to screen in a tall Ringward window, cropped to the preview without OBS's red handles. `docs/obs-setup.md` now records the 125% scaling and OBS 33's Add Source dialog and Modern (WGC) capture method. Left: showing the images in the app's Connect OBS screen (P3-APP-02), and the old method name in #200's demo README.
+'''
+s=s.replace(old, add+old,1)
+anchor=[l for l in s.split('\n') if l.startswith("| Ringward OBS-to-phone check")][0]+'\n'
+s=s.replace(anchor, anchor+"| OBS guide screenshots (closes #68, in review) | Ten highlighted OBS shots for the Connect OBS guide; OBS 33 names in the guide | Dec 14 ([#206](https://github.com/rresnik2/gametime/pull/206)) |\n",1)
+old2="the 10 OBS screenshots (#68; Settings shots can be taken now that OBS is set up),"
+assert s.count(old2)==1
+s=s.replace(old2,"#68's screenshots done in #206 (the app still has to show them),")
+s=s.replace("#204 for #131, #205 closes #30; IVS still pending verification |","#204 for #131, #205 closes #30, #206 closes #68; IVS still pending verification |",1)
+s=s.replace("(no-IVS demo running with both replays live; IVS still pending)","(#204–#206 from the OBS and phone session; IVS still pending)",1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+grep -c "#206" artifact-5-gametime.md; grep -n "Last updated" artifact-5-gametime.md; git commit -qam "Artifact 5 log: #206 OBS guide screenshots, closes #68"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/#205 Ringward OBS check (closes #30) in `gametime-wt-30`;/#205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`;/' HISTORY.md && git diff | grep -c -E "[project-ref]|[0-9]{12}"; git commit -qam "History: Dec 14 #206" && git log --oneline -1
+```
+- **description**: `Log #206 and refresh HISTORY.md`
 
 ---
