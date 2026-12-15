@@ -112,9 +112,10 @@ where id = (select report_id from private.open_reports where target_id = 'not-an
 
 select is((select count(*)::int from private.open_reports), 0, 'no open reports are left');
 select results_eq(
-  $$ select status::text, count(*)::int from public.reports group by status order by status $$,
-  $$ values ('reviewed', 1), ('actioned', 2), ('dismissed', 1) $$,
-  'two actioned, one reviewed, one dismissed'
+  $$ select r.target_type::text, r.target_id <> 'not-an-id', r.status::text
+     from public.reports r order by r.target_type, r.target_id = 'not-an-id' $$,
+  $$ values ('user', true, 'reviewed'), ('user', false, 'dismissed'), ('stream', true, 'actioned'), ('chat_message', true, 'actioned') $$,
+  'the message and the stream are actioned, the account reviewed, the malformed report dismissed'
 );
 
 -- ---------------------------------------------------------------------------
