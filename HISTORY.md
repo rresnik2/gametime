@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `ef4149f History: Dec 14 Ringward portrait (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `d51e8b9 History: Dec 14 #205 (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 19 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 20 |
 
 ## Where each session ended
 
@@ -278,19 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Ringward is streaming properly in portrait now, at 720x1280, live since 5:05 PM. The frame I grabbed fills the screen top to bottom. The timer (1:27), the big score (2500) and the ×5 combo sit across the top, the ring fills the width, and the "PERFECT! +125" pop-ups and the three lives at the bottom are all easy to see.
-> 
-> One small thing: the video server is cutting the stream into 4-second chunks instead of 2, even though OBS is set to 2-second keyframes. The delay on your phone may be a few seconds longer than Biosphere's. It doesn't matter for these screenshots.
-> 
-> **Now, for #30:**
-> 1. Open the app on your phone and take 2 screenshots:
->    - your card in the feed,
->    - tapped in. Portrait should already fill the screen, so no need to turn the phone.
-> 2. Note anything that's hard to read.
-> 3. If someone new is around, show them 5 seconds and write down what they think is happening.
-> 4. Put the screenshots in `C:\Users\sncha\Downloads\gametime-shots` and send me your notes.
-> 
-> I'll open the #30 PR with them, the same way I added the Biosphere ones to #204.
+> Shot 1 is done. Checking OBS's theme before giving you the steps:
 
 ---
 
@@ -64428,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:12
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:18
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -70487,5 +70475,435 @@ EOF
 git commit -qam "Artifact 5 log: #205 closes #30, Ringward OBS phone check"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && sed -i '14s/#204 Biosphere stream panel in `gametime-wt-131`;/#204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`;/' HISTORY.md && git commit -qam "History: Dec 14 #205" && git log --oneline -1
 ```
 - **description**: `Add feature rows, refresh status, commit log and history`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+d51e8b9 History: Dec 14 #205
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+PR #205 is open and closes #30: Ringward reads clearly on the phone and passed the 5-second test. It also notes for Reece that the web app crops portrait streams when the phone is sideways. The demo is still running; #68's OBS screenshots are next.
+```
+- **ask**: `Start on #68's OBS screenshots now?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Start #68"
+ },
+ {
+  "label": "Not now"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:13)
+
+I opened [PR #205](https://github.com/rresnik2/gametime/pull/205), which closes #30 once Reece merges it.
+
+**What's in it:**
+- A frame from your portrait stream, plus your two phone screenshots.
+- Your notes: everything reads clearly in the feed card without zooming. The score, timer and ×5 sit between the app's LIVE chip and the ring, and your name and title sit below the bubbles, so nothing important is covered.
+- The 5-second test: your friend could see the game, the sound was clear, it looked nice and smooth with no lag. That's a pass.
+- A short paragraph in the design doc (`docs/game/design.md`) recording all of this.
+
+**One issue for Reece, in the app rather than the game:** with the phone sideways, the web app keeps its side menu and crops the tall video to fill the rest of the screen. The score, timer and ring edge get cut off and the fish is zoomed in. The plan (decision 011) is for a portrait stream to sit as a centred column there instead. I flagged it in the PR. It's the same app layout issue that hid part of Biosphere's banner in #204.
+
+**Where the three issues stand:**
+- **#30:** done in #205, waiting on Reece's review.
+- **#131:** #204 has everything from today. It stays open until you and Reece decide the last fix: a bigger banner in the game, or a truly full-screen view when the phone is sideways.
+- **#68:** not started. OBS is set up the way the guide shows, which makes this a good moment for the settings screenshots.
+
+The demo is still running in the [GameTime demo (Ringward)](#terminal/c6) tab. Stop Streaming and press Ctrl-C there whenever you're done. I added all of this to the log and HISTORY.md (`d51e8b9`). The #205 branch is pushed; the log and history commits aren't.
+
+### 🧑 Me (2026-12-15 01:14)
+
+Start #68
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Check the screenshot spec and this PC's setup",
+  "status": "in_progress"
+ },
+ {
+  "content": "Walk through taking the 10 OBS shots",
+  "status": "pending"
+ },
+ {
+  "content": "Highlight, resize and save the shots",
+  "status": "pending"
+ },
+ {
+  "content": "Open the #68 PR",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Getting #68's screenshot session ready.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && git show origin/main:docs/obs-setup.md | sed -n '/### Screenshots needed/,/^| 1 |/p' | tail -5; git show origin/main:docs/obs-setup.md | sed -n '/^| 7 |/,/^## /p' | head -20; python -I -c "import PIL; print('PIL', PIL.__version__)"; reg query "HKCU\Control Panel\Desktop\WindowMetrics" /v AppliedDPI 2>/dev/null | grep -i dpi; reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer" /v ScreenshotIndex 2>/dev/null | tail -1; ls ~/Pictures/Screenshots 2>/dev/null | tail -2; grep -h -i "^Theme\|CurrentTheme" "$APPDATA/obs-studio/user.ini" "$APPDATA/obs-studio/global.ini" 2>/dev/null; grep -i "^Version\|OBS [0-9]" "$(ls -t "$APPDATA"/obs-studio/logs/*.txt | head -1)" | head -2; which oxipng pngquant 2>/dev/null
+```
+- **description**: `Check spec notes, display scaling, PIL, OBS theme and version`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 2
+  The app uses the last column as alt text.
+
+| # | File | Window / tab | Fields shown and highlighted | Alt text |
+|---|---|---|---|---|
+| 1 | `step-1-download.png` | Browser at https://obsproject.com, window 1280×800, top of the page | Highlight the **Windows / macOS / Linux** download buttons | The OBS Studio download page with the Windows, macOS and Linux buttons |
+| 7 | `step-7-stop.png` | Main window while streaming (to the D1 test channel, never a teammate's key) | Highlight **Stop Streaming**; the status bar's green square and kb/s visible. Crop as in 6 | The Stop Streaming button, with OBS showing a live connection |
+
+Retake 3 (and its alt text) if P3-VID-03 changes the bitrate, and 2a/2b if the canvas or output
+sizes change. One set, Windows, for now; macOS shots only if Reece wants them (open question 3).
+
+---
+
+## Error copy (P3-DES-01)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import PIL; print('PIL', PIL.__version__)
+    ^^^^^^^^^^
+ModuleNotFoundError: No module named 'PIL'
+exercise_is_even.png
+shap fraction physics.png
+16:10:44.213: OBS 33.0.3 (64-bit, windows)
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Add-Type -AssemblyName System.Windows.Forms; $s=[System.Windows.Forms.Screen]::PrimaryScreen; "bounds: $($s.Bounds.Width)x$($s.Bounds.Height)"; (Get-ItemProperty 'HKCU:\Control Panel\Desktop\WindowMetrics' -ErrorAction SilentlyContinue).AppliedDPI; Get-CimInstance Win32_VideoController | Select-Object -First 1 CurrentHorizontalResolution, CurrentVerticalResolution | Format-List
+```
+- **description**: `Check screen resolution and display scaling`
+
+<details><summary>Result</summary>
+
+```
+bounds: 1536x864
+120
+
+
+CurrentHorizontalResolution : 
+CurrentVerticalResolution   :
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__resize_window`**
+
+- **width**: `1280`
+- **height**: `800`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "https://obsproject.com"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Viewport set to 1280x800 on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "ready" ("http://127.0.0.1:8093/the-biosphere-realm/shots.html?view=card&zones&extra=stream%26session%26host%26players%3D2%26ai%3D2%26viewers%3D40")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to https://obsproject.com/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Open Broadcaster Software | OBS" ("https://obsproject.com/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Open Broadcaster Software | OBS" ("https://obsproject.com/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 799x506
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Open Broadcaster Software | OBS" ("https://obsproject.com/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 799x506, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\0e858a17-5b07-4189-a02c-ad65ff4b33e3\tool-results\mcp-Claude_Browser-blob-1797297340083-seg1hx.jpg]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:15)
+
+The pane's screenshot is downscaled, so I'll capture shot 1 at full resolution with headless Chrome. I'm also installing Pillow in a scratch environment to draw the highlight boxes.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad"; mkdir -p "$S/obs68"; CH="/c/Program Files/Google/Chrome/Application/chrome.exe"; timeout 60 "$CH" --headless=new --disable-gpu --hide-scrollbars --window-size=1280,800 --force-device-scale-factor=1.25 --screenshot="C:\\Users\\sncha\\AppData\\Local\\Temp\\claude\\s\\640648776690\\scratchpad\\obs68\\step-1-raw.png" https://obsproject.com 2>&1 | tail -1; ffprobe -v error -show_entries stream=width,height -of csv=p=0 "$S/obs68/step-1-raw.png"; python -I -m venv "$S/venv" && "$S/venv/Scripts/python.exe" -m pip install -q pillow && "$S/venv/Scripts/python.exe" -c "import PIL;print('PIL',PIL.__version__)"
+```
+- **description**: `Capture the OBS site at 1280x800 and install Pillow`
+- **timeout**: `180000`
+
+**Tool call — `mcp__Claude_Browser__resize_window`**
+
+- **preset**: `desktop`
+
+<details><summary>Result</summary>
+
+```
+276388 bytes written to file C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-1-raw.png
+1600,1000
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\venv\Scripts\python.exe -m pip install --upgrade pip
+PIL 13.0.0
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Viewport emulation cleared; the tab is back to the pane's responsive size (desktop).
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Open Broadcaster Software | OBS" ("https://obsproject.com/")
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-1-raw.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:17)
+
+Shot 1 looks right. Writing the script that draws the purple highlight boxes and exports each shot at 1200 px:
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\finish.py`
+- **content**:
+
+```
+"""Finish one OBS guide shot (#68, docs/obs-setup.md "Screenshots needed").
+
+python finish.py <raw.png> <out.png> <scale> [crop=x0,y0,x1,y1] [box=x0,y0,x1,y1 ...]
+
+Coordinates are pixels in the raw image. Each box gets a 3 px (logical) rounded rectangle in
+#7C5CFF, 6 px (logical) outside the field; scale is the display scaling (1.25 at 125%).
+The crop is applied after drawing, then the image is scaled to 1200 px wide (never up) and
+saved as a PNG, quantized if needed to stay under 300 KB.
+"""
+import os
+import sys
+
+from PIL import Image, ImageDraw
+
+raw, out, scale = sys.argv[1], sys.argv[2], float(sys.argv[3])
+crop, boxes = None, []
+for arg in sys.argv[4:]:
+    kind, val = arg.split('=', 1)
+    nums = [int(v) for v in val.split(',')]
+    if kind == 'crop':
+        crop = nums
+    else:
+        boxes.append(nums)
+
+img = Image.open(raw).convert('RGB')
+draw = ImageDraw.Draw(img)
+pad, width, radius = round(6 * scale), max(1, round(3 * scale)), round(6 * scale)
+for x0, y0, x1, y1 in boxes:
+    draw.rounded_rectangle((x0 - pad, y0 - pad, x1 + pad, y1 + pad), radius=radius,
+                           outline='#7C5CFF', width=width)
+if crop:
+    img = img.crop(crop)
+if img.width > 1200:
+    img = img.resize((1200, round(img.height * 1200 / img.width)), Image.LANCZOS)
+img.save(out, optimize=True)
+if os.path.getsize(out) > 300_000:
+    img.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
+print(out, img.size, os.path.getsize(out) // 1024, 'KB')
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\finish.py (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68" && ../venv/Scripts/python.exe -I finish.py step-1-raw.png step-1-download.png 1.25 box=367,468,1233,526`
+- **description**: `Finish shot 1 with the highlight`
+
+<details><summary>Result</summary>
+
+```
+step-1-download.png (1200, 750) 242 KB
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-1-download.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:18)
+
+Shot 1 is done. Checking OBS's theme before giving you the steps:
+
+**Tool call — `Bash`**
+
+- **command**: `cd "$APPDATA/obs-studio" && grep -h -i -E "^Theme|^Language" user.ini global.ini 2>/dev/null; grep -n -i "theme" "$(ls -t logs/*.txt | head -1)" | head -3`
+- **description**: `Check OBS's theme and language`
+
+<details><summary>Result</summary>
+
+```
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- *"Start #68"*. My display is 1920x1080 at 125%, and at the guide's 150% OBS's 1280x800 window wouldn't fit, so I'm keeping 125% (shots come out above 1200 px wide anyway). Claude took shot 1 (the OBS download page) with headless Chrome at 1280x800 and wrote a small Pillow script that draws the `#7C5CFF` highlight 6 px outside each field, crops, scales to 1200 px and keeps each PNG under 300 KB. I take the OBS shots myself.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: #68 started, shot 1 and the highlight script"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #68 start" && git log --oneline -1
+```
+- **description**: `Log the #68 start and refresh HISTORY.md`
 
 ---
