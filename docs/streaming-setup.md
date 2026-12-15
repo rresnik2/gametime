@@ -7,6 +7,15 @@
   (Reece, who is in the GameTime org).
 - **Scripts:** `scripts/streaming-setup/`. Each one asks you to confirm the account before it
   changes anything, and none prints a secret.
+- **Before step 3: the organization's region policy must allow Secrets Manager and CloudWatch in
+  us-west-2.** Decision 019's SCP added IVS, EventBridge and CloudWatch Logs only. An EventBridge
+  connection keeps its API key in Secrets Manager, and step 3's check reads CloudWatch metrics. On
+  Dec 14, 2026 both were refused with an explicit SCP deny (`secretsmanager:ListSecrets` and
+  `cloudwatch:ListMetrics` as AdministratorAccess on `gametime-streaming`, us-west-2), while
+  `events:ListConnections` worked. Reece (organization admin) adds `secretsmanager` and `cloudwatch`
+  to the policy's us-west-2 service list; check with
+  `aws secretsmanager list-secrets --max-results 1 --region us-west-2 --profile gametime`, which
+  should return a list, not `AccessDeniedException`. Step 1 (IAM, a global service) isn't affected.
 
 The two Edge Functions need three secrets on the hosted project, and AWS needs to know where to
 send stream start/end events:
@@ -65,11 +74,13 @@ Make the webhook secret once and keep it in the password manager; step 3 needs t
 openssl rand -hex 32   # copy into the password manager; don't paste it in chat
 ```
 
-Then, in a shell where the values come from the password manager or the key file:
+Then, in a shell where the values come from the password manager or the key file. `read -s` takes
+the secret without echoing it, so it never lands in your shell history (an `export NAME=value`
+line would):
 
 ```bash
 set -a; . ~/.gametime/ivs-function-key.env; set +a
-export VIDEO_WEBHOOK_SECRET=...       # from the password manager
+read -rs -p "Webhook secret: " VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET   # paste from the password manager
 scripts/streaming-setup/set-function-secrets.sh
 ```
 
@@ -80,12 +91,13 @@ value is on a command line), sets `IVS_AWS_REGION=us-west-2` too, and lists the 
 header in a file so the secret stays out of your shell history:
 
 ```bash
-printf 'x-gametime-webhook-secret: %s\n' "$VIDEO_WEBHOOK_SECRET" > /tmp/h && chmod 600 /tmp/h
+h=$(umask 077; mktemp)   # a new file only you can read, from the moment it exists
+printf 'x-gametime-webhook-secret: %s\n' "$VIDEO_WEBHOOK_SECRET" > "$h"
 URL=https://ptswfeemhjkbmhgrjdqj.supabase.co/functions/v1/video-webhook
 curl -s -o /dev/null -w '%{http_code}\n' -X POST "$URL" -d '{}'                     # 401
-curl -s -X POST "$URL" -H @/tmp/h -H 'content-type: application/json' \
+curl -s -X POST "$URL" -H @"$h" -H 'content-type: application/json' \
   --data @supabase/functions/video-webhook/fixtures/stream-start.json             # 200 {"outcome":...}
-rm /tmp/h
+rm -f "$h"
 ```
 
 The fixture's channel has no `stream_keys` row, so the outcome is `unknown_channel` and nothing changes.
@@ -93,7 +105,7 @@ The fixture's channel has no `stream_keys` row, so the outcome is `unknown_chann
 ## 3. EventBridge webhook (AWS)
 
 ```bash
-export VIDEO_WEBHOOK_SECRET=...       # the same value as step 2
+read -rs -p "Webhook secret: " VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET   # the same value as step 2
 AWS_PROFILE=gametime scripts/streaming-setup/create-eventbridge-webhook.sh
 ```
 

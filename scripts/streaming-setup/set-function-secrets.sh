@@ -7,7 +7,7 @@
 # printed or put on a command line: they go through a temporary file only you can read.
 #
 #   set -a; . ~/.gametime/ivs-function-key.env; set +a   # or export them from the password manager
-#   export VIDEO_WEBHOOK_SECRET=...                        # the same value step 3 puts in AWS
+#   read -rs -p "Webhook secret: " VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET   # the same value step 3 puts in AWS
 #   scripts/streaming-setup/set-function-secrets.sh
 set -euo pipefail
 
