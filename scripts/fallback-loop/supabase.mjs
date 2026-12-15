@@ -31,6 +31,13 @@ export function createSupabase({ url, publishableKey, fetch: doFetch = fetch }) 
   }
 
   return {
+    /** The signed-in account's own stream key, or null (RLS: streamers read only their own). */
+    async ownStreamKey(session) {
+      const rows = await call(`/rest/v1/stream_keys?select=stream_key&user_id=eq.${encodeURIComponent(session.userId)}`, {
+        token: session.accessToken,
+      });
+      return rows?.[0]?.stream_key ?? null;
+    },
     /** Live streams, as the feed sees them (`get_live_feed`, 50 rows at most). */
     liveFeed() {
       return call('/rest/v1/rpc/get_live_feed', { method: 'POST', body: { page_size: 50 } });

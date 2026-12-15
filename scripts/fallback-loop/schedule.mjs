@@ -160,3 +160,29 @@ export function ffmpegArgs({ video, ingestUrl, streamKey, orientation = 'portrai
 export function maskKey(args, streamKey) {
   return args.map((a) => (streamKey && a.includes(streamKey) ? a.replace(streamKey, '••••••••') : a));
 }
+
+/**
+ * Hides the stream key in ffmpeg's own output, which repeats the ingest URL when a connection fails.
+ * ffmpeg writes progress lines ending in `\r`, so output is passed on a line at a time (split at
+ * `\r` or `\n`) and a key can never be split across two writes. `push` returns what can be written
+ * now; `flush` returns the rest.
+ */
+export function keyRedactor(streamKey) {
+  let pending = '';
+  const redact = (text) => (streamKey ? text.split(streamKey).join('••••••••') : text);
+  return {
+    push(chunk) {
+      pending += chunk;
+      const end = Math.max(pending.lastIndexOf('\n'), pending.lastIndexOf('\r'));
+      if (end < 0) return '';
+      const ready = pending.slice(0, end + 1);
+      pending = pending.slice(end + 1);
+      return redact(ready);
+    },
+    flush() {
+      const rest = pending;
+      pending = '';
+      return redact(rest);
+    },
+  };
+}

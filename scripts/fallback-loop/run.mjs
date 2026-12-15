@@ -12,7 +12,7 @@
 
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import { checkTitle, decide, ffmpegArgs, houseStream, initialState, maskKey, parseHours, realStreams, withinHours } from './schedule.mjs';
+import { checkTitle, decide, ffmpegArgs, houseStream, initialState, keyRedactor, maskKey, parseHours, realStreams, withinHours } from './schedule.mjs';
 import { createSupabase, ensureStreamRow } from './supabase.mjs';
 
 const RINGWARD_GAME_ID = '00000000-0000-4000-a000-000000000001';
@@ -60,6 +60,19 @@ if (config.houseEmail && config.housePassword) {
 }
 const houseUserId = session?.userId ?? env('FALLBACK_HOUSE_USER_ID');
 
+// The key must be the house account's, or the loop would broadcast on someone else's channel while
+// its stream row sits on the house account. Only checkable when signed in (stream keys are private).
+if (session) {
+  const own = await supabase.ownStreamKey(session);
+  if (own !== config.streamKey) {
+    console.error(own ? 'FALLBACK_STREAM_KEY is not the house account\'s stream key. Not starting.'
+      : 'The house account has no stream key yet: open Go Live once as the house account. Not starting.');
+    process.exit(2);
+  }
+} else {
+  console.warn('Not signed in as the house account, so the stream key can\'t be checked against it.');
+}
+
 const log = (message) => console.log(`${new Date().toISOString()} ${message}`);
 let state = initialState;
 let ffmpeg = null;
@@ -69,7 +82,15 @@ function startFfmpeg() {
   const args = ffmpegArgs(config);
   log(`ffmpeg ${maskKey(args, config.streamKey).join(' ')}`);
   if (dryRun) return;
-  ffmpeg = spawn('ffmpeg', args, { stdio: ['ignore', 'inherit', 'inherit'] });
+  // The key is on ffmpeg's command line (that's how ffmpeg takes an RTMPS URL), and ffmpeg repeats it
+  // in its errors, so its output goes through the redactor rather than straight to the terminal.
+  ffmpeg = spawn('ffmpeg', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  for (const [from, to] of [[ffmpeg.stdout, process.stdout], [ffmpeg.stderr, process.stderr]]) {
+    const redactor = keyRedactor(config.streamKey);
+    from.setEncoding('utf8');
+    from.on('data', (chunk) => to.write(redactor.push(chunk)));
+    from.on('end', () => to.write(redactor.flush()));
+  }
   ffmpeg.on('exit', (code, signal) => {
     log(`ffmpeg exited (${signal ?? code})`);
     ffmpeg = null;
@@ -78,15 +99,20 @@ function startFfmpeg() {
   });
 }
 
+/** Stops ffmpeg; resolves once it has exited. SIGINT first, SIGKILL if it hasn't gone in 10 s. */
 function stopFfmpeg() {
-  if (!ffmpeg) return;
+  if (!ffmpeg) return Promise.resolve();
   stopping = true;
   const child = ffmpeg;
-  child.once('exit', () => {
-    stopping = false;
+  return new Promise((resolve) => {
+    const kill = setTimeout(() => child.kill('SIGKILL'), 10_000);
+    child.once('exit', () => {
+      clearTimeout(kill);
+      stopping = false;
+      resolve();
+    });
+    child.kill('SIGINT'); // ffmpeg finishes the FLV stream cleanly on SIGINT; IVS then reports Stream End
   });
-  child.kill('SIGINT'); // ffmpeg finishes the FLV stream cleanly on SIGINT; IVS then reports Stream End
-  setTimeout(() => child.exitCode === null && child.kill('SIGKILL'), 10_000).unref();
 }
 
 async function check() {
@@ -96,7 +122,7 @@ async function check() {
   const mine = houseStream(rows, houseUserId);
   if (mine && !/replay loop/i.test(mine.title ?? '')) {
     log(`The house stream is live as ${JSON.stringify(mine.title)}, which doesn't say "replay loop". Stopping.`);
-    stopFfmpeg();
+    await stopFfmpeg();
     process.exitCode = 1;
     return false;
   }
@@ -122,10 +148,15 @@ async function check() {
   return true;
 }
 
-function shutdown() {
+// The script exits only once ffmpeg has, so a slow ffmpeg can't outlive it and keep broadcasting
+// (costing IVS time, with the house stream still in the feed). A second Ctrl+C doesn't skip this.
+let shuttingDown = false;
+async function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
   log('Shutting down.');
-  stopFfmpeg();
-  setTimeout(() => process.exit(process.exitCode ?? 0), ffmpeg ? 3000 : 0);
+  await stopFfmpeg();
+  process.exit(process.exitCode ?? 0);
 }
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);

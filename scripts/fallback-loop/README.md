@@ -19,7 +19,14 @@ channel and webhook to be working (D1, #71), the recording (#81) and a house acc
 The OBS caps in [`docs/obs-setup.md`](../../docs/obs-setup.md): H.264 main, 720p (720×1280 portrait,
 or 1280×720 with `FALLBACK_ORIENTATION=landscape`), 30 fps, CBR 2,500 Kbps, a keyframe every 2 s,
 B-frames off, AAC 128 Kbps at 48 kHz. The recording is scaled and letterboxed to that frame and
-looped forever (`-stream_loop -1 -re`). The command it runs is printed with the key masked.
+looped forever (`-stream_loop -1 -re`). The command it runs is printed with the key masked, and
+ffmpeg's own output (which repeats the ingest URL when a connection fails) goes through the same
+mask. The key is still on ffmpeg's command line, so anyone else logged in to that computer could see
+it in the process list: run it on your own machine. Signed in as the house account, it checks the key
+is that account's before starting.
+
+Ctrl+C (or SIGTERM) stops ffmpeg cleanly and exits only once ffmpeg has: SIGINT first, SIGKILL after
+10 s. That way nothing keeps broadcasting after the script is gone.
 
 ## Setup (once)
 

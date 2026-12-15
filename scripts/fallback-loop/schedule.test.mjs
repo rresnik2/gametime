@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkTitle, decide, ffmpegArgs, houseStream, initialState, localTime, maskKey, parseHours, realStreams, withinHours } from './schedule.mjs';
+import { checkTitle, decide, ffmpegArgs, houseStream, initialState, keyRedactor, localTime, maskKey, parseHours, realStreams, withinHours } from './schedule.mjs';
 import { ensureStreamRow } from './supabase.mjs';
 
 const TZ = 'America/Los_Angeles';
@@ -148,4 +148,20 @@ test('ensureStreamRow renames an existing row when signed in, and only checks wh
   const none = await ensureStreamRow(args(fakeSupabase(null)));
   assert.equal(none.row, null);
   assert.match(none.reason, /tap Go Live/);
+});
+
+test('ffmpeg output never shows the stream key, even split across writes', () => {
+  const r = keyRedactor('sk_secret');
+  const url = 'rtmps://abc.global-contribute.live-video.net:443/app/sk_secret';
+  // ffmpeg's error when the ingest refuses the connection, arriving in three pieces
+  let out = r.push(`[tls] Error in the pull function.\n${url.slice(0, 50)}`);
+  out += r.push(`${url.slice(50)}: I/O er`);
+  out += r.push('ror\nframe=  120 fps= 30\r');
+  out += r.flush();
+  assert.doesNotMatch(out, /sk_secret/);
+  assert.equal(out, '[tls] Error in the pull function.\nrtmps://abc.global-contribute.live-video.net:443/app/••••••••: I/O error\nframe=  120 fps= 30\r');
+  // progress lines (\r) pass through as they come
+  assert.equal(r.push('frame=  150\r'), 'frame=  150\r');
+  assert.equal(r.push('no newline yet'), '');
+  assert.equal(r.flush(), 'no newline yet');
 });
