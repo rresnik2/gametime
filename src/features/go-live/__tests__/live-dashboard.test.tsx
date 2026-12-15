@@ -1,4 +1,5 @@
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import type { ActiveStream } from '@/features/go-live/api';
 import { formatDuration, StreamDashboard } from '@/features/go-live/live-dashboard';
@@ -48,6 +49,25 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
     expect(screen.getByLabelText(/^Live for 1:0[5-9]$/)).toBeOnTheScreen();
   });
 
+  it('says "You\'re live!" when the stream goes live while the dashboard is open', async () => {
+    setUp();
+    await renderDashboard();
+    await screen.findByText('Waiting for OBS…');
+    await act(async () => {
+      fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'live', started_at: new Date().toISOString() });
+    });
+    expect(await screen.findByText("You're live!")).toBeOnTheScreen();
+    // G3: End stream is in the header, beside the timer
+    expect(screen.getByRole('button', { name: 'End stream' })).toBeOnTheScreen();
+  });
+
+  it('has no "You\'re live!" toast when the dashboard opens on a stream that is already live', async () => {
+    setUp();
+    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+    await screen.findByRole('header', { name: "You're live" });
+    expect(screen.queryByText("You're live!")).toBeNull();
+  });
+
   it('ignores updates for other streams', async () => {
     setUp();
     await renderDashboard();
@@ -85,7 +105,7 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
     await user.press(confirm[confirm.length - 1]);
 
     expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
-    expect(fakeSupabase.calls.rpc.map((c) => c.name)).toEqual(['end_my_stream']);
+    expect(fakeSupabase.calls.rpc).toEqual([{ name: 'end_my_stream', args: { target: 's-1' } }]);
     await user.press(screen.getByRole('button', { name: 'Go live again' }));
     expect(onDone).toHaveBeenCalled();
   });
@@ -122,6 +142,59 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
     await waitFor(() => expect(screen.getByText(/Couldn.t end the stream/)).toBeOnTheScreen());
     expect(screen.getByRole('header', { name: "You're live" })).toBeOnTheScreen();
     warn.mockRestore();
+  });
+
+  // Realtime only delivers changes while connected: after a reconnect or a stretch in the
+  // background the row is read again, so the dashboard can't stay on a status that's over.
+  const row = (status: string, extra: Record<string, unknown> = {}) => ({
+    id: 's-1', title: 'Ranked grind', status, orientation: 'landscape', game_id: 'g-kart', started_at: null, viewer_count: 0,
+    games: { name: 'Kart Racing', color: '#3DA9FC', is_original: false }, ...extra,
+  });
+
+  it('reads the stream again when the channel (re)subscribes, catching a missed go-live', async () => {
+    setUp();
+    fakeSupabase.onTable('streams', { data: row('live', { started_at: new Date().toISOString(), viewer_count: 7 }) });
+    await renderDashboard();
+    await screen.findByText('Waiting for OBS…');
+    await act(async () => {
+      fakeSupabase.channelStatus('SUBSCRIBED');
+    });
+    expect(await screen.findByRole('header', { name: "You're live" })).toBeOnTheScreen();
+    expect(screen.getByText('7')).toBeOnTheScreen();
+  });
+
+  it('reads the stream again when the app comes back to the foreground, catching a missed end', async () => {
+    setUp();
+    let onChange: ((state: AppStateStatus) => void) | undefined;
+    // Swapped by hand rather than with jest.spyOn: in this preset AppState.addEventListener is
+    // itself a mock, and mockRestore would leave it returning nothing for the tests after this one.
+    const original = AppState.addEventListener;
+    AppState.addEventListener = ((_type: string, listener: (state: AppStateStatus) => void) => {
+      onChange = listener;
+      return { remove: () => undefined };
+    }) as typeof AppState.addEventListener;
+    fakeSupabase.onTable('streams', { data: row('ended') });
+    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+    await screen.findByRole('header', { name: "You're live" });
+    await act(async () => {
+      onChange?.('active');
+    });
+    expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+    AppState.addEventListener = original;
+  });
+
+  it('never goes back from ended on a stale read', async () => {
+    setUp();
+    fakeSupabase.onTable('streams', { data: row('live', { started_at: new Date().toISOString() }) });
+    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+    await act(async () => {
+      fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'ended' });
+    });
+    await screen.findByRole('header', { name: 'Stream ended' });
+    await act(async () => {
+      fakeSupabase.channelStatus('SUBSCRIBED');
+    });
+    expect(screen.getByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
   });
 
   it('formats the duration', () => {

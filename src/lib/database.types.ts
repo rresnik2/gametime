@@ -329,7 +329,7 @@ isOneToOne: false
 { Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
                            },
 "end_my_stream":
-{ Args: Record<PropertyKey, never>; Returns: string
+{ Args: { "target": string }; Returns: string
                            },
 "get_feed":
 { Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {

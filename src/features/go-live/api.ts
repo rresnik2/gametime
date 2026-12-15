@@ -61,6 +61,13 @@ export async function fetchActiveStream(userId: string): Promise<ActiveStream | 
 }
 
 /** The title as it will be saved: trimmed, and an error message if it can't be. */
+/** One stream of the user's, as it is now (the dashboard refetches it after missing Realtime updates). */
+export async function fetchStream(streamId: string): Promise<ActiveStream | null> {
+  const { data, error } = await getSupabase().from('streams').select(ACTIVE_COLUMNS).eq('id', streamId).maybeSingle();
+  if (error) throw error;
+  return data ? toActive(data as ActiveRow) : null;
+}
+
 export function titleError(title: string): string | null {
   const trimmed = title.trim();
   if (!trimmed) return 'Give your stream a title.';
@@ -105,10 +112,13 @@ export async function fetchFavoriteGameIds(userId: string): Promise<string[]> {
 }
 
 /**
- * Ends the caller's pending or live stream (`end_my_stream()`, the dashboard's End stream). Clients
- * can't write `status`; the function does. Resolves even if the stream had already ended.
+ * Ends this stream (`end_my_stream(target)`, the dashboard's End stream), and only this one: a
+ * dashboard showing an old stream never ends a newer one. Clients can't write `status`; the function
+ * does. Resolves to the stream's id, or null when there was nothing to end (it had already ended,
+ * or it isn't the caller's).
  */
-export async function endMyStream(): Promise<void> {
-  const { error } = await getSupabase().rpc('end_my_stream');
+export async function endMyStream(streamId: string): Promise<string | null> {
+  const { data, error } = await getSupabase().rpc('end_my_stream', { target: streamId });
   if (error) throw error;
+  return data ?? null;
 }
