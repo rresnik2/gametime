@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `a89db5c History: Dec 14 #68 start (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `350e345 History: Dec 14 #68 shots (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
 - **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 21 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 22 |
 
 ## Where each session ended
 
@@ -278,7 +278,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Those look right. For the three retakes, I'll open Ringward in a tall Chrome app window with no tabs or address bar, so the capture fills the portrait canvas and no other tab titles show:
+> The Ringward window is tall now (486x840). Finishing 5a and 5b while you retake 5c:
 
 ---
 
@@ -64416,7 +64416,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:41
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 01:49
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -71220,5 +71220,325 @@ opened
 ```
 
 </details>
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+350e345 History: Dec 14 #68 shots
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Seven of #68's ten OBS shots are finished, highlighted and exported. Shots 5a, 5b and 5c need retaking, and a tall Ringward window is open for them. Nothing is committed to GameTime yet; the PR follows the retakes.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:41)
+
+Seven of the ten are finished: shot 1 plus your 2a, 2b, 3, 4, 6 and 7. Each one has the purple box and is saved at the right size. Shots 6 and 7 are cropped to the Controls box and status bar, so they're about 820 px wide instead of 1200; I didn't stretch them.
+
+**Three need retaking (5a, 5b, 5c).** I opened Ringward in a tall Chrome window with no tabs or address bar. It fills the portrait canvas, and no other tab titles can sneak into the shots.
+
+**Before you start:** in OBS, go to **Scene Collection → New** and name it `GameTime`. Your current scenes ("Scene 2", "Gametime") show in 5a and 5c; the guide wants a clean set.
+
+**5a: the Sources + menu.** Win+Shift+S closes menus, so use a delay:
+1. Open the **Snipping Tool** app. Set the delay dropdown (clock icon) to **5 seconds** and the mode to **Window**. Click **New**.
+2. Within 5 seconds, click **+** under Sources in OBS so the menu is open.
+3. When the snip starts, click the OBS window.
+4. Save it as **5a**.
+
+**5b: Window Capture properties.**
+1. From that menu, pick **Window Capture** and click OK.
+2. In Properties, set **Window** to the Ringward window. It may just say "Ringward" now.
+3. Set **Capture Method** to **Windows 10 (1903 and up)**.
+4. Snip the Properties dialog with Win+Shift+S → Window. Save it as **5b**, then click OK.
+
+**5c: the preview.**
+1. Right-click Window Capture → **Transform → Fit to screen**. The tall preview should be filled with Ringward and its dashed guide lines.
+2. Snip the OBS window and save it as **5c**.
+
+Save them in `Pictures\Screenshots` with the same names (overwriting the old ones is fine) and tell me when they're done. I'll finish them and open the #68 PR with all ten.
+
+### 🧑 Me (2026-12-15 01:48)
+
+done, check again. for 5b, the only options for caputre is automatic, modern and legacy.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd ~/Pictures/Screenshots && ls -la --time-style=+%H:%M 5a.png 5b.png 5c.png && for f in 5a 5b 5c; do echo "$f $(ffprobe -v error -show_entries stream=width,height -of csv=p=0 $f.png)"; done; cp 5a.png 5b.png 5c.png "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68/"
+```
+- **description**: `Check and copy the three retaken shots`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5a.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5b.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5c.png`
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 171223 17:32 5a.png
+-rw-r--r-- 1 Sudip 197121 188331 17:34 5b.png
+-rw-r--r-- 1 Sudip 197121 129573 17:35 5c.png
+5a 1920,1020
+5b 895,755
+5c 1920,1020
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:48)
+
+These three are the same images as before: same scores, same scenes, Capture Method still Automatic. The new snips must have been saved somewhere else. Looking for them:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd ~ && find Pictures Downloads Desktop Documents OneDrive* -maxdepth 3 -type f \( -iname "*.png" -o -iname "*.jpg" \) -newermt "2026-12-14 17:20" 2>/dev/null | head -20; md5sum Pictures/Screenshots/5b.png "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68/5b.png" | cut -c1-12
+```
+- **description**: `Find screenshots saved after 5:20 PM`
+
+<details><summary>Result</summary>
+
+```
+Pictures/Screenshots/2a.png
+Pictures/Screenshots/2b.png
+Pictures/Screenshots/3.png
+Pictures/Screenshots/4.png
+Pictures/Screenshots/5a -redo.png
+Pictures/Screenshots/5a.png
+Pictures/Screenshots/5b -redo.png
+Pictures/Screenshots/5b.png
+Pictures/Screenshots/5c - redo.png
+Pictures/Screenshots/5c.png
+Pictures/Screenshots/6.png
+Pictures/Screenshots/7.png
+03fd18a5241d
+03fd18a5241d
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd ~/Pictures/Screenshots && D="C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68"; cp "5a -redo.png" "$D/5a-r.png"; cp "5b -redo.png" "$D/5b-r.png"; cp "5c - redo.png" "$D/5c-r.png"; for f in 5a-r 5b-r 5c-r; do echo "$f $(ffprobe -v error -show_entries stream=width,height -of csv=p=0 $D/$f.png)"; done
+```
+- **description**: `Copy the redo shots`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5a-r.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5b-r.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\5c-r.png`
+
+<details><summary>Result</summary>
+
+```
+5a-r 1920,1020
+5b-r 1920,1020
+5c-r 1920,1020
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Add-Type @'
+using System; using System.Runtime.InteropServices; using System.Text;
+public class W { public delegate bool E(IntPtr h, IntPtr l);
+[DllImport("user32.dll")] public static extern bool EnumWindows(E f, IntPtr l);
+[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+[DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool r);
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+public struct RECT { public int L, T, R, B; } }
+'@
+$found = @()
+[W]::EnumWindows({ param($h,$l) if ([W]::IsWindowVisible($h)) { $sb = New-Object System.Text.StringBuilder 256; [void][W]::GetWindowText($h,$sb,256); if ($sb.ToString() -eq 'Ringward') { $script:found += $h } }; $true }, [IntPtr]::Zero) | Out-Null
+"windows titled Ringward: $($found.Count)"
+foreach ($h in $found) { [void][W]::MoveWindow($h, 60, 20, 486, 840, $true); $r = New-Object W+RECT; [void][W]::GetWindowRect($h, [ref]$r); "now: $($r.R-$r.L)x$($r.B-$r.T) at $($r.L),$($r.T)" }
+```
+- **description**: `Resize the Ringward app window to a tall shape`
+
+<details><summary>Result</summary>
+
+```
+windows titled Ringward: 1
+now: 1550x830 at -7,-7
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Add-Type @'
+using System; using System.Runtime.InteropServices; using System.Text;
+public class W2 { public delegate bool E(IntPtr h, IntPtr l);
+[DllImport("user32.dll")] public static extern bool EnumWindows(E f, IntPtr l);
+[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+[DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool r);
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+public struct RECT { public int L, T, R, B; } }
+'@
+$found = @()
+[W2]::EnumWindows({ param($h,$l) if ([W2]::IsWindowVisible($h)) { $sb = New-Object System.Text.StringBuilder 256; [void][W2]::GetWindowText($h,$sb,256); if ($sb.ToString() -eq 'Ringward') { $script:found += $h } }; $true }, [IntPtr]::Zero) | Out-Null
+foreach ($h in $found) { [void][W2]::ShowWindow($h, 9); [void][W2]::MoveWindow($h, 60, 10, 486, 840, $true); $r = New-Object W2+RECT; [void][W2]::GetWindowRect($h, [ref]$r); "now: $($r.R-$r.L)x$($r.B-$r.T) at $($r.L),$($r.T)" }
+```
+- **description**: `Restore and resize the Ringward window`
+
+<details><summary>Result</summary>
+
+```
+now: 486x840 at 60,10
+```
+
+</details>
+
+### 🤖 Claude (2026-12-15 01:49)
+
+The Ringward window is tall now (486x840). Finishing 5a and 5b while you retake 5c:
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/AppData/Local/Temp/claude/s/640648776690/scratchpad/obs68" && P=../venv/Scripts/python.exe; $P -I finish.py 5a-r.png step-5-window-capture.png 1.25 crop=0,60,1010,995 box=122,714,422,744 && $P -I finish.py 5b-r.png step-5-window-properties.png 1.25 crop=498,112,1399,876 box=703,503,1372,595
+```
+- **description**: `Highlight and export shots 5a and 5b`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\640648776690\scratchpad\obs68\step-5-window-capture.png`
+
+<details><summary>Result</summary>
+
+```
+step-5-window-capture.png (1010, 935) 60 KB
+step-5-window-properties.png (901, 764) 105 KB
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- 5a and 5b retaken and done. **Analysis:** in OBS 33.0.3 the Sources **+** opens an "Add Source" dialog, not a menu, and Window Capture's methods are Automatic, **Modern (WGC)** and Legacy, not "Windows 10 (1903 and up)" as `docs/obs-setup.md` says, so the #68 PR updates the guide too. 5c needs one more try: Chrome ignored the window size because it was already running, so Claude restored the Ringward window and resized it to 486x840.
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: #68 5a and 5b done, OBS 33 naming"; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 #68 retakes" && git log --oneline -1
+```
+- **description**: `Log the retakes and refresh HISTORY.md`
 
 ---
