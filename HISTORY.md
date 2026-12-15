@@ -8,9 +8,9 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `f7c3d15 History: Dec 14 OBS black screen (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `90d3f2d History: Dec 14 stream delay (2026-12-14)`
 - **Last updated:** 2026-12-14, 13 Claude Code session(s) in this file
-- **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-14)
+- **Most recently active session:** "Supabase access, demo clips and AWS retry" (last active 2026-12-15)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live; IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
@@ -36,7 +36,7 @@ The full step-by-step record follows, oldest session first.
 | 10 | Minor issues | 2026-12-11 → 2026-12-11 | 10 |
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
-| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-14 | 5 |
+| 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 6 |
 
 ## Where each session ended
 
@@ -278,7 +278,24 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The stream now shows the game. Checking the segment lengths to see where the 20-second delay comes from.
+> **The black screen is fixed.** I grabbed a new frame from your stream and it shows the Biosphere map, the Shared Session panel and the toolbar.
+> 
+> **Why it's 20 seconds behind:** OBS is in **Simple** output mode. There, it puts a keyframe every 250 frames, which is every 8.3 seconds at 30 fps. The stream is cut into chunks at keyframes, so your chunks are 8.3 seconds long, while the replays' are 2 seconds. A phone starts playing about three chunks behind the live point, which works out to your roughly 20 seconds. Your bitrate is also set to 6,000 Kbps, more than double the guide's 2,500.
+> 
+> **Fix (OBS won't let you change this while streaming):**
+> 1. Click **Stop Streaming**.
+> 2. Go to **Settings → Output** and set **Output Mode** to **Advanced**.
+> 3. On the **Streaming** tab, set:
+>    - Encoder: **x264**
+>    - Rate Control: **CBR**
+>    - Bitrate: **2500** Kbps
+>    - Keyframe Interval: **2** s
+> 4. On the **Audio** tab, set Track 1 to **128** Kbps.
+> 5. Click OK, then **Start Streaming**.
+> 
+> The script picks your stream up again on its own. It should be about 10 seconds behind after that, close to the replays.
+> 
+> I added this to the log and HISTORY.md (`90d3f2d`). Neither is pushed.
 
 ---
 
@@ -64416,7 +64433,7 @@ git commit -qam "Artifact 5 log: correct the #203 test note" && git log --onelin
 ## Session: Supabase access, demo clips and AWS retry
 
 - Transcript id: `0e858a17-5b07-4189-a02c-ad65ff4b33e3`
-- Dates (UTC): 2026-12-14 23:38 → 2026-12-14 23:58
+- Dates (UTC): 2026-12-14 23:38 → 2026-12-15 00:00
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-14 23:38)
@@ -66165,5 +66182,118 @@ EOF
 git commit -qam "Artifact 5 log: demo stream works, 20 s delay traced to OBS keyframes" ; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 stream delay" && git log --oneline -1
 ```
 - **description**: `Log the delay finding and refresh history`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+90d3f2d History: Dec 14 stream delay
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Your stream now shows the Biosphere game. The 20-second delay comes from OBS's 8.3-second keyframe interval; the replays use 2 seconds. The fix is OBS's Advanced output mode with 2-second keyframes, which hasn't been applied or checked yet.
+```
+- **ask**: `Tell me once you've changed the OBS settings and restarted streaming?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Done, check again"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-14 23:59)
+
+**The black screen is fixed.** I grabbed a new frame from your stream and it shows the Biosphere map, the Shared Session panel and the toolbar.
+
+**Why it's 20 seconds behind:** OBS is in **Simple** output mode. There, it puts a keyframe every 250 frames, which is every 8.3 seconds at 30 fps. The stream is cut into chunks at keyframes, so your chunks are 8.3 seconds long, while the replays' are 2 seconds. A phone starts playing about three chunks behind the live point, which works out to your roughly 20 seconds. Your bitrate is also set to 6,000 Kbps, more than double the guide's 2,500.
+
+**Fix (OBS won't let you change this while streaming):**
+1. Click **Stop Streaming**.
+2. Go to **Settings → Output** and set **Output Mode** to **Advanced**.
+3. On the **Streaming** tab, set:
+   - Encoder: **x264**
+   - Rate Control: **CBR**
+   - Bitrate: **2500** Kbps
+   - Keyframe Interval: **2** s
+4. On the **Audio** tab, set Track 1 to **128** Kbps.
+5. Click OK, then **Start Streaming**.
+
+The script picks your stream up again on its own. It should be about 10 seconds behind after that, close to the replays.
+
+I added this to the log and HISTORY.md (`90d3f2d`). Neither is pushed.
+
+### 🧑 Me (2026-12-15 00:00)
+
+Its alright, so it works now right? so do we pass the d1 spike test? does this mean we can finish those blocked issues now?
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/gametime && for n in 59 60 61 62 71 79 88 41 67 80 131; do gh issue view $n --json number,title,state --jq '"\(.number) [\(.state)] \(.title)"'; done; grep -n -i -E "pass|exit|criteria|first frame|latency" docs/decisions/001*.md | head -15
+```
+- **description**: `List the D1-blocked issues and decision 001's pass criteria`
+
+<details><summary>Result</summary>
+
+```
+59 [OPEN] [P3-VID-01] Create-ingest Edge Function
+60 [OPEN] [P3-VID-02] Video webhook Edge Function
+61 [OPEN] [P3-VID-03] Stream caps and OBS settings
+62 [OPEN] [P3-VID-04] End-to-end OBS test on every platform
+71 [OPEN] [P3-OPS-02] Provider secrets and webhook URL
+79 [OPEN] [P4-VID-01] Fallback looping stream for gaps
+88 [OPEN] [P4-OPS-04] Cost and usage check
+41 [OPEN] [P3-APP-03] Live dashboard
+67 [OPEN] [P3-GAME-05] Playtest #2 through the real Go Live path
+80 [OPEN] [P4-GAME-01] Game bug fixing and freeze
+131 [OPEN] [P3-GAME-07] The Biosphere Realm: stream readability through OBS
+15:cheaper). LiveKit stays in reserve if sub-second latency becomes a requirement.
+22:- Time to first frame and glass-to-glass latency (record the numbers here)
+27:it says nothing yet about either provider's ingest, webhooks or latency.
+30:  stream with no extra library; first frame in about 0.7–1.4 s (5 runs, browser pane hidden, so
+35:  Source Extensions) plays the same live stream; first frame about 1.6 s. Plan: `expo-video` where
+39:  reports `isLive: true`. First frame 3.6 s on the cold first load, then 1.1–1.3 s (3 runs). No
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/Sudip-Portfolio/logs && python -I - artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="- **Analysis (D1):** my AWS sign-in still works"
+add='''- **Analysis:** *"so do we pass the d1 spike test? does this mean we can finish those blocked issues now?"* No. The demo proves OBS → phone works through our own stand-in (decision 033), but D1 is about IVS: decision 001 needs IVS's ingest, webhooks and latency numbers, and the channel still can't be created. #59, #60, #61, #62, #71, #79 and #88 (and #41, #67, #80 behind them) stay blocked. What the working demo does unblock is the in-person OBS work: Biosphere's phone readability (#131), the OBS and phone tests and the 5-second test (#30) and the OBS screenshots (#68).
+'''
+s=s.replace(old, add+old,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git commit -qam "Artifact 5 log: the demo doesn't pass D1" -q; cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Supabase access, demo clips and AWS retry" >/dev/null 2>&1; cd C:/Users/sncha/gametime-wt-history && git commit -qam "History: Dec 14 D1 question" && git log --oneline -1
+```
+- **description**: `Log the D1 answer and refresh history`
 
 ---
