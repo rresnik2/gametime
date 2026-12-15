@@ -325,6 +325,9 @@ isOneToOne: false
 "can_stream":
 { Args: { "uid": string }; Returns: boolean
                            },
+"claim_viewer_cooldown":
+{ Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
+                           },
 "end_my_stream":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -341,6 +344,11 @@ isOneToOne: false
 "get_profile_counts":
 { Args: { "profile_id": string }; Returns: {
               "follower_count": number,"following_count": number
+            }[]
+                           },
+"get_stream_summary":
+{ Args: { "stream_id": string }; Returns: {
+              "chat_message_count": number,"duration_seconds": number,"ended_at": string,"new_follower_count": number,"peak_viewer_count": number,"reaction_count": number,"started_at": string,"status": Database["public"]['Enums']["stream_status"]
             }[]
                            },
 "get_usually_live":
