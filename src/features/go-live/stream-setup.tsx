@@ -6,14 +6,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
-import { GameChip } from '@/components/ui/game-chip';
 import { TextField } from '@/components/ui/text-field';
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { fetchGames, type Game } from '@/features/games/api';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
-import { ConnectObs } from './connect-obs';
 import {
   createStream,
   fetchActiveStream,
@@ -23,6 +21,7 @@ import {
   type ActiveStream,
   type StreamOrientation,
 } from './api';
+import { StreamDashboard } from './live-dashboard';
 
 const MAX_WIDTH = 560;
 
@@ -91,7 +90,19 @@ export function StreamSetup() {
   }
 
   const current = stream ?? (load.active ? { stream: load.active, resumed: true } : null);
-  if (current) return <StreamReady stream={current.stream} resumed={current.resumed} />;
+  if (current) {
+    return (
+      <StreamDashboard
+        key={current.stream.id}
+        initial={current.stream}
+        resumed={current.resumed}
+        onDone={() => {
+          setStream(null);
+          reload();
+        }}
+      />
+    );
+  }
 
   return (
     <SetupForm
@@ -241,47 +252,6 @@ function SetupForm({
   );
 }
 
-/** After setup, or when the user already has a stream: what it is and what happens next. */
-export function StreamReady({ stream, resumed }: { stream: ActiveStream; resumed: boolean }) {
-  const live = stream.status === 'live';
-  const orientation = ORIENTATIONS.find((o) => o.value === stream.orientation);
-  return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.column}>
-          <AppText variant="display" accessibilityRole="header">
-            {live ? "You're live" : resumed ? 'Your stream is waiting' : 'Stream created'}
-          </AppText>
-          <AppText color="textSecondary">
-            {live
-              ? 'Your stream is live in the feed.'
-              : resumed
-                ? 'You already have a stream set up, so we picked it back up. It goes live when OBS connects.'
-                : 'It goes live in the feed as soon as OBS connects.'}
-          </AppText>
-          <View style={styles.card}>
-            <View style={styles.status}>
-              <View style={[styles.dot, { backgroundColor: live ? colors.live : colors.textSecondary }]} />
-              <AppText variant="caption" color={live ? 'live' : 'textSecondary'}>
-                {live ? 'LIVE' : 'Waiting for OBS'}
-              </AppText>
-            </View>
-            <AppText variant="heading">{stream.title}</AppText>
-            <GameChip name={stream.gameName} color={stream.gameColor} />
-            {orientation ? (
-              <AppText variant="caption" color="textSecondary">
-                {orientation.label}: {orientation.detail}
-              </AppText>
-            ) : null}
-          </View>
-          {/* G2 (P3-APP-02) while OBS hasn't connected. The live dashboard is P3-APP-03 (#41). */}
-          {live ? null : <ConnectObs stream={stream} />}
-        </View>
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
-
 function Centered({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView style={[styles.safe, styles.centered]} edges={['top']}>
@@ -318,7 +288,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   orientationSelected: { borderColor: colors.primary, backgroundColor: colors.surfaceRaised },
-  card: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.md, backgroundColor: colors.surface },
-  status: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  dot: { width: 8, height: 8, borderRadius: 4 },
 });
