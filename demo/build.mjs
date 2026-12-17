@@ -62,6 +62,13 @@ function preflight() {
   for (const bin of ['ffmpeg', 'ffprobe', 'say']) {
     if (spawnSync('which', [bin]).status !== 0) throw new Error(`${bin} isn't installed`);
   }
+  // `say` quietly falls back to the default voice when the named one isn't installed
+  // Lines read "Ava (Premium)   en_US   # Hello…"; `say -v Samantha` also matches "Samantha (English (US))"
+  const voices = run('say', ['-v', '?']).split('\n').map((line) => /^(.+?)\s+[a-z]{2,3}_[A-Za-z0-9]+\s+#/.exec(line)?.[1]);
+  if (!voices.some((v) => v === script.voice || v?.startsWith(`${script.voice} (`))) {
+    throw new Error(`the voice "${script.voice}" isn't installed: System Settings → Accessibility → Spoken Content → ` +
+      'System voice → Manage Voices, then download it');
+  }
   for (const clip of ['ringward.mp4', 'biosphere.mp4']) {
     if (!existsSync(join(CLIPS, clip))) {
       throw new Error(`missing ${join(CLIPS, clip)}: record it as in scripts/demo-live/README.md`);

@@ -1,6 +1,6 @@
 # Demo video
 
-[`moonshot-demo.mp4`](moonshot-demo.mp4): GameTime in 87 seconds, narrated, with burned-in
+[`moonshot-demo.mp4`](moonshot-demo.mp4): GameTime in 86 seconds, narrated, with burned-in
 captions (1920x1080, H.264 and AAC). Built by [`build.mjs`](build.mjs) from
 [`script.json`](script.json), which holds every scene's narration, caption and on-screen text
 ([decision 035](../docs/decisions/035-demo-video.md)).
@@ -23,7 +23,9 @@ npm --prefix demo install
 node demo/build.mjs
 ```
 
-About a minute. It needs macOS (`say` reads the narration), ffmpeg, Google Chrome, the local
+About a minute. It needs macOS with the **Zoe (Premium)** voice downloaded (System Settings →
+Accessibility → Spoken Content → System voice → Manage Voices; `say` reads the narration, and
+the script stops if the voice is missing), ffmpeg, Google Chrome, the local
 Supabase stack (`npx supabase start`, with `.env` pointing at it) and the replay clips in
 `scripts/demo-live/clips/` (record them as in [scripts/demo-live/README.md](../scripts/demo-live/README.md)).
 It checks the result is 60–120 s, under 100 MB, H.264 yuv420p with AAC, and fails otherwise.
