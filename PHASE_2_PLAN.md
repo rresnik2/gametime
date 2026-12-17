@@ -15,11 +15,14 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 12, 2026)
+## Status (updated Dec 16, 2026)
 
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **Demo video** (Dec 16, 2026, [decision 035](docs/decisions/035-demo-video.md)): `demo/moonshot-demo.mp4`,
+  86 s with narration (macOS voice Zoe (Premium)) and burned-in captions, built by `node demo/build.mjs` from the local stack and the
+  replay clips; linked from the GameTime (Artifact 5) card on the portfolio, which serves its own copy
 - [x] **Demo streams without IVS** (Dec 12, 2026, [decision 033](docs/decisions/033-demo-streams-without-ivs.md)):
   `scripts/demo-live/` streams OBS and two looping replays into the production feed from Reece's Mac
   for the Dec 13 demo, while `gametime-streaming` waits on AWS verification. Temporary
