@@ -134,6 +134,7 @@ the notes: open a small `docs/…` PR for them.
 | Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010 |
 | Viewer Edge Functions | `ringward-launch` (P3-DATA-07): viewer launches into a live Ringward stream, sent to the host on `ringward:<stream_id>`; `biosphere-omen` (P3-DATA-09): viewer omens on `biosphere:<stream_id>`. Both send as the service role through Realtime's HTTP broadcast (`_shared/realtime.ts`). Shared checks (session, live, host switch, blocks, username from `profiles`, cooldown) in `_shared/viewer-action.ts`, real dependencies in `_shared/viewer-deps.ts` (Deno only), test doubles in `_shared/test-deps.ts`; cooldowns in `private.viewer_cooldowns` via the service-role-only `claim_viewer_cooldown` RPC ([decision 030](docs/decisions/030-viewer-functions.md)). Request and answers: docs/game/hosting-and-interaction.md |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
+| Demo video | `demo/moonshot-demo.mp4` (87 s, narrated, burned-in captions), built by `node demo/build.mjs` from `demo/script.json`: edit the scenes there and re-run. Local stack only; the portfolio's GameTime (Artifact 5) card plays its own copy, `public/GameTimeDemo.mp4` in `rresnik2/rresnik2.github.io`, so copy the MP4 there after a rebuild ([decision 035](docs/decisions/035-demo-video.md)) |
 | CI failure triage | `.github/workflows/ci-triage.yml` (runs when CI fails; comments on the PR) and `scripts/ci-triage/` (questions in `questions.mjs`, live check `probe.mjs`, tests `npm run test:scripts`) |
 
 **Creating The Biosphere Realm's Vercel project (Reece, or Sudip in a browser; #130):** Vercel
@@ -369,6 +370,15 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   DevTools protocol's `Emulation.setDeviceMetricsOverride` instead. Ringward's `shots.html` takes
   `&stream=1080x1920` to draw at a stream's size and scale it into the window, which is how a
   stream looks in the feed.
+- **Homebrew's ffmpeg (9.1) has no `drawtext` or `subtitles` filter,** so captions can't be added
+  by ffmpeg here. `demo/build.mjs` draws them into a PNG per scene with headless Chrome and
+  overlays the video on it (Dec 16, 2026).
+- **Playwright's `recordVideo` records at the viewport's CSS size:** a larger `size` (say 2x for
+  `deviceScaleFactor: 2`) gives a quarter-size picture in a grey frame. Use the viewport's size.
+- **The feed ignores small scroll steps on web:** its scroll snap is mandatory, so wheel steps under
+  half a card snap back to the same card. Scroll one card's height at once (the list is the screen
+  less the tab bar, 783 px in a 390x844 window). `npx supabase db query --output-format json`
+  prints a command tag (`UPDATE 0`), not JSON, for writes.
 
 ---
 

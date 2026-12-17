@@ -1,0 +1,135 @@
+{
+  "title": "GameTime moonshot demo",
+  "voice": "Samantha",
+  "rate": 182,
+  "padSeconds": 0.9,
+  "leadSeconds": 0.35,
+  "scenes": [
+    {
+      "id": "intro",
+      "layout": "slide",
+      "kicker": "Moonshot demo",
+      "title": "GameTime",
+      "subtitle": "Live gaming streams you swipe through",
+      "bullets": [
+        "iOS, Android and the web from one Expo codebase",
+        "Two original games made for streaming",
+        "Reece: the app · Sudip: the games and streaming backend"
+      ],
+      "narration": "This is GameTime, our moonshot: live gaming streams you swipe through like short videos, except everything is happening right now."
+    },
+    {
+      "id": "onboarding",
+      "layout": "portrait",
+      "media": { "type": "capture", "take": "viewer", "mark": "onboarding" },
+      "kicker": "1 · Pick your games",
+      "title": "What do you play?",
+      "bullets": [
+        "Pick three or more games",
+        "No account needed to watch",
+        "Ringward and The Biosphere Realm are made for GameTime"
+      ],
+      "narration": "New viewers pick three or more games they play, with no account needed. Ringward and The Biosphere Realm are the two games we made."
+    },
+    {
+      "id": "feed",
+      "layout": "portrait",
+      "media": { "type": "capture", "take": "viewer", "mark": "feed" },
+      "kicker": "2 · The feed",
+      "title": "Straight into a live stream",
+      "bullets": [
+        "HLS video: expo-video on phones, hls.js on the web",
+        "Starts muted; tap for sound",
+        "Streams in this demo are recorded replays played from a Mac, standing in for the video provider"
+      ],
+      "narration": "The feed opens straight into a live stream. Video starts muted, and the card shows the streamer, the game, the title and the viewer count."
+    },
+    {
+      "id": "swipe",
+      "layout": "portrait",
+      "media": { "type": "capture", "take": "viewer", "mark": "swipe" },
+      "kicker": "3 · Swipe",
+      "title": "Swipe up for the next one",
+      "bullets": [
+        "Full-screen cards snap into place",
+        "Games you picked rank first",
+        "Only the card on screen plays; its neighbors load paused"
+      ],
+      "narration": "Swipe up and the next live stream snaps into place: The Biosphere Realm, where AI rulers fight over the map."
+    },
+    {
+      "id": "golive",
+      "layout": "portrait",
+      "media": { "type": "capture", "take": "streamer", "mark": "golive" },
+      "kicker": "4 · Go live",
+      "title": "Set up a stream",
+      "bullets": [
+        "Title, game, and portrait or landscape",
+        "Next, OBS gets a server and a private stream key",
+        "Streaming is 16+"
+      ],
+      "narration": "To go live, a streamer sets a title, a game and an orientation. Next, the app gives OBS a server and a private stream key."
+    },
+    {
+      "id": "ringward",
+      "layout": "portrait",
+      "media": { "type": "clip", "file": "ringward.mp4", "start": 38 },
+      "kicker": "5 · Original game",
+      "title": "Ringward",
+      "bullets": [
+        "Bat away cannonballs for two minutes",
+        "Canvas and TypeScript; every sound made in code",
+        "Shown on autopilot, with simulated viewers firing"
+      ],
+      "narration": "Ringward is our first game: a goldfish in a barrel bats away cannonballs for two minutes. Here, simulated viewers do the firing."
+    },
+    {
+      "id": "biosphere",
+      "layout": "wide",
+      "media": { "type": "clip", "file": "biosphere.mp4", "start": 30, "crop": "884:720:196:0" },
+      "kicker": "6 · Original game",
+      "title": "The Biosphere Realm",
+      "narration": "The Biosphere Realm is Sudip's god simulation, reworked for streaming. Kingdoms rise and fall, and viewers will send omens."
+    },
+    {
+      "id": "how",
+      "layout": "slide",
+      "kicker": "How it works",
+      "title": "From OBS to your phone",
+      "diagram": [
+        ["OBS", "on the streamer's computer"],
+        ["Amazon IVS", "ingest, out as HLS video"],
+        ["Video webhook", "marks the stream live"],
+        ["Supabase", "Postgres, row-level security, Realtime"],
+        ["Expo app", "iOS, Android and web"]
+      ],
+      "footnote": "IVS is waiting on AWS account verification, so this demo plays recorded replays from a local stand-in (decision 033).",
+      "narration": "Under the hood, OBS sends video to Amazon IVS, a webhook marks the stream live in Supabase, and the Expo app plays it everywhere."
+    },
+    {
+      "id": "quality",
+      "layout": "slide",
+      "kicker": "How we build it",
+      "title": "Built like a product",
+      "bullets": [
+        "Every pull request: lint, type check, Jest, web export, migrations and row-level security tests",
+        "A protected main branch, with every pull request approved by the other teammate",
+        "30+ decision records explain each product choice"
+      ],
+      "narration": "Every pull request runs lint, type checks, tests, migrations and security tests, and every product decision is written down."
+    },
+    {
+      "id": "outro",
+      "layout": "slide",
+      "kicker": "What's next",
+      "title": "Try GameTime",
+      "bullets": [
+        "Next: real broadcasts, live chat and viewers playing along",
+        "Web: gametime-gold.vercel.app",
+        "Code: github.com/rresnik2/gametime"
+      ],
+      "narration": "Next up: real broadcasts, live chat, and viewers playing along. Try GameTime on the web at gametime gold dot vercel dot app.",
+      "caption": "Next up: real broadcasts, live chat, and viewers playing along. Try GameTime on the web at gametime-gold.vercel.app."
+    }
+  ]
+}
