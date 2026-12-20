@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `e5d3c9c History: mask an AWS role id (2026-12-14)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `f954767 HISTORY.md: Dec 19 session (Reece's PRs, D1 check) (2026-12-19)`
 - **Last updated:** 2026-12-19, 14 Claude Code session(s) in this file
 - **Most recently active session:** "Check Reece's merges, merge his PRs, D1 status" (last active 2026-12-20)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Docker blocked on Windows' Virtual Machine Platform feature (needs `wsl --install --no-distribution` as admin and a restart), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -37,7 +37,7 @@ The full step-by-step record follows, oldest session first.
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
-| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-20 | 1 |
+| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-20 | 3 |
 
 ## Where each session ended
 
@@ -289,7 +289,19 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> D1 is still blocked. Now recording this in the Artifact 5 log, memory and HISTORY.md.
+> Yes. Your own open issues are all waiting on IVS, Reece's admin steps or a playtest, but this work isn't blocked by any of those:
+> 
+> **Your own blocker (I'd do this first)**
+> - **Get Docker working on your PC.** #143 and #181 are already approved, and #143 → #145 is stuck behind the same check. All three wait only on an end-to-end run against a local Supabase, which needs Docker. Docker Desktop never finished installing on Dec 14 because WSL had no Linux distro set up. Fixing that also lets you run database tests locally instead of waiting on CI.
+> 
+> **Reece's issues that are open and have no PR**
+> - **#45 Follow and unfollow.** It's small, and it unblocks #52 (signed-out prompts). Reactions (#44) and parts of Discover need it too.
+> - **#55 Discover RPCs** (the backend queries for Discover). These come before the Discover tab (#46), the game page (#47) and search results (#48).
+> - **#20 Avatars storage bucket** and **#15 Edit profile**, a matched pair.
+> - **#185 Contact the GameTime team**, a small safety item.
+> - **#17 Web and tablet feed layout.** This is close to what your Dec 14 phone screenshots showed: the sidebar crops the video sideways. #93 (landscape full screen) already has PR #95, so I left it out.
+> 
+> **One caution:** you already have 17 PRs waiting on Reece. More PRs won't merge any faster, so Docker gets the most out of work that's already done. If you pick one of Reece's issues, I'll assign you to it before starting, as you decided on Dec 14.
 
 ---
 
@@ -80485,7 +80497,7 @@ cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/his
 ## Session: Check Reece's merges, merge his PRs, D1 status
 
 - Transcript id: `30307383-6e39-442d-9baf-5e661cf0cd71`
-- Dates (UTC): 2026-12-20 04:59 → 2026-12-20 05:03
+- Dates (UTC): 2026-12-20 04:59 → 2026-12-20 05:08
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-20 04:59)
@@ -81196,5 +81208,399 @@ Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -5; cd /c/Users/sncha/gametime-wt-history && git diff --stat && grep -n -i -E 'gmail|@uw\.edu|[0-9]{12}|ghp_|AKIA|sk-' HISTORY.md | tail -5; grep -n '^- \*\*Note:\*\*' HISTORY.md | head
 ```
 - **description**: `Add this session to GameTime HISTORY.md and scan for secrets`
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 14 session(s), 3.59 MB; updated 'Check Reece's merges, merge his PRs, D1 status' from 30307383-6e39-442d-9baf-5e661cf0cd71.jsonl
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+ HISTORY.md | 734 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 731 insertions(+), 3 deletions(-)
+80905:cd /c/Users/sncha/gametime && git fetch -q origin main docs/demo-video && D=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/wt209 && git worktree add -q "$D" origin/docs/demo-video --detach && cd "$D" && git merge --no-commit --no-ff origin/main; git diff --name-only --diff-filter=U; git diff | head -80
+80923:cd /c/Users/sncha/gametime && git fetch -q origin main "+refs/heads/docs/demo-video:refs/remotes/origin/docs/demo-video" && D=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/wt209 && git worktree add -q "$D" origin/docs/demo-video --detach && cd "$D" && git merge --no-commit --no-ff origin/main; git diff --name-only --diff-filter=U; git diff | head -80
+80966:cd C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/wt209 && python -I - README.md <<'EOF'
+80996:cd /c/Users/sncha/gametime && git worktree remove --force C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/wt209 && git update-ref -d refs/remotes/origin/docs/demo-video; AWS="/c/Program Files/Amazon/AWSCLIV2/aws.exe"; "$AWS" sts get-caller-identity --profile gametime --query Arn --output text 2>&1 | sed 's/[0-9]\{12\}/<acct>/g'; "$AWS" ivs list-channels --profile gametime --region us-west-2 --output json 2>&1 | head -20
+81196:python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -5; cd /c/Users/sncha/gametime-wt-history && git diff --stat && grep -n -i -E 'gmail|@uw\.edu|[0-9]{12}|ghp_|AKIA|sk-' HISTORY.md | tail -5; grep -n '^- \*\*Note:\*\*' HISTORY.md | head
+14:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in
+… [1,902 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-history && grep -n -i -E 'gmail|@uw\.edu|sudipc|AKIA|ghp_' HISTORY.md | cut -c1-160`
+- **description**: `Look for emails or keys in HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+50373:cd /c/Users/sncha/gametime-wt-history && grep -n -- "- \*\*Note:\*\*" HISTORY.md | head; git diff --stat; git diff | grep -E "^\+" | grep -n -i -E "[A-Za-
+51114:  for pat in '[redacted]' '[redacted]' '@gmail\.com' 'sncha' '[account redacted]|[account redacted]|[org redacted]|[policy redacted]' '[project-ref]'; do
+51135:  [@gmail\.com] 3 hits: index.html resume.html 
+51146:  [@gmail\.com] 2 hits: CLAUDE.md 
+51238:C:/Users/sncha/.claude/tools/history/tohistory.py:14:    (re.compile(r"[A-Za-z0-9._%+-]+@(?:uw\.edu|gmail\.com|outlook\.com|hotmail\.com|yahoo\.com)"), "[
+51242:C:/Users/sncha/.claude/tools/history/tohistory.py:18:    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[key redacted]"),
+51351:  "question": "Your old Gmail address is still in a few places in your public repos. Which of these should I clean up? (Past commits by you on Reece's Gam
+51357:    "description": "It tells agents to commit as your Gmail. Switch it to the noreply address with a normal new commit, via a PR."
+51365:    "description": "Remove the Gmail mailto links from index.html and resume.html. Only pick this if you don't want it as public contact info."
+51379:Your questions have been answered: "Your old Gmail address is still in a few places in your public repos. Which of these should I clean up? (Past commits 
+51424:cd /c/Users/sncha/Genome-Phase-Transition && sed -i 's/[redacted]@gmail\.com/73497429+SudipKing@users.noreply.github.com/g' CLAUDE.md && grep -c [redacted
+51453:grep -rn "[redacted]\|gmail" /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/ /c/Users/sncha/.claude/CLAUDE.md | head; for f in logs
+51517:I asked for my git email to be GitHub's noreply address, because this repo is public and should only be about the project. Claude set it globally and chec
+51529:- **Analysis:** what's left is my Gmail as the author on past commits in every repo, the `C:\\Users\\sncha` paths in the `HISTORY.md` files, and the mailt
+51564:**How to apply:** Check `git config user.email` before committing. Scan HISTORY.md and other generated files for emails, AWS or org IDs before pushing. Th
+51607:7254:  for pat in '[redacted]' '[redacted]' '@gmail\.com' 'sncha' '[acco
+51716:Your git email is now GitHub's noreply address, `73497429+SudipKing@users.noreply.github.com`. It's set globally and also in the Genome-git folder, which 
+51719:- **Genome's `CLAUDE.md`** told agents to commit as your Gmail. It now uses the noreply address, in [PR #19](https://github.com/SudipKing/Genom
+… [1,609 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-20 05:03)
+
+Saving this session to GameTime's HISTORY.md (the script already redacted the email); refreshing its note and committing.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && python -I - HISTORY.md <<'EOF'
+import sys
+p=sys.argv[1]; L=open(p,encoding='utf-8').read().split('\n')
+i=13; assert L[i].startswith('- **Note:**')
+L[i]=L[i].replace(', plus `gametime-wt-*` worktrees). This file',', Dec 19: Reece\'s #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, plus `gametime-wt-*` worktrees). This file',1)
+open(p,'w',encoding='utf-8',newline='\n').write('\n'.join(L))
+EOF
+grep -c 'Dec 19: Reece' HISTORY.md; git add HISTORY.md && git commit -q -m "HISTORY.md: Dec 19 session (Reece's PRs, D1 check)" && git log -1 --format='%h %an'
+```
+- **description**: `Refresh HISTORY.md note and commit on sudip/history`
+
+<details><summary>Result</summary>
+
+```
+1
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+f954767 sudip
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Reece hasn't merged any of your 17 open PRs since Dec 13. I approved and merged his #200. His #209 is safe but now has a README conflict with #200, and he has to fix it. D1 is still blocked: AWS returns PendingVerification. Log and HISTORY.md are committed locally but not pushed.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-20 05:03)
+
+I finished all three checks. One of Reece's two PRs is merged, and D1 is still not ready.
+
+**1. Has Reece merged your PRs?** No. The last PRs he merged were his own #194 and #195 on Dec 13, so all 17 of yours are still open (#143, #177, #180, #181, #193, #196–#199, #201–#208, and #146, which is a draft). Two things on them need Reece:
+- #177, #180 and #193 still show his Dec 12 "changes requested" reviews. You made those changes on Dec 14, but GitHub won't clear the reviews until he looks at them again.
+- #145 was approved, but it has merge conflicts again.
+
+**2. Reece's PRs waiting on you.** He had two, and both looked safe. Both change only scripts and docs, with no app code and no database changes, and all their checks pass.
+- **#200 (demo streams on Windows, plus a lower-delay video setting):** your earlier approval was cancelled when he added a commit, so I approved it again and squash-merged it (`9abb528`).
+- **#209 (the 86-second class demo video):** I didn't merge it. Merging #200 gave it a one-line conflict in the README. I resolved it, but I wasn't allowed to push the fix to Reece's branch. Once he updates his branch, it can be approved and merged.
+
+**3. Is D1 ready?** No. Your AWS sign-in still works and no streaming channels exist yet. I tried again to create the test channel you approved, and AWS still says the account is "pending verification". That's 17 days since the first try. Nothing was created, so D1 is still waiting on Reece's case with AWS Support.
+
+I added this session to the GameTime log (`8b32b79`) and to `HISTORY.md` on `sudip/history` (`f954767`). Both are committed but not pushed.
+
+### 🧑 Me (2026-12-20 05:06)
+
+is there anything we can work on then?
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll look through GameTime's open issues for work that isn't blocked.`
+- **items**:
+
+```
+[
+ {
+  "content": "List open issues and what blocks each",
+  "status": "in_progress"
+ },
+ {
+  "content": "Pick unblocked candidates",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (2 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `gh issue list -R rresnik2/gametime --state open --limit 100 --json number,title,assignees,labels --jq '.[] | "\(.number)\t\([.assignees[].login]|join(","))\t\([.labels[].name]|join(","))\t\(.title)"'`
+- **description**: `List open GameTime issues`
+
+<details><summary>Result</summary>
+
+```
+186	rresnik2	safety,size:S,ws:devops-qa	[P3-OPS-05] Custom SMTP for auth email
+185	rresnik2	ws:app,safety,size:S	[P3-APP-17] Contact the GameTime team
+132	SudipKing	size:M,ws:game	[P3-GAME-08] The Biosphere Realm: host sign-in and viewer omens
+131	SudipKing	size:S,ws:game	[P3-GAME-07] The Biosphere Realm: stream readability through OBS
+130	SudipKing	size:S,ws:game	[P3-GAME-06] The Biosphere Realm: public build and deploy
+127	rresnik2	ws:app,size:M	[P3-APP-16] Omen button and sheet (The Biosphere Realm)
+106	rresnik2	ws:app,size:M	[P3-APP-15] Raid button and sheet
+105	SudipKing	size:L,ws:game	[P2-GAME-08] Online duo partner
+104	SudipKing	size:M,ws:game	[P2-GAME-07] Viewer raids on the host
+103	SudipKing	size:M,ws:game	[P2-GAME-06] Host sign-in and stream channel
+93	rresnik2	ws:app,size:L	[P2-APP-10] Join a landscape stream in landscape full screen
+90	rresnik2	size:S,ws:devops-qa	[P4-OPS-06] Final handover notes
+89	rresnik2	size:M,ws:devops-qa,demo	[P4-OPS-05] Demo-day setup and dry runs
+88	SudipKing	size:S,ws:devops-qa	[P4-OPS-04] Cost and usage check
+87	rresnik2	size:M,ws:devops-qa	[P4-OPS-03] Production release
+86	rresnik2	size:S,ws:devops-qa	[P4-OPS-02] Bug bash
+85	rresnik2	size:M,ws:devops-qa	[P4-OPS-01] Test plan and regression pass
+84	rresnik2	size:S,ws:design,demo	[P4-DES-03] Store-style screenshots and demo assets
+83	rresnik2	size:M,ws:design,demo	[P4-DES-02] Demo script and slides
+82	rresnik2	size:S,cold-start,ws:design	[P4-DES-01] Team streaming schedule
+81	SudipKing	size:S,cold-start,ws:game,demo	[P4-GAME-02] Record gameplay for the fallback loop and demo
+80	SudipKing	size:M,ws:game	[P4-GAME-01] Game bug fixing and freeze
+79	SudipKing	size:M,cold-start,ws:video,demo	[P4-VID-01] Fallback looping stream for gaps
+78	rresnik2	safety,size:S,ws:backend	[P4-DATA-02] Safety verification
+77	rresnik2	size:S,cold-start,ws:backend	[P4-DATA-01] Production streamers and schedule
+76	rresnik2	ws:app,size:M	[P4-APP-03] Performance pass
+75	rresnik2	ws:app,size:M	[P4-APP-02] Polish pass
+74	rresnik2	accessibility,ws:app,size:M	[P4-APP-01] Accessibility audit and fixes
+73	rresnik2	size:S,ws:devops-qa	[P3-OPS-04] Mid-quarter preview builds
+72	rresnik2	size:M,ws:devops-qa	[P3-OPS-03] Web end-to-end smoke test
+71	SudipKing	size:S,ws:devops-qa	[P3-OPS-02] Provider secrets and webhook URL
+69	rresnik2	size:S,ws:design	[P3-DES-02] Usability test of the full loop
+68	SudipKing	size:S,ws:design	[P3-DES-01] In-app OBS guide content
+67	SudipKing	size:S,ws:game	[P3-GAME-05] Playte
+… [2,000 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 93 45 44 55 20 15 17 185 74; do c=$(gh pr list -R rresnik2/gametime --state all --search "$n in:body" --json number,title --jq "[.[]|select(.title|test(\"#$n\\\\b\"))|.number]|join(\",\")"); echo "#$n PRs:[$c]"; done; gh issue view 93 -R rresnik2/gametime --json body --jq .body | head -30
+```
+- **description**: `Check candidate issues for existing PRs; read #93`
+
+<details><summary>Result</summary>
+
+```
+#93 PRs:[95]
+#45 PRs:[]
+#44 PRs:[]
+#55 PRs:[]
+#20 PRs:[]
+#15 PRs:[]
+#17 PRs:[]
+#185 PRs:[]
+#74 PRs:[]
+- **Size:** L · **Owner:** Reece · **Depends on:** P2-APP-04, P2-VID-01, P2-DATA-07 · **Blocked on:** —
+
+[Decision 011](decisions/011-stream-orientation.md): the feed is always vertical; joining a
+landscape stream rotates the screen to landscape full screen, and leaving returns to the vertical
+feed. Phones and tablets both rotate.
+
+- [ ] `app.json` orientation unlocked and `expo-screen-orientation` added (`npx expo install`); needs a new development build, so ask before running EAS
+- [ ] The app stays portrait in the feed; swiping never changes orientation. A card is landscape by `streams.orientation`, corrected by the player's real aspect ratio once video plays
+- [ ] Tapping "Full screen" on a landscape card, or turning the device sideways on one, switches to landscape; the same player keeps playing without reloading
+- [ ] Joined view: action rail on the right edge, chat lower-left, top bar reduced to the LIVE pill, viewer count and a close button
+- [ ] Closing (button, system back, or turning the device upright) returns to portrait on the same feed card
+- [ ] Setting "Rotate landscape streams when I join" (on by default); when off, the joined stream stays portrait with the video as large as fits and chat below
+- [ ] No orientation animation when reduce motion is on; the screen reader announces the stream, not the rotation
+- [ ] Leaving the Live tab returns the app to portrait
+
+---
+Ticket `P2-APP-10` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**: `Plenty of GameTime work isn't blocked by IVS or by Reece's merges: getting Docker running for local database tests, and several of Reece's unassigned app and backend issues. Nothing has started yet.`
+- **ask**: `Which should I start on?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Set up Docker first"
+ },
+ {
+  "label": "Follow and unfollow"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-20 05:06)
+
+Yes. Your own open issues are all waiting on IVS, Reece's admin steps or a playtest, but this work isn't blocked by any of those:
+
+**Your own blocker (I'd do this first)**
+- **Get Docker working on your PC.** #143 and #181 are already approved, and #143 → #145 is stuck behind the same check. All three wait only on an end-to-end run against a local Supabase, which needs Docker. Docker Desktop never finished installing on Dec 14 because WSL had no Linux distro set up. Fixing that also lets you run database tests locally instead of waiting on CI.
+
+**Reece's issues that are open and have no PR**
+- **#45 Follow and unfollow.** It's small, and it unblocks #52 (signed-out prompts). Reactions (#44) and parts of Discover need it too.
+- **#55 Discover RPCs** (the backend queries for Discover). These come before the Discover tab (#46), the game page (#47) and search results (#48).
+- **#20 Avatars storage bucket** and **#15 Edit profile**, a matched pair.
+- **#185 Contact the GameTime team**, a small safety item.
+- **#17 Web and tablet feed layout.** This is close to what your Dec 14 phone screenshots showed: the sidebar crops the video sideways. #93 (landscape full screen) already has PR #95, so I left it out.
+
+**One caution:** you already have 17 PRs waiting on Reece. More PRs won't merge any faster, so Docker gets the most out of work that's already done. If you pick one of Reece's issues, I'll assign you to it before starting, as you decided on Dec 14.
+
+### 🧑 Me (2026-12-20 05:07)
+
+Set up Docker first
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll check where Docker and WSL stand on your PC, then finish the setup.`
+- **items**:
+
+```
+[
+ {
+  "content": "Check WSL and Docker Desktop state",
+  "status": "in_progress"
+ },
+ {
+  "content": "Install a WSL distro if missing",
+  "status": "pending"
+ },
+ {
+  "content": "Get Docker Desktop running",
+  "status": "pending"
+ },
+ {
+  "content": "Start local Supabase and run DB tests",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+wsl --status; "---list"; wsl -l -v; "---docker"; Get-Command docker -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; Test-Path "C:\Program Files\Docker\Docker\Docker Desktop.exe"; Get-Process "Docker Desktop","com.docker.backend" -ErrorAction SilentlyContinue | Select-Object Name,Id; "---features"; (Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled; systeminfo | Select-String "Hyper-V|Virtualization"
+```
+- **description**: `Check WSL, Docker and virtualization status`
+
+<details><summary>Result</summary>
+
+```
+Default Version: 2
+WSL1 is not supported with your current machine configuration.
+Please enable the "Windows Subsystem for Linux" optional component to use WSL1.
+WSL2 is unable to start since virtualization is not enabled on this machine.
+Please ensure the "Virtual Machine Platform" optional component is enabled and virtualization is turned on in your computer's firmware settings.
+
+Enable "Virtual Machine Platform" by running: wsl.exe --install --no-distribution
+
+For information please visit https://aka.ms/enablevirtualization
+---list
+Windows Subsystem for Linux has no installed distributions.
+You can resolve this by installing a distribution with the instructions below:
+
+Use 'wsl.exe --list --online' to list available distributions
+and 'wsl.exe --install <Distro>' to install.
+---docker
+C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe
+False
+---features
+True
+
+Virtualization-based security: Status: Not enabled
+Hyper-V Requirements:          VM Monitor Mode Extensions: Yes
+                               Virtualization Enabled In Firmware: Yes
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - logs/artifact-5-gametime.md <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+anchor="Nothing was created. D1 stays blocked on Reece's AWS Support case.\n"
+add=anchor+"""- *"is there anything we can work on then?"* **Analysis:** my own issues are all waiting on IVS, Reece's admin steps or playtests. Unblocked: getting Docker working (the end-to-end runs that #143 → #145 and #181 wait on), and Reece's unassigned issues without PRs: #45 follow and unfollow (unblocks #52 and reactions), #55 Discover RPCs (before #46–#48), #20 and #15 avatars and edit profile, #185 contact the team, #17 web and tablet layout. I picked Docker first.
+- **Analysis (Docker):** virtualization is enabled in my PC's firmware, but Windows' Virtual Machine Platform feature is off, so WSL 2 can't start and Docker Desktop (installed per-user) can't run. That's why it never finished on Dec 14. The fix is `wsl --install --no-distribution` in an admin PowerShell and a restart; I have to run that myself.
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+s=s.replace("D1 still PendingVerification |\n","D1 still PendingVerification; unblocked-work list; Docker blocked on Virtual Machine Platform |\n",1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git commit -qam "Artifact 5 log: unblocked work and why Docker can't start" && git log -1 --format='%h %an'
+```
+- **description**: `Log the Docker finding in the Artifact 5 log`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+d97c247 sudip
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i '14s/IVS still pending verification, plus `gametime-wt-\*` worktrees)/IVS still pending verification, Docker blocked on Windows'"'"' Virtual Machine Platform feature (needs `wsl --install --no-distribution` as admin and a restart), plus `gametime-wt-*` worktrees)/' HISTORY.md && grep -c 'Virtual Machine Platform feature' HISTORY.md && git commit -qam "HISTORY.md: Dec 19 session, Docker finding" && git log -1 --format='%h %an'
+```
+- **description**: `Refresh this session in HISTORY.md and commit`
 
 ---
