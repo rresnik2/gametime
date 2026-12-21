@@ -68,6 +68,16 @@ the notes: open a small `docs/…` PR for them.
 - **Before opening a PR:** `npm run lint`, `npm run typecheck`, `npm test`. If you touched
   `supabase/`, also `npm run db:reset`, `npm run db:test` and `npm run db:types` (CI fails if
   `src/lib/database.types.ts` is stale).
+- **Open PRs get an automated check every day** (since Dec 21, 2026): a local scheduled task,
+  `gametime-daily-pr-check`, runs in the Claude desktop app on Reece's Mac at about 3:13 AM (at the
+  next launch if the app was closed) under Reece's GitHub login. It posts one comment-only review per
+  new commit on non-draft PRs, labeled as automated; merges `main` into Reece's and Sudip's PR
+  branches to fix clear conflicts, so pull before you push; and squash-merges their PRs only with the
+  other person's approval on the latest commit, all checks green, no serious findings and no change
+  requests or open threads. To keep a PR from merging, make it a draft or leave a thread unresolved.
+  It never approves, and its review doesn't count as the other person's. Its instructions are in
+  `~/.claude/scheduled-tasks/gametime-daily-pr-check/SKILL.md` on that Mac, not in the repo; Reece
+  can pause or edit it under Scheduled in the app.
 - **Scope is frozen at the MVP column** of the product plan, plus decision 010 (viewer raids
   and a duo mode in Ringward) and decision 017 (The Biosphere Realm ships too). v2 work (Play
   with me, clips, squads, push, mobile capture, a third game) goes in the "Stretch (v2)" list in `docs/backlog.md`, not in a PR.
