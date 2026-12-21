@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `9bcfa06 HISTORY.md: Dec 20, end-to-end runs of #143 and #181 (2026-12-20)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `b438cbb HISTORY.md: Dec 20, pushes and merge check (2026-12-20)`
 - **Last updated:** 2026-12-20, 14 Claude Code session(s) in this file
 - **Most recently active session:** "Check Reece's merges, merge his PRs, D1 status" (last active 2026-12-21)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -37,7 +37,7 @@ The full step-by-step record follows, oldest session first.
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
-| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 13 |
+| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 17 |
 
 ## Where each session ended
 
@@ -289,7 +289,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The "unpushed" counts aren't reliable: this checkout only tracks a few remote branches. Comparing each open PR's GitHub head with the local branch instead.
+> #210 is green; #211's CI has just started. Updating the log and HISTORY.md.
 
 ---
 
@@ -80485,7 +80485,7 @@ cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/his
 ## Session: Check Reece's merges, merge his PRs, D1 status
 
 - Transcript id: `30307383-6e39-442d-9baf-5e661cf0cd71`
-- Dates (UTC): 2026-12-20 04:59 → 2026-12-21 04:48
+- Dates (UTC): 2026-12-20 04:59 → 2026-12-21 05:23
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-20 04:59)
@@ -85544,5 +85544,2746 @@ warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replac
 ```
 
 </details>
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 14 session(s), 3.74 MB; updated 'Check Reece's merges, merge his PRs, D1 status' from 30307383-6e39-442d-9baf-5e661cf0cd71.jsonl
+2
+0
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+b438cbb
+e5d3c9c
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-history && git push origin sudip/history 2>&1 | tail -3; git ls-remote origin refs/heads/sudip/history | cut -c1-7; git log --oneline -3 | cat`
+- **description**: `Confirm sudip/history push`
+
+<details><summary>Result</summary>
+
+```
+Everything up-to-date
+b438cbb
+b438cbb HISTORY.md: Dec 20, pushes and merge check
+9bcfa06 HISTORY.md: Dec 20, end-to-end runs of #143 and #181
+b5693b5 HISTORY.md: Dec 20, local Docker and Supabase
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+None of the GameTime PRs could be merged: every PR into main needs an approval, and none of yours has one. Every branch already has a PR, so none were opened. #143 and #181 are pushed with green CI and results comments; the log and HISTORY.md are pushed too.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:49)
+
+I couldn't merge any PRs, because none of them can be merged yet. `main` needs an approval before anything goes in, and GitHub doesn't let you approve your own PRs.
+
+**Why nothing could merge:**
+- **Your 18 PRs into `main`:** none has an approval. #143 and #181 lost theirs when I pushed today's commits, so Reece has to approve them again. #177, #180 and #193 still show his Dec 12 "changes requested" until he reviews them again.
+- **#202 and #203:** GitHub marks them ready, but only because they target other feature branches, not `main`. #202 goes into #198's branch and #203 into #202's. Merging them now would just fold them into #198, which is still waiting on Reece.
+- **#145:** approved, but it targets #143's branch and has conflicts with it. It can't move until #143 merges.
+- **Reece's #209:** still has the README conflict from merging #200, and I'm not allowed to push the fix to his branch.
+
+**PRs to open:** none needed. Every local branch already has a PR, and all of them match GitHub.
+
+**What I pushed:**
+- #143 and #181, with your OK. The checks that must pass are green on both, and each has its end-to-end results comment.
+- `HISTORY.md` on `sudip/history` (#196).
+- The GameTime log on `artifact-logs`.
+
+So everything now waits on Reece approving your PRs and fixing #209's conflict.
+
+### 🧑 Me (2026-12-21 04:51)
+
+start on follow and unfollow and next issues
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll take #45 (follow and unfollow) first: assign it to you, build it on a fresh branch, test it locally and open a PR. Then I'll move to the next issue.`
+- **items**:
+
+```
+[
+ {
+  "content": "Read #45 and the follow schema and app code",
+  "status": "in_progress"
+ },
+ {
+  "content": "Assign #45 and branch from main",
+  "status": "pending"
+ },
+ {
+  "content": "Build follow and unfollow with tests",
+  "status": "pending"
+ },
+ {
+  "content": "Run checks locally and open the PR",
+  "status": "pending"
+ },
+ {
+  "content": "Pick and start the next issue",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh issue view 45 -R rresnik2/gametime --json title,body,assignees,comments --jq '"\(.title)\nassignees: \([.assignees[].login]|join(","))\n\(.body)\n--- comments\n\([.comments[]|"\(.author.login): \(.body[0:500])"]|join("\n"))"'
+```
+- **description**: `Read issue 45`
+
+<details><summary>Result</summary>
+
+```
+[P3-APP-07] Follow and unfollow
+assignees: rresnik2
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-APP-06 · **Blocked on:** —
+
+- [ ] Follow button on the action rail, the mini-profile and the profile; optimistic update; haptic on native
+- [ ] Follower counts update; the Following feed reflects it on the next refresh
+- [ ] Signed-out users get the sign-in prompt
+
+---
+Ticket `P3-APP-07` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+--- comments
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin main && git worktree add -q -b feat/follow-unfollow ../gametime-wt-45 origin/main && cd ../gametime-wt-45 && git log -1 --format='%h %s' && grep -rn -i "follow" supabase/migrations/*.sql | grep -i -E 'create (table|policy|function|or replace function)|alter table' | head -20; echo ---; grep -rln -i "follow" src app 2>/dev/null | head -40
+```
+- **description**: `Create a worktree for 45 and find follow code`
+
+<details><summary>Result</summary>
+
+```
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+supabase/migrations/20261115000000_initial_schema.sql:167:create table public.follows (
+supabase/migrations/20261115000000_initial_schema.sql:243:alter table public.follows enable row level security;
+supabase/migrations/20261115000000_initial_schema.sql:299:create policy "Follows are public" on public.follows
+supabase/migrations/20261115000000_initial_schema.sql:301:create policy "Users follow as themselves" on public.follows
+supabase/migrations/20261115000000_initial_schema.sql:303:create policy "Users unfollow as themselves" on public.follows
+---
+src/app/(tabs)/profile.tsx
+src/features/feed/api.ts
+src/features/feed/cold-start.tsx
+src/features/feed/feed-list.ts
+src/features/feed/live-feed.tsx
+src/features/feed/stream-card.tsx
+src/features/feed/use-feed.ts
+src/features/feed/usually-live.ts
+src/features/feed/__tests__/feed-list.test.ts
+src/features/feed/__tests__/feed-states.test.tsx
+src/features/feed/__tests__/stream-card.test.tsx
+src/features/go-live/go-live-gate.tsx
+src/features/legal/documents.ts
+src/features/player/player-state.ts
+src/features/profile/api.ts
+src/features/profile/format.ts
+src/features/profile/full-profile.tsx
+src/features/profile/mini-profile-sheet.tsx
+src/features/profile/profile-parts.tsx
+src/features/profile/use-profile.ts
+src/features/profile/__tests__/format.test.ts
+src/features/profile/__tests__/profile-screens.test.tsx
+src/lib/database.types.ts
+src/test/fixtures.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && sed -n 160,180p supabase/migrations/20261115000000_initial_schema.sql; sed -n 296,306p supabase/migrations/20261115000000_initial_schema.sql; echo; grep -n -i "follow" src/features/profile/*.ts* src/features/feed/stream-card.tsx src/features/feed/live-feed.tsx src/features/feed/api.ts src/app/\(tabs\)/profile.tsx | head -60
+```
+- **description**: `Read follows schema and follow references in the app`
+
+<details><summary>Result</summary>
+
+```
+create index streams_by_game on public.streams (game_id) where status = 'live';
+create index streams_by_user on public.streams (user_id, created_at desc);
+
+-- ---------------------------------------------------------------------------
+-- Social
+-- ---------------------------------------------------------------------------
+
+create table public.follows (
+  follower_id uuid not null references public.profiles (id) on delete cascade,
+  followee_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (follower_id, followee_id),
+  check (follower_id <> followee_id)
+);
+
+create index follows_by_followee on public.follows (followee_id);
+
+create table public.chat_messages (
+  id bigint generated always as identity primary key,
+  stream_id uuid not null references public.streams (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+grant update (title, game_id) on public.streams to authenticated;
+
+-- follows: public read (follower counts); users follow and unfollow as themselves.
+create policy "Follows are public" on public.follows
+  for select to anon, authenticated using (true);
+create policy "Users follow as themselves" on public.follows
+  for insert to authenticated with check ((select auth.uid()) = follower_id);
+create policy "Users unfollow as themselves" on public.follows
+  for delete to authenticated using ((select auth.uid()) = follower_id);
+
+-- chat_messages: public read; signed-in users post as themselves to live streams,
+
+src/features/profile/api.ts:22:  followerCount: number;
+src/features/profile/api.ts:23:  followingCount: number;
+src/features/profile/api.ts:31:  isFollowed: boolean;
+src/features/profile/api.ts:42: * Everything the profile screens show (P2-APP-06), in parallel reads. Profiles, follows, favorite
+src/features/profile/api.ts:62:  const [counts, streamCount, games, streams, followed, blockedByViewer, blockedViewer] = await Promise.all([
+src/features/profile/api.ts:78:      ? supabase.from('follows').select('followee_id', { count: 'exact', head: true }).eq('follower_id', other).eq('followee_id', id)
+src/features/profile/api.ts:85:  for (const r of [counts, streamCount, games, streams, followed, blockedByViewer, blockedViewer]) {
+src/features/profile/api.ts:103:    followerCount: counts.data?.[0]?.follower_count ?? 0,
+src/features/profile/api.ts:104:    followingCount: counts.data?.[0]?.following_count ?? 0,
+src/features/pro
+… [5,440 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:52)
+
+Much of #45 is already built: follow buttons on the feed card, the mini-profile and the profile, with optimistic updates. Checking what's actually missing against the three checklist items.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && grep -n -i -B2 -A25 "export async function setFollowing" src/features/feed/api.ts | head -40; echo ----; grep -n -i -E "follow|haptic|sign-up|signin|sign-in|prompt" src/features/feed/live-feed.tsx | head -40; echo ----; grep -rn -i "expo-haptics\|Haptics\." src --include=*.ts* | grep -v __tests__ | head
+```
+- **description**: `Read setFollowing and the feed's follow handling`
+
+<details><summary>Result</summary>
+
+```
+80-}
+81-
+82:export async function setFollowing(followerId: string, followeeId: string, follow: boolean): Promise<void> {
+83-  const follows = getSupabase().from('follows');
+84-  const { error } = follow
+85-    ? await follows.insert({ follower_id: followerId, followee_id: followeeId })
+86-    : await follows.delete().eq('follower_id', followerId).eq('followee_id', followeeId);
+87-  // 23505: already following (a double tap), which is the state we wanted.
+88-  if (error && error.code !== '23505') throw error;
+89-  for (const listener of followListeners) listener(followeeId, follow);
+90-}
+----
+2:import * as Haptics from 'expo-haptics';
+28:import { fetchFeedRow, setFollowing } from './api';
+64:  const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
+208:    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
+230:  const follow = useCallback(
+233:        router.push('/auth/sign-up');
+236:      const next = !item.is_followed;
+237:      setFollowed(item.streamer_id, next);
+238:      setFollowing(session.user.id, item.streamer_id, next).catch((error) => {
+239:        console.warn('Follow failed', error);
+240:        setFollowed(item.streamer_id, !next);
+243:    [session, setFollowed],
+246:  const followUsuallyLive = useCallback(
+249:        router.push('/auth/sign-up');
+252:      const next = !row.is_followed;
+253:      usuallyLive.setFollowed(row.streamer_id, next);
+254:      setFollowing(session.user.id, row.streamer_id, next).catch((error) => {
+255:        console.warn('Follow failed', error);
+256:        usuallyLive.setFollowed(row.streamer_id, !next);
+276:        <Message title="Follow streamers to see them here" body="Sign up or log in to see who you follow when they're live.">
+277:          <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+281:        mode === 'following' ? (
+282:          <Message title="Nobody you follow is live" body="We'll show them here when they go live.">
+289:            <NobodyLive rows={usuallyLive.rows} onFollow={followUsuallyLive} topInset={insets.top + minTouchTarget + spacing.lg} />
+308:              onFollow={follow}
+322:                onFollow={followUsuallyLive}
+363:          {(['following', 'for_you'] as const).map((m) => (
+375:                {m === 'following' ? 'Following' : 'For You'}
+390:      <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
+----
+src/features/feed/live-feed.tsx:2:import * as Haptics from 'expo-h
+… [178 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && gh issue view 52 -R rresnik2/gametime --json body --jq .body | head -14; echo ----; grep -rn "followListeners\|onFollowed\|subscribeFollow" src --include=*.ts* | head; echo ----; sed -n 200,262p src/features/feed/live-feed.tsx
+```
+- **description**: `Read issue 52 and the feed follow handlers`
+
+<details><summary>Result</summary>
+
+```
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-01, P2-APP-01 · **Blocked on:** —
+
+Flow 1: sign-up is optional until you chat or follow.
+
+- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+- [ ] After signing up, the user returns to the same stream and the action completes
+- [ ] Favorites picked during onboarding carry over (per D4)
+
+---
+Ticket `P3-APP-14` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+----
+src/features/feed/api.ts:69:const followListeners = new Set<FollowListener>();
+src/features/feed/api.ts:76:  followListeners.add(listener);
+src/features/feed/api.ts:78:    followListeners.delete(listener);
+src/features/feed/api.ts:89:  for (const listener of followListeners) listener(followeeId, follow);
+----
+    setOnEndCard(coldStart && raw >= items.length);
+    const index = Math.min(items.length - 1, raw);
+    const next = items[index];
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(() => settle(next?.stream_id), 300);
+    if (!next || next.stream_id === active?.stream_id) return;
+    setActiveId(next.stream_id);
+    if (hint) dismissHint();
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
+  }
+
+  /**
+   * Reloads the first page and starts again at its top. The card that was playing may not be in
+   * the new list, so the list goes back to card 0 rather than leaving the viewer on an index
+   * whose card can't play while card 0 plays out of sight.
+   */
+  const { refresh: refreshFeed } = feed;
+  const refresh = useCallback(async () => {
+    if (!(await refreshFeed())) return;
+    setActiveId(undefined);
+    setOnEndCard(false);
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [refreshFeed, setActiveId]);
+
+  const advance = useCallback(() => {
+    const next = items[activeIndex + 1];
+    if (next) listRef.current?.scrollToIndex({ index: activeIndex + 1, animated: !reducedMotion });
+    else refresh();
+  }, [items, activeIndex, reducedMotion, refresh]);
+
+  const follow = useCallback(
+    (item: FeedItem) => {
+      if (!session) {
+        router.push('/auth/sign-up');
+        return;
+      }
+      const next = !item.is_followed;
+      setFollowed(item.streamer_id, next);
+      setFollowing(session.user.id, item.streamer_id, next).catch((error) => {
+        console.warn('Follow failed'
+… [669 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && sed -n 60,80p src/features/feed/api.ts; grep -rn "onFollowChanged\|addFollowListener\|listenFollow" src --include=*.ts* | head; echo ----; sed -n 1,104p src/features/profile/use-profile.ts
+```
+- **description**: `Read the follow listener API and useProfile`
+
+<details><summary>Result</summary>
+
+```
+started_at: s.started_at ?? '',
+    orientation: s.orientation,
+    is_followed: isFollowed,
+    score: 0,
+    next_cursor: '',
+  };
+}
+
+type FollowListener = (followeeId: string, followed: boolean) => void;
+const followListeners = new Set<FollowListener>();
+
+/**
+ * Calls `listener` after any follow or unfollow is saved, wherever it was made (a feed card, the
+ * mini-profile, a profile page), so every list on screen shows the same state. Returns the unsubscribe.
+ */
+export function onFollowSaved(listener: FollowListener): () => void {
+  followListeners.add(listener);
+  return () => {
+    followListeners.delete(listener);
+  };
+}
+----
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { setFollowing } from '@/features/feed/api';
+
+import { fetchProfile, type Profile } from './api';
+
+type State =
+  | { status: 'loading' }
+  | { status: 'ready'; profile: Profile }
+  | { status: 'not-found' }
+  | { status: 'error' };
+
+/** A state and the profile key it belongs to. */
+type Keyed = State & { key: string | null };
+
+/**
+ * Loads a profile by username or id, and follows or unfollows it optimistically: the button and the
+ * follower count change at once and go back if the write fails (wireframe W4).
+ */
+export function useProfile(
+  who: { username: string } | { id: string } | null,
+  options: { onFollowChange?: (profileId: string, followed: boolean) => void } = {},
+) {
+  // Read in the follow handler, so the caller's callback never goes stale.
+  const onFollowChange = useRef(options.onFollowChange);
+  useEffect(() => {
+    onFollowChange.current = options.onFollowChange;
+  });
+  const { session, loading: authLoading } = useAuth();
+  const viewerId = session?.user.id;
+  const key = who ? ('id' in who ? `id:${who.id}` : `u:${who.username}`) : null;
+  const [keyed, setKeyed] = useState<Keyed>({ key, status: 'loading' });
+  // A state for another profile (the sheet reopened for someone else, another account signed in)
+  // reads as loading, so the previous person never shows for a frame under the new name.
+  const state = useMemo<State>(() => (keyed.key === key ? keyed : { status: 'loading' }), [keyed, key]);
+  const [following, setFollowingBusy] = useState(false);
+  // Only the latest request may set the state: on a slow network an older response (streamer A's,
+  // after the sheet moved on to B) can arrive last.
+  const latest = useRef(0);
+
+  /** Loads the profile. `quiet` keeps what's on
+… [2,391 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && grep -n -A12 "const setFollowed" src/features/feed/use-feed.ts; echo ----; grep -n -B3 -A12 "setFollowed" src/features/feed/usually-live.ts | head -40; echo ----; ls src/features/feed/__tests__ src/features/profile/__tests__; grep -n "expo-haptics" jest.config* package.json src/test/*.ts* 2>/dev/null | head
+```
+- **description**: `Read feed and usually-live follow state code and tests`
+
+<details><summary>Result</summary>
+
+```
+114:  const setFollowed = useCallback((streamerId: string, followed: boolean) => {
+115-    setItems((current) => current.map((i) => (i.streamer_id === streamerId ? { ...i, is_followed: followed } : i)));
+116-  }, []);
+117-
+118-  /** Puts a stream at the top of the list (or leaves it where it is): the profile's LIVE badge. */
+119-  const showStream = useCallback((row: FeedRow) => {
+120-    setItems((current) => (current.some((i) => i.stream_id === row.stream_id) ? current : [row, ...current]));
+121-  }, []);
+122-
+123-  // A follow saved anywhere else (a profile page) shows on this feed's cards too.
+124-  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+125-
+126-  /** The player reached the end of the stream (an HLS end tag) before Realtime reported it. */
+----
+32-    };
+33-  }, [enabled, signedIn]);
+34-
+35:  const setFollowed = useCallback((streamerId: string, followed: boolean) => {
+36-    setRows((r) => r.map((row) => (row.streamer_id === streamerId ? { ...row, is_followed: followed } : row)));
+37-  }, []);
+38-
+39:  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+40-
+41:  return { rows, setFollowed };
+42-}
+----
+src/features/feed/__tests__:
+feed-list.test.ts
+feed-states.test.tsx
+first-frame-timer.test.ts
+stream-card.test.tsx
+viewer-heartbeat.test.ts
+
+src/features/profile/__tests__:
+format.test.ts
+profile-screens.test.tsx
+package.json:16:    "expo-haptics": "~58.0.8",
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:52)
+
+Correction: the feed and "Usually live" do listen. Only the profile screens don't. Checking whether your own Profile tab reloads when you open it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && grep -n -i "focus\|refresh\|useProfile" "src/app/(tabs)/profile.tsx" src/features/profile/full-profile.tsx | head -20; grep -rn "jest.mock('expo-haptics'\|expo-haptics" src jest* 2>/dev/null | head -5; sed -n 1,60p src/features/profile/__tests__/profile-screens.test.tsx
+```
+- **description**: `Check profile refresh behaviour and test setup`
+
+<details><summary>Result</summary>
+
+```
+src/features/profile/full-profile.tsx:2:import { router, useIsFocused } from 'expo-router';
+src/features/profile/full-profile.tsx:13:import { useProfile } from './use-profile';
+src/features/profile/full-profile.tsx:30:  const { state, reload, refresh, toggleFollow, viewerId, isOwn } = useProfile(who);
+src/features/profile/full-profile.tsx:32:  // Coming back to the screen (another tab, or back from a stream) refreshes the counts and the
+src/features/profile/full-profile.tsx:34:  const focused = useIsFocused();
+src/features/profile/full-profile.tsx:35:  const wasFocused = useRef(focused);
+src/features/profile/full-profile.tsx:37:    if (focused && !wasFocused.current) refresh();
+src/features/profile/full-profile.tsx:38:    wasFocused.current = focused;
+src/features/profile/full-profile.tsx:39:  }, [focused, refresh]);
+src/features/feed/live-feed.tsx:2:import * as Haptics from 'expo-haptics';
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+
+import ProfileScreen from '@/app/(tabs)/profile';
+import { onFollowSaved } from '@/features/feed/api';
+import { FullProfile } from '@/features/profile/full-profile';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+const VIEWER = 'viewer-1';
+const ALICE = { id: 'alice-id', username: 'alice', avatar_url: null, bio: null };
+const BOB = { id: 'bob-id', username: 'bob', avatar_url: null, bio: null };
+const ME = { id: VIEWER, username: 'me_myself', avatar_url: null, bio: null };
+
+const filter = (q: TableQuery, column: string) => q.filters.find((f) => f.column === column)?.value;
+
+/**
+ * Answers every read `fetchProfile` makes. `profileRow` can hold the answer back (a slow network).
+ */
+function answerProfiles({
+  people = [ALICE, BOB, ME],
+  profileRow,
+  hasBlockedMe = false,
+}: {
+  people?: (typeof ALICE)[];
+  profileRow?: (row: (typeof ALICE) | null) => FakeResult | Promise<FakeResult>;
+  hasBlockedMe?: boolean;
+} = {}) {
+  fakeSupabase.onTable('profiles', (q) => {
+    const id = filter(q, 'id');
+    const username = filter(q, 'username');
+    const row = people.find((p) => p.id === id || p.username === username) ?? null;
+    return profileRow ? pro
+… [1,308 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && grep -n -i "follow" supabase/tests/feed.test.sql | head; grep -n -i "follow" src/features/feed/__tests__/feed-states.test.tsx | head -20`
+- **description**: `Check existing tests that cover follows`
+
+<details><summary>Result</summary>
+
+```
+4:--   nova       ...b002 live,    87 viewers, Battle Royale                 follows pixelpilot and
+25:  (select bool_and(not is_followed) from public.get_feed()),
+26:  'nothing is followed when signed out'
+34:select is((select count(*)::int from public.get_feed('following')), 0, 'following is empty when signed out');
+61:  $$ select follower_count, following_count from public.get_profile_counts('00000000-0000-4000-b000-000000000001') $$,
+65:  $$ select follower_count, following_count from public.get_profile_counts('00000000-0000-4000-b000-000000000006') $$,
+97:  'followed streamers playing favorite games come first'
+100:  (select array_agg(streamer_username order by streamer_username) from public.get_feed() where is_followed),
+101:  array['kartqueen', 'pixelpilot'], 'is_followed marks followed streamers'
+104:  (select array_agg(streamer_username) from public.get_feed('following')),
+27:    const onFollow = jest.fn();
+29:    await render(<NobodyLive rows={[row]} onFollow={onFollow} topInset={0} />);
+35:    await user.press(screen.getByRole('button', { name: 'Follow nightowl' }));
+36:    expect(onFollow).toHaveBeenCalledWith(row);
+42:    await render(<NobodyLive rows={[]} onFollow={jest.fn()} topInset={0} />);
+54:      <EndCard height={800} live={live} rows={[]} onFollow={jest.fn()} onJump={onJump} topInset={0} />,
+66:    await render(<EndCard height={800} live={[feedRow()]} rows={[]} onFollow={jest.fn()} onJump={jest.fn()} topInset={0} />);
+133:  it('asks a signed-out viewer to sign up on Following', async () => {
+140:    await user.press(screen.getByRole('tab', { name: 'Following' }));
+141:    expect(await screen.findByText('Follow streamers to see them here')).toBeOnTheScreen();
+146:  it('says when nobody the viewer follows is live, and goes back to For You', async () => {
+147:    fakeSupabase.onRpc('get_feed', ({ mode } = {}) => ({ data: mode === 'following' ? [] : [feedRow()] }));
+153:    await user.press(screen.getByRole('tab', { name: 'Following' }));
+154:    expect(await screen.findByText('Nobody you follow is live')).toBeOnTheScreen();
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && sed -n 1,30p src/features/feed/live-feed.tsx; grep -n "useRef" src/features/feed/live-feed.tsx | head -3; grep -n "toggleFollow" -A6 src/features/profile/mini-profile-sheet.tsx | head -12
+```
+- **description**: `Read live-feed imports and mini-profile follow press`
+
+<details><summary>Result</summary>
+
+```
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Haptics from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { LivePill } from '@/components/ui/live-pill';
+import { useAuth } from '@/features/auth/session';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { fetchFeedRow, setFollowing } from './api';
+import { EndCard, NobodyLive } from './cold-start';
+import type { FeedItem, FeedMode } from './feed-list';
+4:import { useCallback, useEffect, useRef, useState } from 'react';
+82:  const listRef = useRef<FlatList<FeedItem>>(null);
+121:  const pendingJump = useRef<string | undefined>(undefined);
+28:  const { state, reload, toggleFollow, viewerId, isOwn } = useProfile(streamerId ? { id: streamerId } : null, {
+29-    onFollowChange,
+30-  });
+31-
+32-  // Swipe down on the sheet to close it. `onClose` should be stable (useCallback). The capture
+33-  // phase lets the sheet take a downward drag even when it starts on a button or the avatar, which
+34-  // would otherwise keep the touch.
+--
+78:                      toggleFollow();
+79-                      return;
+80-                    }
+81-                    onClose();
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-45\src\features\feed\follow.ts`
+- **content**:
+
+```
+import * as Haptics from 'expo-haptics';
+import { Platform } from 'react-native';
+
+import { setFollowing } from './api';
+
+/** Follows being saved right now, as `follower:followee`. Shared by every screen. */
+const pending = new Set<string>();
+
+/** A light tap on iOS and Android when the viewer follows or unfollows (P3-APP-07); nothing on web. */
+export function followHaptic(): void {
+  if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+}
+
+/**
+ * Follows or unfollows optimistically, the same way on a feed card, the mini-profile and a profile
+ * page: `apply(next)` and a haptic at once, then the write, then `apply(!next)` if it fails.
+ *
+ * While a write for this pair is in flight, another tap (a double tap, or the feed card and the
+ * mini-profile both pressed) is ignored, so an insert and a delete never race and the button can't
+ * end up showing the opposite of what was saved. Resolves to false when the tap was ignored.
+ */
+export async function toggleFollow(
+  followerId: string,
+  followeeId: string,
+  next: boolean,
+  apply: (followed: boolean) => void,
+): Promise<boolean> {
+  const key = `${followerId}:${followeeId}`;
+  if (pending.has(key)) return false;
+  pending.add(key);
+  apply(next);
+  followHaptic();
+  try {
+    await setFollowing(followerId, followeeId, next);
+  } catch (error) {
+    console.warn('Follow failed', error);
+    apply(!next);
+  } finally {
+    pending.delete(key);
+  }
+  return true;
+}
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && python -I - <<'EOF'
+p='src/features/feed/live-feed.tsx'; s=open(p,encoding='utf-8').read()
+old1="""      const next = !item.is_followed;
+      setFollowed(item.streamer_id, next);
+      setFollowing(session.user.id, item.streamer_id, next).catch((error) => {
+        console.warn('Follow failed', error);
+        setFollowed(item.streamer_id, !next);
+      });
+"""
+new1="""      toggleFollow(session.user.id, item.streamer_id, !item.is_followed, (followed) =>
+        setFollowed(item.streamer_id, followed),
+      );
+"""
+old2="""      const next = !row.is_followed;
+      usuallyLive.setFollowed(row.streamer_id, next);
+      setFollowing(session.user.id, row.streamer_id, next).catch((error) => {
+        console.warn('Follow failed', error);
+        usuallyLive.setFollowed(row.streamer_id, !next);
+      });
+"""
+new2="""      toggleFollow(session.user.id, row.streamer_id, !row.is_followed, (followed) =>
+        usuallyLive.setFollowed(row.streamer_id, followed),
+      );
+"""
+for a,b in [(old1,new1),(old2,new2)]:
+    assert s.count(a)==1,a[:40]; s=s.replace(a,b)
+s=s.replace("import { fetchFeedRow, setFollowing } from './api';","import { fetchFeedRow } from './api';",1)
+s=s.replace("import type { FeedItem, FeedMode } from './feed-list';","import type { FeedItem, FeedMode } from './feed-list';\nimport { toggleFollow } from './follow';",1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+
+p='src/features/profile/use-profile.ts'; s=open(p,encoding='utf-8').read()
+s=s.replace("import { setFollowing } from '@/features/feed/api';","import { onFollowSaved } from '@/features/feed/api';\nimport { toggleFollow as saveFollow } from '@/features/feed/follow';",1)
+s=s.replace("""  const [following, setFollowingBusy] = useState(false);
+""","",1)
+old=s[s.index("  const toggleFollow = useCallback(async () => {"):s.index("  const reload = useCallback")]
+new="""  const toggleFollow = useCallback(async () => {
+    if (state.status !== 'ready' || !viewerId) return;
+    const { profile } = state;
+    await saveFollow(viewerId, profile.id, !profile.isFollowed, (followed) => {
+      onFollowChange.current?.(profile.id, followed);
+      setKeyed((s) => withFollowed(s, profile.id, followed));
+    });
+  }, [state, viewerId]);
+
+  // A follow saved anywhere else (a feed card, the mini-profile) shows here too: the button and
+  // the follower count.
+  useEffect(() => onFollowSaved((followeeId, followed) => setKeyed((s) => withFollowed(s, followeeId, followed))), []);
+
+"""
+s=s.replace(old,new,1)
+s=s.rstrip('\n')+"""
+
+/** `s` with `profileId` followed or not, its follower count moved by one if that changed. */
+function withFollowed(s: Keyed, profileId: string, followed: boolean): Keyed {
+  if (s.status !== 'ready' || s.profile.id !== profileId || s.profile.isFollowed === followed) return s;
+  return {
+    key: s.key,
+    status: 'ready',
+    profile: {
+      ...s.profile,
+      isFollowed: followed,
+      followerCount: Math.max(0, s.profile.followerCount + (followed ? 1 : -1)),
+    },
+  };
+}
+"""
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+grep -n "useState\|following\b" src/features/profile/use-profile.ts | head; git diff --stat
+```
+- **description**: `Use the shared follow helper in the feed and profile hook`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-45\src\features\feed\follow.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1:import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+34:  const [keyed, setKeyed] = useState<Keyed>({ key, status: 'loading' });
+warning: in the working copy of 'src/features/feed/live-feed.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/use-profile.ts', LF will be replaced by CRLF the next time Git touches it
+ src/features/feed/live-feed.tsx     | 21 ++++++--------
+ src/features/profile/use-profile.ts | 55 +++++++++++++++++--------------------
+ 2 files changed, 33 insertions(+), 43 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:53)
+
+Now tests: a unit test for the shared helper and a screen test for the profile syncing.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-45\src\features\feed\__tests__\follow.test.ts`
+- **content**:
+
+```
+import * as Haptics from 'expo-haptics';
+
+import { setFollowing } from '../api';
+import { toggleFollow } from '../follow';
+
+jest.mock('../api', () => ({ setFollowing: jest.fn() }));
+jest.mock('expo-haptics', () => ({
+  impactAsync: jest.fn(() => Promise.resolve()),
+  ImpactFeedbackStyle: { Light: 'light' },
+}));
+
+const save = setFollowing as jest.MockedFunction<typeof setFollowing>;
+
+/** A write that finishes when the test says so. */
+function heldWrite() {
+  let finish!: (error?: Error) => void;
+  save.mockImplementationOnce(
+    () => new Promise<void>((resolve, reject) => (finish = (error) => (error ? reject(error) : resolve()))),
+  );
+  return (error?: Error) => finish(error);
+}
+
+beforeEach(() => jest.clearAllMocks());
+
+describe('toggleFollow (P3-APP-07)', () => {
+  it('shows the change and taps the phone at once, then saves it', async () => {
+    const apply = jest.fn();
+    save.mockResolvedValueOnce();
+    expect(await toggleFollow('me', 'alice', true, apply)).toBe(true);
+    expect(apply.mock.calls).toEqual([[true]]);
+    expect(Haptics.impactAsync).toHaveBeenCalledWith('light');
+    expect(save).toHaveBeenCalledWith('me', 'alice', true);
+  });
+
+  it('goes back if the write fails', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const apply = jest.fn();
+    save.mockRejectedValueOnce(new Error('offline'));
+    await toggleFollow('me', 'alice', true, apply);
+    expect(apply.mock.calls).toEqual([[true], [false]]);
+    warn.mockRestore();
+  });
+
+  it('ignores a second tap on the same streamer until the first write is saved', async () => {
+    const finish = heldWrite();
+    const apply = jest.fn();
+    const first = toggleFollow('me', 'alice', true, apply);
+    // The double tap: an unfollow while the follow is still being written.
+    expect(await toggleFollow('me', 'alice', false, apply)).toBe(false);
+    // Another streamer isn't held up.
+    save.mockResolvedValueOnce();
+    expect(await toggleFollow('me', 'bob', true, jest.fn())).toBe(true);
+    finish();
+    expect(await first).toBe(true);
+    expect(apply.mock.calls).toEqual([[true]]);
+    expect(save).toHaveBeenCalledTimes(2);
+
+    // Once saved, the next tap goes through.
+    save.mockResolvedValueOnce();
+    expect(await toggleFollow('me', 'alice', false, apply)).toBe(true);
+  });
+
+  it('frees the streamer after a failed write too', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    save.mockRejectedValueOnce(new Error('offline'));
+    await toggleFollow('me', 'alice', true, jest.fn());
+    save.mockResolvedValueOnce();
+    expect(await toggleFollow('me', 'alice', true, jest.fn())).toBe(true);
+    warn.mockRestore();
+  });
+});
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && grep -n "^describe\|^  it(" src/features/profile/__tests__/profile-screens.test.tsx | head -40; grep -n -A30 "it('follows" src/features/profile/__tests__/profile-screens.test.tsx | head -50
+```
+- **description**: `See existing profile follow tests`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-45\src\features\feed\__tests__\follow.test.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+46:describe('Profile tab (P1, P2-APP-06)', () => {
+47:  it('keeps Log out when your profile fails to load', async () => {
+60:  it('shows Log out under your loaded profile too', async () => {
+69:describe('mini-profile sheet (W4)', () => {
+70:  it("shows the streamer it was opened for, even when an earlier streamer's profile arrives last", async () => {
+95:describe('another user’s profile (P2)', () => {
+96:  it('says the profile isn’t available, without the name, when its owner blocked you', async () => {
+111:  it('tells the feed when you follow from the profile page', async () => {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && sed -n 95,140p src/features/profile/__tests__/profile-screens.test.tsx`
+- **description**: `Read the existing follow test on the profile page`
+
+<details><summary>Result</summary>
+
+```
+describe('another user’s profile (P2)', () => {
+  it('says the profile isn’t available, without the name, when its owner blocked you', async () => {
+    answerProfiles({ hasBlockedMe: true });
+    await renderWithApp(<FullProfile who={{ username: 'alice' }} showBack />, { session: fakeSession(VIEWER) });
+
+    expect(await screen.findByText("This profile isn't available")).toBeOnTheScreen();
+    expect(screen.queryByText('@alice')).not.toBeOnTheScreen();
+    expect(screen.getByText('Profile')).toBeOnTheScreen();
+    // Asked only about the viewer; the viewer's own blocks come from their rows.
+    expect(fakeSupabase.calls.rpc).toContainEqual({ name: 'has_blocked_me', args: { other: ALICE.id } });
+    expect(fakeSupabase.calls.from.find((q) => q.table === 'blocks')?.filters).toEqual([
+      { op: 'eq', column: 'blocker_id', value: VIEWER },
+      { op: 'eq', column: 'blocked_id', value: ALICE.id },
+    ]);
+  });
+
+  it('tells the feed when you follow from the profile page', async () => {
+    answerProfiles();
+    const saved = jest.fn();
+    const stop = onFollowSaved(saved);
+    const user = userEvent.setup();
+    await renderWithApp(<FullProfile who={{ username: 'alice' }} showBack />, { session: fakeSession(VIEWER) });
+
+    await user.press(await screen.findByRole('button', { name: 'Follow' }));
+    await waitFor(() => expect(saved).toHaveBeenCalledWith(ALICE.id, true));
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+    stop();
+  });
+});
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\gametime-wt-45\src\features\profile\__tests__\profile-screens.test.tsx`
+- **old_string**:
+
+```
+expect(screen.getByText('13 followers')).toBeOnTheScreen();
+    stop();
+  });
+});
+```
+- **new_string**:
+
+```
+expect(screen.getByText('13 followers')).toBeOnTheScreen();
+    stop();
+  });
+
+  it('shows a follow saved somewhere else, such as a feed card (P3-APP-07)', async () => {
+    answerProfiles();
+    await renderWithApp(<FullProfile who={{ username: 'alice' }} showBack />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('button', { name: 'Follow' })).toBeOnTheScreen();
+    expect(screen.getByText('12 followers')).toBeOnTheScreen();
+
+    // A feed card follows Alice: this page's button and count follow along, once.
+    await act(() => setFollowing(VIEWER, ALICE.id, true));
+    await act(() => setFollowing(VIEWER, ALICE.id, true));
+    expect(screen.getByRole('button', { name: 'Following' })).toBeOnTheScreen();
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+
+    // Someone else's follow leaves Alice's page alone.
+    await act(() => setFollowing(VIEWER, BOB.id, true));
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+
+    await act(() => setFollowing(VIEWER, ALICE.id, false));
+    expect(screen.getByRole('button', { name: 'Follow' })).toBeOnTheScreen();
+    expect(screen.getByText('12 followers')).toBeOnTheScreen();
+  });
+});
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && sed -i "s/^import { onFollowSaved } from '@\/features\/feed\/api';/import { onFollowSaved, setFollowing } from '@\/features\/feed\/api';/" src/features/profile/__tests__/profile-screens.test.tsx && ls node_modules >/dev/null 2>&1 || echo "no node_modules";
+```
+- **description**: `Import setFollowing in the test; check node_modules`
+
+<details><summary>Result</summary>
+
+```
+The file C:\Users\sncha\gametime-wt-45\src\features\profile\__tests__\profile-screens.test.tsx has been updated successfully.
+
+You may not have seen this part of the file. Its first lines and the lines around your edit:
+1	import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+2	
+3	import ProfileScreen from '@/app/(tabs)/profile';
+...
+120	    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+121	    stop();
+122	  });
+[your edit]
+144	});
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+no node_modules
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-45\src\features\profile\__tests__\profile-screens.test.tsx. Call Read before editing.]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && npm ci --no-audit --no-fund 2>&1 | tail -2`
+- **description**: `Install app dependencies in the new worktree`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Command was moved to the background (ID: bribp98on) so that a message that arrived while it was running can reach you; it was not interrupted. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bribp98on.output. You will be notified when it completes. Until then it has not finished, whatever its output shows, so do not start a step that needs its result. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:56)
+
+Yes, for #45. It's app code only, and its tests run without Docker or Supabase.
+
+The catch: the next issue in line, #55 (Discover RPCs), adds database functions, so I'll want local Supabase again for that. If you close Docker, Windows may grab Supabase's ports again when it starts next time, and then you'd need the WinNAT restart again. If you're happy for me to go on to #55 today, I'd leave it running. Otherwise close it and I'll say when I need it back.
+
+Meanwhile I'm installing #45's dependencies so I can run its tests.
+
+### 🧑 Me (2026-12-21 04:57)
+
+ill leave it open then, continue with the work
+
+### 🤖 Claude (2026-12-21 04:57)
+
+Thanks. While the install finishes, I'm reading #55 so it's ready to go next.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh issue view 55 -R rresnik2/gametime --json body,assignees --jq '"assignees: \([.assignees[].login]|join(","))\n\(.body)"'; for n in 46 47 48; do gh issue view $n -R rresnik2/gametime --json title,body --jq '"\n#'$n' \(.title)\n\(.body|split("---")[0])"'; done
+```
+- **description**: `Read issue 55 and the Discover issues that depend on it`
+
+<details><summary>Result</summary>
+
+```
+assignees: rresnik2
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-DATA-02 · **Blocked on:** —
+
+- [ ] ~~`search(query)` over usernames, game names and live stream titles~~: cut to v2 with P3-APP-10 (decision 032)
+- [ ] Games with live stream counts; live streams for one game (with the same block filtering as the feed)
+- [ ] pgTAP tests
+
+---
+Ticket `P3-DATA-03` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+
+#46 [P3-APP-08] Discover tab
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-DATA-03, P2-DES-04 · **Blocked on:** —
+
+- [ ] Game tiles (color, cover, live count) and a "live now" row ordered by viewers (the search bar went with P3-APP-10, decision 032)
+- [ ] Tapping a game tile opens its game page (P3-APP-09)
+
+
+
+#47 [P3-APP-09] Game page and filtered feed
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-APP-08 · **Blocked on:** —
+
+Flow 4: Discover → game tile → game page → tap a stream to enter the feed filtered to that game.
+
+- [ ] Game page lists the game's live streams (no scheduled ones: decision 023)
+- [ ] Tapping a stream opens the feed filtered to that game, starting at that stream
+- [ ] The original game's page shows a "Play it" link to its web build (P3-GAME-04)
+
+
+
+#48 [P3-APP-10] Search results
+- **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-08, P3-DATA-03 · **Blocked on:** —
+
+- [ ] Results grouped as streamers, games and live streams; debounced as you type
+- [ ] Empty and no-results states
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:57)
+
+#55 is clear: games with live stream counts, and the live streams for one game, using the same block filtering as the feed, plus pgTAP tests. Search was cut (decision 032). I'll continue #45 when the install finishes.
+
+### 🧑 Me (2026-12-21 04:59)
+
+<task-notification>
+<task-id>bribp98on</task-id>
+<tool-use-id>toolu_019dJmx9QwM77hGEmMgwH1f4</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bribp98on.output</output-file>
+<status>completed</status>
+<summary>Background command "Install app dependencies in the new worktree" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && npx jest src/features/feed src/features/profile 2>&1 | grep -E "Tests:|Suites:|✕|●" | head -30`
+- **description**: `Run feed and profile tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Test Suites: 8 passed, 8 total
+Tests:       50 passed, 50 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:01)
+
+Feed and profile tests pass (50). Running the full App checks: lint, typecheck and every test.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && npm run -s lint 2>&1 | tail -5; echo "lint ${PIPESTATUS[0]}"; npm run -s typecheck 2>&1 | tail -8; echo "typecheck ${PIPESTATUS[0]}"; npx jest 2>&1 | grep -E "Tests:|Suites:|✕|FAIL" | head -15
+```
+- **description**: `Run lint, typecheck and all app tests`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+lint 0
+typecheck 0
+FAIL src/features/legal/__tests__/documents.test.ts
+FAIL src/features/legal/__tests__/documents.test.ts
+Test Suites: 1 failed, 20 passed, 21 total
+Tests:       2 failed, 137 passed, 139 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && PK=$(grep '^VITE_SUPABASE_PUBLISHABLE_KEY=' /c/Users/sncha/gametime-wt-103/games/ringward/.env | cut -d= -f2-); ls .env* 2>/dev/null; grep -n "EXPO_PUBLIC" .env.example | head; printf 'EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321\nEXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=%s\n' "$PK" > .env.local && git check-ignore -q .env.local && echo ignored; grep -n '"web"\|"start"' package.json
+```
+- **description**: `Point the 45 worktree at local Supabase`
+
+<details><summary>Result</summary>
+
+```
+.env.example
+2:# EXPO_PUBLIC_ values are bundled into the app, so only put public keys here.
+6:EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+7:EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+ignored
+49:    "start": "expo start",
+52:    "web": "expo start --web",
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - <<'EOF'
+import json
+p='.claude/launch.json'; c=json.load(open(p))
+c['configurations']=[x for x in c['configurations'] if x['name']!='app-45']+[{"name":"app-45","runtimeExecutable":"npx","runtimeArgs":["--prefix","C:/Users/sncha/gametime-wt-45","expo","start","--web","--port","8081"],"cwd":"C:/Users/sncha/gametime-wt-45","port":8081}]
+json.dump(c,open(p,'w'),indent=2)
+EOF
+echo ok
+```
+- **description**: `Add a launch config for the app web build`
+
+<details><summary>Result</summary>
+
+```
+ok
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - <<'EOF'
+import json
+p='.claude/launch.json'; c=json.load(open(p))
+for x in c['configurations']:
+    if x['name']=='app-45':
+        x['runtimeArgs']=["--prefix","C:/Users/sncha/gametime-wt-45","expo","start","C:/Users/sncha/gametime-wt-45","--web","--port","8081"]; x.pop('cwd',None)
+json.dump(c,open(p,'w'),indent=2)
+EOF
+echo ok
+```
+- **description**: `Pass the project root to Expo`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `app-45`
+
+<details><summary>Result</summary>
+
+```
+ok
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "887295cd-34fc-4755-85a4-9a8f00642871",
+  "port": 8081,
+  "name": "app-45",
+  "reused": false,
+  "previewId": "preview-local_c0e50870-9526-4527-9dc2-4ee676ae8d26",
+  "tabId": "tab-2",
+  "paneGeneration": "826fc142"
+}
+Server started on port 8081. Opened tab "tab-2" at http://localhost:8081. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+The page was still loading or busy.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 10
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ }
+]
+```
+
+<details><summary>Result (error)</summary>
+
+```
+actions[0] (computer:wait) failed: The dev server hasn't answered yet. Check `preview_logs` for an error or a different port, or retry in a moment. (0 completed, 1 remaining)
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_logs`**
+
+- **serverId**: `887295cd-34fc-4755-85a4-9a8f00642871`
+- **lines**: `20`
+
+<details><summary>Result</summary>
+
+```
+[90menv: load .env.local[39m
+[90menv: export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY EXPO_PUBLIC_SUPABASE_URL[39m
+[90mStarting project at C:\Users\sncha\gametime-wt-45[39m
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `for i in $(seq 1 40); do c=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/ 2>/dev/null); [ "$c" = "200" ] && { echo "up after $((i*5))s"; break; }; sleep 5; done; echo "last $c"`
+- **description**: `Wait for the Expo web server to answer`
+- **timeout**: `220000`
+
+<details><summary>Result</summary>
+
+```
+Command did not complete within its 220s timeout and was moved to the background (ID: bzjtysh7m). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bzjtysh7m.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_logs`**
+
+- **serverId**: `887295cd-34fc-4755-85a4-9a8f00642871`
+- **lines**: `20`
+
+<details><summary>Result</summary>
+
+```
+Server "app-45" (serverId 887295cd-34fc-4755-85a4-9a8f00642871) is no longer running: it exited with code 134, 16s ago, after running for 3 min. It never answered HTTP on port 8081. Call preview_start to run it again. Its last output follows.
+
+[32m[1mλ[22m Bundled [39m[2m77365ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m77261ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m77008ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m75213ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m73079ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m70700ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m69120ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m66844ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m64440ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m62192ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m59265ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m56939ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m55222ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)[22m[0m
+[32m[1mλ[22m Bundled [39m[2m52845ms[22m[0m[2m node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\rend
+… [3,420 more characters cut]
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'localhost:8081' -and $_.Name -match 'bash|curl' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $_.ProcessId }
+```
+- **description**: `Stop the polling loop I started`
+
+<details><summary>Result</summary>
+
+```
+8136
+21376
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:08)
+
+Now assigning you to #45 as you decided on Dec 14, and checking which planning doc tracks its status.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh issue edit 45 -R rresnik2/gametime --add-assignee SudipKing >/dev/null && echo assigned; cd /c/Users/sncha/gametime-wt-45 && grep -rn "P3-APP-07" --include=*.md . 2>/dev/null | grep -v node_modules | head
+```
+- **description**: `Assign 45 to Sudip and find its status lines`
+
+<details><summary>Result</summary>
+
+```
+assigned
+./docs/backlog.md:552:#### P3-APP-07 · Follow and unfollow
+./PHASE_3_PLAN.md:138:| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-11 report and block · #51 P3-APP-13 filter settings · #56 P3-DATA-04 moderation runbook · #52 P3-APP-14 signed-out prompts · #45 P3-APP-07 follow (partly built in #154/#156: check what's left) |
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && grep -n -i "^## Status\|^## status" -A25 PHASE_3_PLAN.md | head -40`
+- **description**: `Read the Phase 3 plan status section`
+
+<details><summary>Result</summary>
+
+```
+26:## Status (updated Dec 12, 2026)
+27-
+28-Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
+29-Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
+30-
+31-**Decided**
+32-- [x] **Dates, scope and the AWS cut-off** (Dec 10, 2026, [decision 032](docs/decisions/032-phase-3-dates-and-scope.md)):
+33-  straight through Dec 21, 2026 – Jan 8, 2027; #48 search results and #50 share cut to v2; two new
+34-  tickets for Reece, custom SMTP (#186) and a contact channel (#185); if `gametime-streaming` isn't
+35-  verified by Fri Dec 18, 2026, escalate to AWS Support and decide between waiting and Mux
+36-
+37-**Done before the phase started** (Phase 3 tickets started early; details in PHASE_2_PLAN.md)
+38-- [x] **P3-DATA-08 (#128)** Biosphere session channel and Realtime policies, merged and pushed Dec 8, 2026
+39-- [x] **P3-GAME-02 (#64)** Ringward sound, moved into Phase 2 (decision 021), merged Dec 7, 2026
+40-- [x] **P3-GAME-04 (#66)** Ringward production deploy and `play_url`, closed Dec 8, 2026
+41-- [x] **P3-VID-01 (#59) and P3-VID-02 (#60): code merged Dec 8, 2026** (#163, #164), migrations
+42-  pushed. Both reopened: **not deployed or run against IVS** (needs the IVS channel, #71's secrets
+43-  and the EventBridge destination)
+44-- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
+45-  (merged Dec 11, 2026; migration `20261209000700` is on the hosted project); The Biosphere Realm's comes later
+46-
+47-**Merged Dec 11, 2026** (Sudip's PRs, reviewed and merged by Reece). Their five migrations
+48-(`20261209000100`, `000200`, `000300`, `000500`, `000700`) are on the hosted project (checked Dec 12,
+49-2026). **No Edge Function is deployed yet:** `stop-streams`, `ringward-launch`, `biosphere-omen` and the
+50-updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS secrets (#180)
+51-- [x] #173 Edge Functions in CI and the deploy runbook (#70)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && sed -n 52,75p PHASE_3_PLAN.md`
+- **description**: `Read the rest of the status list`
+
+<details><summary>Result</summary>
+
+```
+- [x] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+  Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
+  Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
+  4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
+  minute) ends pending streams after 30 min and live streams past the cap, and asks the new
+  `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so OBS is cut off.
+  pgTAP tests in `supabase/tests/stream_housekeeping.test.sql`, Node tests for `stop-streams`.
+  **Left:** deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
+  two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
+  cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
+  verification)
+- [x] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+  amendment): when a start event finds the streamer has no pending or live stream,
+  `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
+  so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
+  a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
+  **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
+- [x] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
+  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+  invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
+  the summary screen is P3-APP-04
+- [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && sed -n 76,110p PHASE_3_PLAN.md`
+- **description**: `Read where in-progress items are listed`
+
+<details><summary>Result</summary>
+
+```
+- [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
+  for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
+  starts before Go Live (#184 cuts it off; OBS's retry goes live once Go Live is tapped), and an
+  exact screenshot spec. Left: Sudip takes the 10 screenshots
+- [x] #139 Biosphere deploy (#130); left: Reece creates its Vercel project
+- [x] #190 Biosphere stream view for phones (#131) and cover art (#58). Left: the
+  OBS-to-phone run and the 5-second test (Sudip, in person); the `cover_art_url` migration once
+  #130's URL exists
+- [x] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
+  (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
+- [x] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece was away (#191):
+  title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
+  resumes the one already pending or live. The dashboard (#41) is #193, in review
+- [x] **P3-APP-02 stream key and OBS guide (#40)**, Sudip (#192): server and key from
+  `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
+  the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
+- [x] #183 cost check (#88, Phase 4 ticket started early): `docs/cost-usage-check.md`, read-only IVS
+  and Supabase usage scripts, projection to demo day, AWS Budgets steps; left: run it once IVS has
+  usage, Reece checks the budget and spend cap
+
+**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+one's base is `main` before merging, see AGENTS.md)
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
+  Dec 11, 2026):
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+  IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+- [ ] #181 Biosphere host sign-in and ome
+… [451 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && python -I - <<'EOF'
+p='PHASE_3_PLAN.md'; s=open(p,encoding='utf-8').read()
+anchor="""- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+  draft). #143 and #145 need one local end-to-end run before merging
+"""
+add=anchor+"""- [ ] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
+  shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
+  counts, the Following feed). This PR adds the rest: a light haptic on iOS and Android, one shared
+  `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
+  while the first write is in flight, and profile screens that show a follow saved elsewhere.
+  Signed out, follow still opens sign-up; the sign-up sheet is #52
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git add -A src PHASE_3_PLAN.md && git status --short && git -c core.hooksPath= commit -q -m "Follow and unfollow: haptic, no double-tap race, profiles stay in step (P3-APP-07, #45)" && git log -1 --format='%h %an' && git push -q -u origin feat/follow-unfollow 2>&1 | tail -2
+```
+- **description**: `Record status, commit and push the follow branch`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/live-feed.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/__tests__/profile-screens.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/use-profile.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/follow.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/follow.ts', LF will be replaced by CRLF the next time Git touches it
+M  PHASE_3_PLAN.md
+A  src/features/feed/__tests__/follow.test.ts
+A  src/features/feed/follow.ts
+M  src/features/feed/live-feed.tsx
+M  src/features/profile/__tests__/profile-screens.test.tsx
+M  src/features/profile/use-profile.ts
+f201fda sudip
+remote:      https://github.com/rresnik2/gametime/pull/new/feat/follow-unfollow        
+remote:
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-45 && git config --get core.hooksPath; ls .husky 2>/dev/null; ls "$(git rev-parse --git-common-dir)/hooks" | grep -v sample`
+- **description**: `Check whether the repo has commit hooks`
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:09)
+
+No commit hooks in the repo, so nothing was skipped. Opening the #45 PR now.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-45.md`
+- **content**:
+
+````
+Closes #45 (assigned to me Dec 20, 2026).
+
+Most of follow and unfollow already shipped with #154 and #156: the Follow buttons on the feed card's action rail, the mini-profile and the profile page, optimistic follower counts, and the Following feed (`get_feed('following')`, covered in `supabase/tests/feed.test.sql`). This PR adds what was left.
+
+## What changed
+- **One shared `toggleFollow`** in `src/features/feed/follow.ts`, used by the feed card, the "Usually live" rows, the mini-profile and the profile page. It shows the change at once, saves it, and goes back if the write fails, as before.
+  - **Haptic:** a light tap (`Haptics.impactAsync(Light)`) on iOS and Android when you press Follow or Following; nothing on web. The checklist asked for it and only swiping had one.
+  - **No double-tap race:** while a follow for a streamer is being saved, another tap on that streamer is ignored. Before, the feed card had no guard, so a quick double tap could send an insert and a delete at once and leave the button showing the opposite of what was saved. The guard is shared, so pressing the feed card and the mini-profile at the same time is covered too.
+- **Profile screens follow along:** `useProfile` now listens to `onFollowSaved`, so a profile on screen updates its button and follower count when you follow or unfollow that person somewhere else. The feed and "Usually live" already listened.
+- `PHASE_3_PLAN.md` Status.
+
+## Left, and who does it
+- **Signed out:** Follow still opens sign-up, as before. The short sign-up sheet that brings you back to the stream is #52 (Reece's ticket).
+
+## How to test
+```bash
+npx jest src/features/feed src/features/profile
+```
+- `src/features/feed/__tests__/follow.test.ts` (new): the change shows at once with a haptic; a failed write goes back; a second tap is ignored until the first is saved, other streamers aren't held up, and a failed write frees the streamer.
+- `profile-screens.test.tsx`: a profile page shows a follow saved elsewhere, once, and ignores other people's.
+
+## Checks
+- [x] `npm run lint` and `npm run typecheck` pass
+- [x] `npx jest`: 137 pass. The 2 legal-doc tests fail only on my Windows checkout (CRLF line endings), the same on `main`; CI checks out with LF
+- [x] `supabase/` not changed
+- [ ] Not checked in the running web app: Expo's dev server ran out of memory on my PC while bundling. On web the only visible change is the profile syncing, which the screen test covers; the haptic is native only
+````
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-45.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && gh pr create -R rresnik2/gametime --base main --head feat/follow-unfollow --title "Follow and unfollow: haptic, no double-tap race, profiles stay in step (P3-APP-07, #45)" --body-file C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/pr-45.md
+```
+- **description**: `Open the PR for 45`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/210
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:10)
+
+#210 is open. I'm replacing "This PR" in the plan's status line with its number, then starting #55.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-45 && sed -i 's/  counts, the Following feed). This PR adds the rest:/  counts, the Following feed). #210 adds the rest:/' PHASE_3_PLAN.md && git commit -qam "PHASE_3_PLAN: #45's PR number" && git push -q 2>&1 | tail -1; git log -1 --format='%h'
+```
+- **description**: `Put the PR number in the plan status`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 3,
+ 4
+]
+```
+- **start**: `5`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+8fd7f2b
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: steps 1, 5 of 6 are in progress; keep one and send {"done": [n]} for any you finished. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:10)
+
+Starting #55 (Discover RPCs). First, how `get_feed` filters blocked users, so the new functions can do the same.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh issue edit 55 -R rresnik2/gametime --add-assignee SudipKing >/dev/null && echo assigned; cd /c/Users/sncha/gametime && git fetch -q origin main && git worktree add -q -b feat/discover-rpcs ../gametime-wt-55 origin/main && cd ../gametime-wt-55 && ls supabase/migrations | tail -6; grep -ln "function public.get_feed" supabase/migrations/*.sql
+```
+- **description**: `Assign 55, create its worktree, find get_feed`
+
+<details><summary>Result</summary>
+
+```
+assigned
+20261208000500_private_ringward_channel_check.sql
+20261209000100_stream_housekeeping.sql
+20261209000200_stream_summary.sql
+20261209000300_viewer_cooldowns.sql
+20261209000500_unclaimed_broadcasts.sql
+20261209000700_ringward_cover_art.sql
+supabase/migrations/20261203000200_ranked_feed.sql
+supabase/migrations/20261206000100_private_is_blocked_by.sql
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-55 && cat supabase/migrations/20261206000100_private_is_blocked_by.sql | head -150`
+- **description**: `Read the current get_feed definition`
+
+<details><summary>Result</summary>
+
+```
+-- #158: `public.is_blocked_by()` is `security definer` and lived in the API-exposed `public`
+-- schema with the default execute grant to PUBLIC, so anyone could call
+-- `/rest/v1/rpc/is_blocked_by` and learn whether any user had blocked any other. Block lists are
+-- private to the blocker.
+--
+-- The helper moves to a `private` schema that the Data API doesn't expose (config.toml
+-- `api.schemas` lists only `public` and `graphql_public`). Policies and `security invoker`
+-- functions still call it with the caller's rights, so `anon` and `authenticated` keep usage on
+-- the schema and execute on the function; they just can't reach it over HTTP.
+
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to anon, authenticated, service_role;
+
+-- Block lists are private to the blocker, so policies that check "has X blocked me?" must
+-- read them with elevated rights. This only ever answers yes/no for one pair.
+create function private.is_blocked_by(blocker uuid, blocked uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.blocks where blocker_id = blocker and blocked_id = blocked
+  );
+$$;
+
+revoke execute on function private.is_blocked_by(uuid, uuid) from public;
+grant execute on function private.is_blocked_by(uuid, uuid) to anon, authenticated, service_role;
+
+-- Chat: unchanged apart from the helper's schema (initial schema).
+drop policy "Users chat as themselves in live streams" on public.chat_messages;
+create policy "Users chat as themselves in live streams" on public.chat_messages
+  for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and exists (
+      select 1 from public.streams s
+      where s.id = stream_id
+        and s.status = 'live'
+        and not private.is_blocked_by(s.user_id, (select auth.uid()))
+    )
+  );
+
+-- get_feed and get_usually_live: unchanged apart from the helper's schema (20261203000200 and
+-- 20261203000400).
+create or replace function public.get_feed(
+  mode text default 'for_you',
+  cursor text default null,
+  page_size integer default 20,
+  favorite_game_ids uuid[] default null
+)
+returns table (
+  stream_id uuid,
+  title text,
+  playback_id text,
+  playback_url text,
+  orientation public.stream_orientation,
+  viewer_count integer,
+  started_at timestamptz,
+  streamer_id uuid,
+  streamer_username text,
+  streamer_avat
+… [3,246 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && grep -ln "function public.get_feed\|get_feed(" supabase/migrations/*.sql; echo; grep -n -A14 "create table public.games" supabase/migrations/20261115000000_initial_schema.sql; grep -n "alter table public.games" -A4 supabase/migrations/*.sql | head -20; echo; sed -n 1,30p supabase/tests/feed.test.sql
+```
+- **description**: `Check get_feed history, games columns and feed test setup`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261203000200_ranked_feed.sql
+supabase/migrations/20261206000100_private_is_blocked_by.sql
+
+108:create table public.games (
+109-  id uuid primary key default gen_random_uuid(),
+110-  slug text not null unique check (slug ~ '^[a-z0-9-]+$'),
+111-  name text not null,
+112-  cover_art_url text,
+113-  color text not null default '#7C5CFF' check (color ~ '^#[0-9A-Fa-f]{6}$'),
+114-  -- True for GameTime's own in-app game (decision D2).
+115-  is_original boolean not null default false,
+116-  created_at timestamptz not null default now()
+117-);
+118-
+119-create table public.favorite_games (
+120-  user_id uuid not null references public.profiles (id) on delete cascade,
+121-  game_id uuid not null references public.games (id) on delete cascade,
+122-  created_at timestamptz not null default now(),
+supabase/migrations/20261115000000_initial_schema.sql:239:alter table public.games enable row level security;
+supabase/migrations/20261115000000_initial_schema.sql-240-alter table public.favorite_games enable row level security;
+supabase/migrations/20261115000000_initial_schema.sql-241-alter table public.stream_keys enable row level security;
+supabase/migrations/20261115000000_initial_schema.sql-242-alter table public.streams enable row level security;
+supabase/migrations/20261115000000_initial_schema.sql-243-alter table public.follows enable row level security;
+--
+supabase/migrations/20261208000200_production_games.sql:21:alter table public.games
+supabase/migrations/20261208000200_production_games.sql-22-  add column play_url text check (play_url ~ '^https://');
+supabase/migrations/20261208000200_production_games.sql-23-
+supabase/migrations/20261208000200_production_games.sql-24-comment on column public.games.play_url is
+supabase/migrations/20261208000200_production_games.sql-25-  'Public web build of an original game, linked from its game page ("Play it", P3-APP-09). Null for other games.';
+
+-- Feed and profile RPCs (P2-DATA-02, -04, -05, -07). Run with `npm run db:test`.
+-- Uses supabase/seed.sql:
+--   pixelpilot ...b001 live, 1,243 viewers, Arena Shooter     scroller    ...b006 adult viewer;
+--   nova       ...b002 live,    87 viewers, Battle Royale                 follows pixelpilot and
+--   kartqueen  ...b003 live,     6 viewers, Kart Racing (portrait)        kartqueen; favorites
+--   blockhead  ...b004 live,     3 viewers, Block Builder                 Arena Shooter, Kart
+--   combo_king ...b005 live,   412 viewers, Fighting                      Ra
+… [991 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && sed -n 36,60p supabase/tests/feed.test.sql; grep -n -i "block" -B2 -A8 supabase/tests/feed.test.sql | head -50; grep -n "get_feed\|get_usually_live" -A3 src/lib/database.types.ts | head -30; grep -n "db:test\|db:types\|gen types" package.json
+```
+- **description**: `Read feed test patterns and how types are generated`
+
+<details><summary>Result</summary>
+
+```
+select throws_ok($$ select * from public.get_feed('for_you', 'garbage') $$, '22023', null, 'bad cursors are rejected');
+
+-- Pagination: two pages of 2 plus one of 1 cover the five streams once each.
+select is(
+  (with p1 as (select * from public.get_feed('for_you', null, 2)),
+        p2 as (select * from public.get_feed('for_you', (select next_cursor from p1 order by score limit 1), 2)),
+        p3 as (select * from public.get_feed('for_you', (select next_cursor from p2 order by score limit 1), 2))
+   select array_agg(streamer_username) from (
+     select streamer_username, 1 as pg, score from p1 union all
+     select streamer_username, 2, score from p2 union all
+     select streamer_username, 3, score from p3 order by pg, score desc) x),
+  array['pixelpilot', 'combo_king', 'nova', 'blockhead', 'kartqueen'],
+  'keyset pagination returns every stream once, in order'
+);
+
+select is(
+  (select orientation::text from public.get_feed() where streamer_username = 'kartqueen'),
+  'portrait', 'get_feed returns orientation'
+);
+select is(
+  (select orientation::text from public.get_live_feed() where streamer_username = 'kartqueen'),
+  'portrait', 'get_live_feed returns orientation'
+);
+
+select results_eq(
+4---   nova       ...b002 live,    87 viewers, Battle Royale                 follows pixelpilot and
+5---   kartqueen  ...b003 live,     6 viewers, Kart Racing (portrait)        kartqueen; favorites
+6:--   blockhead  ...b004 live,     3 viewers, Block Builder                 Arena Shooter, Kart
+7---   combo_king ...b005 live,   412 viewers, Fighting                      Racing, Puzzle
+8---   minor13    ...b008 14 years old
+9-begin;
+10-select plan(29);
+11-
+12--- ---------------------------------------------------------------------------
+13--- Signed out
+14--- ---------------------------------------------------------------------------
+--
+19-select is(
+20-  (select array_agg(streamer_username) from public.get_feed()),
+21:  array['pixelpilot', 'combo_king', 'nova', 'blockhead', 'kartqueen'],
+22:  'anon ranking: viewers on a log scale; the tapered small-streamer boost lifts blockhead (3) over kartqueen (6)'
+23-);
+24-select ok(
+25-  (select bool_and(not is_followed) from public.get_feed()),
+26-  'nothing is followed when signed out'
+27-);
+28-select is(
+29-  (select streamer_username from public.get_feed('for_you', null, 20,
+30-    array['00000000-0000-4000-a000-000000000005'::uuid]) limit 1),
+31:  'blockhead',
+32:  'a device favorite game (Block Builder) puts that stream fir
+… [2,247 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && grep -n "insert into public.blocks\|request.jwt.claims\|set local role\|reset role" supabase/tests/feed.test.sql | head -20; sed -n "$(grep -n 'insert into public.blocks' supabase/tests/feed.test.sql | head -1 | cut -d: -f1),+20p" supabase/tests/feed.test.sql; grep -n "seeded.*game\|insert into public.games" -A12 supabase/seed.sql | head -20
+```
+- **description**: `See how feed tests sign in and block users; list seed games`
+
+<details><summary>Result</summary>
+
+```
+15:set local role anon;
+16:set local request.jwt.claims = '{"role": "anon"}';
+91:set local role authenticated;
+92:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+113:insert into public.blocks (blocker_id, blocked_id)
+121:insert into public.blocks (blocker_id, blocked_id)
+129:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+130:insert into public.blocks (blocker_id, blocked_id)
+132:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
+138:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000007", "role": "authenticated"}';
+139:insert into public.blocks (blocker_id, blocked_id)
+149:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
+158:set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+insert into public.blocks (blocker_id, blocked_id)
+values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-b000-000000000007');
+select is(
+  (select count(*)::int from public.get_usually_live()), 0,
+  'users the caller blocked are hidden from usually live'
+);
+
+-- Blocks hide streams both ways.
+insert into public.blocks (blocker_id, blocked_id)
+values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-b000-000000000005');
+select ok(
+  not exists (select 1 from public.get_feed() where streamer_username = 'combo_king'),
+  'streams by users the caller blocked are hidden'
+);
+
+-- pixelpilot blocks nova; nova then no longer sees pixelpilot's stream.
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+insert into public.blocks (blocker_id, blocked_id)
+values ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-b000-000000000002');
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
+select ok(
+16:insert into public.games (id, slug, name, color, is_original, play_url, cover_art_url) values
+17-  -- The original games (decisions 009 and 017): Ringward (games/ringward/) and
+18-  -- The Biosphere Realm (games/the-biosphere-realm/, no production URL yet).
+19-  ('00000000-0000-4000-a000-000000000001', 'ringward',          'Ringward',                 '#E98A3C', true,  'https://ringward-umber.vercel.app', 'https://ringward-umber.vercel.app/cover.png'),
+20-  ('
+… [1,179 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && grep -n -i "grant\|revoke\|page_size\|limit " supabase/migrations/20261203000200_ranked_feed.sql supabase/migrations/20261206000100_private_is_blocked_by.sql | head -20; grep -n "viewer_count" supabase/migrations/20261208000400_viewer_heartbeats.sql | head -5
+```
+- **description**: `Check grants and page-size handling in feed RPCs`
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261203000200_ranked_feed.sql:15:  page_size integer default 20,
+supabase/migrations/20261203000200_ranked_feed.sql:44:  -- the rest; streams with fewer than SMALL_STREAMER_LIMIT viewers get a boost so new streamers
+supabase/migrations/20261203000200_ranked_feed.sql:51:  SMALL_STREAMER_LIMIT constant integer := 10;
+supabase/migrations/20261203000200_ranked_feed.sql:115:  limit least(greatest(page_size, 1), 50);
+supabase/migrations/20261206000100_private_is_blocked_by.sql:2:-- schema with the default execute grant to PUBLIC, so anyone could call
+supabase/migrations/20261206000100_private_is_blocked_by.sql:12:revoke all on schema private from public;
+supabase/migrations/20261206000100_private_is_blocked_by.sql:13:grant usage on schema private to anon, authenticated, service_role;
+supabase/migrations/20261206000100_private_is_blocked_by.sql:29:revoke execute on function private.is_blocked_by(uuid, uuid) from public;
+supabase/migrations/20261206000100_private_is_blocked_by.sql:30:grant execute on function private.is_blocked_by(uuid, uuid) to anon, authenticated, service_role;
+supabase/migrations/20261206000100_private_is_blocked_by.sql:51:  page_size integer default 20,
+supabase/migrations/20261206000100_private_is_blocked_by.sql:80:  -- the rest; streams with fewer than SMALL_STREAMER_LIMIT viewers get a boost so new streamers
+supabase/migrations/20261206000100_private_is_blocked_by.sql:87:  SMALL_STREAMER_LIMIT constant integer := 10;
+supabase/migrations/20261206000100_private_is_blocked_by.sql:151:  limit least(greatest(page_size, 1), 50);
+supabase/migrations/20261206000100_private_is_blocked_by.sql:211:  limit least(greatest(max_rows, 1), 20);
+4:-- private.snapshot_viewer_counts() every 30 seconds: it counts each live stream's viewers seen in
+5:-- the last 45 seconds into streams.viewer_count (the feed ranking and the card read it; the feed
+29:-- The most viewers a stream had at one snapshot. Service role only, like viewer_count.
+31:  add column peak_viewer_count integer not null default 0 check (peak_viewer_count >= 0);
+71:-- Writes viewer_count (and the peak) for every live stream from heartbeats in the last 45
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:10)
+
+Writing #55's migration: two read-only functions for Discover, with the same block filtering as the feed.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-55\supabase\migrations\20261220000100_discover_rpcs.sql`
+- **content**:
+
+```
+-- Discover RPCs (P3-DATA-03, #55). Search is cut to v2 (decision 032), so this is the two reads
+-- the Discover tab (P3-APP-08) and the game page (P3-APP-09) need:
+--
+--   get_discover_games()  every game with how many streams are live in it and their viewers, for
+--                         the game tiles
+--   get_live_streams()    live streams ordered by viewers, all games or one, in pages, for the
+--                         "live now" row and the game page; the same row shape as get_feed, so
+--                         the feed can open on them (P3-APP-09's filtered feed)
+--
+-- Both hide streams the same way get_feed does: a signed-in caller doesn't see streams by people
+-- they blocked or who blocked them, and the live counts leave those out too, so a tile never says
+-- "3 live" over a page with 2. Security invoker: streams, profiles, games and follows are public,
+-- and block checks go through private.is_blocked_by (20261206000100).
+
+create function public.get_discover_games()
+returns table (
+  game_id uuid,
+  slug text,
+  name text,
+  color text,
+  cover_art_url text,
+  is_original boolean,
+  play_url text,
+  live_count integer,
+  viewer_count integer
+)
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  with caller as (select (select auth.uid()) as id),
+  visible as (
+    select s.game_id, s.viewer_count
+    from public.streams s, caller c
+    where s.status = 'live'
+      and (
+        c.id is null
+        or (not private.is_blocked_by(c.id, s.user_id) and not private.is_blocked_by(s.user_id, c.id))
+      )
+  )
+  select
+    g.id, g.slug, g.name, g.color, g.cover_art_url, g.is_original, g.play_url,
+    count(v.game_id)::integer,
+    coalesce(sum(v.viewer_count), 0)::integer
+  from public.games g
+  left join visible v on v.game_id = g.id
+  group by g.id
+  -- Games with streams first, the busiest first; then the rest by name.
+  order by count(v.game_id) desc, coalesce(sum(v.viewer_count), 0) desc, g.name, g.id;
+$$;
+
+comment on function public.get_discover_games() is
+  'Discover game tiles (P3-DATA-03): every game with its live stream count and total viewers, '
+  'leaving out streams hidden from the caller by blocks.';
+
+create function public.get_live_streams(
+  game uuid default null,
+  cursor text default null,
+  page_size integer default 20
+)
+returns table (
+  stream_id uuid,
+  title text,
+  playback_id text,
+  playback_url text,
+  orientation public.stream_orientation,
+  viewer_count integer,
+  started_at timestamptz,
+  streamer_id uuid,
+  streamer_username text,
+  streamer_avatar_url text,
+  game_id uuid,
+  game_name text,
+  game_color text,
+  is_followed boolean,
+  next_cursor text
+)
+language plpgsql
+stable
+security invoker
+set search_path = ''
+as $$
+declare
+  caller uuid := (select auth.uid());
+  after_viewers integer;
+  after_id uuid;
+begin
+  -- The cursor is the last row's "viewer_count|stream_id": viewers can change between pages, so a
+  -- stream may move, but no page repeats the one before it.
+  if cursor is not null then
+    begin
+      after_viewers := split_part(cursor, '|', 1)::integer;
+      after_id := split_part(cursor, '|', 2)::uuid;
+    exception when others then
+      raise exception 'invalid cursor' using errcode = 'invalid_parameter_value';
+    end;
+  end if;
+
+  return query
+  select
+    s.id, s.title, s.playback_id, s.playback_url, s.orientation, s.viewer_count, s.started_at,
+    p.id, p.username, p.avatar_url,
+    g.id, g.name, g.color,
+    (caller is not null and exists (
+      select 1 from public.follows fo where fo.follower_id = caller and fo.followee_id = s.user_id
+    )),
+    s.viewer_count::text || '|' || s.id::text
+  from public.streams s
+  join public.profiles p on p.id = s.user_id
+  join public.games g on g.id = s.game_id
+  where s.status = 'live'
+    and (game is null or s.game_id = game)
+    and (
+      caller is null
+      or (not private.is_blocked_by(caller, s.user_id) and not private.is_blocked_by(s.user_id, caller))
+    )
+    and (cursor is null or (s.viewer_count, s.id) < (after_viewers, after_id))
+  order by s.viewer_count desc, s.id desc
+  limit least(greatest(page_size, 1), 50);
+end;
+$$;
+
+comment on function public.get_live_streams(uuid, text, integer) is
+  'Live streams by viewers, all games or one (P3-DATA-03): the Discover "live now" row and the game '
+  'page. Same columns as get_feed without the score; streams hidden from the caller by blocks are left out.';
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-55\supabase\migrations\20261220000100_discover_rpcs.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:11)
+
+Now the pgTAP tests, using the seed's five live streams.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-55\supabase\tests\discover.test.sql`
+- **content**:
+
+```
+-- Discover RPCs (P3-DATA-03, #55). Run with `npm run db:test`.
+-- Uses supabase/seed.sql's five live streams:
+--   pixelpilot ...b001 Arena Shooter 1,243 viewers    combo_king ...b005 Fighting      412
+--   nova       ...b002 Battle Royale    87            kartqueen  ...b003 Kart Racing     6
+--   blockhead  ...b004 Block Builder     3            scroller   ...b006 follows pixelpilot and kartqueen
+begin;
+select plan(20);
+
+-- A pending stream in Arena Shooter: not live, so it's in no count and no list.
+insert into public.streams (user_id, title, game_id, status)
+values ('00000000-0000-4000-b000-000000000002', 'Warming up', '00000000-0000-4000-a000-000000000002', 'pending');
+
+-- ---------------------------------------------------------------------------
+-- Signed out
+-- ---------------------------------------------------------------------------
+set local role anon;
+set local request.jwt.claims = '{"role": "anon"}';
+
+select is(
+  (select count(*)::int from public.get_discover_games()),
+  (select count(*)::int from public.games),
+  'every game gets a tile, live or not'
+);
+select is(
+  (select array_agg(slug) from (select slug from public.get_discover_games() limit 5) x),
+  array['arena-shooter', 'fighting', 'battle-royale', 'kart-racing', 'block-builder'],
+  'games with live streams come first, the most viewers first'
+);
+select results_eq(
+  $$ select live_count, viewer_count from public.get_discover_games() where slug = 'arena-shooter' $$,
+  $$ values (1, 1243) $$,
+  'a tile counts live streams only (not the pending one) and adds up their viewers'
+);
+select is(
+  (select array_agg(name) from (select name from public.get_discover_games() offset 5) x),
+  (select array_agg(name order by name) from public.games
+     where slug not in ('arena-shooter', 'fighting', 'battle-royale', 'kart-racing', 'block-builder')),
+  'games with nothing live follow, by name'
+);
+select ok(
+  (select bool_and(live_count = 0 and viewer_count = 0) from (select * from public.get_discover_games() offset 5) x),
+  'games with nothing live show 0 and 0'
+);
+select results_eq(
+  $$ select is_original, play_url, cover_art_url from public.get_discover_games() where slug = 'ringward' $$,
+  $$ values (true, 'https://ringward-umber.vercel.app', 'https://ringward-umber.vercel.app/cover.png') $$,
+  'a tile has what the game page needs: original, Play it link, cover'
+);
+
+select is(
+  (select array_agg(streamer_username) from public.get_live_streams()),
+  array['pixelpilot', 'combo_king', 'nova', 'kartqueen', 'blockhead'],
+  'live now: every live stream, the most viewers first'
+);
+select is(
+  (select array_agg(streamer_username) from public.get_live_streams('00000000-0000-4000-a000-000000000002')),
+  array['pixelpilot'],
+  'one game: only its live streams'
+);
+select is(
+  (select count(*)::int from public.get_live_streams('00000000-0000-4000-a000-000000000001')),
+  0, 'a game with nothing live gives no rows'
+);
+select ok(
+  (select bool_and(not is_followed) from public.get_live_streams()),
+  'nothing is followed when signed out'
+);
+select results_eq(
+  $$ select orientation::text, game_name from public.get_live_streams() where streamer_username = 'kartqueen' $$,
+  $$ values ('portrait', 'Kart Racing') $$,
+  'rows carry what the feed card needs, like get_feed'
+);
+select throws_ok(
+  $$ select * from public.get_live_streams(null, 'garbage') $$, '22023', null, 'bad cursors are rejected'
+);
+select is(
+  (with p1 as (select * from public.get_live_streams(null, null, 2)),
+        p2 as (select * from public.get_live_streams(null, (select next_cursor from p1 order by viewer_count limit 1), 2)),
+        p3 as (select * from public.get_live_streams(null, (select next_cursor from p2 order by viewer_count limit 1), 2))
+   select array_agg(streamer_username) from (
+     select streamer_username, 1 as pg, viewer_count from p1 union all
+     select streamer_username, 2, viewer_count from p2 union all
+     select streamer_username, 3, viewer_count from p3 order by pg, viewer_count desc) x),
+  array['pixelpilot', 'combo_king', 'nova', 'kartqueen', 'blockhead'],
+  'pages of 2 return every stream once, in order'
+);
+
+-- ---------------------------------------------------------------------------
+-- Signed in as scroller
+-- ---------------------------------------------------------------------------
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+
+select is(
+  (select array_agg(streamer_username order by streamer_username) from public.get_live_streams() where is_followed),
+  array['kartqueen', 'pixelpilot'],
+  'is_followed marks the streamers the caller follows'
+);
+
+-- scroller blocks combo_king: gone from the list and from Fighting's tile.
+insert into public.blocks (blocker_id, blocked_id)
+values ('00000000-0000-4000-b000-000000000006', '00000000-0000-4000-b000-000000000005');
+select ok(
+  not exists (select 1 from public.get_live_streams() where streamer_username = 'combo_king'),
+  'streams by people the caller blocked are hidden'
+);
+select results_eq(
+  $$ select live_count, viewer_count from public.get_discover_games() where slug = 'fighting' $$,
+  $$ values (0, 0) $$,
+  'and left out of their game''s counts'
+);
+
+-- pixelpilot blocks scroller: scroller no longer sees pixelpilot's stream either.
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+insert into public.blocks (blocker_id, blocked_id)
+values ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-b000-000000000006');
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000006", "role": "authenticated"}';
+select is(
+  (select count(*)::int from public.get_live_streams('00000000-0000-4000-a000-000000000002')),
+  0, 'streams by people who blocked the caller are hidden'
+);
+select results_eq(
+  $$ select live_count, viewer_count from public.get_discover_games() where slug = 'arena-shooter' $$,
+  $$ values (0, 0) $$,
+  'and left 
+… [543 more characters cut]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH" && cp -r ../gametime-wt-demo/node_modules/supabase node_modules_tmp 2>/dev/null; ls node_modules >/dev/null 2>&1 || echo "no node_modules here; using wt-demo's CLI"; SB="node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js"; rm -rf node_modules_tmp; $SB migration up --local 2>&1 | tail -3; $SB db lint --fail-on error 2>&1 | tail -2; $SB test db 2>&1 | tail -16
+```
+- **description**: `Apply the migration locally, lint, and run all DB tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-55\supabase\tests\discover.test.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+no node_modules here; using wt-demo's CLI
+{"applied":["C:\\Users\\sncha\\gametime-wt-55\\supabase\\migrations\\20261220000100_discover_rpcs.sql"],"message":"Migrations applied","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+/Users/sncha/gametime-wt-55/supabase/tests/stream_summary.test.sql ....... ok
+/Users/sncha/gametime-wt-55/supabase/tests/viewer_cooldowns.test.sql ..... ok
+/Users/sncha/gametime-wt-55/supabase/tests/viewer_counts.test.sql ........ ok
+
+Test Summary Report
+-------------------
+/Users/sncha/gametime-wt-55/supabase/tests/discover.test.sql           (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 20 tests but ran 0.
+/Users/sncha/gametime-wt-55/supabase/tests/feed.test.sql               (Wstat: 0 Tests: 29 Failed: 2)
+  Failed tests:  16-17
+/Users/sncha/gametime-wt-55/supabase/tests/stream_events.test.sql      (Wstat: 0 Tests: 27 Failed: 1)
+  Failed test:  27
+Files=12, Tests=210,  4 wallclock secs ( 0.25 usr  0.18 sys +  0.61 cusr  0.41 csys =  1.45 CPU)
+Result: FAIL
+error running container: exit 1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH" && SB="node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js"; $SB db reset --local 2>&1 | grep -v -i "new version\|recommend" | tail -3; D=docker; $D exec -i supabase_db_gametime psql -U postgres -v ON_ERROR_STOP=1 -q < supabase/tests/discover.test.sql 2>&1 | grep -v "^ok\|^$" | head -20
+```
+- **description**: `Reset local DB to seed and run the discover test directly`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Command did not complete within its 300s timeout and was moved to the background (ID: btt2argo6). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\btt2argo6.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:17)
+
+The database reset is taking longer than expected; it may be restarting the containers. I'll wait for it to finish.
+
+### 🧑 Me (2026-12-21 05:21)
+
+<task-notification>
+<task-id>btt2argo6</task-id>
+<tool-use-id>toolu_01H2EHC5prw1R29pwCjxb92F</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\btt2argo6.output</output-file>
+<status>completed</status>
+<summary>Background command "Reset local DB to seed and run the discover test directly" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `cat "C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/30307383-6e39-442d-9baf-5e661cf0cd71/tasks/btt2argo6.output" | tail -25`
+- **description**: `Read reset and discover test output`
+
+<details><summary>Result</summary>
+
+```
+Restarting containers...
+Finished supabase db reset on branch feat/discover-rpcs.
+{"version":"","message":"Reset local database.","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+ERROR:  function plan(integer) does not exist
+LINE 1: select plan(20);
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+[exited with code 0]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && (echo "begin; create extension if not exists pgtap with schema extensions; set search_path = public, extensions;"; sed '1,/^begin;/{/^begin;/d}' supabase/tests/discover.test.sql) | docker exec -i supabase_db_gametime psql -U postgres -q 2>&1 | grep -v "^ok" | head -20
+```
+- **description**: `Run the discover test with pgTAP loaded`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+plan  
+-------
+ 1..20
+(1 row)
+
+ERROR:  duplicate key value violates unique constraint "streams_one_active_per_user"
+DETAIL:  Key (user_id)=(00000000-0000-4000-b000-000000000002) already exists.
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:22)
+
+Seed users can have only one active stream, so I'll give the pending stream to `squadseeker`, who has none.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && sed -i "s/values ('00000000-0000-4000-b000-000000000002', 'Warming up'/values ('00000000-0000-4000-b000-000000000007', 'Warming up'/" supabase/tests/discover.test.sql && (echo "begin; create extension if not exists pgtap with schema extensions; set search_path = public, extensions;"; sed '1,/^begin;/{/^begin;/d}' supabase/tests/discover.test.sql) | docker exec -i supabase_db_gametime psql -U postgres -q -t 2>&1 | grep -v "^ *ok\|^ *$" | head -30
+```
+- **description**: `Rerun the discover test`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+1..20
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+[This command modified 1 file you've previously read: ..\gametime-wt-55\supabase\tests\discover.test.sql. Call Read before editing.]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:22)
+
+All 20 discover tests pass. Running the full suite the way CI does, plus lint and the generated types.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && SB="node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js"; $SB db lint --fail-on error 2>&1 | grep -i "error\|No schema" | head -3; $SB test db 2>&1 | grep -E "discover|Result|Files=|Failed" ; $SB gen types typescript --local > src/lib/database.types.ts 2>/dev/null; git diff --stat src/lib/database.types.ts; git diff src/lib/database.types.ts | grep '^[+-]' | grep -v '^+++\|^---' | cut -c1-150 | head -20
+```
+- **description**: `Run lint, all DB tests and regenerate types`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+No schema errors found
+/Users/sncha/gametime-wt-55/supabase/tests/discover.test.sql ............. ok
+Files=12, Tests=230,  4 wallclock secs ( 0.29 usr  0.22 sys +  0.43 cusr  0.40 csys =  1.34 CPU)
+Result: PASS
+warning: in the working copy of 'src/lib/database.types.ts', LF will be replaced by CRLF the next time Git touches it
+ src/lib/database.types.ts | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+warning: in the working copy of 'src/lib/database.types.ts', LF will be replaced by CRLF the next time Git touches it
++"get_discover_games":
++{ Args: Record<PropertyKey, never>; Returns: {
++              "color": string,"cover_art_url": string,"game_id": string,"is_original": boolean,"live_count": number,"name": string,"play_url": string
++            }[]
++                           },
++"get_live_streams":
++{ Args: { "cursor"?: string,"game"?: string,"page_size"?: number }; Returns: {
++              "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"next_cursor": string,"orientation": Database["public
++            }[]
++                           },
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:22)
+
+All 230 database tests pass, the lint is clean and the types are regenerated. Checking where the docs list the RPCs, so I can add the two new ones.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-55 && grep -rn "get_usually_live\|get_stream_summary" --include=*.md . | grep -v node_modules | cut -c1-200 | head`
+- **description**: `Find docs that list database functions`
+
+<details><summary>Result</summary>
+
+```
+./AGENTS.md:122:| Stream summary | `get_stream_summary(stream_id)` (P3-DATA-05, migration `20261209000200`): for the end-of-stream screen (P3-APP-04), the streamer only (others get error `42501`): sta
+./AGENTS.md:126:| Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (u
+./docs/backlog.md:262:- [ ] `get_usually_live(max_rows, favorite_game_ids)`: streamers who streamed in the last 7 days and aren't live now, with their latest stream's game and end time; followed strea
+./docs/backlog.md:685:- [ ] `get_stream_summary(stream_id)` for the owner: duration, peak viewers, new followers during the stream, chat and reaction counts
+./PHASE_2_PLAN.md:64:  `get_usually_live` call the new one. Merged Dec 7, 2026 (#159); pushed to the hosted project Dec 8, 2026
+./PHASE_2_PLAN.md:99:  `get_usually_live` (#22 re-scoped Dec 3, 2026 by decision 023: no schedule card). pgTAP tests in
+./PHASE_3_PLAN.md:70:  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+./PHASE_3_PLAN.md:156:- #42 summary (Reece) reads `get_stream_summary` from #175 (Sudip).
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && python -I - <<'EOF'
+p='AGENTS.md'; s=open(p,encoding='utf-8').read()
+lines=s.split('\n')
+i=next(k for k,l in enumerate(lines) if l.startswith('| Feed and profile RPCs |'))
+lines.insert(i+1,"| Discover RPCs | `get_discover_games()` (every game with its live stream count and total viewers, busiest first, then by name) and `get_live_streams(game, cursor, page_size)` (live streams by viewers, all games or one, same columns as `get_feed` without the score, cursor `viewer_count\\|stream_id`), P3-DATA-03, migration `20261220000100`. Both hide streams by people the caller blocked or who blocked them, and leave them out of the counts. Search is cut to v2 (decision 032). Tests in `supabase/tests/discover.test.sql` |")
+s='\n'.join(lines)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+p='PHASE_3_PLAN.md'; s=open(p,encoding='utf-8').read()
+anchor="""- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+  draft). #143 and #145 need one local end-to-end run before merging
+"""
+add=anchor+"""- [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
+  `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
+  "live now" row and the game page, with the feed's block filtering. Migration `20261220000100`,
+  pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
+  page (#47) use them
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git add -A supabase src/lib/database.types.ts AGENTS.md PHASE_3_PLAN.md && git status --short && git commit -q -m "Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)" && git push -q -u origin feat/discover-rpcs 2>&1 | grep -v "^remote:" | tail -1; git log -1 --format='%h %an'
+```
+- **description**: `Document the RPCs, commit and push the discover branch`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/database.types.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/migrations/20261220000100_discover_rpcs.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/tests/discover.test.sql', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+M  src/lib/database.types.ts
+A  supabase/migrations/20261220000100_discover_rpcs.sql
+A  supabase/tests/discover.test.sql
+04febd5 sudip
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-55.md`
+- **content**:
+
+```
+Closes #55 (assigned to me Dec 20, 2026).
+
+The two reads the Discover tab (#46) and the game page (#47) need. Search is cut to v2 with #48 (decision 032), so it's not here.
+
+## What changed
+Migration `20261220000100_discover_rpcs.sql`:
+- **`get_discover_games()`**: every game with `live_count` and total `viewer_count` of its live streams, plus what a tile and the game page need (`slug`, `name`, `color`, `cover_art_url`, `is_original`, `play_url`). Games with something live come first, busiest first, then the rest by name.
+- **`get_live_streams(game default null, cursor default null, page_size default 20)`**: live streams ordered by viewers, for all games (the "live now" row) or one (the game page). Same columns as `get_feed` without `score`, so the feed card can show them and #47's filtered feed can open on them. Keyset pages with cursor `viewer_count|stream_id`; a bad cursor gives `22023`; page size is clamped to 1–50 like `get_feed`.
+- **Blocks:** both use the same check as `get_feed` (`private.is_blocked_by` both ways). A signed-in caller doesn't see streams by people they blocked or who blocked them, and those streams are left out of the tile counts too, so a tile never says "2 live" over a game page with 1.
+- Both are `security invoker` with an empty `search_path`; everything they read is already public.
+- `src/lib/database.types.ts` regenerated (`npm run db:types`), AGENTS.md (where things live), PHASE_3_PLAN.md Status.
+
+## Tests
+`supabase/tests/discover.test.sql`, 20 pgTAP tests on the seed: every game gets a tile; order and counts; a pending stream isn't counted; zero rows for a game with nothing live; the original game's Play it link and cover; `is_followed`; orientation; bad cursor; pages of 2 cover every stream once; blocks both ways hide the stream and drop it from the counts and the tile order; one person's blocks hide nothing from anyone else.
+
+## Checks
+Run on my PC against local Supabase (Docker works now):
+- [x] `supabase db lint --fail-on error`: no schema errors
+- [x] `supabase test db`: 230 pass in 12 files
+- [x] generated types match the schema
+
+## Merge note
+#210 (follow and unfollow) also adds a line under "In review" in PHASE_3_PLAN.md, at the same spot. Whichever merges second needs that one-line conflict fixed: keep both lines. After merging, the migration has to be pushed to the hosted project (`supabase db push`).
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-55.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && gh pr create -R rresnik2/gametime --base main --head feat/discover-rpcs --title "Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)" --body-file C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/pr-55.md
+```
+- **description**: `Open the PR for 55`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/211
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:23)
+
+#211 is open. Checking CI on both new PRs once.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 210 211; do gh pr view $n -R rresnik2/gametime --json statusCheckRollup --jq '"#'$n' " + ([.statusCheckRollup[]|select((.name//.context)|test("Vercel")|not)|"\(.name|split(" ")[0])=\(.conclusion//.status)"]|join(" "))'; done
+```
+- **description**: `Check CI status on 210 and 211`
+
+<details><summary>Result</summary>
+
+```
+#210 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#211 App= Database= Edge= Game= Engine=
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:23)
+
+#210 is green; #211's CI has just started. Updating the log and HISTORY.md.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - logs/artifact-5-gametime.md <<'EOF'
+import sys,re
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+anchor="which I pushed. No new PRs needed.\n"
+add=anchor+"""- *"start on follow and unfollow and next issues"*. I assigned myself to #45 and #55 first.
+  - **Analysis (#45):** most of it had shipped with #154 and #156 (buttons on the feed card, mini-profile and profile, optimistic counts, the Following feed). Missing: the haptic, a guard against a double tap racing an insert and a delete, and profile screens that update when a follow is saved elsewhere.
+  - **Added:** [#210](https://github.com/rresnik2/gametime/pull/210) (closes #45, `f201fda`, `8fd7f2b`): one shared `toggleFollow` in `src/features/feed/follow.ts` used by every follow button, with a light haptic on iOS and Android and the double-tap guard; `useProfile` listens to `onFollowSaved`. New unit tests plus a profile screen test; lint and typecheck pass, 137 app tests pass (the 2 legal-doc tests fail only on Windows line endings). CI green. I couldn't check it in the web app: Expo's dev server ran out of memory on my PC while bundling. Signed-out follow still opens sign-up; the sheet is #52.
+  - **Added:** [#211](https://github.com/rresnik2/gametime/pull/211) (closes #55, `04febd5`): migration `20261220000100` with `get_discover_games()` (game tiles with live count and viewers) and `get_live_streams(game, cursor, page_size)` (live streams by viewers, all games or one, same columns as `get_feed`), both with the feed's block filtering, which also applies to the tile counts. 20 new pgTAP tests; locally the lint is clean and all 230 database tests pass. Types regenerated. The first time I ran database tests on my own PC instead of waiting on CI.
+  - **Fixed (local):** my end-to-end test streams had broken two older database tests locally, so I reset the local database to the seed (`supabase db reset`).
+  - **Analysis:** #210 and #211 both add a line at the same spot in PHASE_3_PLAN.md, so whichever merges second has a one-line conflict. Next in line, #46 (Discover tab) and #47 (game page), need #211 and the hi-fi mockups in #199, both still in review.
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+s=re.sub(r'^\*\*Last updated:\*\*.*$',"**Last updated:** 2026-12-20 (#210 follow and unfollow, #211 Discover RPCs; end-to-end runs of #143 and #181; local Docker working; IVS still pending)",s,count=1,flags=re.M)
+s=s.rstrip('\n')+"\n| 2026-12-20 | Phase 18: #210 (closes #45) and #211 (closes #55), Reece's tickets taken by me |\n"
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git commit -qam "Artifact 5 log: #210 follow and unfollow, #211 Discover RPCs" && git push -q 2>&1 | tail -1; git log -1 --format='%h'; python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i "14s/nothing mergeable without Reece's approval)/nothing mergeable without Reece's approval; #210 follow and unfollow in \`gametime-wt-45\`, #211 Discover RPCs in \`gametime-wt-55\`)/" HISTORY.md && grep -c 'gametime-wt-55' HISTORY.md; grep -c -E 'sb_secret_[A-Za-z0-9]{8}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9]{20}|@gmail\.com' HISTORY.md; git commit -qam "HISTORY.md: Dec 20, #210 and #211" && git push -q origin sudip/history 2>&1 | tail -1; git log -1 --format='%h'
+```
+- **description**: `Update and push the log and HISTORY.md`
 
 ---
