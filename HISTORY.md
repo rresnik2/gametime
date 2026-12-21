@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `f954767 HISTORY.md: Dec 19 session (Reece's PRs, D1 check) (2026-12-19)`
-- **Last updated:** 2026-12-19, 14 Claude Code session(s) in this file
-- **Most recently active session:** "Check Reece's merges, merge his PRs, D1 status" (last active 2026-12-20)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Docker blocked on Windows' Virtual Machine Platform feature (needs `wsl --install --no-distribution` as admin and a restart), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Branch when this file was last updated:** `sudip/history`, latest commit `bbff08a HISTORY.md: Dec 19 session, Docker finding (2026-12-19)`
+- **Last updated:** 2026-12-20, 14 Claude Code session(s) in this file
+- **Most recently active session:** "Check Reece's merges, merge his PRs, D1 status" (last active 2026-12-21)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -37,7 +37,7 @@ The full step-by-step record follows, oldest session first.
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
-| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-20 | 3 |
+| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 9 |
 
 ## Where each session ended
 
@@ -289,19 +289,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Yes. Your own open issues are all waiting on IVS, Reece's admin steps or a playtest, but this work isn't blocked by any of those:
-> 
-> **Your own blocker (I'd do this first)**
-> - **Get Docker working on your PC.** #143 and #181 are already approved, and #143 → #145 is stuck behind the same check. All three wait only on an end-to-end run against a local Supabase, which needs Docker. Docker Desktop never finished installing on Dec 14 because WSL had no Linux distro set up. Fixing that also lets you run database tests locally instead of waiting on CI.
-> 
-> **Reece's issues that are open and have no PR**
-> - **#45 Follow and unfollow.** It's small, and it unblocks #52 (signed-out prompts). Reactions (#44) and parts of Discover need it too.
-> - **#55 Discover RPCs** (the backend queries for Discover). These come before the Discover tab (#46), the game page (#47) and search results (#48).
-> - **#20 Avatars storage bucket** and **#15 Edit profile**, a matched pair.
-> - **#185 Contact the GameTime team**, a small safety item.
-> - **#17 Web and tablet feed layout.** This is close to what your Dec 14 phone screenshots showed: the sidebar crops the video sideways. #93 (landscape full screen) already has PR #95, so I left it out.
-> 
-> **One caution:** you already have 17 PRs waiting on Reece. More PRs won't merge any faster, so Docker gets the most out of work that's already done. If you pick one of Reece's issues, I'll assign you to it before starting, as you decided on Dec 14.
+> All 210 database tests pass locally, the same as CI. Recording this in the log, memory and HISTORY.md.
 
 ---
 
@@ -80497,7 +80485,7 @@ cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/his
 ## Session: Check Reece's merges, merge his PRs, D1 status
 
 - Transcript id: `30307383-6e39-442d-9baf-5e661cf0cd71`
-- Dates (UTC): 2026-12-20 04:59 → 2026-12-20 05:08
+- Dates (UTC): 2026-12-20 04:59 → 2026-12-21 04:25
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-20 04:59)
@@ -81602,5 +81590,823 @@ d97c247 sudip
 python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i '14s/IVS still pending verification, plus `gametime-wt-\*` worktrees)/IVS still pending verification, Docker blocked on Windows'"'"' Virtual Machine Platform feature (needs `wsl --install --no-distribution` as admin and a restart), plus `gametime-wt-*` worktrees)/' HISTORY.md && grep -c 'Virtual Machine Platform feature' HISTORY.md && git commit -qam "HISTORY.md: Dec 19 session, Docker finding" && git log -1 --format='%h %an'
 ```
 - **description**: `Refresh this session in HISTORY.md and commit`
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 14 session(s), 3.61 MB; updated 'Check Reece's merges, merge his PRs, D1 status' from 30307383-6e39-442d-9baf-5e661cf0cd71.jsonl
+4
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+bbff08a sudip
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Docker can't start because Windows' Virtual Machine Platform feature is off, so WSL 2 can't run. Virtualization is already on in your firmware. You need to run one admin command and restart, then I can finish the Docker and Supabase setup. Log and HISTORY.md are committed but not pushed.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-20 05:08)
+
+I found why Docker never finished installing on Dec 14, but the fix needs admin rights and a restart, so you'll have to run it.
+
+**The cause:** Docker Desktop is installed (just for your user account), and virtualization is already turned on in your PC's firmware. But a Windows feature called **Virtual Machine Platform** is off. Windows Home has no Hyper-V, so Docker has to run through WSL 2, and WSL 2 can't start without that feature.
+
+**What you need to do:**
+1. Open PowerShell **as administrator** (Start → type "PowerShell" → right-click → Run as administrator) and run:
+```powershell
+wsl --install --no-distribution
+```
+2. Restart your PC.
+3. Open Docker Desktop from the Start menu and wait until it says "Engine running". You don't need to install Ubuntu, because Docker sets up its own Linux environment.
+
+Then tell me "Docker's up". I'll check it works, start the local Supabase in the GameTime checkout, and run the database tests. After that come the end-to-end runs that #143 → #145 and #181 are waiting on.
+
+I added this to the GameTime log (`d97c247`) and `HISTORY.md` (`bbff08a`). Both are committed but not pushed.
+
+### 🧑 Me (2026-12-21 03:48)
+
+docker engine is starting
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Check WSL and Docker Desktop state",
+  "status": "completed"
+ },
+ {
+  "content": "Enable Virtual Machine Platform (you)",
+  "status": "completed"
+ },
+ {
+  "content": "Wait for Docker engine to be ready",
+  "status": "in_progress"
+ },
+ {
+  "content": "Start local Supabase and run DB tests",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `I'll wait for the engine, then start local Supabase and run the database tests.`
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"; for i in $(seq 1 36); do if "$D" info --format '{{.ServerVersion}} {{.OperatingSystem}} cpus={{.NCPU}} mem={{.MemTotal}}' 2>/dev/null; then ok=1; break; fi; sleep 5; done; [ -z "$ok" ] && echo "not ready after 3 min" && "$D" info 2>&1 | tail -5; wsl.exe -l -v 2>&1 | tr -d '\0'
+```
+- **description**: `Wait up to 3 minutes for the Docker engine`
+- **timeout**: `240000`
+
+<details><summary>Result</summary>
+
+```
+cpus=0 mem=0
+  NAME              STATE           VERSION
+* docker-desktop    Running         2
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `D="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"; sleep 20; "$D" version 2>&1 | tail -12; "$D" run --rm hello-world 2>&1 | head -3`
+- **description**: `Check Docker server and run a test container`
+- **timeout**: `180000`
+
+<details><summary>Result</summary>
+
+```
+Built:            Thu Sep  3 21:51:20 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.4
+  GitCommit:        db8809540e1a7a9da5d518876894933ff55692ab
+ runc:
+  Version:          1.4.3
+  GitCommit:        v1.4.3-0-gbb14dabe
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:49)
+
+Docker works. Now setting up local Supabase in a clean worktree of `main` and checking how CI runs the database tests.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin && git worktree list | head -40 | awk '{print $1, $3}'; ls .github/workflows; grep -n -A25 -i 'database' .github/workflows/ci.yml | grep -E 'run:|name:|uses:' | head -30
+```
+- **description**: `List worktrees and read CI database job`
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime [feat/game-sessions-realtime]
+C:/Users/sncha/gametime/.claude/worktrees/agent-a1b85ef7731bf679c [docs/obs-guide-content]
+C:/Users/sncha/gametime-wt-103 [feat/ringward-host-signin]
+C:/Users/sncha/gametime-wt-104 [feat/ringward-viewer-raids]
+C:/Users/sncha/gametime-wt-105 [feat/ringward-online-duo]
+C:/Users/sncha/gametime-wt-107 [feat/ringward-launch]
+C:/Users/sncha/gametime-wt-128 [feat/biosphere-realtime-policies]
+C:/Users/sncha/gametime-wt-129 [feat/biosphere-omen]
+C:/Users/sncha/gametime-wt-130 [feat/biosphere-deploy]
+C:/Users/sncha/gametime-wt-131 [feat/biosphere-stream-panel]
+C:/Users/sncha/gametime-wt-132 [feat/biosphere-host-omens]
+C:/Users/sncha/gametime-wt-27 [docs/close-27-ringward-setup]
+C:/Users/sncha/gametime-wt-28 [docs/close-28-core-loop]
+C:/Users/sncha/gametime-wt-29 [feat/ringward-round-flow]
+C:/Users/sncha/gametime-wt-30 [docs/ringward-obs-phone-check]
+C:/Users/sncha/gametime-wt-31 [docs/playtest-1-in-app]
+C:/Users/sncha/gametime-wt-35 [design/hifi-phase3]
+C:/Users/sncha/gametime-wt-36 [docs/close-36-ringward-ci]
+C:/Users/sncha/gametime-wt-39 [feat/go-live-setup]
+C:/Users/sncha/gametime-wt-40 [feat/live-dashboard]
+C:/Users/sncha/gametime-wt-43 [feat/chat-overlay]
+C:/Users/sncha/gametime-wt-49 [feat/report-and-block]
+C:/Users/sncha/gametime-wt-50 [feat/share-stream]
+C:/Users/sncha/gametime-wt-51 [feat/chat-filter-settings]
+C:/Users/sncha/gametime-wt-53 [feat/stream-caps-housekeeping]
+C:/Users/sncha/gametime-wt-54 [feat/chat-filters]
+C:/Users/sncha/gametime-wt-56 [feat/moderation-runbook]
+C:/Users/sncha/gametime-wt-57 [feat/stream-summary]
+C:/Users/sncha/gametime-wt-58 [feat/production-games-list]
+C:/Users/sncha/gametime-wt-59 [feat/create-live-stream]
+C:/Users/sncha/gametime-wt-60 [feat/video-webhook]
+C:/Users/sncha/gametime-wt-60-stop [fix/stop-unclaimed-broadcasts]
+C:/Users/sncha/gametime-wt-63 [feat/ringward-final-art]
+C:/Users/sncha/gametime-wt-64 [feat/ringward-sound]
+C:/Users/sncha/gametime-wt-68 [docs/obs-guide-screenshots]
+C:/Users/sncha/gametime-wt-70 [ci/edge-functions]
+C:/Users/sncha/gametime-wt-71 [docs/provider-secrets]
+C:/Users/sncha/gametime-wt-79 [feat/fallback-loop]
+C:/Users/sncha/gametime-wt-88 [docs/cost-usage-check]
+C:/Users/sncha/gametime-wt-demo [pr-200]
+ci-triage.yml
+ci.yml
+35:    name: Database (migrations, seed, RLS tests)
+38-      - uses: actions/checkout@v5
+39-      - uses: actions/setup-node@v5
+43-      - run: npm ci
+46-      - name: Start Supabase (applies migrations and seed)
+47-        
+… [774 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-demo && git status --short | head; git checkout -q --detach origin/main && git log -1 --format='%h %s' && git diff --quiet HEAD@{1} HEAD -- package-lock.json && echo "lockfile unchanged" || echo "lockfile changed"
+```
+- **description**: `Move the demo worktree to current main`
+
+<details><summary>Result</summary>
+
+```
+M package-lock.json
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+lockfile unchanged
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-demo && export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH" && npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit > C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start.log 2>&1; echo "exit $?"; tail -25 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start.log | sed -E 's/(eyJ[A-Za-z0-9._-]{10})[A-Za-z0-9._-]*/\1…/g; s/(sb_(secret|publishable)_)[A-Za-z0-9_-]+/\1…/g'
+```
+- **description**: `Start local Supabase as CI does`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b67q1lu4t. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\b67q1lu4t.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:50)
+
+Docker's engine is up (a test container pulled fine). Local Supabase is now starting the same way CI does: first run downloads the database images, so it takes a few minutes.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:50)
+
+Waiting for Supabase to finish starting.
+
+### 🧑 Me (2026-12-21 03:50)
+
+is supabase up yet?
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/30307383-6e39-442d-9baf-5e661cf0cd71/tasks/b67q1lu4t.output"; echo ---; tail -5 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start.log | sed -E 's/(eyJ[A-Za-z0-9._-]{10})[A-Za-z0-9._-]*/\1…/g; s/(sb_(secret|publishable)_)[A-Za-z0-9_-]+/\1…/g'
+```
+- **description**: `Check Supabase start progress`
+
+<details><summary>Result</summary>
+
+```
+---
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"; "$D" ps --format '{{.Names}}\t{{.Status}}'; echo ---; "$D" images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | head; wc -c C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start.log
+```
+- **description**: `List running containers and pulled images`
+
+<details><summary>Result</summary>
+
+```
+---
+hello-world:latest 25.9kB
+0 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start.log
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:50)
+
+Not yet, and it doesn't look like it's started at all: no containers, no images pulled, and the log is empty. Checking what the process is doing.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'supabase' } | Select-Object ProcessId, Name, @{n='Cmd';e={$_.CommandLine.Substring(0,[Math]::Min(160,$_.CommandLine.Length))}}, CreationDate | Format-List; Test-Path C:\Users\sncha\gametime-wt-demo\node_modules\supabase\bin; Get-ChildItem C:\Users\sncha\gametime-wt-demo\node_modules\supabase\bin -ErrorAction SilentlyContinue | Select-Object Name, Length
+```
+- **description**: `Find the Supabase process and check its CLI binary`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+ProcessId    : 21404
+Name         : bash.exe
+Cmd          : "C:\Program Files\Git\bin\bash.exe" -c "source 
+               /c/Users/sncha/.claude/shell-snapshots/snapshot-bash-1797824908208-63nwt9.sh 2>/dev/null || true && 
+               export TEMP='
+CreationDate : 12/20/2026 7:50:14 PM
+
+ProcessId    : 14432
+Name         : bash.exe
+Cmd          : "C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "source 
+               /c/Users/sncha/.claude/shell-snapshots/snapshot-bash-1797824908208-63nwt9.sh 2>/dev/null || true && ex
+CreationDate : 12/20/2026 7:50:14 PM
+
+ProcessId    : 18444
+Name         : bash.exe
+Cmd          : "C:\Program Files\Git\usr\bin\bash.exe" "/c/Program Files/nodejs/npx" supabase start -x 
+               storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailp
+CreationDate : 12/20/2026 7:50:15 PM
+
+ProcessId    : 4348
+Name         : bash.exe
+Cmd          : "C:\Program Files\Git\usr\bin\bash.exe" "/c/Program Files/nodejs/npx" supabase start -x 
+               storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailp
+CreationDate : 12/20/2026 7:50:20 PM
+
+ProcessId    : 15448
+Name         : node.exe
+Cmd          : "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" supabase 
+               start -x storage-api,imgproxy,studio,edge-runtime,logflare
+CreationDate : 12/20/2026 7:50:20 PM
+
+ProcessId    : 17584
+Name         : cmd.exe
+Cmd          : C:\WINDOWS\system32\cmd.exe /d /s /c supabase start -x 
+               storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit
+CreationDate : 12/20/2026 7:50:38 PM
+
+ProcessId    : 15236
+Name         : node.exe
+Cmd          : "node"   "C:\Users\sncha\gametime-wt-demo\node_modules\.bin\\..\supabase\dist\supabase.js" start -x 
+               storage-api,imgproxy,studio,edge-runtime,logflare,vector,sup
+CreationDate : 12/20/2026 7:50:38 PM
+
+ProcessId    : 20272
+Name         : supabase.exe
+Cmd          : C:\Users\sncha\gametime-wt-demo\node_modules\@supabase\cli-windows-x64\bin\supabase.exe start -x 
+               storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavi
+CreationDate : 12/20/2026 7:50:39 PM
+
+ProcessId    : 20856
+Name         : docker.exe
+Cmd          : docker pull public.ecr.aws/supabase/postgrest:v14.18
+CreationDate : 12/20/2026 7:50:46 PM
+
+ProcessId    : 15420
+Name         : docker.exe
+Cmd          : docker pull public.ecr.aws/sup
+… [708 more characters cut]
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-Date -Format "h:mm tt"; $n=Get-NetAdapterStatistics | Measure-Object ReceivedBytes -Sum; Start-Sleep 10; $m=Get-NetAdapterStatistics | Measure-Object ReceivedBytes -Sum; "{0:N1} MB/s download" -f (($m.Sum-$n.Sum)/10MB)
+```
+- **description**: `Show time and current download speed`
+
+<details><summary>Result</summary>
+
+```
+7:51 PM
+2.9 MB/s download
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:51)
+
+Not yet, but it's working. It started about a minute ago and is downloading Supabase's six images (Postgres, auth, realtime, the API and two others) at about 3 MB/s. That's roughly 1.5 GB, so expect 8–10 minutes on this first run. Later starts skip the download and take seconds.
+
+When it finishes I'll run the same checks as CI's Database job: schema lint, then the database tests.
+
+### 🧑 Me (2026-12-21 03:54)
+
+is it done downloading yet?
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+date +%H:%M; D="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"; "$D" images --format '{{.Repository}}:{{.Tag}} {{.Size}}'; echo ---; "$D" ps --format '{{.Names}}\t{{.Status}}'; echo ---; tail -c 600 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start.log | sed -E 's/(eyJ[A-Za-z0-9._-]{10})[A-Za-z0-9._-]*/\1…/g; s/(sb_(secret|publishable)_)[A-Za-z0-9_-]+/\1…/g'
+```
+- **description**: `Check pulled images, containers and log`
+
+<details><summary>Result</summary>
+
+```
+19:54
+public.ecr.aws/supabase/realtime:v2.154.0 560MB
+hello-world:latest 25.9kB
+public.ecr.aws/supabase/postgrest:v14.18 28MB
+public.ecr.aws/supabase/kong:2.8.1 203MB
+---
+---
+lete
+7fd1ebe418b5: Pull complete
+881fc932939e: Pull complete
+f0400f4b55b0: Pull complete
+64d7d1ec7945: Pull complete
+dc784c2309cc: Pull complete
+6f54f1dd9f06: Pull complete
+ac69af806a7e: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:c56af0fbfd06362a1d3bea30a6419cc616240852d2a50cb4c2f41aeef5ee7b00
+Status: Downloaded newer image for public.ecr.aws/supabase/realtime:v2.154.0
+public.ecr.aws/supabase/realtime:v2.154.0
+d22c69a95cf4: Pull complete
+2cfab517365c: Pull complete
+a8de9fa05220: Pull complete
+3d7229f68518: Pull complete
+86db7dae1346: Pull complete
+80148111fcae: Download complete
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:54)
+
+Not quite. 3 of the 6 images are in (realtime, the API and the gateway, about 790 MB), 4 minutes after it started. Still downloading are Postgres (the biggest), auth and postgres-meta. Given the speed so far, it should finish in about 4–6 more minutes, and then the database containers start. I'll run the tests as soon as it's up.
+
+### 🧑 Me (2026-12-21 03:57)
+
+<task-notification>
+<task-id>b67q1lu4t</task-id>
+<tool-use-id>toolu_01XPZ9Xb4jUrPCK7pp2nm9V5</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\b67q1lu4t.output</output-file>
+<status>completed</status>
+<summary>Background command "Start local Supabase as CI does" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/30307383-6e39-442d-9baf-5e661cf0cd71/tasks/b67q1lu4t.output" | sed -E 's/(eyJ[A-Za-z0-9._-]{10})[A-Za-z0-9._-]*/\1…/g; s/(sb_(secret|publishable)_)[A-Za-z0-9_-]+/\1…/g'
+```
+- **description**: `Read Supabase start result`
+
+<details><summary>Result</summary>
+
+```
+exit 1
+95c0b1045d3d: Pull complete
+ca389af886c1: Pull complete
+cdd1b2e886ba: Pull complete
+cae00ac9a98c: Pull complete
+baad892d8695: Pull complete
+9c398e8a1d0d: Pull complete
+186188a9f860: Pull complete
+4ff60893f8f2: Pull complete
+5ce5de1b09af: Pull complete
+0b6fc42982ba: Pull complete
+b8cdc67a77bc: Pull complete
+99895586fb82: Pull complete
+23c1d1b1d9ca: Pull complete
+aa6f2f0ab615: Pull complete
+07216545a07e: Pull complete
+c2698b0ac0ed: Pull complete
+bf78558098b8: Pull complete
+cfcc7ec69c9e: Pull complete
+9f24780eb768: Pull complete
+Digest: sha256:eca9f664ced0c453ae499e75bb503283831c94f2eef69fc2e69bf86f70278ddc
+Status: Downloaded newer image for public.ecr.aws/supabase/postgres:17.11.0.019
+public.ecr.aws/supabase/postgres:17.11.0.019
+Starting database...
+Stopping containers...
+{"_tag":"Error","error":{"code":"ContainerStartError","message":"failed to start docker container \"supabase_db_gametime\": Error response from daemon: ports are not available: exposing port TCP 0.0.0.0:54322 -> 127.0.0.1:0: listen tcp 0.0.0.0:54322: bind: An attempt was made to access a socket in a way forbidden by its access permissions.\nfailed to start containers: a39eae33aece13c996a4a771dd60a191848b97af5d9636450730998a9a5162e9"}}
+
+[exited with code 0]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:57)
+
+Images all downloaded, but the database container couldn't open port 54322. Checking whether Windows has reserved that port.
+
+**Tool call — `PowerShell`**
+
+- **command**: `netsh interface ipv4 show excludedportrange protocol=tcp; Get-NetTCPConnection -LocalPort 54320,54321,54322,54323,54324 -ErrorAction SilentlyContinue | Select-Object LocalPort,State,OwningProcess`
+- **description**: `Show Windows reserved TCP port ranges`
+
+<details><summary>Result</summary>
+
+```
+Protocol tcp Port Exclusion Ranges
+
+Start Port    End Port      
+----------    --------      
+      5357        5357      
+     50000       50059     *
+     53847       53946      
+     53947       54046      
+     54047       54146      
+     54147       54246      
+     54247       54346      
+
+* - Administered port exclusions.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Docker works and all of Supabase's images are downloaded. The database couldn't start because Windows reserved ports 54247–54346 after you turned on Virtual Machine Platform, and Supabase needs 54321–54324. Restarting Windows' NAT service as admin should release them; nothing is running now.
+```
+- **ask**: `Will you run the two admin commands to restart Windows NAT?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Done, retry Supabase"
+ },
+ {
+  "label": "Change ports instead"
+ }
+]
+```
+- **blocked**: `true`
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 03:57)
+
+The download finished, but Supabase didn't start. Windows wouldn't let the database container use port 54322.
+
+**Why:** Turning on Virtual Machine Platform also turned on Windows' virtual network service (WinNAT). It reserves blocks of ports for itself, and on your PC it grabbed 53847–54346. That range includes every port Supabase uses locally (54321 for the API, 54322 for the database, and so on). Nothing else is using them; Windows has simply reserved them.
+
+**Fix (needs admin):** restart the network service so it gives those ports back. In an **admin** PowerShell:
+```powershell
+net stop winnat
+```
+```powershell
+net start winnat
+```
+Docker may lose its network briefly. If `docker` gives errors afterwards, quit Docker Desktop and open it again.
+
+Once you've done that, I'll check the ports are free, start Supabase again and run CI's database checks. The images are already downloaded, so it should take under a minute.
+
+**Other option (no admin):** I could move Supabase to different ports in your local copy only. But the app's `.env`, the demo scripts and the docs all expect 54321, so that adds friction every time. I'd only do it if the reservation keeps coming back after restarts.
+
+### 🧑 Me (2026-12-21 04:02)
+
+docker is up
+
+**Tool call — `PowerShell`**
+
+- **command**: `netsh interface ipv4 show excludedportrange protocol=tcp | Select-String '\d'; & "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe" info --format '{{.ServerVersion}}'`
+- **description**: `Check reserved ports and Docker engine`
+
+<details><summary>Result</summary>
+
+```
+5357        5357      
+     50000       50059     *
+     53847       53946      
+     53947       54046      
+     54047       54146      
+     54147       54246      
+     54247       54346      
+29.8.0
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:03)
+
+Docker's engine is running (29.8.0), but the ports are still reserved: Windows still holds 53847–54346, which includes all of Supabase's ports (54321–54324). So starting it would fail the same way.
+
+Either the two `winnat` commands didn't run in an **admin** window, or WinNAT grabbed the same range again when Docker started. Running them while Docker Desktop is closed usually works:
+
+1. Quit Docker Desktop (right-click the whale icon in the taskbar → Quit Docker Desktop).
+2. In an admin PowerShell:
+```powershell
+net stop winnat
+```
+```powershell
+net start winnat
+```
+3. Open Docker Desktop again.
+
+Tell me when that's done and I'll check the ports before starting Supabase. If the range is still reserved after that, I'll switch your local copy to different ports instead.
+
+### 🧑 Me (2026-12-21 04:18)
+
+its runing again
+
+**Tool call — `PowerShell`**
+
+- **command**: `netsh interface ipv4 show excludedportrange protocol=tcp | Select-String '\d'; & "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe" info --format '{{.ServerVersion}}'`
+- **description**: `Check reserved ports and Docker engine`
+
+<details><summary>Result</summary>
+
+```
+5357        5357      
+     50000       50059     *
+29.10.2
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:18)
+
+Ports are free now. Starting Supabase.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-demo && export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH" && npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit > C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start2.log 2>&1; echo "exit $?"; tail -30 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/sb-start2.log | grep -v -i -E 'key|secret|jwt|eyJ|sb_'
+```
+- **description**: `Start local Supabase again`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+exit 0
+f8eb020c9937: Pull complete
+2ece82871a5b: Pull complete
+24f10868507b: Pull complete
+fb65e5be681f: Pull complete
+3179fb930d32: Pull complete
+Digest: sha256:6b741c2e3d66602ccb4caf88c5da3d93264f929b908733d14504e6bdd8673c7e
+Status: Downloaded newer image for public.ecr.aws/supabase/storage-api:v1.100.1-version.1
+public.ecr.aws/supabase/storage-api:v1.100.1-version.1
+Seeding globals from roles.sql...
+Applying migration 20261115000000_initial_schema.sql...
+Applying migration 20261129000000_game_sessions_and_realtime.sql...
+Applying migration 20261203000100_stream_orientation.sql...
+Applying migration 20261203000200_ranked_feed.sql...
+Applying migration 20261203000300_profile_counts.sql...
+Applying migration 20261203000400_usually_live.sql...
+Applying migration 20261206000100_private_is_blocked_by.sql...
+Applying migration 20261207000200_apply_stream_event.sql...
+Applying migration 20261208000100_has_blocked_me.sql...
+Applying migration 20261208000200_production_games.sql...
+Applying migration 20261208000300_biosphere_sessions_and_realtime.sql...
+Applying migration 20261208000400_viewer_heartbeats.sql...
+Applying migration 20261208000500_private_ringward_channel_check.sql...
+Applying migration 20261209000100_stream_housekeeping.sql...
+Applying migration 20261209000200_stream_summary.sql...
+Applying migration 20261209000300_viewer_cooldowns.sql...
+Applying migration 20261209000500_unclaimed_broadcasts.sql...
+Applying migration 20261209000700_ringward_cover_art.sql...
+Seeding data from supabase/seed.sql...
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:24)
+
+Supabase is up with every migration and the seed applied. Running CI's database checks.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-demo && export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH" && echo "== lint" && npx supabase db lint --fail-on error 2>&1 | tail -5; echo "lint exit ${PIPESTATUS[0]}"; echo "== tests" && npx supabase test db 2>&1 | tail -15
+```
+- **description**: `Run schema lint and database tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+== lint
+Linting schema: private
+Linting schema: public
+
+No schema errors found
+{"results":[],"message":"db lint","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+lint exit 0
+== tests
+public.ecr.aws/supabase/pg_prove:3.36
+/Users/sncha/gametime-wt-demo/supabase/tests/biosphere_sessions.test.sql ... ok
+/Users/sncha/gametime-wt-demo/supabase/tests/feed.test.sql ................. ok
+/Users/sncha/gametime-wt-demo/supabase/tests/game_sessions.test.sql ........ ok
+/Users/sncha/gametime-wt-demo/supabase/tests/games.test.sql ................ ok
+/Users/sncha/gametime-wt-demo/supabase/tests/rls.test.sql .................. ok
+/Users/sncha/gametime-wt-demo/supabase/tests/stream_events.test.sql ........ ok
+/Users/sncha/gametime-wt-demo/supabase/tests/stream_housekeeping.test.sql .. ok
+/Users/sncha/gametime-wt-demo/supabase/tests/stream_keys.test.sql .......... ok
+/Users/sncha/gametime-wt-demo/supabase/tests/stream_summary.test.sql ....... ok
+/Users/sncha/gametime-wt-demo/supabase/tests/viewer_cooldowns.test.sql ..... ok
+/Users/sncha/gametime-wt-demo/supabase/tests/viewer_counts.test.sql ........ ok
+All tests successful.
+Files=11, Tests=210,  3 wallclock secs ( 0.21 usr  0.13 sys +  0.25 cusr  0.31 csys =  0.90 CPU)
+Result: PASS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 04:24)
+
+All 210 database tests pass locally, the same as CI. Recording this in the log, memory and HISTORY.md.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - logs/artifact-5-gametime.md <<'EOF'
+import sys,re
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+anchor="I have to run that myself.\n"
+add=anchor+"""- **Changed (setup, Dec 20):** I ran `wsl --install --no-distribution` as admin and restarted, and Docker Desktop's engine came up (29.x, on WSL 2). The first `supabase start` downloaded the images, then failed: turning on Virtual Machine Platform also made Windows' NAT service reserve ports 53847–54346, which covers all of Supabase's local ports (54321–54324). Restarting WinNAT as admin with Docker Desktop closed released them.
+- **Analysis:** local Supabase now runs from `gametime-wt-demo` (moved to main at `9abb528`): all 18 migrations and the seed apply, `supabase db lint` finds no errors, and `supabase test db` passes 210 tests in 11 files, the same checks as CI's Database job. So I can now run database tests and end-to-end checks on my PC instead of waiting on CI. If the port reservation comes back after a reboot, the fix is the WinNAT restart again.
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+s=re.sub(r'^\*\*Last updated:\*\*.*$',"**Last updated:** 2026-12-20 (local Docker and Supabase working, 210 DB tests pass; merged Reece's #200; IVS still pending)",s,count=1,flags=re.M)
+s=s.rstrip('\n')+"\n| 2026-12-20 | Phase 18: Docker and local Supabase working on my PC (WinNAT port fix), 210 DB tests pass |\n"
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git commit -qam "Artifact 5 log: local Docker and Supabase working" && git log -1 --format='%h %an'
+```
+- **description**: `Log the Docker and Supabase result`
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\memory\gametime-local-supabase.md`
+- **content**:
+
+```
+---
+name: gametime-local-supabase
+description: "Docker + local Supabase work on Sudip's PC since 2026-12-20; run from gametime-wt-demo; WinNAT port-reservation fix"
+metadata:
+  type: project
+---
+
+Since 2026-12-20, Docker Desktop (per-user install, `C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe`, not on the bash PATH) runs on WSL 2 on Sudip's Windows Home PC, and local Supabase for GameTime starts from `C:\Users\sncha\gametime-wt-demo` with CI's command (`npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit`). `supabase db lint` and `supabase test db` pass there (210 tests).
+
+Pitfall: Windows' WinNAT reserved ports 53847–54346, covering Supabase's 54321–54324 ("bind: An attempt was made to access a socket in a way forbidden"). Fix: quit Docker Desktop, then as admin `net stop winnat` and `net start winnat`, then reopen Docker. Check with `netsh interface ipv4 show excludedportrange protocol=tcp`.
+
+**Why:** #143 → #145 and #181 were waiting on end-to-end runs against local Supabase; DB tests used to run only in CI.
+**How to apply:** prepend the Docker bin dir to PATH before `npx supabase`. If ports are reserved again after a reboot, ask Sudip to do the WinNAT restart (admin). See [[gametime-teammate-reece]].
+```
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+1d4c575 sudip
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\memory\gametime-local-supabase.md
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory" && echo '- [GameTime local Supabase](gametime-local-supabase.md) — Docker + local Supabase work since Dec 20; WinNAT port fix' >> MEMORY.md; cd /c/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i "14s/Docker blocked on Windows' Virtual Machine Platform feature (needs \`wsl --install --no-distribution\` as admin and a restart)/Dec 20: Docker and local Supabase working from \`gametime-wt-demo\` (210 DB tests pass; WinNAT restart frees Supabase's ports)/" HISTORY.md && grep -c 'Dec 20: Docker' HISTORY.md && grep -n -i -E 'gmail|@uw\.edu|sb_secret|eyJhbGci' HISTORY.md | tail -3 | cut -c1-120; git commit -qam "HISTORY.md: Dec 20, local Docker and Supabase" && git log -1 --format='%h %an'
+```
+- **description**: `Index memory, update HISTORY.md and commit`
 
 ---
