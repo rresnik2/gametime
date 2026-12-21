@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `b438cbb HISTORY.md: Dec 20, pushes and merge check (2026-12-20)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `4668e4c HISTORY.md: Dec 20, #210 and #211 (2026-12-20)`
 - **Last updated:** 2026-12-20, 14 Claude Code session(s) in this file
 - **Most recently active session:** "Check Reece's merges, merge his PRs, D1 status" (last active 2026-12-21)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -37,7 +37,7 @@ The full step-by-step record follows, oldest session first.
 | 11 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
-| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 17 |
+| 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 
 ## Where each session ended
 
@@ -289,7 +289,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> #210 is green; #211's CI has just started. Updating the log and HISTORY.md.
+> CI is running on #213, it had just started. Updating the log and HISTORY.md.
 
 ---
 
@@ -80485,7 +80485,7 @@ cd C:/Users/sncha/Sudip-Portfolio && python -I "C:/Users/sncha/.claude/tools/his
 ## Session: Check Reece's merges, merge his PRs, D1 status
 
 - Transcript id: `30307383-6e39-442d-9baf-5e661cf0cd71`
-- Dates (UTC): 2026-12-20 04:59 → 2026-12-21 05:23
+- Dates (UTC): 2026-12-20 04:59 → 2026-12-21 05:58
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-20 04:59)
@@ -88283,6 +88283,4864 @@ s=s.rstrip('\n')+"\n| 2026-12-20 | Phase 18: #210 (closes #45) and #211 (closes 
 open(p,'w',encoding='utf-8',newline='\n').write(s)
 EOF
 git commit -qam "Artifact 5 log: #210 follow and unfollow, #211 Discover RPCs" && git push -q 2>&1 | tail -1; git log -1 --format='%h'; python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i "14s/nothing mergeable without Reece's approval)/nothing mergeable without Reece's approval; #210 follow and unfollow in \`gametime-wt-45\`, #211 Discover RPCs in \`gametime-wt-55\`)/" HISTORY.md && grep -c 'gametime-wt-55' HISTORY.md; grep -c -E 'sb_secret_[A-Za-z0-9]{8}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9]{20}|@gmail\.com' HISTORY.md; git commit -qam "HISTORY.md: Dec 20, #210 and #211" && git push -q origin sudip/history 2>&1 | tail -1; git log -1 --format='%h'
+```
+- **description**: `Update and push the log and HISTORY.md`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+9138d2d
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 14 session(s), 3.86 MB; updated 'Check Reece's merges, merge his PRs, D1 status' from 30307383-6e39-442d-9baf-5e661cf0cd71.jsonl
+29
+0
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+4668e4c
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+#210 (closes #45, follow and unfollow) is open with CI green. #211 (closes #55, Discover RPCs) is open; locally all 230 database tests pass and its CI has just started. Both wait on Reece. The log and HISTORY.md are pushed.
+```
+- **ask**: `Which issue next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Avatars and edit profile"
+ },
+ {
+  "label": "Discover tab, stacked"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:24)
+
+I opened two PRs, and I assigned you to both issues before starting.
+
+**#210: follow and unfollow (closes #45).** Most of #45 had already shipped with #154 and #156. This PR adds what was missing:
+- **Haptic:** a light tap on iOS and Android when you press Follow or Following.
+- **No double-tap race:** a quick second tap on the same streamer is now ignored until the first one saves. Before, it could send a follow and an unfollow at once and leave the button showing the wrong state.
+- **Profiles stay in sync:** a profile on screen now updates its button and follower count when you follow that person from somewhere else.
+- **Signed out:** Follow still opens the sign-up screen. The sign-up sheet that returns you to the stream belongs to #52.
+- **Tests:** lint, typecheck and 137 app tests pass, and CI is green. The 2 legal-doc tests fail only on Windows, as before.
+- **Not checked in the running app:** Expo's dev server ran out of memory on your PC while starting. The tests cover the change, and on web the only visible difference is the profile syncing.
+
+**#211: Discover RPCs (closes #55).** These are the two database functions the Discover tab and the game page need:
+- **`get_discover_games()`:** every game with its number of live streams and total viewers, busiest first.
+- **`get_live_streams()`:** live streams ordered by viewers, for all games or one. It returns the same columns as the feed, so the feed can open on them.
+- **Blocks:** both hide streams by people you blocked or who blocked you, the same as the feed. Those streams are also left out of the counts.
+- **Tests:** 20 new database tests. On your PC the schema lint is clean and all 230 database tests pass. This is the first time we've run them locally instead of waiting on CI. CI on GitHub has just started.
+
+**Things to know:**
+- #210 and #211 each add a line at the same spot in `PHASE_3_PLAN.md`, so whichever merges second will have a one-line conflict. The PR says so.
+- I reset your local database to the seed data. My end-to-end test streams had broken two older database tests.
+
+**Next:** the obvious next issues are #46 (Discover tab) and #47 (game page). Both need #211 and your hi-fi mockups in #199, and neither is merged yet. So I'd either stack them on those PRs or take the unblocked pair, #20 (avatar storage) and #15 (edit profile).
+
+The GameTime log (`9138d2d`) and `HISTORY.md` (`4668e4c`) are pushed.
+
+### 🧑 Me (2026-12-21 05:24)
+
+Avatars and edit profile
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll take #20 (avatars bucket) and #15 (edit profile): assign them to you, read the issues and code, then build them.`
+- **items**:
+
+```
+[
+ {
+  "content": "Assign #20 and #15 and read them",
+  "status": "in_progress"
+ },
+ {
+  "content": "Build the avatars bucket with tests (#20)",
+  "status": "pending"
+ },
+ {
+  "content": "Build edit profile with tests (#15)",
+  "status": "pending"
+ },
+ {
+  "content": "Run checks locally and open the PRs",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **scope**: `continuation`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 20 15; do gh issue edit $n -R rresnik2/gametime --add-assignee SudipKing >/dev/null && echo "assigned $n"; gh issue view $n -R rresnik2/gametime --json title,body,comments --jq '"#'$n' \(.title)\n\(.body|split("\n---")[0])\n\([.comments[]|"COMMENT \(.author.login): \(.body[0:400])"]|join("\n"))"'; done
+```
+- **description**: `Assign and read issues 20 and 15`
+
+<details><summary>Result</summary>
+
+```
+assigned 20
+#20 [P2-DATA-03] Avatars storage bucket
+- **Size:** S · **Owner:** Reece · **Depends on:** — · **Blocked on:** —
+
+- [ ] Public-read `avatars` bucket; users write only `avatars/<their id>/…` (storage RLS policies in a migration)
+- [ ] Size limit (≤ 2 MB) and image MIME types only
+- [ ] Tests prove a user can't overwrite another user's avatar
+
+COMMENT rresnik2: Moved to Phase 3 (Nov 29, 2026): Phase 2 scope cut decided by Reece to fit the team of two. See decision 016 and `PHASE_2_PLAN.md` in #122.
+assigned 15
+#15 [P2-APP-07] Edit profile
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-06, P2-DATA-03 · **Blocked on:** —
+
+- [ ] Edit username, bio (≤ 160 chars) and favorite games; validation matches the database checks
+- [ ] Pick an avatar from the photo library, crop square, upload to the avatars bucket, and see it everywhere
+- [ ] Changes show immediately (optimistic update) and roll back with a message on failure
+
+COMMENT rresnik2: Moved to Phase 3 (Nov 29, 2026): Phase 2 scope cut decided by Reece to fit the team of two. See decision 016 and `PHASE_2_PLAN.md` in #122.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec -i supabase_db_gametime psql -U postgres -At -c "select to_regclass('storage.buckets'), to_regclass('storage.objects'), (select count(*) from information_schema.columns where table_schema='storage' and table_name='buckets'), (select string_agg(column_name, ',') from information_schema.columns where table_schema='storage' and table_name='buckets')" -c "select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where nspname='storage' order by 1" | head -30; cd /c/Users/sncha/gametime && git show origin/main:supabase/config.toml | grep -n -A12 '^\[storage'
+```
+- **description**: `Check the local storage schema and storage config`
+
+<details><summary>Result</summary>
+
+```
+storage.buckets|storage.objects|14|id,name,owner,created_at,updated_at,public,avif_autodetection,file_size_limit,allowed_mime_types,owner_id,type,versioning_status,lifecycle_configuration,lifecycle_configuration_generation
+allow_any_operation
+allow_only_operation
+can_insert_object
+delete_lifecycle_objects
+enforce_bucket_lifecycle_service_role
+enforce_bucket_name_length
+enforce_versioning_status_transition
+extension
+filename
+foldername
+get_common_prefix
+get_size_by_bucket
+list_multipart_uploads_with_delimiter
+list_objects_with_delimiter
+operation
+protect_active_lifecycle_states
+protect_bucket_control_columns
+protect_delete
+reconcile_lifecycle_state
+search
+search_by_timestamp
+search_v2
+update_updated_at_column
+wake_lifecycle_state
+117:[storage]
+118-enabled = true
+119-# The maximum file size allowed (e.g. "5MB", "500KB").
+120-file_size_limit = "50MiB"
+121-
+122-# Uncomment to configure local storage buckets
+123-# [storage.buckets.images]
+124-# public = false
+125-# file_size_limit = "50MiB"
+126-# allowed_mime_types = ["image/png", "image/jpeg"]
+127-# objects_path = "./images"
+128-
+129-# Allow connections via S3 compatible clients
+130:[storage.s3_protocol]
+131-enabled = true
+132-
+133-# Image transformation API is available to Supabase Pro plan.
+134-# [storage.image_transformation]
+135-# enabled = true
+136-
+137-# Store analytical data in S3 for running ETL jobs over Iceberg Catalog
+138-# This feature is only available on the hosted platform.
+139:[storage.analytics]
+140-enabled = false
+141-max_namespaces = 5
+142-max_tables = 10
+143-max_catalogs = 2
+144-
+145-# Analytics Buckets is available to Supabase Pro plan.
+146-# [storage.analytics.buckets.my-warehouse]
+147-
+148-# Store vector embeddings in S3 for large and durable datasets
+149:[storage.vector]
+150-enabled = true
+151-max_buckets = 10
+152-max_indexes = 5
+153-
+154-# Vector Buckets is available to Supabase Pro plan.
+155-# [storage.vector.buckets.documents-openai]
+156-
+157-[auth]
+158-enabled = true
+159-# The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
+160-# in emails.
+161-site_url = "http://localhost:8081"
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:24)
+
+Local Postgres has the storage schema, so the bucket and its rules can be tested in pgTAP. Checking the triggers on `storage.objects` and the existing profile rules.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec -i supabase_db_gametime psql -U postgres -At -c "select tgname||' '||pg_get_triggerdef(t.oid) from pg_trigger t where tgrelid='storage.objects'::regclass and not tgisinternal" -c "select polname, polcmd from pg_policy where polrelid='storage.objects'::regclass"; cd /c/Users/sncha/gametime-wt-55 && grep -n -A12 "create table public.profiles" supabase/migrations/20261115000000_initial_schema.sql; grep -n -i "on public.profiles\|grant update" supabase/migrations/*.sql | head; grep -rn "avatar_url" supabase/migrations/*.sql | grep -v "returns\|select\|p.avatar" | head
+```
+- **description**: `Read storage triggers and profile table rules`
+
+<details><summary>Result</summary>
+
+```
+update_objects_updated_at CREATE TRIGGER update_objects_updated_at BEFORE UPDATE ON storage.objects FOR EACH ROW EXECUTE FUNCTION storage.update_updated_at_column()
+protect_objects_delete CREATE TRIGGER protect_objects_delete BEFORE DELETE ON storage.objects FOR EACH STATEMENT EXECUTE FUNCTION storage.protect_delete()
+25:create table public.profiles (
+26-  id uuid primary key references auth.users (id) on delete cascade,
+27-  username text not null unique
+28-    check (username ~ '^[a-z0-9_]{3,20}$'),
+29-  avatar_url text,
+30-  bio text check (char_length(bio) <= 160),
+31-  created_at timestamptz not null default now()
+32-);
+33-
+34--- Kept apart from profiles because profiles are public and birth dates are not.
+35-create table public.account_details (
+36-  user_id uuid primary key references auth.users (id) on delete cascade,
+37-  birth_date date not null,
+supabase/migrations/20261115000000_initial_schema.sql:250:create policy "Profiles are public" on public.profiles
+supabase/migrations/20261115000000_initial_schema.sql:252:create policy "Users update their own profile" on public.profiles
+supabase/migrations/20261115000000_initial_schema.sql:296:grant update (title, game_id) on public.streams to authenticated;
+supabase/migrations/20261129000000_game_sessions_and_realtime.sql:67:grant update (partner_id, raids_enabled) on public.game_sessions to authenticated;
+supabase/migrations/20261203000100_stream_orientation.sql:12:grant update (orientation) on public.streams to authenticated;
+supabase/migrations/20261208000300_biosphere_sessions_and_realtime.sql:31:grant update (omens_enabled, chaos_enabled) on public.game_sessions to authenticated;
+supabase/migrations/20261115000000_initial_schema.sql:29:  avatar_url text,
+supabase/migrations/20261115000000_initial_schema.sql:360:  streamer_avatar_url text,
+supabase/migrations/20261203000100_stream_orientation.sql:28:  streamer_avatar_url text,
+supabase/migrations/20261203000200_ranked_feed.sql:28:  streamer_avatar_url text,
+supabase/migrations/20261203000400_usually_live.sql:13:  streamer_avatar_url text,
+supabase/migrations/20261206000100_private_is_blocked_by.sql:64:  streamer_avatar_url text,
+supabase/migrations/20261206000100_private_is_blocked_by.sql:162:  streamer_avatar_url text,
+supabase/migrations/20261220000100_discover_rpcs.sql:72:  streamer_avatar_url text,
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec -i supabase_db_gametime psql -U postgres -At -c "select pg_get_functiondef('storage.protect_delete'::regproc)" | head -20; docker exec -i supabase_db_gametime psql -U postgres -At -c "select polname, pg_get_expr(polqual, polrelid), pg_get_expr(polwithcheck, polrelid) from pg_policy where polrelid='public.profiles'::regclass"; docker exec -i supabase_db_gametime psql -U postgres -At -c "select grantee, privilege_type from information_schema.role_table_grants where table_schema='storage' and table_name='objects' and grantee in ('anon','authenticated') order by 1,2"
+```
+- **description**: `Read protect_delete, profile policies and storage grants`
+
+<details><summary>Result</summary>
+
+```
+CREATE OR REPLACE FUNCTION storage.protect_delete()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    -- Check if storage.allow_delete_query is set to 'true'
+    IF COALESCE(current_setting('storage.allow_delete_query', true), 'false') != 'true' THEN
+        RAISE EXCEPTION 'Direct deletion from storage tables is not allowed. Use the Storage API instead.'
+            USING HINT = 'This prevents accidental data loss from orphaned objects.',
+                  ERRCODE = '42501';
+    END IF;
+    RETURN NULL;
+END;
+$function$
+
+Profiles are public|true|
+Users update their own profile|(( SELECT auth.uid() AS uid) = id)|(( SELECT auth.uid() AS uid) = id)
+anon|DELETE
+anon|INSERT
+anon|SELECT
+anon|UPDATE
+authenticated|DELETE
+authenticated|INSERT
+authenticated|SELECT
+authenticated|UPDATE
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:25)
+
+Writing #20 in its own worktree: the bucket, its four storage rules and the tests.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime && git fetch -q origin main && git worktree add -q -b feat/avatars-bucket ../gametime-wt-20 origin/main && echo ok`
+- **description**: `Create the worktree for 20`
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-20\supabase\migrations\20261220000200_avatars_bucket.sql`
+- **content**:
+
+```
+-- Avatars storage bucket (P2-DATA-03, #20), for edit profile (P2-APP-07, #15).
+--
+-- A public bucket: anyone can load an avatar by its public URL
+-- (`/storage/v1/object/public/avatars/<user id>/<file>`), which is what profiles.avatar_url holds.
+-- Storage serves public files without checking these policies, so there is no read-all policy:
+-- that would only let anyone list every user's files.
+--
+-- Signed-in users can write only under a folder named after their own id. Storage needs SELECT on
+-- a file to overwrite it (upsert), so owners can also see their own folder. Size and type limits
+-- are on the bucket, so Storage refuses anything else before it reaches the database.
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 2 * 1024 * 1024, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+create policy "Avatar owners see their own folder" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+create policy "Users upload avatars to their own folder" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+create policy "Users replace their own avatars" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+create policy "Users delete their own avatars" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+```
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-20\supabase\migrations\20261220000200_avatars_bucket.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-20\supabase\tests\avatars.test.sql`
+- **content**:
+
+```
+-- Avatars bucket (P2-DATA-03, #20). Run with `npm run db:test`.
+-- Seed users: pixelpilot ...b001 and nova ...b002. Storage serves the files; these tests check the
+-- bucket's settings and the storage.objects policies it relies on.
+begin;
+select plan(17);
+
+select results_eq(
+  $$ select public, file_size_limit, allowed_mime_types from storage.buckets where id = 'avatars' $$,
+  $$ values (true, 2097152::bigint, array['image/jpeg', 'image/png', 'image/webp']) $$,
+  'a public avatars bucket, at most 2 MB, images only'
+);
+
+-- Storage blocks deletes run straight on its tables unless this is set; the tests need them to
+-- check the delete policy.
+set local storage.allow_delete_query = 'true';
+
+-- ---------------------------------------------------------------------------
+-- pixelpilot uploads an avatar
+-- ---------------------------------------------------------------------------
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000001", "role": "authenticated"}';
+select lives_ok(
+  $$ insert into storage.objects (bucket_id, name, metadata)
+     values ('avatars', '00000000-0000-4000-b000-000000000001/avatar.png', '{"v": 1}') $$,
+  'a user can upload to their own folder'
+);
+
+-- ---------------------------------------------------------------------------
+-- nova tries to touch it
+-- ---------------------------------------------------------------------------
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
+select throws_ok(
+  $$ insert into storage.objects (bucket_id, name)
+     values ('avatars', '00000000-0000-4000-b000-000000000001/avatar.png') $$,
+  '42501', null, 'a user can''t upload into someone else''s folder'
+);
+select throws_ok(
+  $$ insert into storage.objects (bucket_id, name)
+     values ('avatars', '00000000-0000-4000-b000-000000000001/other.png') $$,
+  '42501', null, 'not even under a new file name'
+);
+select throws_ok(
+  $$ insert into storage.objects (bucket_id, name) values ('avatars', 'avatar.png') $$,
+  '42501', null, 'or at the top of the bucket'
+);
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'avatars'), 0,
+  'a user can''t list other people''s avatars'
+);
+
+-- Overwrite and delete pixelpilot's file: RLS hides it, so nothing happens.
+update storage.objects set metadata = '{"v": 2}'
+  where bucket_id = 'avatars' and name = '00000000-0000-4000-b000-000000000001/avatar.png';
+delete from storage.objects
+  where bucket_id = 'avatars' and name = '00000000-0000-4000-b000-000000000001/avatar.png';
+
+-- nova's own avatar: upload, see, replace.
+select lives_ok(
+  $$ insert into storage.objects (bucket_id, name, metadata)
+     values ('avatars', '00000000-0000-4000-b000-000000000002/avatar.png', '{"v": 1}') $$,
+  'nova uploads her own'
+);
+select is(
+  (select array_agg(name) from storage.objects where bucket_id = 'avatars'),
+  array['00000000-0000-4000-b000-000000000002/avatar.png'],
+  'and sees only her own folder'
+);
+update storage.objects set metadata = '{"v": 2}'
+  where bucket_id = 'avatars' and name = '00000000-0000-4000-b000-000000000002/avatar.png';
+select is(
+  (select metadata ->> 'v' from storage.objects where name = '00000000-0000-4000-b000-000000000002/avatar.png'),
+  '2', 'a user can replace their own avatar'
+);
+select throws_ok(
+  $$ update storage.objects set name = '00000000-0000-4000-b000-000000000001/stolen.png'
+     where bucket_id = 'avatars' and name = '00000000-0000-4000-b000-000000000002/avatar.png' $$,
+  '42501', null, 'but can''t move it into someone else''s folder'
+);
+
+-- ---------------------------------------------------------------------------
+-- Signed out
+-- ---------------------------------------------------------------------------
+set local role anon;
+set local request.jwt.claims = '{"role": "anon"}';
+select throws_ok(
+  $$ insert into storage.objects (bucket_id, name)
+     values ('avatars', '00000000-0000-4000-b000-000000000001/anon.png') $$,
+  '42501', null, 'signed out, nobody can upload'
+);
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'avatars'), 0,
+  'or list avatars (the public URL still serves them)'
+);
+update storage.objects set metadata = '{"v": 3}' where bucket_id = 'avatars';
+delete from storage.objects where bucket_id = 'avatars';
+
+-- ---------------------------------------------------------------------------
+-- What's left
+-- ---------------------------------------------------------------------------
+reset role;
+select is(
+  (select metadata ->> 'v' from storage.objects where name = '00000000-0000-4000-b000-000000000001/avatar.png'),
+  '1', 'pixelpilot''s avatar was neither overwritten by nova nor signed out'
+);
+select is(
+  (select metadata ->> 'v' from storage.objects where name = '00000000-0000-4000-b000-000000000002/avatar.png'),
+  '2', 'nova''s survived the signed-out update too'
+);
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'avatars'), 2,
+  'neither delete removed anything'
+);
+
+-- nova deletes her own; pixelpilot's stays.
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-4000-b000-000000000002", "role": "authenticated"}';
+delete from storage.objects where bucket_id = 'avatars';
+reset role;
+select is(
+  (select array_agg(name) from storage.objects where bucket_id = 'avatars'),
+  array['00000000-0000-4000-b000-000000000001/avatar.png'],
+  'a user can delete their own avatar and only theirs'
+);
+select is(
+  (select count(*)::int from storage.objects where bucket_id <> 'avatars'
+     and name like '00000000-0000-4000-b000-00000000000_/%'), 0,
+  'nothing landed in another bucket'
+);
+
+select * from finish();
+rollback;
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && SB="node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js"; $SB migration up --local 2>&1 | grep -v -i "new version\|recommend" | tail -2; (echo "begin; create extension if not exists pgtap with schema extensions; set search_path = public, extensions;"; sed '1,/^begin;/{/^begin;/d}' supabase/tests/avatars.test.sql) | docker exec -i supabase_db_gametime psql -U postgres -q -t 2>&1 | grep -v "^ *ok\|^ *$" | head -30
+```
+- **description**: `Apply the avatars migration and run its test`
+- **timeout**: `180000`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-20\supabase\tests\avatars.test.sql (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Target: local stack (127.0.0.1:54322)
+{"target":{"kind":"local","host":"127.0.0.1","port":54322},"_tag":"Error","error":{"code":"MigrationMissingLocalError","message":"Remote migration versions not found in local migrations directory.","suggestion":"\nMake sure your local git repo is up-to-date. If the error persists, try repairing the migration history table:\nsupabase migration repair --status reverted 20261220000100\n\nAnd update local migrations to match remote database:\nsupabase db pull\n"}}
+ 1..17
+ not ok 1 - a public avatars bucket, at most 2 MB, images only        +
+ # Failed test 1: "a public avatars bucket, at most 2 MB, images only"+
+ #     Results differ beginning at row 1:                             +
+ #         have: NULL                                                 +
+ #         want: (t,2097152,"{image/jpeg,image/png,image/webp}")
+ not ok 2 - a user can upload to their own folder                                                      +
+ # Failed test 2: "a user can upload to their own folder"                                              +
+ #     died: 42501: new row violates row-level security policy for table "objects"                     +
+ #         CONTEXT:                                                                                    +
+ #             SQL statement " insert into storage.objects (bucket_id, name, metadata)                 +
+ #                  values ('avatars', '00000000-0000-4000-b000-000000000001/avatar.png', '{"v": 1}') "+
+ #             PL/pgSQL function lives_ok(text,text) line 14 at EXECUTE
+ not ok 7 - nova uploads her own                                                                       +
+ # Failed test 7: "nova uploads her own"                                                               +
+ #     died: 42501: new row violates row-level security policy for table "objects"                     +
+ #         CONTEXT:                                                                                    +
+ #             SQL statement " insert into storage.objects (bucket_id, name, metadata)                 +
+ #                  values ('avatars', '00000000-0000-4000-b000-000000000002/avatar.png', '{"v": 1}') "+
+ #             PL/pgSQL function lives_ok(text,text) line 14 at EXECUTE
+ not ok 8 - and sees only her own folder                          +
+ # Failed test 8: "and sees only her own folder"                  +
+ #         have: NULL                                             +
+ #         want: {00000000-00
+… [415 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:25)
+
+The migration didn't apply: the local database still has #211's migration, which this branch doesn't have. Resetting the local database from this branch.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && SB="node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js"; $SB db reset --local 2>&1 | grep -v -i "new version\|recommend" | tail -2; (echo "begin; create extension if not exists pgtap with schema extensions; set search_path = public, extensions;"; sed '1,/^begin;/{/^begin;/d}' supabase/tests/avatars.test.sql) | docker exec -i supabase_db_gametime psql -U postgres -q -t 2>&1 | grep -v "^ *ok\|^ *$" | head -30
+```
+- **description**: `Reset local DB from the avatars branch and rerun the test`
+- **timeout**: `600000`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bpl8a2h4x. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bpl8a2h4x.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:25)
+
+While that runs, I'll look at what #15 can reuse: the sign-up username checks, onboarding's favorite-games picker, and whether an image picker is installed.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && grep -n '"expo-image-picker"\|"expo-image-manipulator"\|"expo-image"\|"expo-file-system"' package.json; ls src/app src/app/* -d | head -30; ls src/features/onboarding src/features/auth src/features/profile 2>/dev/null; grep -rn "USERNAME\|username.*regex\|\[a-z0-9_\]" src --include=*.ts* | grep -v __tests__ | head
+```
+- **description**: `Survey app structure and dependencies for edit profile`
+
+<details><summary>Result</summary>
+
+```
+17:    "expo-image": "~58.0.18",
+src/app
+src/app/(tabs)
+src/app/_layout.tsx
+src/app/auth
+src/app/dev
+src/app/legal
+src/app/onboarding.tsx
+src/app/spike.tsx
+src/app/u
+src/features/auth:
+__tests__
+age-check.ts
+api.ts
+errors.ts
+finish.ts
+session.tsx
+validation.ts
+
+src/features/onboarding:
+game-tile.tsx
+use-onboarding.ts
+
+src/features/profile:
+__tests__
+api.ts
+format.ts
+full-profile.tsx
+mini-profile-sheet.tsx
+profile-parts.tsx
+use-profile.ts
+src/features/auth/validation.ts:3: * `^[a-z0-9_]{3,20}$`, and `account_details` rejects anyone under 13 (decision 005).
+src/features/auth/validation.ts:11:const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+src/features/auth/validation.ts:24:  if (!USERNAME_RE.test(username)) return 'Only letters, numbers and _.';
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && cat src/features/auth/validation.ts; echo =====; cat "src/app/(tabs)/profile.tsx"; echo =====; ls src/app/u src/app/auth; echo =====; sed -n 1,60p src/features/onboarding/use-onboarding.ts
+```
+- **description**: `Read validation, profile tab and onboarding hook`
+
+<details><summary>Result</summary>
+
+```
+/**
+ * Sign-up and log-in field rules. They mirror the database (schema v1): usernames match
+ * `^[a-z0-9_]{3,20}$`, and `account_details` rejects anyone under 13 (decision 005).
+ */
+
+export const MIN_PASSWORD_LENGTH = 8;
+export const MINIMUM_AGE = 13;
+/** Going live is 16+ (decision 005). The database's `can_stream()` has the final say. */
+export const STREAMING_AGE = 16;
+
+const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+// Deliberately loose: Supabase Auth has the final say on email addresses.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Usernames are stored in lower case, so normalise what the user types. */
+export function normalizeUsername(input: string): string {
+  return input.trim().replace(/^@/, '').toLowerCase();
+}
+
+export function usernameError(username: string): string | null {
+  if (!username) return 'Choose a username.';
+  if (username.length < 3) return 'At least 3 characters.';
+  if (username.length > 20) return 'At most 20 characters.';
+  if (!USERNAME_RE.test(username)) return 'Only letters, numbers and _.';
+  return null;
+}
+
+export function emailError(email: string): string | null {
+  if (!email.trim()) return 'Enter your email.';
+  if (!EMAIL_RE.test(email.trim())) return 'Enter a valid email address.';
+  return null;
+}
+
+export function passwordError(password: [redacted] string | null {
+  if (password.length < MIN_PASSWORD_LENGTH) return `At least ${MIN_PASSWORD_LENGTH} characters.`;
+  return null;
+}
+
+export type BirthDateFields = { month: string; day: string; year: string };
+
+/** A calendar date as `YYYY-MM-DD`, or null if the fields don't make a real date. */
+export function parseBirthDate({ month, day, year }: BirthDateFields): string | null {
+  if (!/^\d{1,2}$/.test(month) || !/^\d{1,2}$/.test(day) || !/^\d{4}$/.test(year)) return null;
+  const m = Number(month);
+  const d = Number(day);
+  const y = Number(year);
+  if (m < 1 || m > 12 || d < 1 || y < 1900) return null;
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  if (d > daysInMonth) return null;
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/**
+ * Whole years between a `YYYY-MM-DD` birth date and `today`'s UTC calendar date. UTC, because the
+ * database's age checks use `current_date`, which is UTC on Supabase: comparing on the device's
+ * local date would let a birthday pass here and then fail in the database.
+ */
+export function ageOn(birthDate: string, today: Date): num
+… [5,851 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && ls src/features/favorites; sed -n 1,80p src/features/favorites/api.ts 2>/dev/null; echo ====; grep -n "export" src/features/favorites/*.ts*; echo ====; sed -n 1,80p src/app/onboarding.tsx
+```
+- **description**: `Read the favorites feature and onboarding screen`
+
+<details><summary>Result</summary>
+
+```
+__tests__
+store.ts
+====
+17:export const MIN_FAVORITES = 3;
+19:export async function getLocalFavorites(): Promise<string[]> {
+30:export async function setLocalFavorites(gameIds: string[]): Promise<void> {
+35:export async function hasCompletedOnboarding(): Promise<boolean> {
+39:export async function completeOnboarding(): Promise<void> {
+43:export async function clearLocalFavorites(): Promise<void> {
+47:export type MigrateResult = 'migrated' | 'kept-existing' | 'nothing-to-migrate';
+54:export async function migrateToProfile(userId: string): Promise<MigrateResult> {
+88:export async function setPendingMigration(userId: string): Promise<void> {
+93:export async function migrateIfPending(userId: string): Promise<MigrateResult | 'not-pending'> {
+====
+import { Redirect, router } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/ui/text-field';
+import { useAuth } from '@/features/auth/session';
+import { completeOnboarding, getLocalFavorites, MIN_FAVORITES, setLocalFavorites } from '@/features/favorites/store';
+import { fetchGames, type Game } from '@/features/games/api';
+import { GameTile } from '@/features/onboarding/game-tile';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+const COLUMNS = 3;
+const MAX_WIDTH = 480;
+
+type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; games: Game[] };
+
+/**
+ * O2 in the wireframes (P2-APP-03): pick 3+ favorite games, then land in the feed. No account
+ * and no skip (decision 023, question 2). Picks stay on the device (decision 004).
+ */
+export default function OnboardingScreen() {
+  const { session } = useAuth();
+  const { width } = useWindowDimensions();
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [picked, setPicked] = useState<string[]>([]);
+  const [query, setQuery] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+
+  const loadGames = useCallback(() => {
+    setLoad({ status: 'loading' });
+    fetchGames()
+      .then((games) => setLoad({ status: 'ready', games }))
+      .catch(() => setLoad({ status: 'error' }));
+  }, []);
+
+  useEffect(() => {
+    // Fetching is 
+… [1,342 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-20 && grep -rn -i "edit profile" docs --include=*.md | cut -c1-260 | head -15; ls docs/design 2>/dev/null | head`
+- **description**: `Find design notes for edit profile`
+
+<details><summary>Result</summary>
+
+```
+docs/backlog.md:167:#### P2-APP-07 · Edit profile
+docs/backlog.md:423:- [ ] Hi-fi screens for sign up, log in, age gate, onboarding, the feed card and overlay, profiles and edit profile, using `src/theme/tokens.ts`
+docs/decisions/016-phase-2-scope-cut.md:20:| #15 P2-APP-07 edit profile | Reece | 2 | Viewing works without it; sign-up sets username |
+docs/decisions/023-wireframe-review-answers.md:16:| 2 | Onboarding: skip, and how many games? | 3 minimum, no skip. Edit profile needs at least 1 |
+docs/decisions/032-phase-3-dates-and-scope.md:20:  other Phase 3 ticket stays, including the high-fidelity mockups, web/tablet layout, edit profile
+docs/decisions/032-phase-3-dates-and-scope.md:33:- Rejected: cutting the hi-fi mockups, web/tablet layout, edit profile or landscape join now, and
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:26)
+
+Decision 023 says edit profile needs at least 1 favorite game. Looking for an edit profile wireframe.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-20 && grep -rln -i "wireframe" docs | head; grep -rn -i "P3\b.*edit\|edit.*avatar\|Edit profile" docs/design* docs/wireframes* 2>/dev/null | head`
+- **description**: `Look for an edit profile wireframe`
+
+<details><summary>Result</summary>
+
+```
+docs/backlog.md
+docs/decisions/011-stream-orientation.md
+docs/decisions/015-team-and-ownership.md
+docs/decisions/016-phase-2-scope-cut.md
+docs/decisions/023-wireframe-review-answers.md
+docs/decisions/024-no-email-confirmation.md
+docs/decisions/README.md
+docs/game/mockups/index.html
+docs/game/mockups/REVIEW.md
+docs/obs-setup.md
+docs/wireframes/index.html:1137:  <p class="lede">Own profile, someone else's profile, edit profile, settings, and the safety controls (block list and chat filters). Clips are v2, so profiles show recent streams instead (no replays: the MVP doesn't record video) <span class="q">Q9</span>.</p>
+docs/wireframes/index.html:1147:          <div class="btn alt" style="height:44px">Edit profile <span class="m in">1</span></div>
+docs/wireframes/index.html:1192:      <div class="fh"><span class="id">P3</span>Edit profile<span class="route">/profile/edit</span></div>
+docs/wireframes/index.html:1195:          <div class="hdr"><span class="ib txt" style="color:var(--muted)">Cancel</span><b>Edit profile</b><span class="ib txt">Save <span class="m in" style="margin-left:2px">1</span></span></div>
+docs/wireframes/index.html:1593:    <li><b>Onboarding: skip, and how many games?</b> <b>Answered:</b> 3 minimum, no skip. Edit profile needs at least 1.</li>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && sed -n 1140,1150p docs/wireframes/index.html | sed 's/<[^>]*>/ /g' | tr -s ' '; echo ====; sed -n 1190,1240p docs/wireframes/index.html | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep -v '^ *$'
+```
+- **description**: `Read the P3 edit profile wireframe text`
+
+<details><summary>Result</summary>
+
+```
+P1 Own profile /(tabs)/profile 
+ 
+ 
+ @nova ⚙ 3 
+ nova Kart racing every weeknight. Be nice in chat. 
+ 1,204 followers 38 following 18 streams 
+ Edit profile 1 
+ My games 
+ Kart Racing Puzzle Just Chatting 
+ Recent streams 2 
+====
+ P3 Edit profile /profile/edit 
+ Cancel Edit profile Save 1 
+ Change photo 
+ Username @ nova 
+ 3–20 characters: a–z, 0–9 and _ 
+ Bio 
+ Kart racing every weeknight. Be nice in chat. 
+ 46 / 160 
+ My games 2 
+ Kart Racing ✕ Puzzle ✕ Just Chatting ✕ ＋ Add 
+ Save is enabled once something changed. Leaving with unsaved changes asks "Discard changes?". 
+ Same picker as onboarding, but at least 1 game here (decision 023) Q2 
+ Photo: pick from library, crop square, upload to Supabase Storage. Upload progress shows on the avatar. 
+ Birth date and email aren't here; they're in Settings → Account (birth date can't be changed by the user). 
+ P4 Settings /settings 
+ ‹ Settings 
+ Account 
+ Email nova.fan@example.com 
+ Password › 
+ Birth date Set at sign-up 
+ Safety 
+ Blocked accounts 3 › 1 
+ Chat filters for my streams On › 
+ App 
+ Reduce motion Use system › 2 
+ Sound on when a stream starts 
+ About 
+ Terms · Privacy · Community guidelines › 
+ Log out 
+ Delete account 3 
+ → P5 . Chat filters → P6 . 
+ Use system / On / Off. On: no LIVE pulse, no floating hearts, no countdowns, no shimmer; the feed still snaps but without spring overshoot. 
+ Two-step confirm (type your username). Ends any live stream first. 
+ Rows are ≥ 48 pt. Settings is a stack screen over the Profile tab. Notifications (v2) are left out until v2.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:26)
+
+The wireframe (P3, `/profile/edit`) is specific:
+- Cancel and Save in the header; Save is enabled only once something has changed.
+- "Change photo", which picks from the library, crops square, uploads, and shows progress on the avatar.
+- Username with the 3–20 character hint.
+- Bio with a counter out of 160.
+- "My games" chips with ✕ and "+ Add", which opens the onboarding picker; at least 1 game is required.
+- Leaving with unsaved changes asks "Discard changes?".
+
+I'll start writing it once #20's tests confirm the bucket works.
+
+### 🧑 Me (2026-12-21 05:27)
+
+<command-name>/autocompact</command-name>
+            
+            <command-args>500000</command-args>
+
+### 🧑 Me (2026-12-21 05:27)
+
+<task-notification>
+<task-id>bpl8a2h4x</task-id>
+<tool-use-id>toolu_01NFyVUPkkVWSUtFJaTNWxAq</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bpl8a2h4x.output</output-file>
+<status>completed</status>
+<summary>Background command "Reset local DB from the avatars branch and rerun the test" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `tail -30 "C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/30307383-6e39-442d-9baf-5e661cf0cd71/tasks/bpl8a2h4x.output"`
+- **description**: `Read the avatars test result`
+
+<details><summary>Result</summary>
+
+```
+Finished supabase db reset on branch feat/avatars-bucket.
+{"version":"","message":"Reset local database.","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+ 1..17
+
+[exited with code 0]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:27)
+
+All 17 avatars tests pass. Running the full CI database checks on this branch.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && SB="node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js"; $SB db lint --fail-on error 2>&1 | grep -i "error\|No schema" | head -3; $SB test db 2>&1 | grep -E "avatars|Result|Files=|Failed"; $SB gen types typescript --local > src/lib/database.types.ts 2>/dev/null; git status --short
+```
+- **description**: `Lint, run all DB tests, regenerate types`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+No schema errors found
+/Users/sncha/gametime-wt-20/supabase/tests/avatars.test.sql .............. ok
+Files=12, Tests=227, 22 wallclock secs ( 4.34 usr  9.31 sys +  0.73 cusr  1.49 csys = 15.87 CPU)
+Result: PASS
+ M src/lib/database.types.ts
+?? supabase/migrations/20261220000200_avatars_bucket.sql
+?? supabase/tests/avatars.test.sql
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-20 && git diff --stat src/lib/database.types.ts; git diff src/lib/database.types.ts | head -20`
+- **description**: `See why generated types changed`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/lib/database.types.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/database.types.ts', LF will be replaced by CRLF the next time Git touches it
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:28)
+
+Only line endings changed in the types, so I'll put that file back. Adding the docs lines, then opening #20's PR.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && git checkout -q src/lib/database.types.ts && python -I - <<'EOF'
+p='AGENTS.md'; s=open(p,encoding='utf-8').read(); L=s.split('\n')
+i=next(k for k,l in enumerate(L) if l.startswith('| Feed and profile RPCs |'))
+L.insert(i+1,"| Avatars | Storage bucket `avatars` (P2-DATA-03, migration `20261220000200`): public, at most 2 MB, JPEG, PNG or WebP. Files go under `<user id>/`; storage policies let a signed-in user write, replace, delete and list only their own folder. Public files are served by URL without a policy, so nobody can list other people's avatars. `profiles.avatar_url` holds the public URL. Tests in `supabase/tests/avatars.test.sql` (direct deletes on `storage.objects` need `storage.allow_delete_query`) |")
+open(p,'w',encoding='utf-8',newline='\n').write('\n'.join(L))
+p='PHASE_3_PLAN.md'; s=open(p,encoding='utf-8').read()
+anchor="""- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+  draft). #143 and #145 need one local end-to-end run before merging
+"""
+add=anchor+"""- [ ] **P2-DATA-03 avatars bucket (#20)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+  Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only, users write only `<their id>/…`.
+  Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
+  profile (#15) uploads to it
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git add -A supabase AGENTS.md PHASE_3_PLAN.md && git commit -q -m "Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20)" && git push -q -u origin feat/avatars-bucket 2>&1 | grep -v "^remote:" | tail -1; git log -1 --format='%h'
+```
+- **description**: `Document, commit and push the avatars branch`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/migrations/20261220000200_avatars_bucket.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/tests/avatars.test.sql', LF will be replaced by CRLF the next time Git touches it
+b47c974
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-20.md`
+- **content**:
+
+```
+Closes #20 (assigned to me Dec 20, 2026). Edit profile (#15) builds on it.
+
+## What changed
+Migration `20261220000200_avatars_bucket.sql`:
+- **Bucket `avatars`:** public, `file_size_limit` 2 MB, `allowed_mime_types` JPEG, PNG and WebP. Storage refuses anything bigger or of another type before it reaches the database.
+- **Storage policies on `storage.objects`**, for signed-in users only, all limited to the bucket and to a first folder equal to `auth.uid()`:
+  - upload (insert), replace (update, both the old and the new path), delete
+  - see your own folder (select): Storage needs it to overwrite a file (upsert)
+- **No read-all policy.** Public buckets serve files by URL (`/storage/v1/object/public/avatars/<user id>/<file>`) without checking policies, so a read-all policy would only let anyone list every user's files.
+- AGENTS.md (where things live), PHASE_3_PLAN.md Status.
+
+## Tests
+`supabase/tests/avatars.test.sql`, 17 pgTAP tests:
+- the bucket's settings
+- uploading to your own folder works; into someone else's folder (same or new file name) or the top of the bucket is refused (`42501`)
+- another user's update and delete of your avatar change nothing, and they can't list it
+- you can replace and delete your own, but can't move it into someone else's folder
+- signed out: no upload, no listing, and updates and deletes change nothing
+
+## Checks
+Run on my PC against local Supabase:
+- [x] `supabase db lint --fail-on error`: no schema errors
+- [x] `supabase test db`: 227 pass in 12 files
+- [x] generated types unchanged (the bucket isn't in the `public` schema)
+
+## Not covered
+- The size and type limits are enforced by the Storage service, which CI doesn't start (`-x storage-api`), so the tests check the bucket's settings, not a real 3 MB upload. #15's PR uploads through Storage.
+- `profiles.avatar_url` still accepts any URL, as before. Limiting it to this bucket would need the project URL in the database; I left it out.
+
+## After merging
+`supabase db push` creates the bucket and policies on the hosted project.
+
+## Merge note
+#210 and #211 also add a line at the same spot under "In review" in PHASE_3_PLAN.md: keep all of them.
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-20.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && gh pr create -R rresnik2/gametime --base main --head feat/avatars-bucket --title "Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20)" --body-file C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/pr-20.md
+```
+- **description**: `Open the PR for 20`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/212
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:28)
+
+#212 is open. Starting #15 on a branch stacked on #212, since it uploads to that bucket. Dependencies install in the background while I read the code.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1,
+ 2
+]
+```
+- **start**: `3`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -q -b feat/edit-profile ../gametime-wt-15 feat/avatars-bucket && cd ../gametime-wt-15 && git log -1 --format='%h %s' && npm ci --no-audit --no-fund > C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/npm15.log 2>&1; echo "npm ci exit $?"
+```
+- **description**: `Create the edit-profile worktree and install dependencies`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-20 && sed -n 1,140p src/features/profile/api.ts; echo ====; cat src/features/games/api.ts | head -40`
+- **description**: `Read the profile and games APIs`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bo8raz39f. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bo8raz39f.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+/** How many recent streams a profile lists. */
+export const RECENT_STREAMS = 10;
+
+export type ProfileGame = { id: string; name: string; color: string };
+
+export type ProfileStream = {
+  id: string;
+  title: string;
+  status: 'live' | 'ended';
+  startedAt: string | null;
+  endedAt: string | null;
+  game: ProfileGame;
+};
+
+export type Profile = {
+  id: string;
+  username: string;
+  avatarUrl: string | null;
+  bio: string | null;
+  followerCount: number;
+  followingCount: number;
+  /** Streams that went live, ever (live now included). */
+  streamCount: number;
+  games: ProfileGame[];
+  /** The stream on air now, if any. */
+  live: ProfileStream | null;
+  /** Most recent first, live now included. */
+  recent: ProfileStream[];
+  isFollowed: boolean;
+  /** The viewer blocked this person. */
+  blockedByViewer: boolean;
+  /** This person blocked the viewer. */
+  blockedViewer: boolean;
+};
+
+type GameRow = { id: string; name: string; color: string } | null;
+const toGame = (g: GameRow): ProfileGame => g ?? { id: '', name: 'Unknown game', color: '#7C5CFF' };
+
+/**
+ * Everything the profile screens show (P2-APP-06), in parallel reads. Profiles, follows, favorite
+ * games and streams are public under RLS (schema v1). Blocks: the viewer's own are their rows in
+ * `blocks`; whether this person blocked the viewer comes from `has_blocked_me`, which answers only
+ * for the caller (block lists stay private, #158). Resolves to null when there's no such user.
+ */
+export async function fetchProfile(
+  who: { username: string } | { id: string },
+  viewerId: string | undefined,
+): Promise<Profile | null> {
+  const supabase = getSupabase();
+  const base = supabase.from('profiles').select('id, username, avatar_url, bio');
+  const { data: profile, error } = await ('id' in who
+    ? base.eq('id', who.id)
+    : base.eq('username', who.username.trim().replace(/^@/, '').toLowerCase())
+  ).maybeSingle();
+  if (error) throw error;
+  if (!profile) return null;
+
+  const id = profile.id;
+  const other = viewerId && viewerId !== id ? viewerId : undefined;
+  const [counts, streamCount, games, streams, followed, blockedByViewer, blockedViewer] = await Promise.all([
+    supabase.rpc('get_profile_counts', { profile_id: id }),
+    supabase
+      .from('streams')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', id)
+      .in('status', ['live', 'ended']),
+    supabase.from('favorite_games').select('games(id, name, color)').eq('user
+… [2,449 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-20 && sed -n 1,200p src/features/profile/full-profile.tsx; echo ====; sed -n 1,90p src/features/profile/profile-parts.tsx`
+- **description**: `Read the full profile screen and profile parts`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { ProfileGames, ProfileHeader, RecentStreams, watchLive } from './profile-parts';
+import { useProfile } from './use-profile';
+
+const MAX_WIDTH = 640;
+
+type Props = {
+  who: { username: string } | { id: string };
+  /** Shows a back button (another user's profile, P2). */
+  showBack?: boolean;
+  /**
+   * Shown under the profile whatever its state, loading and errors included: the Profile tab's
+   * Log out and terms, which must never depend on the profile loading.
+   */
+  footer?: ReactNode;
+};
+
+/** P1 (your own profile) and P2 (someone else's), from one loader. */
+export function FullProfile({ who, showBack = false, footer }: Props) {
+  const { state, reload, refresh, toggleFollow, viewerId, isOwn } = useProfile(who);
+
+  // Coming back to the screen (another tab, or back from a stream) refreshes the counts and the
+  // LIVE badge without a spinner.
+  const focused = useIsFocused();
+  const wasFocused = useRef(focused);
+  useEffect(() => {
+    if (focused && !wasFocused.current) refresh();
+    wasFocused.current = focused;
+  }, [focused, refresh]);
+
+  let content: ReactNode;
+  let title = 'Profile';
+  if (state.status === 'loading') {
+    content = <ActivityIndicator color={colors.primary} style={styles.center} accessibilityLabel="Loading profile" />;
+  } else if (state.status === 'error') {
+    content = (
+      <View style={styles.message}>
+        <AppText variant="heading">Couldn&apos;t load this profile</AppText>
+        <AppText color="textSecondary">Check your connection and try again.</AppText>
+        <Button label="Try again" onPress={reload} />
+      </View>
+    );
+  } else if (state.status === 'not-found') {
+    content = (
+      <View style={styles.message}>
+        <AppText variant="heading">No one here</AppText>
+        <AppText color="textSecondary">This account doesn&apos;t exist, or it was deleted.</AppText>
+      </View>
+    );
+  } else {
+    const { profile } = state;
+    // Someone who blocked the viewer s
+… [7,068 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && ls src/components/ui; grep -rn "Alert.alert\|window.confirm\|ConfirmDialog\|useConfirm\|showToast\|Toast" src --include=*.tsx --include=*.ts | grep -v __tests__ | head -10; cat src/app/_layout.tsx | grep -n "Stack.Screen\|name=" | head -20; grep -n "export" src/test/supabase.ts | head -30
+```
+- **description**: `List UI components, dialog patterns, routes and test helpers`
+
+<details><summary>Result</summary>
+
+```
+__tests__
+app-text.tsx
+avatar.tsx
+birth-date-input.tsx
+birth-date-input.types.ts
+birth-date-input.web.tsx
+button.tsx
+game-chip.tsx
+live-pill.tsx
+screen-placeholder.tsx
+text-field.tsx
+53:          <Stack.Screen name="(tabs)" />
+54:          <Stack.Screen name="onboarding" />
+55:          <Stack.Screen name="auth" />
+56:          <Stack.Screen name="u/[username]" />
+14:export type FakeError = { message: string; code?: string };
+15:export type FakeResult = { data?: unknown; error?: FakeError | null; count?: number | null };
+17:export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+20:export type TableQuery = {
+184:export const fakeSupabase = {
+235:export const supabaseModule = {
+241:export function fakeSession(userId = 'user-1', email = 'viewer@gametime.test'): Session {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-20 && sed -n 14,240p src/test/supabase.ts; cat src/components/ui/text-field.tsx | head -60; sed -n 1,40p src/components/ui/avatar.tsx; sed -n 1,40p src/components/ui/game-chip.tsx
+```
+- **description**: `Read the fake Supabase client and UI components`
+
+<details><summary>Result</summary>
+
+```
+export type FakeError = { message: string; code?: string };
+export type FakeResult = { data?: unknown; error?: FakeError | null; count?: number | null };
+
+export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+
+/** One query the app built with `from(table)`, as the fake saw it. */
+export type TableQuery = {
+  table: string;
+  action: TableAction;
+  /** The rows passed to insert, upsert or update. */
+  values?: unknown;
+  /** Filters in the order they were added, for example `{ op: 'eq', column: 'user_id', value: 'u1' }`. */
+  filters: { op: string; column: string; value: unknown }[];
+  /** `single()` or `maybeSingle()`, if the query ended with one. */
+  single?: 'single' | 'maybeSingle';
+};
+
+type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
+type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
+type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
+type AuthListener = (event: string, session: Session | null) => void;
+type ChangeFilter = { event: string; schema?: string; table?: string };
+type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
+type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[] };
+
+const FILTERS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'match', 'not', 'or'];
+const MODIFIERS = ['order', 'limit', 'range', 'abortSignal'];
+
+function createState() {
+  return {
+    rpc: new Map<string, RpcHandler>(),
+    tables: new Map<string, TableHandler>(),
+    functions: new Map<string, FunctionHandler>(),
+    session: null as Session | null,
+    listeners: new Set<AuthListener>(),
+    channels: [] as FakeChannel[],
+    calls: {
+      rpc: [] as { name: string; args: Record<string, unknown> | undefined }[],
+      from: [] as TableQuery[],
+      channels: [] as string[],
+      functions: [] as { name: string; body: unknown }[],
+    },
+    unanswered: [] as string[],
+  };
+}
+
+let state = createState();
+
+function noAnswer(what: string): FakeResult {
+  state.unanswered.push(what);
+  return { data: null, error: { message: `No fake answer for ${what}` } };
+}
+
+function settle(result: FakeResult) {
+  return { data: result.data ?? null, error: result.error ?? null, count: result.count ?? null };
+}
+
+function queryBuilder(table: string) {
+  const query: TableQuery = { table, action: 'select', filters: [] };
+  let actionSet = false;
+
+… [10,030 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:29)
+
+The fake Supabase client used in tests has no `storage`, so I'll add it. Checking the `favorite_games` write rules and how sign-up writes favorites.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && grep -n "favorite_games" supabase/migrations/20261115000000_initial_schema.sql | head; sed -n 47,100p src/features/favorites/store.ts; grep -rn "usePreventRemove\|beforeRemove" src node_modules/expo-router/build/index.d.ts 2>/dev/null | head -5
+```
+- **description**: `Check favorite_games policies and favorites writes`
+
+<details><summary>Result</summary>
+
+```
+119:create table public.favorite_games (
+240:alter table public.favorite_games enable row level security;
+266:-- favorite_games: owner manages their own.
+267:create policy "Favorite games are public" on public.favorite_games
+269:create policy "Users add their own favorite games" on public.favorite_games
+271:create policy "Users remove their own favorite games" on public.favorite_games
+export type MigrateResult = 'migrated' | 'kept-existing' | 'nothing-to-migrate';
+
+/**
+ * Copies the device's favorites into `favorite_games` for an account just signed up on this device,
+ * then clears them from the device, so they can't come back later or reach another account. An
+ * account that already has favorites keeps its own. Ids of games that no longer exist are dropped.
+ */
+export async function migrateToProfile(userId: string): Promise<MigrateResult> {
+  const local = await getLocalFavorites();
+  if (local.length === 0) return 'nothing-to-migrate';
+
+  const supabase = getSupabase();
+  const { count, error: countError } = await supabase
+    .from('favorite_games')
+    .select('game_id', { count: 'exact', head: true })
+    .eq('user_id', userId);
+  if (countError) throw countError;
+  if ((count ?? 0) > 0) {
+    await clearLocalFavorites();
+    return 'kept-existing';
+  }
+
+  // A deleted game would fail the whole insert on its foreign key.
+  const { data: games, error: gamesError } = await supabase.from('games').select('id').in('id', local);
+  if (gamesError) throw gamesError;
+  const known = new Set(games.map((g) => g.id));
+  const rows = local.filter((id) => known.has(id)).map((gameId) => ({ user_id: userId, game_id: gameId }));
+  if (rows.length > 0) {
+    const { error } = await supabase
+      .from('favorite_games')
+      .upsert(rows, { onConflict: 'user_id,game_id', ignoreDuplicates: true });
+    if (error) throw error;
+  }
+  await clearLocalFavorites();
+  return rows.length > 0 ? 'migrated' : 'nothing-to-migrate';
+}
+
+/**
+ * Sign-up with email confirmation has no session yet: remember the new account, so its first
+ * sign-in on this device (after the link is opened) gets the picks.
+ */
+export async function setPendingMigration(userId: string): Promise<void> {
+  await AsyncStorage.setItem(PENDING_KEY, userId);
+}
+
+/** On sign-in: migrates only if this is the account signed up on this device. */
+export async function migrateIfPending(userId: string): Promise<MigrateResult | 'not-pending'> {
+  if ((await AsyncStorage.getItem(PENDING_KEY)) !== userId) return 'not-pe
+… [175 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:29)
+
+Writing edit profile's data layer: validation, saving, the avatar upload and a "profile saved" signal.
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-15\src\features\profile\edit-api.ts`
+- **content**:
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+import type { ProfileGame } from './api';
+
+/** The database's `profiles.bio` check (schema v1). */
+export const MAX_BIO_LENGTH = 160;
+/** Edit profile keeps at least one favorite game (decision 023, question 2). */
+export const MIN_EDIT_FAVORITES = 1;
+/** Avatars are stored as square JPEGs this many pixels wide. */
+export const AVATAR_SIZE = 512;
+
+const AVATARS = 'avatars';
+const PUBLIC_PATH = `/storage/v1/object/public/${AVATARS}/`;
+
+export function bioError(bio: string): string | null {
+  return bio.length > MAX_BIO_LENGTH ? `At most ${MAX_BIO_LENGTH} characters.` : null;
+}
+
+export function gamesError(gameIds: string[]): string | null {
+  return gameIds.length < MIN_EDIT_FAVORITES ? 'Pick at least one game.' : null;
+}
+
+/** What edit profile changes, in the profile's own shape. */
+export type ProfileEdit = {
+  username: string;
+  bio: string | null;
+  avatarUrl: string | null;
+  games: ProfileGame[];
+};
+
+type ProfileListener = (profileId: string, edit: ProfileEdit) => void;
+const profileListeners = new Set<ProfileListener>();
+
+/**
+ * Calls `listener` when a profile edit is shown (at once, before it's saved) and again if it's
+ * rolled back, so every profile on screen shows the same thing. Returns the unsubscribe.
+ */
+export function onProfileEdited(listener: ProfileListener): () => void {
+  profileListeners.add(listener);
+  return () => {
+    profileListeners.delete(listener);
+  };
+}
+
+export function showProfileEdit(profileId: string, edit: ProfileEdit): void {
+  for (const listener of profileListeners) listener(profileId, edit);
+}
+
+/** A save that failed, with words for the person. */
+export class ProfileSaveError extends Error {
+  constructor(
+    message: string,
+    readonly field: 'username' | 'bio' | 'games' | null = null,
+  ) {
+    super(message);
+    this.name = 'ProfileSaveError';
+  }
+}
+
+/**
+ * Saves the edit: the profile row, then the favorite games that were added or removed. The
+ * database's checks have the final say (username format and uniqueness, bio length).
+ */
+export async function saveProfile(userId: string, before: ProfileEdit, after: ProfileEdit): Promise<void> {
+  const supabase = getSupabase();
+  if (before.username !== after.username || before.bio !== after.bio || before.avatarUrl !== after.avatarUrl) {
+    const { error } = await supabase
+      .from('profiles')
+      .update({ username: after.username, bio: after.bio, avatar_url: after.avatarUrl })
+      .eq('id', userId);
+    if (error) {
+      if (error.code === '23505') throw new ProfileSaveError('That username is taken.', 'username');
+      if (error.code === '23514') throw new ProfileSaveError('Check your username and bio.', null);
+      throw new ProfileSaveError("Couldn't save your profile. Check your connection and try again.");
+    }
+  }
+
+  const beforeIds = new Set(before.games.map((g) => g.id));
+  const afterIds = new Set(after.games.map((g) => g.id));
+  const added = [...afterIds].filter((id) => !beforeIds.has(id));
+  const removed = [...beforeIds].filter((id) => !afterIds.has(id));
+  // Add first: if the removal then fails, the profile still has its games.
+  if (added.length > 0) {
+    const { error } = await supabase
+      .from('favorite_games')
+      .upsert(
+        added.map((gameId) => ({ user_id: userId, game_id: gameId })),
+        { onConflict: 'user_id,game_id', ignoreDuplicates: true },
+      );
+    if (error) throw new ProfileSaveError("Couldn't save your games. Try again.", 'games');
+  }
+  if (removed.length > 0) {
+    const { error } = await supabase.from('favorite_games').delete().eq('user_id', userId).in('game_id', removed);
+    if (error) throw new ProfileSaveError("Couldn't save your games. Try again.", 'games');
+  }
+}
+
+/**
+ * Uploads a square JPEG to `avatars/<user id>/<time>.jpg` and returns its public URL. A new name
+ * each time, so no cache anywhere keeps showing the old picture under the same URL.
+ */
+export async function uploadAvatar(userId: string, jpeg: ArrayBuffer, now = Date.now()): Promise<string> {
+  const storage = getSupabase().storage.from(AVATARS);
+  const path = `${userId}/${now}.jpg`;
+  const { error } = await storage.upload(path, jpeg, { contentType: 'image/jpeg', upsert: false });
+  if (error) {
+    throw new ProfileSaveError(
+      /exceed|too large|size/i.test(error.message) ? 'That photo is too big. Try another.' : "Couldn't upload the photo. Try again.",
+    );
+  }
+  return storage.getPublicUrl(path).data.publicUrl;
+}
+
+/** The storage path of one of `userId`'s avatars, or null for any other URL. */
+export function avatarPath(url: string | null, userId: string): string | null {
+  if (!url) return null;
+  const at = url.indexOf(PUBLIC_PATH);
+  if (at < 0) return null;
+  const path = decodeURIComponent(url.slice(at + PUBLIC_PATH.length).split('?')[0]);
+  return path.startsWith(`${userId}/`) && !path.slice(userId.length + 1).includes('/') ? path : null;
+}
+
+/** Deletes an avatar file no profile uses any more. Best effort: a leftover file is harmless. */
+export async function deleteAvatar(url: string | null, userId: string): Promise<void> {
+  const path = avatarPath(url, userId);
+  if (!path) return;
+  const { error } = await getSupabase().storage.from(AVATARS).remove([path]);
+  if (error) console.warn('Deleting an old avatar failed', error);
+}
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-15\src\features\profile\edit-api.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:29)
+
+Next is the photo picker, but its API depends on the installed Expo version, so I'll wait for the install to finish.
+
+### 🧑 Me (2026-12-21 05:34)
+
+<task-notification>
+<task-id>bo8raz39f</task-id>
+<tool-use-id>toolu_01Fp1phxzrapd4bXtcvWn5mb</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\bo8raz39f.output</output-file>
+<status>completed</status>
+<summary>Background command "Create the edit-profile worktree and install dependencies" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/30307383-6e39-442d-9baf-5e661cf0cd71/tasks/bo8raz39f.output"; tail -2 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/npm15.log; cd /c/Users/sncha/gametime-wt-15 && npx expo install expo-image-picker expo-image-manipulator 2>&1 | tail -4; git diff --stat package.json package-lock.json; grep -n '"expo"\|expo-image-picker\|expo-image-manipulator' package.json
+```
+- **description**: `Confirm install and add the picker and manipulator`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+b47c974 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20)
+npm ci exit 0
+
+[exited with code 0]
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+ package-lock.json | 260 ++++++++++++++++++++++--------------------------------
+ package.json      |   2 +
+ 2 files changed, 106 insertions(+), 156 deletions(-)
+12:    "expo": "~58.0.25",
+18:    "expo-image-manipulator": "~58.0.16",
+19:    "expo-image-picker": "~58.0.10",
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:37)
+
+The lockfile changed far more than two packages would explain. Checking what was removed before trusting it.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && git diff package-lock.json | grep '^-    "node_modules' | head -30; echo; git diff package-lock.json | grep '^+    "node_modules' | head -20`
+- **description**: `List lockfile entries removed and added`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
++    "node_modules/expo-image-loader": {
++    "node_modules/expo-image-manipulator": {
++    "node_modules/expo-image-picker": {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && git diff package-lock.json | grep '^[-+]' | grep -v '^+++\|^---' | sed -n 1,40p`
+- **description**: `Read the lockfile diff lines`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
++        "expo-image-manipulator": "~58.0.16",
++        "expo-image-picker": "~58.0.10",
++      "peer": true,
+-      "peer": true,
+-      "peer": true,
+-      "peer": true,
++      "peer": true,
++      "peer": true,
+-      "libc": [
+-        "glibc"
+-      ],
+-      "libc": [
+-        "glibc"
+-      ],
+-      "peer": true,
+-      "peer": true,
++      "peer": true,
+-      "libc": [
+-        "glibc"
+-      ],
+-      "libc": [
+-        "musl"
+-      ],
+-      "libc": [
+-        "glibc"
+-      ],
+-      "libc": [
+-        "musl"
+-      ],
++      "dev": true,
++      "dev": true,
++      "dev": true,
++      "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
++      "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && cp package-lock.json /tmp/lock-new.json && git show HEAD:package-lock.json > /tmp/lock-old.json && python -I - <<'EOF'
+import json
+new=json.load(open('/tmp/lock-new.json',encoding='utf-8')); old=json.load(open('/tmp/lock-old.json',encoding='utf-8'))
+add=['node_modules/expo-image-loader','node_modules/expo-image-manipulator','node_modules/expo-image-picker']
+for k in add: assert k in new['packages'] and k not in old['packages'], k
+root_old=old['packages']['']; root_new=new['packages']['']
+for dep in ['expo-image-manipulator','expo-image-picker']:
+    root_old['dependencies'][dep]=root_new['dependencies'][dep]
+root_old['dependencies']=dict(sorted(root_old['dependencies'].items()))
+pk=old['packages']; items=list(pk.items())
+for k in add: items.append((k,new['packages'][k]))
+head=[items[0]]; rest=sorted(items[1:],key=lambda kv: kv[0])
+old['packages']=dict(head+rest)
+open('package-lock.json','w',encoding='utf-8',newline='\n').write(json.dumps(old,indent=2,ensure_ascii=False)+'\n')
+for k in add: print(k, new['packages'][k].get('version'), new['packages'][k].get('dependencies'), new['packages'][k].get('peerDependencies'))
+EOF
+git diff --stat package-lock.json; npm ci --dry-run --no-audit --no-fund 2>&1 | tail -3
+```
+- **description**: `Rebuild the lockfile with only the new packages added`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/lock-new.json'
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+ package-lock.json | 260 ++++++++++++++++++++++--------------------------------
+ 1 file changed, 104 insertions(+), 156 deletions(-)
+
+up to date in 9s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad; cd /c/Users/sncha/gametime-wt-15 && cp package-lock.json $S/lock-new.json && git show HEAD:package-lock.json > $S/lock-old.json && python -I - "$S/lock-new.json" "$S/lock-old.json" <<'EOF'
+import json,sys
+new=json.load(open(sys.argv[1],encoding='utf-8')); old=json.load(open(sys.argv[2],encoding='utf-8'))
+add=['node_modules/expo-image-loader','node_modules/expo-image-manipulator','node_modules/expo-image-picker']
+for k in add: assert k in new['packages'] and k not in old['packages'], k
+ro=old['packages']['']; rn=new['packages']['']
+for dep in ['expo-image-manipulator','expo-image-picker']: ro['dependencies'][dep]=rn['dependencies'][dep]
+ro['dependencies']=dict(sorted(ro['dependencies'].items()))
+items=list(old['packages'].items())
+for k in add: items.append((k,new['packages'][k]))
+old['packages']=dict([items[0]]+sorted(items[1:],key=lambda kv: kv[0]))
+open('package-lock.json','w',encoding='utf-8',newline='\n').write(json.dumps(old,indent=2,ensure_ascii=False)+'\n')
+for k in add: print(k, new['packages'][k].get('version'), new['packages'][k].get('dependencies'), new['packages'][k].get('peerDependencies'))
+EOF
+git diff --stat package-lock.json; npm ci --dry-run --no-audit --no-fund 2>&1 | tail -2
+```
+- **description**: `Rebuild the lockfile with only the new packages added`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+node_modules/expo-image-loader 58.0.3 None {'expo': '*'}
+node_modules/expo-image-manipulator 58.0.16 {'expo-image-loader': '~58.0.3'} {'expo': '*', 'react': '*', 'react-native': '*'}
+node_modules/expo-image-picker 58.0.10 {'expo-image-loader': '~58.0.3'} {'expo': '*'}
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+ package-lock.json | 71 ++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 54 insertions(+), 17 deletions(-)
+
+up to date in 16s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && git diff package-lock.json | grep '^-' | grep -v '^---' | head -20`
+- **description**: `See remaining removed lockfile lines`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+-    "node_modules/2g": {
+-      "version": "1.0.1",
+-      "resolved": "https://registry.npmjs.org/2g/-/2g-1.0.1.tgz",
+-      "integrity": "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA==",
+-      "license": "MIT",
+-      "bin": {
+-        "2g": "bin/cli.js"
+-      },
+-      "peerDependencies": {
+-        "typescript": ">=5.8.0"
+-      },
+-      "peerDependenciesMeta": {
+-        "typescript": {
+-          "optional": true
+-        }
+-      }
+-    },
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:39)
+
+Sorting the keys myself moved other entries, because npm uses its own order. I'll put the three new entries exactly where npm placed them instead.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad; cd /c/Users/sncha/gametime-wt-15 && python -I - "$S/lock-new.json" "$S/lock-old.json" <<'EOF'
+import json,sys
+new=json.load(open(sys.argv[1],encoding='utf-8')); old=json.load(open(sys.argv[2],encoding='utf-8'))
+add=['node_modules/expo-image-loader','node_modules/expo-image-manipulator','node_modules/expo-image-picker']
+nk=list(new['packages'].keys())
+ro=old['packages']['']; rn=new['packages']['']
+deps=dict(ro['dependencies'])
+out_deps={}
+for k in rn['dependencies']:
+    if k in deps or k in ('expo-image-manipulator','expo-image-picker'): out_deps[k]=deps.get(k, rn['dependencies'][k])
+for k in deps:
+    if k not in out_deps: out_deps[k]=deps[k]
+ro['dependencies']=out_deps
+items=list(old['packages'].items())
+for k in add:
+    i=nk.index(k)
+    nxt=next(x for x in nk[i+1:] if x not in add)
+    pos=[kk for kk,_ in items].index(nxt)
+    items.insert(pos,(k,new['packages'][k]))
+old['packages']=dict(items)
+open('package-lock.json','w',encoding='utf-8',newline='\n').write(json.dumps(old,indent=2,ensure_ascii=False)+'\n')
+EOF
+git diff --stat package-lock.json; git diff package-lock.json | grep '^-' | grep -v '^---' | head; npm ci --dry-run --no-audit --no-fund 2>&1 | tail -1
+```
+- **description**: `Insert the new lockfile entries in npm's order`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+ package-lock.json | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+up to date in 8s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:39)
+
+The lockfile change is now 37 added lines and nothing removed. Checking the picker and manipulator APIs in these versions.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15/node_modules && grep -n "export declare function launchImageLibraryAsync\|export declare function requestMediaLibraryPermissionsAsync" expo-image-picker/build/*.d.ts | head; grep -n "allowsEditing\|aspect\|mediaTypes\|quality" expo-image-picker/build/ImagePicker.types.d.ts | head -12; ls expo-image-manipulator/build/*.d.ts; grep -n "export\b" expo-image-manipulator/build/index.d.ts; grep -n "manipulate\|crop\|resize\|renderAsync\|saveAsync" expo-image-manipulator/build/ImageManipulator.d.ts expo-image-manipulator/build/ImageManipulator.types.d.ts 2>/dev/null | head -20
+```
+- **description**: `Read picker and manipulator type definitions`
+
+<details><summary>Result</summary>
+
+```
+expo-image-picker/build/ImagePicker.d.ts:25:export declare function requestMediaLibraryPermissionsAsync(writeOnly?: boolean): Promise<MediaLibraryPermissionResponse>;
+expo-image-picker/build/ImagePicker.d.ts:96:export declare function launchImageLibraryAsync(options?: ImagePickerOptions): Promise<ImagePickerResult>;
+43: * > video asset paired with the image. This option will be ignored when the `allowsEditing` option is enabled. Due
+44: * > to platform limitations live photos are returned at original quality, regardless of the `quality` option.
+305:     * Contains information about the video paired with the image file. This property is only set when `livePhotos` media type was present in the `mediaTypes` array when launching the picker and a live photo was selected.
+388:    allowsEditing?: boolean;
+390:     * An array with two entries `[x, y]` specifying the aspect ratio to maintain if the user is
+391:     * allowed to edit the image (by passing `allowsEditing: true`). This is only applicable on
+394:    aspect?: [number, number];
+397:     * (by passing `allowsEditing: true`). This option is only applicable on Android.
+404:     * Specify the quality of compression, from `0` to `1`. `0` means compress for small size,
+405:     * `1` means compress for maximum quality.
+415:    quality?: number;
+420:    mediaTypes?: MediaType | MediaType[] | MediaTypeOptions;
+expo-image-manipulator/build/ImageManipulator.d.ts
+expo-image-manipulator/build/ImageManipulator.types.d.ts
+expo-image-manipulator/build/ImageManipulatorContext.d.ts
+expo-image-manipulator/build/ImageRef.d.ts
+expo-image-manipulator/build/NativeImageManipulatorModule.d.ts
+expo-image-manipulator/build/NativeImageManipulatorModule.web.d.ts
+expo-image-manipulator/build/index.d.ts
+expo-image-manipulator/build/validators.d.ts
+1:export { ImageManipulator, manipulateAsync, useImageManipulator } from './ImageManipulator';
+2:export { SaveFormat, FlipType } from './ImageManipulator.types';
+3:export type { SaveOptions, ImageResult, ImageLoadOptions } from './ImageManipulator.types';
+4:export type { ActionResize, ActionRotate, ActionFlip, ActionCrop, ActionExtent, Action, } from './ImageManipulator.types';
+5:export type { ImageRef } from './ImageRef';
+6:export type { ImageManipulatorContext } from './ImageManipulatorContext';
+expo-image-manipulator/build/ImageManipulator.d.ts:7: * resizing and cropping. Each invocation results in a new file. With one invocation you can provide
+expo-image-manipulator/build/ImageManipula
+… [1,141 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15/node_modules/expo-image-manipulator/build && grep -n "crop\|resize\|renderAsync\|reset" ImageManipulatorContext.d.ts | head; grep -n "saveAsync\|width\|height" ImageRef.d.ts | head; grep -n "SaveOptions" -A14 ImageManipulator.types.d.ts | grep -n "format\|compress\|base64" | head
+```
+- **description**: `Read the manipulator context and save API`
+
+<details><summary>Result</summary>
+
+```
+6: * Use an asynchronous [`renderAsync`](#renderasync) to await for all transformations to finish and access the final image.
+14:    resize(size: {
+32:     * @param rect Fields specify top-left corner and dimensions of a crop rectangle.
+34:    crop(rect: ActionCrop['crop']): ImageManipulatorContext;
+45:    reset(): ImageManipulatorContext;
+49:    renderAsync(): Promise<ImageRef>;
+10:    width: number;
+14:    height: number;
+19:    saveAsync(options?: SaveOptions): Promise<ImageResult>;
+3:91-     * Whether to also include the image data in Base64 format.
+5:93-    base64?: boolean;
+7:95-     * A value in range `0.0` - `1.0` specifying compression level of the result image. `1` means
+8:96-     * no compression (highest quality) and `0` the highest compression (lowest quality).
+10:98-    compress?: number;
+12:100-     * Specifies what type of compression should be used and what is the result file extension.
+13:101-     * `SaveFormat.PNG` compression is lossless but slower, `SaveFormat.JPEG` is faster but the image
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-15\src\features\profile\pick-avatar.ts`
+- **content**:
+
+```
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import * as ImagePicker from 'expo-image-picker';
+
+import { AVATAR_SIZE } from './edit-api';
+
+export type PickedAvatar = { jpeg: ArrayBuffer; previewUri: string };
+
+/** The largest centred square in a `width` × `height` image. */
+export function centreSquare(width: number, height: number) {
+  const side = Math.min(width, height);
+  return {
+    originX: Math.floor((width - side) / 2),
+    originY: Math.floor((height - side) / 2),
+    width: side,
+    height: side,
+  };
+}
+
+/** Base64 to bytes, with the runtime's `atob` (Hermes and browsers both have it). */
+export function base64ToArrayBuffer(base64: string): ArrayBuffer {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes.buffer;
+}
+
+/**
+ * Picks a photo from the library and makes it a square `AVATAR_SIZE` JPEG (wireframe P3). iOS and
+ * Android let the person crop it square in the picker; the web picker can't crop, so there (and
+ * whenever the crop isn't square) the centre square is used. Resolves to null if they cancel.
+ */
+export async function pickAvatar(): Promise<PickedAvatar | null> {
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    allowsEditing: true,
+    aspect: [1, 1],
+    quality: 1,
+  });
+  if (result.canceled || !result.assets?.[0]) return null;
+  const asset = result.assets[0];
+
+  const context = ImageManipulator.manipulate(asset.uri);
+  if (asset.width !== asset.height && asset.width > 0 && asset.height > 0) {
+    context.crop(centreSquare(asset.width, asset.height));
+  }
+  context.resize({ width: AVATAR_SIZE, height: AVATAR_SIZE });
+  const image = await context.renderAsync();
+  const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.85, base64: true });
+  if (!saved.base64) throw new Error('The photo could not be read.');
+  return { jpeg: base64ToArrayBuffer(saved.base64), previewUri: saved.uri };
+}
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-15\src\features\profile\pick-avatar.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:39)
+
+Now the screen itself. Reading the button component, an existing stack route and the theme tokens to match their patterns.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && cat "src/app/u/[username].tsx"; sed -n 1,40p src/components/ui/button.tsx | grep -n "variant\|Props\|label\|loading\|disabled"; grep -n "^export const\|^  [a-z]*:" src/theme/tokens.ts | head -50; grep -n "usePreventRemove" node_modules/@react-navigation/native/lib/typescript/src/index.d.ts node_modules/@react-navigation/core/lib/typescript/src/index.d.ts 2>/dev/null | head -3; sed -n 40,70p src/app/_layout.tsx
+```
+- **description**: `Read route, button, tokens and layout patterns`
+
+<details><summary>Result</summary>
+
+```
+import { useLocalSearchParams } from 'expo-router';
+
+import { FullProfile } from '@/features/profile/full-profile';
+
+/** Another user's profile (wireframe P2), from the feed's mini-profile and, later, Discover. */
+export default function UserProfileScreen() {
+  const { username = '' } = useLocalSearchParams<{ username: string }>();
+  return <FullProfile who={{ username }} showBack />;
+}
+1:import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+9:export type ButtonProps = Omit<PressableProps, 'children'> & {
+10:  label: string;
+11:  variant?: ButtonVariant;
+20:export function Button({ label, variant = 'primary', disabled, style, ...props }: ButtonProps) {
+24:      accessibilityLabel={label}
+25:      accessibilityState={{ disabled: !!disabled }}
+26:      disabled={disabled}
+29:        { backgroundColor: backgrounds[variant] },
+31:        disabled && styles.disabled,
+35:      <AppText variant="bodyStrong">{label}</AppText>
+6:export const colors = {
+7:  background: '#0B0B12',
+8:  surface: '#16161F',
+10:  border: '#2A2A38',
+11:  primary: '#7C5CFF',
+12:  live: '#FF3B5C',
+13:  mint: '#2EF2C3',
+14:  text: '#FFFFFF',
+16:  scrim: 'rgba(11, 11, 18, 0.72)',
+21:export const spacing = {
+22:  xxs: 2,
+23:  xs: 4,
+24:  sm: 8,
+25:  md: 12,
+26:  lg: 16,
+27:  xl: 24,
+28:  xxl: 32,
+29:  xxxl: 48,
+32:export const radius = {
+33:  sm: 6,
+34:  md: 12,
+35:  lg: 20,
+36:  pill: 999,
+40:export const fonts = {
+41:  display: 'SpaceGrotesk_700Bold',
+43:  body: 'Inter_400Regular',
+49:export const typography = {
+50:  display: { fontFamily: fonts.display, fontSize: 32, lineHeight: 38 },
+51:  title: { fontFamily: fonts.display, fontSize: 22, lineHeight: 28 },
+52:  heading: { fontFamily: fonts.displayMedium, fontSize: 18, lineHeight: 24 },
+53:  body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
+55:  caption: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16 },
+57:  stat: { fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 16 },
+63:export const minTouchTarget = 44;
+66:export const sidebarBreakpoint = 768;
+  const ready = fontsLoaded || !!fontError;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <AuthProvider>
+      <ThemeProvider value={navigationTheme}>
+        <StatusBar style="light" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name=
+… [222 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15/node_modules && grep -rln "usePreventRemove" expo-router/build/*.d.ts @react-navigation/native/lib/typescript/src/*.d.ts @react-navigation/core/lib/typescript/src/*.d.ts 2>/dev/null | head; ls @react-navigation 2>/dev/null; grep -n '"@react-navigation/native"' ../package.json
+```
+- **description**: `Find where usePreventRemove is exported`
+
+<details><summary>Result</summary>
+
+```
+expo-router/build/exports.d.ts
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15/node_modules && grep -n "usePreventRemove" expo-router/build/exports.d.ts; grep -rn "export.*function usePreventRemove\|usePreventRemove(" expo-router/build/react-navigation/core/usePreventRemove.d.ts 2>/dev/null | head -3; find expo-router/build -name "usePreventRemove*.d.ts" | head -2 | xargs cat 2>/dev/null | head -20
+```
+- **description**: `Read the usePreventRemove signature`
+
+<details><summary>Result</summary>
+
+```
+33:export { type PreventRemoveOptions, usePreventRemove, } from './react-navigation/core/usePreventRemove';
+23: * usePreventRemove(hasUnsavedChanges, ({ repeat }) => {
+42:export declare function usePreventRemove(preventRemove: boolean, callback?: (options: {
+import type { NavigationAction } from '../routers';
+export type PreventRemoveOptions = {
+    /**
+     * Whether removal prevention remains active while the screen is preloaded.
+     * @default false
+     */
+    preventInPreloadedRoutes?: boolean;
+};
+/**
+ * Prevents the screen from being removed while `preventRemove` is `true` and calls `callback`
+ * with the blocked navigation action.
+ *
+ * To continue the blocked navigation action, set `preventRemove` to `false` and call the
+ * callback's `repeat` function. To navigate somewhere else, set `preventRemove` to `false`, call
+ * the returned `disablePrevention` function, and then navigate.
+ *
+ * On web, this hook also prevents the browser from unloading the page while `preventRemove` is
+ * `true`.
+ *
+ * @example
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15/node_modules && sed -n 20,60p expo-router/build/react-navigation/core/usePreventRemove.d.ts`
+- **description**: `Read the rest of usePreventRemove`
+
+<details><summary>Result</summary>
+
+````
+* @example
+ * ```tsx
+ * const [hasUnsavedChanges, setHasUnsavedChanges] = useState(true);
+ * usePreventRemove(hasUnsavedChanges, ({ repeat }) => {
+ *   Alert.alert('Discard changes?', undefined, [
+ *     { text: 'Cancel', style: 'cancel' },
+ *     {
+ *       text: 'Discard',
+ *       style: 'destructive',
+ *       onPress: () => {
+ *         setHasUnsavedChanges(false);
+ *         repeat();
+ *       },
+ *     },
+ *   ]);
+ * });
+ * ```
+ *
+ * @param preventRemove Boolean indicating whether to prevent screen from being removed.
+ * @param callback Optional function called when the screen was prevented from being removed.
+ * @param options Options that configure removal prevention.
+ */
+export declare function usePreventRemove(preventRemove: boolean, callback?: (options: {
+    data: {
+        action: NavigationAction;
+    };
+    repeat: () => void;
+}) => void, options?: PreventRemoveOptions): () => void;
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+````
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-15\src\features\profile\edit-profile.tsx`
+- **content**:
+
+```
+import { router, usePreventRemove } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/ui/text-field';
+import { normalizeUsername, usernameError } from '@/features/auth/validation';
+import { fetchGames, type Game } from '@/features/games/api';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { fetchProfile, type ProfileGame } from './api';
+import {
+  bioError,
+  deleteAvatar,
+  gamesError,
+  MAX_BIO_LENGTH,
+  ProfileSaveError,
+  saveProfile,
+  showProfileEdit,
+  uploadAvatar,
+  type ProfileEdit,
+} from './edit-api';
+import { pickAvatar } from './pick-avatar';
+
+const MAX_WIDTH = 640;
+
+type Load =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; saved: ProfileEdit; games: Game[] };
+
+/** "Discard changes?" on iOS and Android; the browser's own confirm on web. */
+function confirmDiscard(): Promise<boolean> {
+  if (Platform.OS === 'web') return Promise.resolve(window.confirm('Discard changes?'));
+  return new Promise((resolve) =>
+    Alert.alert('Discard changes?', undefined, [
+      { text: 'Keep editing', style: 'cancel', onPress: () => resolve(false) },
+      { text: 'Discard', style: 'destructive', onPress: () => resolve(true) },
+    ]),
+  );
+}
+
+const sameGames = (a: ProfileGame[], b: ProfileGame[]) =>
+  a.length === b.length && a.every((g) => b.some((x) => x.id === g.id));
+
+/**
+ * Edit profile (P2-APP-07, wireframe P3): photo, username, bio and favorite games. Save shows the
+ * change on every profile on screen at once and goes back once it's saved; if saving fails, the
+ * profiles go back to what was saved and the message shows here, with the edits kept.
+ */
+export function EditProfile({ userId }: { userId: string }) {
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [username, setUsername] = useState('');
+  const [bio, setBio] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [games, setGames] = useState<ProfileGame[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const [serverError, setServerError] = useState<{ field: string | null; message: string } | null>(null);
+  // Set once saved or discarded, so leaving isn't asked about again.
+  const leaving = useRef(false);
+
+  const loadAll = useCallback(async () => {
+    setLoad({ status: 'loading' });
+    try {
+      const [profile, allGames] = await Promise.all([fetchProfile({ id: userId }, userId), fetchGames()]);
+      if (!profile) throw new Error('No profile');
+      const saved: ProfileEdit = {
+        username: profile.username,
+        bio: profile.bio,
+        avatarUrl: profile.avatarUrl,
+        games: profile.games,
+      };
+      setUsername(saved.username);
+      setBio(saved.bio ?? '');
+      setAvatarUrl(saved.avatarUrl);
+      setGames(saved.games);
+      setLoad({ status: 'ready', saved, games: allGames });
+    } catch (error) {
+      console.warn('Loading edit profile failed', error);
+      setLoad({ status: 'error' });
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    // Loading is the point of this effect; the state updates arrive after the requests.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadAll();
+  }, [loadAll]);
+
+  const saved = load.status === 'ready' ? load.saved : null;
+  const edit: ProfileEdit = useMemo(
+    () => ({ username: normalizeUsername(username), bio: bio.trim() ? bio : null, avatarUrl, games }),
+    [username, bio, avatarUrl, games],
+  );
+  const dirty =
+    !!saved &&
+    (edit.username !== saved.username ||
+      edit.bio !== saved.bio ||
+      edit.avatarUrl !== saved.avatarUrl ||
+      !sameGames(edit.games, saved.games));
+
+  const errors = {
+    username: usernameError(edit.username) ?? (serverError?.field === 'username' ? serverError.message : null),
+    bio: bioError(bio),
+    games: gamesError(games.map((g) => g.id)),
+  };
+
+  /** A photo uploaded here but not saved: nothing will use it, so it goes. */
+  const dropUnsavedPhoto = useCallback(() => {
+    if (saved && avatarUrl !== saved.avatarUrl) deleteAvatar(avatarUrl, userId);
+  }, [saved, avatarUrl, userId]);
+
+  usePreventRemove(dirty && !leaving.current, ({ repeat }) => {
+    confirmDiscard().then((discard) => {
+      if (!discard) return;
+      leaving.current = true;
+      dropUnsavedPhoto();
+      repeat();
+    });
+  });
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/profile'));
+
+  async function changePhoto() {
+    setMessage(null);
+    let picked;
+    try {
+      picked = await pickAvatar();
+    } catch (error) {
+      console.warn('Picking a photo failed', error);
+      setMessage("Couldn't open that photo. Try another.");
+      return;
+    }
+    if (!picked) return;
+    setUploading(true);
+    try {
+      const url = await uploadAvatar(userId, picked.jpeg);
+      // The photo picked before this one, if it was never saved, is no longer needed.
+      dropUnsavedPhoto();
+      setAvatarUrl(url);
+    } catch (error) {
+      setMessage(error instanceof ProfileSaveError ? error.message : "Couldn't upload the photo. Try again.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function save() {
+    if (!saved || !dirty || saving || uploading) return;
+    setShowErrors(true);
+    setServerError(null);
+    setMessage(null);
+    if (usernameError(edit.username) || errors.bio || errors.games) return;
+    setSaving(true);
+    showProfileE
+… [7,254 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-15\src\features\profile\edit-profile.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && grep -n "color" src/components/ui/app-text.tsx | head -5; mkdir -p src/app/profile && cat > src/app/profile/edit.tsx <<'EOF'
+import { Redirect } from 'expo-router';
+
+import { useAuth } from '@/features/auth/session';
+import { EditProfile } from '@/features/profile/edit-profile';
+
+/** Edit profile (P2-APP-07, wireframe P3), a stack screen over the Profile tab. */
+export default function EditProfileScreen() {
+  const { session, loading } = useAuth();
+  if (loading) return null;
+  if (!session) return <Redirect href="/auth/log-in" />;
+  return <EditProfile userId={session.user.id} />;
+}
+EOF
+python -I - <<'EOF'
+p='src/app/_layout.tsx'; s=open(p,encoding='utf-8').read()
+a='          <Stack.Screen name="u/[username]" />\n'
+assert a in s; s=s.replace(a,a+'          <Stack.Screen name="profile/edit" />\n',1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+
+p='src/features/profile/full-profile.tsx'; s=open(p,encoding='utf-8').read()
+old="""          <ProfileHeader profile={profile} />
+          {isOwn ? null : ("""
+new="""          <ProfileHeader profile={profile} />
+          {isOwn ? (
+            <Button label="Edit profile" variant="secondary" onPress={() => router.push('/profile/edit')} />
+          ) : ("""
+assert old in s; s=s.replace(old,new,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+
+p='src/features/profile/use-profile.ts'; s=open(p,encoding='utf-8').read()
+s=s.replace("import { fetchProfile, type Profile } from './api';","import { fetchProfile, type Profile } from './api';\nimport { onProfileEdited } from './edit-api';",1)
+old="""  const reload = useCallback(() => load(), [load]);"""
+new="""  // An edit to this profile (edit profile, P2-APP-07) shows at once, and goes back if it fails.
+  useEffect(
+    () =>
+      onProfileEdited((profileId, edit) =>
+        setKeyed((s) =>
+          s.status === 'ready' && s.profile.id === profileId
+            ? {
+                ...s,
+                profile: { ...s.profile, username: edit.username, bio: edit.bio, avatarUrl: edit.avatarUrl, games: edit.games },
+              }
+            : s,
+        ),
+      ),
+    [],
+  );
+
+  const reload = useCallback(() => load(), [load]);"""
+assert old in s; s=s.replace(old,new,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+grep -n "Edit profile\|Phase 3" "src/app/(tabs)/profile.tsx"
+```
+- **description**: `Add the route, Edit profile button and profile listener`
+
+<details><summary>Result</summary>
+
+```
+3:import { colors, typography, type ColorToken, type TypographyVariant } from '@/theme/tokens';
+7:  color?: ColorToken;
+10:export function AppText({ variant = 'body', color = 'text', style, ...props }: AppTextProps) {
+11:  return <Text style={[typography[variant], { color: colors[color] }, style]} {...props} />;
+15: * in: your own profile. Edit profile (P2-APP-07) and Settings (P3-APP-11) are Phase 3; until then
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:40)
+
+The edit screen, route, Edit profile button and profile syncing are written. Now lint and typecheck.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && python -I - <<'EOF'
+p='src/features/profile/edit-profile.tsx'; s=open(p,encoding='utf-8').read()
+old="() => ({ username: normalizeUsername(username), bio: bio.trim() ? bio : null, avatarUrl, games }),"
+new="""() => ({
+      username: normalizeUsername(username),
+      bio: bio.trim() ? bio : null,
+      avatarUrl,
+      // In the order profiles list them.
+      games: [...games].sort((a, b) => a.name.localeCompare(b.name)),
+    }),"""
+assert old in s; s=s.replace(old,new,1); open(p,'w',encoding='utf-8',newline='\n').write(s)
+p='src/app/(tabs)/profile.tsx'; s=open(p,encoding='utf-8').read()
+old=""" * in: your own profile. Edit profile (P2-APP-07) and Settings (P3-APP-11) are Phase 3; until then
+ * Log out and the terms sit at the bottom."""
+assert old in s
+s=s.replace(old,""" * in: your own profile, with Edit profile (P2-APP-07). Settings (P3-APP-11) is still to come; until
+ * then Log out and the terms sit at the bottom.""",1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+npm run -s typecheck 2>&1 | tail -15; npm run -s lint 2>&1 | tail -15
+```
+- **description**: `Sort edited games, fix a comment, typecheck and lint`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\sncha\gametime-wt-15\src\features\profile\edit-profile.tsx:126:30
+  124 |   }, [saved, avatarUrl, userId]);
+  125 |
+> 126 |   usePreventRemove(dirty && !leaving.current, ({ repeat }) => {
+      |                              ^^^^^^^^^^^^^^^ Cannot access ref value during render
+  127 |     confirmDiscard().then((discard) => {
+  128 |       if (!discard) return;
+  129 |       leaving.current = true;
+
+To initialize a ref only once, check that the ref is null with the pattern `if (ref.current == null) { ref.current = ... }`  react-hooks/refs
+
+✖ 3 problems (3 errors, 0 warnings)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:42)
+
+The linter rejects reading a ref during render. I'll switch to state and navigate from an effect after saving. Checking the other two errors.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && npm run -s lint 2>&1 | grep -E "^\S.*:[0-9]+:[0-9]+|error" | head -12; npm run -s typecheck 2>&1 | tail -5; echo "tc ${PIPESTATUS[0]}"`
+- **description**: `List lint errors and typecheck result`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+126:20  error  Error: Cannot access refs during render
+C:\Users\sncha\gametime-wt-15\src\features\profile\edit-profile.tsx:126:20
+  126:29  error  Error: Cannot access refs during render
+C:\Users\sncha\gametime-wt-15\src\features\profile\edit-profile.tsx:126:29
+  126:30  error  Error: Cannot access refs during render
+C:\Users\sncha\gametime-wt-15\src\features\profile\edit-profile.tsx:126:30
+✖ 3 problems (3 errors, 0 warnings)
+tc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && python -I - <<'EOF'
+p='src/features/profile/edit-profile.tsx'; s=open(p,encoding='utf-8').read()
+reps=[
+("""  // Set once saved or discarded, so leaving isn't asked about again.
+  const leaving = useRef(false);
+""","""  // Set once saved, so leaving isn't asked about; the effect below then goes back.
+  const [done, setDone] = useState(false);
+"""),
+("""  usePreventRemove(dirty && !leaving.current, ({ repeat }) => {
+    confirmDiscard().then((discard) => {
+      if (!discard) return;
+      leaving.current = true;
+      dropUnsavedPhoto();
+      repeat();
+    });
+  });
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/profile'));
+""","""  usePreventRemove(dirty && !done, ({ repeat }) => {
+    confirmDiscard().then((discard) => {
+      if (!discard) return;
+      dropUnsavedPhoto();
+      repeat();
+    });
+  });
+
+  const back = useCallback(() => (router.canGoBack() ? router.back() : router.replace('/profile')), []);
+  useEffect(() => {
+    if (done) back();
+  }, [done, back]);
+"""),
+("""    if (edit.avatarUrl !== saved.avatarUrl) deleteAvatar(saved.avatarUrl, userId);
+    leaving.current = true;
+    setSaving(false);
+    back();
+""","""    if (edit.avatarUrl !== saved.avatarUrl) deleteAvatar(saved.avatarUrl, userId);
+    setSaving(false);
+    setDone(true);
+"""),
+("import { useCallback, useEffect, useMemo, useRef, useState } from 'react';","import { useCallback, useEffect, useMemo, useState } from 'react';"),
+]
+for a,b in reps:
+    assert a in s, a[:50]; s=s.replace(a,b,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+npm run -s lint 2>&1 | tail -3; echo "lint ${PIPESTATUS[0]}"; npm run -s typecheck 2>&1 | tail -3; echo "tc ${PIPESTATUS[0]}"
+```
+- **description**: `Replace the ref with state and recheck`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+lint 0
+tc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:44)
+
+Lint and typecheck pass. Now tests, starting with `storage` support in the fake Supabase client.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && python -I - <<'EOF'
+p='src/test/supabase.ts'; s=open(p,encoding='utf-8').read()
+reps=[
+("type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;",
+ "type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;\n/** One Storage call: an upload (with its path and options) or a remove (with its paths). */\nexport type StorageCall =\n  | { bucket: string; action: 'upload'; path: string; options?: unknown }\n  | { bucket: string; action: 'remove'; paths: string[] };\ntype StorageHandler = (call: StorageCall) => FakeResult | Promise<FakeResult>;"),
+("    functions: new Map<string, FunctionHandler>(),\n",
+ "    functions: new Map<string, FunctionHandler>(),\n    storage: null as StorageHandler | null,\n"),
+("      functions: [] as { name: string; body: unknown }[],\n",
+ "      functions: [] as { name: string; body: unknown }[],\n      storage: [] as StorageCall[],\n"),
+("    channel,\n    removeChannel:",
+ """    storage: {
+      from: (bucket: string) => {
+        const call = (c: StorageCall) => {
+          state.calls.storage.push(c);
+          const handler = state.storage;
+          return Promise.resolve(handler ? handler(c) : noAnswer(`storage.${c.action}`)).then(settle);
+        };
+        return {
+          upload: (path: string, _body: unknown, options?: unknown) => call({ bucket, action: 'upload', path, options }),
+          remove: (paths: string[]) => call({ bucket, action: 'remove', paths }),
+          getPublicUrl: (path: string) => ({
+            data: { publicUrl: `http://127.0.0.1:54321/storage/v1/object/public/${bucket}/${path}` },
+          }),
+        };
+      },
+    },
+    channel,
+    removeChannel:"""),
+("  /** The session `getSession()` returns.",
+ "  /** Answers Storage uploads and removes. */\n  onStorage(handler: StorageHandler | FakeResult) {\n    state.storage = typeof handler === 'function' ? handler : () => handler;\n  },\n  /** The session `getSession()` returns."),
+]
+for a,b in reps:
+    assert s.count(a)==1, a[:40]; s=s.replace(a,b,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+npm run -s typecheck 2>&1 | tail -3; echo tc ${PIPESTATUS[0]}
+```
+- **description**: `Add Storage to the fake Supabase client`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+tc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-15\src\features\profile\__tests__\edit-api.test.ts`
+- **content**:
+
+```
+import { fakeSupabase } from '@/test/supabase';
+
+import {
+  avatarPath,
+  bioError,
+  deleteAvatar,
+  gamesError,
+  onProfileEdited,
+  ProfileSaveError,
+  saveProfile,
+  showProfileEdit,
+  uploadAvatar,
+  type ProfileEdit,
+} from '../edit-api';
+import { base64ToArrayBuffer, centreSquare } from '../pick-avatar';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-image-picker', () => ({}));
+jest.mock('expo-image-manipulator', () => ({ SaveFormat: { JPEG: 'jpeg' } }));
+
+const ME = 'user-1';
+const KART = { id: 'kart', name: 'Kart Racing', color: '#B388FF' };
+const PUZZLE = { id: 'puzzle', name: 'Puzzle', color: '#FFD60A' };
+const MOBA = { id: 'moba', name: 'MOBA', color: '#3D8BFF' };
+const BEFORE: ProfileEdit = { username: 'nova', bio: 'Hi', avatarUrl: null, games: [KART, PUZZLE] };
+const url = (path: string) => `http://127.0.0.1:54321/storage/v1/object/public/avatars/${path}`;
+
+beforeEach(() => fakeSupabase.reset());
+
+describe('field rules (P2-APP-07)', () => {
+  it('match the database: bio at most 160, at least one game (decision 023)', () => {
+    expect(bioError('x'.repeat(160))).toBeNull();
+    expect(bioError('x'.repeat(161))).toBe('At most 160 characters.');
+    expect(gamesError(['kart'])).toBeNull();
+    expect(gamesError([])).toBe('Pick at least one game.');
+  });
+});
+
+describe('saveProfile', () => {
+  it('updates the profile row only when a profile field changed', async () => {
+    fakeSupabase.onTable('profiles', { error: null });
+    await saveProfile(ME, BEFORE, { ...BEFORE, bio: 'New bio' });
+    expect(fakeSupabase.calls.from).toEqual([
+      expect.objectContaining({
+        table: 'profiles',
+        action: 'update',
+        values: { username: 'nova', bio: 'New bio', avatar_url: null },
+        filters: [{ op: 'eq', column: 'id', value: ME }],
+      }),
+    ]);
+  });
+
+  it('adds and removes only the games that changed, adding first', async () => {
+    fakeSupabase.onTable('favorite_games', { error: null });
+    await saveProfile(ME, BEFORE, { ...BEFORE, games: [KART, MOBA] });
+    const [add, remove] = fakeSupabase.calls.from;
+    expect(add).toMatchObject({ table: 'favorite_games', action: 'upsert', values: [{ user_id: ME, game_id: 'moba' }] });
+    expect(remove).toMatchObject({
+      table: 'favorite_games',
+      action: 'delete',
+      filters: [
+        { op: 'eq', column: 'user_id', value: ME },
+        { op: 'in', column: 'game_id', value: ['puzzle'] },
+      ],
+    });
+    expect(fakeSupabase.calls.from.some((q) => q.table === 'profiles')).toBe(false);
+  });
+
+  it('says when the username is taken', async () => {
+    fakeSupabase.onTable('profiles', { error: { message: 'duplicate key', code: '23505' } });
+    const failure = saveProfile(ME, BEFORE, { ...BEFORE, username: 'pixelpilot' });
+    await expect(failure).rejects.toEqual(new ProfileSaveError('That username is taken.', 'username'));
+    await expect(failure).rejects.toMatchObject({ field: 'username' });
+  });
+
+  it('words other failures for the person', async () => {
+    fakeSupabase.onTable('profiles', { error: { message: 'Failed to fetch' } });
+    await expect(saveProfile(ME, BEFORE, { ...BEFORE, bio: 'x' })).rejects.toThrow(
+      "Couldn't save your profile. Check your connection and try again.",
+    );
+    fakeSupabase.onTable('favorite_games', { error: { message: 'offline' } });
+    await expect(saveProfile(ME, BEFORE, { ...BEFORE, games: [KART] })).rejects.toMatchObject({ field: 'games' });
+  });
+});
+
+describe('avatars', () => {
+  it('uploads a JPEG under the user’s own folder with a new name, and returns its public URL', async () => {
+    fakeSupabase.onStorage({ error: null });
+    expect(await uploadAvatar(ME, new ArrayBuffer(8), 1700000000000)).toBe(url('user-1/1700000000000.jpg'));
+    expect(fakeSupabase.calls.storage).toEqual([
+      {
+        bucket: 'avatars',
+        action: 'upload',
+        path: 'user-1/1700000000000.jpg',
+        options: { contentType: 'image/jpeg', upsert: false },
+      },
+    ]);
+  });
+
+  it('says when the photo is too big for the bucket', async () => {
+    fakeSupabase.onStorage({ error: { message: 'The object exceeded the maximum allowed size' } });
+    await expect(uploadAvatar(ME, new ArrayBuffer(8))).rejects.toThrow('That photo is too big. Try another.');
+  });
+
+  it('finds the storage path only for the user’s own avatars', () => {
+    expect(avatarPath(url('user-1/1.jpg'), ME)).toBe('user-1/1.jpg');
+    expect(avatarPath(`${url('user-1/1.jpg')}?t=2`, ME)).toBe('user-1/1.jpg');
+    expect(avatarPath(url('user-2/1.jpg'), ME)).toBeNull();
+    expect(avatarPath(url('user-1/../user-2/1.jpg'), ME)).toBeNull();
+    expect(avatarPath('https://example.com/me.png', ME)).toBeNull();
+    expect(avatarPath(null, ME)).toBeNull();
+  });
+
+  it('deletes an old avatar of the user’s own, and nothing else', async () => {
+    fakeSupabase.onStorage({ error: null });
+    await deleteAvatar(url('user-1/1.jpg'), ME);
+    await deleteAvatar('https://example.com/me.png', ME);
+    expect(fakeSupabase.calls.storage).toEqual([{ bucket: 'avatars', action: 'remove', paths: ['user-1/1.jpg'] }]);
+  });
+
+  it('crops the centre square and decodes the JPEG', () => {
+    expect(centreSquare(1200, 800)).toEqual({ originX: 200, originY: 0, width: 800, height: 800 });
+    expect(centreSquare(800, 1201)).toEqual({ originX: 0, originY: 200, width: 800, height: 800 });
+    expect([...new Uint8Array(base64ToArrayBuffer('/9j/'))]).toEqual([0xff, 0xd8, 0xff]);
+  });
+});
+
+describe('showProfileEdit', () => {
+  it('tells every listener, until they unsubscribe', () => {
+    const seen = jest.fn();
+    const stop = onProfileEdited(seen);
+    showProfileEdit(ME, BEFORE);
+    stop();
+    showProfileEdit(ME, BEFORE);
+    expect(seen.mock.calls).toEqual([[ME, BEFORE]]);
+  });
+});
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && npx jest src/features/profile/__tests__/edit-api.test.ts 2>&1 | grep -E "✓|✕|●|Tests:" | head -30`
+- **description**: `Run the edit-api tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-15\src\features\profile\__tests__\edit-api.test.ts (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Tests:       11 passed, 11 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:45)
+
+All 11 data-layer tests pass. For the screen test, checking what the test version of `expo-router` provides, since the screen uses `usePreventRemove`.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && cat src/test/expo-router.ts* | head -80; grep -n "export" src/test/render.tsx`
+- **description**: `Read the expo-router test double and render helper`
+
+<details><summary>Result</summary>
+
+```
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+
+/**
+ * A stand-in for `expo-router` in component tests (P2-OPS-03): no navigator, just `router` methods
+ * to assert on. Swap it in per test file:
+ *
+ *   jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+ *
+ * `mockRouter`'s functions are cleared before every test (see `src/test/setup.ts`). Set the route's
+ * params with `setSearchParams()`.
+ */
+
+let searchParams: Record<string, string | undefined> = {};
+
+export const mockRouter = {
+  push: jest.fn(),
+  replace: jest.fn(),
+  navigate: jest.fn(),
+  dismissTo: jest.fn(),
+  back: jest.fn(),
+  canGoBack: jest.fn(() => false),
+  setParams: jest.fn(),
+};
+
+export function setSearchParams(params: Record<string, string | undefined>) {
+  searchParams = params;
+}
+
+export function resetMockRouter() {
+  searchParams = {};
+  for (const fn of Object.values(mockRouter)) fn.mockClear();
+  mockRouter.canGoBack.mockImplementation(() => false);
+}
+
+/** `<Link href asChild>`: pressing the child pushes (or replaces) the href. */
+function Link({ href, replace, asChild, children }: { href: unknown; replace?: boolean; asChild?: boolean; children: ReactNode }) {
+  const go = () => (replace ? mockRouter.replace(href) : mockRouter.push(href));
+  if (asChild && isValidElement(children)) return cloneElement(children as ReactElement<{ onPress?: () => void }>, { onPress: go });
+  return <>{children}</>;
+}
+
+function Redirect({ href }: { href: unknown }) {
+  mockRouter.replace(href);
+  return null;
+}
+
+export const expoRouterModule = {
+  router: mockRouter,
+  useRouter: () => mockRouter,
+  useLocalSearchParams: () => searchParams,
+  useIsFocused: () => true,
+  Link,
+  Redirect,
+};
+28:export async function renderWithApp(ui: ReactElement, { session = null }: { session?: Session | null } = {}) {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:45)
+
+The test version of `expo-router` has no `usePreventRemove`. Adding one that lets a test simulate leaving the screen.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && F=$(ls src/test/expo-router.ts*) && python -I - "$F" <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+old="""export function resetMockRouter() {
+  searchParams = {};"""
+new="""type PreventRemoveCallback = (options: { data: { action: unknown }; repeat: () => void }) => void;
+let preventRemove: { prevent: boolean; callback?: PreventRemoveCallback } = { prevent: false };
+
+/** What `usePreventRemove` last asked for: whether leaving is blocked now. */
+export function isLeavingPrevented() {
+  return preventRemove.prevent;
+}
+
+/**
+ * Tries to leave the screen (a back gesture, or `router.back()`), as the navigator would: if the
+ * screen prevents it, its callback runs, and `repeat` is the returned mock. Otherwise the screen
+ * just goes back.
+ */
+export function leaveScreen(): jest.Mock {
+  const repeat = jest.fn();
+  if (preventRemove.prevent && preventRemove.callback) preventRemove.callback({ data: { action: { type: 'GO_BACK' } }, repeat });
+  else mockRouter.back();
+  return repeat;
+}
+
+export function resetMockRouter() {
+  searchParams = {};
+  preventRemove = { prevent: false };"""
+assert old in s; s=s.replace(old,new,1)
+old="""  useIsFocused: () => true,"""
+new="""  useIsFocused: () => true,
+  usePreventRemove: (prevent: boolean, callback?: PreventRemoveCallback) => {
+    preventRemove = { prevent, callback };
+    return () => undefined;
+  },"""
+assert old in s; s=s.replace(old,new,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+echo ok
+```
+- **description**: `Add usePreventRemove to the expo-router test double`
+
+<details><summary>Result</summary>
+
+```
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && grep -n '"preset"\|"jest"' -A6 package.json | head -15; ls jest.config* 2>/dev/null; sed -n 1,40p src/test/render.tsx`
+- **description**: `Check the jest preset and render helper`
+
+<details><summary>Result</summary>
+
+```
+44:    "jest": "^30.5.2",
+45-    "jest-expo": "^58.0.14",
+46-    "opentype.js": "^2.0.0",
+47-    "supabase": "^3.1.0",
+48-    "typescript": "~6.0.3"
+49-  },
+50-  "scripts": {
+--
+57:    "test": "jest",
+58-    "test:scripts": "node --test 'scripts/**/*.test.mjs'",
+59-    "test:functions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"supabase/functions/**/*.test.ts\"",
+60-    "test:games": "node --test \"games/engine/test/*.test.cjs\" \"games/the-biosphere-realm/test/*.test.cjs\"",
+61-    "build:web": "expo export --platform web",
+62-    "game": "npm --prefix games/ringward install && npm --prefix games/ringward run dev",
+63-    "doctor": "expo-doctor",
+jest.config.js
+import type { Session } from '@supabase/supabase-js';
+import { render } from '@testing-library/react-native';
+import type { ReactElement, ReactNode } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { AuthProvider } from '@/features/auth/session';
+
+import { fakeSupabase } from './supabase';
+
+const metrics = {
+  frame: { x: 0, y: 0, width: 390, height: 844 },
+  insets: { top: 47, left: 0, right: 0, bottom: 34 },
+};
+
+function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaProvider initialMetrics={metrics}>
+      <AuthProvider>{children}</AuthProvider>
+    </SafeAreaProvider>
+  );
+}
+
+/**
+ * Renders `ui` the way the app does: inside the auth provider (reading the fake client's session)
+ * and a safe-area provider with a phone's metrics. `screen.rerender()` keeps both. Needs
+ * `@/lib/supabase` mocked with `@/test/supabase`.
+ */
+export async function renderWithApp(ui: ReactElement, { session = null }: { session?: Session | null } = {}) {
+  fakeSupabase.setSession(session);
+  return render(ui, { wrapper: AppProviders });
+}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\gametime-wt-15\src\features\profile\__tests__\edit-profile.test.tsx`
+- **content**:
+
+```
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { Alert } from 'react-native';
+
+import { EditProfile } from '@/features/profile/edit-profile';
+import { onProfileEdited } from '@/features/profile/edit-api';
+import { pickAvatar } from '@/features/profile/pick-avatar';
+import { isLeavingPrevented, leaveScreen, mockRouter } from '@/test/expo-router';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+jest.mock('@/features/profile/pick-avatar', () => ({ pickAvatar: jest.fn() }));
+
+const ME = 'user-1';
+const KART = { id: 'kart', name: 'Kart Racing', color: '#B388FF' };
+const PUZZLE = { id: 'puzzle', name: 'Puzzle', color: '#FFD60A' };
+const MOBA = { id: 'moba', name: 'MOBA', color: '#3D8BFF' };
+const avatarUrl = (path: string) => `http://127.0.0.1:54321/storage/v1/object/public/avatars/${path}`;
+
+/** Answers every read edit profile makes; `profiles` writes go to `onProfileWrite`. */
+function answer({ onProfileWrite = () => ({ error: null }) }: { onProfileWrite?: (q: TableQuery) => FakeResult } = {}) {
+  fakeSupabase.onTable('profiles', (q) =>
+    q.action === 'update'
+      ? onProfileWrite(q)
+      : { data: { id: ME, username: 'nova', avatar_url: null, bio: 'Kart racing every weeknight.' } },
+  );
+  fakeSupabase.onRpc('get_profile_counts', { data: [{ follower_count: 12, following_count: 3 }] });
+  fakeSupabase.onTable('streams', { data: [], count: 0 });
+  fakeSupabase.onTable('favorite_games', (q) =>
+    q.action === 'select' ? { data: [{ games: KART }, { games: PUZZLE }] } : { error: null },
+  );
+  fakeSupabase.onTable('games', {
+    data: [KART, MOBA, PUZZLE].map((g) => ({ ...g, slug: g.id, cover_art_url: null, is_original: false })),
+  });
+  fakeSupabase.onStorage({ error: null });
+}
+
+async function renderEdit() {
+  await renderWithApp(<EditProfile userId={ME} />, { session: fakeSession(ME) });
+  return screen.findByDisplayValue('nova');
+}
+
+const saveButton = () => screen.getByRole('button', { name: 'Save' });
+
+describe('edit profile (P2-APP-07, wireframe P3)', () => {
+  it('saves a new bio: the profile changes at once, then the screen goes back', async () => {
+    answer();
+    const edits = jest.fn();
+    const stop = onProfileEdited(edits);
+    const user = userEvent.setup();
+    await renderEdit();
+
+    expect(saveButton()).toBeDisabled();
+    expect(screen.getByText('28 / 160')).toBeOnTheScreen();
+    const bio = screen.getByLabelText('Bio');
+    await user.clear(bio);
+    await user.type(bio, 'Be nice in chat.');
+    expect(screen.getByText('16 / 160')).toBeOnTheScreen();
+    expect(saveButton()).toBeEnabled();
+
+    await user.press(saveButton());
+    expect(edits).toHaveBeenCalledWith(ME, {
+      username: 'nova',
+      bio: 'Be nice in chat.',
+      avatarUrl: null,
+      games: [KART, PUZZLE],
+    });
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/profile'));
+    expect(fakeSupabase.calls.from.find((q) => q.table === 'profiles' && q.action === 'update')?.values).toEqual({
+      username: 'nova',
+      bio: 'Be nice in chat.',
+      avatar_url: null,
+    });
+    // Saved: leaving doesn't ask about discarding.
+    expect(isLeavingPrevented()).toBe(false);
+    stop();
+  });
+
+  it('goes back to what was saved and says so when the username is taken', async () => {
+    answer({ onProfileWrite: () => ({ error: { message: 'duplicate key', code: '23505' } }) });
+    const edits = jest.fn();
+    const stop = onProfileEdited(edits);
+    const user = userEvent.setup();
+    await renderEdit();
+
+    const name = screen.getByLabelText('Username');
+    await user.clear(name);
+    await user.type(name, 'PixelPilot');
+    expect(screen.getByDisplayValue('pixelpilot')).toBeOnTheScreen();
+    await user.press(saveButton());
+
+    expect(await screen.findByText('That username is taken.')).toBeOnTheScreen();
+    expect(edits.mock.calls.map(([, edit]) => edit.username)).toEqual(['pixelpilot', 'nova']);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    expect(mockRouter.back).not.toHaveBeenCalled();
+    // The edit is kept, to fix and save again.
+    expect(screen.getByDisplayValue('pixelpilot')).toBeOnTheScreen();
+    stop();
+  });
+
+  it('checks the username before saving, with the database’s rule', async () => {
+    answer();
+    const user = userEvent.setup();
+    await renderEdit();
+    const name = screen.getByLabelText('Username');
+    await user.clear(name);
+    await user.type(name, 'no');
+    await user.press(saveButton());
+    expect(screen.getByText('At least 3 characters.')).toBeOnTheScreen();
+    expect(fakeSupabase.calls.from.some((q) => q.action === 'update')).toBe(false);
+  });
+
+  it('adds and removes games, but keeps at least one (decision 023)', async () => {
+    answer();
+    const user = userEvent.setup();
+    await renderEdit();
+
+    await user.press(screen.getByRole('button', { name: 'Remove Kart Racing' }));
+    await user.press(screen.getByRole('button', { name: 'Remove Puzzle' }));
+    await user.press(saveButton());
+    expect(screen.getByText('Pick at least one game.')).toBeOnTheScreen();
+    expect(fakeSupabase.calls.from.some((q) => q.table === 'favorite_games' && q.action !== 'select')).toBe(false);
+
+    await user.press(screen.getByRole('button', { name: '＋ Add' }));
+    await user.press(screen.getByRole('button', { name: 'Add MOBA' }));
+    await user.press(saveButton());
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/profile'));
+    const writes = fakeSupabase.calls.from.filter((q) => q.table === 'favorite_games' && q.action !== 'select');
+    expect(writes.map((q) => q.action)).toEqual(['upsert', 'delete']);
+    expect(writes[0].values).toEqual([{ user_id: ME, game_id: 'moba' }]);
+  });
+
+  it('uploads a
+… [2,761 more characters cut]
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && npx jest src/features/profile 2>&1 | grep -E "✓|✕|●|Tests:|Expected|Received|Unable" | head -40`
+- **description**: `Run the profile tests`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\gametime-wt-15\src\features\profile\__tests__\edit-profile.test.tsx (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Tests:       26 passed, 26 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:47)
+
+All 26 profile tests pass. Adding one more check on your own profile: the Edit profile button opens the editor, and a saved edit shows straight away.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && grep -n "shows Log out under your loaded profile too" -A9 src/features/profile/__tests__/profile-screens.test.tsx; grep -n "^import" src/features/profile/__tests__/profile-screens.test.tsx
+```
+- **description**: `Read the own-profile test to extend`
+
+<details><summary>Result</summary>
+
+```
+60:  it('shows Log out under your loaded profile too', async () => {
+61-    answerProfiles();
+62-    await renderWithApp(<ProfileScreen />, { session: fakeSession(VIEWER) });
+63-
+64-    expect(await screen.findByText('12 followers')).toBeOnTheScreen();
+65-    expect(screen.getByRole('button', { name: 'Log out' })).toBeOnTheScreen();
+66-  });
+67-});
+68-
+69-describe('mini-profile sheet (W4)', () => {
+1:import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+3:import ProfileScreen from '@/app/(tabs)/profile';
+4:import { onFollowSaved } from '@/features/feed/api';
+5:import { FullProfile } from '@/features/profile/full-profile';
+6:import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+7:import { renderWithApp } from '@/test/render';
+8:import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && python -I - <<'EOF'
+p='src/features/profile/__tests__/profile-screens.test.tsx'; s=open(p,encoding='utf-8').read()
+s=s.replace("import { FullProfile } from '@/features/profile/full-profile';","import { showProfileEdit } from '@/features/profile/edit-api';\nimport { FullProfile } from '@/features/profile/full-profile';",1)
+s=s.replace("import { renderWithApp } from '@/test/render';","import { mockRouter } from '@/test/expo-router';\nimport { renderWithApp } from '@/test/render';",1)
+old="""    expect(screen.getByRole('button', { name: 'Log out' })).toBeOnTheScreen();
+  });
+});
+"""
+new="""    expect(screen.getByRole('button', { name: 'Log out' })).toBeOnTheScreen();
+  });
+
+  it('opens edit profile, and shows an edit at once (P2-APP-07)', async () => {
+    answerProfiles();
+    const user = userEvent.setup();
+    await renderWithApp(<ProfileScreen />, { session: fakeSession(VIEWER) });
+
+    await user.press(await screen.findByRole('button', { name: 'Edit profile' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/profile/edit');
+
+    await act(async () =>
+      showProfileEdit(VIEWER, { username: 'new_me', bio: 'Fresh bio', avatarUrl: null, games: [] }),
+    );
+    expect(screen.getByText('new_me')).toBeOnTheScreen();
+    expect(screen.getByText('Fresh bio')).toBeOnTheScreen();
+    // Someone else's edit changes nothing here.
+    await act(async () => showProfileEdit(ALICE.id, { username: 'alice2', bio: null, avatarUrl: null, games: [] }));
+    expect(screen.getByText('new_me')).toBeOnTheScreen();
+  });
+});
+"""
+assert s.count(old)==1; s=s.replace(old,new,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+npx jest 2>&1 | grep -E "Tests:|Suites:|✕|FAIL" | head; npm run -s lint 2>&1 | tail -2; echo lint ${PIPESTATUS[0]}; npm run -s typecheck 2>&1 | tail -2; echo tc ${PIPESTATUS[0]}
+```
+- **description**: `Add the own-profile test and run all checks`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+FAIL src/features/legal/__tests__/documents.test.ts
+FAIL src/features/legal/__tests__/documents.test.ts
+Test Suites: 1 failed, 21 passed, 22 total
+Tests:       2 failed, 151 passed, 153 total
+lint 0
+tc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && PK=$(grep '^VITE_SUPABASE_PUBLISHABLE_KEY=' /c/Users/sncha/gametime-wt-103/games/ringward/.env | cut -d= -f2-); printf 'EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321\nEXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=%s\n' "$PK" > .env.local; git check-ignore -q .env.local && echo ignored; NODE_OPTIONS=--max-old-space-size=6144 npx expo export --platform web --output-dir C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15 > C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/export15.log 2>&1; echo "export exit $?"; tail -5 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/export15.log
+```
+- **description**: `Build the web app against local Supabase`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-demo && SB="node node_modules/supabase/dist/supabase.js"; docker ps --format '{{.Names}}' | grep -c gametime; $SB stop 2>&1 | grep -v -i "new version\|recommend" | tail -1; cd /c/Users/sncha/gametime-wt-15 && $SB start -x imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit 2>&1 | grep -v -i "new version\|recommend\|key\|secret\|jwt" | tail -4
+```
+- **description**: `Restart local Supabase with Storage, from the edit-profile branch`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: brn1f1763. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\brn1f1763.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+6
+{"project_id_filter":"gametime","backup":true,"message":"Stopped supabase local development setup."}
+Digest: sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc
+Status: Downloaded newer image for public.ecr.aws/supabase/postgrest:v16.5
+public.ecr.aws/supabase/postgrest:v16.5
+Starting database from backup...
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/30307383-6e39-442d-9baf-5e661cf0cd71/tasks/brn1f1763.output" | tail -6; docker ps --format '{{.Names}}\t{{.Status}}' | grep gametime; curl -s -o /dev/null -w "storage %{http_code}\n" http://127.0.0.1:54321/storage/v1/version
+```
+- **description**: `Check the web build and Supabase containers`
+
+<details><summary>Result</summary>
+
+```
+/(tabs)/discover (26KB)
+/legal/community-guidelines (36KB)
+
+Exported: C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15
+
+[exited with code 0]
+supabase_pg_meta_gametime	Up 39 seconds (healthy)
+supabase_storage_gametime	Up 42 seconds (healthy)
+supabase_rest_gametime	Up 44 seconds
+supabase_realtime_gametime	Up 45 seconds (healthy)
+supabase_auth_gametime	Up 48 seconds (healthy)
+supabase_kong_gametime	Up 52 seconds (healthy)
+supabase_db_gametime	Up About a minute (healthy)
+storage 200
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:53)
+
+The web build finished and local Supabase is up with Storage. Serving the build with Expo's static server.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec -i supabase_db_gametime psql -U postgres -At -c "select id, public, file_size_limit from storage.buckets"; cd /c/Users/sncha/Sudip-Portfolio && python -I - <<'EOF'
+import json
+p='.claude/launch.json'; c=json.load(open(p))
+c['configurations']=[x for x in c['configurations'] if x['name'] not in ('web-15',)]+[{"name":"web-15","runtimeExecutable":"npx","runtimeArgs":["--prefix","C:/Users/sncha/gametime-wt-15","expo","serve","C:/Users/sncha/gametime-wt-15","--port","8085"],"port":8085}]
+json.dump(c,open(p,'w'),indent=2)
+EOF
+ls /c/Users/sncha/gametime-wt-15/dist 2>/dev/null | head -2; npx --prefix /c/Users/sncha/gametime-wt-15 expo serve --help 2>&1 | grep -i "dist\|port\|dir" | head
+```
+- **description**: `Check the bucket and how expo serve finds the build`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+avatars|t|2097152
+    $ npx expo serve <dir>
+    <dir>            Directory of the Expo project. Default: Current working directory
+    --port <number>  Port to host the server on
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && git check-ignore -q dist && echo "dist ignored" && rm -rf dist && cp -r C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15 dist && ls dist | head -5
+```
+- **description**: `Put the web build where expo serve looks`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `web-15`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+
+
+(Bash returned no output)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "f9ec0bbd-7d1d-477e-986a-ad8b7bc8ee8f",
+  "port": 8085,
+  "name": "web-15",
+  "reused": false,
+  "previewId": "preview-local_c0e50870-9526-4527-9dc2-4ee676ae8d26",
+  "tabId": "tab-2",
+  "paneGeneration": "826fc142"
+}
+Server started on port 8085. Opened tab "tab-2" at http://localhost:8085. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+The page was still loading or busy.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:54)
+
+`dist` isn't git-ignored, so nothing was copied yet. I'll copy the build there for this test only and delete it afterwards, so it can't be committed.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && cp -r C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15 dist && ls dist | head -4 && git status --short | head`
+- **description**: `Copy the web build into dist for serving`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:8085/auth/log-in"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "email"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "password"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+(tabs)
++not-found.html
+_expo
+_sitemap.html
+ M package-lock.json
+ M package.json
+ M src/app/(tabs)/profile.tsx
+ M src/app/_layout.tsx
+ M src/features/profile/__tests__/profile-screens.test.tsx
+ M src/features/profile/full-profile.tsx
+ M src/features/profile/use-profile.ts
+ M src/test/expo-router.tsx
+ M src/test/supabase.ts
+?? src/app/profile/
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:8085/auth/log-in
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+- Note: the page in this tab was served with HTTP status 404.
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+- Note: the page in this tab was served with HTTP status 404.
+[find] No matches for "email".
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+- Note: the page in this tab was served with HTTP status 404.
+[find] No matches for "password".
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+- Note: the page in this tab was served with HTTP status 404.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:54)
+
+The page 404'd because the server started before the build was copied in. Restarting it.
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `f9ec0bbd-7d1d-477e-986a-ad8b7bc8ee8f`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `web-15`
+
+<details><summary>Result</summary>
+
+```
+Server f9ec0bbd-7d1d-477e-986a-ad8b7bc8ee8f stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "6a2187f4-2a6c-4d3a-895e-6370a826dc14",
+  "port": 8085,
+  "name": "web-15",
+  "reused": false,
+  "previewId": "preview-local_c0e50870-9526-4527-9dc2-4ee676ae8d26",
+  "tabId": "tab-2",
+  "paneGeneration": "826fc142"
+}
+Server started on port 8085. Opened tab "tab-2" at http://localhost:8085. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+generic "Not Found" [ref_29098]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+- Note: the page in this tab was served with HTTP status 404.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15/dist && ls; ls auth 2>/dev/null; curl -s -o /dev/null -w "%{http_code} /\n" http://localhost:8085/; curl -s -o /dev/null -w "%{http_code} /auth/log-in.html\n" http://localhost:8085/auth/log-in.html
+```
+- **description**: `Inspect the export layout and server answers`
+
+<details><summary>Result</summary>
+
+```
+(tabs)
++not-found.html
+_expo
+_sitemap.html
+assets
+auth
+dev
+discover.html
+favicon.ico
+go-live.html
+index.html
+legal
+onboarding.html
+profile
+profile.html
+spike.html
+u
+log-in.html
+sign-up.html
+too-young.html
+000 /
+404 /auth/log-in.html
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+rm -rf /c/Users/sncha/gametime-wt-15/dist; S=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad; cat > $S/serve_static.py <<'EOF'
+import http.server, os, sys
+root = sys.argv[1]; port = int(sys.argv[2])
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k): super().__init__(*a, directory=root, **k)
+    def send_head(self):
+        path = self.path.split('?')[0].split('#')[0]
+        fs = os.path.join(root, path.lstrip('/'))
+        if not os.path.exists(fs) and os.path.exists(fs + '.html'):
+            self.path = path + '.html'
+        elif not os.path.exists(fs):
+            self.path = '/+not-found.html'
+        return super().send_head()
+http.server.ThreadingHTTPServer(('127.0.0.1', port), H).serve_forever()
+EOF
+cd /c/Users/sncha/Sudip-Portfolio && python -I - <<'EOF'
+import json
+p='.claude/launch.json'; c=json.load(open(p))
+for x in c['configurations']:
+    if x['name']=='web-15':
+        x['runtimeExecutable']='python'; x['runtimeArgs']=['-I','C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py','C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15','8085']
+json.dump(c,open(p,'w'),indent=2)
+EOF
+git -C /c/Users/sncha/gametime-wt-15 status --short | grep -c dist
+```
+- **description**: `Remove dist and set up a small static server`
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `6a2187f4-2a6c-4d3a-895e-6370a826dc14`
+
+<details><summary>Result</summary>
+
+```
+0
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Server 6a2187f4-2a6c-4d3a-895e-6370a826dc14 stopped
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `web-15`
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "4c2b7f62-47e2-45c9-97d1-b9a2803b3700",
+  "port": 8085,
+  "name": "web-15",
+  "reused": false,
+  "previewId": "preview-local_c0e50870-9526-4527-9dc2-4ee676ae8d26",
+  "tabId": "tab-2",
+  "paneGeneration": "826fc142"
+}
+Server started on port 8085. Opened tab "tab-2" at http://localhost:8085. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+link [ref_33160]
+ generic "Log in" [ref_33161]
+heading "What do you play?" [ref_33162]
+generic "Pick 3 or more. We'll find live streams for them." [ref_33163]
+generic "Search games" [ref_33164]
+textbox "Search games" [ref_33165] placeholder="Search games"
+generic "Loading games" [ref_33166]
+generic "0 picked" [ref_33167]
+button "Pick 3 more" [ref_33168] type="button"
+ generic "Pick 3 more" [ref_33169]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/onboarding" ("http://localhost:8085/onboarding")
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:55)
+
+The app runs. Logging in as the local seed account `nova`.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_33161",
+   "action_summary": "Opens the log-in screen"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "textbox"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (706, 22) [ref_33161]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/onboarding" ("http://localhost:8085/onboarding")
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+[find] Found 3 match(es) for "textbox":
+- textbox "Search games" [ref_33165] placeholder="Search games"
+- textbox "Email" [ref_33198] type="email" placeholder="you@example.com"
+- textbox "Password" [ref_33200] type="password"
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_33198",
+   "action_summary": "Focuses the email field"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "nova@gametime.test",
+   "action_summary": "Types the local seed account email"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_33200",
+   "action_summary": "Focuses the password field"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "gametime-local-dev",
+   "action_summary": "Types the local seed test password"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "Return",
+   "action_summary": "Submits the local test log-in"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:8085/profile"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (512, 176) [ref_33198]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+[computer:type] typed 18 chars
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+[computer:left_click] left_click at (490, 260) [ref_33200]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+[computer:type] typed 18 chars
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+[computer:key] pressed Return x1
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/auth/log-in" ("http://localhost:8085/auth/log-in")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/" ("http://localhost:8085/")
+[navigate] navigated to http://localhost:8085/profile
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "Directory listing for /profile/" ("http://localhost:8085/profile/")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "Directory listing for /profile/" ("http://localhost:8085/profile/")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "Directory listing for /profile/" ("http://localhost:8085/profile/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\30307383-6e39-442d-9baf-5e661cf0cd71\tool-results\mcp-Claude_Browser-blob-1797832532845-77s3aa.jpg]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:55)
+
+My small server preferred the `profile/` folder over `profile.html`. Fixing it to prefer the page.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad; python -I - "$S/serve_static.py" <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace("""        if not os.path.exists(fs) and os.path.exists(fs + '.html'):
+            self.path = path + '.html'""","""        if path != '/' and os.path.exists(fs.rstrip('/') + '.html'):
+            self.path = path.rstrip('/') + '.html'""")
+open(p,'w').write(s)
+EOF
+echo ok
+```
+- **description**: `Prefer page files over folders in the test server`
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `4c2b7f62-47e2-45c9-97d1-b9a2803b3700`
+
+<details><summary>Result</summary>
+
+```
+ok
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Server 4c2b7f62-47e2-45c9-97d1-b9a2803b3700 stopped
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `web-15`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:8085/profile"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "7d7505b2-518f-4e35-b0be-32f405e9c1f1",
+  "port": 8085,
+  "name": "web-15",
+  "reused": false,
+  "previewId": "preview-local_c0e50870-9526-4527-9dc2-4ee676ae8d26",
+  "tabId": "tab-2",
+  "paneGeneration": "826fc142"
+}
+Server started on port 8085. Opened tab "tab-2" at http://localhost:8085. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+button "pixelpilot's profile" [ref_48111] type="button"
+ generic "pixelpilot's avatar" [ref_48112]
+ generic "pixelpilot" [ref_48113]
+generic "Ranked grind to Diamond, come hang" [ref_48114]
+generic "Game: Arena Shooter" [ref_48115]
+ generic "Arena Shooter" [ref_48116]
+button "Follow pixelpilot" [ref_48117] type="button"
+ generic "Follow" [ref_48118]
+button "Turn sound on" [ref_48119] type="button"
+ generic "Sound off" [ref_48120]
+generic "Live, 1.2K watching" [ref_48121]
+ generic "LIVE" [ref_48122]
+ generic "1.2K" [ref_48123]
+tablist [ref_48124]
+ tab [ref_48125]
+  generic "Following" [ref_48126]
+ tab [ref_48127]
+  generic "For You" [ref_48128]
+generic "Swipe up for the next live stream" [ref_48129]
+button "Got it" [ref_48130] type="button"
+ generic "Got it" [ref_48131]
+generic "GameTime" [ref_48132]
+tab "Live" [ref_48133] href="/"
+ generic "Live" [ref_48134]
+tab "Discover" [ref_48135] href="/discover"
+ generic "Discover" [ref_48136]
+tab "Go live" [ref_48137] href="/go-live"
+ generic "Go Live" [ref_48138]
+tab "Profile" [ref_48139] href="/profile"
+ generic "Profile" [ref_48140]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/" ("http://localhost:8085/")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:8085/profile
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/" ("http://localhost:8085/profile/")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/" ("http://localhost:8085/profile/")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/" ("http://localhost:8085/profile/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\30307383-6e39-442d-9baf-5e661cf0cd71\tool-results\mcp-Claude_Browser-blob-1797832549240-u2v388.jpg]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:55)
+
+Signed in as `nova`, and the profile shows the new **Edit profile** button. Opening it.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    736,
+    243
+   ],
+   "action_summary": "Opens Edit profile"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (736, 243)
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/" ("http://localhost:8085/profile/")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\30307383-6e39-442d-9baf-5e661cf0cd71\tool-results\mcp-Claude_Browser-blob-1797832555396-7d3fzw.jpg]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:55)
+
+The edit screen matches the wireframe. Testing a real save: add two games, change the bio, and save.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    292,
+    632
+   ],
+   "action_summary": "Opens the game list to add games"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Add Battle Royale"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Add Puzzle"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Bio"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (292, 632)
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[find] Found 1 match(es) for "Add Battle Royale":
+- button "Add Battle Royale" [ref_53829] type="button"
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[find] Found 1 match(es) for "Add Puzzle":
+- button "Add Puzzle" [ref_53843] type="button"
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[find] Found 4 match(es) for "Bio":
+- generic "Bio" [ref_53817]
+- textbox "Bio" [ref_53818]
+- button "Add The Biosphere Realm" [ref_53825] type="button"
+- generic "The Biosphere Realm" [ref_53826]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_53829",
+   "action_summary": "Adds Battle Royale to my games"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_53843",
+   "action_summary": "Adds Puzzle to my games"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "triple_click",
+   "ref": "ref_53818",
+   "action_summary": "Selects the bio text"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "Solo squads. Edited from the app.",
+   "action_summary": "Types a new bio"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (625, 592) [ref_53829]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:left_click] left_click at (652, 644) [ref_53843]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:triple_click] triple_click at (512, 397) [ref_53818]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:type] typed 33 chars
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\30307383-6e39-442d-9baf-5e661cf0cd71\tool-results\mcp-Claude_Browser-blob-1797832565402-5zxdqx.jpg]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:56)
+
+Save is now enabled. Before saving, I'll try the photo upload with a real image through the page's file input.
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__Claude_Browser__file_upload`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__Claude_Browser__file_upload"}
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    1176,
+    24
+   ],
+   "action_summary": "Saves the profile edits"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (1176, 24)
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/edit" ("http://localhost:8085/profile/edit")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/" ("http://localhost:8085/profile/")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8085/profile/" ("http://localhost:8085/profile/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\30307383-6e39-442d-9baf-5e661cf0cd71\tool-results\mcp-Claude_Browser-blob-1797832576620-8hgpkd.jpg]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:56)
+
+The save worked in the real app: the new bio and both games show on the profile right away. Confirming the database has them, then testing Storage directly.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec -i supabase_db_gametime psql -U postgres -At -c "select username, bio from profiles where username='nova'" -c "select g.name from favorite_games f join games g on g.id=f.game_id join profiles p on p.id=f.user_id where p.username='nova' order by 1"; S=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad; ffmpeg -loglevel error -y -f lavfi -i testsrc=size=512x512 -frames:v 1 $S/small.jpg && ffmpeg -loglevel error -y -f lavfi -i "nullsrc=size=4000x4000,geq=random(1)*255:128:128" -frames:v 1 -q:v 1 $S/big.jpg; ls -l $S/small.jpg $S/big.jpg | awk '{print $5, $9}'
+```
+- **description**: `Check saved data and make two test JPEGs`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+nova|Solo squads. Edited from the app.
+Battle Royale
+Puzzle
+11639033 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/big.jpg
+18648 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/small.jpg
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad; PK=$(grep '^VITE_SUPABASE_PUBLISHABLE_KEY=' /c/Users/sncha/gametime-wt-103/games/ringward/.env | cut -d= -f2-); B=http://127.0.0.1:54321; TOK=$(curl -s -X POST "$B/auth/v1/token?grant_type=password" -H "apikey: $PK" -H "Content-Type: application/json" --data-binary '{"email":"nova@gametime.test","password":"gametime-local-dev"}' | python -I -c "import sys,json; print(json.load(sys.stdin)['access_token'])"); NOVA=00000000-0000-4000-b000-000000000002; PIXEL=00000000-0000-4000-b000-000000000001
+up(){ curl -s -o $S/up.out -w "%{http_code}" -X POST "$B/storage/v1/object/avatars/$1" -H "apikey: $PK" -H "Authorization: Bearer $TOK" -H "Content-Type: $3" --data-binary @$2; echo " $(head -c 140 $S/up.out)"; }
+echo -n "own folder, 18 KB JPEG: "; up "$NOVA/1.jpg" $S/small.jpg image/jpeg
+echo -n "public URL, no auth:     "; curl -s -o /dev/null -w "%{http_code}\n" "$B/storage/v1/object/public/avatars/$NOVA/1.jpg"
+echo -n "pixelpilot's folder:     "; up "$PIXEL/1.jpg" $S/small.jpg image/jpeg
+echo -n "11 MB JPEG:              "; up "$NOVA/big.jpg" $S/big.jpg image/jpeg
+echo -n "text file:               "; up "$NOVA/x.txt" $S/up.out text/plain
+echo -n "list all avatars as nova: "; curl -s -X POST "$B/storage/v1/object/list/avatars" -H "apikey: $PK" -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d '{"prefix":""}' | head -c 200; echo
+echo -n "delete own:              "; curl -s -o /dev/null -w "%{http_code}\n" -X DELETE "$B/storage/v1/object/avatars" -H "apikey: $PK" -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d "{\"prefixes\":[\"$NOVA/1.jpg\"]}"
+```
+- **description**: `Test the avatars bucket against real Storage as nova`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+own folder, 18 KB JPEG: 200 {"Key":"avatars/00000000-0000-4000-b000-000000000002/1.jpg","Id":"5367250c-f99a-49a4-a7ed-1477e11fe346"}
+public URL, no auth:     200
+pixelpilot's folder:     400 {"statusCode":"403","error":"Unauthorized","message":"new row violates row-level security policy","code":"AccessDenied"}
+11 MB JPEG:              400 {"statusCode":"413","error":"Payload too large","message":"The object exceeded the maximum allowed size","code":"EntityTooLarge"}
+text file:               400 {"statusCode":"415","error":"invalid_mime_type","message":"mime type text/plain is not supported","code":"InvalidMimeType"}
+list all avatars as nova: [{"name":"00000000-0000-4000-b000-000000000002","version":null,"id":null,"updated_at":null,"created_at":null,"last_accessed_at":null,"metadata":null,"archived_at":null,"is_delete_marker":null,"is_vers
+delete own:              200
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `7d7505b2-518f-4e35-b0be-32f405e9c1f1`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && python -I - <<'EOF'
+p='PHASE_3_PLAN.md'; s=open(p,encoding='utf-8').read()
+anchor="""  Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
+  profile (#15) uploads to it
+"""
+add=anchor+"""- [ ] **P2-APP-07 edit profile (#15)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+  Sudip Dec 20, 2026, stacked on #20's PR: `/profile/edit` (wireframe P3) with photo, username,
+  bio (160) and favorite games (at least 1, decision 023). Photos are cropped square, resized to
+  512 px JPEG and uploaded to `avatars/<id>/<time>.jpg`; a photo that's replaced or never saved is
+  deleted. Save shows the change on every profile on screen at once and rolls back with a message
+  if it fails. New native modules `expo-image-picker` and `expo-image-manipulator`: **iOS and
+  Android need a new development build** (EAS, Reece) before Change photo works there
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+p='AGENTS.md'; s=open(p,encoding='utf-8').read(); L=s.split('\n')
+i=next(k for k,l in enumerate(L) if l.startswith('| Avatars |'))
+L.insert(i+1,"| Edit profile | `src/app/profile/edit.tsx` → `src/features/profile/edit-profile.tsx` (P2-APP-07, wireframe P3); saving and avatar uploads in `edit-api.ts`, picking and cropping in `pick-avatar.ts` (`expo-image-picker`, `expo-image-manipulator`). `showProfileEdit`/`onProfileEdited` keep every profile on screen in step, like `onFollowSaved` for follows. Feed cards keep the avatar they loaded until the next refresh |")
+open(p,'w',encoding='utf-8',newline='\n').write('\n'.join(L))
+EOF
+git status --short | grep -v "^??" ; git status --short | grep "^??"; ls .env.local && git check-ignore -q .env.local && echo "env ignored"
+```
+- **description**: `Record status and docs; review what will be committed`
+
+<details><summary>Result</summary>
+
+```
+Server 7d7505b2-518f-4e35-b0be-32f405e9c1f1 stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+M AGENTS.md
+ M PHASE_3_PLAN.md
+ M package-lock.json
+ M package.json
+ M src/app/(tabs)/profile.tsx
+ M src/app/_layout.tsx
+ M src/features/profile/__tests__/profile-screens.test.tsx
+ M src/features/profile/full-profile.tsx
+ M src/features/profile/use-profile.ts
+ M src/test/expo-router.tsx
+ M src/test/supabase.ts
+?? src/app/profile/
+?? src/features/profile/__tests__/edit-api.test.ts
+?? src/features/profile/__tests__/edit-profile.test.tsx
+?? src/features/profile/edit-api.ts
+?? src/features/profile/edit-profile.tsx
+?? src/features/profile/pick-avatar.ts
+.env.local
+env ignored
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && git add -A AGENTS.md PHASE_3_PLAN.md package.json package-lock.json src && git commit -q -m "Edit profile: photo, username, bio and games, shown at once (P2-APP-07, #15)" && git push -q -u origin feat/edit-profile 2>&1 | grep -v "^remote:" | tail -1; git log -1 --format='%h %an'; git show --stat HEAD | tail -3
+```
+- **description**: `Commit and push the edit-profile branch`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(tabs)/profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/_layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/__tests__/profile-screens.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/full-profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/use-profile.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/test/expo-router.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/test/supabase.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/profile/edit.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/__tests__/edit-api.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/__tests__/edit-profile.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/edit-api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/edit-profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/pick-avatar.ts', LF will be replaced by CRLF the next time Git touches it
+89f0aa5 sudip
+ src/test/expo-router.tsx                           |  25 ++
+ src/test/supabase.ts                               |  27 ++
+ 17 files changed, 1022 insertions(+), 3 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Write`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-15.md`
+- **content**:
+
+```
+Closes #15 (assigned to me Dec 20, 2026).
+
+**Stacked on #212** (the avatars bucket, #20). Please merge #212 first; GitHub then moves this PR's base to `main`. Check the base is `main` before merging this one.
+
+Edit profile, wireframe P3: `/profile/edit`, opened from **Edit profile** on your own profile.
+
+## What it does
+- **Header:** Cancel, Edit profile, Save. Save is enabled once something changed. Leaving with unsaved changes (Cancel, back, swipe) asks "Discard changes?" (`usePreventRemove`; the browser's own confirm on web).
+- **Change photo:** pick from the library; iOS and Android crop it square in the picker; it's then cropped to the centre square if needed, resized to 512×512 and saved as JPEG (`expo-image-manipulator`), and uploaded to `avatars/<user id>/<time>.jpg` with a spinner on the avatar. A new file name each time, so no cache shows the old picture. A photo that's replaced, or uploaded and then discarded, is deleted (best effort).
+- **Username:** `@` prefix, lower-cased as you type, checked with the sign-up rule (`^[a-z0-9_]{3,20}$`). "That username is taken." shows under the field if the database says so.
+- **Bio:** up to 160 characters with a counter, as the database's check.
+- **My games:** chips with ✕, and "＋ Add" to pick more; at least 1 (decision 023). Only the games that changed are written, adding before removing.
+- **Optimistic, with rollback:** Save shows the new profile at once on every profile screen (`showProfileEdit` → `useProfile`, like `onFollowSaved` for follows) and goes back once it's saved. If it fails, the profiles go back to what was saved, the screen stays open with your edits, and the message says why.
+
+## New dependencies
+`expo-image-picker` and `expo-image-manipulator` (`npx expo install`, SDK 58 versions). Both are native modules: **iOS and Android need a new development build (EAS) before Change photo works there.** Web works now. `package-lock.json` only gains their three entries; I added them by hand because npm on my Windows PC rewrites unrelated `libc` and `peer` fields.
+
+## Tests
+- `edit-api.test.ts` (11): field rules; the profile row is written only when a profile field changed; game adds and removes; "That username is taken." for `23505`; the upload path, options and public URL; "too big" from Storage's size error; old avatars are deleted only if they're the user's own; centre-square crop and base64 decoding.
+- `edit-profile.test.tsx` (7): saving a bio (shown at once, then back); a taken username rolls back and keeps the edit; the username rule before saving; at least one game, then adding one; a new photo is uploaded and its URL saved; leaving asks first, "Keep editing" stays, "Discard" leaves and deletes the unsaved upload; the load error.
+- `profile-screens.test.tsx`: Edit profile opens the screen, and an edit shows on your profile at once.
+- The fake Supabase client gains `storage`, and the `expo-router` test double gains `usePreventRemove` with a `leaveScreen()` helper.
+
+## Checks
+- [x] `npm run lint` and `npm run typecheck` pass
+- [x] `npx jest`: 151 pass. The 2 legal-doc tests fail only on my Windows checkout (CRLF), the same on `main`
+- [x] **In the web build against local Supabase with Storage running** (signed in as the seed user `nova`): Edit profile opens; adding Battle Royale and Puzzle and a new bio, then Save, went back to the profile showing both at once; the database had them.
+- [x] **Storage, through its real API as `nova`:** an 18 KB JPEG uploads to her folder and its public URL loads signed out; her folder only in a listing; uploading into pixelpilot's folder is refused by RLS; an 11 MB JPEG is refused as too large ("exceeded the maximum allowed size", which the app shows as "That photo is too big"); a text file is refused as the wrong type; deleting her own works.
+- [ ] Not tried: picking a photo in the app itself. The web picker opens the system file dialog, which my test browser can't drive, and native needs the new build. The upload code is covered by the unit tests and the Storage checks above.
+
+## Left, and who does it
+- **Reece:** a new development build for iOS and Android (new native modules).
+- Feed cards and the mini-profile keep the avatar they loaded until their next refresh; profile screens update at once.
+```
+
+<details><summary>Result</summary>
+
+```
+File created successfully at: C:\Users\sncha\AppData\Local\Temp\claude\s\526426610352\scratchpad\pr-15.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && gh pr create -R rresnik2/gametime --base feat/avatars-bucket --head feat/edit-profile --title "Edit profile: photo, username, bio and games, shown at once (P2-APP-07, #15)" --body-file C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/pr-15.md
+```
+- **description**: `Open the stacked PR for 15`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/213
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:57)
+
+#213 is open, stacked on #212. Resetting the local database to the seed in the background, since my test edits to `nova` are in it, and checking CI on the new PRs.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && node ../gametime-wt-demo/node_modules/supabase/dist/supabase.js db reset --local > C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/reset15.log 2>&1; echo "reset exit $?"; tail -1 C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/reset15.log
+```
+- **description**: `Reset the local database to the seed`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 210 211 212 213; do gh pr view $n -R rresnik2/gametime --json statusCheckRollup,baseRefName --jq '"#'$n' base=\(.baseRefName) " + ([.statusCheckRollup[]|select((.name//.context)|test("Vercel")|not)|"\(.name|split(" ")[0])=\(.conclusion//.status)"]|join(" "))'; done
+```
+- **description**: `Check CI on the four new PRs`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b96g20ng1. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\30307383-6e39-442d-9baf-5e661cf0cd71\tasks\b96g20ng1.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+#210 base=main App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#211 base=main App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#212 base=main App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#213 base=feat/avatars-bucket App= Database= Edge= Game= Engine=
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:57)
+
+#210, #211 and #212 are all green. #213 shows no CI runs. Checking whether CI only runs for PRs into `main`.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && sed -n 1,15p .github/workflows/ci.yml; gh run list -R rresnik2/gametime --branch feat/edit-profile --limit 3 --json status,conclusion,event,createdAt`
+- **description**: `Read CI triggers and runs for the edit-profile branch`
+
+<details><summary>Result</summary>
+
+```
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App (lint, typecheck, test, web build)
+    runs-on: ubuntu-latest
+[{"conclusion":"","createdAt":"2026-12-21T05:57:29Z","event":"pull_request","status":"in_progress"}]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-21 05:57)
+
+CI is running on #213, it had just started. Updating the log and HISTORY.md.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - logs/artifact-5-gametime.md <<'EOF'
+import sys,re
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+anchor="need #211 and the hi-fi mockups in #199, both still in review.\n"
+add=anchor+"""- *"Avatars and edit profile"*. I assigned myself to #20 and #15.
+  - **Added:** [#212](https://github.com/rresnik2/gametime/pull/212) (closes #20, `b47c974`): migration `20261220000200` creates a public `avatars` bucket (2 MB, JPEG, PNG or WebP) with storage policies that let a signed-in user upload, replace, delete and list only their own `<id>/` folder; public files are served by URL, so there's no read-all policy. 17 pgTAP tests; locally all 227 database tests pass. CI green.
+  - **Added:** [#213](https://github.com/rresnik2/gametime/pull/213) (closes #15, `89f0aa5`, stacked on #212): `/profile/edit` from the wireframe (P3): Change photo (picked, cropped square, resized to 512 px JPEG, uploaded to my folder, old or unsaved photos deleted), username with the sign-up rule, bio with a 160 counter, My games chips with at least one (decision 023), Save enabled only after a change, and "Discard changes?" on leaving. Save shows the edit on every profile at once and rolls back with a message if it fails (for example "That username is taken."). New native modules `expo-image-picker` and `expo-image-manipulator`, so iOS and Android need a new development build from Reece. 151 app tests pass (2 legal-doc tests fail only on Windows), lint and typecheck pass.
+  - **Analysis:** npm on my PC rewrote unrelated parts of `package-lock.json` (dropped `libc` fields, moved `peer`/`dev` flags), which could change what Linux CI installs. I kept the original lockfile and added only the three new package entries in npm's order.
+  - **Analysis (checked for real):** I built the web app, ran local Supabase with Storage on, and signed in as the seed user `nova`: adding two games and a new bio and pressing Save went straight back to a profile showing them, and the database had them. Through Storage's real API as `nova`, a small JPEG uploads to her own folder and loads by public URL signed out, her listing shows only her folder, pixelpilot's folder is refused by RLS, an 11 MB photo is refused as too large, and a text file as the wrong type. I couldn't pick a photo in the app itself: the web picker opens the system file dialog, which my test browser can't drive.
+"""
+assert anchor in s; s=s.replace(anchor,add,1)
+s=re.sub(r'^\*\*Last updated:\*\*.*$',"**Last updated:** 2026-12-20 (#210 follow, #211 Discover RPCs, #212 avatars bucket, #213 edit profile; end-to-end runs of #143 and #181; IVS still pending)",s,count=1,flags=re.M)
+s=s.rstrip('\n')+"\n| 2026-12-20 | Phase 18: #212 (closes #20) avatars bucket and #213 (closes #15) edit profile, checked against local Storage |\n"
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+EOF
+git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git push -q 2>&1 | tail -1; git log -1 --format='%h'; python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i "14s/#211 Discover RPCs in \`gametime-wt-55\`)/#211 Discover RPCs in \`gametime-wt-55\`, #212 avatars bucket in \`gametime-wt-20\`, #213 edit profile in \`gametime-wt-15\` stacked on #212)/" HISTORY.md && grep -c 'gametime-wt-15` stacked' HISTORY.md; grep -c -E 'sb_secret_[A-Za-z0-9]{8}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9]{20}|@gmail\.com' HISTORY.md; git commit -qam "HISTORY.md: Dec 20, #212 and #213" && git push -q origin sudip/history 2>&1 | tail -1; git log -1 --format='%h'
 ```
 - **description**: `Update and push the log and HISTORY.md`
 
