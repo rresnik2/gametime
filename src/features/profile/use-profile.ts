@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth/session';
 import { setFollowing } from '@/features/feed/api';
 
 import { fetchProfile, type Profile } from './api';
+import { onProfileEdited } from './edit-api';
 
 type State =
   | { status: 'loading' }
@@ -97,6 +98,22 @@ export function useProfile(
       setFollowingBusy(false);
     }
   }, [state, viewerId, following]);
+
+  // An edit to this profile (edit profile, P2-APP-07) shows at once, and goes back if it fails.
+  useEffect(
+    () =>
+      onProfileEdited((profileId, edit) =>
+        setKeyed((s) =>
+          s.status === 'ready' && s.profile.id === profileId
+            ? {
+                ...s,
+                profile: { ...s.profile, username: edit.username, bio: edit.bio, avatarUrl: edit.avatarUrl, games: edit.games },
+              }
+            : s,
+        ),
+      ),
+    [],
+  );
 
   const reload = useCallback(() => load(), [load]);
   const refresh = useCallback(() => load({ quiet: true }), [load]);
