@@ -1,7 +1,7 @@
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
 
 import ProfileScreen from '@/app/(tabs)/profile';
-import { onFollowSaved } from '@/features/feed/api';
+import { onFollowSaved, setFollowing } from '@/features/feed/api';
 import { FullProfile } from '@/features/profile/full-profile';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import { renderWithApp } from '@/test/render';
@@ -119,5 +119,26 @@ describe('another user’s profile (P2)', () => {
     await waitFor(() => expect(saved).toHaveBeenCalledWith(ALICE.id, true));
     expect(screen.getByText('13 followers')).toBeOnTheScreen();
     stop();
+  });
+
+  it('shows a follow saved somewhere else, such as a feed card (P3-APP-07)', async () => {
+    answerProfiles();
+    await renderWithApp(<FullProfile who={{ username: 'alice' }} showBack />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('button', { name: 'Follow' })).toBeOnTheScreen();
+    expect(screen.getByText('12 followers')).toBeOnTheScreen();
+
+    // A feed card follows Alice: this page's button and count follow along, once.
+    await act(() => setFollowing(VIEWER, ALICE.id, true));
+    await act(() => setFollowing(VIEWER, ALICE.id, true));
+    expect(screen.getByRole('button', { name: 'Following' })).toBeOnTheScreen();
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+
+    // Someone else's follow leaves Alice's page alone.
+    await act(() => setFollowing(VIEWER, BOB.id, true));
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+
+    await act(() => setFollowing(VIEWER, ALICE.id, false));
+    expect(screen.getByRole('button', { name: 'Follow' })).toBeOnTheScreen();
+    expect(screen.getByText('12 followers')).toBeOnTheScreen();
   });
 });

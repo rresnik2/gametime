@@ -108,6 +108,12 @@ one's base is `main` before merging, see AGENTS.md)
 - [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
+  shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
+  counts, the Following feed). This PR adds the rest: a light haptic on iOS and Android, one shared
+  `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
+  while the first write is in flight, and profile screens that show a follow saved elsewhere.
+  Signed out, follow still opens sign-up; the sign-up sheet is #52
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
   `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
   streams, "replay loop" title on its stream row, Node tests; left: the recording (#81), a house

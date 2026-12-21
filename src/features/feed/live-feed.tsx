@@ -25,9 +25,10 @@ import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
-import { fetchFeedRow, setFollowing } from './api';
+import { fetchFeedRow } from './api';
 import { EndCard, NobodyLive } from './cold-start';
 import type { FeedItem, FeedMode } from './feed-list';
+import { toggleFollow } from './follow';
 import { createFirstFrameTimer, summarize } from './first-frame-timer';
 import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
@@ -233,12 +234,9 @@ export function LiveFeed() {
         router.push('/auth/sign-up');
         return;
       }
-      const next = !item.is_followed;
-      setFollowed(item.streamer_id, next);
-      setFollowing(session.user.id, item.streamer_id, next).catch((error) => {
-        console.warn('Follow failed', error);
-        setFollowed(item.streamer_id, !next);
-      });
+      toggleFollow(session.user.id, item.streamer_id, !item.is_followed, (followed) =>
+        setFollowed(item.streamer_id, followed),
+      );
     },
     [session, setFollowed],
   );
@@ -249,12 +247,9 @@ export function LiveFeed() {
         router.push('/auth/sign-up');
         return;
       }
-      const next = !row.is_followed;
-      usuallyLive.setFollowed(row.streamer_id, next);
-      setFollowing(session.user.id, row.streamer_id, next).catch((error) => {
-        console.warn('Follow failed', error);
-        usuallyLive.setFollowed(row.streamer_id, !next);
-      });
+      toggleFollow(session.user.id, row.streamer_id, !row.is_followed, (followed) =>
+        usuallyLive.setFollowed(row.streamer_id, followed),
+      );
     },
     [session, usuallyLive],
   );
