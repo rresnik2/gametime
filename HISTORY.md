@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `aca2451 HISTORY.md: Dec 21, #215 End stream (2026-12-21)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `364595e HISTORY.md: Dec 21, merge notices (2026-12-21)`
 - **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
 - **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -38,7 +38,7 @@ The full step-by-step record follows, oldest session first.
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
-| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 5 |
+| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 6 |
 
 ## Where each session ended
 
@@ -300,25 +300,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Ending a stream in the app now also cuts off the AWS broadcast. The fix is in [#215](https://github.com/rresnik2/gametime/pull/215), which passes the required CI and is ready for Reece to review. I made it a separate PR on top of #193, because pushing to #193 would have cleared his approval.
-> 
-> **What was wrong:** End stream only marked the stream as ended in your database. If OBS was left running, AWS kept taking and billing the video until OBS stopped, because the cleanup job only cut off streams that hit the 4-hour cap.
-> 
-> **What happens now**
-> - **Right away:** ending a live stream asks AWS to cut it off.
-> - **If that fails:** the every-minute cleanup job repeats the request for 10 minutes.
-> - **If OBS reconnects:** it gets cut off again. The webhook from #184 already did this.
-> - **If you go live again:** the repeats stop, so your new stream isn't cut off.
-> 
-> **Tested:** all 240 database tests pass, 18 of them new. I also ended a stream on local Supabase, with a stand-in for AWS. The stop request arrived in 0.2 seconds, a simulated failure was retried by the next job run, and going live again stopped the repeats. I ran only the database container, and Docker is off again.
-> 
-> **Before you rely on it**
-> - **It isn't active yet:** `stop-streams` still has to be deployed and its secrets set, which is already on the setup list. Until then, End stream works as it did before.
-> - **It hasn't run against real AWS:** that's still waiting on account verification. In the first OBS test, press End stream with OBS running and check that it gets cut off.
-> - **Merge order:** #193 goes first. This migration is dated after the ones in #201 and #211, so those should reach the hosted database before it.
-> - **One small gap:** if the first request fails and you go live again within a minute, the old broadcast keeps running until you restart OBS.
-> 
-> I haven't requested Reece's review on #215. The artifact log and `HISTORY.md` are updated and pushed.
+> The new test fails on the old view and passes on the fixed one, and all 231 database tests pass. Docker is off again. Now the PR.
 
 ---
 
@@ -93178,7 +93160,7 @@ git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git 
 ## Session: Open PRs review and fixes
 
 - Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
-- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:16
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:23
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-22 05:07)
@@ -100780,5 +100762,514 @@ if [ -z "$H" ]; then git commit -qam "HISTORY.md: Dec 21, merge notices" 2>/dev/
 ```
 - **description**: `Update, scan and push the log and history`
 - **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+ad3111b..db1ede1  artifact-logs -> artifact-logs
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 15 session(s), 4.42 MB; updated 'Open PRs review and fixes' from 2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+293
+hits: 
+   aca2451..364595e  sudip/history -> sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Reece's review is requested on GameTime PR #215, and merge notices are on the ten PRs already approved, plus notes on #211 and #196. Nothing has been merged yet; the next move is Reece's. The log and HISTORY.md are pushed.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:17)
+
+I requested Reece's review on [#215](https://github.com/rresnik2/gametime/pull/215) and posted notices on 12 PRs that have no open change requests. Nothing has merged yet, and the next move is his.
+
+| PRs | What I posted |
+|---|---|
+| #193, #207 | Approved, please merge these two first because of their migration dates |
+| #143, #177, #181, #197, #204, #205, #206, #208 | Approved, please merge when you can |
+| [#211](https://github.com/rresnik2/gametime/pull/211#issuecomment-7939480982) | It will conflict once #193 and #207 are in, and you'll fix it then |
+| [#196](https://github.com/rresnik2/gametime/pull/196#issuecomment-7939481565) (`HISTORY.md`) | Ready to check, but does he want a 4.4 MB history file on `main`? I also requested his review here, since nobody had. |
+
+The notices on the ten approved PRs also say that they merge together without conflicts, that each needs updating from `main` first, and that updating may clear his approval.
+
+**No new notice on**
+- **#199, #201, #203 and #210:** they already have your "Ready for review" comment and a review request from earlier today.
+- **#213, #198, #202, #145 and #180:** Reece's change requests are still open there. Your replies and review requests are already posted.
+- **#146:** it's a parked draft.
+
+**Two things to know**
+- The notices say the app tests pass on the ten combined. On your PC, two legal-document tests fail because of Windows line endings, but they pass in CI on each PR.
+- On #207 I told Reece you can fix his two small points in a follow-up: the report count and an outdated command in the runbook. That isn't started.
+
+The artifact log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2026-12-22 06:18)
+
+fix Reece's two small points on #207
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll fix both points in a small PR on top of #207, so Reece's approval there stays.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Read the reports view and runbook",
+  "status": "in_progress"
+ },
+ {
+  "content": "Fix the count and the command",
+  "status": "pending"
+ },
+ {
+  "content": "Test it",
+  "status": "pending"
+ },
+ {
+  "content": "Open a PR and check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'; gh pr view 207 -R rresnik2/gametime --json state,headRefOid,reviewDecision --jq '"\(.state) \(.headRefOid[:7]) \(.reviewDecision)"'
+git worktree add -b fix/moderation-followups C:/Users/sncha/gametime-wt-modfix origin/feat/moderation-runbook 2>&1 | tail -1
+cd ../gametime-wt-modfix; git diff --stat origin/main...HEAD; cat supabase/migrations/20261214000100_moderation.sql; cat supabase/tests/moderation*.sql; grep -rn -e "--linked" --include=*.md --include=*.sql --include=*.sh --include=*.mjs --include=*.yml --include=package.json . --exclude-dir=node_modules | cut -c1-260; grep -n "open_reports\|20261214000100" -r AGENTS.md PHASE*.md README.md docs src/lib | cut -c1-300
+export PATH="$PATH"; cd ../gametime-wt-demo; npx supabase db query --help 2>&1 | head -40
+```
+- **description**: `Create the branch and read the view, tests and runbook commands`
+
+<details><summary>Result</summary>
+
+```
+OPEN 9cfe098 APPROVED
+HEAD is now at 9cfe098 Moderation test: check each closed report, sort by the enum not its text
+ docs/moderation.md                                | 168 ++++++++++++++++++++++
+ supabase/migrations/20261214000100_moderation.sql |  62 ++++++++
+ supabase/tests/moderation.test.sql                | 151 +++++++++++++++++++
+ 3 files changed, 381 insertions(+)
+-- Moderation (P3-DATA-04, #56): the view the team reviews reports with. The steps around it (who
+-- checks, ending a stream, suspending an account, closing a report) are in docs/moderation.md.
+--
+-- Reports stay insert-only for users (initial schema). Only the team reads this view, from the
+-- dashboard's SQL editor or `supabase db query --linked` as the postgres role; nobody signed in to
+-- the app can.
+--
+-- A report's target_id is free text written by the reporter's client, so it is matched as text
+-- (`id::text = target_id`) rather than cast: a malformed id shows up as "content gone" instead of
+-- breaking the view for every other report.
+
+create view private.open_reports
+with (security_invoker = true)
+as
+select
+  r.id as report_id,
+  r.created_at as reported_at,
+  r.target_type,
+  r.target_id,
+  r.reason,
+  reporter.username as reporter,
+  u.id as reported_user_id,
+  u.username as reported_username,
+  -- What was reported, as it is now: the message, the stream's title, or the profile's bio.
+  case r.target_type
+    when 'chat_message' then m.text
+    when 'stream' then s.title
+    when 'user' then u.bio
+  end as content,
+  -- The stream the report is about (a reported stream, or the stream a message was sent in).
+  s.id as stream_id,
+  s.status as stream_status,
+  -- True when the reported message, stream or account no longer exists.
+  case r.target_type
+    when 'chat_message' then m.id is null
+    when 'stream' then s.id is null
+    when 'user' then u.id is null
+  end as content_gone,
+  -- Open reports against the same person, this one included: repeated reports weigh more.
+  count(*) over (partition by u.id) as open_reports_against_user
+from public.reports r
+left join public.profiles reporter on reporter.id = r.reporter_id
+left join public.chat_messages m
+  on r.target_type = 'chat_message' and m.id::text = r.target_id
+left join public.streams s
+  on s.id::text = case r.target_type
+    when 'stream' then r.target_id
+    when 'chat_message' then m.stream_id::text
+  end
+left join public.profiles u
+  on u.id::text = case r.target_t
+… [10,922 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-modfix; sed -n 15,75p docs/moderation.md; grep -n "207\|P3-DATA-04" PHASE_3_PLAN.md AGENTS.md | cut -c1-250; grep -rn "ordering\|db push" README.md AGENTS.md | cut -c1-220 | head
+cat > supabase/migrations/20261220000300_open_reports_count.sql <<'EOF'
+-- Open reports (P3-DATA-04, #56), follow-up to #207's review.
+--
+-- `open_reports_against_user` counted reports per reported user, and every report whose user can't
+-- be found (a deleted message, stream or account, or a malformed id) shares the same null user, so
+-- three unrelated ones each showed 3. It is now null when the user is unknown. Everything else is
+-- unchanged from 20261214000100; grants and the comment carry over (create or replace).
+
+create or replace view private.open_reports
+with (security_invoker = true)
+as
+select
+  r.id as report_id,
+  r.created_at as reported_at,
+  r.target_type,
+  r.target_id,
+  r.reason,
+  reporter.username as reporter,
+  u.id as reported_user_id,
+  u.username as reported_username,
+  -- What was reported, as it is now: the message, the stream's title, or the profile's bio.
+  case r.target_type
+    when 'chat_message' then m.text
+    when 'stream' then s.title
+    when 'user' then u.bio
+  end as content,
+  -- The stream the report is about (a reported stream, or the stream a message was sent in).
+  s.id as stream_id,
+  s.status as stream_status,
+  -- True when the reported message, stream or account no longer exists.
+  case r.target_type
+    when 'chat_message' then m.id is null
+    when 'stream' then s.id is null
+    when 'user' then u.id is null
+  end as content_gone,
+  -- Open reports against the same person, this one included: repeated reports weigh more.
+  -- Null when we no longer know who was reported.
+  case when u.id is not null then count(*) over (partition by u.id) end as open_reports_against_user
+from public.reports r
+left join public.profiles reporter on reporter.id = r.reporter_id
+left join public.chat_messages m
+  on r.target_type = 'chat_message' and m.id::text = r.target_id
+left join public.streams s
+  on s.id::text = case r.target_type
+    when 'stream' then r.target_id
+    when 'chat_message' then m.stream_id::text
+  end
+left join public.profiles u
+  on u.id::text = case r.target_type
+    when 'user' then r.target_id
+    when 'stream' then s.user_id::text
+    when 'chat_message' then m.user_id::text
+  end
+where r.status = 'open';
+EOF
+python -I - <<'EOF'
+f="supabase/tests/moderation.test.sql"; b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+def r(a,n):
+    global t
+    assert t.count(a)==1,a; t=t.replace(a,n)
+r("select plan(19);","select plan(21);")
+r("""  'the removed message shows as gone'
+);
+""","""  'the removed message shows as gone'
+);
+-- Two reports now have no known user (the removed message and the malformed id).
+select is(
+  (select count(*)::int from private.open_reports where reported_user_id is null and open_reports_against_user is null),
+  2,
+  'reports whose user is unknown are not counted together'
+);
+select is(
+  (select open_reports_against_user::int from private.open_reports where target_type = 'user' and target_id <> 'not-an-id'),
+  1,
+  'and known users keep their own count'
+);
+""")
+open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+f="docs/moderation.md"; b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+r('npx supabase db query --linked "select','npx supabase db query --remote "select')
+r("| Open reports against the same person, this one included |","| Open reports against the same person, this one included. Empty when we no longer know who was reported (the content or account is gone) |")
+open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+git diff 2>/dev/null; diff <(git show HEAD:supabase/migrations/20261214000100_moderation.sql) supabase/migrations/20261220000300_open_reports_count.sql
+```
+- **description**: `Write the view fix, tests and runbook change`
+
+<details><summary>Result</summary>
+
+````
+aren't around the clock, which the guidelines already say.
+- **While a playtest or demo is running, every hour.** That's when strangers are chatting.
+- Anything about **a minor in sexual content, or someone in danger**, goes first, the moment it's
+  seen: end the stream, suspend the account, then tell the other person. Reporting to the
+  authorities is described in the guidelines; we don't investigate it ourselves.
+- When the team contact address exists (P3-APP-17, #185), check it on the same schedule. Until then,
+  appeals ("take another look") come to whoever the person can reach.
+
+## Where to run things
+
+Everything below is SQL. Run it in the Supabase dashboard (**SQL Editor**, project `gametime`) or
+from a linked checkout:
+
+```sh
+npx supabase db query --linked "select * from private.open_reports order by reported_at"
+```
+
+Both run as the `postgres` role, which owns the tables. Nothing here is possible with the app's
+anon key or a user's session.
+
+## 1. Review open reports
+
+```sql
+select * from private.open_reports order by reported_at;
+```
+
+One row per open report:
+
+| Column | What it is |
+|---|---|
+| `report_id`, `reported_at` | The report, and when it came in |
+| `target_type`, `target_id` | What was reported: `chat_message` (a message id), `stream` (a stream id) or `user` (a user id) |
+| `reason` | The reason the reporter picked, then their own words if they added any |
+| `reporter` | The reporter's username. **Never tell the reported person who it was** |
+| `reported_user_id`, `reported_username` | Whose message, stream or account it is |
+| `content` | The message text, the stream title, or the profile bio, as it is now |
+| `stream_id`, `stream_status` | The reported stream, or the stream the message was sent in, and whether it's still live |
+| `content_gone` | True when the message, stream or account no longer exists (or the id was malformed) |
+| `open_reports_against_user` | Open reports against the same person, this one included |
+
+Look at the **live** ones first (`stream_status = 'live'`), then oldest first. To see the
+person's history, including closed reports:
+
+```sql
+select r.created_at, r.target_type, r.reason, r.status
+from public.reports r
+where r.target_id = '<reported_user_id>'
+   or r.target_id in (select id::text from public.streams where user_id = '<reported_user_id>')
+   or r.target_id in (select id::text from public.chat_messages where user_id = '<reported_user_id>')
+order by r.created_at desc;
+```
+
+The video itself isn't saved any
+… [5,252 more characters cut]
+````
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:19)
+
+The database tests need Docker again, so I'm starting just the database container and stopping it afterwards. I'll also run the new tests against the old view, to confirm they catch the bug.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cmd //c start "" "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"
+for i in $(seq 1 40); do docker info >/dev/null 2>&1 && break; sleep 5; done
+W='C:\Users\sncha\gametime-wt-modfix'; cd /c/Users/sncha/gametime-wt-demo
+M=/c/Users/sncha/gametime-wt-modfix/supabase/migrations/20261220000300_open_reports_count.sql; H=C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/held.sql
+npx supabase --workdir "$W" db start 2>&1 | grep -v CLI | tail -2
+echo "=== without the fix"; mv $M $H; npx supabase --workdir "$W" db reset 2>&1 | grep Finished; npx supabase --workdir "$W" test db 2>&1 | grep -E "Failed test|not ok|# *(have|want|got|expected)|Result|Tests="; mv $H $M
+echo "=== with the fix"; npx supabase --workdir "$W" db reset 2>&1 | grep Finished
+npx supabase --workdir "$W" db lint --fail-on error 2>&1 | grep -i "schema err"
+npx supabase --workdir "$W" test db 2>&1 | grep -E "Failed|not ok|Result|Tests="
+C=$(docker ps --format '{{.Names}}' | grep supabase_db); docker exec $C psql -U postgres -At -c "select relacl, reloptions, left(obj_description(oid),40) from pg_class where relname='open_reports'"
+echo "=== --remote parses (this checkout isn't linked, so it can't reach the hosted project)"; ls /c/Users/sncha/gametime-wt-modfix/supabase/.temp/project-ref 2>&1 | tail -1; npx supabase --workdir "$W" db query --remote "select 1" 2>&1 | grep -v "CLI\|recommend" | head -4
+npx supabase --workdir "$W" stop 2>&1 | grep -io stopped | head -1; docker desktop stop 2>&1 | tail -1
+cd ../gametime-wt-modfix; git status -s
+```
+- **description**: `Run the database tests with and without the fix, then shut Docker down`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+{"status":"started","message":"Started local database."}
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+=== without the fix
+Finished supabase db reset on branch fix/moderation-followups.
+# Failed test 12: "reports whose user is unknown are not counted together"
+#         have: 0
+#         want: 2
+  Failed test:  12
+Files=12, Tests=231,  2 wallclock secs ( 0.19 usr  0.09 sys +  0.28 cusr  0.26 csys =  0.82 CPU)
+Result: FAIL
+=== with the fix
+Finished supabase db reset on branch fix/moderation-followups.
+No schema errors found
+Files=12, Tests=231,  3 wallclock secs ( 0.20 usr  0.10 sys +  0.28 cusr  0.24 csys =  0.82 CPU)
+Result: PASS
+{postgres=arwdDxtm/postgres,service_role=r/postgres}|{security_invoker=true}|Open reports with the reported content, 
+=== --remote parses (this checkout isn't linked, so it can't reach the hosted project)
+ls: cannot access '/c/Users/sncha/gametime-wt-modfix/supabase/.temp/project-ref': No such file or directory
+{"_tag":"Error","error":{"code":"ProjectRefNotLinkedError","message":"Cannot find project ref. Have you run supabase link?"}}
+Stopped
+✓ Stopping Docker Desktop
+ M docs/moderation.md
+ M supabase/tests/moderation.test.sql
+?? supabase/migrations/20261220000300_open_reports_count.sql
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:23)
+
+The new test fails on the old view and passes on the fixed one, and all 231 database tests pass. Docker is off again. Now the PR.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-modfix && S=C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+git add -A 2>/dev/null; git commit -qm "Open reports: don't count reports with an unknown user together; runbook uses --remote" 2>/dev/null; git push -u origin fix/moderation-followups 2>&1 | tail -1
+cat > $S/pr2.md <<'EOF'
+The two small points from Reece's review of #207. Stacked on #207, so merge that first.
+
+1. **Report count:** `open_reports_against_user` counted every report with an unknown user (deleted content, a deleted account or a malformed id) together, so three unrelated ones each showed 3. It's now null when the user is unknown. The runbook's column table says so.
+2. **Runbook command:** `supabase db query --linked` is now `--remote`.
+
+The view is replaced in a new migration, `20261220000300`, because #207 is already approved. It's dated after the avatars migration on `main` and before the ones in #201, #211 and #215, so push it to the hosted project before those.
+
+**Checked:** schema lint is clean and all 231 database tests pass locally. One of the two new tests fails without the fix; the other checks that known users keep their own count. I haven't run the runbook command against the hosted project.
+EOF
+gh pr create -R rresnik2/gametime --base feat/moderation-runbook --head fix/moderation-followups --title "Open reports: count per known user only; runbook uses --remote (follow-up to #207)" --body-file $S/pr2.md
+git log --format='%h %an %s' -1; gh pr view 207 -R rresnik2/gametime --json reviewDecision --jq .reviewDecision
+```
+- **description**: `Commit, push and open the PR on top of #207`
+
+<details><summary>Result</summary>
+
+```
+branch 'fix/moderation-followups' set up to track 'origin/fix/moderation-followups'.
+https://github.com/rresnik2/gametime/pull/216
+1a58510 sudip Open reports: don't count reports with an unknown user together; runbook uses --remote
+APPROVED
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log6.py" <<'EOF'
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+L="[#216](https://github.com/rresnik2/gametime/pull/216)"
+k="so I didn't post again.\n"; assert t.count(k)==1
+t=t.replace(k,k+f"""- *"fix Reece's two small points on #207"*
+  - **Fixed:** {L} (`1a58510`, stacked on #207 so its approval stays): reports whose user is unknown are no longer counted together (three unrelated ones each showed 3), and the runbook uses `supabase db query --remote` instead of the outdated `--linked`.
+  - **Analysis (checked):** 231 database tests pass locally; the new count test fails without the fix. I haven't run the runbook command against the hosted project.
+""")
+h="## 6. Removed and abandoned"; i=t.index("\n"+h)
+t=t[:i].rstrip("\n")+f"\n| Unrelated open reports were counted as one person's | Reports with deleted content or a bad id all share an empty user | The count is empty when the user is unknown | Dec 21, {L} (open) |\n"+t[i:]
+k="and its migration after #201's and #211's. Still to do:"; assert t.count(k)==1
+t=t.replace(k,f"and its migration after #201's and #211's. {L} goes after #207, with its migration before those three. Still to do:")
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: #216, Reece's two small points on #207 |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log6.py" && git commit -qam "Artifact 5 log: #216 follow-up to #207" 2>/dev/null; git push origin artifact-logs 2>&1 | tail -1
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history && python -I -c "
+import re
+b=open('HISTORY.md','rb').read(); b=re.sub(rb'\[vc\]: #\S+',b'[vc]: [redacted]',b); b=re.sub(rb'eyJpc01vbm9yZXBv[A-Za-z0-9_=-]+',b'[redacted]',b)
+L=b.split(b'\n'); a=b'stacked on #193, plus'; assert L[13].count(a)==1
+L[13]=L[13].replace(a,b'stacked on #193; #216 fixes #207\'s two small points in \`gametime-wt-modfix\`, stacked on #207, plus'); open('HISTORY.md','wb').write(b'\n'.join(L))"
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
+H=$(grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | grep -vE 'users.noreply.github.com|noreply@anthropic.com|^0{11}|338246302135|526426610352' | sort | uniq -c); echo "hits: $H"
+if [ -z "$H" ]; then git commit -qam "HISTORY.md: Dec 21, #216" 2>/dev/null; git push origin sudip/history 2>&1 | tail -1; fi
+sleep 150; gh pr view 216 -R rresnik2/gametime --json mergeable,statusCheckRollup --jq '.mergeable,(.statusCheckRollup[]|"\(.name//.context) \(.status//"") \(.conclusion//.state)")'
+```
+- **description**: `Update and push the log and history, then check #216's CI`
+- **timeout**: `400000`
 
 ---
