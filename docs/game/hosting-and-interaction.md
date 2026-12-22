@@ -72,6 +72,17 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
 - **The host still validates everything** with `launch()`: round running, valid slot, cooldown,
   queue of at most 8. Refusals go back as raid events so the app can say "raid full".
 
+- **As built (P2-GAME-06, Dec 2, 2026):** `games/ringward/src/host/`. Press H for the host
+  panel; it signs in with the GameTime account (session kept in `sessionStorage`, this tab only),
+  picks the streamer's live Ringward stream (else their pending one, so they can connect before
+  OBS sends), upserts its `game_sessions` row (`on conflict do nothing`) and joins
+  `ringward:<stream_id>` as a private channel. Drops retry with backoff (1 s doubling to 30 s) and
+  re-find the stream; offline waits for the `online` event. Dec 9, 2026: a retry checks the
+  session first, and Supabase's `SIGNED_OUT` event (revoked, expired, or signed out in another
+  tab) sends the panel back to sign-in instead of retrying against RLS forever. While connected it
+  re-checks every 30 s for the live stream (else the newest pending one) and moves to it if the
+  stream ended or a newer one went live. Nothing reaches the rules yet: launches arrive in
+  P2-GAME-07.
 - **As built (P3-DATA-07, Dec 9, 2026):** `supabase/functions/ringward-launch/` with the shared
   checks in `_shared/viewer-action.ts` ([decision 030](../decisions/030-viewer-functions.md)).
   The app calls `POST /functions/v1/ringward-launch` with the viewer's session and
