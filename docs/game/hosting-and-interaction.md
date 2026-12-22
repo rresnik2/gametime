@@ -63,8 +63,23 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   `chaos_enabled` is off); cooldown 5 s per viewer, the adapter's `viewerCooldownMs`. It sends
   event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
   from `profiles`. The host must still check the kingdom against its living kingdoms and run the
-  request through the adapter's `omen` action (its own cooldown and budget). Not listened to yet:
-  the Biosphere host's side is P3-GAME-08 (#132), the app's Omen sheet P3-APP-16.
+  request through the adapter's `omen` action (its own cooldown and budget). The host side is
+  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16.
+
+  **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
+  H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
+  | Event | Direction | Payload |
+  |---|---|---|
+  | `omen` | in, from `biosphere-omen` | `{ request_id, viewer_id, kind, kingdom, by }`, `by` the viewer's username from `profiles` (the ids are optional; the viewer is keyed by `viewer_id`, else `by`) |
+  | `state` | out, when it changes and every 15 s | `{ kingdoms: [{ name, people }], omens: [kind], omens_enabled, chaos_enabled, paused }` |
+  | `omen_result` | out, for each well-formed omen | `{ request_id?, viewer_id?, by, kind, kingdom, result: 'queued' \| 'refused', reason? }` |
+
+  Each omen goes through the session adapter (`games/the-biosphere-realm/src/session.js`) as the
+  viewer `viewer:<viewer_id>` (or `viewer:<by>`): kingdom and kind from its lists (lightning only with chaos), the engine's
+  per-viewer cooldown and audience budget, a paused world refuses. A `by` that isn't a valid
+  username (`^[a-z0-9_]{3,20}$`) drops the message, so the Chronicle shows only names as the function
+  sent them. The panel's switches write `omens_enabled` / `chaos_enabled`; on the first connect to a
+  stream the saved values win.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces
