@@ -99,7 +99,7 @@ one's base is `main` before merging, see AGENTS.md)
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
   `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
   How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
-  `20261213000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+  `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
   Dec 11, 2026):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
