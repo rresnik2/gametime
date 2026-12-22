@@ -189,9 +189,9 @@ Update this list in the same PR as the work.
   fixed (a viewer named `__proto__` could skip the cooldown and fill the queue: per-viewer state is
   now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
   Dec 21, 2026: Reece's second review fixed (`shots.ts` uses the `Map`; the raids checkbox leaves the
-  game its keys). Unit tested; against local Supabase that day, sign-in, joining the channel and
-  saving the raids switch worked. **Left before merge:** the rest of the local end-to-end run
-  (launches on screen, `queued`, `cooldown` and `raids-off` results)
+  game its keys). Unit tested, and run end to end against local Supabase that day: names on the
+  cannonballs, `queued`, `cooldown` and `raids-off` results, `raids` and `round` messages seen by a
+  second signed-in viewer, and the switch saved to the row. **Left:** merge after #143
 - [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, merged Dec 11, 2026 (#139):
   `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
   builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The
