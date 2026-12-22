@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `5eae75f HISTORY.md: Dec 20, #212 and #213 (2026-12-20)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `9057b61 HISTORY.md: Dec 21, Reece's review round (2026-12-21)`
 - **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
 - **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -38,7 +38,7 @@ The full step-by-step record follows, oldest session first.
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
-| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 1 |
+| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 2 |
 
 ## Where each session ended
 
@@ -300,7 +300,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> CI is green on nine, with #203's App job still running. Last step is the log and session history.
+> All ten are posted and requested. Now the log and history.
 
 ---
 
@@ -93160,7 +93160,7 @@ git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git 
 ## Session: Open PRs review and fixes
 
 - Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
-- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 05:44
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 05:47
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-22 05:07)
@@ -98073,6 +98073,428 @@ git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l /tmp/added.txt
 for p in '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net|dev|local)' 'eyJ[A-Za-z0-9_-]{15,}' 'sb_(secret|publishable)_[A-Za-z0-9]{6,}' 'AKIA[A-Z0-9]{12,}' 'gh[pousr]_[A-Za-z0-9]{20,}' '\b[0-9]{12}\b' '(password|passwd|secret|token|api_?key)["'"'"' ]*[:=] *["'"'"']?[A-Za-z0-9/+_-]{8,}' 'sk_[A-Za-z0-9_-]{10,}' '-----BEGIN' '[a-z]{20}\.supabase\.co'; do echo "[$p]"; grep -oiE -e "$p" /tmp/added.txt | sort | uniq -c | sort -rn | head -12; done
 ```
 - **description**: `Add this session to GameTime's history and scan it for secrets`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 15 session(s), 4.29 MB; updated 'Open PRs review and fixes' from 2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+me-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+ HISTORY.md | 4939 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 4935 insertions(+), 4 deletions(-)
+--- scan of added lines
+4936 /tmp/added.txt
+[[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net|dev|local)]
+     20 noreply@anthropic.com
+     10 +73497429+SudipKing@users.noreply.github.com
+     10 +122578014+rresnik2@users.noreply.github.com
+      4 73497429+SudipKing@users.noreply.github.com
+      1 122578014+rresnik2@users.noreply.github.com
+[eyJ[A-Za-z0-9_-]{15,}]
+[sb_(secret|publishable)_[A-Za-z0-9]{6,}]
+[AKIA[A-Z0-9]{12,}]
+[gh[pousr]_[A-Za-z0-9]{20,}]
+[\b[0-9]{12}\b]
+     29 338246302135
+      6 000000000000
+      4 000000000002
+      4 000000000001
+      2 526426610352
+      2 000000000003
+      1 000000000006
+[(password|passwd|secret|token|api_?key)["' ]*[:=] *["']?[A-Za-z0-9/+_-]{8,}]
+[sk_[A-Za-z0-9_-]{10,}]
+[-----BEGIN]
+      1 -----BEGIN
+[[a-z]{20}\.supabase\.co]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+grep -noE '.{0,90}(526426610352|-----BEGIN).{0,60}' /tmp/added.txt; grep -niE 'password' /tmp/added.txt | cut -c1-200 | head -25; grep -c 'noreply@anthropic' /tmp/added.txt; cd /c/Users/sncha/gametime-wt-history; git show HEAD:HISTORY.md | grep -c 526426610352; gh pr view 145 -R rresnik2/gametime --json statusCheckRollup --jq '.statusCheckRollup[]|select(.name//""|test("App|Database"))|"\(.name) \(.status) \(.conclusion)"'
+```
+- **description**: `Inspect the two suspicious scan hits and recheck #145's CI`
+
+<details><summary>Result</summary>
+
+```
+2894:+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py",
+2895:+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15",
+4931:ret|token|api_?key)["'"'"' ]*[:=] *["'"'"']?[A-Za-z0-9/+_-]{8,}' 'sk_[A-Za-z0-9_-]{10,}' '-----BEGIN' '[a-z]{20}\.supabase\.co'; do echo "[$p]"; grep -oiE -e "$
+1864:+137-- "Forgot password?" on log-in (carried from PHASE_2_PLAN.md)
+3082:+cd /c/Users/sncha/gametime-wt-demo; grep -n -i "password\|scroller" supabase/seed.sql | head
+3108:+4:-- password `gametime-local-dev`.
+3110:+56:    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+3175:+   "query": "Password"
+3209:+const { error } = await c.auth.signInWithPassword({ email: 'squadseeker@gametime.test', password: [redacted]' });
+3240:+[find] Found 1 match(es) for "Password":
+3241:+- textbox "Password" [ref_7056] type="password" placeholder="Password"
+3309:+   "action_summary": "Focuses the password field"
+3317:+   "action_summary": "Types the local seed test password"
+4931:+for p in '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net|dev|local)' 'eyJ[A-Za-z0-9_-]{15,}' 'sb_(secret|publishable)_[A-Za-z0-9]{6,}' 'AKIA[A-Z0-9]{12,}' 'gh[pousr]_[A-Za-z0-9]{20,}' '\b[0-
+20
+55
+App (lint, typecheck, test, web build) IN_PROGRESS 
+Database (migrations, seed, RLS tests) IN_PROGRESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && git commit -qam "HISTORY.md: Dec 21, Reece's review round" && git log -1 --format='%h %an%n%B' && git status -sb | head -3
+for i in $(seq 1 18); do o=$(gh pr view 145 -R rresnik2/gametime --json mergeable,statusCheckRollup --jq '.mergeable,(.statusCheckRollup[]|select(.name//""|test("App|Database"))|"\(.name) \(.status) \(.conclusion)")'); echo "$o" | grep -q "IN_PROGRESS\|QUEUED" || break; sleep 25; done; echo "$o"
+```
+- **description**: `Commit the history locally and wait briefly for #145's CI`
+- **timeout**: `540000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+9057b61 sudip
+HISTORY.md: Dec 21, Reece's review round
+
+## sudip/history
+MERGEABLE
+App (lint, typecheck, test, web build) COMPLETED SUCCESS
+Database (migrations, seed, RLS tests) COMPLETED SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **ask**: `Post a short reply on the ten PRs and re-request Reece's review?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Post and re-request"
+ },
+ {
+  "label": "Not now"
+ }
+]
+```
+- **recap**:
+
+```
+Reece's change requests are fixed and pushed on five PRs, and conflicts are cleared on five more. All ten merge cleanly and pass CI. Nothing has been tried on a real phone, Reece hasn't been told, and the log and history commits are local only.
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:46)
+
+I fixed Reece's change requests on five of your PRs and cleared merge conflicts on five more. All ten are pushed, merge cleanly and pass the required CI, so they're ready for Reece to review again.
+
+**In priority order**
+
+| # | PR | What changed |
+|---|---|---|
+| 1 | [#213](https://github.com/rresnik2/gametime/pull/213) edit profile | A failed save can no longer delete a photo that's in use, and you can't leave mid-save. |
+| 2 | [#198](https://github.com/rresnik2/gametime/pull/198) chat | Blocked people's messages no longer slip in. I also fixed reconnects, late sends, the unread count, Android back and the keyboard. |
+| 3 | [#202](https://github.com/rresnik2/gametime/pull/202) report and block | Blocking a streamer moves you to the next card. The iOS pop-ups no longer overlap, and web has a report/block button on each chat message. |
+| 4 | [#145](https://github.com/rresnik2/gametime/pull/145) Ringward raids | Space works again after you click a checkbox. The end-to-end run Reece wanted passed on local Supabase. |
+| 5 | [#180](https://github.com/rresnik2/gametime/pull/180) streaming runbook | Prompts are rewritten to work in zsh, `stop-streams` is included, and the steps are in the right order. |
+| 6 | [#201](https://github.com/rresnik2/gametime/pull/201), [#211](https://github.com/rresnik2/gametime/pull/211), [#210](https://github.com/rresnik2/gametime/pull/210), [#199](https://github.com/rresnik2/gametime/pull/199), [#203](https://github.com/rresnik2/gametime/pull/203) | Conflicts only. I renamed the migrations in #201 and #211 so they run after the avatars one already on main. |
+
+I left the PRs Reece already approved alone, because a push would clear his approval: #143, #177, #181, #193, #197 and #204–#208.
+
+**Merge order for Reece**
+- **Before the avatars migration goes to the hosted database:** merge #193 and #207, or rename their migrations.
+- **Raids:** #143, then #145. Once #143 is merged, #145 will conflict and need main merged in again.
+- **Chat:** #198, then #202 and #201, then #203.
+- **Any time:** #213, #210, #211, #199 and #180. Some may pick up small docs conflicts as others merge.
+
+**Not checked**
+- **Phones:** nothing has been tried on a real iPhone or Android. Chat, report and block need that most.
+- **#145:** a round ending on its own, and launches from the app.
+- **#180:** the prompts haven't been run in zsh.
+
+**Not done yet**
+- **Reece hasn't been told:** I haven't replied on any PR or re-requested his review. The descriptions on #145, #180, #201 and #211 are also slightly out of date; #145's still says the end-to-end run is to do.
+- **Log and history:** the artifact log (`67e4632`) and GameTime's `HISTORY.md` (`9057b61`) are committed on your PC but not pushed.
+
+Docker, Supabase, the dev server and the subagents are all off.
+
+### 🧑 Me (2026-12-22 05:46)
+
+Post and re-request
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll post a short reply on each of the ten PRs, then re-request Reece's review.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Check nothing changed on the PRs",
+  "status": "in_progress"
+ },
+ {
+  "content": "Post the replies and re-request review",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 213 198 202 145 180 201 211 210 199 203; do gh pr view $n -R rresnik2/gametime --json number,state,headRefOid,mergeable,reviewDecision,reviewRequests,author,comments,reviews --jq '"\(.number) \(.state) \(.headRefOid[:7]) \(.mergeable) dec=\(.reviewDecision) req=\([.reviewRequests[].login]) lastComment=\(.comments[-1]|"\(.author.login) \(.createdAt)") lastReview=\(.reviews[-1]|"\(.author.login) \(.state) \(.submittedAt)")"'; done
+```
+- **description**: `Check the current state of the ten PRs`
+
+<details><summary>Result</summary>
+
+```
+213 OPEN 6b5a8cc MERGEABLE dec=CHANGES_REQUESTED req=[] lastComment=vercel 2026-12-21T05:57:31Z lastReview=rresnik2 CHANGES_REQUESTED 2026-12-22T00:27:12Z
+198 OPEN e34dd30 MERGEABLE dec=CHANGES_REQUESTED req=[] lastComment=vercel 2026-12-13T08:06:10Z lastReview=rresnik2 CHANGES_REQUESTED 2026-12-22T00:27:12Z
+202 OPEN b3b5dd9 MERGEABLE dec=CHANGES_REQUESTED req=[] lastComment=vercel 2026-12-14T07:40:12Z lastReview=rresnik2 CHANGES_REQUESTED 2026-12-22T00:27:13Z
+145 OPEN e236476 MERGEABLE dec=CHANGES_REQUESTED req=[] lastComment=SudipKing 2026-12-10T01:13:22Z lastReview=rresnik2 CHANGES_REQUESTED 2026-12-22T00:27:13Z
+180 OPEN a24793b MERGEABLE dec=CHANGES_REQUESTED req=[] lastComment=SudipKing 2026-12-15T02:30:25Z lastReview=rresnik2 CHANGES_REQUESTED 2026-12-22T00:27:13Z
+201 OPEN 6baa21c MERGEABLE dec=REVIEW_REQUIRED req=[] lastComment=vercel 2026-12-14T06:44:02Z lastReview=null null null
+211 OPEN 79a2c5b MERGEABLE dec=REVIEW_REQUIRED req=[] lastComment=vercel 2026-12-21T05:23:19Z lastReview=null null null
+210 OPEN 79367e6 MERGEABLE dec=REVIEW_REQUIRED req=[] lastComment=vercel 2026-12-21T05:10:03Z lastReview=null null null
+199 OPEN 53f649d MERGEABLE dec=REVIEW_REQUIRED req=[] lastComment=vercel 2026-12-13T08:10:04Z lastReview=null null null
+203 OPEN 01fe523 MERGEABLE dec= req=[] lastComment=vercel 2026-12-14T07:57:28Z lastReview=null null null
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+date; for n in 213 198 202 145 180; do gh pr view $n -R rresnik2/gametime --json number,commits,reviews --jq '"\(.number) headCommit=\(.commits[-1].committedDate) reviews=\([.reviews[]|"\(.author.login):\(.state):\(.submittedAt):\(.commit.oid[:7])"])"'; done; echo; for n in 213 198 202 145 180; do echo "=== $n"; gh pr view $n -R rresnik2/gametime --json reviews --jq '.reviews[-1].body'; done
+```
+- **description**: `Confirm Reece's reviews predate the fixes, and reread them`
+
+<details><summary>Result</summary>
+
+```
+Mon Dec 21 21:46:41 PST 2026
+213 headCommit=2026-12-22T05:15:56Z reviews=["rresnik2:CHANGES_REQUESTED:2026-12-22T00:27:12Z:89f0aa5"]
+198 headCommit=2026-12-22T05:21:15Z reviews=["rresnik2:CHANGES_REQUESTED:2026-12-22T00:27:12Z:e4adb17"]
+202 headCommit=2026-12-22T05:28:59Z reviews=["rresnik2:CHANGES_REQUESTED:2026-12-22T00:27:13Z:7f07aec"]
+145 headCommit=2026-12-22T05:43:02Z reviews=["rresnik2:COMMENTED:2026-12-03T20:18:31Z:03d5bd2","rresnik2:APPROVED:2026-12-12T02:26:37Z:3fe364b","rresnik2:CHANGES_REQUESTED:2026-12-22T00:27:13Z:3fe364b"]
+180 headCommit=2026-12-22T05:31:52Z reviews=["rresnik2:CHANGES_REQUESTED:2026-12-12T02:26:32Z:e3eb617","rresnik2:CHANGES_REQUESTED:2026-12-22T00:27:13Z:dadff1d"]
+
+=== 213
+Requesting changes for one bug that can lose data:
+
+1. **A partial save can delete the live avatar.** `saveProfile` (`edit-api.ts:68-94`) updates the `profiles` row, then writes `favorite_games` separately. If a games request fails, the new avatar is already saved, but `saved` still holds the old profile. Cancel → Discard then runs `dropUnsavedPhoto` (`edit-profile.tsx:122`), which deletes the file the live profile points to. Cancelling while a save is in flight can do the same, since Cancel isn't disabled.
+   Fix: save both in one transaction (an RPC), or update `saved` once the profile write succeeds. Also block leaving while saving.
+
+Smaller: the old photo is deleted right after saving, so feed cards already loaded elsewhere lose their picture. Falling back to the initial on an image error would cover it.
+
+There are also conflicts with `main` in `AGENTS.md` and `PHASE_3_PLAN.md`.
+
+_Review drafted with Claude Code, from reading the code; the app was not run._
+=== 198
+Requesting changes:
+
+1. **Blocked people's messages can show.** Live messages are checked against `blockedRef`, which is empty until the first load succeeds (`use-chat.ts:47,76-89`), and the overlay ignores `chat.status`. If that load is slow or fails, a blocked person's messages appear. Hold live messages until the block list has loaded.
+2. **Docked chat mixes streams.** The docked `ChatPanel` has no `key` (`live-feed.tsx:419`), so a draft for stream A stays in the box and can be sent to stream B. A send that finishes after the stream changes also adds A's message to B's list. Use `key={active.stream_id}` and ignore late results.
+3. **Messages can be missed.** History loads without waiting for `SUBSCRIBED`, and nothing refetches after a reconnect (`use-chat.ts:51-85`). Load and merge histo
+… [3,307 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D="C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/replies"; mkdir -p "$D"; cd "$D"
+cat > 213.md <<'EOF'
+Fixed in `6b5a8cc`, ready for another look.
+
+1. **Partial save:** each part of the profile is recorded as saved as soon as its request succeeds, and a photo that is live, or might be, is never deleted. Cancel and leaving are blocked while a save is running.
+2. **Old photo:** avatars fall back to the initial when the image fails to load.
+
+The conflicts with `main` are resolved and I added tests for the above. Required CI is green.
+EOF
+cat > 198.md <<'EOF'
+All four points are fixed in `e34dd30`, ready for another look.
+
+1. Live messages are held until the block list has loaded.
+2. The docked panel has `key={active.stream_id}`, and a send that finishes after the stream changes is ignored.
+3. History loads and merges on every `SUBSCRIBED`.
+4. The "N new" pill counts by message, not list length.
+
+For your device questions: Android back is now only handled while the feed screen is focused, the input avoids the keyboard on both platforms, and it stays editable while sending so the keyboard shouldn't close. I haven't tried these on a real phone.
+
+Conflicts with `main` are resolved and required CI is green. #202 and #203 build on this one.
+EOF
+cat > 202.md <<'EOF'
+Fixed in `b3b5dd9`, ready for another look.
+
+1. Blocking the streamer on screen selects the next remaining card and corrects the scroll. The new test for this fails without the fix.
+2. The menu, report and block steps now share one `Modal` with swapped contents. "View profile" waits for the modal to close on iOS.
+3. The report sheet has keyboard avoidance.
+4. On web, each chat message has a ⋯ button for report and block, so long-press isn't the only way.
+
+I haven't tested this on a real iPhone, so point 2 still needs a check there. The updated #198 is merged in, and this should merge after it. Required CI is green.
+EOF
+cat > 145.md <<'EOF'
+Fixed, ready for another look.
+
+1. `shots.ts` uses a `Map` (`ff19ef9`).
+2. The raids checkbox no longer takes the game's keys, and it blurs on change. The one exception is Space on a checkbox reached with Tab, so it still works from the keyboard.
+3. #143's current head is merged in, and this merges cleanly into its branch. Once #143 is merged, this will conflict with `main`, and I'll merge `main` in then.
+4. The end-to-end run is done on local Supabase (the description still says to do), with a signed-in host and a second signed-in viewer. Names on cannonballs, the queue, the cooldown, the raids switch and its saved setting, and round start and restart all worked. Not covered: a round ending on its own, and launches from the app.
+
+Required CI is green.
+EOF
+cat > 180.md <<'EOF'
+Fixed in `a24793b`, ready for another look.
+
+1. The secret prompts use `printf` and then `read -rs`, as you suggested, in the doc and both script headers, and the paste blocks have no inline comments. I don't have zsh here, so I haven't run them in it.
+2. `stop-streams` is in the deploy command and the secrets steps, and the deploy now comes after the secrets.
+
+Conflicts with `main` are resolved and required CI is green.
+EOF
+cat > 201.md <<'EOF'
+Ready for review. I merged `main` in and renamed the migration to `20261221000100_chat_filters.sql`, so it runs after the avatars one already on `main`. Required CI is green. #203 builds on this and #202.
+EOF
+cat > 211.md <<'EOF'
+Ready for review. I merged `main` in and renamed the migration to `20261221000200_discover_rpcs.sql`, so it runs after the avatars one already on `main`. Required CI is green.
+EOF
+cat > 210.md <<'EOF'
+Ready for review. I merged `main` in to clear a docs conflict; the follow code hasn't changed. Required CI is green.
+EOF
+cat > 199.md <<'EOF'
+Ready for review. I merged `main` in to clear a docs conflict; the designs haven't changed. Required CI is green.
+EOF
+cat > 203.md <<'EOF'
+Ready for review. The updated #201 and #202 are merged in, so please merge those two (and #198) first. Required CI is green.
+EOF
+for n in 213 198 202 145 180 201 211 210 199 203; do gh pr comment $n -R rresnik2/gametime --body-file $n.md && gh api -X POST repos/rresnik2/gametime/pulls/$n/requested_reviewers -f 'reviewers[]=rresnik2' --jq '"\(.number) requested: \([.requested_reviewers[].login])"' || echo "FAILED $n"; done
+```
+- **description**: `Post a reply on each of the ten PRs and re-request Reece's review`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/213#issuecomment-7938803904
+213 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/198#issuecomment-7938804832
+198 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/202#issuecomment-7938805766
+202 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/145#issuecomment-7938806951
+145 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/180#issuecomment-7938808290
+180 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/201#issuecomment-7938809454
+201 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/211#issuecomment-7938810726
+211 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/210#issuecomment-7938811698
+210 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/199#issuecomment-7938812574
+199 requested: ["rresnik2"]
+https://github.com/rresnik2/gametime/pull/203#issuecomment-7938813433
+203 requested: ["rresnik2"]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:47)
+
+All ten are posted and requested. Now the log and history.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log2.py" <<'EOF'
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+def r(a,c):
+    global t
+    assert t.count(a)==1,a
+    t=t.replace(a,c)
+r("None of this has been tried on a real iPhone or Android phone.\n","None of this has been tried on a real iPhone or Android phone.\n- *\"Post and re-request\"*: replied on all ten PRs with what changed and what I haven't tested, and asked Reece for review on each.\n")
+r("are pushed and wait for him to review again.","are pushed; I replied on all ten PRs and re-requested his review.")
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: replies posted on the ten PRs and Reece's review re-requested |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log2.py" && git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: replies posted, review re-requested" && git show --stat --format='%h %an' HEAD
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history && sed -n 14p HISTORY.md | grep -c 'Dec 21: Reece'
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
+grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | sort | uniq -c
+git commit -qam "HISTORY.md: Dec 21, replies on the ten PRs" 2>/dev/null; git log -1 --format='%h %an'; git status -sb | head -3
+```
+- **description**: `Update the log and history, scan for secrets, commit locally`
 - **timeout**: `300000`
 
 ---
