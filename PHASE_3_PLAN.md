@@ -114,8 +114,15 @@ one's base is `main` before merging, see AGENTS.md)
 - [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] **P2-DATA-03 avatars bucket (#20)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
-  Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only, users write only `<their id>/…`.
+- [ ] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
+  shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
+  counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared
+  `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
+  while the first write is in flight, and profile screens that show a follow saved elsewhere.
+  Signed out, follow still opens sign-up; the sign-up sheet is #52
+- [x] **P2-DATA-03 avatars bucket (#20)**, merged Dec 21, 2026 (#212). Reece's ticket (moved to
+  Phase 3 by decision 016) taken by Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only,
+  users write only `<their id>/…`.
   Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
   profile (#15) uploads to it
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
