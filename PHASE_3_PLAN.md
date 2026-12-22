@@ -114,8 +114,9 @@ one's base is `main` before merging, see AGENTS.md)
   `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
   while the first write is in flight, and profile screens that show a follow saved elsewhere.
   Signed out, follow still opens sign-up; the sign-up sheet is #52
-- [x] **P2-DATA-03 avatars bucket (#20)**, merged Dec 21, 2026 (#212). Reece's ticket (moved to Phase 3 by decision 016) taken by
-  Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only, users write only `<their id>/…`.
+- [x] **P2-DATA-03 avatars bucket (#20)**, merged Dec 21, 2026 (#212). Reece's ticket (moved to
+  Phase 3 by decision 016) taken by Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only,
+  users write only `<their id>/…`.
   Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
   profile (#15) uploads to it
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
