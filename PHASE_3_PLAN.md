@@ -110,7 +110,7 @@ one's base is `main` before merging, see AGENTS.md)
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
   `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
-  "live now" row and the game page, with the feed's block filtering. Migration `20261220000100`,
+  "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
   pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
   page (#47) use them
 - [ ] **P2-DATA-03 avatars bucket (#20)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
