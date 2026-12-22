@@ -322,6 +322,10 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   timestamp with `npx supabase migration list --remote=<ref>` and rename it if it's older (only if
   it has never been pushed). Two PRs can also pick the same timestamp (#156 and #163 both used
   `20261207000100`): check `supabase/migrations/` on `main` first.
+- **Vercel's free plan allows 100 deployments a day,** and every push can use two (`gametime` and
+  `ringward`). `main` requires up-to-date branches, so updating all open PRs after each merge used it
+  up on Dec 22, 2026, and every later push got a failed Vercel check. Update only the PR you're about to
+  merge, or combine approved PRs into one batch PR.
 - **A PR in a GitHub stack can't be merged with `gh pr merge`** ("part of a stack and must be
   merged using the asynchronous merge REST API"), and a draft can't merge at all. Mark it ready
   (`gh pr ready <n>`), then `gh api -X PUT repos/rresnik2/gametime/pulls/<n>/merge-async -f

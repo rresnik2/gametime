@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 13, 2026)
+## Status (updated Dec 22, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -85,7 +85,7 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
 - [x] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece was away (#191):
   title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
-  resumes the one already pending or live. The dashboard (#41) is #193, in review
+  resumes the one already pending or live. The dashboard (#41) is #193
 - [x] **P3-APP-02 stream key and OBS guide (#40)**, Sudip (#192): server and key from
   `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
   the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
@@ -93,15 +93,18 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   and Supabase usage scripts, projection to demo day, AWS Budgets steps; left: run it once IVS has
   usage, Reece checks the budget and spend cap
 
-**In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+**Dec 22, 2026 batch:** #177, #180, #181, #198, #199, #201, #204, #210 and #213, each approved by Reece,
+merged as one PR to save Vercel deployments; ticked below. #201's migration `20261221000100` isn't on the
+hosted project yet: merge and push #216's older `20261220000300` first
+
+**Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
-- [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+- [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
   `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
-  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md). Migration
   `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
-- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; the changes
-  requested Dec 21, 2026 are on the branch, waiting for Reece's re-review):
+- [x] #180 function secrets and IVS webhook runbook (#71 stays open until it's run; decision 029, proposed):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
   IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
   secrets via `supabase secrets set`, the deploy of `create-live-stream`, `video-webhook` and
@@ -109,12 +112,12 @@ one's base is `main` before merging, see AGENTS.md)
   `video-webhook` API destination (the spike's rule only logs). Local secrets in
   `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
   Reece runs the AWS steps and Reece the Supabase step
-- [ ] #181 Biosphere host sign-in and omens (#132; decision 031): approved Dec 11, 2026, the approval
-  dismissed when its base moved to `main`; needs one end-to-end run against a real Supabase stack
-- [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
+- [x] #181 Biosphere host sign-in and omens (#132; decision 031); Sudip ran it end to end on local
+  Supabase on Dec 20, 2026
+- [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
+- [x] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
   shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
   counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared
   `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
@@ -125,7 +128,7 @@ one's base is `main` before merging, see AGENTS.md)
   users write only `<their id>/…`.
   Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
   profile (#15) uploads to it
-- [ ] **P2-APP-07 edit profile (#15)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+- [x] **P2-APP-07 edit profile (#15)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
   Sudip Dec 20, 2026 (PR #213): `/profile/edit` (wireframe P3) with photo, username,
   bio (160) and favorite games (at least 1, decision 023). Photos are cropped square, resized to
   512 px JPEG and uploaded to `avatars/<id>/<time>.jpg`; a photo that's replaced or never saved is
@@ -133,7 +136,7 @@ one's base is `main` before merging, see AGENTS.md)
   if it fails. The profile row and the games are separate requests: what's saved is tracked after each,
   so a partial save never deletes the live photo, and the screen can't be left while saving. New native modules `expo-image-picker` and `expo-image-manipulator`: **iOS and
   Android need a new development build** (EAS, Reece) before Change photo works there
-- [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
+- [x] #177 fallback loop (#79, Phase 4 ticket started early):
   `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
   streams, "replay loop" title on its stream row, Node tests; left: the recording (#81), a house
   account and a live test
@@ -144,7 +147,7 @@ Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the 
 notes conflict.
 
 **In review: Reece's tickets taken by Sudip (Dec 12–13, 2026)**
-- [ ] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
+- [x] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
   1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
   limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
   wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`
@@ -154,7 +157,7 @@ notes conflict.
   (#49), and the ☺ emoji picker (the system keyboard has emoji)
 
 **In review: high-fidelity mockups**
-- [ ] #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety and raids (Sudip, Dec 13, 2026):
+- [x] #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety and raids (Sudip, Dec 13, 2026):
   [docs/hifi/index.html](docs/hifi/index.html), every checklist item drawn, search results marked v2
   (decision 032). Proposes three contrast colours (`primaryFill`, `primaryText`, `liveFill`) and a
   few changes to the built Go Live screens; Reece's answers to the open questions in
