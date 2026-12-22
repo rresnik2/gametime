@@ -22,6 +22,8 @@ const stream: ActiveStream = {
   gameName: 'Ringward',
   gameColor: '#FFB020',
   gameIsOriginal: true,
+  startedAt: null,
+  viewerCount: 0,
 };
 
 function answerIngest() {

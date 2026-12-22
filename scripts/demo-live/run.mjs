@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Live streams without IVS, for demos (decision 033). Runs on the presenter's Mac:
+// Live streams without IVS, for demos (decision 033). Runs on the presenter's Mac or
+// Windows PC:
 //
 //   OBS ──RTMP──▶ MediaMTX (127.0.0.1) ──HLS──▶ Cloudflare quick tunnel ──▶ the feed, anywhere
 //   replay clips ─ffmpeg loop─▶ the same MediaMTX
@@ -14,12 +15,29 @@
 // Setup and the OBS settings: scripts/demo-live/README.md.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, '..', '..');
+const isWindows = process.platform === 'win32';
+
+/** The repo's own Supabase CLI (a JS file), run with this Node: no shell, so it works on Windows too. */
+let supabaseCli = null;
+try {
+  supabaseCli = join(dirname(createRequire(import.meta.url).resolve('supabase/package.json')), 'dist', 'supabase.js');
+} catch {
+  // Not installed here (a fresh worktree): fall back to npx below.
+}
+
+/** A tool from PATH, or an .exe dropped in scripts/demo-live/bin/ (the easy way on Windows). */
+function tool(name) {
+  const local = join(here, 'bin', isWindows ? `${name}.exe` : name);
+  if (existsSync(local)) return local;
+  return spawnSync(isWindows ? 'where' : 'which', [name]).status === 0 ? name : null;
+}
 
 const { values: opts } = parseArgs({
   options: {
@@ -71,7 +89,10 @@ function lit(value) {
 function sql(statement, { readOnly = false } = {}) {
   const args = ['supabase', 'db', 'query', '--remote', '--output-format', 'json'];
   args.push(readOnly ? '--read-only' : '--yes', statement);
-  const r = spawnSync('npx', args, { cwd: repoRoot, encoding: 'utf8' });
+  const r = supabaseCli
+    ? spawnSync(process.execPath, [supabaseCli, ...args.slice(1)], { cwd: repoRoot, encoding: 'utf8' })
+    : spawnSync('npx', args, { cwd: repoRoot, encoding: 'utf8' });
+  if (r.error) throw new Error(`couldn't run the Supabase CLI; run npm install first (${r.error.message})`);
   let out;
   try {
     out = JSON.parse(r.stdout);
@@ -79,6 +100,8 @@ function sql(statement, { readOnly = false } = {}) {
     throw new Error(`supabase db query failed:\n${r.stderr || r.stdout}`);
   }
   if (out.error) throw new Error(`supabase db query: ${out.error.message}`);
+  // A person's terminal gets a bare array of rows; an agent's shell gets { rows, boundary, warning }.
+  if (Array.isArray(out)) return out;
   return out.rows ?? [];
 }
 
@@ -95,9 +118,13 @@ if (opts.clean) {
   process.exit(0);
 }
 
-for (const bin of ['mediamtx', 'cloudflared', 'ffmpeg']) {
-  if (spawnSync('which', [bin]).status !== 0) {
-    console.error(`${bin} isn't installed: brew install mediamtx cloudflared ffmpeg`);
+const bins = {};
+for (const name of ['mediamtx', 'cloudflared', 'ffmpeg']) {
+  bins[name] = tool(name);
+  if (!bins[name]) {
+    console.error(isWindows
+      ? `${name} isn't installed; see "Windows" in scripts/demo-live/README.md`
+      : `${name} isn't installed: brew install mediamtx cloudflared ffmpeg`);
     process.exit(1);
   }
 }
@@ -162,7 +189,7 @@ process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
 
 // 1. MediaMTX.
-const mtx = run('mediamtx', [join(here, 'mediamtx.yml')], 'mediamtx');
+const mtx = run(bins.mediamtx, [join(here, 'mediamtx.yml')], 'mediamtx');
 // The control API logs "path not found" for every poll before OBS connects; skip that noise.
 const mtxLog = (d) => {
   for (const line of String(d).split('\n')) {
@@ -185,7 +212,7 @@ log('MediaMTX is up');
 // 2. The replay loops.
 for (const r of replays) {
   const ff = run(
-    'ffmpeg',
+    bins.ffmpeg,
     ['-hide_banner', '-loglevel', 'error', '-re', '-stream_loop', '-1', '-i', join(here, 'clips', r.clip),
       '-c', 'copy', '-f', 'flv', `rtmp://127.0.0.1:1935/${r.username}`],
     `replay ${r.username}`,
@@ -194,7 +221,7 @@ for (const r of replays) {
 }
 
 // 3. The tunnel. Quick tunnels need no Cloudflare account; the URL changes every run.
-const tunnel = run('cloudflared', ['tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8888'], 'cloudflared');
+const tunnel = run(bins.cloudflared, ['tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8888'], 'cloudflared');
 const base = await new Promise((resolve, reject) => {
   const timer = setTimeout(() => reject(new Error('no tunnel URL after 60 s')), 60_000);
   tunnel.stderr.on('data', (d) => {
