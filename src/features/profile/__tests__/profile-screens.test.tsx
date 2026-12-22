@@ -2,8 +2,10 @@ import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
 
 import ProfileScreen from '@/app/(tabs)/profile';
 import { onFollowSaved, setFollowing } from '@/features/feed/api';
+import { showProfileEdit } from '@/features/profile/edit-api';
 import { FullProfile } from '@/features/profile/full-profile';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
 
@@ -63,6 +65,24 @@ describe('Profile tab (P1, P2-APP-06)', () => {
 
     expect(await screen.findByText('12 followers')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Log out' })).toBeOnTheScreen();
+  });
+
+  it('opens edit profile, and shows an edit at once (P2-APP-07)', async () => {
+    answerProfiles();
+    const user = userEvent.setup();
+    await renderWithApp(<ProfileScreen />, { session: fakeSession(VIEWER) });
+
+    await user.press(await screen.findByRole('button', { name: 'Edit profile' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/profile/edit');
+
+    await act(async () =>
+      showProfileEdit(VIEWER, { username: 'new_me', bio: 'Fresh bio', avatarUrl: null, games: [] }),
+    );
+    expect(screen.getByText('new_me')).toBeOnTheScreen();
+    expect(screen.getByText('Fresh bio')).toBeOnTheScreen();
+    // Someone else's edit changes nothing here.
+    await act(async () => showProfileEdit(ALICE.id, { username: 'alice2', bio: null, avatarUrl: null, games: [] }));
+    expect(screen.getByText('new_me')).toBeOnTheScreen();
   });
 });
 

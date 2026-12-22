@@ -5,6 +5,7 @@ import { onFollowSaved } from '@/features/feed/api';
 import { toggleFollow as saveFollow } from '@/features/feed/follow';
 
 import { fetchProfile, type Profile } from './api';
+import { onProfileEdited } from './edit-api';
 
 type State =
   | { status: 'loading' }
@@ -78,6 +79,22 @@ export function useProfile(
   // A follow saved anywhere else (a feed card, the mini-profile) shows here too: the button and
   // the follower count.
   useEffect(() => onFollowSaved((followeeId, followed) => setKeyed((s) => withFollowed(s, followeeId, followed))), []);
+
+  // An edit to this profile (edit profile, P2-APP-07) shows at once, and goes back if it fails.
+  useEffect(
+    () =>
+      onProfileEdited((profileId, edit) =>
+        setKeyed((s) =>
+          s.status === 'ready' && s.profile.id === profileId
+            ? {
+                ...s,
+                profile: { ...s.profile, username: edit.username, bio: edit.bio, avatarUrl: edit.avatarUrl, games: edit.games },
+              }
+            : s,
+        ),
+      ),
+    [],
+  );
 
   const reload = useCallback(() => load(), [load]);
   const refresh = useCallback(() => load({ quiet: true }), [load]);
