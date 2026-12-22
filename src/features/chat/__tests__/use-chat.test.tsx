@@ -246,6 +246,22 @@ describe('send', () => {
   });
 });
 
+it('keeps someone hidden who was blocked while an older block list was loading (P3-APP-11)', async () => {
+  let blocksLoaded!: (r: FakeResult) => void;
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) =>
+    q.action === 'select' ? new Promise<FakeResult>((resolve) => (blocksLoaded = resolve)) : { error: null },
+  );
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'blocks')).toBe(true));
+  await act(async () => {
+    await blockUser('me', 'u1');
+  });
+  await act(async () => blocksLoaded({ data: [] }));
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u2']));
+});
+
 it('hides someone blocked while the chat is open, now and from then on (P3-APP-11)', async () => {
   fakeSupabase.onTable('chat_messages', { data: historyRows });
   fakeSupabase.onTable('blocks', (q: TableQuery) => (q.action === 'select' ? { data: [] } : { error: null }));

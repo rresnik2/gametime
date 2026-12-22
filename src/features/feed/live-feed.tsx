@@ -26,6 +26,7 @@ import { ChatPanel } from '@/features/chat/chat-panel';
 import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import type { ChatMessage } from '@/features/chat/chat-list';
+import { onBlockChange } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
@@ -203,6 +204,27 @@ export function LiveFeed() {
   useEffect(() => {
     itemsRef.current = items;
   }, [items]);
+
+  // Blocking a streamer takes their cards out of the list (useFeed). If theirs was on screen, the
+  // next card that's left takes its place; either way the list moves so the card that's active is
+  // the one in view, or chat and the viewer count would follow a card nobody sees.
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        const before = itemsRef.current;
+        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;
+        const left = before.filter((i) => i.streamer_id !== userId);
+        const next = before.slice(activeIndex).find((i) => i.streamer_id !== userId) ?? left.at(-1);
+        if (!next) {
+          setOnEndCard(false);
+          return;
+        }
+        setActiveId(next.stream_id);
+        const index = onEndCard ? left.length : left.indexOf(next);
+        requestAnimationFrame(() => listRef.current?.scrollToOffset({ offset: index * height, animated: false }));
+      }),
+    [activeIndex, onEndCard, height, setActiveId],
+  );
 
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {

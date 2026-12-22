@@ -45,11 +45,15 @@ export function useChat(streamId: string, active: boolean) {
     blockedRef.current = blocked;
   }, [blocked]);
 
+  // Blocks and unblocks made while this chat is open. A block list read before one of them was
+  // saved can arrive after it, so these are applied on top.
+  const blockChanges = useRef(new Map<string, boolean>());
   // Blocked here (a chat message, a profile): their messages go at once. Unblocked: new ones show
   // again; older ones come back with the next history load.
   useEffect(
     () =>
       onBlockChange((userId, isBlocked) => {
+        blockChanges.current.set(userId, isBlocked);
         const next = new Set(blockedRef.current);
         if (isBlocked) next.add(userId);
         else next.delete(userId);
@@ -89,6 +93,10 @@ export function useChat(streamId: string, active: boolean) {
           viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
         ]);
         if (!live) return;
+        for (const [userId, isBlocked] of blockChanges.current) {
+          if (isBlocked) blockedIds.add(userId);
+          else blockedIds.delete(userId);
+        }
         blockedRef.current = blockedIds;
         setBlocked(blockedIds);
         setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));

@@ -6,6 +6,7 @@ import {
   BackHandler,
   FlatList,
   KeyboardAvoidingView,
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -275,7 +276,25 @@ function Line({ message, streamer, onActions }: { message: ChatMessage; streamer
   );
   if (!onActions) return text;
   // Long-press opens R0's menu. Screen readers get Report and Block as actions instead (hi-fi R0:
-  // long-press is never the only way); both open the same menu.
+  // long-press is never the only way), and the web a ⋯ button that the keyboard reaches; all open
+  // the same menu.
+  if (Platform.OS === 'web') {
+    return (
+      <View style={styles.webLine}>
+        <Pressable onLongPress={onActions} focusable={false} style={styles.flex}>
+          {text}
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Report or block ${message.username}`}
+          onPress={onActions}
+          hitSlop={spacing.sm}
+          style={styles.lineMenu}>
+          <Ionicons name="ellipsis-horizontal" size={16} color={colors.textSecondary} />
+        </Pressable>
+      </View>
+    );
+  }
   return (
     <Pressable
       onLongPress={onActions}
@@ -329,6 +348,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   line: { flexShrink: 1 },
+  webLine: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  lineMenu: { minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center' },
   name: { color: colors.mint },
   streamerName: { color: colors.primaryText },
   newPill: {

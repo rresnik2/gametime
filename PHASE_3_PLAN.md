@@ -99,7 +99,8 @@ one's base is `main` before merging, see AGENTS.md)
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
   Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
-  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, and a run against a real Supabase
+  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
   Dec 11, 2026):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:

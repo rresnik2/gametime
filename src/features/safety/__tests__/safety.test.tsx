@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { Pressable, Text } from 'react-native';
+import { Platform, Pressable, Text } from 'react-native';
 
 import { ChatPanel } from '@/features/chat/chat-panel';
 import type { ChatMessage } from '@/features/chat/chat-list';
@@ -18,13 +18,21 @@ const TROLL = { id: 'troll-id', username: 'troll_42' };
 const MESSAGE: ReportTarget = { type: 'chat_message', messageId: 42, user: TROLL };
 
 /** A button that opens the safety UI the way a screen does. */
-function Opener({ action, target = MESSAGE }: { action: 'actions' | 'report' | 'block'; target?: ReportTarget }) {
+function Opener({
+  action,
+  target = MESSAGE,
+  onViewProfile,
+}: {
+  action: 'actions' | 'report' | 'block';
+  target?: ReportTarget;
+  onViewProfile?: () => void;
+}) {
   const safety = useSafety();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() =>
-        action === 'actions' ? safety.openActions(target) : action === 'report' ? safety.report(target) : safety.block(target.user)
+        action === 'actions' ? safety.openActions(target, { onViewProfile }) : action === 'report' ? safety.report(target) : safety.block(target.user)
       }>
       <Text>Open</Text>
     </Pressable>
@@ -127,6 +135,28 @@ describe('menu and block (W4, R0, B1)', () => {
     off();
   });
 
+  it('swaps the contents of one Modal, so iOS never presents one while another closes', async () => {
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="actions" />, { session: fakeSession(VIEWER) });
+    await user.press(screen.getByRole('button', { name: 'Open' }));
+    const menu = screen.getByTestId('safety-modal');
+    await user.press(screen.getByRole('button', { name: 'Report message' }));
+    expect(screen.getByText('Why are you reporting this?')).toBeOnTheScreen();
+    // The same instance, not a second modal.
+    expect(screen.getByTestId('safety-modal')).toBe(menu);
+  });
+
+  it('opens the profile only after the menu has closed (iOS)', async () => {
+    const onViewProfile = jest.fn();
+    const user = userEvent.setup();
+    await renderWithApp(<Opener action="actions" onViewProfile={onViewProfile} />, { session: fakeSession(VIEWER) });
+    await user.press(screen.getByRole('button', { name: 'Open' }));
+    await user.press(screen.getByRole('button', { name: 'View profile' }));
+    expect(screen.queryByText('Message from troll_42')).toBeNull();
+    expect(onViewProfile).not.toHaveBeenCalled();
+    await waitFor(() => expect(onViewProfile).toHaveBeenCalledTimes(1), { timeout: 2000 });
+  });
+
   it('treats "already blocked" as done', async () => {
     fakeSupabase.onTable('blocks', { error: { message: 'duplicate key', code: '23505' } });
     const user = userEvent.setup();
@@ -170,6 +200,17 @@ describe('chat message actions (R0)', () => {
     expect(onMessageActions).toHaveBeenCalledWith(messages[0]);
     expect(screen.getByLabelText('troll_42: rude')).toHaveProp('accessibilityActions');
     expect(screen.getByLabelText('me: mine')).not.toHaveProp('onLongPress');
+  });
+
+  it('has a button on web, for the keyboard', async () => {
+    const os = jest.replaceProperty(Platform, 'OS', 'web');
+    const onMessageActions = jest.fn();
+    const user = userEvent.setup();
+    await render(<ChatPanel chat={chat} streamerId="s" readOnly={false} variant="docked" onMessageActions={onMessageActions} />);
+    await user.press(screen.getByRole('button', { name: 'Report or block troll_42' }));
+    expect(onMessageActions).toHaveBeenCalledWith(messages[0]);
+    expect(screen.queryByRole('button', { name: 'Report or block me' })).toBeNull();
+    os.restore();
   });
 });
 
