@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `364595e HISTORY.md: Dec 21, merge notices (2026-12-21)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `b9b8f25 HISTORY.md: Dec 21, #216 (2026-12-21)`
 - **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
 - **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`, stacked on #193, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -38,7 +38,7 @@ The full step-by-step record follows, oldest session first.
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
-| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 6 |
+| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
 
 ## Where each session ended
 
@@ -300,7 +300,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The new test fails on the old view and passes on the fixed one, and all 231 database tests pass. Docker is off again. Now the PR.
+> Just a stray full stop. Restoring that line, then the session history and CI.
 
 ---
 
@@ -93160,7 +93160,7 @@ git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git 
 ## Session: Open PRs review and fixes
 
 - Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
-- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:23
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:44
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-22 05:07)
@@ -101271,5 +101271,2642 @@ sleep 150; gh pr view 216 -R rresnik2/gametime --json mergeable,statusCheckRollu
 ```
 - **description**: `Update and push the log and history, then check #216's CI`
 - **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+db1ede1..fcba25f  artifact-logs -> artifact-logs
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 15 session(s), 4.44 MB; updated 'Open PRs review and fixes' from 2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+515
+hits: 
+   364595e..b9b8f25  sudip/history -> sudip/history
+MERGEABLE
+App (lint, typecheck, test, web build) COMPLETED SUCCESS
+Database (migrations, seed, RLS tests) COMPLETED SUCCESS
+Edge Functions (Deno lint, check) COMPLETED SUCCESS
+Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Vercel – gametime  PENDING
+Vercel – ringward  PENDING
+Vercel Preview Comments COMPLETED SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **ask**: `Request Reece's review on #216?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Request review"
+ },
+ {
+  "label": "Not now"
+ }
+]
+```
+- **recap**:
+
+```
+Reece's two small points on #207 are fixed in GameTime PR #216, stacked on #207 so its approval stays. Required CI passes. Reece's review isn't requested yet, and the runbook command hasn't been run against the hosted project.
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:26)
+
+Both of Reece's points on #207 are fixed in [#216](https://github.com/rresnik2/gametime/pull/216), which passes the required CI. It's a separate PR on top of #207, so his approval there is still in place.
+
+1. **Report count:** reports about deleted content, deleted accounts or bad IDs were all counted as if they were about the same person, so three unrelated ones each showed 3. That count is now empty when the person is unknown, and the runbook says so.
+2. **Runbook command:** it now uses `--remote` instead of the outdated `--linked`.
+
+**Tested:** all 231 database tests pass locally. The new test for the count fails on the old version and passes on the fixed one. I checked that the installed Supabase CLI accepts the new command, but haven't run it against the hosted project. Docker is off again.
+
+**Merge order:** #207 goes first, then #216. Its database migration also needs to reach the hosted database before the ones in #201, #211 and #215. The PR description tells Reece this.
+
+The artifact log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2026-12-22 06:27)
+
+request review, then start on another issue so we can get other stuff done
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll request Reece's review on #216, then pick the best open issue that isn't blocked and start on it.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Request review on #216",
+  "status": "in_progress"
+ },
+ {
+  "content": "Pick the next unblocked issue",
+  "status": "pending"
+ },
+ {
+  "content": "Build it",
+  "status": "pending"
+ },
+ {
+  "content": "Test it",
+  "status": "pending"
+ },
+ {
+  "content": "Open a PR and check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh api -X POST repos/rresnik2/gametime/pulls/216/requested_reviewers -f 'reviewers[]=rresnik2' --jq '"\(.number) requested: \([.requested_reviewers[].login])"'
+gh issue list -R rresnik2/gametime --state open --limit 120 --json number,title,assignees,labels,milestone --jq 'sort_by(.number)[]|"#\(.number) [\(.milestone.title//"-"|.[0:8])] @\([.assignees[].login]|join(",")) {\([.labels[].name]|join(","))} \(.title)"'
+gh pr list -R rresnik2/gametime --state open --limit 60 --json number,closingIssuesReferences --jq '.[]|"PR \(.number) closes \([.closingIssuesReferences[].number])"'
+```
+- **description**: `Request review on #216 and list open issues`
+
+<details><summary>Result</summary>
+
+```
+216 requested: ["rresnik2"]
+#15 [Phase 3:] @SudipKing,rresnik2 {ws:app,size:M} [P2-APP-07] Edit profile
+#17 [Phase 3:] @rresnik2 {ws:app,size:M} [P2-APP-09] Web and tablet feed layout
+#25 [Phase 2:] @rresnik2 {size:M,ws:video} [P2-VID-02] Feed playback lifecycle and performance
+#30 [Phase 2:] @SudipKing {size:S,ws:game} [P2-GAME-04] Stream readability pass
+#31 [Phase 2:] @SudipKing {size:S,ws:game} [P2-GAME-05] Playtest #1
+#32 [Phase 3:] @rresnik2 {size:M,ws:design} [P2-DES-01] High-fidelity: auth, onboarding, feed, profiles
+#35 [Phase 3:] @SudipKing {size:M,ws:design} [P2-DES-04] High-fidelity: Go Live, chat, Discover, safety
+#41 [Phase 3:] @SudipKing {ws:app,size:M} [P3-APP-03] Live dashboard
+#42 [Phase 3:] @rresnik2 {ws:app,size:S} [P3-APP-04] End-of-stream summary
+#43 [Phase 3:] @SudipKing {ws:app,size:L} [P3-APP-05] Chat overlay and panel
+#44 [Phase 3:] @rresnik2 {ws:app,size:M} [P3-APP-06] Reactions
+#45 [Phase 3:] @SudipKing,rresnik2 {ws:app,size:S} [P3-APP-07] Follow and unfollow
+#46 [Phase 3:] @rresnik2 {ws:app,size:M} [P3-APP-08] Discover tab
+#47 [Phase 3:] @rresnik2 {ws:app,size:M} [P3-APP-09] Game page and filtered feed
+#48 [-] @rresnik2 {ws:app,size:S} [P3-APP-10] Search results
+#49 [Phase 3:] @SudipKing,rresnik2 {ws:app,size:M,safety} [P3-APP-11] Report and block
+#50 [-] @rresnik2 {ws:app,size:S} [P3-APP-12] Share a stream
+#51 [Phase 3:] @SudipKing,rresnik2 {ws:app,safety,size:S} [P3-APP-13] Streamer chat filter settings
+#52 [Phase 3:] @rresnik2 {ws:app,size:S} [P3-APP-14] Signed-out prompts and auth hand-off
+#54 [Phase 3:] @SudipKing,rresnik2 {size:M,safety,ws:backend} [P3-DATA-02] Streamer chat filters
+#55 [Phase 3:] @SudipKing,rresnik2 {size:M,ws:backend} [P3-DATA-03] Discover RPCs
+#56 [Phase 3:] @SudipKing,rresnik2 {safety,size:S,ws:backend} [P3-DATA-04] Moderation runbook and report review
+#58 [Phase 3:] @SudipKing {size:S,ws:backend} [P3-DATA-06] Production games list and original game row
+#59 [Phase 3:] @SudipKing {size:M,ws:video} [P3-VID-01] Create-ingest Edge Function
+#60 [Phase 3:] @SudipKing {size:M,ws:video} [P3-VID-02] Video webhook Edge Function
+#61 [Phase 3:] @SudipKing {size:S,ws:video} [P3-VID-03] Stream caps and OBS settings
+#62 [Phase 3:] @SudipKing {size:S,ws:video} [P3-VID-04] End-to-end OBS test on every platform
+#65 [Phase 3:] @SudipKing {size:M,ws:game} [P3-GAME-03] Polish and tuning
+#67 [Phase 3:] @SudipKing {size:S,ws:game} [P3-GAME-05] Playtest #2 through the real Go Live path
+#68 [Phase 3:] @SudipKing {size:S,ws:de
+… [3,338 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 42 44 46 48 52 106; do echo "######## $n"; gh issue view $n -R rresnik2/gametime --json body,comments --jq '.body,(.comments[]|"COMMENT \(.author.login) \(.createdAt): \(.body[:500])")'; done; cd /c/Users/sncha/gametime-wt-demo; git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##'; git fetch -q origin main; git show origin/main:PHASE_3_PLAN.md | sed -n 72,150p | cut -c1-900
+```
+- **description**: `Read the candidate issues and the current plan`
+
+<details><summary>Result</summary>
+
+```
+######## 42
+- **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-03, P3-DATA-05 · **Blocked on:** —
+
+- [ ] After the stream ends: duration, peak viewers, new followers, chat message count and reactions
+- [ ] "Go live again" and "Done" actions
+
+---
+Ticket `P3-APP-04` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+######## 44
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-04 · **Blocked on:** —
+
+Flow 2: double-tap to react.
+
+- [ ] Double-tap on the stream or the heart on the action rail sends a heart; haptic on native
+- [ ] Floating heart animation for your own and others' reactions (Realtime); a static count instead with reduced motion
+- [ ] Client-side throttle so holding the button doesn't flood the table
+
+---
+Ticket `P3-APP-06` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+######## 46
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-DATA-03, P2-DES-04 · **Blocked on:** —
+
+- [ ] Game tiles (color, cover, live count) and a "live now" row ordered by viewers (the search bar went with P3-APP-10, decision 032)
+- [ ] Tapping a game tile opens its game page (P3-APP-09)
+
+---
+Ticket `P3-APP-08` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+
+######## 48
+- **Size:** S · **Owner:** Reece · **Depends on:** P3-APP-08, P3-DATA-03 · **Blocked on:** —
+
+- [ ] Results grouped as streamers, games and live streams; debounced as you type
+- [ ] Empty and no-results states
+
+---
+Ticket `P3-APP-10` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+COMMENT rresnik2 2026-12-10T21:12:44Z: Cut to v2 on Dec 10, 2026 by Reece (decision 032, in the Phase 3 plan PR). Milestone removed; left open for v2.
+######## 52
+- **Size:** S · **Owner:** Reece · **Depends on:** P2-DATA-01, P2-APP-01 · **Blocked on:** —
+
+Flow 1: sign-up is optional until you chat or follow.
+
+- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+- [ ] After signing up, the user returns to the same stream and the action completes
+- [ ] Favorites picked during onboarding carry over (per D4)
+
+---
+Ticket `P3-APP-14` from [docs/ba
+… [8,137 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1,
+ 2
+]
+```
+- **start**: `3`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh issue edit 42 -R rresnik2/gametime --add-assignee SudipKing | tail -1
+cd /c/Users/sncha/gametime && git worktree add -b feat/stream-summary C:/Users/sncha/gametime-wt-42 origin/feat/live-dashboard 2>&1 | tail -1; cd ../gametime-wt-42
+cat src/features/go-live/live-dashboard.tsx src/features/go-live/api.ts; ls src/features/go-live src/features/go-live/__tests__; cat "src/app/(tabs)/go-live.tsx"
+```
+- **description**: `Assign #42, create its branch, read the dashboard code`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40; cat supabase/migrations/20261209000200_stream_summary.sql; grep -n -A12 "get_stream_summary" src/lib/database.types.ts; cat src/features/go-live/__tests__/live-dashboard.test.tsx src/features/go-live/stream-setup.tsx; grep -rn -i "G5\|summary" docs/wireframes* docs/design* AGENTS.md docs/*.md 2>/dev/null | cut -c1-400 | head -30; git grep -n -i "summary\|G5" origin/design/hifi-phase3 -- docs design | cut -c1-400 | head -20; cat src/test/supabase.ts
+```
+- **description**: `Read the summary function, tests, setup screen and designs`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/issues/42
+fatal: a branch named 'feat/stream-summary' already exists
+/usr/bin/bash: line 4: cd: ../gametime-wt-42: No such file or directory
+cat: src/features/go-live/live-dashboard.tsx: No such file or directory
+cat: src/features/go-live/api.ts: No such file or directory
+ls: cannot access 'src/features/go-live': No such file or directory
+ls: cannot access 'src/features/go-live/__tests__': No such file or directory
+import { ScreenPlaceholder } from '@/components/ui/screen-placeholder';
+
+export default function GoLiveScreen() {
+  return (
+    <ScreenPlaceholder
+      title="Go Live"
+      description="Name your stream, pick a game, copy your stream key into OBS, then watch your live dashboard."
+      phase="Phase 3 (weeks 6–8)"
+    />
+  );
+}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (39.3KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\bds6jneqn.txt
+
+Preview (first 2KB):
+-- Stream summary stats (P3-DATA-05, #57) for the end-of-stream summary (P3-APP-04).
+--
+-- get_stream_summary(stream_id) answers only the stream's owner; anyone else (or signed out) gets
+-- an error. It's security invoker: every table it reads (streams, follows, chat_messages,
+-- reactions) is already public under RLS, so it needs no extra rights and goes in `public`
+-- (AGENTS.md: only security definer helpers must live in `private`).
+--
+--   duration_seconds    started_at to ended_at (to now while live); null if it never went live
+--   peak_viewer_count   streams.peak_viewer_count (decision 027)
+--   new_follower_count  follows of the streamer made while the stream was live; an unfollow
+--                       deletes the row, so someone who followed and unfollowed doesn't count
+--   chat_message_count  messages in the stream's chat (deleted messages don't count)
+--   reaction_count      reactions on the stream
+
+create function public.get_stream_summary(stream_id uuid)
+returns table (
+  status public.stream_status,
+  started_at timestamptz,
+  ended_at timestamptz,
+  duration_seconds integer,
+  peak_viewer_count integer,
+  new_follower_count integer,
+  chat_message_count integer,
+  reaction_count integer
+)
+language plpgsql
+stable
+security invoker
+set search_path = ''
+as $$
+#variable_conflict use_column
+declare
+  uid uuid := (select auth.uid());
+  s public.streams%rowtype;
+  stream_end timestamptz;
+begin
+  select * into s from public.streams st where st.id = get_stream_summary.stream_id;
+  if uid is null or not found or s.user_id <> uid then
+    raise exception 'only the streamer can see this stream''s summary' using errcode = '42501';
+  end if;
+
+  stream_end := coalesce(s.ended_at, now());
+
+  return query
+  select
+    s.status,
+    s.started_at,
+    s.ended_at,
+    case when s.started_at is null then null
+         else greatest(0, floor(extract(epoch from stream_end - s.started_at)))::integer end,
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -b feat/end-of-stream-summary C:/Users/sncha/gametime-wt-42 origin/feat/live-dashboard 2>&1 | tail -1; cd ../gametime-wt-42
+cat src/features/go-live/live-dashboard.tsx; ls src/features/go-live src/features/go-live/__tests__; cat "src/app/(tabs)/go-live.tsx"
+```
+- **description**: `Create the branch and read the dashboard`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-40; cat src/features/go-live/api.ts src/features/go-live/stream-setup.tsx; ls src/components/ui; grep -n -A16 '"\?get_stream_summary' src/lib/database.types.ts`
+- **description**: `Read the API and setup screen`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40; cat src/features/go-live/__tests__/live-dashboard.test.tsx; git grep -n -i -E "\bG5\b|\bG6\b|stream ended|Go live again" origin/design/hifi-phase3 -- docs design src | cut -c1-600 | head -20; grep -rn -i "peak\b.*formatCount\|export function format" src --include=*.ts --include=*.tsx | head
+```
+- **description**: `Read dashboard tests and the summary's design`
+
+<details><summary>Result</summary>
+
+```
+HEAD is now at 7c47260 Live dashboard: end_my_stream(target) ends only this stream, refetch on subscribe and foreground, End stream in the header, You're live! toast
+import * as Haptics from 'expo-haptics';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { AppState, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { formatViewerCount, LivePill } from '@/components/ui/live-pill';
+import { getSupabase } from '@/lib/supabase';
+import { colors, radius, spacing } from '@/theme/tokens';
+
+import { endMyStream, fetchStream, type ActiveStream } from './api';
+import { ConnectObs } from './connect-obs';
+
+const MAX_WIDTH = 560;
+
+type StreamUpdate = { id: string; status?: string; started_at?: string | null; viewer_count?: number };
+
+/**
+ * The stream as it changes: the video webhook turns it `live` (P3-VID-02), the viewer-count job
+ * updates `viewer_count`, and housekeeping or OBS stopping can end it. Realtime on this one row.
+ *
+ * Realtime only sends changes while the channel is connected, so the row is also read again each
+ * time the channel (re)subscribes and when the app comes back to the foreground (or the browser tab
+ * is shown again). Otherwise a dashboard left in the background could stay on "Waiting for OBS…"
+ * after the stream went live, or show LIVE after it ended.
+ */
+export function useStreamRow(initial: ActiveStream): [ActiveStream, (s: ActiveStream) => void] {
+  const [stream, setStream] = useState(initial);
+  const instance = useId();
+  useEffect(() => {
+    let current = true;
+    const refetch = () => {
+      fetchStream(initial.id).then(
+        (row) => {
+          // An ended stream never comes back, whatever a slower read says.
+          if (current && row) setStream((s) => (s.status === 'ended' ? s : { ...s, status: row.status, startedAt: row.startedAt, viewerCount: row.viewerCount }));
+        },
+        (error) => console.warn('Refreshing the stream failed', error),
+      );
+    };
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refetch();
+    });
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refetch();
+    };
+    const web = Platform.OS =
+… [11,801 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+export const TITLE_MAX = 140;
+
+export type StreamOrientation = 'landscape' | 'portrait';
+
+/** A streamer's current stream: the one `streams_one_active_per_user` allows (pending or live). */
+export type ActiveStream = {
+  id: string;
+  title: string;
+  status: 'pending' | 'live' | 'ended';
+  orientation: StreamOrientation;
+  gameId: string;
+  gameName: string;
+  gameColor: string;
+  /** One of GameTime's own games (decision 017): the OBS guide adds its capture tip. */
+  gameIsOriginal: boolean;
+  /** When the webhook saw the first video (live streams), for the dashboard's timer. */
+  startedAt: string | null;
+  viewerCount: number;
+};
+
+const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, started_at, viewer_count, games(name, color, is_original)';
+
+type ActiveRow = {
+  id: string;
+  title: string;
+  status: string;
+  orientation: StreamOrientation;
+  game_id: string;
+  started_at?: string | null;
+  viewer_count?: number;
+  games: { name: string; color: string; is_original?: boolean } | null;
+};
+
+function toActive(row: ActiveRow): ActiveStream {
+  return {
+    id: row.id,
+    title: row.title,
+    status: row.status === 'live' || row.status === 'ended' ? row.status : 'pending',
+    orientation: row.orientation,
+    gameId: row.game_id,
+    gameName: row.games?.name ?? '',
+    gameColor: row.games?.color ?? '#7C5CFF',
+    gameIsOriginal: row.games?.is_original ?? false,
+    startedAt: row.started_at ?? null,
+    viewerCount: row.viewer_count ?? 0,
+  };
+}
+
+/** The user's pending or live stream, if they have one (P3-APP-01: resume it instead of a new one). */
+export async function fetchActiveStream(userId: string): Promise<ActiveStream | null> {
+  const { data, error } = await getSupabase()
+    .from('streams')
+    .select(ACTIVE_COLUMNS)
+    .eq('user_id', userId)
+    .in('status', ['pending', 'live'])
+    .maybeSingle();
+  if (error) throw error;
+  return data ? toActive(data as ActiveRow) : null;
+}
+
+/** The title as it will be saved: trimmed, and an error message if it can't be. */
+/** One stream of the user's, as it is now (the dashboard refetches it after missing Realtime updates). */
+export async function fetchStream(streamId: string): Promise<ActiveStream | null> {
+  const { data, error } = await getSupabase().from('streams').select(ACTIVE_COLUMNS).eq('id', streamId).maybeSingle();
+  if (error) throw error;
+  return data ? toActive
+… [14,372 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
+
+import type { ActiveStream } from '@/features/go-live/api';
+import { formatDuration, StreamDashboard } from '@/features/go-live/live-dashboard';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+const pending: ActiveStream = {
+  id: 's-1',
+  title: 'Ranked grind',
+  status: 'pending',
+  orientation: 'landscape',
+  gameId: 'g-kart',
+  gameName: 'Kart Racing',
+  gameColor: '#3DA9FC',
+  gameIsOriginal: false,
+  startedAt: null,
+  viewerCount: 0,
+};
+
+function setUp() {
+  fakeSupabase.onFunction('create-live-stream', {
+    data: { ingest_url: 'rtmps://x.global-contribute.live-video.net:443/app/', stream_key: 'sk_test', playback_url: null },
+  });
+  fakeSupabase.onRpc('end_my_stream', { data: 's-1' });
+}
+
+const renderDashboard = (initial: ActiveStream = pending, onDone = jest.fn()) =>
+  renderWithApp(<StreamDashboard initial={initial} resumed={false} onDone={onDone} />, { session: fakeSession() });
+
+describe('live dashboard (G3–G4, P3-APP-03)', () => {
+  it('waits for OBS, then goes live when the webhook marks the stream live', async () => {
+    setUp();
+    await renderDashboard();
+    expect(await screen.findByText('Waiting for OBS…')).toBeOnTheScreen();
+    expect(fakeSupabase.openChannels.some((t) => t.startsWith('own-stream-s-1'))).toBe(true);
+
+    const startedAt = new Date(Date.now() - 65_000).toISOString();
+    await act(async () => {
+      fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'live', started_at: startedAt, viewer_count: 23 });
+    });
+
+    expect(await screen.findByRole('header', { name: "You're live" })).toBeOnTheScreen();
+    expect(screen.getByText('23')).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Live for 1:0[5-9]$/)).toBeOnTheScreen();
+  });
+
+  it('says "You\'re live!" when the stream goes live while the dashboard is open', async () => {
+    setUp();
+    await renderDashboard();
+    await screen.findByText('Waiting for OBS…');
+    await act(async () => {
+      fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'live', started_at: new Date().toISOString() });
+    });
+… [9,601 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; sed -n 20,60p docs/decisions/023*.md; git ls-tree -r --name-only origin/design/hifi-phase3 | grep -iE "wirefr|hifi|hi-fi|mock" | head -60; git grep -l -E "id=\"?G5|G5\b" origin/design/hifi-phase3 | head; sed -n 295,335p docs/obs-setup.md; git grep -n "'/feed'\|router.push\|router.replace\|(tabs)" -- src | grep -v __tests__ | head -20; cat src/components/ui/live-pill.tsx src/test/expo-router.ts* | head -130; ls node_modules 2>/dev/null | wc -l
+```
+- **description**: `Find the G5 wireframe and mockup, and navigation helpers`
+
+<details><summary>Result</summary>
+
+```
+| 6 | Chat filters | **The built-in word list and "hide links" only**, enforced in the database; the sender sees "Not sent". A streamer's own blocked words and followers-only chat are v2 |
+| 7 | Preview before going public? | No. The stream goes public when OBS connects (webhook → `live`) |
+| 8 | Summary stats | Record **peak viewers** (a new column); **drop unique viewers** |
+| 9 | Profile content | "Recent streams" (title, game, date, length) |
+| 10 | Report reasons, auto-block | The reason list as drawn; **"Also block" unticked by default** |
+| 11 | Who reviews reports | Reece and Sudip, in the Supabase dashboard, within 24 hours during the class |
+| 12 | v2 placeholders | **Hidden.** Four tabs (Live, Discover, Go Live, Profile), no Squads tab and no disabled Captions item |
+| 13 | Share links | Web URLs `/s/[streamId]` and `/u/[username]` in the MVP, opening without onboarding; native app links later (Phase 4) |
+| 14 | Pop-out chat | Later (v2) |
+| 15 | Tablet portrait | As drawn: chat under the video in portrait, right-docked in landscape |
+
+Still open from question 1 (decision 011): can you swipe between streams in the joined landscape
+view, and does turning the device sideways join?
+
+## Why
+- Each answer takes the smaller build where the drawn design allowed it (no schedule table, no
+  custom-word table, no preview state, no unique-viewer tracking, no pop-out window), to fit a
+  two-person team in a ten-week class.
+- Hiding v2 placeholders keeps the demo showing only what works.
+- "Also block" unticked avoids blocking someone by accident from a report; ticking it stays one tap.
+
+## Consequences
+- The wireframes show the answers: C0 has no schedule card, P6 has two switches, G5 has no "people
+  dropped by", R2's "Also block" is unticked, W5 has no Captions item, every tab bar has four tabs
+  and the Squads frame (S1) is gone ([review log](../wireframes/REVIEW.md), iteration 4).
+- Chat filters shrink: P3-DATA-02 (#54) and P3-APP-13 (#51) cover the built-in list and links only.
+  V2-16 (own words, followers-only) and V2-17 (pop-out chat) are added to the v2 list.
+- App changes for Reece: remove the Squads tab from `src/components/navigation/app-tabs.tsx` and
+  `src/app/(tabs)/squads.tsx`, remember a failed age check on the device (sign-up, P2-APP-01), and
+  leave "Also block" unticked in the report sheet.
+- Peak viewers is already ticketed: P2-DATA-06 records it in a new `streams` column for the end-of-stream summary (P3-APP-04).
+- Criterion 3 still ne
+… [9,601 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; for f in docs/wireframes/index.html; do grep -n "G5" $f | cut -c1-600; done; L=$(grep -n "G5" docs/wireframes/index.html | head -1 | cut -d: -f1); sed -n "$((L-3)),$((L+30))p" docs/wireframes/index.html | cut -c1-1200; echo ======HIFI; git show origin/design/hifi-phase3:docs/hifi/index.html > /tmp/hifi.html; grep -n -iE "G5|stream ended|peak|go live again" /tmp/hifi.html docs/hifi/REVIEW.md 2>/dev/null | cut -c1-900; git show origin/design/hifi-phase3:docs/hifi/REVIEW.md | grep -n -i "G5\|summary\|ended"; grep -n "G5" docs/wireframes/REVIEW.md | cut -c1-400; sed -n 60,110p supabase/migrations/20261209000200_stream_summary.sql; grep -n "P3-APP-04\|#42" AGENTS.md PHASE_3_PLAN.md README.md | cut -c1-200; grep -n "rpc" src/test/supabase.ts
+```
+- **description**: `Read the G5 frame in the wireframes and mockups`
+
+<details><summary>Result</summary>
+
+```
+334:      <a class="node" href="#G5">Summary <small>G5</small></a>
+953:        <li>→ <a href="#G4">G4</a> confirm. Stopping in OBS also ends the stream (webhook) and goes straight to <a href="#G5">G5</a>.</li>
+980:        <li>Ends the stream through the server (the provider then closes the input) → <a href="#G5">G5</a>. "Keep streaming" is the default focus, so a stray tap doesn't end it.</li>
+986:    <div class="frame" id="G5">
+987:      <div class="fh"><span class="id">G5</span>End-of-stream summary<span class="route">/(tabs)/go-live/summary</span></div>
+1158:        <li>Opens that stream's summary (<a href="#G5">G5</a>). Only the owner sees stats.</li>
+1540:      <li>Same content as <a href="#G3">G3</a>. End stream → the same confirm (<a href="#G4">G4</a>) and summary (<a href="#G5">G5</a>) as centered cards.</li>
+      <a class="node" href="#G2">Stream key + OBS <small>G2</small></a><span class="to">OBS connects</span>
+      <a class="node" href="#G3">Live dashboard <small>G3</small></a><span class="to">End stream</span>
+      <a class="node" href="#G4">Confirm <small>G4</small></a><span class="to">End</span>
+      <a class="node" href="#G5">Summary <small>G5</small></a>
+      <span class="to" style="margin-left:12px">gates</span><a class="node alt" href="#G0">16+ gate <small>G0</small></a>
+    </div>
+    <div class="maprow"><b>4 · Find a game</b>
+      <a class="node" href="#D1">Discover <small>D1</small></a><span class="to">search</span>
+      <a class="node" href="#D2">Results <small>D2</small></a><span class="to">or tap a game tile</span>
+      <a class="node" href="#D3">Game page <small>D3</small></a><span class="to">tap a stream</span>
+      <a class="node" href="#D4">Feed filtered to the game <small>D4</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== FLOW 1 -->
+<section id="flow1">
+  <h2>Flow 1 · First open</h2>
+  <p class="lede">Splash → pick 3+ favorite games → land directly in a live stream. No account needed to watch; sign-up is asked for only when the viewer chats, follows, reacts, reports or goes live (<a href="#auth">Auth</a>). How picks are stored before sign-up depends on D4 (anonymous viewing, still open).</p>
+  <div class="row">
+
+    <div class="frame" id="O1">
+      <div class="fh"><span class="id">O1</span>Splash<span class="route">launch screen</span></div>
+      <div class="phone" data-tab="none">
+        <div class="scr center" style="gap:18px">
+          <div cla
+… [4,896 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sed -n 650,700p /tmp/hifi.html; grep -n "\.sbox" /tmp/hifi.html | head; cd /c/Users/sncha/gametime-wt-42; sed -n 986,1012p docs/wireframes/index.html; ls "src/app" "src/app/(tabs)" src/app/u src/app/profile 2>/dev/null; cat "src/app/(tabs)/profile.tsx" | head -60; cat src/features/go-live/use-own-live.ts; cat src/components/ui/button.tsx | head -45; sed -n 1,60p src/theme/tokens.ts; sed -n 60,215p src/test/supabase.ts; git -C . grep -n "Recent streams" -- src | head
+```
+- **description**: `Read the exact G5 mockup and related screens`
+
+<details><summary>Result</summary>
+
+```
+</figure>
+
+    <figure class="fr" id="G5">
+      <figcaption class="fh"><span class="id">G5</span>End-of-stream summary<span class="st new">New · P3-APP-04</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">Nice stream!</h3>
+          <div class="mut">Click Stop Streaming in OBS too, or it keeps sending video.</div>
+          <div class="card" style="padding:12px 16px"><div class="t-heading">Fish vs. chat, round two</div><span class="chip" style="--c:#E98A3C">Ringward</span></div>
+          <div class="stat3">
+            <div class="sbox"><b>1:12:40</b><span class="t-cap mut">streamed</span></div>
+            <div class="sbox"><b>31</b><span class="t-cap mut">peak viewers</span></div>
+            <div class="sbox"><b>+4</b><span class="t-cap mut">new followers</span></div>
+            <div class="sbox"><b>186</b><span class="t-cap mut">chat messages</span></div>
+            <div class="sbox"><b>210</b><span class="t-cap mut">reactions</span></div>
+          </div>
+          <div class="grow"></div>
+          <div class="btn">Go live again</div>
+          <div class="btn b2">Done</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>From <code>get_stream_summary</code> (P3-DATA-05). Loading: the boxes show "–"; error: "Couldn't load your stats." + Try again, buttons still work.</li>
+        <li>Done → own profile, where the stream is under Recent streams. Go live again → G1 with the same game.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G5b">
+      <figcaption class="fh"><span class="id">G5b</span>Ended: OBS disconnected / time limit<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">OBS disconnected</h3>
+          <div class="mut">We lost your video, so the stream ended. Check your connection, then start a new stream from Go Live.</div>
+          <div class="stat3">
+            <div class="sbox"><b>38:05</b><span class="t-cap mut">streamed</span></div>
+            <div class="sbox"><b>12</b><span class="t-cap mut">peak viewers</span></div>
+          </div>
+          <div class="btn">Go Live again</div>
+          <div class="btn b2">Done</div>
+          <div class="hr" style="height:1px;background:var(--border);margin:8px 0"></div>
+          <h3 class="t-title">Stream ended: time limit</h3>
+          <div class="mut">Streams can last up to
+… [15,401 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:28)
+
+The design is clear from the G5 mockup in #199. One thing to check before writing: Done goes to the profile, so the profile needs to show the stream that just ended.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; ls src/features/profile; cat src/features/profile/use-profile.ts 2>/dev/null; sed -n 75,125p src/features/profile/profile-parts.tsx; grep -n "useProfile\|useFocus" -r src | grep -v __tests__; git show origin/feat/edit-profile:src/features/profile/use-profile.ts 2>/dev/null | head -120; git show origin/feat/follow-unfollow --stat --format= -- src/features/profile | tail -3; git diff origin/main origin/feat/follow-unfollow -- src/features/profile/use-profile.ts; grep -n "onDone\|Go live again\|dashboard" src/features/go-live/__tests__/stream-setup.test.tsx; sed -n 1,75p src/features/go-live/__tests__/stream-setup.test.tsx
+```
+- **description**: `Check whether the profile refreshes, and read setup tests`
+
+<details><summary>Result</summary>
+
+```
+__tests__
+api.ts
+format.ts
+full-profile.tsx
+mini-profile-sheet.tsx
+profile-parts.tsx
+use-profile.ts
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { setFollowing } from '@/features/feed/api';
+
+import { fetchProfile, type Profile } from './api';
+
+type State =
+  | { status: 'loading' }
+  | { status: 'ready'; profile: Profile }
+  | { status: 'not-found' }
+  | { status: 'error' };
+
+/** A state and the profile key it belongs to. */
+type Keyed = State & { key: string | null };
+
+/**
+ * Loads a profile by username or id, and follows or unfollows it optimistically: the button and the
+ * follower count change at once and go back if the write fails (wireframe W4).
+ */
+export function useProfile(
+  who: { username: string } | { id: string } | null,
+  options: { onFollowChange?: (profileId: string, followed: boolean) => void } = {},
+) {
+  // Read in the follow handler, so the caller's callback never goes stale.
+  const onFollowChange = useRef(options.onFollowChange);
+  useEffect(() => {
+    onFollowChange.current = options.onFollowChange;
+  });
+  const { session, loading: authLoading } = useAuth();
+  const viewerId = session?.user.id;
+  const key = who ? ('id' in who ? `id:${who.id}` : `u:${who.username}`) : null;
+  const [keyed, setKeyed] = useState<Keyed>({ key, status: 'loading' });
+  // A state for another profile (the sheet reopened for someone else, another account signed in)
+  // reads as loading, so the previous person never shows for a frame under the new name.
+  const state = useMemo<State>(() => (keyed.key === key ? keyed : { status: 'loading' }), [keyed, key]);
+  const [following, setFollowingBusy] = useState(false);
+  // Only the latest request may set the state: on a slow network an older response (streamer A's,
+  // after the sheet moved on to B) can arrive last.
+  const latest = useRef(0);
+
+  /** Loads the profile. `quiet` keeps what's on screen until the new data arrives (a refresh). */
+  const load = useCallback(
+    async ({ quiet = false }: { quiet?: boolean } = {}) => {
+      const request = ++latest.current;
+      if (!key || authLoading) return;
+      if (!quiet) setKeyed({ key, status: 'loading' });
+      try {
+        const lookup = key.startsWith('id:') ? { id: key.slice(3) } : { username: key.slice(2) };
+        const profile = await fetchProfile(lookup, viewerId);
+        if (request !== latest.current) ret
+… [15,880 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; sed -n 1,75p src/features/profile/full-profile.tsx; cat "src/app/(tabs)/_layout.tsx" src/components/navigation/app-tabs.tsx 2>/dev/null | head -80; grep -n "stat\b\|Stat" src/features/profile/profile-parts.tsx | head; cmd //c "mklink /J node_modules C:\Users\sncha\gametime-wt-40\node_modules"; diff -q --strip-trailing-cr package-lock.json ../gametime-wt-40/package-lock.json && echo same
+```
+- **description**: `Check how the profile refreshes on focus and link dependencies`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { ProfileGames, ProfileHeader, RecentStreams, watchLive } from './profile-parts';
+import { useProfile } from './use-profile';
+
+const MAX_WIDTH = 640;
+
+type Props = {
+  who: { username: string } | { id: string };
+  /** Shows a back button (another user's profile, P2). */
+  showBack?: boolean;
+  /**
+   * Shown under the profile whatever its state, loading and errors included: the Profile tab's
+   * Log out and terms, which must never depend on the profile loading.
+   */
+  footer?: ReactNode;
+};
+
+/** P1 (your own profile) and P2 (someone else's), from one loader. */
+export function FullProfile({ who, showBack = false, footer }: Props) {
+  const { state, reload, refresh, toggleFollow, viewerId, isOwn } = useProfile(who);
+
+  // Coming back to the screen (another tab, or back from a stream) refreshes the counts and the
+  // LIVE badge without a spinner.
+  const focused = useIsFocused();
+  const wasFocused = useRef(focused);
+  useEffect(() => {
+    if (focused && !wasFocused.current) refresh();
+    wasFocused.current = focused;
+  }, [focused, refresh]);
+
+  let content: ReactNode;
+  let title = 'Profile';
+  if (state.status === 'loading') {
+    content = <ActivityIndicator color={colors.primary} style={styles.center} accessibilityLabel="Loading profile" />;
+  } else if (state.status === 'error') {
+    content = (
+      <View style={styles.message}>
+        <AppText variant="heading">Couldn&apos;t load this profile</AppText>
+        <AppText color="textSecondary">Check your connection and try again.</AppText>
+        <Button label="Try again" onPress={reload} />
+      </View>
+    );
+  } else if (state.status === 'not-found') {
+    content = (
+      <View style={styles.message}>
+        <AppText variant="heading">No one here</AppText>
+        <AppText color="textSecondary">This account doesn&apos;t exist, or it was deleted.</AppText>
+      </View>
+    );
+  } else {
+    const { profile } = state;
+    // Someone who blocked the viewer s
+… [3,892 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:29)
+
+The profile already refreshes when you return to it, so nothing is needed there. Writing the screen now.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42
+cat > src/features/go-live/stream-summary.tsx <<'EOF'
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { formatViewerCount } from '@/components/ui/live-pill';
+import { colors, radius, spacing } from '@/theme/tokens';
+
+import { fetchStreamSummary, type StreamSummary } from './api';
+import { formatDuration } from './format-duration';
+
+/** The duration cap, `private.max_stream_duration()` in the database (decision 028). */
+const MAX_STREAM_HOURS = 4;
+
+type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; summary: StreamSummary };
+
+function useStreamSummary(streamId: string): [Load, () => void] {
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  // Only the latest request may set the state, and none after leaving the screen.
+  const latest = useRef(0);
+  const fetchSummary = useCallback(() => {
+    const request = ++latest.current;
+    setLoad({ status: 'loading' });
+    fetchStreamSummary(streamId).then(
+      (summary) => {
+        if (request === latest.current) setLoad({ status: 'ready', summary });
+      },
+      (error) => {
+        if (request !== latest.current) return;
+        console.warn('Loading the stream summary failed', error);
+        setLoad({ status: 'error' });
+      },
+    );
+  }, [streamId]);
+  useEffect(() => {
+    // Fetching is the point of this effect; the state updates arrive after the request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchSummary();
+    return () => {
+      latest.current += 1;
+    };
+  }, [fetchSummary]);
+  return [load, fetchSummary];
+}
+
+/** The heading and advice for how the stream ended (mockups G5 and G5b). */
+function endingCopy({ wentLive, endedHere, capped }: { wentLive: boolean; endedHere: boolean; capped: boolean }) {
+  if (!wentLive) {
+    return { title: 'Stream ended', body: "It didn't go live. If OBS is running, click Stop Streaming there too." };
+  }
+  if (endedHere) return { title: 'Nice stream!', body: 'Click Stop Streaming in OBS too, or it keeps sending video.' };
+  if (capped) {
+    return {
+      title: 'Stream ended: time limit',
+      body: `Streams can last up to ${MAX_STREAM_HOURS} hours, so we ended this one. Click Stop Streaming in OBS, then go live again to keep going.`,
+    };
+  }
+  // Stop Streaming in OBS, a dropped connection and End stream on another device all look the same here.
+  return {
+    title: 'Stream ended',
+    body: "If you didn't stop it yourself, OBS may have lost its connection. Check it, then go live again.",
+  };
+}
+
+/**
+ * The end-of-stream summary (P3-APP-04, mockup G5): how the stream ended and its numbers from
+ * `get_stream_summary`. The buttons work while the numbers load, and if they can't load.
+ */
+export function StreamSummaryDetails({
+  streamId,
+  startedAt,
+  endedHere,
+  children,
+}: {
+  streamId: string;
+  /** What the dashboard last saw; the summary's own answer replaces it. */
+  startedAt: string | null;
+  /** The streamer pressed End stream on this dashboard. */
+  endedHere: boolean;
+  /** The stream's card, between the heading and the numbers. */
+  children?: React.ReactNode;
+}) {
+  const [load, retry] = useStreamSummary(streamId);
+  const summary = load.status === 'ready' ? load.summary : null;
+  const wentLive = summary ? summary.durationSeconds !== null : !!startedAt;
+  const capped = (summary?.durationSeconds ?? 0) >= MAX_STREAM_HOURS * 3600;
+  const copy = endingCopy({ wentLive, endedHere, capped });
+
+  return (
+    <>
+      <AppText variant="display" accessibilityRole="header">
+        {copy.title}
+      </AppText>
+      <AppText color="textSecondary">{copy.body}</AppText>
+      {children}
+      {!wentLive ? null : load.status === 'error' ? (
+        <View style={styles.error} accessibilityLiveRegion="polite">
+          <AppText>Couldn&apos;t load your stats.</AppText>
+          <Button label="Try again" variant="secondary" onPress={retry} />
+        </View>
+      ) : (
+        <View style={styles.stats}>
+          <Stat value={summary && formatDuration(summary.durationSeconds ?? 0)} label="streamed" />
+          <Stat value={summary && formatViewerCount(summary.peakViewers)} label={plural(summary?.peakViewers, 'peak viewer')} />
+          <Stat
+            value={summary && `${summary.newFollowers > 0 ? '+' : ''}${formatViewerCount(summary.newFollowers)}`}
+            label={plural(summary?.newFollowers, 'new follower')}
+          />
+          <Stat value={summary && formatViewerCount(summary.chatMessages)} label={plural(summary?.chatMessages, 'chat message')} />
+          <Stat value={summary && formatViewerCount(summary.reactions)} label={plural(summary?.reactions, 'reaction')} />
+        </View>
+      )}
+    </>
+  );
+}
+
+function plural(count: number | undefined, noun: string): string {
+  return count === 1 ? noun : `${noun}s`;
+}
+
+/** One number and what it counts, read together by a screen reader. "–" while it loads. */
+function Stat({ value, label }: { value: string | null; label: string }) {
+  return (
+    <View style={styles.stat} accessible accessibilityLabel={value === null ? `${label}: loading` : `${value} ${label}`}>
+      <AppText variant="title">{value ?? '–'}</AppText>
+      <AppText variant="caption" color="textSecondary">
+        {label}
+      </AppText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  stat: {
+    flexGrow: 1,
+    flexBasis: '30%',
+    minWidth: 96,
+    gap: spacing.xxs,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+  },
+  error: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.md, backgroundColor: colors.surface },
+});
+EOF
+sed -i 's/children?: React.ReactNode/children?: ReactNode/; s/import { useCal
+… [6,301 more characters cut]
+```
+- **description**: `Build the summary screen, then typecheck and lint`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+src/features/go-live/__tests__/live-dashboard.test.tsx(5,10): error TS2459: Module '"@/features/go-live/live-dashboard"' declares 'formatDuration' locally, but it is not exported.
+src/features/go-live/__tests__/live-dashboard.test.tsx(33,18): error TS2741: Property 'onGoLiveAgain' is missing in type '{ initial: ActiveStream; resumed: false; onDone: Mock<any, any, any>; }' but required in type '{ initial: ActiveStream; resumed: boolean; onDone: () => void; onGoLiveAgain: () => void; }'.
+src/features/go-live/live-dashboard.tsx:15:import { formatDuration } from './format-duration';
+src/features/go-live/live-dashboard.tsx:210:        <AppText variant="heading" accessibilityLabel={`Live for ${formatDuration(seconds)}`}>
+src/features/go-live/live-dashboard.tsx:211:          {formatDuration(seconds)}
+src/features/go-live/stream-summary.tsx:10:import { formatDuration } from './format-duration';
+src/features/go-live/stream-summary.tsx:103:          <Stat value={summary && formatDuration(summary.durationSeconds ?? 0)} label="streamed" />
+src/features/go-live/__tests__/live-dashboard.test.tsx:5:import { formatDuration, StreamDashboard } from '@/features/go-live/live-dashboard';
+src/features/go-live/__tests__/live-dashboard.test.tsx:201:    expect(formatDuration(5)).toBe('0:05');
+src/features/go-live/__tests__/live-dashboard.test.tsx:202:    expect(formatDuration(65)).toBe('1:05');
+src/features/go-live/__tests__/live-dashboard.test.tsx:203:    expect(formatDuration(3723)).toBe('1:02:03');
+src/features/go-live/__tests__/live-dashboard.test.tsx:204:    expect(formatDuration(-3)).toBe('0:00');
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42
+cat > /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/t42.py <<'EOF'
+def ed(f,pairs):
+    b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+    for a,n in pairs:
+        assert t.count(a)==1,(f,a[:80],t.count(a)); t=t.replace(a,n)
+    open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+ed("src/features/go-live/stream-setup.tsx",[("          // Own profile, where the stream is now under Recent streams; this tab goes back to setup.\n","          // Own profile, where the stream is now under Recent streams; this tab goes back to setup.\n          setLastGameId(undefined);\n")])
+ed("src/features/go-live/__tests__/live-dashboard.test.tsx",[
+("import { formatDuration, StreamDashboard } from '@/features/go-live/live-dashboard';","import { formatDuration } from '@/features/go-live/format-duration';\nimport { StreamDashboard } from '@/features/go-live/live-dashboard';"),
+("  fakeSupabase.onRpc('end_my_stream', { data: 's-1' });\n}","""  fakeSupabase.onRpc('end_my_stream', { data: 's-1' });
+  fakeSupabase.onRpc('get_stream_summary', { data: [summary()] });
+}
+
+const summary = (overrides: Record<string, unknown> = {}) => ({
+  status: 'ended', started_at: '2026-12-21T20:00:00Z', ended_at: '2026-12-21T21:12:40Z', duration_seconds: 4360,
+  peak_viewer_count: 31, new_follower_count: 4, chat_message_count: 186, reaction_count: 1210, ...overrides,
+});
+const live = (): ActiveStream => ({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+const endedByRealtime = () =>
+  act(async () => {
+    fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'ended' });
+  });
+const summaryCalls = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'get_stream_summary');"""),
+("const renderDashboard = (initial: ActiveStream = pending, onDone = jest.fn()) =>\n  renderWithApp(<StreamDashboard initial={initial} resumed={false} onDone={onDone} />, { session: fakeSession() });",
+"const renderDashboard = (initial: ActiveStream = pending, onDone = jest.fn(), onGoLiveAgain = jest.fn()) =>\n  renderWithApp(<StreamDashboard initial={initial} resumed={false} onDone={onDone} onGoLiveAgain={onGoLiveAgain} />, {\n    session: fakeSession(),\n  });"),
+("""    expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+    expect(fakeSupabase.calls.rpc).toEqual([{ name: 'end_my_stream', args: { target: 's-1' } }]);
+    await user.press(screen.getByRole('button', { name: 'Go live again' }));
+    expect(onDone).toHaveBeenCalled();
+""","""    expect(await screen.findByRole('header', { name: 'Nice stream!' })).toBeOnTheScreen();
+    expect(fakeSupabase.calls.rpc).toEqual([
+      { name: 'end_my_stream', args: { target: 's-1' } },
+      { name: 'get_stream_summary', args: { stream_id: 's-1' } },
+    ]);
+    await user.press(screen.getByRole('button', { name: 'Go live again' }));
+    expect(onGoLiveAgain).toHaveBeenCalledTimes(1);
+    expect(onDone).not.toHaveBeenCalled();
+    await user.press(screen.getByRole('button', { name: 'Done' }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+"""),
+("    const onDone = jest.fn();\n    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString(), viewerCount: 23 }, onDone);","    const onDone = jest.fn();\n    const onGoLiveAgain = jest.fn();\n    await renderDashboard({ ...live(), viewerCount: 23 }, onDone, onGoLiveAgain);"),
+("  it('cancels a stream that is still waiting for OBS', async () => {\n    setUp();\n","  it('cancels a stream that is still waiting for OBS, with no stats to show', async () => {\n    setUp();\n    fakeSupabase.onRpc('get_stream_summary', { data: [summary({ started_at: null, duration_seconds: null, peak_viewer_count: 0 })] });\n"),
+("""    await user.press(screen.getByRole('button', { name: 'Cancel stream' }));
+    expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+""","""    await user.press(screen.getByRole('button', { name: 'Cancel stream' }));
+    expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+    expect(screen.getByText(/It didn.t go live/)).toBeOnTheScreen();
+    expect(screen.queryByText('streamed')).toBeNull();
+"""),
+("  it('formats the duration', () => {","""  it('shows the stream\\'s numbers, read with their labels (G5, P3-APP-04)', async () => {
+    setUp();
+    await renderDashboard(live());
+    await endedByRealtime();
+    for (const label of ['1:12:40 streamed', '31 peak viewers', '+4 new followers', '186 chat messages', '1.2K reactions']) {
+      expect(await screen.findByLabelText(label)).toBeOnTheScreen();
+    }
+    // Ended without End stream here: it may have been on purpose, in OBS or on another device.
+    expect(screen.getByText(/If you didn.t stop it yourself/)).toBeOnTheScreen();
+  });
+
+  it('uses the singular for one, and no plus sign for zero followers', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', {
+      data: [summary({ peak_viewer_count: 1, new_follower_count: 0, chat_message_count: 1, reaction_count: 0 })],
+    });
+    await renderDashboard(live());
+    await endedByRealtime();
+    for (const label of ['1 peak viewer', '0 new followers', '1 chat message', '0 reactions']) {
+      expect(await screen.findByLabelText(label)).toBeOnTheScreen();
+    }
+  });
+
+  it('says when the time limit ended the stream', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', { data: [summary({ duration_seconds: 4 * 3600 })] });
+    await renderDashboard(live());
+    await endedByRealtime();
+    expect(await screen.findByRole('header', { name: 'Stream ended: time limit' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('4:00:00 streamed')).toBeOnTheScreen();
+  });
+
+  it('shows dashes while the numbers load, with the buttons already working', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', (() => new Promise(() => undefined)) as never);
+    const user =
+… [3,622 more characters cut]
+```
+- **description**: `Write the tests and run typecheck, lint and the Go Live tests`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+Test Suites: 6 passed, 6 total
+Tests:       49 passed, 49 total
+Snapshots:   0 total
+Time:        48.322 s
+Ran all test suites matching src/features/go-live.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; cat .env.example | grep -v "^#"; sed -E 's/=(.{12}).*/=\1…/' ../gametime-wt-104/games/ringward/.env; for d in ../gametime-wt-*; do [ -f $d/.env ] && echo "$d/.env $(grep -oE 'URL=.*' $d/.env | head -1)"; done; git check-ignore .env dist; cat ~/Sudip-Portfolio/.claude/launch.json; ls C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py 2>&1
+```
+- **description**: `Check which settings a local build needs`
+
+<details><summary>Result</summary>
+
+```
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+VITE_SUPABASE_URL=http://127.0…
+VITE_SUPABASE_PUBLISHABLE_KEY=eyJhbGciOiJI…
+.env
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ringward-143",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-103/games/ringward",
+        "vite",
+        "C:/Users/sncha/gametime-wt-103/games/ringward",
+        "--port",
+        "5191",
+        "--strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "biosphere-181",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8093",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/sncha/gametime-wt-132/games/the-biosphere-realm/dist/web"
+      ],
+      "port": 8093
+    },
+    {
+      "name": "app-45",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-45",
+        "expo",
+        "start",
+        "C:/Users/sncha/gametime-wt-45",
+        "--web",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "web-15",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15",
+        "8085"
+      ],
+      "port": 8085
+    },
+    {
+      "name": "ringward-145",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-104/games/ringward",
+        "vite",
+        "C:/Users/sncha/gametime-wt-104/games/ringward",
+        "--port",
+        "5192",
+        "--strictPort"
+      ],
+      "port": 5192
+    }
+  ]
+}C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; sed 's/^VITE_/EXPO_PUBLIC_/' ../gametime-wt-104/games/ringward/.env > .env
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+NODE_OPTIONS=--max-old-space-size=2500 npx expo export --platform web --max-workers 1 --output-dir $S/web42 2>&1 | tail -12; ls $S/web42 | head; git status -s
+```
+- **description**: `Build the web app for a local check`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+/auth/log-in (30KB)
+/legal/terms (39KB)
+/(tabs) (26KB)
+/auth/sign-up (40KB)
+/u/[username] (27KB)
+/(tabs)/go-live (26KB)
+/(tabs)/profile (26KB)
+/auth/too-young (27KB)
+/(tabs)/discover (26KB)
+/legal/community-guidelines (37KB)
+
+Exported: C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/web42
+(tabs)
++not-found.html
+_expo
+_sitemap.html
+assets
+auth
+dev
+discover.html
+favicon.ico
+go-live.html
+ M src/features/go-live/__tests__/live-dashboard.test.tsx
+ M src/features/go-live/__tests__/stream-setup.test.tsx
+ M src/features/go-live/api.ts
+ M src/features/go-live/live-dashboard.tsx
+ M src/features/go-live/stream-setup.tsx
+?? src/features/go-live/format-duration.ts
+?? src/features/go-live/stream-summary.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:36)
+
+The build works. Now local Supabase, with a test stream that has viewers, messages, followers and reactions.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cmd //c start "" "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"
+for i in $(seq 1 40); do docker info >/dev/null 2>&1 && break; sleep 5; done
+W='C:\Users\sncha\gametime-wt-42'; cd /c/Users/sncha/gametime-wt-demo
+npx supabase --workdir "$W" start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit 2>&1 | grep -iE "started|error|fail|bind" | head
+npx supabase --workdir "$W" db reset 2>&1 | grep -E "Finished|rror"
+C=$(docker ps --format '{{.Names}}' | grep supabase_db)
+cat ../gametime-wt-42/src/features/go-live/eligibility.ts | head -30; grep -n "gametime.test\|birth" ../gametime-wt-42/supabase/seed.sql | head -20
+docker exec -i $C psql -U postgres -At <<'EOF'
+\d public.reactions
+select id, username from public.profiles order by id;
+insert into public.streams(id,user_id,title,game_id,status,playback_id,started_at,peak_viewer_count,viewer_count) values('00000000-0000-4000-c000-000000000042','00000000-0000-4000-b000-000000000006','Fish vs. chat, round two','00000000-0000-4000-a000-000000000001','live','st-42',now()-interval '1 hour 12 minutes 40 seconds',1431,23);
+insert into public.follows(follower_id,followee_id) select id,'00000000-0000-4000-b000-000000000006' from public.profiles where id<>'00000000-0000-4000-b000-000000000006' on conflict do nothing;
+insert into public.chat_messages(stream_id,user_id,text) select '00000000-0000-4000-c000-000000000042','00000000-0000-4000-b000-000000000001','m'||g from generate_series(1,186) g;
+select count(*) from public.chat_messages where stream_id='00000000-0000-4000-c000-000000000042';
+EOF
+```
+- **description**: `Start local Supabase and set up a finished-stream test`
+- **timeout**: `600000`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\Sudip-Portfolio\.claude\launch.json`
+
+<details><summary>Result</summary>
+
+```
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Finished supabase db reset on branch feat/end-of-stream-summary.
+import { ageOn, STREAMING_AGE } from '@/features/auth/validation';
+
+/**
+ * Who may open Go Live (P2-APP-02, decision 005). The database's `can_stream()` enforces the
+ * same rule when a stream is created; this only decides which screen to show.
+ */
+export type StreamEligibility = 'signed-out' | 'needs-birth-date' | 'too-young' | 'eligible';
+
+export function streamEligibility(signedIn: boolean, birthDate: string | null, today: Date): StreamEligibility {
+  if (!signedIn) return 'signed-out';
+  if (!birthDate) return 'needs-birth-date';
+  return ageOn(birthDate, today) < STREAMING_AGE ? 'too-young' : 'eligible';
+}
+43:with seed_users (id, email, username, birth_date) as (
+45:    ('00000000-0000-4000-b000-000000000001'::uuid, 'pixelpilot@gametime.test',  'pixelpilot',  '2003-04-12'),
+46:    ('00000000-0000-4000-b000-000000000002'::uuid, 'nova@gametime.test',        'nova',        '2001-09-30'),
+47:    ('00000000-0000-4000-b000-000000000003'::uuid, 'kartqueen@gametime.test',   'kartqueen',   '2005-01-22'),
+48:    ('00000000-0000-4000-b000-000000000004'::uuid, 'blockhead@gametime.test',   'blockhead',   '2004-07-04'),
+49:    ('00000000-0000-4000-b000-000000000005'::uuid, 'combo_king@gametime.test',  'combo_king',  '1999-11-11'),
+50:    ('00000000-0000-4000-b000-000000000006'::uuid, 'scroller@gametime.test',    'scroller',    '2006-02-14'),
+51:    ('00000000-0000-4000-b000-000000000007'::uuid, 'squadseeker@gametime.test', 'squadseeker', '2002-06-18'),
+52:    ('00000000-0000-4000-b000-000000000008'::uuid, 'minor13@gametime.test',     'minor13',     (current_date - interval '14 years')::date::text)
+64:    jsonb_build_object('username', username, 'birth_date', birth_date),
+id|bigint||not null|generated always as identity
+stream_id|uuid||not null|
+user_id|uuid||not null|
+type|text||not null|'heart'::text
+created_at|timestamp with time zone||not null|now()
+00000000-0000-4000-b000-000000000001|pixelpilot
+00000000-0000-4000-b000-000000000002|nova
+00000000-0000-4000-b000-000000000003|kartqueen
+00000000-0000-4000-b000-000000000004|blockhead
+00000000-0000-4000-b000-000000000005|combo_king
+00000000-0000-4000-b000-000000000006|scroller
+00000000-0000-4000-b000-000000000007|squadseeker
+00000000-0000-4000-b000-000000000008|minor13
+INSERT 0 1
+INSERT 0 7
+INSERT 0 
+… [61 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1	{
+2	  "version": "0.0.1",
+3	  "configurations": [
+4	    {
+5	      "name": "ringward-143",
+6	      "runtimeExecutable": "npx",
+7	      "runtimeArgs": [
+8	        "--prefix",
+9	        "C:/Users/sncha/gametime-wt-103/games/ringward",
+10	        "vite",
+11	        "C:/Users/sncha/gametime-wt-103/games/ringward",
+12	        "--port",
+13	        "5191",
+14	        "--strictPort"
+15	      ],
+16	      "port": 5191
+17	    },
+18	    {
+19	      "name": "biosphere-181",
+20	      "runtimeExecutable": "python",
+21	      "runtimeArgs": [
+22	        "-m",
+23	        "http.server",
+24	        "8093",
+25	        "--bind",
+26	        "127.0.0.1",
+27	        "--directory",
+28	        "C:/Users/sncha/gametime-wt-132/games/the-biosphere-realm/dist/web"
+29	      ],
+30	      "port": 8093
+31	    },
+32	    {
+33	      "name": "app-45",
+34	      "runtimeExecutable": "npx",
+35	      "runtimeArgs": [
+36	        "--prefix",
+37	        "C:/Users/sncha/gametime-wt-45",
+38	        "expo",
+39	        "start",
+40	        "C:/Users/sncha/gametime-wt-45",
+41	        "--web",
+42	        "--port",
+43	        "8081"
+44	      ],
+45	      "port": 8081
+46	    },
+47	    {
+48	      "name": "web-15",
+49	      "runtimeExecutable": "python",
+50	      "runtimeArgs": [
+51	        "-I",
+52	        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py",
+53	        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15",
+54	        "8085"
+55	      ],
+56	      "port": 8085
+57	    },
+58	    {
+59	      "name": "ringward-145",
+60	      "runtimeExecutable": "npx",
+61	      "runtimeArgs": [
+62	        "--prefix",
+63	        "C:/Users/sncha/gametime-wt-104/games/ringward",
+64	        "vite",
+65	        "C:/Users/sncha/gametime-wt-104/games/ringward",
+66	        "--port",
+67	        "5192",
+68	        "--strictPort"
+69	      ],
+70	      "port": 5192
+71	    }
+72	  ]
+73	}
+```
+
+</details>
+
+**Tool call — `Edit`**
+
+- **replace_all**: `false`
+- **file_path**: `C:\Users\sncha\Sudip-Portfolio\.claude\launch.json`
+- **old_string**: `"name": "ringward-145",`
+- **new_string**:
+
+```
+"name": "web-42",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/web42",
+        "8086"
+      ],
+      "port": 8086
+    },
+    {
+      "name": "ringward-145",
+```
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `web-42`
+
+<details><summary>Result</summary>
+
+```
+The file C:\Users\sncha\Sudip-Portfolio\.claude\launch.json has been updated successfully. (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "b7e17617-13f5-4866-952a-98f872244664",
+  "port": 8086,
+  "name": "web-42",
+  "reused": false,
+  "previewId": "preview-local_7392f6d5-e041-4766-a805-b8aad3e64ad6",
+  "tabId": "tab-1",
+  "paneGeneration": "0013aa74"
+}
+Server started on port 8086. Opened tab "tab-1" at http://localhost:8086. Use tabId "tab-1" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+The page was still loading or busy.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:8086/auth/log-in"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "Password",
+   "duration": 25
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "textbox"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Log in"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:8086/auth/log-in
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[computer:wait] waited 0.4s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[find] Found 2 match(es) for "textbox":
+- textbox "Email" [ref_27416] type="email" placeholder="you@example.com"
+- textbox "Password" [ref_27418] type="password"
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[find] Found 3 match(es) for "Log in":
+- heading "Log in" [ref_27413]
+- button "Log in" [ref_27421] type="button"
+- generic "Log in" [ref_27422]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_27416",
+   "action_summary": "Focuses the email field"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "scroller@gametime.test",
+   "action_summary": "Types the local seed test email"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_27418",
+   "action_summary": "Focuses the password field"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "gametime-local-dev",
+   "action_summary": "Types the local seed test password"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "Return",
+   "action_summary": "Submits the local log-in form"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 5
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:8086/go-live"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "watching",
+   "duration": 25
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "End stream"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (512, 176) [ref_27416]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[computer:type] typed 22 chars
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[computer:left_click] left_click at (490, 260) [ref_27418]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[computer:type] typed 18 chars
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[computer:key] pressed Return x1
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/auth/log-in" ("http://localhost:8086/auth/log-in")
+[computer:wait] waited 5s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/" ("http://localhost:8086/")
+[navigate] navigated to http://localhost:8086/go-live
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[computer:wait] waited 1.7s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797921589250-43ji70.jpg]
+[find] Found 2 match(es) for "End stream":
+- button "End stream" [ref_33706] type="button"
+- generic "End stream" [ref_33707]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_33706",
+   "action_summary": "Opens the End stream confirmation"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "Keep streaming",
+   "duration": 5
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[...document.querySelectorAll('[role=button],button')].filter(b=>b.textContent==='End stream').map(b=>{b.click();return b.textContent})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "peak viewers",
+   "duration": 10
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "onlyErrors": true
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (813, 46) [ref_33706]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[computer:wait] waited 0.0s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[javascript_tool:javascript_exec] [
+  "End stream"
+]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[computer:wait] waited 0.2s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[computer:screenshot] Screenshot size: 1211x908
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797921600870-toaqtb.jpg]
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:s
+… [977 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:40)
+
+Matches the mockup, with real numbers. Now the two buttons, and a stream ended from outside the app (as when OBS stops).
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    234,
+    608
+   ],
+   "action_summary": "Presses Done on the summary"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "Recent streams",
+   "duration": 10
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; C=$(docker ps --format '{{.Names}}' | grep supabase_db)
+echo "insert into public.streams(id,user_id,title,game_id,status,playback_id,started_at,peak_viewer_count) values('00000000-0000-4000-c000-000000000043','00000000-0000-4000-b000-000000000006','Second round','00000000-0000-4000-a000-000000000001','live','st-43',now()-interval '38 minutes 5 seconds',1);" | docker exec -i $C psql -U postgres -At
+```
+- **description**: `Add a second live test stream`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:8086/go-live"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "Second round",
+   "duration": 20
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; C=$(docker ps --format '{{.Names}}' | grep supabase_db)
+echo "update public.streams set status='ended', ended_at=now() where id='00000000-0000-4000-c000-000000000043';" | docker exec -i $C psql -U postgres -At
+```
+- **description**: `End the second stream the way the webhook would`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "peak viewer",
+   "duration": 15
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[...document.querySelectorAll('[role=button],button')].filter(b=>b.textContent==='Go live again').map(b=>{b.click();return b.textContent})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "until_text": "Search games",
+   "duration": 10
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[...document.querySelectorAll('[role=radio]')].filter(r=>r.getAttribute('aria-checked')==='true').map(r=>r.getAttribute('aria-label'))"
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "onlyErrors": true
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (234, 608)
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 0.5s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/profile" ("http://localhost:8086/profile")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/profile" ("http://localhost:8086/profile")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 281x608 0.6-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/profile" ("http://localhost:8086/profile")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797921612981-9fhdpa.jpg]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+INSERT 0 1
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:8086/go-live
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 0.2s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+UPDATE 1
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 0.5s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 281x608 0.6-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797921622522-wyhr6d.jpg]
+[javascript_tool:javascript_exec] [
+  "Go live again"
+]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 0.2s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] []
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[read_consol
+… [588 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:40)
+
+No radio button reports as checked on the setup screen. I need to see whether the game really isn't picked, or the web just doesn't report it.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[...document.querySelectorAll('[role=radio]')].map(r=>r.outerHTML.slice(0,160))"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:screenshot] Screenshot size: 727x545 0.6-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8086/go-live" ("http://localhost:8086/go-live")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797921625401-ucyzgk.jpg]
+[javascript_tool:javascript_exec] [
+  "<div aria-label=\"Arena Shooter\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\"",
+  "<div aria-label=\"Kart Racing\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\" s",
+  "<div aria-label=\"Puzzle\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\" style=",
+  "<div aria-label=\"Ringward\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\" styl",
+  "<div aria-label=\"The Biosphere Realm\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3",
+  "<div aria-label=\"Battle Royale\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\"",
+  "<div aria-label=\"Block Builder\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\"",
+  "<div aria-label=\"Fighting\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\" styl",
+  "<div aria-label=\"Just Chatting\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\"",
+  "<div aria-label=\"MOBA\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4zer\" style=\"b",
+  "<div aria-label=\"Mobile Strategy\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-cpet4d r-d045u9 r-18u37iz r-9aw3ui r-peo1c r-3o4ze",
+  "<div aria-label=\"Landscape: PC, console, browser\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1q9b
+… [359 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `b7e17617-13f5-4866-952a-98f872244664`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; W='C:\Users\sncha\gametime-wt-42'
+cd /c/Users/sncha/gametime-wt-demo; npx supabase --workdir "$W" db reset 2>&1 | grep -o Finished; npx supabase --workdir "$W" stop 2>&1 | grep -io stopped | head -1; docker desktop stop 2>&1 | tail -1
+rm ../gametime-wt-42/.env
+python -I - <<'EOF'
+import json
+f="C:/Users/sncha/Sudip-Portfolio/.claude/launch.json"; t=open(f,encoding="utf-8").read()
+i=t.index('    {\n      "name": "web-42"'); j=t.index('    {\n      "name": "ringward-145"'); t=t[:i]+t[j:]; json.loads(t); open(f,"w",encoding="utf-8",newline="\n").write(t)
+EOF
+cd ../gametime-wt-42; sed -n 122,123p AGENTS.md; grep -n "summary screen is P3-APP-04" -B4 PHASE_3_PLAN.md; NODE_OPTIONS=--max-old-space-size=1800 npx jest --ci --maxWorkers=1 2>&1 | grep -E "^(FAIL|Tests:|Test Suites:)|●" | sort -u
+```
+- **description**: `Shut down Docker, tidy up, run the full app tests`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Server b7e17617-13f5-4866-952a-98f872244664 stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Finished
+Stopped
+✓ Stopping Docker Desktop
+| Stream summary | `get_stream_summary(stream_id)` (P3-DATA-05, migration `20261209000200`): for the end-of-stream screen (P3-APP-04), the streamer only (others get error `42501`): status, start and end, `duration_seconds` (null if it never went live), `peak_viewer_count`, `new_follower_count` (follows of the streamer made while it was live), `chat_message_count`, `reaction_count`. Security invoker, since every table it reads is public; tests in `supabase/tests/stream_summary.test.sql` |
+| Go Live | `src/app/(tabs)/go-live.tsx`: `GoLiveGate` (16+, G0) around `StreamSetup` (`src/features/go-live/stream-setup.tsx`, G1, P3-APP-01). `api.ts`: `createStream()` inserts a `pending` stream (`title`, `game_id`, `orientation`) and, when `streams_one_active_per_user` refuses it (23505), returns the existing pending/live one; `fetchActiveStream()` resumes it on open. `?game=<id>` pre-fills the game. While the stream is `pending` the screen shows G2, `ConnectObs` (`connect-obs.tsx`, P3-APP-02): server and key from `create-live-stream` (`ingest.ts`; the key is hidden until revealed, never logged; reset asks first), and the OBS steps from `obs-guide.ts` sized for the stream's orientation. **`obs-guide.ts` holds the in-app copy of `docs/obs-setup.md`; change both together.** Copy buttons are web only (no clipboard module in the native apps yet; they show selectable text). After setup, `StreamDashboard` (`live-dashboard.tsx`, G2–G4, P3-APP-03) follows the stream row over Realtime (`own-stream-<id>-…`): "Waiting for OBS…" with G2 until the webhook sets `live`, then LIVE with the duration and `viewer_count`, then "Stream ended". **End stream** (and "Cancel this stream" while pending) asks first and calls `end_my_stream(target)` (security definer, ends that stream only if it is the caller's and pending or live, so an old dashboard can't end a newer stream; clients can't write `status`). The row is read again on every (re)subscribe and when the app returns to the foreground. It doesn't stop the broadcast at IVS: the copy says to stop OBS too. Chat on the dashboard waits for P3-APP-05 (#43); the summary is P3-APP-04 (#42). The Go Live tab's ring pulses while live (`use-own-live.ts`, static with reduced motion) |
+70-  `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
+71-  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+72-  invoker in `public`, because 
+… [612 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress. App actions available now: commit, create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $S/ed.py <<'EOF'
+def ed(f,pairs):
+    b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+    for a,n in pairs:
+        assert t.count(a)==1,(f,a[:80],t.count(a)); t=t.replace(a,n)
+    open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+cd /c/Users/sncha/gametime-wt-42
+cat > $S/d42.py <<EOF
+exec(open("$S/ed.py").read())
+ed("AGENTS.md",[("tests in \`supabase/tests/stream_summary.test.sql\` |","tests in \`supabase/tests/stream_summary.test.sql\`. The screen (G5) is \`src/features/go-live/stream-summary.tsx\`, shown by \`StreamDashboard\` once the stream has ended: the numbers, copy for how it ended (End stream here, the 4-hour limit, ended elsewhere, never went live), \"Go live again\" (setup with the same game) and \"Done\" (own profile) |")])
+ed("docs/obs-setup.md",[
+("""Variant: the connection dropped while live (the stream went \`ended\` without End stream in the app
+and before the cap):
+
+- **Title:** OBS disconnected
+- **Body:** We lost your video, so the stream ended. Check your connection, then start a new
+  stream from Go Live.
+- **Buttons:** **Go Live again** · secondary: **Done**
+""","""Variant: the stream went \`ended\` without End stream on this dashboard and before the cap. The app
+can't tell a dropped connection from Stop Streaming in OBS or End stream on another device, so the
+copy covers all three:
+
+- **Title:** Stream ended
+- **Body:** If you didn't stop it yourself, OBS may have lost its connection. Check it, then go live
+  again.
+- **Buttons:** **Go live again** · secondary: **Done**
+"""),
+("""  OBS, then start a new stream from Go Live to keep going.
+- **Buttons:** **Go Live again** · secondary: **Done**
+""","""  OBS, then go live again to keep going.
+- **Buttons:** **Go live again** · secondary: **Done**
+"""),
+])
+EOF
+python -I $S/d42.py && git add -A 2>/dev/null; git status -s; git commit -qm "End-of-stream summary: the stream's numbers, how it ended, Go live again and Done" 2>/dev/null; git push -u origin feat/end-of-stream-summary 2>&1 | tail -1
+cat > $S/pr42.md <<'EOF'
+End-of-stream summary (P3-APP-04, #42). Stacked on #193, so merge that first.
+
+Finishes #42. Because this isn't based on `main` yet, GitHub may not close the issue by itself.
+
+**What it does** (mockup G5 from #199)
+- After a stream ends: time streamed, peak viewers, new followers, chat messages and reactions, from `get_stream_summary` (#175). No migration.
+- **Go live again** opens setup with the same game picked. **Done** opens your own profile, where the stream is now under Recent streams.
+- The numbers show "–" while they load. If they can't load there's a Try again, and both buttons keep working.
+- The heading fits how it ended: "Nice stream!" after End stream, "Stream ended: time limit" at 4 hours, and a short note with no numbers if it never went live.
+
+**One change from the mockup:** G5b says "OBS disconnected. We lost your video" whenever the stream wasn't ended in the app. The app can't tell that apart from clicking Stop Streaming in OBS, or ending on another device, so it says "Stream ended. If you didn't stop it yourself, OBS may have lost its connection." `docs/obs-setup.md` matches. The buttons use #193's spelling, "Go live again".
+
+**Checked**
+- Lint and typecheck are clean and the app tests pass, 7 of them new. The two legal-document tests fail only on my Windows PC, from line endings.
+- In the web app on local Supabase, at desktop and phone sizes: End stream, a stream ended from the database while the dashboard was open, Done, and Go live again.
+
+**Not checked:** a real iPhone or Android phone, or a real OBS stream.
+
+**Noticed, not changed here:** on the web, the game and orientation buttons in Go Live setup don't tell screen readers which one is selected (no `aria-checked`). That's already on `main` and fits #74.
+EOF
+U=$(gh pr create -R rresnik2/gametime --base feat/live-dashboard --head feat/end-of-stream-summary --title "End-of-stream summary (P3-APP-04, #42)" --body-file $S/pr42.md); echo $U; N=${U##*/}
+cat > $S/p42.py <<EOF
+exec(open("$S/ed.py").read())
+ed("PHASE_3_PLAN.md",[("**Left:**\n  the summary screen is P3-APP-04\n","The\n  summary screen (P3-APP-04, #42) is #$N, stacked on #193\n")])
+EOF
+python -I $S/p42.py && git commit -qam "Notes: summary screen PR in the Phase 3 plan" 2>/dev/null; git push 2>&1 | tail -1; git log --format='%h %an %s' -2
+cd ../gametime-wt-endstop && git status -s; cat > $S/n215.py <<EOF
+exec(open("$S/ed.py").read())
+ed("AGENTS.md",[("It doesn't stop the broadcast at IVS: the copy says to stop OBS too.","It also asks IVS to stop the broadcast (decision 028); OBS keeps trying to reconnect, so the copy still says to stop OBS too.")])
+EOF
+python -I $S/n215.py && git commit -qam "Notes: End stream stops the broadcast, in the Go Live entry too" 2>/dev/null; git push 2>&1 | tail -1
+git merge-tree --write-tree --name-only HEAD feat/end-of-stream-summary >/dev/null 2>&1 && echo "215 and summary merge cleanly" || echo conflict; git merge-tree --write-tree --name-only origin/feat/edit-profile feat/end-of-stream-summary | tail -n +2 | head -5
+```
+- **description**: `Update docs, open the PR, and correct one stale note on #215`
+
+<details><summary>Result</summary>
+
+```
+M  AGENTS.md
+M  docs/obs-setup.md
+M  src/features/go-live/__tests__/live-dashboard.test.tsx
+M  src/features/go-live/__tests__/stream-setup.test.tsx
+M  src/features/go-live/api.ts
+A  src/features/go-live/format-duration.ts
+M  src/features/go-live/live-dashboard.tsx
+M  src/features/go-live/stream-setup.tsx
+A  src/features/go-live/stream-summary.tsx
+branch 'feat/end-of-stream-summary' set up to track 'origin/feat/end-of-stream-summary'.
+https://github.com/rresnik2/gametime/pull/217
+   daeaa1f..f0dc526  feat/end-of-stream-summary -> feat/end-of-stream-summary
+f0dc526 sudip Notes: summary screen PR in the Phase 3 plan
+daeaa1f sudip End-of-stream summary: the stream's numbers, how it ended, Go live again and Done
+   2064418..05aaf0f  fix/end-stream-stops-broadcast -> fix/end-stream-stops-broadcast
+conflict
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:44)
+
+The two new PRs would conflict with each other in the notes, so I'll check where.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-endstop; git merge-tree --write-tree --name-only HEAD feat/end-of-stream-summary | tail -n +2 | head; T=$(git merge-tree --write-tree HEAD feat/end-of-stream-summary | head -1); git show $T:AGENTS.md | grep -n "^<<<<<<<\|^=======\|^>>>>>>>"; git show $T:docs/obs-setup.md | grep -n "^<<<<<<<\|^>>>>>>>"; git show $T:PHASE_3_PLAN.md | grep -n "^<<<<<<<"
+```
+- **description**: `Find the conflicting lines`
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md
+
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+Auto-merging docs/obs-setup.md
+122:<<<<<<< HEAD
+125:=======
+128:>>>>>>> feat/end-of-stream-summary
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; python -I - <<'EOF'
+b=open("AGENTS.md","rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+s=t.index(" The screen (G5) is `src/features/go-live/stream-summary.tsx`"); e=t.index(" |\n",s)
+text=t[s:e].strip(); t=t[:s]+t[e:]
+L=t.split("\n"); i=next(k for k,l in enumerate(L) if l.startswith("| Go Live |"))
+print(L[i+1][:60]); assert L[i+1].startswith("|")
+L.insert(i+2,"| End-of-stream summary | P3-APP-04. "+text+" |"); t="\n".join(L)
+open("AGENTS.md","wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+git diff origin/feat/live-dashboard --stat -- AGENTS.md 2>/dev/null; git commit -qam "Notes: the summary screen gets its own entry" 2>/dev/null; git push 2>&1 | tail -1
+for b in fix/end-stream-stops-broadcast origin/feat/edit-profile origin/feat/chat-filter-settings origin/feat/follow-unfollow; do git merge-tree --write-tree --name-only HEAD $b >/tmp/mt 2>&1 && echo "clean: $b" || { echo "conflict: $b"; sed 1d /tmp/mt | sed '/^$/,$d'; }; done
+```
+- **description**: `Move the note so the two PRs don't conflict, and recheck`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log7.py" <<'EOF'
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+L="[#217](https://github.com/rresnik2/gametime/pull/217)"
+k="I haven't run the runbook command against the hosted project.\n"; assert t.count(k)==1
+t=t.replace(k,k+f"""- *"request review, then start on another issue so we can get other stuff done"*: requested Reece's review on #216, then took #42 (Reece's ticket, assigned myself too) because it was small, unblocked and next in his plan.
+  - **Added:** {L} (#42, `daeaa1f`, stacked on #193): the end-of-stream summary from the G5 mockup. Time streamed, peak viewers, new followers, chat messages and reactions from `get_stream_summary` (#175), "Go live again" with the same game picked, and "Done" to my profile. The heading depends on how the stream ended.
+  - **Changed (from the mockup):** the app can't tell a lost OBS connection from Stop Streaming in OBS, so it doesn't claim "OBS disconnected"; the copy covers both.
+  - **Analysis (checked):** 155 app tests pass (7 new; the 2 legal-doc tests fail only on my PC). I built the web app and ran it on local Supabase: ending in the app, ending from outside, and both buttons work at desktop and phone sizes. Not tried on a real phone or with OBS. Everything is off again.
+  - **Analysis:** on the web, the game and orientation buttons in Go Live setup don't tell screen readers which one is selected. It's already on `main`; it fits the accessibility audit (#74).
+""")
+def addrow(h,s):
+    global t
+    i=t.index("\n"+h); t=t[:i].rstrip("\n")+"\n"+s+"\n"+t[i:]
+addrow("## 5. Bug fixes",f"| End-of-stream summary (Reece's #42, in review) | Stream numbers after ending, Go live again, Done | Dec 21, `daeaa1f` ({L}, stacked on #193) |")
+k="with its migration before those three. Still to do:"; assert t.count(k)==1
+t=t.replace(k,f"with its migration before those three. {L} (summary) goes after #193. Still to do:")
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: #217, the end-of-stream summary (#42) |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log7.py" && git commit -qam "Artifact 5 log: #217 end-of-stream summary" 2>/dev/null; git push origin artifact-logs 2>&1 | tail -1; git show --stat --format=%h HEAD | tail -3
+```
+- **description**: `Update and push the artifact log`
+
+<details><summary>Result</summary>
+
+```
+| Stream player | `StreamPlayer` in `src/features/player/` (
+ AGENTS.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+   f0dc526..5b3c382  feat/end-of-stream-summary -> feat/end-of-stream-summary
+conflict: fix/end-stream-stops-broadcast
+AGENTS.md
+clean: origin/feat/edit-profile
+clean: origin/feat/chat-filter-settings
+clean: origin/feat/follow-unfollow
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+fcba25f..56b2d69  artifact-logs -> artifact-logs
+
+ logs/artifact-5-gametime.md | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; python -I - <<'EOF'
+import subprocess
+o=subprocess.run(["git","show","origin/feat/live-dashboard:AGENTS.md"],capture_output=True).stdout.decode().replace("\r\n","\n").split("\n")
+n=open("AGENTS.md","rb").read().decode().replace("\r\n","\n").split("\n")
+for i,(a) in enumerate(o):
+    if a not in n: print("OLD",i+1,a[-120:])
+for i,(a) in enumerate(n):
+    if a not in o: print("NEW",i+1,a[:60],"...",a[-120:])
+EOF
+```
+- **description**: `Find the leftover difference`
+
+<details><summary>Result</summary>
+
+```
+OLD 122 tion_count`. Security invoker, since every table it reads is public; tests in `supabase/tests/stream_summary.test.sql` |
+NEW 122 | Stream summary | `get_stream_summary(stream_id)` (P3-DATA- ... ion_count`. Security invoker, since every table it reads is public; tests in `supabase/tests/stream_summary.test.sql`. |
+NEW 125 | End-of-stream summary | P3-APP-04. The screen (G5) is `src ... e 4-hour limit, ended elsewhere, never went live), "Go live again" (setup with the same game) and "Done" (own profile) |
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:44)
+
+Just a stray full stop. Restoring that line, then the session history and CI.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-42; sed -i 's#`supabase/tests/stream_summary.test.sql`\. |#`supabase/tests/stream_summary.test.sql` |#' AGENTS.md; git commit -qam "Notes: restore the summary function's line" 2>/dev/null; git push 2>&1 | tail -1; git diff --stat origin/feat/live-dashboard HEAD; git merge-tree --write-tree HEAD fix/end-stream-stops-broadcast >/dev/null 2>&1 && echo "clean with #215"
+cd /c/Users/sncha/Sudip-Portfolio; python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history && python -I -c "
+import re
+b=open('HISTORY.md','rb').read(); b=re.sub(rb'\[vc\]: #\S+',b'[vc]: [redacted]',b); b=re.sub(rb'eyJpc01vbm9yZXBv[A-Za-z0-9_=-]+',b'[redacted]',b)
+L=b.split(b'\n'); a=b'stacked on #207, plus'; assert L[13].count(a)==1
+L[13]=L[13].replace(a,b'stacked on #207; #217 end-of-stream summary (#42) in \`gametime-wt-42\`, stacked on #193, plus'); open('HISTORY.md','wb').write(b'\n'.join(L))"
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
+H=$(grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | grep -vE 'users.noreply.github.com|noreply@anthropic.com|^0{10}|338246302135|526426610352' | sort | uniq -c); echo "hits: $H"
+if [ -z "$H" ]; then git commit -qam "HISTORY.md: Dec 21, #217 end-of-stream summary" 2>/dev/null; git push origin sudip/history 2>&1 | tail -1; fi
+sleep 270; for n in 217 215; do gh pr view $n -R rresnik2/gametime --json number,headRefOid,mergeable,statusCheckRollup --jq '"#\(.number) \(.headRefOid[:7]) \(.mergeable)",(.statusCheckRollup[]|select((.name//.context)|test("Vercel")|not)|select(.conclusion!="CANCELLED")|"  \(.name) \(.status) \(.conclusion)")'; done
+```
+- **description**: `Fix the note, update and push history, check CI on both PRs`
+- **timeout**: `500000`
 
 ---
