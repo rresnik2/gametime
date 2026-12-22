@@ -6,8 +6,11 @@
 # Sets the Edge Function secrets on the hosted project from your environment. The values are never
 # printed or put on a command line: they go through a temporary file only you can read.
 #
-#   set -a; . ~/.gametime/ivs-function-key.env; set +a   # or export them from the password manager
-#   read -rs -p "Webhook secret: " VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET   # the same value step 3 puts in AWS
+# Load the IVS key from step 1's file, paste each secret from the password manager at its prompt
+# (bash or zsh; step 3 puts the same webhook secret in AWS), then run the script:
+#   set -a; . ~/.gametime/ivs-function-key.env; set +a
+#   printf 'Webhook secret: '; read -rs VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET
+#   printf 'Housekeeping secret: '; read -rs STREAM_HOUSEKEEPING_SECRET; echo; export STREAM_HOUSEKEEPING_SECRET
 #   scripts/streaming-setup/set-function-secrets.sh
 set -euo pipefail
 
@@ -34,7 +37,8 @@ trap 'rm -f "$tmp"' EXIT
   printf 'IVS_AWS_SECRET_ACCESS_KEY=%s\n' "$IVS_AWS_SECRET_ACCESS_KEY"
   printf 'IVS_AWS_REGION=%s\n' "${IVS_AWS_REGION:-us-west-2}"
   printf 'VIDEO_WEBHOOK_SECRET=%s\n' "$VIDEO_WEBHOOK_SECRET"
-  # stop-streams (P3-DATA-01, PR #174) uses the same IVS key plus its own secret; optional here.
+  # stop-streams uses the same IVS key plus its own secret. Optional here, so another secret can be
+  # rotated without it, but stop-streams doesn't start until it's set.
   if [ -n "${STREAM_HOUSEKEEPING_SECRET:-}" ]; then
     printf 'STREAM_HOUSEKEEPING_SECRET=%s\n' "$STREAM_HOUSEKEEPING_SECRET"
   fi

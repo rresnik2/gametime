@@ -95,11 +95,12 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
 
 **In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
-- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
-  Dec 11, 2026):
+- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; the changes
+  requested Dec 21, 2026 are on the branch, waiting for Reece's re-review):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
   IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
-  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  secrets via `supabase secrets set`, the deploy of `create-live-stream`, `video-webhook` and
+  `stop-streams`, and a new EventBridge rule `gametime-ivs-stream-state` to the
   `video-webhook` API destination (the spike's rule only logs). Local secrets in
   `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
   Reece runs the AWS steps and Reece the Supabase step

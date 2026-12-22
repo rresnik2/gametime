@@ -10,7 +10,8 @@
 # The secret comes from VIDEO_WEBHOOK_SECRET (the same value as the Supabase secret) and reaches AWS
 # through a temporary file, never the command line or the screen. Safe to rerun.
 #
-#   read -rs -p "Webhook secret: " VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET   # from the password manager
+# Paste the secret from the password manager at the prompt (bash or zsh), then run the script:
+#   printf 'Webhook secret: '; read -rs VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET
 #   AWS_PROFILE=gametime scripts/streaming-setup/create-eventbridge-webhook.sh
 set -euo pipefail
 
