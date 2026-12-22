@@ -388,6 +388,11 @@ allow_dynamic_registration = false
 [functions.video-webhook]
 verify_jwt = false
 
+# Called by the database's pg_cron job through pg_net (decision 028), not the app; it checks its
+# own secret instead (supabase/functions/stop-streams).
+[functions.stop-streams]
+verify_jwt = false
+
 [edge_runtime]
 enabled = true
 # Supported request policies: `oneshot`, `per_worker`.

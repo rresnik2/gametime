@@ -391,6 +391,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='escape'){select(null);closePanels();closeWelcome();closeWorldPop();dipPending=null;stopWarp()}
   else if(e.key==='?'||(k==='/'&&e.shiftKey))helpEl.hidden?openHelp():closeHelp();
   else if(k==='c')chronOpen?closeChron():openChron();
+  else if(k==='v'&&typeof STREAM!=='undefined')STREAM.toggle();
   else if(k>='1'&&k<='9'&&+k<=TABS.length)showTab(+k-1);
 });
 document.addEventListener('pointerdown',()=>audioInit(),{capture:true});

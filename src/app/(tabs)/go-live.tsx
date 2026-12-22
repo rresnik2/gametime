@@ -1,14 +1,11 @@
-import { ScreenPlaceholder } from '@/components/ui/screen-placeholder';
 import { GoLiveGate } from '@/features/go-live/go-live-gate';
+import { StreamSetup } from '@/features/go-live/stream-setup';
 
+/** Go Live (wireframes G0–G1): the 16+ gate, then stream setup (P3-APP-01). */
 export default function GoLiveScreen() {
   return (
     <GoLiveGate>
-      <ScreenPlaceholder
-        title="Go Live"
-        description="Name your stream, pick a game, copy your stream key into OBS, then watch your live dashboard."
-        phase="Phase 3 (weeks 6–8)"
-      />
+      <StreamSetup />
     </GoLiveGate>
   );
 }

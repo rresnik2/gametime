@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- The Biosphere Realm's cover art for the GameTime games list (#58): a living island seen from
+     above, the way the game opens, drawn in code at 128 x 128 and scaled 4x to 512 x 512. Original,
+     no lettering (the app's tile draws the name over it). Dev only: build-web.mjs doesn't copy it.
+     Re-make cover.png: serve games/, open /the-biosphere-realm/tools/cover.html at 512 x 512 and
+     save the canvas (the page's title turns to "ready"), or screenshot it with headless Chrome. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>cover</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:512px;height:512px;image-rendering:pixelated}</style>
+</head>
+<body>
+<canvas id="c" width="512" height="512"></canvas>
+<script>
+  const N = 128, S = 4;
+  /* a small seeded random, so the cover is the same every time */
+  let seed = 20261210;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const px = document.createElement('canvas'); px.width = px.height = N;
+  const g = px.getContext('2d');
+  const put = (x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+
+  /* value noise for the island's coast */
+  const G = 9, grid = Array.from({ length: G * G }, rnd);
+  const at = (i, j) => grid[(j % G) * G + (i % G)];
+  const sm = (t) => t * t * (3 - 2 * t);
+  function noise(x, y) {
+    const fx = x * (G - 1), fy = y * (G - 1), i = Math.floor(fx), j = Math.floor(fy), u = sm(fx - i), v = sm(fy - j);
+    return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
+  }
+  const height = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const dx = (x - 64) / 52, dy = (y - 66) / 50, d = Math.sqrt(dx * dx + dy * dy);
+    height[y * N + x] = .95 - d + (noise(x / N, y / N) - .5) * .7 + (noise(x / N * 3 % 1, y / N * 3 % 1) - .5) * .18;
+  }
+  const H = (x, y) => (x < 0 || y < 0 || x >= N || y >= N ? -1 : height[y * N + x]);
+
+  /* kingdoms: a capital each, their land the nearest capital within reach */
+  const kingdoms = [
+    { x: 42, y: 44, c: [232, 92, 70] }, { x: 86, y: 40, c: [96, 150, 240] },
+    { x: 36, y: 88, c: [236, 190, 64] }, { x: 84, y: 88, c: [168, 96, 220] }
+  ];
+  const owner = (x, y) => {
+    let best = -1, bd = 1e9;
+    kingdoms.forEach((k, i) => { const d = Math.hypot(x - k.x, y - k.y) + noise(x / N * 2 % 1, y / N * 2 % 1) * 8; if (d < bd) { bd = d; best = i; } });
+    return bd < 22 ? best : -1;
+  };
+
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const h = H(x, y);
+    let c;
+    if (h < 0) { /* sea: deep to shallow, with a few wave glints */
+      const t = Math.max(0, Math.min(1, (h + .5) / .5));
+      c = `rgb(${14 + t * 20 | 0},${36 + t * 60 | 0},${86 + t * 80 | 0})`;
+      if (rnd() < .012 && h < -.12) c = '#9cc8ff';
+    } else if (h < .05) c = '#e9d6a0'; /* sand */
+    else if (h < .42) c = (x * 7 + y * 13) % 5 ? '#3f9a4a' : '#47a852'; /* grass */
+    else if (h < .62) c = (x + y) % 3 ? '#2f7a3c' : '#2a6e36'; /* forest */
+    else if (h < .8) c = (x * 3 + y) % 4 ? '#8a8270' : '#7a7262'; /* rock */
+    else c = '#f1f4f8'; /* snow */
+    put(x, y, c);
+  }
+  /* forest trees as darker dots */
+  for (let i = 0; i < 900; i++) { const x = rnd() * N | 0, y = rnd() * N | 0, h = H(x, y); if (h > .3 && h < .6) put(x, y, '#1f5a2c'); }
+
+  /* kingdom colour washed over its land, and a border where it meets another */
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (H(x, y) < .05 || H(x, y) > .6) continue;
+    const o = owner(x, y); if (o < 0) continue;
+    const [r, gg, b] = kingdoms[o].c;
+    const edge = [[1, 0], [0, 1], [-1, 0], [0, -1]].some(([dx, dy]) => owner(x + dx, y + dy) !== o);
+    g.fillStyle = edge ? `rgba(${r},${gg},${b},.95)` : `rgba(${r},${gg},${b},.34)`; g.fillRect(x, y, 1, 1);
+  }
+
+  /* houses round each capital, a hall with a glow in the middle */
+  for (const k of kingdoms) {
+    const glow = g.createRadialGradient(k.x, k.y, 0, k.x, k.y, 11);
+    glow.addColorStop(0, 'rgba(255,214,120,.55)'); glow.addColorStop(1, 'rgba(255,214,120,0)');
+    g.fillStyle = glow; g.fillRect(k.x - 11, k.y - 11, 22, 22);
+    for (let i = 0; i < 9; i++) {
+      const a = rnd() * 6.283, r = 3 + rnd() * 6, x = Math.round(k.x + Math.cos(a) * r), y = Math.round(k.y + Math.sin(a) * r);
+      if (H(x, y) < .06 || H(x, y) > .6) continue;
+      g.fillStyle = '#6b3b22'; g.fillRect(x, y, 2, 1); g.fillStyle = '#f3e2c0'; g.fillRect(x, y + 1, 2, 1);
+    }
+    g.fillStyle = '#3a2a1e'; g.fillRect(k.x - 2, k.y - 1, 5, 4);
+    g.fillStyle = `rgb(${k.c.join(',')})`; g.fillRect(k.x - 2, k.y - 3, 5, 2);
+    put(k.x, k.y - 4, '#ffe08a'); g.fillStyle = '#ffe9a8'; g.fillRect(k.x - 1, k.y + 1, 1, 1); g.fillRect(k.x + 1, k.y + 1, 1, 1);
+  }
+
+  /* boats on the sea */
+  for (const [x, y] of [[14, 60], [110, 70], [60, 118], [104, 22]]) {
+    g.fillStyle = '#5a3a24'; g.fillRect(x - 2, y, 5, 1); g.fillRect(x - 1, y + 1, 3, 1);
+    g.fillStyle = '#f4efe2'; g.fillRect(x, y - 3, 1, 3); g.fillRect(x + 1, y - 2, 1, 2);
+    g.fillStyle = 'rgba(200,230,255,.6)'; g.fillRect(x - 4, y + 1, 2, 1); g.fillRect(x + 4, y + 1, 2, 1);
+  }
+
+  /* an omen falling from the sky: a beam of gold light on one kingdom */
+  const beam = g.createLinearGradient(0, 0, 0, 84);
+  beam.addColorStop(0, 'rgba(255,230,140,0)'); beam.addColorStop(1, 'rgba(255,230,140,.55)');
+  g.fillStyle = beam; g.beginPath(); g.moveTo(81, 0); g.lineTo(89, 0); g.lineTo(87, 84); g.lineTo(83, 84); g.fill();
+  for (const [x, y] of [[84, 76], [86, 69], [83, 60], [87, 50], [85, 40], [82, 28], [86, 16]]) put(x, y, '#fff6c8');
+
+  /* a soft vignette */
+  const v = g.createRadialGradient(64, 64, 40, 64, 64, 92);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,8,24,.55)');
+  g.fillStyle = v; g.fillRect(0, 0, N, N);
+
+  const out = document.getElementById('c').getContext('2d');
+  out.imageSmoothingEnabled = false; out.drawImage(px, 0, 0, N * S, N * S);
+  document.title = 'ready';
+</script>
+</body>
+</html>
