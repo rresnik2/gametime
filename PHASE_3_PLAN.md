@@ -127,8 +127,9 @@ notes conflict.
   1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
   limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
   wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`
-  (#9B82FF, the hi-fi's readable violet).
-  **Left:** the joined landscape view's lower-left placement (needs #93), long-press → report
+  (#9B82FF, the hi-fi's readable violet). Reece's Dec 21, 2026 review is fixed.
+  **Left:** a check on an Android phone (the keyboard doesn't cover the message box or close after a
+  send; back works with a profile open over the chat), the joined landscape view's lower-left placement (needs #93), long-press → report
   (#49), and the ☺ emoji picker (the system keyboard has emoji)
 
 **Not started:** the rest of Reece's Phase 3 tickets.

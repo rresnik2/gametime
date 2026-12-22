@@ -1,6 +1,7 @@
 import {
   CHAT_KEEP,
   charCount,
+  countNewer,
   draftProblem,
   mergeMessages,
   OVERLAY_MAX,
@@ -65,6 +66,16 @@ describe('mergeMessages', () => {
   it('returns the same list when nothing is added', () => {
     const current = [msg(1)];
     expect(mergeMessages(current, [])).toBe(current);
+  });
+});
+
+describe('countNewer', () => {
+  it('counts by message, so a full list still counts', () => {
+    const full = Array.from({ length: CHAT_KEEP }, (_, i) => msg(i + 1));
+    const seen = full[CHAT_KEEP - 1];
+    const after = mergeMessages(full, [msg(CHAT_KEEP + 1), msg(CHAT_KEEP + 2)]);
+    expect(after).toHaveLength(CHAT_KEEP);
+    expect(countNewer(after, seen)).toBe(2);
   });
 });
 

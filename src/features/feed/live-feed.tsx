@@ -416,7 +416,14 @@ export function LiveFeed() {
       </View>
       {chatDocked && active && feed.status === 'ready' ? (
         <View style={styles.dock}>
-          <ChatPanel chat={chat} streamerId={active.streamer_id} readOnly={!!active.ended} variant="docked" />
+          {/* Keyed by stream, so a draft, an error or the scroll position never carries over to the next one. */}
+          <ChatPanel
+            key={active.stream_id}
+            chat={chat}
+            streamerId={active.streamer_id}
+            readOnly={!!active.ended}
+            variant="docked"
+          />
         </View>
       ) : null}
     </View>

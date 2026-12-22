@@ -1,10 +1,12 @@
-import { act, render, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+
+import { BackHandler } from 'react-native';
 
 import type { ChatMessage } from '@/features/chat/chat-list';
-import { OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
+import { CHAT_KEEP, OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
 import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';
-import { mockRouter } from '@/test/expo-router';
+import { expoRouterModule, mockRouter } from '@/test/expo-router';
 
 jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
 
@@ -97,6 +99,32 @@ describe('chat panel (W2)', () => {
 
     await user.press(screen.getByRole('button', { name: 'Close chat' }));
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it('keeps counting new messages for the pill once the list is full', async () => {
+    const full = Array.from({ length: CHAT_KEEP }, (_, i) => msg(i + 1));
+    const props = { streamerId: 'streamer', readOnly: false, variant: 'docked' as const };
+    const view = await render(<ChatPanel chat={chatState({ messages: full })} {...props} />);
+    // Scrolled up, away from the newest message.
+    await fireEvent.scroll(screen.getByLabelText('viewer1: message 1'), {
+      nativeEvent: { contentOffset: { y: 0 }, contentSize: { height: 5000 }, layoutMeasurement: { height: 400 } },
+    });
+    const next = [...full.slice(2), msg(CHAT_KEEP + 1), msg(CHAT_KEEP + 2)];
+    await view.rerender(<ChatPanel chat={chatState({ messages: next })} {...props} />);
+    expect(screen.getByRole('button', { name: '2 new messages, show them' })).toBeOnTheScreen();
+  });
+
+  it("Android's back closes the sheet only while its screen is in front", async () => {
+    const add = jest.spyOn(BackHandler, 'addEventListener');
+    const focus = jest.spyOn(expoRouterModule, 'useIsFocused').mockReturnValue(false);
+    const props = { chat: chatState(), streamerId: 'streamer', readOnly: false, variant: 'sheet' as const, onClose: jest.fn() };
+    const view = await render(<ChatPanel {...props} />);
+    expect(add).not.toHaveBeenCalled();
+    focus.mockReturnValue(true);
+    await view.rerender(<ChatPanel {...props} />);
+    expect(add).toHaveBeenCalledWith('hardwareBackPress', expect.any(Function));
+    focus.mockRestore();
+    add.mockRestore();
   });
 
   it("shows why a send was refused (a streamer's filter) and keeps the draft", async () => {
