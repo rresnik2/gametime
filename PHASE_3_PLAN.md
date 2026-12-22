@@ -106,6 +106,8 @@ one's base is `main` before merging, see AGENTS.md)
 - [ ] #181 Biosphere host sign-in and omens (#132; decision 031): approved Dec 11, 2026, the approval
   dismissed when its base moved to `main`; needs one end-to-end run against a real Supabase stack
 - [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
+- [ ] #215 End stream also stops the broadcast at IVS (follow-up to #193's review, stacked on it; decision
+  028's Dec 21, 2026 amendment). Migration `20261221000300`: push #201's and #211's first
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
