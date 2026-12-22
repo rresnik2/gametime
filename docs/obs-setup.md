@@ -105,7 +105,7 @@ you play in, signed in, so raids and duo work):
 
 1. Open the game in Chrome or Edge in its own window.
 2. Sources → **+** → **Window Capture** → pick the browser window. On Windows set Capture Method to
-   "Windows 10 (1903 and up)"; on macOS use **macOS Screen Capture** → Window.
+   **Modern (WGC)** (OBS 33 renamed it; before that it was "Windows 10 (1903 and up)"); on macOS use **macOS Screen Capture** → Window.
 3. Right-click the source → **Transform → Fit to screen**.
 4. Black capture on Windows: try the other Capture Method, or turn off the browser's hardware
    acceleration.
@@ -238,6 +238,16 @@ new one into OBS. Buttons: **Reset key** / **Cancel**.
 Sudip takes them by hand in OBS on Windows (OBS Studio 33.0.3 is installed on the capture laptop,
 checked Dec 9, 2026). This list is exact, so a retake matches the rest of the set.
 
+**Taken Dec 14, 2026** (#68): all ten are in `assets/obs-guide/`. Differences from the list below:
+the capture laptop's screen is 1920×1080, where 150% scaling leaves no room for a 1280×800 window,
+so the set was taken at **125%** (Settings shots about 1227×952 px, main window 1920×1020 px, both
+then scaled to 1200 px wide). The cropped shots (5c, 6 and 7) stay at their captured size rather
+than being enlarged. Shot 1 was taken with headless Chrome at 1280×800 and 1.25× scaling. In OBS
+33.0.3 the Sources **+** opens an **Add Source** dialog rather than a menu, and Window Capture's
+methods are Automatic, **Modern (WGC)** and Legacy. 5b and 5c capture Ringward in a tall Chrome
+app window (`chrome --app=<url>?autopilot&guides`, 486×840), so its title is `[chrome.exe]:
+Ringward` and no tabs or address bar show.
+
 **Every shot:**
 
 - OBS **33.0.x on Windows 11**, theme **Yami** (OBS's default dark theme: Settings → Appearance →
@@ -267,8 +277,8 @@ checked Dec 9, 2026). This list is exact, so a retake matches the rest of the se
 | 2b | `step-2-video-portrait.png` | Settings → **Video** | The same fields with `1080x1920`, `720x1280` and `30` | OBS video settings: canvas 1080x1920, output 720x1280, 30 FPS |
 | 3 | `step-3-output.png` | Settings → **Output**, Output Mode **Advanced**, **Streaming** tab | Highlight **Output Mode** `Advanced`, **Rate Control** `CBR`, **Bitrate** `2500 Kbps` and **Keyframe Interval** `2 s`. Video Encoder shows the laptop's hardware H.264 encoder if it has one, otherwise `x264` | OBS output settings in Advanced mode: CBR, 2500 Kbps, a keyframe every 2 seconds |
 | 4 | `step-4-stream.png` | Settings → **Stream** | Highlight **Service** `Custom...`, **Server** (placeholder) and **Stream Key** (dots). "Use authentication" visible and unticked | OBS stream settings: Service Custom, with the Server and Stream Key fields |
-| 5a | `step-5-window-capture.png` | Main window with the **Sources** box's **+** menu open | Highlight **Window Capture** in the menu. Crop to the Scenes and Sources boxes plus the open menu | The Sources add menu with Window Capture |
-| 5b | `step-5-window-properties.png` | **Properties for 'Window Capture'** dialog | Highlight **Window** (`[chrome.exe]: Ringward - Google Chrome`) and **Capture Method** (`Windows 10 (1903 and up)`). Crop to the dialog | Window Capture properties with the Chrome window running Ringward picked |
+| 5a | `step-5-window-capture.png` | Main window with the **Add Source** dialog open (the **Sources** box's **+**; a menu before OBS 33) | Highlight **Window Capture** in the list. Crop to the Scenes and Sources boxes plus the dialog | The Add Source list with Window Capture |
+| 5b | `step-5-window-properties.png` | **Properties for 'Window Capture'** dialog | Highlight **Window** (`[chrome.exe]: Ringward`, the Chrome app window) and **Capture Method** (`Modern (WGC)`; `Windows 10 (1903 and up)` before OBS 33). Crop to the dialog | Window Capture properties with the Chrome window running Ringward picked |
 | 5c | `step-5-ringward-guides.png` | Main window, portrait canvas 1080x1920, Ringward captured with the crop guides on (G or `?guides`) | No highlight. Crop to the preview | OBS preview of Ringward in a portrait canvas with the crop guides showing |
 | 6 | `step-6-start.png` | Main window, bottom right | Highlight **Start Streaming** in the **Controls** box. Crop to the Controls box and the status bar | The Start Streaming button in OBS's Controls box |
 | 7 | `step-7-stop.png` | Main window while streaming (to the D1 test channel, never a teammate's key) | Highlight **Stop Streaming**; the status bar's green square and kb/s visible. Crop as in 6 | The Stop Streaming button, with OBS showing a live connection |
