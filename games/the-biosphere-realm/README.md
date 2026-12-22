@@ -217,7 +217,9 @@ press **V**) when streaming:
   line is about 58 px at 1920 wide, about 12 px in the feed card;
 - kingdom labels (22–30 px) and floating texts (20 px and up) are about twice as large;
 - the overview panel folds away (the **Overview** button opens it), so the map gets the width, and the
-  "Tap anywhere to turn on sound" tip is hidden.
+  "Tap anywhere to turn on sound" tip is hidden;
+- the `?session` test panel is hidden too: it covered the banner and the top right of the map, and
+  the banner already says what it says. Press **V** to get it back.
 
 The banner sits at the top because the app draws the streamer's name and title over the bottom of
 the video and its buttons down the right edge. It covers the top of the map, so labels up there can
