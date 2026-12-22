@@ -18,5 +18,8 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
   }
 }
