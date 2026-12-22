@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `59288b6 HISTORY.md: Dec 21, #214 merged and approved PRs checked (2026-12-21)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `aca2451 HISTORY.md: Dec 21, #215 End stream (2026-12-21)`
 - **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
 - **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
 - **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
@@ -38,7 +38,7 @@ The full step-by-step record follows, oldest session first.
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
-| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 4 |
+| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 5 |
 
 ## Where each session ended
 
@@ -300,7 +300,25 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> It works as intended: the stop went out 0.2 seconds after ending, a simulated AWS failure was retried 34 seconds later, and going live again stopped the repeats. Docker is off again. Now the PR.
+> Ending a stream in the app now also cuts off the AWS broadcast. The fix is in [#215](https://github.com/rresnik2/gametime/pull/215), which passes the required CI and is ready for Reece to review. I made it a separate PR on top of #193, because pushing to #193 would have cleared his approval.
+> 
+> **What was wrong:** End stream only marked the stream as ended in your database. If OBS was left running, AWS kept taking and billing the video until OBS stopped, because the cleanup job only cut off streams that hit the 4-hour cap.
+> 
+> **What happens now**
+> - **Right away:** ending a live stream asks AWS to cut it off.
+> - **If that fails:** the every-minute cleanup job repeats the request for 10 minutes.
+> - **If OBS reconnects:** it gets cut off again. The webhook from #184 already did this.
+> - **If you go live again:** the repeats stop, so your new stream isn't cut off.
+> 
+> **Tested:** all 240 database tests pass, 18 of them new. I also ended a stream on local Supabase, with a stand-in for AWS. The stop request arrived in 0.2 seconds, a simulated failure was retried by the next job run, and going live again stopped the repeats. I ran only the database container, and Docker is off again.
+> 
+> **Before you rely on it**
+> - **It isn't active yet:** `stop-streams` still has to be deployed and its secrets set, which is already on the setup list. Until then, End stream works as it did before.
+> - **It hasn't run against real AWS:** that's still waiting on account verification. In the first OBS test, press End stream with OBS running and check that it gets cut off.
+> - **Merge order:** #193 goes first. This migration is dated after the ones in #201 and #211, so those should reach the hosted database before it.
+> - **One small gap:** if the first request fails and you go live again within a minute, the old broadcast keeps running until you restart OBS.
+> 
+> I haven't requested Reece's review on #215. The artifact log and `HISTORY.md` are updated and pushed.
 
 ---
 
@@ -93160,7 +93178,7 @@ git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git 
 ## Session: Open PRs review and fixes
 
 - Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
-- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:08
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:16
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-22 05:07)
@@ -100491,6 +100509,276 @@ git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
 grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | sort | uniq -c
 ```
 - **description**: `Update and push the log, then update and scan the history`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+- **One shared safety provider for report and block (Dec 13).** Every place that offers report and block opens the same menu and flow, and a block event updates the feed, chat and profiles, instead of
+- **Whole-word chat filtering with a private list (Dec 13, decision 034, proposed).** It catches the common dodges without blocking ordinary words, and nobody can read the list to find what gets past 
+- **Put my session history on its own branch (Dec 12).** It's a team repo, so the history file stays off `main` and out of my PRs unless Reece and I decide it belongs there. AWS account IDs and the Su
+
+## 8. Where it stands / next
+   e06d5d5..ad3111b  artifact-logs -> artifact-logs
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 15 session(s), 4.40 MB; updated 'Open PRs review and fixes' from 2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+1208
+      1 +122578014+rresnik2@users.noreply.github.com
+      1 +73497429+SudipKing@users.noreply.github.com
+      1 000000000000
+      6 000000000001
+      1 000000000002
+      1 000000000003
+      1 000000000006
+      1 122578014+rresnik2@users.noreply.github.com
+      9 338246302135
+      1 526426610352
+      1 73497429+SudipKing@users.noreply.github.com
+      1 noreply@anthropic.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && git commit -qam "HISTORY.md: Dec 21, #215 End stream" 2>/dev/null; git push origin sudip/history 2>&1 | tail -1
+sleep 240; gh pr view 215 -R rresnik2/gametime --json headRefOid,mergeable,files,statusCheckRollup --jq '.headRefOid[:7],.mergeable,([.files[].path]|join(" ")),(.statusCheckRollup[]|"\(.name//.context) \(.status//"") \(.conclusion//.state)")'
+```
+- **description**: `Push the history and check #215's CI`
+- **timeout**: `320000`
+
+<details><summary>Result</summary>
+
+```
+59288b6..aca2451  sudip/history -> sudip/history
+2064418
+MERGEABLE
+AGENTS.md PHASE_3_PLAN.md docs/decisions/028-stream-caps-and-housekeeping.md docs/decisions/README.md docs/obs-setup.md supabase/migrations/20261221000300_end_stream_stops_broadcast.sql supabase/tests/end_stream_stops_broadcast.test.sql
+App (lint, typecheck, test, web build) COMPLETED SUCCESS
+Database (migrations, seed, RLS tests) COMPLETED SUCCESS
+Edge Functions (Deno lint, check) COMPLETED SUCCESS
+Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Vercel – gametime  PENDING
+Vercel – ringward  PENDING
+Vercel Preview Comments COMPLETED SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+End stream now also asks AWS to cut off the broadcast, in GameTime PR #215, stacked on #193. Required CI passes and it worked on local Supabase with a stand-in for AWS. It hasn't run against real IVS, and it does nothing until stop-streams and its secrets are set up.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:13)
+
+Ending a stream in the app now also cuts off the AWS broadcast. The fix is in [#215](https://github.com/rresnik2/gametime/pull/215), which passes the required CI and is ready for Reece to review. I made it a separate PR on top of #193, because pushing to #193 would have cleared his approval.
+
+**What was wrong:** End stream only marked the stream as ended in your database. If OBS was left running, AWS kept taking and billing the video until OBS stopped, because the cleanup job only cut off streams that hit the 4-hour cap.
+
+**What happens now**
+- **Right away:** ending a live stream asks AWS to cut it off.
+- **If that fails:** the every-minute cleanup job repeats the request for 10 minutes.
+- **If OBS reconnects:** it gets cut off again. The webhook from #184 already did this.
+- **If you go live again:** the repeats stop, so your new stream isn't cut off.
+
+**Tested:** all 240 database tests pass, 18 of them new. I also ended a stream on local Supabase, with a stand-in for AWS. The stop request arrived in 0.2 seconds, a simulated failure was retried by the next job run, and going live again stopped the repeats. I ran only the database container, and Docker is off again.
+
+**Before you rely on it**
+- **It isn't active yet:** `stop-streams` still has to be deployed and its secrets set, which is already on the setup list. Until then, End stream works as it did before.
+- **It hasn't run against real AWS:** that's still waiting on account verification. In the first OBS test, press End stream with OBS running and check that it gets cut off.
+- **Merge order:** #193 goes first. This migration is dated after the ones in #201 and #211, so those should reach the hosted database before it.
+- **One small gap:** if the first request fails and you go live again within a minute, the old broadcast keeps running until you restart OBS.
+
+I haven't requested Reece's review on #215. The artifact log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2026-12-22 06:15)
+
+request Reece's review on #215, also put an update notice on the other pr's to be checked and merged if he hasnt done any request change yet so we can make some progress
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll request the review on #215, then post a merge notice on every PR that has no open change request.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Check where each PR stands now",
+  "status": "in_progress"
+ },
+ {
+  "content": "Request review on #215 and post notices",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (3 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh pr list -R rresnik2/gametime --state open --limit 60 --json number,isDraft,headRefOid,mergeable,mergeStateStatus,reviewDecision,reviewRequests,comments,latestReviews,statusCheckRollup --jq 'sort_by(.number)[]|"#\(.number) draft=\(.isDraft) \(.headRefOid[:7]) \(.mergeable)/\(.mergeStateStatus) \(.reviewDecision) req=\([.reviewRequests[].login]) reviews=\([.latestReviews[]|"\(.author.login):\(.state)"]) last=\(([.comments[]|select(.author.login!="vercel")]|last)|if . then "\(.author.login) \(.createdAt)" else "-" end) bad=\([.statusCheckRollup[]|select((.name//"")|test("App|Database"))|select(.conclusion!="SUCCESS" and .conclusion!="CANCELLED")|"\(.name):\(.status)"])"'; gh repo view rresnik2/gametime --json visibility
+```
+- **description**: `Check the current state of all open PRs`
+
+<details><summary>Result</summary>
+
+```
+#143 draft=false 2d73c8d MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=SudipKing 2026-12-21T04:43:26Z bad=[]
+#145 draft=false e236476 MERGEABLE/CLEAN CHANGES_REQUESTED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:15Z bad=[]
+#146 draft=true 2e90a57 CONFLICTING/DIRTY  req=[] reviews=["rresnik2:COMMENTED"] last=SudipKing 2026-12-10T01:28:25Z bad=[]
+#177 draft=false fd0d819 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=SudipKing 2026-12-15T02:28:51Z bad=[]
+#180 draft=false a24793b MERGEABLE/BEHIND CHANGES_REQUESTED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:19Z bad=[]
+#181 draft=false 7134b7f MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=SudipKing 2026-12-21T04:43:27Z bad=[]
+#193 draft=false 7c47260 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=SudipKing 2026-12-15T02:38:04Z bad=[]
+#196 draft=false aca2451 MERGEABLE/BEHIND REVIEW_REQUIRED req=[] reviews=[] last=- bad=[]
+#197 draft=false da1cc7d MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=- bad=[]
+#198 draft=false e34dd30 MERGEABLE/BEHIND CHANGES_REQUESTED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:09Z bad=[]
+#199 draft=false 53f649d MERGEABLE/BEHIND REVIEW_REQUIRED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:31Z bad=[]
+#201 draft=false 6baa21c MERGEABLE/BEHIND REVIEW_REQUIRED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:22Z bad=[]
+#202 draft=false b3b5dd9 MERGEABLE/CLEAN CHANGES_REQUESTED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:12Z bad=[]
+#203 draft=false 01fe523 MERGEABLE/UNSTABLE  req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:33Z bad=[]
+#204 draft=false af53219 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=- bad=[]
+#205 draft=false 78ce078 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=- bad=[]
+#206 draft=false 3d6ea40 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=- bad=[]
+#207 draft=false 9cfe098 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=github-actions 2026-12-15T02:13:04Z bad=[]
+#208 draft=false fe91c55 MERGEABLE/BEHIND APPROVED req=[] reviews=["rresnik2:APPROVED"] last=- bad=[]
+#210 draft=false 79367e6 MERGEABLE/BEHIND REVIEW_REQUIRED req=["rresnik2"] reviews=[] last=SudipKing 2026-12-22T05:47:28Z bad=[]
+#211 draft=false 79a2c5b MERGEABLE/BEHIND REVIEW_REQUIRED req=["rresnik2"] reviews=[] last=
+… [269 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D="C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/notices"; mkdir -p "$D"; cd "$D"
+T='I also merged all ten PRs you have approved together locally: no conflicts, and lint, typecheck and the app, function, game and script tests pass (I did not run the database tests on the combination). It is behind `main`, so it needs updating first, and that may clear your approval.'
+w(){ printf '%s\n\n%s\n' "$2" "$T" > $1.md; }
+w 193 'You have approved this and nothing is outstanding, so please merge it when you can. It and #207 should go first, because their migrations are dated before the avatars one. Your point about End stream leaving the broadcast running is fixed in #215, which is stacked on this.'
+w 207 'You have approved this and nothing is outstanding, so please merge it when you can. It and #193 should go first, because their migrations are dated before the avatars one. Your two small points (the null partition count and `--linked`) are not fixed yet; I can do them in a follow-up.'
+w 143 'You have approved this and nothing is outstanding, so please merge it when you can. #145 is stacked on it, and I will merge `main` into #145 once this is in.'
+for n in 177 181 197 204 205 206 208; do w $n 'You have approved this and nothing is outstanding, so please merge it when you can. It does not depend on any other open PR.'; done
+cat > 211.md <<'EOF'
+One update for merge order: once #193 and #207 are in, this will conflict in `src/lib/database.types.ts`. I'll regenerate the types then. If you check this one first, it can go in as it is.
+EOF
+cat > 196.md <<'EOF'
+This is ready for you to check. It only adds `HISTORY.md`, the record of my Claude Code sessions on GameTime, and changes no code. It's large (about 4.4 MB), so if you'd rather keep it off `main`, tell me and I'll leave it on its branch.
+EOF
+grep -h "" 211.md >/dev/null
+for n in 193 207 143 177 181 197 204 205 206 208 211 196; do gh pr comment $n -R rresnik2/gametime --body-file $n.md || echo "FAILED $n"; done
+for n in 215 196; do gh api -X POST repos/rresnik2/gametime/pulls/$n/requested_reviewers -f 'reviewers[]=rresnik2' --jq '"\(.number) requested: \([.requested_reviewers[].login])"'; done
+for n in 193 143; do gh pr view $n -R rresnik2/gametime --json reviewDecision --jq .reviewDecision; done
+```
+- **description**: `Post the merge notices and request review on #215 and #196`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/193#issuecomment-7939475704
+https://github.com/rresnik2/gametime/pull/207#issuecomment-7939476219
+https://github.com/rresnik2/gametime/pull/143#issuecomment-7939476684
+https://github.com/rresnik2/gametime/pull/177#issuecomment-7939477174
+https://github.com/rresnik2/gametime/pull/181#issuecomment-7939477611
+https://github.com/rresnik2/gametime/pull/197#issuecomment-7939478117
+https://github.com/rresnik2/gametime/pull/204#issuecomment-7939478685
+https://github.com/rresnik2/gametime/pull/205#issuecomment-7939479494
+https://github.com/rresnik2/gametime/pull/206#issuecomment-7939479945
+https://github.com/rresnik2/gametime/pull/208#issuecomment-7939480471
+https://github.com/rresnik2/gametime/pull/211#issuecomment-7939480982
+https://github.com/rresnik2/gametime/pull/196#issuecomment-7939481565
+215 requested: ["rresnik2"]
+196 requested: ["rresnik2"]
+APPROVED
+APPROVED
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 3 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log5.py" <<'EOF'
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+k="I started only the database container and shut Docker down after.\n"; assert t.count(k)==1
+t=t.replace(k,k+"""- *"request Reece's review on #215, also put an update notice on the other pr's to be checked and merged if he hasnt done any request change yet"*: requested his review on #215 and #196, and posted notices on the ten PRs he has approved (please merge, #193 and #207 first), on #211 (it will conflict in the types file after those two) and on #196 (asking if he wants `HISTORY.md` on `main` at all). #199, #201, #203 and #210 already had my "ready for review" note from earlier the same day, so I didn't post again.
+""")
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: review requested on #215 and #196; merge notices on the PRs with no change requests |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log5.py" && git commit -qam "Artifact 5 log: merge notices, review requested on #215" 2>/dev/null; git push origin artifact-logs 2>&1 | tail -1
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history && python -I -c "
+import re
+b=open('HISTORY.md','rb').read(); b=re.sub(rb'\[vc\]: #\S+',b'[vc]: [redacted]',b); b=re.sub(rb'eyJpc01vbm9yZXBv[A-Za-z0-9_=-]+',b'[redacted]',b); open('HISTORY.md','wb').write(b)"
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
+H=$(grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | grep -vE 'users.noreply.github.com|noreply@anthropic.com|^0{11}|338246302135|526426610352' | sort | uniq -c); echo "hits: $H"
+if [ -z "$H" ]; then git commit -qam "HISTORY.md: Dec 21, merge notices" 2>/dev/null; git push origin sudip/history 2>&1 | tail -1; fi
+```
+- **description**: `Update, scan and push the log and history`
 - **timeout**: `300000`
 
 ---
