@@ -107,7 +107,7 @@ const host = setupHost({
 });
 
 window.addEventListener('keydown', (e) => {
-  if (isTyping(e.target)) return; // Typing in the host panel's sign-in form.
+  if (isTyping(e.target, e.key)) return; // Typing in the host panel's sign-in form.
   const k = e.key.toLowerCase();
   keys.add(k);
   sound.unlock();

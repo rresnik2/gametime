@@ -106,6 +106,7 @@ export function setupHost(options: HostOptions = {}): HostPanel {
     options.onRaidsChanged?.(enabled);
   };
   raidsBox.addEventListener('change', () => {
+    raidsBox.blur(); // Or the next Space would switch raids again instead of starting a round.
     raidsError.hidden = true;
     connection.setRaidsEnabled(raidsBox.checked).catch((err: unknown) => {
       raidsError.textContent = err instanceof Error ? err.message : "Couldn't save the raids switch";
@@ -177,7 +178,11 @@ export function setupHost(options: HostOptions = {}): HostPanel {
   };
 }
 
-/** True while the host is typing in the panel, so game keys don't fire. */
-export function isTyping(target: EventTarget | null): boolean {
-  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+/**
+ * True while the host is typing in the panel, so game keys don't fire. The raids checkbox takes no
+ * text, so the game keeps its keys there, except Space, which switches a checkbox reached with Tab.
+ */
+export function isTyping(target: EventTarget | null, key = ''): boolean {
+  if (target instanceof HTMLInputElement) return target.type !== 'checkbox' || key === ' ';
+  return target instanceof HTMLTextAreaElement;
 }
