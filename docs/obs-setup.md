@@ -308,13 +308,14 @@ The stream is `pending` and no video has arrived.
 - **Added after 60 s:** Started OBS before you tapped Go Live? Click Stop Streaming in OBS, wait 10
   seconds, then Start Streaming again.
 
-Variant: the connection dropped while live (the stream went `ended` without End stream in the app
-and before the cap):
+Variant: the stream went `ended` without End stream on this dashboard and before the cap. The app
+can't tell a dropped connection from Stop Streaming in OBS or End stream on another device, so the
+copy covers all three:
 
-- **Title:** OBS disconnected
-- **Body:** We lost your video, so the stream ended. Check your connection, then start a new
-  stream from Go Live.
-- **Buttons:** **Go Live again** · secondary: **Done**
+- **Title:** Stream ended
+- **Body:** If you didn't stop it yourself, OBS may have lost its connection. Check it, then go live
+  again.
+- **Buttons:** **Go live again** · secondary: **Done**
 
 ### Stream too long (hit the duration cap)
 
@@ -322,8 +323,8 @@ The stream went `ended` with `ended_at - started_at` at or over the cap (4 hours
 
 - **Title:** Stream ended: time limit
 - **Body:** Streams can last up to {max duration}, so we ended this one. Click Stop Streaming in
-  OBS, then start a new stream from Go Live to keep going.
-- **Buttons:** **Go Live again** · secondary: **Done**
+  OBS, then go live again to keep going.
+- **Buttons:** **Go live again** · secondary: **Done**
 - **Optional dashboard banner 10 minutes before the cap:** 10 minutes left. Streams end at
   {max duration}; start a new one from Go Live to keep going.
 
