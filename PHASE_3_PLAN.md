@@ -108,7 +108,7 @@ one's base is `main` before merging, see AGENTS.md)
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
   `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
   How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
-  `20261213000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+  `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
   Dec 11, 2026):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
@@ -122,6 +122,10 @@ one's base is `main` before merging, see AGENTS.md)
 - [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P2-DATA-03 avatars bucket (#20)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+  Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only, users write only `<their id>/…`.
+  Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
+  profile (#15) uploads to it
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
   `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
   streams, "replay loop" title on its stream row, Node tests; left: the recording (#81), a house

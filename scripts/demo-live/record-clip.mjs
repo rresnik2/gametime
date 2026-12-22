@@ -14,7 +14,9 @@ if (!url || !name) { console.error('usage: record-clip.mjs <url> <name> [seconds
 const clips = join(fileURLToPath(new URL('.', import.meta.url)), 'clips');
 const webm = join(tmpdir(), `${name}-${Date.now()}.webm`);
 const out = join(clips, `${name}.mp4`);
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME ?? (process.platform === 'win32'
+  ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+  : '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 const port = 9300 + Math.floor(Math.random() * 600);
 const profile = mkdtempSync(join(tmpdir(), 'rec-'));
 const chrome = spawn(CHROME, [
