@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 12, 2026)
+## Status (updated Dec 13, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -132,6 +132,13 @@ notes conflict.
   **Left:** a check on an Android phone (the keyboard doesn't cover the message box or close after a
   send; back works with a profile open over the chat), the joined landscape view's lower-left placement (needs #93), long-press → report
   (#49), and the ☺ emoji picker (the system keyboard has emoji)
+
+**In review: high-fidelity mockups**
+- [ ] #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety and raids (Sudip, Dec 13, 2026):
+  [docs/hifi/index.html](docs/hifi/index.html), every checklist item drawn, search results marked v2
+  (decision 032). Proposes three contrast colours (`primaryFill`, `primaryText`, `liveFill`) and a
+  few changes to the built Go Live screens; Reece's answers to the open questions in
+  [docs/hifi/REVIEW.md](docs/hifi/REVIEW.md) decide what the app tickets build
 
 **Not started:** the rest of Reece's Phase 3 tickets.
 
