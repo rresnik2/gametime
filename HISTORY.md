@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `b9b8f25 HISTORY.md: Dec 21, #216 (2026-12-21)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `a6de02f HISTORY.md: Dec 21, #217 end-of-stream summary (2026-12-21)`
 - **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
 - **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`, stacked on #193, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -300,7 +300,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Just a stray full stop. Restoring that line, then the session history and CI.
+> #211 is fixed and green, but the push cleared Reece's approval. Last step: the log and history.
 
 ---
 
@@ -93160,7 +93160,7 @@ git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git 
 ## Session: Open PRs review and fixes
 
 - Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
-- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:44
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 07:03
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-22 05:07)
@@ -103908,5 +103908,523 @@ sleep 270; for n in 217 215; do gh pr view $n -R rresnik2/gametime --json number
 ```
 - **description**: `Fix the note, update and push history, check CI on both PRs`
 - **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+5b3c382..bc9e316  feat/end-of-stream-summary -> feat/end-of-stream-summary
+ AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   4 +-
+ docs/obs-setup.md                                  |  17 +--
+ .../go-live/__tests__/live-dashboard.test.tsx      | 102 ++++++++++++--
+ .../go-live/__tests__/stream-setup.test.tsx        |  39 +++++-
+ src/features/go-live/api.ts                        |  28 +++-
+ src/features/go-live/format-duration.ts            |   8 ++
+ src/features/go-live/live-dashboard.tsx            |  61 +++++----
+ src/features/go-live/stream-setup.tsx              |  15 ++-
+ src/features/go-live/stream-summary.tsx            | 146 +++++++++++++++++++++
+ 10 files changed, 377 insertions(+), 44 deletions(-)
+clean with #215
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 15 session(s), 4.55 MB; updated 'Open PRs review and fixes' from 2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+2643
+hits:       1 you@example.com
+#217 bc9e316 CONFLICTING
+  App (lint, typecheck, test, web build) IN_PROGRESS 
+  Database (migrations, seed, RLS tests) IN_PROGRESS 
+  Edge Functions (Deno lint, check) COMPLETED SUCCESS
+  Game (Ringward typecheck, test, build) IN_PROGRESS 
+  Engine (session rules, Biosphere end to end) IN_PROGRESS 
+#215 05aaf0f CONFLICTING
+  App (lint, typecheck, test, web build) COMPLETED SUCCESS
+  Database (migrations, seed, RLS tests) COMPLETED SUCCESS
+  Edge Functions (Deno lint, check) COMPLETED SUCCESS
+  Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+  Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:49)
+
+Both PRs now show as conflicting, which they weren't before. Something changed underneath them, so I'm checking whether #193 was merged.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && git commit -qam "HISTORY.md: Dec 21, #217 end-of-stream summary" 2>/dev/null; git push origin sudip/history 2>&1 | tail -1
+gh pr list -R rresnik2/gametime --state merged --limit 14 --json number,mergedAt,mergedBy,mergeCommit,title --jq '.[]|"#\(.number) \(.mergedAt) \(.mergedBy.login) \(.mergeCommit.oid[:7]) \(.title[:60])"'
+gh pr list -R rresnik2/gametime --state open --limit 60 --json number,baseRefName,headRefOid,mergeable,reviewDecision,author,latestReviews --jq 'sort_by(.number)[]|"#\(.number) \(.author.login) ->\(.baseRefName) \(.headRefOid[:7]) \(.mergeable) \(.reviewDecision) \([.latestReviews[]|"\(.state) \(.submittedAt)"])"'; gh pr list -R rresnik2/gametime --state closed --limit 5 --json number,state,closedAt --jq '.[]|"\(.number) \(.state) \(.closedAt)"'; date -u
+```
+- **description**: `Push history and see what Reece merged`
+
+<details><summary>Result</summary>
+
+```
+b9b8f25..a6de02f  sudip/history -> sudip/history
+#214 2026-12-22T05:55:42Z SudipKing 9fc58ce Notes: the daily automated PR check
+#212 2026-12-21T23:31:03Z rresnik2 3773c40 Avatars storage bucket: public read, own folder only, 2 MB i
+#209 2026-12-21T23:34:49Z rresnik2 5b98316 Demo video: 86 s, narrated and captioned, built by demo/buil
+#200 2026-12-20T05:00:53Z SudipKing 9abb528 Demo streams: run on Windows too (decision 033)
+#195 2026-12-13T07:31:40Z SudipKing 04a7df0 Demo live streams without IVS (decision 033)
+#194 2026-12-13T07:34:26Z SudipKing 981ad98 Notes: Sudip's Dec 11 merges and their migrations on the hos
+#193 2026-12-22T06:48:22Z rresnik2 ba03b81 Live dashboard: waiting → LIVE → ended, End stream, pulsing 
+#192 2026-12-12T03:45:13Z rresnik2 fbd87f5 Connect OBS: stream key, server and OBS guide (P3-APP-02, #4
+#191 2026-12-12T03:38:46Z rresnik2 3dd0529 Go Live setup: title, game, orientation, create or resume (P
+#190 2026-12-12T03:31:11Z rresnik2 044f5eb The Biosphere Realm: stream view for phones and cover art (P
+#188 2026-12-12T03:05:43Z rresnik2 d8fa7ca Ringward: final art, title screen, feedback effects, readabi
+#187 2026-12-10T21:48:34Z rresnik2 c07d9c7 Phase 3 plan: Go live and chat (decision 032)
+#184 2026-12-12T02:36:53Z rresnik2 e1f00a1 Stop broadcasts with no Go Live at IVS (follow-up to #60)
+#183 2026-12-12T03:58:13Z rresnik2 a40a9df Cost and usage check: runbook, read-only scripts, report tem
+#145 SudipKing ->main e236476 CONFLICTING CHANGES_REQUESTED []
+#146 SudipKing ->feat/ringward-viewer-raids 2e90a57 CONFLICTING  ["COMMENTED 2026-12-12T02:26:34Z"]
+#177 SudipKing ->main fd0d819 UNKNOWN APPROVED ["APPROVED 2026-12-22T00:27:09Z"]
+#180 SudipKing ->main a24793b UNKNOWN APPROVED ["APPROVED 2026-12-22T06:48:18Z"]
+#181 SudipKing ->main 7134b7f UNKNOWN APPROVED ["APPROVED 2026-12-22T00:27:08Z"]
+#196 SudipKing ->main a6de02f UNKNOWN REVIEW_REQUIRED []
+#197 SudipKing ->main da1cc7d UNKNOWN APPROVED ["APPROVED 2026-12-22T00:27:09Z"]
+#198 SudipKing ->main e34dd30 UNKNOWN APPROVED ["APPROVED 2026-12-22T06:48:18Z"]
+#199 SudipKing ->main 53f649d UNKNOWN APPROVED ["APPROVED 2026-12-22T06:48:18Z"]
+#201 SudipKing ->main 6baa21c UNKNOWN APPROVED ["APPROVED 2026-12-22T06:48:20Z"]
+#202 SudipKing ->feat/chat-overlay b3b5dd9 MERGEABLE CHANGES_REQUESTED []
+#203 SudipKing ->feat/report-and-block 01fe523 MERGEABLE  []
+#204 SudipKing ->main af53219 UNKNOWN APPROVED ["APPROVED 2026-12-22T00:27:11Z"]
+#205 SudipKing ->main 78ce078 UNKNOWN APPROVED ["APPROVED 20
+… [936 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' '+refs/pull/193/head:refs/pr/193' '+refs/pull/143/head:refs/pr/143'; git log --oneline -6 origin/main; gh pr view 143 -R rresnik2/gametime --json state,mergeCommit --jq '"143 \(.state) \(.mergeCommit.oid[:7])"'
+sq(){ gh pr view $1 -R rresnik2/gametime --json mergeCommit --jq .mergeCommit.oid; }
+for spec in "endstop 193" "42 193" "104 143"; do set -- $spec; W=/c/Users/sncha/gametime-wt-$1; S=$(sq $2); cd $W; echo "=== $1 $(git branch --show-current) base #$2 squash ${S:0:7}"; git status -s | head -3
+ [ "$(git rev-parse refs/pr/$2^{tree})" = "$(git rev-parse $S^{tree})" ] && echo "squash tree matches PR head" || { echo "TREE DIFFERS"; git diff --stat refs/pr/$2 $S | tail -4; continue; }
+ git merge -q --no-edit refs/pr/$2 2>&1 | grep -v "^warning" | tail -5; git ls-files -u | cut -f2 | sort -u
+done
+```
+- **description**: `Fetch, and merge each merged base PR's final head into the stacked branches`
+
+<details><summary>Result</summary>
+
+```
+ba03b81 Live dashboard: waiting → LIVE → ended, End stream, pulsing tab (P3-APP-03, #41) (#193)
+580a70c Ringward host sign-in and stream channel (P2-GAME-06, #103) (#143)
+9fc58ce Notes: the daily automated PR check (gametime-daily-pr-check) (#214)
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+143 MERGED 580a70c
+=== endstop fix/end-stream-stops-broadcast base #193 squash ba03b81
+squash tree matches PR head
+Auto-merging AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+Auto-merging docs/decisions/README.md
+=== 42 feat/end-of-stream-summary base #193 squash ba03b81
+squash tree matches PR head
+Auto-merging AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+=== 104 feat/ringward-viewer-raids base #143 squash 580a70c
+squash tree matches PR head
+Auto-merging AGENTS.md
+Auto-merging PHASE_2_PLAN.md
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:50)
+
+The base merges were clean, and each merged commit matches its PR exactly. That means I can record it as already included and then take the rest of `main`.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime
+for spec in "endstop ba03b81" "42 ba03b81" "104 580a70c"; do set -- $spec; cd /c/Users/sncha/gametime-wt-$1
+ git merge -q -s ours --no-edit $2 2>&1 | grep -v ^warning; git merge --no-edit origin/main 2>&1 | grep -v ^warning | tail -3; echo "== $1 unmerged: $(git ls-files -u | cut -f2 | sort -u | tr '\n' ' ')"; git diff --stat origin/main HEAD | cat; done
+cd ../gametime-wt-endstop; grep -n "215\|#193" PHASE_3_PLAN.md | cut -c1-200; ls supabase/migrations | tail -5
+```
+- **description**: `Finish merging main and list each PR's remaining changes`
+
+<details><summary>Result</summary>
+
+```
+Already up to date.
+== endstop unmerged: 
+ AGENTS.md                                          |   4 +-
+ PHASE_3_PLAN.md                                    |   2 +
+ docs/decisions/028-stream-caps-and-housekeeping.md |  28 +++-
+ docs/decisions/README.md                           |   2 +-
+ docs/obs-setup.md                                  |   9 +-
+ .../20261221000300_end_stream_stops_broadcast.sql  | 143 +++++++++++++++++++++
+ supabase/tests/end_stream_stops_broadcast.test.sql |  80 ++++++++++++
+ 7 files changed, 260 insertions(+), 8 deletions(-)
+Already up to date.
+== 42 unmerged: 
+ AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   4 +-
+ docs/obs-setup.md                                  |  17 +--
+ .../go-live/__tests__/live-dashboard.test.tsx      | 102 ++++++++++++--
+ .../go-live/__tests__/stream-setup.test.tsx        |  39 +++++-
+ src/features/go-live/api.ts                        |  28 +++-
+ src/features/go-live/format-duration.ts            |   8 ++
+ src/features/go-live/live-dashboard.tsx            |  61 +++++----
+ src/features/go-live/stream-setup.tsx              |  15 ++-
+ src/features/go-live/stream-summary.tsx            | 146 +++++++++++++++++++++
+ 10 files changed, 377 insertions(+), 44 deletions(-)
+ create mode 100644 src/features/go-live/use-own-live.ts
+ create mode 100644 supabase/migrations/20261210000100_end_my_stream.sql
+ create mode 100644 supabase/tests/end_my_stream.test.sql
+== 104 unmerged: 
+ AGENTS.md                                |   3 +
+ PHASE_2_PLAN.md                          |  10 ++
+ docs/game/hosting-and-interaction.md     |  19 ++-
+ games/ringward/README.md                 |  20 +++-
+ games/ringward/package.json              |   3 +-
+ games/ringward/scripts/send-launches.mjs |  75 ++++++++++++
+ games/ringward/src/game.test.ts          |  18 ++-
+ games/ringward/src/game.ts               |  40 +++++--
+ games/ringward/src/host/host.test.ts     | 135 ++++++++++++++++++++-
+ games/ringward/src/host/host.ts          | 105 ++++++++++++++---
+ games/ringward/src/host/panel.ts         |  66 ++++++++++-
+ games/ringward/src/host/raids.test.ts    | 194 +++++++++++++++++++++++++++++++
+ games/ringward/src/host/raids.ts         | 176 ++++++++++++++++++++++++++++
+ games/ringward/src/host/supabase.ts      |  18 ++-
+ games/ringward/src/main.ts               |  17 ++-
+ games/ringward/src/render.ts             |   2 +-
+ games/ringward/src/shots.ts              |   8 +-
+ 17 files ch
+… [758 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:50)
+
+Each PR now shows only its own changes. Quick local checks, then push.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export NODE_OPTIONS=--max-old-space-size=1800
+cd /c/Users/sncha/gametime-wt-42 && npx tsc --noEmit; echo tsc=$?; npx jest --ci --maxWorkers=1 src/features/go-live 2>&1 | grep -E "^(FAIL|Tests:)|●"
+cd ../gametime-wt-104/games/ringward && npm test 2>&1 | grep -E "^ℹ (pass|fail)"; npm run build 2>&1 | tail -1
+cd /c/Users/sncha; for w in endstop 42 104; do cd gametime-wt-$w; git status -s | head -3; git push 2>&1 | tail -1; cd ..; done
+gh pr edit 217 -R rresnik2/gametime --body "$(sed -e 's/ Stacked on #193, so merge that first\.//' -e 's/^Finishes #42\..*$/Closes #42./' C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/pr42.md)" | tail -1
+gh pr edit 215 -R rresnik2/gametime --body "$(sed -e 's/ Stacked on #193, so merge that first\.//' C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/pr.md)" | tail -1
+gh pr view 217 -R rresnik2/gametime --json body,closingIssuesReferences --jq '(.body|split("\n")[0:3]|join(" / ")),([.closingIssuesReferences[].number])'
+```
+- **description**: `Test the merged branches, push them, update the two PR descriptions`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+tsc=0
+Tests:       49 passed, 49 total
+ℹ pass 95
+ℹ fail 0
+[32m✓ built in 380ms[39m
+   05aaf0f..3c28e4d  fix/end-stream-stops-broadcast -> fix/end-stream-stops-broadcast
+   bc9e316..b119559  feat/end-of-stream-summary -> feat/end-of-stream-summary
+   e236476..6159637  feat/ringward-viewer-raids -> feat/ringward-viewer-raids
+https://github.com/rresnik2/gametime/pull/217
+https://github.com/rresnik2/gametime/pull/215
+End-of-stream summary (P3-APP-04, #42). /  / Closes #42.
+[42]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log8.py" <<'EOF'
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+k="it fits the accessibility audit (#74).\n"; assert t.count(k)==1
+t=t.replace(k,k+"""  - **Changed:** while I worked on #217, Reece merged #143 (`580a70c`) and #193 (`ba03b81`) and approved #180, #198, #199, #201, #210, #211 and #213. That put #145, #215 and #217 in conflict, so I merged `main` into all three (`6159637`, `3c28e4d`, `b119559`). They now go straight into `main`, and #217 closes #42.
+""")
+a="**Review round (Dec 21):** the fixes"; assert t.count(a)==1
+t=t.replace(a,"**Update (Dec 21, late):** Reece merged #143 and #193 and approved everything on `main` except #145, #196, #215 and #217, which wait for his review. #202, #203 and #216 are stacked and wait for the PR below them.\n\n"+a)
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: Reece merged #143 and #193; `main` merged into #145, #215, #217 |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+sleep 200
+gh pr list -R rresnik2/gametime --state open --limit 60 --json number,baseRefName,headRefOid,mergeable,reviewDecision,statusCheckRollup --jq 'sort_by(.number)[]|"#\(.number) ->\(.baseRefName) \(.headRefOid[:7]) \(.mergeable) \(.reviewDecision) \([.statusCheckRollup[]|select((.name//"")|test("App|Database|Game|Engine|Edge"))|select(.conclusion!="SUCCESS" and .conclusion!="CANCELLED")|"\(.name[:8]):\(.status)/\(.conclusion)"])"'
+gh pr list -R rresnik2/gametime --state merged --limit 40 --search "merged:>=2026-12-22" --json number,mergedAt --jq '.[]|"merged #\(.number) \(.mergedAt)"'
+```
+- **description**: `Check CI and the state of every open PR`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+#145 ->main 6159637 MERGEABLE CHANGES_REQUESTED []
+#146 ->feat/ringward-viewer-raids 2e90a57 CONFLICTING  []
+#177 ->main fd0d819 MERGEABLE APPROVED []
+#180 ->main a24793b MERGEABLE APPROVED []
+#181 ->main 7134b7f MERGEABLE APPROVED []
+#196 ->main a6de02f MERGEABLE REVIEW_REQUIRED []
+#197 ->main da1cc7d MERGEABLE APPROVED []
+#198 ->main e34dd30 MERGEABLE APPROVED []
+#199 ->main 53f649d MERGEABLE APPROVED []
+#201 ->main 6baa21c MERGEABLE APPROVED []
+#202 ->feat/chat-overlay b3b5dd9 MERGEABLE CHANGES_REQUESTED []
+#203 ->feat/report-and-block 01fe523 MERGEABLE  []
+#204 ->main af53219 MERGEABLE APPROVED []
+#205 ->main 78ce078 MERGEABLE APPROVED []
+#206 ->main 3d6ea40 MERGEABLE APPROVED []
+#207 ->main ba1e95d MERGEABLE APPROVED []
+#208 ->main fe91c55 MERGEABLE APPROVED []
+#210 ->main 79367e6 MERGEABLE APPROVED []
+#211 ->main 79a2c5b CONFLICTING APPROVED []
+#213 ->main 6b5a8cc MERGEABLE APPROVED []
+#215 ->main 3c28e4d MERGEABLE REVIEW_REQUIRED []
+#216 ->feat/moderation-runbook 1a58510 MERGEABLE  []
+#217 ->main b119559 MERGEABLE REVIEW_REQUIRED []
+merged #214 2026-12-22T05:55:42Z
+merged #193 2026-12-22T06:48:22Z
+merged #143 2026-12-22T06:40:29Z
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:55)
+
+CI is green on all three. #211 now conflicts too, in the generated types file, as I'd told Reece it would. It can't merge until that's fixed, so I'll do it now.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && git status -sb | head -3; git fetch -q origin; git log -1 --format=%h; git merge --no-edit origin/main 2>&1 | grep -v ^warning | tail -4; git diff --name-only --diff-filter=U; git diff 2>/dev/null | cut -c1-260 | head -60
+```
+- **description**: `Merge main into #211 and show the conflict`
+
+<details><summary>Result</summary>
+
+```
+## feat/discover-rpcs
+79a2c5b
+Auto-merging AGENTS.md
+Auto-merging src/lib/database.types.ts
+CONFLICT (content): Merge conflict in src/lib/database.types.ts
+Automatic merge failed; fix conflicts and then commit the result.
+src/lib/database.types.ts
+diff --cc src/lib/database.types.ts
+index 79943d3,dfb8d6f..0000000
+--- a/src/lib/database.types.ts
++++ b/src/lib/database.types.ts
+@@@ -328,10 -328,8 +328,15 @@@ isOneToOne: fals
+  "claim_viewer_cooldown":
+  { Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
+                             },
+++<<<<<<< HEAD
+ +"get_discover_games":
+ +{ Args: Record<PropertyKey, never>; Returns: {
+ +              "color": string,"cover_art_url": string,"game_id": string,"is_original": boolean,"live_count": number,"name": string,"play_url": string,"slug": string,"viewer_count": number
+ +            }[]
+++=======
++ "end_my_stream":
++ { Args: { "target": string }; Returns: string
+++>>>>>>> origin/main
+                             },
+  "get_feed":
+  { Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:55)
+
+Two separate functions landed in the same spot. I'll keep both, in the generator's alphabetical order; CI regenerates the file and fails if it isn't exact.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && python -I - <<'EOF'
+f="src/lib/database.types.ts"; b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+s=t.index("<<<<<<< HEAD\n"); m=t.index("=======\n",s); e=t.index(">>>>>>> origin/main\n",m)
+ours=t[s+13:m]; theirs=t[m+8:e]; after=t[e+len(">>>>>>> origin/main\n"):]
+close=after[:after.index("\n")+1]; assert close.strip()=="}",repr(close)
+t=t[:s]+theirs+close+ours+after
+open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+sed -n 326,345p src/lib/database.types.ts | cut -c1-120; git diff --stat origin/main -- src/lib/database.types.ts 2>/dev/null
+[ -d node_modules ] || { cmd //c "mklink /J node_modules C:\Users\sncha\gametime-wt-15\node_modules" >/dev/null; L=1; }
+NODE_OPTIONS=--max-old-space-size=1800 npx tsc --noEmit; echo tsc=$?
+git add -A src/lib && git status -s | grep -v "^[AMDR] " ; git commit -q --no-edit 2>/dev/null; git push 2>&1 | tail -1; git log -1 --format='%h %an %s'
+sleep 210; gh pr view 211 -R rresnik2/gametime --json mergeable,reviewDecision,statusCheckRollup --jq '.mergeable,.reviewDecision,(.statusCheckRollup[]|select((.name//.context)|test("Vercel")|not)|"\(.name) \(.status) \(.conclusion)")'
+```
+- **description**: `Resolve the types conflict, typecheck, push, check CI`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError: '                           },\n'
+{ Args: { "uid": string }; Returns: boolean
+                           },
+"claim_viewer_cooldown":
+{ Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
+                           },
+<<<<<<< HEAD
+"get_discover_games":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "color": string,"cover_art_url": string,"game_id": string,"is_original": boolean,"live_count": number,"nam
+            }[]
+=======
+"end_my_stream":
+{ Args: { "target": string }; Returns: string
+>>>>>>> origin/main
+                           },
+"get_feed":
+{ Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
+              "game_color": string,"game_id": string,"game_name": string,"is_followed": boolean,"next_cursor": string,"o
+            }[]
+                           },
+ src/lib/database.types.ts | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+src/lib/database.types.ts(331,1): error TS1185: Merge conflict marker encountered.
+src/lib/database.types.ts(336,1): error TS1185: Merge conflict marker encountered.
+src/lib/database.types.ts(339,1): error TS1185: Merge conflict marker encountered.
+tsc=2
+   79a2c5b..02466d1  feat/discover-rpcs -> feat/discover-rpcs
+02466d1 sudip Merge remote-tracking branch 'origin/main' into feat/discover-rpcs
+MERGEABLE
+REVIEW_REQUIRED
+App (lint, typecheck, test, web build) COMPLETED FAILURE
+Database (migrations, seed, RLS tests) COMPLETED FAILURE
+Edge Functions (Deno lint, check) COMPLETED SUCCESS
+Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55 && python -I - <<'EOF' && ! git grep -nE '^(<<<<<<<|=======|>>>>>>>)( |$)' -- src supabase AGENTS.md 'PHASE*' docs/decisions && NODE_OPTIONS=--max-old-space-size=1800 npx tsc --noEmit && git commit -qam "Fix the leftover merge conflict in database.types.ts" && git push 2>&1 | tail -1
+f="src/lib/database.types.ts"; b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+s=t.index("<<<<<<< HEAD\n"); m=t.index("=======\n",s); e=t.index(">>>>>>> origin/main\n",m)
+ours=t[s+13:m]; theirs=t[m+8:e]; after=t[e+len(">>>>>>> origin/main\n"):]
+close=after[:after.index("\n")+1]; assert close.strip()=="},",repr(close)
+t=t[:s]+theirs+close+ours+after
+open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+sed -n 328,342p src/lib/database.types.ts | cut -c1-90; git status -s | head -3; git diff --stat origin/main HEAD | cat
+gh pr view 211 -R rresnik2/gametime --json state,headRefOid --jq '"\(.state) \(.headRefOid[:7])"'
+sleep 230; gh pr view 211 -R rresnik2/gametime --json mergeable,reviewDecision,statusCheckRollup --jq '.mergeable,.reviewDecision,(.statusCheckRollup[]|select((.name//.context)|test("Vercel")|not)|"\(.name) \(.status) \(.conclusion)")'
+```
+- **description**: `Fix the types file, verify, push, and wait for CI`
+- **timeout**: `560000`
+
+<details><summary>Result</summary>
+
+```
+02466d1..8b539e9  feat/discover-rpcs -> feat/discover-rpcs
+"claim_viewer_cooldown":
+{ Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
+                           },
+"end_my_stream":
+{ Args: { "target": string }; Returns: string
+                           },
+"get_discover_games":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "color": string,"cover_art_url": string,"game_id": string,"is_original": boo
+            }[]
+                           },
+"get_feed":
+{ Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?:
+              "game_color": string,"game_id": string,"game_name": string,"is_followed": bo
+            }[]
+ AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   5 +
+ src/lib/database.types.ts                          |  10 ++
+ .../migrations/20261221000200_discover_rpcs.sql    | 126 ++++++++++++++++++
+ supabase/tests/discover.test.sql                   | 141 +++++++++++++++++++++
+ 5 files changed, 283 insertions(+)
+OPEN 8b539e9
+MERGEABLE
+REVIEW_REQUIRED
+App (lint, typecheck, test, web build) COMPLETED SUCCESS
+Database (migrations, seed, RLS tests) COMPLETED SUCCESS
+Edge Functions (Deno lint, check) COMPLETED SUCCESS
+Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 07:03)
+
+#211 is fixed and green, but the push cleared Reece's approval. Last step: the log and history.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+L="C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log8.py" && python -I - <<EOF && python -I "$L" && git commit -qam "Artifact 5 log: #143 and #193 merged, branches brought up to date" 2>/dev/null; git push origin artifact-logs 2>&1 | tail -1
+f="$L"; t=open(f,encoding="utf-8").read()
+a="and #217 closes #42.\n"; assert t.count(a)==1
+t=t.replace(a,a+"  - **Fixed (my mistake):** #211 conflicted in the generated types file. My first push (\`02466d1\`) still had the conflict markers in it, because the push ran even though the fix had failed. CI caught it; \`8b539e9\` fixes it. Pushing cleared Reece's approval there.\n")
+a="except #145, #196, #215 and #217"; assert t.count(a)==1
+t=t.replace(a,"except #145, #196, #211 (approval cleared by my push), #215 and #217")
+open(f,"w",encoding="utf-8").write(t)
+EOF
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history && python -I -c "
+import re
+b=open('HISTORY.md','rb').read(); b=re.sub(rb'\[vc\]: #\S+',b'[vc]: [redacted]',b); b=re.sub(rb'eyJpc01vbm9yZXBv[A-Za-z0-9_=-]+',b'[redacted]',b)
+L=b.split(b'\n')
+a=b'end-of-stream summary (#42) in \`gametime-wt-42\`, stacked on #193, plus'; assert L[13].count(a)==1
+L[13]=L[13].replace(a,b'end-of-stream summary (#42) in \`gametime-wt-42\`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review, plus'); open('HISTORY.md','wb').write(b'\n'.join(L))"
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
+H=$(grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | grep -vE 'users.noreply.github.com|noreply@anthropic.com|you@example.com|^0{10}|338246302135|526426610352' | sort | uniq -c); echo "hits: $H"
+[ -z "$H" ] && git commit -qam "HISTORY.md: Dec 21, branches brought up to date" 2>/dev/null && git push origin sudip/history 2>&1 | tail -1
+gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,reviewDecision,reviewRequests --jq '[.[]|select(.number==145 or .number==202 or .number==211 or .number==215 or .number==217 or .number==216)|"#\(.number) \(.mergeable) \(.reviewDecision) \([.reviewRequests[].login])"]|.[]'
+```
+- **description**: `Update and push the log and history, final PR check`
+- **timeout**: `300000`
 
 ---
