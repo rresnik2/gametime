@@ -61,6 +61,7 @@ Viewers choose where, not when, so stream delay can't make them miss.
 | A / D or ← / → | Swing left / right (duo on one keyboard: P1 A / D, P2 ← / →) |
 | Space, Enter or click | Start, and play again from the result card (after a 0.6 s pause, so a frantic click doesn't skip it) |
 | R | Restart at once, even mid-round |
+| H | Host panel: GameTime sign-in and connection state (kept outside the 9:16 column) |
 | M; - and = | Sound on/off; volume down and up (session only, nothing saved) |
 | Viewers (app) | Tap a slot on the throw ring |
 
