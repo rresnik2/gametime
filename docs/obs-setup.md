@@ -175,7 +175,8 @@ A stream that never connects is ended after 30 minutes (P3-DATA-01); start again
 
 1. In the app: **End stream** and confirm, **and** in OBS: **Stop Streaming**. Stopping in OBS
    alone also ends it: the provider reports the stream idle and the webhook marks it `ended`.
-2. If you end in the app but leave OBS running, OBS keeps sending video. Always stop OBS too.
+2. If you end in the app but leave OBS running, IVS cuts OBS off (decision 028), but OBS keeps
+   trying to reconnect. Always stop OBS too.
 3. At the maximum length (4 hours) the stream is ended for you and IVS cuts off OBS (P3-DATA-01).
    Stop OBS, then start a new stream from Go Live if you want to keep going.
 4. ⛔ live test: how long a dropped connection can reconnect before the stream ends (the
@@ -338,9 +339,9 @@ The stream went `ended` with `ended_at - started_at` at or over the cap (4 hours
    only show "Stream ended"? The copy above has an optional banner. The cap is 4 hours (decision 028).
 3. **Screenshots per platform.** OBS looks slightly different on Windows and macOS (menu location,
    capture source names). One set (Windows, the demo laptop?) or both?
-4. **End stream in the app while OBS still sends.** Does the app's End stream also disable or
-   rotate the ingest so a still-running OBS can't restart the stream, or is "Stop OBS too" enough?
-   (The wireframes' G5 already says "Stop OBS too".)
+4. **End stream in the app while OBS still sends.** Answered Dec 21, 2026: End stream also cuts off
+   the broadcast at IVS, and the webhook stops OBS each time it reconnects (decision 028). The key
+   isn't rotated, so "Stop OBS too" stays in the copy.
 5. **Ringward hint in step 5.** Show it only when the original game is the selected game (as the
    desktop wireframe does)?
 6. **Wireframe numbers.** The desktop wireframe (X3) says "720p, 30 fps, 2,500 kbps"; this doc
