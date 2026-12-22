@@ -6,7 +6,7 @@ import { clearAuthorCache } from '@/features/chat/api';
 import { useChat, type SendResult } from '@/features/chat/use-chat';
 import { blockUser } from '@/features/safety/api';
 import { renderWithApp } from '@/test/render';
-import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
+import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
 
 jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
 
@@ -84,6 +84,58 @@ it('hides messages from accounts the viewer blocked, in history and live', async
   expect(screen.getByTestId('messages')).not.toHaveTextContent('still blocked', { exact: false });
 });
 
+it('holds live messages until the block list has loaded, then leaves out blocked people', async () => {
+  let blocksLoaded!: (r: FakeResult) => void;
+  fakeSupabase.onTable('chat_messages', { data: [] });
+  fakeSupabase.onTable('blocks', () => new Promise<FakeResult>((resolve) => (blocksLoaded = resolve)));
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'blocks')).toBe(true));
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u2', text: 'from a blocked person', created_at: '2026-12-12T20:00:05Z' });
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 6, stream_id: 's1', user_id: 'u3', text: 'gg', created_at: '2026-12-12T20:00:06Z' });
+  });
+  expect(latest.messages).toEqual([]);
+
+  await act(async () => blocksLoaded({ data: [{ blocked_id: 'u2' }] }));
+  await waitFor(() => expect(latest.messages.map((m) => m.text)).toEqual(['gg']));
+  expect(latest.arrivedAt.has(6)).toBe(true);
+});
+
+it('shows nobody while the block list fails to load', async () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', { error: { message: 'offline' } });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('error'));
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u2', text: 'hello', created_at: '2026-12-12T20:00:05Z' });
+  });
+  expect(latest.messages).toEqual([]);
+  warn.mockRestore();
+});
+
+it('reads the history again when the channel reconnects, and keeps the chat if that fails', async () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />);
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+
+  const missed = { id: 3, stream_id: 's1', user_id: 'u3', text: 'sent while offline', created_at: '2026-12-12T20:00:03Z', profiles: { username: 'nova', avatar_url: null } };
+  fakeSupabase.onTable('chat_messages', { data: [missed, ...historyRows] });
+  await act(async () => fakeSupabase.channelStatus('SUBSCRIBED'));
+  await waitFor(() => expect(latest.messages.map((m) => m.id)).toEqual([1, 2, 3]));
+
+  fakeSupabase.onTable('chat_messages', { error: { message: 'offline' } });
+  await act(async () => fakeSupabase.channelStatus('SUBSCRIBED'));
+  expect(screen.getByTestId('status')).toHaveTextContent('ready');
+  expect(latest.messages).toHaveLength(3);
+  warn.mockRestore();
+});
+
 it('only listens while active: the channel closes when the card leaves the screen', async () => {
   fakeSupabase.onTable('chat_messages', { data: [] });
   const view = await renderWithApp(<Harness streamId="s1" active={false} />);
@@ -148,6 +200,31 @@ describe('send', () => {
       fakeSupabase.realtime('chat_messages', 'INSERT', { id: 9, stream_id: 's1', user_id: 'me', text: 'hello 🔥', created_at: '2026-12-12T20:01:00Z' });
     });
     expect(latest.messages.filter((m) => m.id === 9)).toHaveLength(1);
+  });
+
+  it("doesn't add a message to the next stream's chat when the viewer moved on while it was sending", async () => {
+    let sent!: (r: FakeResult) => void;
+    fakeSupabase.onTable('chat_messages', (q: TableQuery) =>
+      q.action === 'insert' ? new Promise<FakeResult>((resolve) => (sent = resolve)) : { data: [] },
+    );
+    fakeSupabase.onTable('blocks', { data: [] });
+    answerProfiles();
+    const view = await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+
+    let sending!: Promise<SendResult>;
+    await act(async () => {
+      sending = latest.send('for stream one');
+    });
+    await view.rerender(<Harness streamId="s2" active />);
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+    await act(async () => {
+      sent({ data: { id: 9, stream_id: 's1', user_id: 'me', text: 'for stream one', created_at: '2026-12-12T20:01:00Z' } });
+      await sending;
+    });
+    expect(await sending).toEqual({ ok: true });
+    expect(latest.messages).toEqual([]);
+    expect(latest.arrivedAt.has(9)).toBe(false);
   });
 
   it.each([

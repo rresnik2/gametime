@@ -34,7 +34,7 @@ type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
 type AuthListener = (event: string, session: Session | null) => void;
 type ChangeFilter = { event: string; schema?: string; table?: string };
 type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
-type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[] };
+type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[]; onStatus?: (status: string) => void };
 
 const FILTERS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'match', 'not', 'or'];
 const MODIFIERS = ['order', 'limit', 'range', 'abortSignal'];
@@ -129,7 +129,10 @@ function createClient() {
         if (type === 'postgres_changes') fake.changes.push({ filter, callback });
         return ch;
       },
-      subscribe: () => ch,
+      subscribe: (onStatus?: (status: string) => void) => {
+        fake.onStatus = onStatus;
+        return ch;
+      },
       unsubscribe: async () => 'ok',
       send: async () => 'ok',
       track: async () => 'ok',
@@ -224,6 +227,10 @@ export const fakeSupabase = {
         callback({ eventType: event, new: row });
       }
     }
+  },
+  /** Reports a channel status (`SUBSCRIBED` after a (re)connect) to every open channel, as Realtime would. */
+  channelStatus(status: string) {
+    for (const ch of state.channels) if (ch.open) ch.onStatus?.(status);
   },
   reset() {
     state = createState();
