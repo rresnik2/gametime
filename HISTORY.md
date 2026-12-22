@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `4668e4c HISTORY.md: Dec 20, #210 and #211 (2026-12-20)`
-- **Last updated:** 2026-12-20, 14 Claude Code session(s) in this file
-- **Most recently active session:** "Check Reece's merges, merge his PRs, D1 status" (last active 2026-12-21)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212), plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Branch when this file was last updated:** `sudip/history`, latest commit `5eae75f HISTORY.md: Dec 20, #212 and #213 (2026-12-20)`
+- **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
+- **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -38,6 +38,7 @@ The full step-by-step record follows, oldest session first.
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
+| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 1 |
 
 ## Where each session ended
 
@@ -290,6 +291,16 @@ The full step-by-step record follows, oldest session first.
 **Claude's last message:**
 
 > CI is running on #213, it had just started. Updating the log and HISTORY.md.
+
+### 15. Open PRs review and fixes
+
+**First prompt:**
+
+> check my open PRs, Reece has requested changes for some. Read it all, then rank it by priority. Then fix/make those necessary chaanges so Reece can merge it when he reviews it.
+
+**Claude's last message:**
+
+> CI is green on nine, with #203's App job still running. Last step is the log and session history.
 
 ---
 
@@ -93143,5 +93154,4925 @@ EOF
 git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git push -q 2>&1 | tail -1; git log -1 --format='%h'; python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Check Reece's merges, merge his PRs, D1 status" 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-history && sed -i "14s/#211 Discover RPCs in \`gametime-wt-55\`)/#211 Discover RPCs in \`gametime-wt-55\`, #212 avatars bucket in \`gametime-wt-20\`, #213 edit profile in \`gametime-wt-15\` stacked on #212)/" HISTORY.md && grep -c 'gametime-wt-15` stacked' HISTORY.md; grep -c -E 'sb_secret_[A-Za-z0-9]{8}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9]{20}|@gmail\.com' HISTORY.md; git commit -qam "HISTORY.md: Dec 20, #212 and #213" && git push -q origin sudip/history 2>&1 | tail -1; git log -1 --format='%h'
 ```
 - **description**: `Update and push the log and HISTORY.md`
+
+---
+
+## Session: Open PRs review and fixes
+
+- Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 05:44
+- Git branches seen: `artifact-logs`
+
+### 🧑 Me (2026-12-22 05:07)
+
+check my open PRs, Reece has requested changes for some. Read it all, then rank it by priority. Then fix/make those necessary chaanges so Reece can merge it when he reviews it.
+
+### 🤖 Claude (2026-12-22 05:07)
+
+I'll start by pulling every open PR and Reece's reviews.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll read all your open PRs and Reece's feedback, rank them, then fix what's blocking each one.`
+- **scope**: `first_task`
+- **items**:
+
+```
+[
+ {
+  "content": "Read open PRs and reviews",
+  "status": "in_progress"
+ },
+ {
+  "content": "Rank by priority",
+  "status": "pending"
+ },
+ {
+  "content": "Make the requested changes",
+  "status": "pending"
+ },
+ {
+  "content": "Test and push each branch",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && gh auth status 2>&1 | grep -i "account" ; gh pr list -R rresnik2/gametime --state open --limit 50 --json number,title,author,headRefName,baseRefName,reviewDecision,mergeable,mergeStateStatus,isDraft,updatedAt,additions,deletions; for r in Sudip-Portfolio The-Biosphere-Realm Mind-Map-Canvas Genome-Phase-Transition; do echo "$r"; gh pr list -R SudipKing/$r --state open; done; git worktree list; git status -sb | head
+```
+- **description**: `List open PRs across project repos and GameTime worktrees`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory && cat gametime-teammate-reece.md close-issues-via-pr.md gametime-pr-handoff-to-reece.md gametime-local-supabase.md sole-authorship.md no-personal-info-in-public-repos.md
+```
+- **description**: `Read saved notes on GameTime conventions`
+
+<details><summary>Result</summary>
+
+```
+✓ Logged in to github.com account SudipKing (keyring)
+  - Active account: true
+[{"additions":10,"author":{"id":"U_kgDOB05kXg","is_bot":false,"login":"rresnik2","name":""},"baseRefName":"main","deletions":0,"headRefName":"docs/daily-pr-check","isDraft":false,"mergeStateStatus":"BEHIND","mergeable":"MERGEABLE","number":214,"reviewDecision":"REVIEW_REQUIRED","title":"Notes: the daily automated PR check","updatedAt":"2026-12-21T23:31:14Z"},{"additions":1192,"author":{"id":"MDQ6VXNlcjczNDk3NDI5","is_bot":false,"login":"SudipKing","name":"Sudip Chaudhary"},"baseRefName":"main","deletions":3,"headRefName":"feat/edit-profile","isDraft":false,"mergeStateStatus":"DIRTY","mergeable":"CONFLICTING","number":213,"reviewDecision":"CHANGES_REQUESTED","title":"Edit profile: photo, username, bio and games, shown at once (P2-APP-07, #15)","updatedAt":"2026-12-22T00:27:12Z"},{"additions":283,"author":{"id":"MDQ6VXNlcjczNDk3NDI5","is_bot":false,"login":"SudipKing","name":"Sudip Chaudhary"},"baseRefName":"main","deletions":0,"headRefName":"feat/discover-rpcs","isDraft":false,"mergeStateStatus":"DIRTY","mergeable":"CONFLICTING","number":211,"reviewDecision":"REVIEW_REQUIRED","title":"Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)","updatedAt":"2026-12-21T05:26:22Z"},{"additions":174,"author":{"id":"MDQ6VXNlcjczNDk3NDI5","is_bot":false,"login":"SudipKing","name":"Sudip Chaudhary"},"baseRefName":"main","deletions":44,"headRefName":"feat/follow-unfollow","isDraft":false,"mergeStateStatus":"DIRTY","mergeable":"CONFLICTING","number":210,"reviewDecision":"REVIEW_REQUIRED","title":"Follow and unfollow: haptic, no double-tap race, profiles stay in step (P3-APP-07, #45)","updatedAt":"2026-12-21T05:15:49Z"},{"additions":40,"author":{"id":"MDQ6VXNlcjczNDk3NDI5","is_bot":false,"login":"SudipKing","name":"Sudip Chaudhary"},"baseRefName":"main","deletions":6,"headRefName":"fix/biosphere-session-before-load","isDraft":false,"mergeStateStatus":"BEHIND","mergeable":"MERGEABLE","number":208,"reviewDecision":"APPROVED","title":"The Biosphere Realm: no error toast when a frame runs before session.js loads","updatedAt":"2026-12-22T00:27:12Z"},{"additions":381,"author":{"id":"MDQ6VXNlcjczNDk3NDI5","is_bot":false,"login":"SudipKing","name":"Sudip Chaudhary"},"baseRefName":"main","deletions":0,"headRefName":"feat/moderation-runbook","isDraft":false,"mergeStateStatus":"BEHIND","mergeable":"MERGEABLE","number":207,"reviewDecision":"APPROVED","title":"Moderation runbook
+… [11,996 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+---
+name: gametime-teammate-reece
+description: "GameTime repo (rresnik2/gametime) is owned by Reece (he/him), the user's teammate; main needs 1 approval + up-to-date branch, squash merges"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 41b8e3eb-2ce3-4975-ade4-e7d403886838
+  modified: 2026-12-01T04:24:57.569Z
+---
+
+GameTime (Artifact 5 in the portfolio) lives at github.com/rresnik2/gametime. The GitHub login rresnik2 is **Reece** (he/him), the user's teammate (not "Ryan").
+
+Repo rules as of 2026-11-30: `main` requires 1 approving review, branches must be up to date with main before merging, merged branches auto-delete, history uses squash merges. Sudip's own PRs need Reece's approval.
+
+**Why:** User corrected the name; repo rules affect how PRs can be merged.
+**How to apply:** Call him Reece. After squash-merging a PR that another PR is stacked on, rebase the stacked one with `git rebase --onto origin/main <old base head>`; a plain merge conflicts.
+---
+name: close-issues-via-pr
+description: "Close GitHub issues only through a PR that finishes the work (Closes #N), never by hand"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 32bcdae1-d038-46fd-bb9d-d934f6d73d99
+  modified: 2026-12-02T19:44:18.960Z
+---
+
+When the user says to close an issue, finish its remaining checklist items and open a PR whose body says `Closes #N`. Do not close the issue by hand with a comment. If an item needs the user to do something (a physical-machine test, a dashboard check), say so and keep the issue open until that's done.
+
+**Why:** On 2026-12-02 I closed gametime #27, #28 and #36 by hand while #28 and #36 still had unfinished items. The user wants issues fixed and closed through PRs, not closed and forgotten.
+**How to apply:** Check the issue's checklist against the repo first. Do the work on a branch, update `PHASE_1_PLAN.md` in the same PR (repo rule), and tick the issue's boxes. See [[gametime-teammate-reece]] for merge rules: Reece must approve Sudip's PRs.
+---
+name: gametime-pr-handoff-to-reece
+description: "GameTime workflow - ignore Vercel checks, finish issues and open PRs; Reece merges and deploys, results checked next session"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: fc12d09e-026c-4856-9c86-e915991f6aa1
+  modified: 2026-12-11T06:20:31.003Z
+---
+
+On GameTime (rresnik2/gametime), ignore the "Vercel – gametime" / "Vercel – ringward" preview checks: only Reece has Vercel, and they often sit pending for 15–30 min. A
+… [4,162 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q --all --prune; for n in 143 145 146 177 180 181 193 196 197 198 199 201 202 203 204 205 206 207 208 210 211 213; do echo "=================== #$n"; gh pr view $n -R rresnik2/gametime --json reviews,comments,statusCheckRollup --jq '(.reviews[]|"REVIEW \(.author.login) \(.state) \(.submittedAt)\n\(.body)\n"),(.comments[]|select(.author.login!="vercel")|"COMMENT \(.author.login) \(.createdAt)\n\(.body)\n"),(.statusCheckRollup|map("\(.name//.context)=\(.conclusion//.state)")|join(" "))'; gh api repos/rresnik2/gametime/pulls/$n/comments --jq '.[]|"INLINE \(.user.login) \(.path):\(.line) \(.body)"'; done > /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/reviews.txt; wc /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/reviews.txt; git log origin/main --format='%h %ad %an %s' --date=iso -25
+```
+- **description**: `Fetch all reviews and comments for my open PRs`
+
+<details><summary>Result</summary>
+
+```
+447  6183 42332 /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/reviews.txt
+5b98316 2026-12-21 15:34:48 -0800 rresnik2 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 2026-12-21 15:31:02 -0800 Sudip Chaudhary Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+9abb528 2026-12-19 21:00:52 -0800 rresnik2 Demo streams: run on Windows too (decision 033) (#200)
+981ad98 2026-12-12 23:34:25 -0800 rresnik2 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+04a7df0 2026-12-12 23:31:40 -0800 rresnik2 Demo live streams without IVS (decision 033) (#195)
+ce59dd0 2026-12-11 20:06:41 -0800 Sudip Chaudhary Notes: Ringward core loop status, 60 fps check still open (P2-GAME-02, #28) (#137)
+a40a9df 2026-12-11 19:58:12 -0800 Sudip Chaudhary Cost and usage check: runbook, read-only scripts, report template (P4-OPS-04, #88) (#183)
+de7f642 2026-12-11 19:51:37 -0800 Sudip Chaudhary OBS guide: error copy, Go Live first, exact screenshot list (P3-DES-01, #68) (#182)
+fbd87f5 2026-12-11 19:45:12 -0800 Sudip Chaudhary Connect OBS: stream key, server and OBS guide (P3-APP-02, #40) (#192)
+3dd0529 2026-12-11 19:38:45 -0800 Sudip Chaudhary Go Live setup: title, game and orientation, create or resume (P3-APP-01) (#191)
+044f5eb 2026-12-11 19:31:10 -0800 Sudip Chaudhary The Biosphere Realm: stream view for phones and cover art (P3-GAME-07, #58) (#190)
+a560300 2026-12-11 19:24:38 -0800 Sudip Chaudhary The Biosphere Realm: deployable build and Vercel config (P3-GAME-06) (#139)
+2656b1f 2026-12-11 19:19:00 -0800 Sudip Chaudhary Edge Functions in CI, and the deploy runbook (P3-OPS-01, #70) (#173)
+d8fa7ca 2026-12-11 19:05:42 -0800 Sudip Chaudhary Ringward: final art, title screen, feedback effects, readability pass (#63, #65, #30) (#188)
+4828727 2026-12-11 18:58:54 -0800 Sudip Chaudhary biosphere-omen Edge Function for viewer omens (P3-DATA-09, #129) (#179)
+0a60227 2026-12-11 18:52:06 -0800 Sudip Chaudhary ringward-launch Edge Function for viewer launches (P3-DATA-07, #107) (#176)
+b89e061 2026-12-11 18:44:07 -0800 Sudip Chaudhary Stream summary stats (P3-DATA-05, #57) (#175)
+e1f00a1 2026-12-11 18:36:52 -0800 Sudip Chaudhary Stop broadcasts with no Go Live at IVS (follow-up to #60) (#184)
+1cb1bf2 2026-12-11 18:28:29 -0800 Sudip Chaudhary Stream caps and lifecycle housekeeping (P3-VID-03 #61, P3-DATA-01 #53) (#174)
+c07d9c7 2026-12-10 13:48:32 -0800 rresnik2 Phase 3 plan:
+… [648 more characters cut]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\338246302135\scratchpad\reviews.txt`
+
+<details><summary>Result</summary>
+
+```
+1	=================== #143
+2	REVIEW rresnik2 COMMENTED 2026-12-03T20:18:27Z
+3	**Changes needed before merge (small).** The channel name, the `private` flag and the `game_sessions` upsert all match the policies on `main`; only public `VITE_` values are used; and the generation counter handles stale async results well.
+4	
+5	1. **A lost session loops forever.** If the refresh token is revoked or expires (signed out elsewhere, or a long sleep), `findStream` still works because `streams` is public, but `ensureSession` fails RLS. The panel then shows "Reconnecting (try N)… row-level security" every 30 s and never offers sign-in again. `src/host/supabase.ts` has no `onAuthStateChange` listener. Listen for `SIGNED_OUT` and go to `signed-out` (or check `getSession()` before retrying), and add a test.
+6	2. **Production needs the `ringward` games row,** which only `seed.sql` has today. #140 adds it, so this depends on #140 being merged and pushed. Please note that in the PR and its end-to-end checklist.
+7	3. Low: once connected, the host keeps the same stream until the connection drops. If that stream ends or a newer one goes live, the panel stays "Connected" to the old channel. Re-check the stream now and then, or watch its status.
+8	4. Low: `findStream`'s `.limit(5)` can miss a live stream that has five newer pending drafts. Filter for `live` first.
+9	5. Nit: "isn't in the build at all" in the description may be overstated. Check that Vite actually drops the chunk when the settings aren't set.
+10	
+11	Not tested end to end against real Supabase (by either of us).
+12	
+13	_Reviewed with Claude Code for Reece._
+14	
+15	
+16	REVIEW rresnik2 DISMISSED 2026-12-12T02:26:35Z
+17	Approving. Every item from my Dec 3 review is fixed and tested.
+18	
+19	One condition before merging: your notes list one end-to-end run against a real Supabase stack as left. Please do that run and note the result here before you merge.
+20	
+21	_Review drafted with Claude Code._
+22	
+23	
+24	REVIEW rresnik2 APPROVED 2026-12-22T00:27:08Z
+25	Approving again. Only merges of `main` were added since the Dec 12 approval, and the end-to-end run it asked for is posted.
+26	
+27	Not blocking:
+28	- After "sign out everywhere", the panel stays Connected until the token refreshes (`games/ringward/src/host/host.ts:222`), as you noted. Fine for now.
+29	- `PHASE_2_PLAN.md` still lists the end-to-end run as left.
+30	
+31	When this merges, merge this branch's final head into #145 first, then `main`; otherwise #145 picks up m
+… [41,387 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && for w in 15 43 45 49 51 54 55 71 103 104 105 35; do d=../gametime-wt-$w; echo "$w $(git -C $d status -sb | head -4 | tr '\n' '|') modules:$(ls -d $d/app/node_modules 2>/dev/null) mb=$(git -C $d merge-base HEAD origin/main | cut -c1-7)"; done; cat AGENTS.md CLAUDE.md 2>/dev/null | head -150; ls; git diff --stat 9abb528 origin/main
+```
+- **description**: `Check worktree states and repo conventions`
+
+<details><summary>Result</summary>
+
+```
+15 ## feat/edit-profile| modules: mb=9abb528
+43 ## feat/chat-overlay| modules: mb=981ad98
+45 ## feat/follow-unfollow| modules: mb=9abb528
+49 ## feat/report-and-block| modules: mb=981ad98
+51 ## feat/chat-filter-settings| modules: mb=981ad98
+54 ## feat/chat-filters| modules: mb=981ad98
+55 ## feat/discover-rpcs| modules: mb=9abb528
+71 ## docs/provider-secrets| modules: mb=981ad98
+103 ## feat/ringward-host-signin| modules: mb=9abb528
+104 ## feat/ringward-viewer-raids| modules: mb=c07d9c7
+105 ## feat/ringward-online-duo| modules: mb=c07d9c7
+35 ## design/hifi-phase3| modules: mb=981ad98
+# GameTime — notes for agents and teammates
+
+GameTime is a vertical, swipe-to-discover feed of live gaming streams (iOS, Android and web from
+one Expo codebase). Read these first:
+
+- `GameTime — Product Plan.pdf`: the product plan (vision, MVP scope, roadmap)
+- [PHASE_2_PLAN.md](PHASE_2_PLAN.md): the current phase (Nov 30 – Dec 18, 2026): order of work, **status** and risks
+- [PHASE_1_PLAN.md](PHASE_1_PLAN.md): Phase 1, still open until its gate; its **status** section lists what's left
+- [docs/backlog.md](docs/backlog.md): Phases 2–4 tickets by phase and workstream, plus the v2 stretch list
+- [docs/decisions/](docs/decisions/): decisions already made, and why
+- [README.md](README.md): setup and commands
+
+## Rule: always update the handover notes
+
+The handover notes are how the next person or agent picks up the work without re-discovering
+it. **Every PR must leave them accurate.** A PR that changes what's true about the project but
+not the notes is incomplete, the same as a PR with failing tests.
+
+The handover notes are:
+
+| File | Holds |
+|---|---|
+| `AGENTS.md` (this file) | How we work, where things live, tooling pitfalls |
+| `PHASE_2_PLAN.md` → **Status** (Phase 1's leftovers: `PHASE_1_PLAN.md`) | What's done and what's open |
+| `docs/decisions/NNN-short-name.md` | One record per decision: context, decision, why, consequences |
+| `README.md` | Setup and commands a human runs |
+
+### Directions for any agent (or person)
+
+Before you finish a task, and before you open or update a PR, go through this list and update
+every note that's now wrong or incomplete, **in the same PR as the work**:
+
+1. **Did you finish or start a tracked item?** Tick or add it in the plan's Status section, and
+   update the "updated" date in its heading.
+2. **Did you or the user make a decision** (a choice between options, a scope change, a vendor,
+   a name, a region, an 
+… [12,122 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && gh api repos/rresnik2/gametime/rules/branches/main --jq '.[]|{type,parameters}' ; gh api repos/rresnik2/gametime/branches/main/protection 2>&1 | head -c 600; echo; for b in feat/ringward-host-signin feat/ringward-viewer-raids docs/provider-secrets feat/chat-overlay feat/report-and-block feat/chat-filter-settings feat/chat-filters feat/edit-profile feat/follow-unfollow feat/discover-rpcs design/hifi-phase3 feat/moderation-runbook feat/live-dashboard; do echo "== $b"; git merge-tree --write-tree --name-only origin/main origin/$b | tail -n +2 | grep -v '^$' | head -20; git diff --name-only origin/main...origin/$b -- supabase/migrations; done; ls -d ../gametime-wt-*/node_modules ../gametime-wt-*/games/ringward/node_modules 2>/dev/null; git config user.email; git ls-tree --name-only origin/main supabase/migrations/ | tail -12; "/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" ps --format '{{.Names}} {{.Status}}' 2>&1 | head -20
+```
+- **description**: `Check branch rules, conflicts, migrations, and local tooling`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && git diff --stat origin/main...HEAD && cat $(git diff --name-only origin/main...HEAD | grep -E 'use-chat\.ts|chat-panel\.tsx|chat-api|chat-overlay\.tsx|chat/.*\.ts$')
+```
+- **description**: `Read the chat PR code`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-15 && git diff --stat origin/main...HEAD && F=$(git diff --name-only origin/main...HEAD | grep -E 'edit-(api|profile)') && echo $F && cat $F`
+- **description**: `Read the edit-profile PR code`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/branches/branch-protection#get-branch-protection","status":"404"}gh: Not Found (HTTP 404)
+
+== feat/ringward-host-signin
+AGENTS.md
+PHASE_2_PLAN.md
+docs/game/hosting-and-interaction.md
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging PHASE_2_PLAN.md
+CONFLICT (content): Merge conflict in PHASE_2_PLAN.md
+Auto-merging docs/game/design.md
+Auto-merging docs/game/hosting-and-interaction.md
+CONFLICT (content): Merge conflict in docs/game/hosting-and-interaction.md
+Auto-merging games/ringward/README.md
+== feat/ringward-viewer-raids
+AGENTS.md
+PHASE_2_PLAN.md
+docs/game/hosting-and-interaction.md
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging PHASE_2_PLAN.md
+CONFLICT (content): Merge conflict in PHASE_2_PLAN.md
+Auto-merging docs/game/design.md
+Auto-merging docs/game/hosting-and-interaction.md
+CONFLICT (content): Merge conflict in docs/game/hosting-and-interaction.md
+Auto-merging games/ringward/README.md
+Auto-merging games/ringward/src/render.ts
+== docs/provider-secrets
+AGENTS.md
+PHASE_3_PLAN.md
+README.md
+docs/decisions/README.md
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+CONFLICT (content): Merge conflict in PHASE_3_PLAN.md
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging docs/decisions/README.md
+CONFLICT (content): Merge conflict in docs/decisions/README.md
+== feat/chat-overlay
+== feat/report-and-block
+AGENTS.md
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+== feat/chat-filter-settings
+merge-tree: origin/feat/chat-filter-settings - not something we can merge
+fatal: bad revision 'origin/main...origin/feat/chat-filter-settings'
+== feat/chat-filters
+merge-tree: origin/feat/chat-filters - not something we can merge
+fatal: bad revision 'origin/main...origin/feat/chat-filters'
+== feat/edit-profile
+merge-tree: origin/feat/edit-profile - not something we can merge
+fatal: bad revision 'origin/main...origin/feat/edit-profile'
+== feat/follow-unfollow
+merge-tree: origin/feat/follow-unfollow - not something we can merge
+fatal: bad revision 'origin/main...origin/feat/follow-unfollow'
+== feat/discover-rpcs
+merge-tree: origin/feat/discover-rpcs - not something we can merge
+fatal: bad revision 'origin/main...origin/feat/discover-rpcs'
+== design/hifi-phase3
+merge-tree: origin/design/hifi-phase3 - not
+… [3,096 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (30.1KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\b8r2khcig.txt
+
+Preview (first 2KB):
+ AGENTS.md                                        |   1 +
+ PHASE_3_PLAN.md                                  |  11 +-
+ src/features/chat/__tests__/chat-list.test.ts    | 103 +++++++
+ src/features/chat/__tests__/chat-ui.test.tsx     | 155 ++++++++++
+ src/features/chat/__tests__/use-chat.test.tsx    | 169 +++++++++++
+ src/features/chat/api.ts                         | 102 +++++++
+ src/features/chat/chat-list.ts                   |  80 ++++++
+ src/features/chat/chat-overlay.tsx               |  84 ++++++
+ src/features/chat/chat-panel.tsx                 | 343 +++++++++++++++++++++++
+ src/features/chat/use-chat.ts                    | 124 ++++++++
+ src/features/feed/__tests__/stream-card.test.tsx |  36 +++
+ src/features/feed/live-feed.tsx                  | 259 +++++++++--------
+ src/features/feed/stream-card.tsx                |  45 ++-
+ src/theme/tokens.ts                              |   2 +
+ 14 files changed, 1399 insertions(+), 115 deletions(-)
+import {
+  CHAT_KEEP,
+  charCount,
+  draftProblem,
+  mergeMessages,
+  OVERLAY_MAX,
+  OVERLAY_SHOW_MS,
+  overlayMessages,
+  removeMessage,
+  withoutBlocked,
+  type ChatMessage,
+} from '../chat-list';
+
+function msg(id: number, overrides: Partial<ChatMessage> = {}): ChatMessage {
+  return {
+    id,
+    stream_id: 'stream-1',
+    user_id: `user-${id}`,
+    username: `viewer${id}`,
+    avatar_url: '',
+    text: `message ${id}`,
+    created_at: new Date(Date.UTC(2026, 11, 12, 20, 0, id)).toISOString(),
+    ...overrides,
+  };
+}
+
+describe('drafts (300 characters, as Postgres counts them)', () => {
+  it('counts an emoji as one character', () => {
+    expect(charCount('gg 🔥')).toBe(4);
+    expect('gg 🔥'.length).toBe(5);
+  });
+
+  it('refuses empty and whitespace-only drafts', () => {
+    expect(draftProblem('')).toBe('empty');
+    expect(draftProblem('   \n ')).toBe('empty');
+  });
+
+  it('allows exactly 300 characters, not 301, and ignores surrounding spaces', () => {
+    expect(draftProblem('a'.repeat(300))).toBeNull();
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (34KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\b5bpm10z6.txt
+
+Preview (first 2KB):
+ AGENTS.md                                          |   2 +
+ PHASE_3_PLAN.md                                    |  11 +
+ package-lock.json                                  |  37 +++
+ package.json                                       |   2 +
+ src/app/(tabs)/profile.tsx                         |   4 +-
+ src/app/_layout.tsx                                |   1 +
+ src/app/profile/edit.tsx                           |  12 +
+ src/features/profile/__tests__/edit-api.test.ts    | 137 ++++++++
+ .../profile/__tests__/edit-profile.test.tsx        | 192 +++++++++++
+ .../profile/__tests__/profile-screens.test.tsx     |  20 ++
+ src/features/profile/edit-api.ts                   | 129 ++++++++
+ src/features/profile/edit-profile.tsx              | 359 +++++++++++++++++++++
+ src/features/profile/full-profile.tsx              |   4 +-
+ src/features/profile/pick-avatar.ts                |  51 +++
+ src/features/profile/use-profile.ts                |  17 +
+ src/test/expo-router.tsx                           |  25 ++
+ src/test/supabase.ts                               |  27 ++
+ .../migrations/20261220000200_avatars_bucket.sql   |  34 ++
+ supabase/tests/avatars.test.sql                    | 131 ++++++++
+ 19 files changed, 1192 insertions(+), 3 deletions(-)
+src/features/profile/__tests__/edit-api.test.ts src/features/profile/__tests__/edit-profile.test.tsx src/features/profile/edit-api.ts src/features/profile/edit-profile.tsx
+import { fakeSupabase } from '@/test/supabase';
+
+import {
+  avatarPath,
+  bioError,
+  deleteAvatar,
+  gamesError,
+  onProfileEdited,
+  ProfileSaveError,
+  saveProfile,
+  showProfileEdit,
+  uploadAvatar,
+  type ProfileEdit,
+} from '../edit-api';
+import { base64ToArrayBuffer, centreSquare } from '../pick-avatar';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-image-picker', () => ({}));
+jest.mock('expo-image-manipulator', () => ({ SaveFormat: { JPEG: 'jpeg' } }));
+
+const ME = 'user-1';
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git config --get-all remote.origin.fetch; git config remote.origin.url; git fetch origin '+refs/heads/*:refs/remotes/origin/*' --prune 2>&1 | tail -40; for w in 15 43 45 49 51 54 55 71 103 104 105 35 history; do d=../gametime-wt-$w; b=$(git -C $d branch --show-current); echo "$b local=$(git -C $d rev-parse --short HEAD) origin=$(git rev-parse --short origin/$b) dirty=$(git -C $d status --porcelain | wc -l)"; done; echo; for b in feat/ringward-host-signin feat/ringward-viewer-raids docs/provider-secrets feat/chat-overlay feat/report-and-block feat/chat-filter-settings feat/chat-filters feat/edit-profile feat/follow-unfollow feat/discover-rpcs design/hifi-phase3 feat/moderation-runbook feat/live-dashboard; do echo "== $b: $(git merge-tree --write-tree --name-only origin/main origin/$b | grep '^CONFLICT' | sed 's/.* in //' | tr '\n' ' ')"; git diff --name-only origin/main...origin/$b -- supabase/migrations; done
+```
+- **description**: `Refresh all remote branches and recompute conflicts`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\b8r2khcig.txt`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\b5bpm10z6.txt`
+
+<details><summary>Result</summary>
+
+```
++refs/heads/main:refs/remotes/origin/main
+https://github.com/rresnik2/gametime
+From https://github.com/rresnik2/gametime
+ - [deleted]         (none)                  -> origin/ci/edge-functions
+ - [deleted]         (none)                  -> origin/docs/close-28-core-loop
+ - [deleted]         (none)                  -> origin/docs/cost-usage-check
+ - [deleted]         (none)                  -> origin/docs/obs-guide-errors
+ - [deleted]         (none)                  -> origin/feat/biosphere-deploy
+ - [deleted]         (none)                  -> origin/feat/biosphere-omen
+ - [deleted]         (none)                  -> origin/feat/biosphere-readability
+ - [deleted]         (none)                  -> origin/feat/go-live-setup
+ - [deleted]         (none)                  -> origin/feat/ringward-final-art
+ - [deleted]         (none)                  -> origin/feat/ringward-launch
+ - [deleted]         (none)                  -> origin/feat/stream-caps-housekeeping
+ - [deleted]         (none)                  -> origin/feat/stream-key-guide
+ - [deleted]         (none)                  -> origin/feat/stream-summary
+ - [deleted]         (none)                  -> origin/fix/stop-unclaimed-broadcasts
+ * [new branch]      design/hifi-phase3      -> origin/design/hifi-phase3
+ * [new branch]      docs/daily-pr-check     -> origin/docs/daily-pr-check
+ * [new branch]      docs/obs-guide-screenshots -> origin/docs/obs-guide-screenshots
+ * [new branch]      docs/playtest-1-in-app  -> origin/docs/playtest-1-in-app
+   e3eb617..dadff1d  docs/provider-secrets   -> origin/docs/provider-secrets
+ * [new branch]      docs/ringward-obs-phone-check -> origin/docs/ringward-obs-phone-check
+   a607db6..7134b7f  feat/biosphere-host-omens -> origin/feat/biosphere-host-omens
+ * [new branch]      feat/biosphere-stream-panel -> origin/feat/biosphere-stream-panel
+ * [new branch]      feat/chat-filter-settings -> origin/feat/chat-filter-settings
+ * [new branch]      feat/chat-filters       -> origin/feat/chat-filters
+ * [new branch]      feat/discover-rpcs      -> origin/feat/discover-rpcs
+ * [new branch]      feat/edit-profile       -> origin/feat/edit-profile
+   785905d..fd0d819  feat/fallback-loop      -> origin/feat/fallback-loop
+ * [new branch]      feat/follow-unfollow    -> origin/feat/follow-unfollow
+   c13b5b9..7c47260  feat/live-dashboard     -> origin/feat/live-dashboard
+ * [new branch]      feat/moderation-runbook -> origin/feat/moderation-runbook
+   c5f196d..2d73c8d  feat/ringw
+… [1,910 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1	 AGENTS.md                                        |   1 +
+2	 PHASE_3_PLAN.md                                  |  11 +-
+3	 src/features/chat/__tests__/chat-list.test.ts    | 103 +++++++
+4	 src/features/chat/__tests__/chat-ui.test.tsx     | 155 ++++++++++
+5	 src/features/chat/__tests__/use-chat.test.tsx    | 169 +++++++++++
+6	 src/features/chat/api.ts                         | 102 +++++++
+7	 src/features/chat/chat-list.ts                   |  80 ++++++
+8	 src/features/chat/chat-overlay.tsx               |  84 ++++++
+9	 src/features/chat/chat-panel.tsx                 | 343 +++++++++++++++++++++++
+10	 src/features/chat/use-chat.ts                    | 124 ++++++++
+11	 src/features/feed/__tests__/stream-card.test.tsx |  36 +++
+12	 src/features/feed/live-feed.tsx                  | 259 +++++++++--------
+13	 src/features/feed/stream-card.tsx                |  45 ++-
+14	 src/theme/tokens.ts                              |   2 +
+15	 14 files changed, 1399 insertions(+), 115 deletions(-)
+16	import {
+17	  CHAT_KEEP,
+18	  charCount,
+19	  draftProblem,
+20	  mergeMessages,
+21	  OVERLAY_MAX,
+22	  OVERLAY_SHOW_MS,
+23	  overlayMessages,
+24	  removeMessage,
+25	  withoutBlocked,
+26	  type ChatMessage,
+27	} from '../chat-list';
+28	
+29	function msg(id: number, overrides: Partial<ChatMessage> = {}): ChatMessage {
+30	  return {
+31	    id,
+32	    stream_id: 'stream-1',
+33	    user_id: `user-${id}`,
+34	    username: `viewer${id}`,
+35	    avatar_url: '',
+36	    text: `message ${id}`,
+37	    created_at: new Date(Date.UTC(2026, 11, 12, 20, 0, id)).toISOString(),
+38	    ...overrides,
+39	  };
+40	}
+41	
+42	describe('drafts (300 characters, as Postgres counts them)', () => {
+43	  it('counts an emoji as one character', () => {
+44	    expect(charCount('gg 🔥')).toBe(4);
+45	    expect('gg 🔥'.length).toBe(5);
+46	  });
+47	
+48	  it('refuses empty and whitespace-only drafts', () => {
+49	    expect(draftProblem('')).toBe('empty');
+50	    expect(draftProblem('   \n ')).toBe('empty');
+51	  });
+52	
+53	  it('allows exactly 300 characters, not 301, and ignores surrounding spaces', () => {
+54	    expect(draftProblem('a'.repeat(300))).toBeNull();
+55	    expect(draftProblem('a'.repeat(301))).toBe('too-long');
+56	    expect(draftProblem(`  ${'a'.repeat(300)}  `)).toBeNull();
+57	    expect(draftProblem('🔥'.repeat(300))).toBeNull();
+58	  });
+59	});
+60	
+61	describe('mergeMessages', () => {
+62	  it('keeps one copy of a message delivered twice and sorts oldest first', () => {
+63	    const merged = mergeMessag
+… [31,618 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1	 AGENTS.md                                          |   2 +
+2	 PHASE_3_PLAN.md                                    |  11 +
+3	 package-lock.json                                  |  37 +++
+4	 package.json                                       |   2 +
+5	 src/app/(tabs)/profile.tsx                         |   4 +-
+6	 src/app/_layout.tsx                                |   1 +
+7	 src/app/profile/edit.tsx                           |  12 +
+8	 src/features/profile/__tests__/edit-api.test.ts    | 137 ++++++++
+9	 .../profile/__tests__/edit-profile.test.tsx        | 192 +++++++++++
+10	 .../profile/__tests__/profile-screens.test.tsx     |  20 ++
+11	 src/features/profile/edit-api.ts                   | 129 ++++++++
+12	 src/features/profile/edit-profile.tsx              | 359 +++++++++++++++++++++
+13	 src/features/profile/full-profile.tsx              |   4 +-
+14	 src/features/profile/pick-avatar.ts                |  51 +++
+15	 src/features/profile/use-profile.ts                |  17 +
+16	 src/test/expo-router.tsx                           |  25 ++
+17	 src/test/supabase.ts                               |  27 ++
+18	 .../migrations/20261220000200_avatars_bucket.sql   |  34 ++
+19	 supabase/tests/avatars.test.sql                    | 131 ++++++++
+20	 19 files changed, 1192 insertions(+), 3 deletions(-)
+21	src/features/profile/__tests__/edit-api.test.ts src/features/profile/__tests__/edit-profile.test.tsx src/features/profile/edit-api.ts src/features/profile/edit-profile.tsx
+22	import { fakeSupabase } from '@/test/supabase';
+23	
+24	import {
+25	  avatarPath,
+26	  bioError,
+27	  deleteAvatar,
+28	  gamesError,
+29	  onProfileEdited,
+30	  ProfileSaveError,
+31	  saveProfile,
+32	  showProfileEdit,
+33	  uploadAvatar,
+34	  type ProfileEdit,
+35	} from '../edit-api';
+36	import { base64ToArrayBuffer, centreSquare } from '../pick-avatar';
+37	
+38	jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+39	jest.mock('expo-image-picker', () => ({}));
+40	jest.mock('expo-image-manipulator', () => ({ SaveFormat: { JPEG: 'jpeg' } }));
+41	
+42	const ME = 'user-1';
+43	const KART = { id: 'kart', name: 'Kart Racing', color: '#B388FF' };
+44	const PUZZLE = { id: 'puzzle', name: 'Puzzle', color: '#FFD60A' };
+45	const MOBA = { id: 'moba', name: 'MOBA', color: '#3D8BFF' };
+46	const BEFORE: ProfileEdit = { username: 'nova', bio: 'Hi', avatarUrl: null, games: [KART, PUZZLE] };
+47	const url = (path: string) => `http://127.0.0.1:54321/storage/v1/object/public/avatars/${path}`;
+… [35,488 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **items**:
+
+```
+[
+ {
+  "content": "Read open PRs and rank them",
+  "status": "completed"
+ },
+ {
+  "content": "#213 edit profile: avatar data loss",
+  "status": "in_progress"
+ },
+ {
+  "content": "#198 chat: four fixes",
+  "status": "pending"
+ },
+ {
+  "content": "#202 report and block: four fixes",
+  "status": "pending"
+ },
+ {
+  "content": "#145 raids: build break, checkbox, conflicts",
+  "status": "pending"
+ },
+ {
+  "content": "#180 runbook: zsh prompt",
+  "status": "pending"
+ },
+ {
+  "content": "Clear conflicts on #201, #211, #210, #199, #203",
+  "status": "pending"
+ },
+ {
+  "content": "Push, check CI, reply to Reece",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+- **intro**: `Reviews are read and ranked; I'm fixing them in priority order.`
+- **scope**: `first_task`
+
+<details><summary>Result</summary>
+
+```
+Plan shown (9 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && cat src/components/ui/avatar.tsx; ls src/components/ui/__tests__ src/components/__tests__ 2>/dev/null; cat src/test/expo-router.tsx src/test/supabase.ts; cat src/features/profile/use-profile.ts; git merge origin/main 2>&1 | tail -5; git diff
+```
+- **description**: `Read helpers and merge main into the edit-profile branch`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && git diff --stat origin/feat/chat-overlay...HEAD; cat src/features/feed/live-feed.tsx src/features/feed/use-feed.ts`
+- **description**: `Read feed code on the report-and-block branch`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && ls src/features/safety src/features/safety/__tests__; cat src/features/safety/*.tsx src/features/safety/*.ts`
+- **description**: `Read the safety feature code`
+
+<details><summary>Result</summary>
+
+```
+import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
+
+import { colors } from '@/theme/tokens';
+
+import { AppText } from './app-text';
+
+export type AvatarProps = {
+  username: string;
+  uri?: string | null;
+  size?: number;
+};
+
+export function Avatar({ username, uri, size = 40 }: AvatarProps) {
+  const shape = { width: size, height: size, borderRadius: size / 2 };
+  if (uri) {
+    return (
+      <Image
+        source={{ uri }}
+        style={[styles.base, shape]}
+        accessibilityLabel={`${username}'s avatar`}
+      />
+    );
+  }
+  return (
+    <View
+      style={[styles.base, styles.fallback, shape]}
+      accessible
+      accessibilityLabel={`${username}'s avatar`}>
+      <AppText variant="bodyStrong" style={{ fontSize: size * 0.4, lineHeight: size * 0.5 }}>
+        {username.charAt(0).toUpperCase()}
+      </AppText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: { borderWidth: 2, borderColor: colors.text },
+  fallback: {
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+src/components/ui/__tests__:
+live-pill.test.tsx
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+
+/**
+ * A stand-in for `expo-router` in component tests (P2-OPS-03): no navigator, just `router` methods
+ * to assert on. Swap it in per test file:
+ *
+ *   jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+ *
+ * `mockRouter`'s functions are cleared before every test (see `src/test/setup.ts`). Set the route's
+ * params with `setSearchParams()`.
+ */
+
+let searchParams: Record<string, string | undefined> = {};
+
+export const mockRouter = {
+  push: jest.fn(),
+  replace: jest.fn(),
+  navigate: jest.fn(),
+  dismissTo: jest.fn(),
+  back: jest.fn(),
+  canGoBack: jest.fn(() => false),
+  setParams: jest.fn(),
+};
+
+export function setSearchParams(params: Record<string, string | undefined>) {
+  searchParams = params;
+}
+
+type PreventRemoveCallback = (options: { data: { action: unknown }; repeat: () => void }) => void;
+let preventRemove: { prevent: boolean; callback?: PreventRemoveCallback } = { prevent: false };
+
+/** What `usePreventRemove` last asked for: whether leaving is blocked now. */
+export function isLeavingPrevented() {
+  return preventRemove.prevent;
+}
+
+/**
+ * Tries to leave the screen (a back gesture, or `router.back()`), as the navigator would: if the
+ * screen prevents it
+… [22,933 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   7 +-
+ src/app/(tabs)/profile.tsx                         |   4 +-
+ src/app/_layout.tsx                                |  23 +-
+ src/app/settings/blocked.tsx                       |   3 +
+ src/app/settings/index.tsx                         |   3 +
+ src/features/chat/__tests__/use-chat.test.tsx      |  20 ++
+ src/features/chat/chat-panel.tsx                   |  42 ++-
+ src/features/chat/use-chat.ts                      |  21 +-
+ .../feed/__tests__/use-feed-block.test.tsx         |  32 ++
+ src/features/feed/live-feed.tsx                    |  32 +-
+ src/features/feed/stream-card.tsx                  |  20 +-
+ src/features/feed/use-feed.ts                      |  12 +
+ src/features/profile/full-profile.tsx              |  46 ++-
+ src/features/safety/__tests__/safety.test.tsx      | 235 +++++++++++++
+ src/features/safety/api.ts                         | 100 ++++++
+ src/features/safety/safety-provider.tsx            | 381 +++++++++++++++++++++
+ src/features/safety/settings-screens.tsx           | 237 +++++++++++++
+ src/test/render.tsx                                |   5 +-
+ 19 files changed, 1199 insertions(+), 25 deletions(-)
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Haptics from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { LivePill } from '@/components/ui/live-pill';
+import { useAuth } from '@/features/auth/session';
+import { ChatPanel } from '@/features/chat/chat-panel';
+import { useChat } from '@/features/chat/use-chat';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { useSafety } from '@/features/safety/safety-provider';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import 
+… [27,278 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+src/features/safety:
+__tests__
+api.ts
+safety-provider.tsx
+settings-screens.tsx
+
+src/features/safety/__tests__:
+safety.test.tsx
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import {
+  blockUser,
+  fileReport,
+  REPORT_DETAILS_MAX,
+  REPORT_REASONS,
+  reportTitle,
+  type ReportReason,
+  type ReportTarget,
+  type SafetyUser,
+} from './api';
+
+type ActionsOptions = { onViewProfile?: () => void };
+
+type Safety = {
+  /** The ⋯ menu for a stream (W4), a chat message (R0) or a profile: report, block, view profile. */
+  openActions: (target: ReportTarget, options?: ActionsOptions) => void;
+  /** The report flow (R1 → R2 → R3). */
+  report: (target: ReportTarget) => void;
+  /** "Block nova?" (B1). */
+  block: (user: SafetyUser) => void;
+};
+
+const SafetyContext = createContext<Safety | null>(null);
+
+type Open =
+  | { kind: 'actions'; target: ReportTarget; options: ActionsOptions }
+  | { kind: 'report'; target: ReportTarget }
+  | { kind: 'block'; user: SafetyUser }
+  | null;
+
+/**
+ * Report and block (P3-APP-11), from anywhere in the app: one menu, one report flow and one block
+ * dialog, so every place that offers them (the feed's ⋯, a chat message, a profile) behaves the
+ * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
+ * block through `onBlockChange` (./api).
+ */
+export function SafetyProvider({ children }: { children: ReactNode }) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [open, setOpen] = useState<Open>(null);
+  const close = useCallback(() => setOpen(null), []);
+
+  const guard = useCallback(
+    (next: Exclude<Open, null>) => {
+      if (!viewerId) {
+        setOpen(null);
+        router.push('/auth/sign-up');
+        return;
+      }
+      setOpen(next);
+    },
+    [viewerId],
+  );
+
+  const value = useMemo<Safety>(
+    () => ({
+      openActions: (target, options = {}) => guard({ kind: 'actions', target, options }),
+      report: (target) => guar
+… [25,278 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:10)
+
+Now the #213 fix. I also covered one path the review didn't mention: if the request times out after the server has already saved the row, Discard would hit the same data loss.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $SP/union.py <<'E'
+import re,sys
+# keep both sides of every conflict (ours, then theirs)
+for f in sys.argv[1:]:
+    s=open(f,encoding='utf-8',newline='').read()
+    n=len(re.findall(r'^<<<<<<< ',s,flags=re.M))
+    s=re.sub(r'^<<<<<<< [^\n]*\n(.*?)^=======\r?\n(.*?)^>>>>>>> [^\n]*\n',lambda m:m.group(1)+m.group(2),s,flags=re.M|re.S)
+    open(f,'w',encoding='utf-8',newline='').write(s); print(f,n)
+E
+cat > $SP/p213.py <<'E'
+import sys
+def sub(f,pairs):
+    s=open(f,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in pairs:
+        assert s.count(a)==1,(f,s.count(a),a[:70]); s=s.replace(a,b)
+    open(f,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+sub('src/features/profile/edit-api.ts',[
+("""    readonly field: 'username' | 'bio' | 'games' | null = null,
+  ) {""","""    readonly field: 'username' | 'bio' | 'games' | null = null,
+    /**
+     * The profile row may have been saved even so: the request failed without an answer from the
+     * database (a dropped connection), so the new photo may already be the live one.
+     */
+    readonly maybeSaved = false,
+  ) {"""),
+(""" * database's checks have the final say (username format and uniqueness, bio length).
+ */
+export async function saveProfile(userId: string, before: ProfileEdit, after: ProfileEdit): Promise<void> {
+  const supabase = getSupabase();
+""",""" * database's checks have the final say (username format and uniqueness, bio length).
+ *
+ * These are separate requests, so one can fail after another was saved. `onSaved` is called after
+ * each with what the database holds now; the caller must treat that as the saved profile, even if
+ * this then throws.
+ */
+export async function saveProfile(
+  userId: string,
+  before: ProfileEdit,
+  after: ProfileEdit,
+  onSaved: (now: ProfileEdit) => void = () => undefined,
+): Promise<void> {
+  const supabase = getSupabase();
+"""),
+("""      throw new ProfileSaveError("Couldn't save your profile. Check your connection and try again.");
+    }
+""","""      throw new ProfileSaveError("Couldn't save your profile. Check your connection and try again.", null, !error.code);
+    }
+    onSaved({ ...after, games: before.games });
+"""),
+("""    if (error) throw new ProfileSaveError("Couldn't save your games. Try again.", 'games');
+  }
+  if (removed""","""    if (error) throw new ProfileSaveError("Couldn't save your games. Try again.", 'games');
+    onSaved({ ...after, games: [...before.games, ...after.games.filter((g) => !beforeIds.has(g.id))] });
+  }
+  if (removed"""),
+])
+sub('src/features/profile/edit-profile.tsx',[
+("import { useCallback, useEffect, useMemo, useState } from 'react';","import { useCallback, useEffect, useMemo, useRef, useState } from 'react';"),
+("""  /** A photo uploaded here but not saved: nothing will use it, so it goes. */
+  const dropUnsavedPhoto = useCallback(() => {
+    if (saved && avatarUrl !== saved.avatarUrl) deleteAvatar(avatarUrl, userId);
+  }, [saved, avatarUrl, userId]);
+
+  usePreventRemove(dirty && !done, ({ repeat }) => {
+""","""  // A photo whose save got no answer: the live profile may already point to it.
+  const maybeLivePhoto = useRef<string | null>(null);
+  /** A photo uploaded here but not saved: nothing will use it, so it goes. */
+  const dropUnsavedPhoto = useCallback(() => {
+    if (saved && avatarUrl !== saved.avatarUrl && avatarUrl !== maybeLivePhoto.current) deleteAvatar(avatarUrl, userId);
+  }, [saved, avatarUrl, userId]);
+
+  // While saving, leaving waits: the save goes back by itself, or fails and says so.
+  usePreventRemove((dirty || saving) && !done, ({ repeat }) => {
+    if (saving) return;
+"""),
+("""    setSaving(true);
+    showProfileEdit(userId, edit);
+    try {
+      await saveProfile(userId, saved, edit);
+    } catch (error) {
+      showProfileEdit(userId, saved);
+""","""    setSaving(true);
+    showProfileEdit(userId, edit);
+    // What the database holds, kept up to date as each part is saved.
+    let current = saved;
+    try {
+      await saveProfile(userId, saved, edit, (now) => {
+        // The new photo is live, so the old one can go; from here on Discard must not delete it.
+        if (now.avatarUrl !== current.avatarUrl) deleteAvatar(current.avatarUrl, userId);
+        current = now;
+        setLoad((l) => (l.status === 'ready' ? { ...l, saved: now } : l));
+      });
+    } catch (error) {
+      showProfileEdit(userId, current);
+"""),
+("""      setServerError({ field: failure.field, message: failure.message });
+""","""      if (failure.maybeSaved) maybeLivePhoto.current = edit.avatarUrl;
+      setServerError({ field: failure.field, message: failure.message });
+"""),
+("""    if (edit.avatarUrl !== saved.avatarUrl) deleteAvatar(saved.avatarUrl, userId);
+    setSaving(false);
+""","""    setSaving(false);
+"""),
+("""        <Pressable accessibilityRole="button" onPress={back} hitSlop={spacing.sm} style={styles.barButton}>
+""","""        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: saving }}
+          disabled={saving}
+          onPress={back}
+          hitSlop={spacing.sm}
+          style={styles.barButton}>
+"""),
+])
+sub('src/components/ui/avatar.tsx',[
+("import { StyleSheet, View } from 'react-native';","import { useState } from 'react';\nimport { StyleSheet, View } from 'react-native';"),
+("""export function Avatar({ username, uri, size = 40 }: AvatarProps) {
+""","""/** A round picture, or the username's initial when there's none or it doesn't load (a deleted file). */
+export function Avatar({ username, uri, size = 40 }: AvatarProps) {
+  const [failedUri, setFailedUri] = useState<string | null>(null);
+"""),
+("  if (uri) {","  if (uri && uri !== failedUri) {"),
+("""        source={{ uri }}
+""","""        source={{ uri }}
+        onError={() => setFailedUri(uri)}
+"""),
+])
+sub('src/features/profile/__tests__/edit-profile.test.tsx',[
+("""  it('says so when the 
+… [5,467 more characters cut]
+```
+- **description**: `Apply the edit-profile fixes and run its tests`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+import { render, screen } from '@testing-library/react-native';
+
+import { formatViewerCount, LivePill } from '../live-pill';
+
+describe('formatViewerCount', () => {
+  it.each([
+    [0, '0'],
+    [999, '999'],
+    [1000, '1K'],
+    [1243, '1.2K'],
+    [1_500_000, '1.5M'],
+  ])('formats %d as %s', (input, expected) => {
+    expect(formatViewerCount(input)).toBe(expected);
+  });
+});
+
+describe('LivePill', () => {
+  it('labels the viewer count for screen readers', async () => {
+    await render(<LivePill viewerCount={1243} />);
+    expect(screen.getByLabelText('Live, 1.2K watching')).toBeTruthy();
+AGENTS.md 1
+PHASE_3_PLAN.md 1
+diff --git a/AGENTS.md b/AGENTS.md
+index 1a9fada..529d007 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -125,6 +125,7 @@ the notes: open a small `docs/…` PR for them.
+ | App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
+ | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocked_me(other)` (signed in only: has this person blocked me?); tests in `supabase/tests/feed.test.sql` and `rls.test.sql` |
+ | Avatars | Storage bucket `avatars` (P2-DATA-03, migration `20261220000200`): public, at most 2 MB, JPEG, PNG or WebP. Files go under `<user id>/`; storage policies let a signed-in user write, replace, delete and list only their own folder. Public files are served by URL without a policy, so nobody can list other people's avatars. `profiles.avatar_url` holds the public URL. Tests in `supabase/tests/avatars.test.sql` (direct deletes on `storage.objects` need `storage.allow_delete_query`) |
++| Edit profile | `src/app/profile/edit.tsx` → `src/features/profile/edit-profile.tsx` (P2-APP-07, wireframe P3); saving and avatar uploads in `edit-api.ts`, picking and cropping in `pick-avatar.ts` (`expo-image-picker`, `expo-image-manipulator`). `showProfileEdit`/`onProfileEdited` keep every profile on screen in step, like `onFollowSaved` for follows. Feed ca
+… [6,481 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-15 && sed -i "s/'error', { error: 'gone' }/'error', { nativeEvent: { error: 'gone' } }/" src/components/ui/__tests__/avatar.test.tsx
+git add AGENTS.md PHASE_3_PLAN.md && git commit -qm "Merge main into feat/edit-profile" 
+python -I - <<'E'
+f='PHASE_3_PLAN.md';s=open(f,encoding='utf-8',newline='').read()
+a="deleted. Save shows the change on every profile on screen at once and rolls back with a message\n  if it fails."
+nl='\r\n' if '\r\n' in s else '\n'; a=a.replace('\n',nl); assert s.count(a)==1
+s=s.replace(a,a+" The profile row and the games are separate requests: what's saved is tracked after each,"+nl+"  so a partial save never deletes the live photo, and the screen can't be left while saving.")
+s=s.replace("Sudip Dec 20, 2026, stacked on #20's PR: `/profile/edit`","Sudip Dec 20, 2026 (PR #213): `/profile/edit`")
+open(f,'w',encoding='utf-8',newline='').write(s)
+f='AGENTS.md';s=open(f,encoding='utf-8',newline='').read()
+a="Feed cards keep the avatar they loaded until the next refresh |"; assert s.count(a)==1
+s=s.replace(a,"Feed cards keep the avatar they loaded until the next refresh; `Avatar` shows the initial when a picture doesn't load (a replaced photo's file is deleted) |")
+open(f,'w',encoding='utf-8',newline='').write(s)
+E
+npm run -s lint 2>&1 | tail -15; npm run -s typecheck 2>&1 | tail; npx jest 2>&1 | grep -E "^(FAIL|Tests|Test Suites|  ●)"; git status --short
+```
+- **description**: `Finish #213: notes, lint, typecheck, full tests`
+- **timeout**: `600000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && cat src/features/chat/__tests__/use-chat.test.tsx src/features/chat/__tests__/chat-ui.test.tsx; cat src/features/feed/stream-card.tsx; grep -n "ChatPanel" -A8 src/features/feed/live-feed.tsx; diff src/test/supabase.ts ../gametime-wt-49/src/test/supabase.ts; diff src/test/supabase.ts ../gametime-wt-40/src/test/supabase.ts; cat src/features/chat/use-chat.ts > /dev/null; diff src/features/chat/use-chat.ts ../gametime-wt-49/src/features/chat/use-chat.ts;  diff src/features/chat/chat-panel.tsx ../gametime-wt-49/src/features/chat/chat-panel.tsx
+```
+- **description**: `Read chat tests and the stacked branch's differences`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40 && cat $(git grep -l "useStreamRow" -- src | grep -v test | head -2 | sort -u) | head -120; git diff origin/main...HEAD -- src/test; ls /c/Users/sncha/gametime-wt-49/src/features/feed/__tests__; cat /c/Users/sncha/gametime-wt-49/src/features/feed/__tests__/use-feed-block.test.tsx
+```
+- **description**: `See how the live dashboard refetches on reconnect`
+
+<details><summary>Result</summary>
+
+```
+env: load .env.local
+env: export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY EXPO_PUBLIC_SUPABASE_URL
+FAIL src/features/legal/__tests__/documents.test.ts (6.662 s)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts (6.662 s)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+Test Suites: 1 failed, 22 passed, 23 total
+Tests:       2 failed, 156 passed, 158 total
+ M AGENTS.md
+ M PHASE_3_PLAN.md
+ M src/components/ui/avatar.tsx
+ M src/features/profile/__tests__/edit-api.test.ts
+ M src/features/profile/__tests__/edit-profile.test.tsx
+ M src/features/profile/edit-api.ts
+ M src/features/profile/edit-profile.tsx
+?? src/components/ui/__tests__/avatar.test.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (82.4KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\b3kik5ha0.txt
+
+Preview (first 2KB):
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
+import { Text } from 'react-native';
+
+import { clearAuthorCache } from '@/features/chat/api';
+import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+type Chat = ReturnType<typeof useChat>;
+let latest: Chat;
+
+function Harness({ streamId, active }: { streamId: string; active: boolean }) {
+  const chat = useChat(streamId, active);
+  useEffect(() => {
+    latest = chat;
+  });
+  return (
+    <>
+      <Text testID="status">{chat.status}</Text>
+      <Text testID="messages">{chat.messages.map((m) => `${m.username}: ${m.text}`).join(' | ')}</Text>
+    </>
+  );
+}
+
+const historyRows = [
+  // Newest first, as the query asks for.
+  { id: 2, stream_id: 's1', user_id: 'u2', text: 'nice block', created_at: '2026-12-12T20:00:02Z', profiles: { username: 'kartqueen', avatar_url: null } },
+  { id: 1, stream_id: 's1', user_id: 'u1', text: 'hi', created_at: '2026-12-12T20:00:01Z', profiles: { username: 'nightowl', avatar_url: null } },
+];
+
+function answerProfiles() {
+  fakeSupabase.onTable('profiles', (q: TableQuery) => {
+    const id = q.filters.find((f) => f.column === 'id')?.value;
+    return { data: { username: id === 'me' ? 'sudip' : `user_${id}`, avatar_url: null } };
+  });
+}
+
+beforeEach(() => {
+  clearAuthorCache();
+});
+
+it('loads the history oldest first, then adds live messages for this stream only', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />);
+
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+...
+</persisted-output>
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import * as Haptics from 'expo-haptics';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { AppState, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { formatViewerCount, LivePill } from '@/components/ui/live-pill';
+import { getSupabase } from '@/lib/supabase';
+import { colors, radius, spacing } from '@/theme/tokens';
+
+import { endMyStream, fetchStream, type ActiveStream } from './api';
+import { ConnectObs } from './connect-obs';
+
+const MAX_WIDTH = 560;
+
+type StreamUpdate = { id: string; status?: string; started_at?: string | null; viewer_count?: number };
+
+/**
+ * The stream as it changes: the video webhook turns it `live` (P3-VID-02), the viewer-count job
+ * updates `viewer_count`, and housekeeping or OBS stopping can end it. Realtime on this one row.
+ *
+ * Realtime only sends changes while the channel is connected, so the row is also read again each
+ * time the channel (re)subscribes and when the app comes back to the foreground (or the browser tab
+ * is shown again). Otherwise a dashboard left in the background could stay on "Waiting for OBS…"
+ * after the stream went live, or show LIVE after it ended.
+ */
+export function useStreamRow(initial: ActiveStream): [ActiveStream, (s: ActiveStream) => void] {
+  const [stream, setStream] = useState(initial);
+  const instance = useId();
+  useEffect(() => {
+    let current = true;
+    const refetch = () => {
+      fetchStream(initial.id).then(
+        (row) => {
+          // An ended stream never comes back, whatever a slower read says.
+          if (current && row) setStream((s) => (s.status === 'ended' ? s : { ...s, status: row.status, startedAt: row.startedAt, viewerCount: row.viewerCount }));
+        },
+        (error) => console.warn('Refreshing the stream failed', error),
+      );
+    };
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refetch();
+    });
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refetch();
+    };
+    const web = Platform.OS === 'web' && typeof document !== 'undefined';
+    if (web) document.addEventListener('visibilitychange', onVisible);
+
+    const supabase = getSupabase();
+    const
+… [6,166 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-15 && file docs/legal/terms.md; git diff --stat origin/main -- docs/legal src/features/legal; git add -A && git commit -qm "Edit profile: a partial save never deletes the live photo; can't leave while saving" && git log --oneline -3
+```
+- **description**: `Confirm legal-doc failures are line-ending only; commit #213`
+
+**Tool call — `Bash`**
+
+- **command**: `sed -n '50,420p' "/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/2383f828-63a8-429c-8310-d89f06c44a35/tool-results/b3kik5ha0.txt"`
+- **description**: `Read chat tests part 1`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+F="/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/2383f828-63a8-429c-8310-d89f06c44a35/tool-results/b3kik5ha0.txt"; wc -l "$F"; sed -n '421,760p' "$F" | cut -c1-220; echo ======TAIL; tail -150 "$F"
+```
+- **description**: `Read stream card and stacked-branch differences`
+
+<details><summary>Result</summary>
+
+```
+docs/legal/terms.md: exported SGML document, ASCII text, with very long lines (314), with CRLF line terminators
+warning: in the working copy of 'src/features/profile/__tests__/edit-api.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/__tests__/edit-profile.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/edit-api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/profile/edit-profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/__tests__/avatar.test.tsx', LF will be replaced by CRLF the next time Git touches it
+6b5a8cc Edit profile: a partial save never deletes the live photo; can't leave while saving
+b386bb0 Merge main into feat/edit-profile
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+  expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi | kartqueen: nice block', { exact: false });
+  expect(fakeSupabase.unanswered).toEqual([]);
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 3, stream_id: 's1', user_id: 'u3', text: 'gg', created_at: '2026-12-12T20:00:03Z' });
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 4, stream_id: 'other', user_id: 'u4', text: 'wrong stream', created_at: '2026-12-12T20:00:04Z' });
+  });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('user_u3: gg', { exact: false }));
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('wrong stream', { exact: false });
+  // A live message counts as new for the collapsed overlay; history doesn't.
+  expect(latest.arrivedAt.has(3)).toBe(true);
+  expect(latest.arrivedAt.has(1)).toBe(false);
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'DELETE', { id: 1 });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nightowl: hi', { exact: false });
+});
+
+it('hides messages from accounts the viewer blocked, in history and live', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', { data: [{ blocked_id: 'u2' }] });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+  expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi', { exact: false });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nice block', { exact: false });
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u2', text: 'still blocked', created_at: '2026-12-12T20:00:05Z' });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('still blocked', { exact: false });
+});
+
+it('only listens while active: the channel closes when the card leaves the screen', async () => {
+  fakeSupabase.onTable('chat_messages', { data: [] });
+  const view = await renderWithApp(<Harness streamId="s1" active={false} />);
+  expect(fakeSupabase.openChannels).toEqual([]);
+  expect(screen.getByTestId('status')).toHaveTextContent('idle');
+
+  await view.rerender(<Harness streamId="s1" active />);
+  await waitFor(() => e
+… [13,986 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+2128 /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/2383f828-63a8-429c-8310-d89f06c44a35/tool-results/b3kik5ha0.txt
+        <View style={[styles.scrimBand, { opacity: 0.15 }]} />
+        <View style={[styles.scrimBand, { opacity: 0.35 }]} />
+        <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
+      </View>
+
+      {/* Under the "Stream ended" overlay these are covered, so screen readers skip them too
+          (the overlay has its own Follow button). */}
+      <View
+        pointerEvents="box-none"
+        aria-hidden={!!item.ended}
+        style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+        <View style={styles.meta} pointerEvents="box-none">
+          {chat && !chatDocked && !chatOpen ? (
+            <ChatOverlay
+              messages={chat.messages}
+              arrivedAt={chat.arrivedAt}
+              streamerId={item.streamer_id}
+              reducedMotion={reducedMotion}
+              onOpen={() => onChatOpenChange?.(true)}
+            />
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${item.streamer_username}'s profile`}
+            onPress={() => onOpenProfile(item)}
+            hitSlop={spacing.xs}
+            style={styles.streamer}>
+            <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
+            <AppText variant="bodyStrong" numberOfLines={1}>
+              {item.streamer_username}
+            </AppText>
+          </Pressable>
+          <AppText numberOfLines={2}>{item.title}</AppText>
+          <GameChip name={item.game_name} color={item.game_color} />
+        </View>
+        <View style={styles.rail}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
+            accessibilityState={{ selected: item.is_followed }}
+            onPress={() => onFollow(item)}
+            style={styles.railButton}>
+            <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
+            <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
+          </Pressable>
+          {chat && !chatDocked ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Chat"
+              accessibilityHint="Shows every message and the mess
+… [15,575 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && git diff origin/feat/chat-overlay...HEAD -- src/features/chat src/features/feed/live-feed.tsx src/features/feed/stream-card.tsx src/test src/app; cat src/features/safety/__tests__/safety.test.tsx | head -150; cat src/features/feed/use-playback-allowed.ts; grep -rn "KeyboardAvoidingView" src --include=*.tsx | grep -v import; grep -n "softwareKeyboard\|edgeToEdge" app.json; grep -n '"react-native"\|"expo"' package.json; git log --oneline -6; git -C ../gametime-wt-51 log --oneline -8
+```
+- **description**: `Read what #202 changes over the chat branch`
+
+<details><summary>Result</summary>
+
+```
+diff --git a/src/app/(tabs)/profile.tsx b/src/app/(tabs)/profile.tsx
+index 245145f..eb5d80b 100644
+--- a/src/app/(tabs)/profile.tsx
++++ b/src/app/(tabs)/profile.tsx
+@@ -12,8 +12,8 @@ import { colors, spacing } from '@/theme/tokens';
+ 
+ /**
+  * The Profile tab (P2-APP-06, wireframe P1). Signed out: the way into sign-up and log-in. Signed
+- * in: your own profile. Edit profile (P2-APP-07) and Settings (P3-APP-11) are Phase 3; until then
+- * Log out and the terms sit at the bottom.
++ * in: your own profile, with Settings (P3-APP-11) behind the bar's gear. Log out and the terms
++ * also stay at the bottom, so they work even when the profile doesn't load.
+  */
+ export default function ProfileScreen() {
+   const { session, loading, signOut } = useAuth();
+diff --git a/src/app/_layout.tsx b/src/app/_layout.tsx
+index 78f5c72..e3b7858 100644
+--- a/src/app/_layout.tsx
++++ b/src/app/_layout.tsx
+@@ -10,6 +10,7 @@ import { StatusBar } from 'expo-status-bar';
+ import { useEffect } from 'react';
+ 
+ import { AuthProvider } from '@/features/auth/session';
++import { SafetyProvider } from '@/features/safety/safety-provider';
+ import { colors } from '@/theme/tokens';
+ 
+ SplashScreen.preventAutoHideAsync();
+@@ -47,15 +48,19 @@ export default function RootLayout() {
+ 
+   return (
+     <AuthProvider>
+-      <ThemeProvider value={navigationTheme}>
+-        <StatusBar style="light" />
+-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+-          <Stack.Screen name="(tabs)" />
+-          <Stack.Screen name="onboarding" />
+-          <Stack.Screen name="auth" />
+-          <Stack.Screen name="u/[username]" />
+-        </Stack>
+-      </ThemeProvider>
++      <SafetyProvider>
++        <ThemeProvider value={navigationTheme}>
++          <StatusBar style="light" />
++          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
++            <Stack.Screen name="(tabs)" />
++            <Stack.Screen name="onboarding" />
++            <Stack.Screen name="auth" />
++            <Stack.Screen name="u/[username]" />
++            <Stack.Screen name="settings/index" />
++            <Stack.Screen name="settings/blocked" />
++          </Stack>
++        </ThemeProvider>
++      </SafetyProvider>
+     </AuthProvider>
+   );
+ }
+diff --git a/src/app/settings/blocked.tsx b/src/app/settings/blocked.tsx
+new file mode 100644
+index 0000000..7bd3e3b
+--- /dev/null
++++ b/src/app/settings/blocked.tsx
+@@ -0,0 +
+… [25,182 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $SP/lib.py <<'E'
+def sub(f,pairs):
+    s=open(f,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in pairs:
+        assert s.count(a)==1,(f,s.count(a),a[:90]); s=s.replace(a,b)
+    open(f,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+cat > $SP/p198.py <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('src/features/chat/use-chat.ts',[
+(""" * is closed when the card leaves the screen, and the history is loaded again when it comes back.
+ * Messages from accounts the viewer has blocked are left out.
+ */""",""" * is closed when the card leaves the screen, and the history is loaded again when it comes back.
+ * Messages from accounts the viewer has blocked are left out: until the block list has loaded,
+ * live messages are held back rather than shown.
+ *
+ * Realtime only delivers while the channel is connected, so the history (and block list) is read
+ * again each time the channel (re)subscribes, and merged by id.
+ */"""),
+("""  const instance = useId();
+
+  useEffect(() => {
+    blockedRef""","""  const instance = useId();
+  // The stream shown now, for a send that finishes after the viewer moved to another one.
+  const streamRef = useRef(streamId);
+  useEffect(() => {
+    streamRef.current = streamId;
+  }, [streamId]);
+
+  useEffect(() => {
+    blockedRef"""),
+("""    let live = true;
+    // Loading""","""    let live = true;
+    // Live messages that arrived before the block list did; null once it has loaded.
+    let held: ChatMessage[] | null = [];
+    // Loading"""),
+("""      if (!live || blockedRef.current.has(message.user_id)) return;
+      if (!arrivedAt.has(message.id)) arrivedAt.set(message.id, Date.now());
+""","""      if (!live) return;
+      if (held) {
+        held.push(message);
+        return;
+      }
+      if (blockedRef.current.has(message.user_id)) return;
+      if (!arrivedAt.has(message.id)) arrivedAt.set(message.id, Date.now());
+"""),
+("""    const supabase = getSupabase();
+    // Subscribe""","""    const load = async () => {
+      try {
+        const [history, blockedIds] = await Promise.all([
+          fetchRecentMessages(streamId),
+          viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
+        ]);
+        if (!live) return;
+        blockedRef.current = blockedIds;
+        setBlocked(blockedIds);
+        setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
+        setStatus('ready');
+        const waiting = held ?? [];
+        held = null;
+        waiting.forEach(add);
+      } catch (error) {
+        if (!live) return;
+        console.warn('Loading chat failed', error);
+        // A failed reload keeps the chat that's already showing.
+        if (held) setStatus('error');
+      }
+    };
+
+    const supabase = getSupabase();
+    // Subscribe"""),
+("""      .subscribe();
+
+    (async () => {
+      try {
+        const [history, blockedIds] = await Promise.all([
+          fetchRecentMessages(streamId),
+          viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
+        ]);
+        if (!live) return;
+        blockedRef.current = blockedIds;
+        setBlocked(blockedIds);
+        setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
+        setStatus('ready');
+      } catch (error) {
+        if (!live) return;
+        console.warn('Loading chat failed', error);
+        setStatus('error');
+      }
+    })();
+""","""      .subscribe((channelStatus: string) => {
+        // The first connect too: a message sent between the first read and the join would be missed.
+        if (live && channelStatus === 'SUBSCRIBED') load();
+      });
+    // Don't wait for Realtime to show the history: it may be slow to connect, or down.
+    load();
+"""),
+("""        if (row?.id""","""        if (row?.id""") if False else ("""        const saved = await sendMessage(streamId, viewerId, text, author);
+""","""        const saved = await sendMessage(streamId, viewerId, text, author);
+        // The viewer has moved on: this message belongs to the other stream's chat.
+        if (streamRef.current !== streamId) return { ok: true };
+"""),
+("""  return useMemo(
+    () => ({ messages, status,""","""  // Right after a switch the state still holds the last stream's messages until the effect clears it.
+  const shown = useMemo(
+    () => (messages.every((m) => m.stream_id === streamId) ? messages : messages.filter((m) => m.stream_id === streamId)),
+    [messages, streamId],
+  );
+
+  return useMemo(
+    () => ({ messages: shown, status,"""),
+("    [messages, status, arrivedAt, viewerId, send, retry],","    [shown, status, arrivedAt, viewerId, send, retry],"),
+])
+sub('src/features/chat/chat-list.ts',[
+("""export function removeMessage(""","""/** How many messages are newer than `seen` (the newest one the viewer had scrolled to). */
+export function countNewer(messages: ChatMessage[], seen: ChatMessage): number {
+  return messages.filter((m) => compare(m, seen) > 0).length;
+}
+
+export function removeMessage("""),
+])
+sub('src/features/chat/chat-panel.tsx',[
+("import { router } from 'expo-router';","import { router, useIsFocused } from 'expo-router';"),
+("import { CHAT_MAX_CHARS, charCount, draftProblem,","import { CHAT_MAX_CHARS, charCount, countNewer, draftProblem,"),
+("  Platform,\n",""),
+("""  const [atEnd, setAtEnd] = useState(true);
+  const [unseen, setUnseen] = useState(0);
+  const lastCount = useRef(messages.length);
+""","""  const focused = useIsFocused();
+  // Scrolled up: the newest message there was at that moment. Null while following the newest.
+  const [seen, setSeen] = useState<ChatMessage | null>(null);
+  const atEnd = !seen;
+  // By message, not by list length: the list stops growing at CHAT_KEEP.
+  const unseen = seen ? countNewer(messages, seen) : 0;
+  const newest = messages.at(-1);
+  const newestId = newest?.
+… [10,498 more characters cut]
+```
+- **description**: `Merge main and apply the chat fixes, then test`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Auto-merging AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+[33m  ▲ fireEvent: "scroll" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<RCTScrollView />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+FAIL src/features/feed/__tests__/stream-card.test.tsx (32.781 s)
+  ● chat on the card (P3-APP-05) › open: the panel shows over the card and closes again
+
+    Couldn't find a focus context. Make sure the component is rendered inside your app's route tree. This is most likely a bug in expo-router. Please report it at https://github.com/expo/expo/issues.
+
+    [0m [90m 52 |[39m   [36mconst[39m { messages[33m,[39m status[33m,[39m signedIn } [33m=[39m chat[33m;[39m
+     [90m 53 |[39m   [36mconst[39m listRef [33m=[39m useRef[33m<[39m[33mFlatList[39m[33m<[39m[33mChatMessage[39m[33m>>[39m([36mnull[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 54 |[39m   [36mconst[39m focused [33m=[39m useIsFocused()[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 55 |[39m   [90m// Scrolled up: the newest message there was at that moment. Null while following the newest.[39m
+     [9
+… [1,881 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-43 && head -20 src/features/feed/__tests__/stream-card.test.tsx; grep -n -A12 "P3-APP-05" PHASE_3_PLAN.md | cut -c1-200; grep -n "| Chat" AGENTS.md | cut -c1-900; git log --oneline -2
+```
+- **description**: `Look at the stream-card test header and chat notes`
+
+<details><summary>Result</summary>
+
+```
+import { act, render, screen, userEvent } from '@testing-library/react-native';
+
+import { ENDED_ADVANCE_SECONDS, StreamCard } from '@/features/feed/stream-card';
+import type { FeedItem } from '@/features/feed/feed-list';
+import { feedRow } from '@/test/fixtures';
+
+type PlayerProps = { uri: string; active: boolean; muted: boolean; onPhaseChange?: (phase: string) => void };
+
+// The real player needs expo-video's native view; the card only decides what it should do.
+const mockPlayer = jest.fn<void, [PlayerProps]>();
+jest.mock('@/features/player/stream-player', () => {
+  const { View } = jest.requireActual('react-native');
+  const { createElement } = jest.requireActual('react');
+  return {
+    StreamPlayer: (props: PlayerProps) => {
+      mockPlayer(props);
+      return createElement(View, { testID: 'player' });
+    },
+  };
+});
+126:- [ ] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
+127-  1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
+128-  limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
+129-  wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`
+130-  (#9B82FF, the hi-fi's readable violet).
+131-  **Left:** the joined landscape view's lower-left placement (needs #93), long-press → report
+132-  (#49), and the ☺ emoji picker (the system keyboard has emoji)
+133-
+134-**Not started:** the rest of Reece's Phase 3 tickets.
+135-
+136-**Not built, and not in any ticket yet**
+137-- "Forgot password?" on log-in (carried from PHASE_2_PLAN.md)
+138-
+--
+150:| 6 (Dec 21–25) | **Review Sudip's open PRs first** (the rest merged Dec 11, 2026): #180, #143 → #145, #181, #193, #177. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until the
+151-| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-1
+152-| 8 (Jan 4–8) | #55 P3-DATA-03 Discover RPCs (game tiles and live counts; no search results) · #46 P3-APP-08 Discover · #47 P3-APP-09 game page · #106 P3-APP-15 Raid sheet · #127 P3-APP-16 O
+153-
+154-Weeks 6–8 hold 12, 13 and 25 points. Phase 2's pace was about that, but week 8 is too full: **if
+155-week 7 ends with #41 not merged, the next cuts are** #32, then #17, then #15 + #20, then #93 (a
+156-new scope decision). The safety tickets (#54
+… [1,138 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-43 && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('src/features/feed/__tests__/stream-card.test.tsx',[("type PlayerProps = {","jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);\n\ntype PlayerProps = {")])
+sub('AGENTS.md',[("closed when the card leaves the screen), `chat-overlay.tsx`","closed when the card leaves the screen; live messages are held until the block list has loaded, and history is read again on every `SUBSCRIBED`), `chat-overlay.tsx`")])
+sub('PHASE_3_PLAN.md',[("  (#9B82FF, the hi-fi's readable violet).\n","  (#9B82FF, the hi-fi's readable violet). Reece's Dec 21, 2026 review is fixed.\n"),
+("  **Left:** the joined landscape view's","  **Left:** a check on an Android phone (the keyboard doesn't cover the message box or close after a\n  send; back works with a profile open over the chat), the joined landscape view's")])
+E
+npx jest 2>&1 | grep -E "^(FAIL|Tests|  ●)"; npx tsc --noEmit|tail -5; npm run -s lint | tail -5; git add -A 2>/dev/null; git commit -qm "Chat: hold messages until the block list loads, refetch on reconnect, no mixing between streams" ; git log --oneline -1; git status -s
+```
+- **description**: `Fix test mock, update notes, run all tests, commit #198`
+- **timeout**: `600000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && sed -n 1,80p src/features/feed/__tests__/feed-states.test.tsx; cat src/test/fixtures.ts* | head -50; sed -n 150,240p src/features/safety/__tests__/safety.test.tsx; grep -n "dropEnded" -A8 src/features/feed/feed-list.ts
+```
+- **description**: `Read feed and safety tests for #202`
+
+<details><summary>Result</summary>
+
+```
+FAIL src/features/legal/__tests__/documents.test.ts
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+Tests:       2 failed, 172 passed, 174 total
+e34dd30 Chat: hold messages until the block list loads, refetch on reconnect, no mixing between streams
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { FlatList } from 'react-native';
+
+import { setLocalFavorites } from '@/features/favorites/store';
+import { EndCard, NobodyLive } from '@/features/feed/cold-start';
+import { LiveFeed } from '@/features/feed/live-feed';
+import { mockRouter } from '@/test/expo-router';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+jest.mock('@/features/player/stream-player', () => {
+  const { View } = jest.requireActual('react-native');
+  const { createElement } = jest.requireActual('react');
+  // `player:<url>:playing` for the card that plays, `…:paused` for its neighbours.
+  return {
+    StreamPlayer: ({ uri, active }: { uri: string; active: boolean }) =>
+      createElement(View, { testID: `player:${uri}:${active ? 'playing' : 'paused'}` }),
+  };
+});
+
+describe('cold-start pieces (C0–C2, P2-APP-08)', () => {
+  it('C0: says nobody is live, lists who usually is, and offers Go Live', async () => {
+    const row = usuallyLiveRow();
+    const onFollow = jest.fn();
+    const user = userEvent.setup();
+    await render(<NobodyLive rows={[row]} onFollow={onFollow} topInset={0} />);
+
+    expect(screen.getByRole('header', { name: "Nobody's live right now" })).toBeOnTheScreen();
+    expect(screen.getByText('Most streams start in the evening.')).toBeOnTheScreen();
+    expect(screen.getByText('Live 2 h ago · Ringward')).toBeOnTheScreen();
+
+    await user.press(screen.getByRole('button', { name: 'Follow nightowl' }));
+    expect(onFollow).toHaveBeenCalledWith(row);
+    await user.press(screen.getByRole('button', { name: 'Go live' }));
+    expect(mockRouter.navigate).toHaveBeenCalledWith('/go-live');
+  });
+
+  it('C0 with nobody to suggest: no "Usually live" section', async () => {
+    await render(<NobodyLive rows={[]} onFollow={jest.fn()} topInset={0} />);
+
+    expect(screen.queryByRole('header', { name: 'Usually live' })).not.toBeOnTheScreen();
+    expect(screen.queryByText('Most streams start in the evening.')).not.toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Go live' })).toBeOnTheScreen();
+  });
+
+  it('C2: lists the streams that are live and jumps back to them', 
+… [7,628 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && git merge feat/chat-overlay 2>&1 | grep -i conflict; git diff | head -80; grep -n "Modal\|useSafety\|safety\." -r src/features/profile/*.tsx; grep -rn "View profile" src --include=*.test.tsx; grep -n -A10 "P3-APP-11 " PHASE_3_PLAN.md | cut -c1-220; grep -n "Report and block\|safety-provider" AGENTS.md | cut -c1-900
+```
+- **description**: `Merge updated chat branch into report-and-block`
+
+<details><summary>Result</summary>
+
+```
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in src/features/chat/use-chat.ts
+CONFLICT (content): Merge conflict in src/features/feed/live-feed.tsx
+Automatic merge failed; fix conflicts and then commit the result.
+diff --cc AGENTS.md
+index 214b8df,7f65ba9..0000000
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@@ -123,9 -123,9 +123,13 @@@ the notes: open a small `docs/…` PR f
+  | Go Live | `src/app/(tabs)/go-live.tsx`: `GoLiveGate` (16+, G0) around `StreamSetup` (`src/features/go-live/stream-setup.tsx`, G1, P3-APP-01). `api.ts`: `createStream()` inserts a `pending` stream (`title`, `game_id`, `orientation`) and, when `streams_one_active_per_user` refuses it (23505), returns the existing pending/live one; `fetchActiveStream()` resumes it on open. `?game=<id>` pre-fills the game. While the stream is `pending` the screen shows G2, `ConnectObs` (`connect-obs.tsx`, P3-APP-02): server and key from `create-live-stream` (`ingest.ts`; the key is hidden until revealed, never logged; reset asks first), and the OBS steps from `obs-guide.ts` sized for the stream's orientation. **`obs-guide.ts` holds the in-app copy of `docs/obs-setup.md`; change both together.** Copy buttons are web only (no clipboard module in the native apps yet; they show selectable text). The dashboard (P3-APP-03) isn't built yet |
+  | Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
+  | App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
+- | Chat | `src/features/chat/` (P3-APP-05, #43): `use-chat.ts` (the on-screen card's history, then Realtime INSERT/DELETE on `chat_messages`; closed when the card leaves the screen), `chat-overlay.tsx` (W1, collapsed: newest 4, each fades after 6 s; the rail's Chat button opens it), `chat-panel.tsx` (W2: sheet on phones, docked column from 1024 px wide), pure logic in `chat-list.ts` (300 characters as `char_length` counts them). One `useChat` in `live-feed.tsx` 
+… [10,937 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:21)
+
+"View profile" has the same iOS problem Reece raised: it closes the safety Modal and opens the mini-profile Modal in the same update. I'll fix that along with his four points.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $SP/p202.py <<'E'
+import sys,re; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('src/features/safety/safety-provider.tsx',[
+("import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';\nimport { Modal, Pressable,",
+ "import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';\nimport { KeyboardAvoidingView, Modal, Platform, Pressable,"),
+(""" * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
+ * block through `onBlockChange` (./api).
+ */""",""" * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
+ * block through `onBlockChange` (./api).
+ *
+ * All of it is one `Modal` whose contents change: iOS can refuse to present a modal while another
+ * is closing, so going from the menu to a report must not close one and open another.
+ */"""),
+("""  const close = useCallback(() => setOpen(null), []);
+""","""  const close = useCallback(() => setOpen(null), []);
+  // Runs once the modal has gone ("View profile" may open a modal of its own).
+  const afterClose = useRef<(() => void) | null>(null);
+  const runAfterClose = useCallback(() => {
+    const run = afterClose.current;
+    afterClose.current = null;
+    run?.();
+  }, []);
+  const closeThen = useCallback(
+    (run: () => void) => {
+      setOpen(null);
+      if (Platform.OS !== 'ios') {
+        run();
+        return;
+      }
+      afterClose.current = run;
+      // In case iOS never reports the dismissal.
+      setTimeout(runAfterClose, DISMISS_FALLBACK_MS);
+    },
+    [runAfterClose],
+  );
+"""),
+("""  return (
+    <SafetyContext.Provider value={value}>
+      {children}
+      {open?.kind === 'actions' ? (
+        <ActionsSheet
+          target={open.target}
+          onViewProfile={open.options.onViewProfile}
+          onReport={() => setOpen({ kind: 'report', target: open.target })}
+          onBlock={() => setOpen({ kind: 'block', user: open.target.user })}
+          onClose={close}
+        />
+      ) : null}
+      {open?.kind === 'report' && viewerId ? <ReportFlow target={open.target} viewerId={viewerId} onClose={close} /> : null}
+      {open?.kind === 'block' && viewerId ? <BlockDialog user={open.user} viewerId={viewerId} onClose={close} /> : null}
+    </SafetyContext.Provider>
+  );""","""  const shown = viewerId ? open : null;
+  const onViewProfile = shown?.kind === 'actions' ? shown.options.onViewProfile : undefined;
+  return (
+    <SafetyContext.Provider value={value}>
+      {children}
+      <Modal
+        visible={!!shown}
+        transparent
+        animationType={shown?.kind === 'block' ? 'fade' : 'slide'}
+        onRequestClose={close}
+        onDismiss={runAfterClose}
+        statusBarTranslucent>
+        {shown?.kind === 'actions' ? (
+          <ActionsSheet
+            target={shown.target}
+            onViewProfile={onViewProfile ? () => closeThen(onViewProfile) : undefined}
+            onReport={() => setOpen({ kind: 'report', target: shown.target })}
+            onBlock={() => setOpen({ kind: 'block', user: shown.target.user })}
+            onClose={close}
+          />
+        ) : null}
+        {shown?.kind === 'report' && viewerId ? <ReportFlow target={shown.target} viewerId={viewerId} onClose={close} /> : null}
+        {shown?.kind === 'block' && viewerId ? <BlockDialog user={shown.user} viewerId={viewerId} onClose={close} /> : null}
+      </Modal>
+    </SafetyContext.Provider>
+  );"""),
+("const SafetyContext = createContext","/** Longer than iOS's modal closing animation. */\nconst DISMISS_FALLBACK_MS = 700;\n\nconst SafetyContext = createContext"),
+("""    <Modal visible transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+      <Pressable style={styles.backdrop}""","""    // The report's details box is at the bottom: the sheet moves up (and scrolls) over the keyboard.
+    <KeyboardAvoidingView behavior="padding" style={styles.flex}>
+      <Pressable style={styles.backdrop}"""),
+("""        {children}
+      </View>
+    </Modal>""","""        {children}
+      </View>
+    </KeyboardAvoidingView>"""),
+("""          onPress={() => {
+            onClose();
+            onViewProfile();
+          }}
+""","""          onPress={onViewProfile}
+"""),
+("""    <Modal visible transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
+      <View style={styles.dialogBackdrop}>
+        <View style={styles.dialog} accessibilityViewIsModal>""","""    <View style={styles.dialogBackdrop}>
+      <View style={styles.dialog} accessibilityViewIsModal>"""),
+("""disabled={sending} onPress={confirm} />
+        </View>
+      </View>
+    </Modal>""","""disabled={sending} onPress={confirm} />
+      </View>
+    </View>"""),
+("    maxHeight: '85%',\n","    maxHeight: '85%',\n    flexShrink: 1,\n"),
+])
+# re-indent dialog body by -2
+f='src/features/safety/safety-provider.tsx'; s=open(f,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in s else '\n'; L=s.split(nl)
+a=next(i for i,l in enumerate(L) if 'styles.dialog} accessibilityViewIsModal' in l)
+b=next(i for i in range(a,len(L)) if 'onPress={confirm}' in L[i])
+for i in range(a+1,b+1): L[i]=L[i][2:]
+open(f,'w',encoding='utf-8',newline='').write(nl.join(L))
+
+sub('src/features/chat/use-chat.ts',[
+("""  // Blocked here (a chat message, a profile)""","""  // Blocks and unblocks made while this chat is open. A block list read before one of them was
+  // saved can arrive after it, so these are applied on top.
+  const blockChanges = useRef(new Map<string, boolean>());
+  // Blocked here (a chat message, a profile)"""),
+("""        const next = new Set(blockedRef.current);
+""","""        blockChanges.current.set(userId, isBlocked);
+        const next = new Set(blockedRef.current);
+"""),
+("""        if (!live) return;
+        blockedRef.current = blockedIds;
+""","""        if (!live) return;
+        for (const [use
+… [8,569 more characters cut]
+```
+- **description**: `Resolve #202 merge, apply its fixes, and test`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+[('          <ChatPanel\n', '          {/* Keyed by stream, so a draft, an error or the scroll position never carries over to the next one. */}\n          <ChatPanel\n            key={active.stream_id}\n'), ('            onMessageActions={openMessageActions}\n', '')]
+AGENTS.md 1
+441-      {chatDocked && active && feed.status === 'ready' ? (
+442-        <View style={styles.dock}>
+443-          {/* Keyed by stream, so a draft, an error or the scroll position never carries over to the next one. */}
+444-          <ChatPanel
+445-            key={active.stream_id}
+446-            chat={chat}
+447-            streamerId={active.streamer_id}
+448-            readOnly={!!active.ended}
+449:            variant="docked"
+450-            onMessageActions={openMessageActions}
+451-          />
+452-        </View>
+453-      ) : null}
+src/features/safety/__tests__/safety.test.tsx(141,33): error TS2339: Property 'UNSAFE_getAllByType' does not exist on type 'Screen'.
+
+C:\Users\sncha\gametime-wt-49\src\features\safety\__tests__\safety.test.tsx
+  1:10  warning  'act' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+[39m
+
+[39m
+
+[39m
+
+[39m
+
+[39m
+
+[39m
+
+[39m
+
+[39m
+
+[39m
+FAIL src/features/safety/__tests__/safety.test.tsx (31.903 s)
+  ● menu and block (W4, R0, B1) › swaps the contents of one Modal, so iOS never presents one while another closes
+
+    TypeError: _reactNative.screen.UNSAFE_getAllByType is not a function
+
+    [0m [90m 139 |[39m     [36mconst[39m user [33m=[39m userEvent[33m.[39msetup()[33m;[39m
+     [90m 140 |[39m     [36mawait[39m renderWithApp([33m<[39m[33mOpener[39m action[33m=[39m[32m"actions"[39m [33m/[39m[33m>[39m[33m,[39m { session[33m:[39m fakeSession([33mVIEWER[39m) })[33m;[39m
+    [31m[1m>[22m[39m[90m 141 |[39m     [36mconst[39m modals [33m=[39m () [33m=>[39m screen[33m.[39m[33mUNSAFE_getAllByType[39m([33mModal[39m)[33m;[39m
+     [90m     |[39m                                 [31m[1m^[22m[39m
+     [90m 142 |[39m     [36mawait[39m user[33m.[39mpress(screen[33m.[39mgetByRole([32m'button'[39m[33m,[39m { name[33m:[39m [32m'Open'[39m }))[33m;[39m
+     [90m 143 |[39m     [36mconst[39m menu [33m=[39m modals()[33m;[39m
+     [90m 144 |[39m     expect(menu)[33m.[39mtoHaveLength([35m1[39m)[33m;[39m[0m
+
+      at UNSAFE_getAllByType (src/features/safety/__tests__/safety.test.tsx:141:33)
+      at Object.modals (src/featur
+… [482 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && sed -n 80,330p src/features/feed/__tests__/feed-states.test.tsx`
+- **description**: `See how feed tests scroll the list`
+
+<details><summary>Result</summary>
+
+```
+it('shows C0 when nobody is live, with the device’s games for a signed-out viewer', async () => {
+    await setLocalFavorites(['game-1', 'game-2', 'game-3']);
+    fakeSupabase.onRpc('get_feed', { data: [] });
+    fakeSupabase.onRpc('get_usually_live', { data: [usuallyLiveRow()] });
+    await renderFeed();
+
+    expect(await screen.findByRole('header', { name: "Nobody's live right now" })).toBeOnTheScreen();
+    expect(await screen.findByText('nightowl')).toBeOnTheScreen();
+    const feedCall = fakeSupabase.calls.rpc.find((c) => c.name === 'get_feed');
+    expect(feedCall?.args).toMatchObject({ mode: 'for_you', favorite_game_ids: ['game-1', 'game-2', 'game-3'] });
+  });
+
+  it('ends a short feed with C2 instead of looping', async () => {
+    fakeSupabase.onRpc('get_feed', {
+      data: [feedRow(), feedRow({ stream_id: 'stream-2', streamer_username: 'kartqueen', title: 'Kart practice' })],
+    });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    await renderFeed();
+
+    expect(await screen.findByText('Ringward speedruns', {}, { timeout: 2000 })).toBeOnTheScreen();
+    expect(screen.getByText('1 of 2 live')).toBeOnTheScreen();
+    expect(screen.getByText('2 streams live right now')).toBeOnTheScreen();
+  });
+
+  it('counts the viewer on the stream on screen (P2-DATA-06)', async () => {
+    fakeSupabase.onRpc('get_feed', {
+      data: [feedRow(), feedRow({ stream_id: 'stream-2', streamer_username: 'kartqueen', title: 'Kart practice' })],
+    });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    fakeSupabase.onRpc('heartbeat_stream', { data: null });
+    await renderFeed();
+
+    expect(await screen.findByText('Ringward speedruns', {}, { timeout: 2000 })).toBeOnTheScreen();
+    await waitFor(() => expect(fakeSupabase.calls.rpc.some((c) => c.name === 'heartbeat_stream')).toBe(true));
+    const beats = fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream');
+    expect(beats.map((c) => c.args?.target_stream)).toEqual([feedRow().stream_id]);
+    expect(beats[0].args?.anon_key).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it('offers to try again when the feed fails to load', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fakeSupabase.onRpc('get_feed', { error: { message: 'offline' } });
+    const user = userEvent.setup();
+    await renderFeed();
+
+    expect(await screen.findByText("Couldn't load the feed")).toBeOnTheScreen();
+    fakeSupabase.onRpc('get_feed', { data: [feedRow()] });
+    f
+… [4,939 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-49 && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('src/features/safety/safety-provider.tsx',[("      <Modal\n        visible={!!shown}","      <Modal\n        testID=\"safety-modal\"\n        visible={!!shown}")])
+sub('src/features/safety/__tests__/safety.test.tsx',[
+("import { act, fireEvent,","import { fireEvent,"),("import { Modal, Platform,","import { Platform,"),
+("    const modals = () => screen.UNSAFE_getAllByType(Modal);\n",""),
+("    const menu = modals();\n    expect(menu).toHaveLength(1);\n","    const menu = screen.getByTestId('safety-modal');\n"),
+("    expect(modals()).toHaveLength(1);\n    expect(modals()[0]).toBe(menu[0]);\n","    // The same instance, not a second modal.\n    expect(screen.getByTestId('safety-modal')).toBe(menu);\n"),
+])
+sub('src/features/feed/__tests__/feed-states.test.tsx',[
+("""  // The 5 s countdown itself""","""  it('moves to the next stream, in view, when the streamer on screen is blocked (P3-APP-11)', async () => {
+    const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+    fakeSupabase.onRpc('get_feed', {
+      data: [1, 2, 3, 4].map((n) =>
+        feedRow({ stream_id: `stream-${n}`, streamer_id: `streamer-${n}`, title: `Title ${n}`, playback_url: `https://example.test/stream-${n}.m3u8` }),
+      ),
+    });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    fakeSupabase.onRpc('heartbeat_stream', { data: null });
+    fakeSupabase.onTable('blocks', { error: null });
+    await renderFeed(true);
+    await screen.findByText('Title 1');
+    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+    await fireEvent.scroll(screen.root!.queryAll((n) => n.type === 'RCTScrollView')[0], {
+      nativeEvent: {
+        contentOffset: { x: 0, y: 844 * 2 },
+        contentSize: { width: 390, height: 844 * 4 },
+        layoutMeasurement: { width: 390, height: 844 },
+      },
+    });
+    expect(playing(3)).toBeOnTheScreen();
+
+    // The card on screen goes: the next one takes its place, at the same offset.
+    await act(async () => blockUser('user-1', 'streamer-3'));
+    await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844 * 2, animated: false }));
+    expect(playing(4)).toBeOnTheScreen();
+    expect(playing(1)).toBeNull();
+    // A card above goes: the one on screen stays, one place up.
+    await act(async () => blockUser('user-1', 'streamer-1'));
+    await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844, animated: false }));
+    expect(playing(4)).toBeOnTheScreen();
+    // The last card goes: the one before it.
+    await act(async () => blockUser('user-1', 'streamer-4'));
+    await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false }));
+    expect(playing(2)).toBeOnTheScreen();
+    scrollToOffset.mockRestore();
+  });
+
+  // The 5 s countdown itself"""),
+("import { mockRouter } from","import { blockUser } from '@/features/safety/api';\nimport { mockRouter } from"),
+])
+sub('AGENTS.md',[
+("owns the ⋯ menu, the report flow and the block dialog;","owns the ⋯ menu, the report flow and the block dialog, all in one `Modal` whose contents change (iOS can refuse to present a modal while another closes);"),
+("the feed (drops that streamer's cards)","the feed (drops that streamer's cards and moves to the next one)"),
+("Chat messages take long-press or screen-reader actions","Chat messages take long-press, screen-reader actions or, on web, a ⋯ button"),
+])
+sub('PHASE_3_PLAN.md',[("the \"Blocked nova · Undo\" toast, and a run against a real Supabase\n","the \"Blocked nova · Undo\" toast, a run against a real Supabase, and a\n  check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)\n")])
+E
+npx tsc --noEmit | tail; npm run -s lint | tail; npx jest 2>&1 | grep -E "^(FAIL|Tests)|  ●|Expected|Received|rror:"
+```
+- **description**: `Add feed block test, update notes, run the full suite`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+FAIL src/features/legal/__tests__/documents.test.ts (5.478 s)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+    - Expected  - 64
+    + Received  + 64
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+    - Expected  - 41
+    + Received  + 41
+FAIL src/features/feed/__tests__/feed-states.test.tsx (30.516 s)
+  ● Console
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › moves to the next stream, in view, when the streamer on screen is blocked (P3-APP-11)
+    Received has value: null
+FAIL src/features/legal/__tests__/documents.test.ts (5.478 s)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+    - Expected  - 64
+    + Received  + 64
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+    - Expected  - 41
+    + Received  + 41
+FAIL src/features/feed/__tests__/feed-states.test.tsx (30.516 s)
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › moves to the next stream, in view, when the streamer on screen is blocked (P3-APP-11)
+    Received has value: null
+Tests:       3 failed, 192 passed, 195 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-49 && npx jest src/features/feed/__tests__/feed-states -t "moves to the next" 2>&1 | grep -v "fireEvent\|RCTScroll" | grep -B2 -A22 "●\|>.*|" | tail -60`
+- **description**: `See which assertion failed`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+[0m [90m 107 |[39m       } [36mcatch[39m (error) {
+     [90m 108 |[39m         [36mif[39m ([33m![39mlive) [36mreturn[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 109 |[39m         console[33m.[39mwarn([32m'Loading chat failed'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 110 |[39m         [90m// A failed reload keeps the chat that's already showing.[39m
+     [90m 111 |[39m         [36mif[39m (held) setStatus([32m'error'[39m)[33m;[39m
+     [90m 112 |[39m       }[0m
+
+      at warn (src/features/chat/use-chat.ts:109:17)
+          at Generator.throw (<anonymous>)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _throw (node_modules/@babel/runtime/helpers/asyncToGenerator.js:20:9)
+
+
+      [36m<View />[33m
+[39m
+  console.warn
+    Loading chat failed { message: "No fake answer for from('chat_messages').select" }
+
+    [0m [90m 107 |[39m       } [36mcatch[39m (error) {
+     [90m 108 |[39m         [36mif[39m ([33m![39mlive) [36mreturn[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 109 |[39m         console[33m.[39mwarn([32m'Loading chat failed'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 110 |[39m         [90m// A failed reload keeps the chat that's already showing.[39m
+     [90m 111 |[39m         [36mif[39m (held) setStatus([32m'error'[39m)[33m;[39m
+     [90m 112 |[39m       }[0m
+
+      at warn (src/features/chat/use-chat.ts:109:17)
+          at Generator.throw (<anonymous>)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _throw (node_modules/@babel/runtime/helpers/asyncToGenerator.js:20:9)
+
+FAIL src/features/feed/__tests__/feed-states.test.tsx (13.998 s)
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › moves to the next stream, in view, when the streamer on screen is blocked (P3-APP-11)
+
+    expect(received).toBeOnTheScreen()
+
+    received value must be a host instance.
+    Received has value: null
+
+    [0m [90m 179 |[39m       }[33m,[39m
+     [90m 180 |[39m     })[33m;[39m
+    [31m[1m>[22m[39m[90m 181 |[39m     expect(playing([35m3[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 182 |[39m
+     [90m 183 |[39m     [90m// The card on screen goes: the next one takes its place, at the sam
+… [887 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:26)
+
+The feed only renders nearby cards in Jest, so I'll assert on what Reece actually described: which stream gets the viewer heartbeat.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-49 && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('src/features/feed/__tests__/feed-states.test.tsx',[
+("""    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+    await fireEvent.scroll(""","""    // The stream this viewer is counted on (and whose chat is open).
+    const watching = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream').at(-1)?.args?.target_stream;
+    await fireEvent.scroll("""),
+("""    expect(playing(3)).toBeOnTheScreen();
+
+    // The card on""","""    await waitFor(() => expect(watching()).toBe('stream-3'));
+
+    // The card on"""),
+("""    expect(playing(4)).toBeOnTheScreen();
+    expect(playing(1)).toBeNull();
+""","""    await waitFor(() => expect(watching()).toBe('stream-4'));
+"""),
+("""offset: 844, animated: false }));
+    expect(playing(4)).toBeOnTheScreen();
+""","""offset: 844, animated: false }));
+    expect(watching()).toBe('stream-4');
+"""),
+("""    expect(playing(2)).toBeOnTheScreen();
+    scrollToOffset.mockRestore();
+  });
+
+  // The 5 s""","""    await waitFor(() => expect(watching()).toBe('stream-2'));
+    scrollToOffset.mockRestore();
+  });
+
+  // The 5 s"""),
+("""    fakeSupabase.onTable('blocks', { error: null });
+    await renderFeed(true);""","""    fakeSupabase.onTable('blocks', { data: [], error: null });
+    fakeSupabase.onTable('chat_messages', { data: [] });
+    await renderFeed(true);"""),
+])
+E
+npx tsc --noEmit | tail; npm run -s lint | tail; npx jest src/features/feed 2>&1 | grep -E "^(FAIL|Tests)|  ●|Expected|Received|rror:"
+# prove the test catches the bug
+git stash push -q src/features/feed/live-feed.tsx; npx jest src/features/feed/__tests__/feed-states -t "moves to the next" 2>&1 | grep -E "^(FAIL|Tests)|Expected|Received"; git stash pop -q; git status -s
+```
+- **description**: `Fix the feed test and confirm it fails without the fix`
+- **timeout**: `600000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-104 && git log --oneline -4 && git log --oneline HEAD..feat/ringward-host-signin && cat games/ringward/src/host/panel.ts; grep -n "isTyping" -r games/ringward/src; ls games/ringward/src games/ringward/src/**/*.test.ts; git show origin/main:games/ringward/src/shots.ts
+```
+- **description**: `Read the raids PR code for #145`
+
+<details><summary>Result</summary>
+
+```
+Tests:       43 passed, 43 total
+FAIL src/features/feed/__tests__/feed-states.test.tsx (14.223 s)
+    Expected: {"animated": false, "offset": 1688}
+Tests:       1 failed, 12 skipped, 13 total
+ M AGENTS.md
+ M PHASE_3_PLAN.md
+ M src/features/chat/__tests__/use-chat.test.tsx
+ M src/features/chat/chat-panel.tsx
+ M src/features/chat/use-chat.ts
+ M src/features/feed/__tests__/feed-states.test.tsx
+ M src/features/feed/live-feed.tsx
+ M src/features/safety/__tests__/safety.test.tsx
+ M src/features/safety/safety-provider.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+3fe364b Merge branch 'feat/ringward-host-signin' into feat/ringward-viewer-raids
+c5f196d Merge remote-tracking branch 'origin/main' into feat/ringward-host-signin
+c07d9c7 Phase 3 plan: dates, order of work, risks (decision 032) (#187)
+a9f5be2 Ringward raids: Map for per-viewer state, cooldown by viewer id, resend after rejoin
+2d73c8d Merge remote-tracking branch 'origin/main' into feat/ringward-host-signin
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+8a9dbcf Merge remote-tracking branch 'origin/main' into feat/ringward-host-signin
+981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+04a7df0 Demo live streams without IVS (decision 033) (#195)
+ce59dd0 Notes: Ringward core loop status, 60 fps check still open (P2-GAME-02, #28) (#137)
+a40a9df Cost and usage check: runbook, read-only scripts, report template (P4-OPS-04, #88) (#183)
+de7f642 OBS guide: error copy, Go Live first, exact screenshot list (P3-DES-01, #68) (#182)
+fbd87f5 Connect OBS: stream key, server and OBS guide (P3-APP-02, #40) (#192)
+3dd0529 Go Live setup: title, game and orientation, create or resume (P3-APP-01) (#191)
+044f5eb The Biosphere Realm: stream view for phones and cover art (P3-GAME-07, #58) (#190)
+a560300 The Biosphere Realm: deployable build and Vercel config (P3-GAME-06) (#139)
+2656b1f Edge Functions in CI, and the deploy runbook (P3-OPS-01, #70) (#173)
+d8fa7ca Ringward: final art, title screen, feedback effects, readability pass (#63, #65, #30) (#188)
+4828727 biosphere-omen Edge Function for viewer omens (P3-DATA-09, #129) (#179)
+0a60227 ringward-launch Edge Function for viewer launches (P3-DATA-07, #107) (#176)
+b89e061 Stream summary stats (P3-DATA-05, #57) (#175)
+e1f00a1 Stop broadcasts with no Go Live at IVS (follow-up to #60) (#184)
+1cb1bf2 Stream caps and lifecycle housekeeping (P3-VID-03 #61, P3-DATA-01 #53) (#174)
+/**
+ * The host panel: sign-in and connection state, toggled with H. It sits at the right edge,
+ * outside the centred 9:16 column, so a portrait OBS crop (decision 011) leaves it out of the
+ * stream; if the window is too narrow for that, it says so. Hidden at start.
+ */
+import { computeLayout } from '../render.ts';
+import { HostConnection, describeState, type HostState, type MessageHandler } from './host.ts';
+
+const PANEL_WIDTH = 280;
+const MARGIN = 12;
+
+const CSS = `
+#host-panel{position:fixed;top:${MARGIN}px;right:${MARGIN}px;width:${PANEL_WIDTH}px;box-sizing:border-box;
+  padding:12px 14px;border-radius:8px;back
+… [18,384 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:28)
+
+#202 is tested, and the new test fails without the fix. I'll commit it, hand the independent branches to subagents, and take #145 myself.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && git add -A && git commit -qm "Report and block: keep the feed on a visible card after a block, one Modal, keyboard room, web menu button" 2>/dev/null; git log --oneline -2; git status -s; cd ../gametime-wt-104 && git merge feat/ringward-host-signin 2>&1 | grep -i conflict; git diff --name-only --diff-filter=U
+```
+- **description**: `Commit #202 and merge #143's head into #145`
+
+**Tool call — `Agent`**
+
+- **description**: `Fix PR #180 runbook review`
+- **subagent_type**: `general-purpose`
+- **prompt**:
+
+```
+Work only in the git worktree C:\Users\sncha\gametime-wt-71 (branch docs/provider-secrets, PR #180 of rresnik2/gametime). Goal: address the last review on that PR and commit locally. Do NOT push, comment on GitHub, or touch AWS/Supabase or any other worktree.
+
+Review to address (from Reece, who uses a Mac with zsh):
+1. The secret prompt fails in zsh: `read -rs -p "..."` gives `read: -p: no coprocess` and leaves the variable empty. It's in docs/streaming-setup.md (about lines 83 and 108) and in the headers of both scripts in scripts/streaming-setup/. Use `printf 'Webhook secret: '; read -rs VIDEO_WEBHOOK_SECRET; echo; export VIDEO_WEBHOOK_SECRET`, which works in bash and zsh. Interactive zsh also treats trailing `# comments` as arguments, so remove inline trailing comments from every command block meant to be pasted (move them to prose or onto... prose, not comment lines, since interactive zsh also rejects whole-line comments).
+2. `stop-streams` is on main now, but line ~28 of the doc still says "once PR #174 merges", and the deploy command on line ~37 leaves stop-streams out. Fix both; check supabase/functions/ on main and the README's Edge Functions section for how it is deployed and which secrets it needs.
+
+First run `git merge origin/main` (already fetched; expected clean), then make the edits as a separate commit. Grep the whole doc and scripts for any other `read -p`, inline comments in paste blocks, or bash-only syntax that would break in zsh (e.g. check the `h=$(umask 077; mktemp)` block). Validate scripts with `bash -n`; run zsh checks if zsh exists, otherwise say it wasn't tested in zsh. If AGENTS.md/PHASE_3_PLAN.md mention something now false because of this change, correct it (repo rule: notes must stay accurate, facts not diary, absolute dates; today is Dec 21, 2026 Pacific).
+
+Commit rules: plain commit message, NO co-author trailer or "Generated with" footer, keep the configured noreply git email. No secrets, emails or account IDs in files.
+Report: commits made, exact changes, what you verified and what you couldn't.
+```
+
+**Tool call — `Agent`**
+
+- **description**: `Resolve conflicts on #201 and #211`
+- **subagent_type**: `general-purpose`
+- **prompt**:
+
+```
+Two unreviewed PRs of rresnik2/gametime conflict with main and need to be made mergeable. Work only in these git worktrees, commit locally, do NOT push, comment on GitHub, or touch the hosted Supabase project or any other worktree:
+- C:\Users\sncha\gametime-wt-54 (branch feat/chat-filters, PR #201)
+- C:\Users\sncha\gametime-wt-55 (branch feat/discover-rpcs, PR #211)
+
+For each:
+1. `git merge origin/main` (already fetched). Conflicts are expected only in docs (AGENTS.md, docs/decisions/README.md, PHASE_3_PLAN.md) and are mostly both sides adding table rows/bullets: keep both sides, no duplicates, sensible order. For docs/decisions/README.md on #201, check that this PR's decision number doesn't collide with one now on main or with another open branch (list with `git ls-tree -r --name-only origin/<branch> docs/decisions` over all origin branches); if it does, renumber to the next free number everywhere and tell me.
+2. Commit the merge. Then, as a separate commit, rename the PR's migration to a later timestamp. Reason: main now has 20261220000200_avatars_bucket.sql, and `supabase db push` refuses a migration dated before one already pushed (the reviewer raised exactly this on other PRs). Use `git mv`:
+   - #201: supabase/migrations/20261213000100_chat_filters.sql -> 20261221000100_chat_filters.sql
+   - #211: supabase/migrations/20261220000100_discover_rpcs.sql -> 20261221000200_discover_rpcs.sql
+   Update every reference to the old timestamp (git grep), including docs and tests. Confirm no other origin branch uses those timestamps.
+3. Check that src/lib/database.types.ts merged sensibly (contains both main's and the PR's definitions) and that the migration doesn't depend on being before anything newer on main.
+4. Run `npm run typecheck`, `npm run lint` and `npx jest` where node_modules exists (gametime-wt-54 has it; gametime-wt-55 doesn't, so skip there and don't install). Known local-only failure: src/features/legal documents.test.ts (CRLF line endings on Windows); ignore it. Database tests run in CI; Docker isn't running here, don't start it.
+
+Rules: notes state facts, not a diary, absolute dates (today is Dec 21, 2026 Pacific). Commit messages plain, NO co-author trailer or "Generated with" footer; keep the configured noreply git email. No force operations or history rewriting.
+Report per branch: commits, how each conflict was resolved, references changed, test results, and anything that looks wrong in the PR.
+```
+
+**Tool call — `Agent`**
+
+- **description**: `Resolve conflicts on #210 and #199`
+- **subagent_type**: `general-purpose`
+- **prompt**:
+
+```
+Two unreviewed PRs of rresnik2/gametime conflict with main in docs only and need to be made mergeable. Work only in these git worktrees, commit locally, do NOT push, comment on GitHub, or touch any other worktree:
+- C:\Users\sncha\gametime-wt-45 (branch feat/follow-unfollow, PR #210; conflict in PHASE_3_PLAN.md)
+- C:\Users\sncha\gametime-wt-35 (branch design/hifi-phase3, PR #199; conflict in AGENTS.md)
+
+For each: `git merge origin/main` (already fetched). The conflicts are mostly both sides adding rows/bullets: keep both sides, no duplicates, sensible order, and correct any line that main has since made false. Commit the merge. Check with `git diff origin/main...HEAD --stat` that the PR's diff still contains only its own work and that no conflict markers remain (`git grep -n '^<<<<<<<\|^>>>>>>>'`).
+In gametime-wt-45 also run `npm run typecheck`, `npm run lint` and `npx jest` (node_modules is there), and read the PR's diff once for real bugs; report them, don't fix them. Known local-only failure: src/features/legal documents.test.ts (CRLF line endings on Windows); ignore it. gametime-wt-35 has no node_modules; don't install.
+
+Rules: notes state facts, not a diary, absolute dates (today is Dec 21, 2026 Pacific). Commit messages plain, NO co-author trailer or "Generated with" footer; keep the configured noreply git email. No force operations or history rewriting.
+Report per branch: commits, how each conflict was resolved, test results, bugs found.
+```
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/safety/__tests__/safety.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/safety-provider.tsx', LF will be replaced by CRLF the next time Git touches it
+b3b5dd9 Report and block: keep the feed on a visible card after a block, one Modal, keyboard room, web menu button
+ce29996 Merge feat/chat-overlay into feat/report-and-block
+CONFLICT (content): Merge conflict in PHASE_2_PLAN.md
+CONFLICT (content): Merge conflict in docs/game/hosting-and-interaction.md
+Automatic merge failed; fix conflicts and then commit the result.
+PHASE_2_PLAN.md
+docs/game/hosting-and-interaction.md
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)
+agentId: a96232c60d68f9099 (internal ID - do not mention to user. Use SendMessage with to: 'a96232c60d68f9099', summary: '<5-10 word recap>' to continue this agent.)
+The agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.
+Do not duplicate this agent's work — avoid working with the same files or topics it is using.
+output_file: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\2383f828-63a8-429c-8310-d89f06c44a35\tasks\a96232c60d68f9099.output
+Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)
+agentId: a12a7dc832bf81201 (internal ID - do not mention to user. Use SendMessage with to: 'a12a7dc832bf81201', summary: '<5-10 word recap>' to continue this agent.)
+The agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.
+Do not duplicate this agent's work — avoid working with the same files or topics it is using.
+output_file: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\2383f828-63a8-429c-8310-d89f06c44a35\tasks\a12a7dc832bf81201.output
+Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)
+agentId: a9b9fb21bc8570cdf (internal ID - do not mention to user. Use SendMessage with to: 'a9b9fb21bc8570cdf', summary: '<5-10 word recap>' to continue this agent.)
+The agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.
+Do not duplicate this agent's work — avoid working with the same files or topics it is using.
+output_file: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\2383f828-63a8-429c-8310-d89f06c44a35\tasks\a9b9fb21bc8570cdf.output
+Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 3,
+ 4
+]
+```
+- **start**: `5`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 9 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-104 && git diff | cut -c1-700; sed -n 20,60p games/ringward/src/main.ts; sed -n 95,200p games/ringward/src/main.ts; gh pr view 145 -R rresnik2/gametime --json body --jq .body
+```
+- **description**: `See #145 conflicts, key handling, and PR description`
+
+<details><summary>Result</summary>
+
+```
+diff --cc PHASE_2_PLAN.md
+index b8f0926,3097ce1..0000000
+--- a/PHASE_2_PLAN.md
++++ b/PHASE_2_PLAN.md
+@@@ -154,13 -182,12 +182,22 @@@ Update this list in the same PR as the 
+    back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
+    `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
+    backend; **left:** one end-to-end run against local or hosted Supabase before merge
+++<<<<<<< HEAD
+ +- [ ] **P2-GAME-07 Ringward viewer raids (#104)**, in review (#145, on top of #143): launches on
+ +  `ringward:<stream_id>` go through `launch()`; the host broadcasts results, round start/end, final
+ +  bonk and top raiders; raids switch on the host panel saved to `game_sessions.raids_enabled`;
+ +  `npm run raid:dev` sends fake launches against local Supabase. Dec 9, 2026: Reece's Dec 3 review
+ +  fixed (a viewer named `__proto__` could skip the cooldown and fill the queue: per-viewer state is
+ +  now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
+ +  Unit tested; **left:** one local end-to-end run before merge
+++=======
++ - [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, merged Dec 11, 2026 (#139):
++   `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
++   builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The
++   "Claude rules" bridge is only called from localhost or with `?bridge`. **Left:** Reece (or Sudip in
++   a browser) creates the Vercel project (steps in AGENTS.md "Where things live"), the URL goes in
++   `AGENTS.md`, and a follow-up migration sets the row's `games.play_url` (left null by `20261208000200`)
+++>>>>>>> feat/ringward-host-signin
+  - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
+    [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
+    check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before
+diff --cc docs/game/hosting-and-interaction.md
+index fe41a7b,e2501e1..0000000
+--- a/docs/game/hosting-and-interaction.md
++++ b/docs/game/hosting-and-interaction.md
+@@@ -70,23 -81,19 +81,39 @@@ Partner ──input {turn, targetAngle
+    session first, and Supabase's `SIGNED_OUT` event (revoked, expired, or signed out in another
+    tab) sends the panel back to sign-in instead of retrying against RLS forever. While connected it
+ 
+… [14,844 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:29)
+
+Docker is installed, just not running. Reece's fourth point on #145 is the outstanding end-to-end run, so I'll start Docker while I fix the code.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Start-Process "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"; Get-Content C:\Users\sncha\Sudip-Portfolio\.claude\launch.json -ErrorAction SilentlyContinue; Get-ChildItem C:\Users\sncha\Sudip-Portfolio\.claude | Select-Object Name
+```
+- **description**: `Start Docker Desktop and check launch config`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-104 && python -I $SP/union.py PHASE_2_PLAN.md docs/game/hosting-and-interaction.md && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('docs/game/hosting-and-interaction.md',[
+("""  stream ended or a newer one went live. Nothing reaches the rules yet: launches arrive in
+  P2-GAME-07.
+""",""),
+("""  dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  Supabase until P3-DATA-07 exists.
+""","""  dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  Supabase, without the app or the Edge Function below.
+"""),
+])
+E
+git add -A && git commit -qm "Merge branch 'feat/ringward-host-signin' into feat/ringward-viewer-raids"; cd games/ringward && cat package.json | head -30; npx tsc --noEmit | head
+cd ../.. && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('games/ringward/src/shots.ts',[
+("""    game.raiders = { kartqueen: { launched: 5, cracks: 1 }, pixelpilot: { launched: 4, cracks: 0 }, nova: { launched: 3, cracks: 0 } };
+    for (let i = 0; i < 9; i++) game.raiders[`viewer${i}`] = { launched: 1, cracks: 0 };
+""","""    game.raiders = new Map([
+      ['kartqueen', { launched: 5, cracks: 1 }],
+      ['pixelpilot', { launched: 4, cracks: 0 }],
+      ['nova', { launched: 3, cracks: 0 }],
+    ]);
+    for (let i = 0; i < 9; i++) game.raiders.set(`viewer${i}`, { launched: 1, cracks: 0 });
+"""),
+])
+sub('games/ringward/src/host/panel.ts',[
+("""  raidsBox.addEventListener('change', () => {
+""","""  raidsBox.addEventListener('change', () => {
+    raidsBox.blur(); // Or the next Space would switch raids again instead of starting a round.
+"""),
+("""/** True while the host is typing in the panel, so game keys don't fire. */
+export function isTyping(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+}""","""/**
+ * True while the host is typing in the panel, so game keys don't fire. The raids checkbox takes no
+ * text, so the game keeps its keys there, except Space, which switches a checkbox reached with Tab.
+ */
+export function isTyping(target: EventTarget | null, key = ''): boolean {
+  if (target instanceof HTMLInputElement) return target.type !== 'checkbox' || key === ' ';
+  return target instanceof HTMLTextAreaElement;
+}"""),
+])
+sub('games/ringward/src/main.ts',[("  if (isTyping(e.target)) return; // Typing in the host panel's sign-in form.","  if (isTyping(e.target, e.key)) return; // Typing in the host panel's sign-in form.")])
+E
+cd games/ringward; npx tsc --noEmit | head; npm test 2>&1 | tail -12; npm run build 2>&1 | tail -6; head -30 src/host/raids.test.ts; cat .env 2>/dev/null | sed 's/=.*/=…/'; ls ../../../gametime-wt-103/games/ringward/.env* ; cat scripts/send-launches.mjs | head -40
+```
+- **description**: `Resolve #145 merge, apply fixes, test and build`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ringward-143",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-103/games/ringward",
+        "vite",
+        "C:/Users/sncha/gametime-wt-103/games/ringward",
+        "--port",
+        "5191",
+        "--strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "biosphere-181",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8093",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/sncha/gametime-wt-132/games/the-biosphere-realm/dist/web"
+      ],
+      "port": 8093
+    },
+    {
+      "name": "app-45",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-45",
+        "expo",
+        "start",
+        "C:/Users/sncha/gametime-wt-45",
+        "--web",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "web-15",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15",
+        "8085"
+      ],
+      "port": 8085
+    }
+  ]
+}
+
+Name       
+----       
+launch.json
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+PHASE_2_PLAN.md 1
+docs/game/hosting-and-interaction.md 1
+{
+  "name": "ringward",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ringward: GameTime's original browser game (greybox).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "raid:dev": "node scripts/send-launches.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}
+src/shots.ts(69,22): error TS2353: Object literal may only specify known properties, and 'kartqueen' does not exist in type 'Map<string, { launched: number; cracks: number; }>'.
+src/shots.ts(70,33): error TS7052: Element implicitly has an 'any' type because type 'Map<string, { launched: number; cracks: number; }>' has no index signature. Did you mean to call 'game.raiders.set'?
+✔ each new cannonball warns once, and a burst of the same cue is rate-limited (6.6135ms)
+✔ FRENZY! stings once when overdrive starts, and the frame output is reused (10.2927ms)
+✔ a real autopilot round produces starts, hits and warnings in a sane order (228.2178ms)
+✔ music: oom on beats 1 and 3, pah on 2 and 4; FRENZY! adds a lead and is faster (10.5177ms)
+ℹ tests 95
+ℹ suites 0
+ℹ pass 95
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3243.843
+rendering chunks...
+computing gzip size...
+dist/index.html                 0.78 kB │ gzip:  0.48 kB
+dist/assets/index-DoVs0Th8.js  54.57 kB │ gzip: 19.61 kB
+
+[32m✓ built in 1.43s[39m
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { MAX_CRACKS, RAID_QUEUE_MAX, VIEWER_COOLDOWN_SECONDS, createGame, startRound, update, type Game } from '../game.ts';
+import { MAX_USERNAME, RaidHost, cleanUsername, handleLaunch, parseLaunch, type LaunchMessage } from './raids.ts';
+
+function playing(): Game {
+  const game = createGame(() => 0.5);
+  startRound(game);
+  game.untilSpawn = 999; // Keep the queue still so tests control it.
+  return game;
+}
+
+function msg(username: string, slot = 3, n = 1): LaunchMessage {
+  return { requestId: `r${n}`, viewerId: `v-${username}`, username, slot };
+}
+
+function wire(payload: Record<string, unknown> = {}) {
+  return { request_id: 'r1', viewer_id: 'v1', username: 'nova', slot: 3, ...payload };
+}
+
+test('
+… [2,315 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:32)
+
+The #180 subagent is done, so I'll check its diff before pushing. Meanwhile I'll bring up local Supabase for the #145 run.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-71 && git show a24793b --format=%an%n%B -- docs scripts supabase PHASE_3_PLAN.md | cut -c1-420`
+- **description**: `Review the subagent's #180 changes`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 4; done; docker info --format '{{.ServerVersion}}' 2>&1 | tail -1; cd /c/Users/sncha/gametime-wt-demo && git status -sb | head -5 && git log --oneline -1 && npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit 2>&1 | grep -v -i "key\|secret\|jwt" | tail -15
+```
+- **description**: `Wait for Docker, then start local Supabase`
+- **timeout**: `420000`
+
+<details><summary>Result</summary>
+
+```
+sudip
+Streaming setup: prompts that work in zsh, and stop-streams in the runbook (#71)
+
+
+diff --git a/PHASE_3_PLAN.md b/PHASE_3_PLAN.md
+index cc9ceed..dc39014 100644
+--- a/PHASE_3_PLAN.md
++++ b/PHASE_3_PLAN.md
+@@ -95,11 +95,12 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
+ 
+ **In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+ one's base is `main` before merging, see AGENTS.md)
+-- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; changes requested
+-  Dec 11, 2026):
++- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; the changes
++  requested Dec 21, 2026 are on the branch, waiting for Reece's re-review):
+   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+   IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+-  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
++  secrets via `supabase secrets set`, the deploy of `create-live-stream`, `video-webhook` and
++  `stop-streams`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+   `video-webhook` API destination (the spike's rule only logs). Local secrets in
+   `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+   Reece runs the AWS steps and Reece the Supabase step
+diff --git a/docs/streaming-setup.md b/docs/streaming-setup.md
+index ef29091..fe63e23 100644
+--- a/docs/streaming-setup.md
++++ b/docs/streaming-setup.md
+@@ -5,8 +5,8 @@
+ - **Who runs it:** people, never CI or an agent. Steps 1 and 3 need AWS access to
+   `gametime-streaming` (Sudip or Reece, decision 019). Step 2 needs the hosted Supabase project
+   (Reece, who is in the GameTime org).
+-- **Scripts:** `scripts/streaming-setup/`. Each one asks you to confirm the account before it
+-  changes anything, and none prints a secret.
++- **Scripts:** `scripts/streaming-setup/`. The two AWS scripts (steps 1 and 3) ask you to confirm the
++  account before they change anything, and none prints a secret.
+ - **Before step 3: the organization's region policy must allow Secrets Manager and CloudWatch in
+   us-west-2.** Decision 019's SCP added IVS, EventBridge and CloudWatch Logs only. An EventBridge
+   connection keeps its API key in Secrets Manager, and step 3's check reads CloudWatch metrics. On
+@@ -17,15 +17,15 @@
+   `aws secret
+… [14,089 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+29.10.2
+## HEAD (no branch)
+ M package-lock.json
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+Stopped services: [supabase_inbucket_gametime supabase_imgproxy_gametime supabase_studio_gametime supabase_edge_runtime_gametime supabase_analytics_gametime supabase_vector_gametime supabase_pooler_gametime]
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:33)
+
+#180 looks good. Local Supabase is up, so I'll set up the #145 run with the seed account and a pending Ringward stream.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"
+cd /c/Users/sncha/gametime-wt-104/games/ringward && cp ../../../gametime-wt-103/games/ringward/.env .env && git check-ignore .env; sed 's/\(KEY=.\{12\}\).*/\1…/' .env; git status -s
+cd /c/Users/sncha/gametime-wt-demo; grep -n -i "password\|scroller" supabase/seed.sql | head
+DB=supabase_db_gametime; docker exec $DB psql -U postgres -c "select p.username, s.id, s.status, g.slug from streams s join profiles p on p.id=s.user_id join games g on g.id=s.game_id where s.status in ('pending','live')" -c "update streams set status='ended', ended_at=now() where status in('pending','live') and user_id=(select id from profiles where username='scroller')" -c "insert into streams(user_id,title,game_id,status) select p.id,'raid e2e',g.id,'pending' from profiles p, games g where p.username='scroller' and g.slug='ringward' returning id"
+python -I - <<'E'
+import json
+f='C:/Users/sncha/Sudip-Portfolio/.claude/launch.json'; d=json.load(open(f))
+if not any(c['name']=='ringward-145' for c in d['configurations']):
+    p='C:/Users/sncha/gametime-wt-104/games/ringward'
+    d['configurations'].append({"name":"ringward-145","runtimeExecutable":"npx","runtimeArgs":["--prefix",p,"vite",p,"--port","5192","--strictPort"],"port":5192})
+    json.dump(d,open(f,'w'),indent=2)
+E
+```
+- **description**: `Prepare local env, seed stream and dev server config`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `ringward-145`
+
+<details><summary>Result</summary>
+
+```
+.env
+VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_PUBLISHABLE_KEY=eyJhbGciOiJI…
+ M src/host/panel.ts
+ M src/main.ts
+ M src/shots.ts
+4:-- password `gametime-local-dev`.
+50:    ('00000000-0000-4000-b000-000000000006'::uuid, 'scroller@gametime.test',    'scroller',    '2006-02-14'),
+56:    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+120:-- More ended streams, for the cold-start "Usually live" list (decision 023): scroller and
+  username  |                  id                  | status |     slug      
+------------+--------------------------------------+--------+---------------
+ blockhead  | dbe26b39-40b2-4e9c-a811-ff45959962c5 | live   | block-builder
+ combo_king | bcdca175-49fb-423b-bb2b-ee953f6b9203 | live   | fighting
+ pixelpilot | 3f99c9b2-4cd8-45d2-a489-69313f03f855 | live   | arena-shooter
+ nova       | 0e8b6df6-d4a8-49de-8903-30ea45cc1419 | live   | battle-royale
+ kartqueen  | 3dcb1855-b1ce-4cd7-8707-af133b2fffa2 | live   | kart-racing
+(5 rows)
+
+UPDATE 0
+                  id                  
+--------------------------------------
+ 8e5de1e2-3953-40b8-89a1-2aa4b53506af
+(1 row)
+
+INSERT 0 1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "dd870344-a178-4d46-a49b-2a3add14089f",
+  "port": 5192,
+  "name": "ringward-145",
+  "reused": false,
+  "previewId": "preview-local_7392f6d5-e041-4766-a805-b8aad3e64ad6",
+  "tabId": "seed",
+  "paneGeneration": "0013aa74"
+}
+Server started on port 5192. Opened tab "seed" at http://localhost:5192. Use tabId "seed" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+The page was still loading or busy.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "h",
+   "action_summary": "Opens the host panel"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "GameTime email"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Password"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Sign in"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $SP/viewer.mjs <<'E'
+import { createRequire } from 'node:module';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+const [root, stream, out] = process.argv.slice(2);
+const { createClient } = createRequire(root + '/package.json')('@supabase/supabase-js');
+const env = Object.fromEntries(readFileSync(root + '/.env', 'utf8').split(/\r?\n/).filter(Boolean).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
+const c = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
+writeFileSync(out, '');
+const log = (...a) => appendFileSync(out, new Date().toISOString().slice(11, 23) + ' ' + a.join(' ') + '\n');
+const { error } = await c.auth.signInWithPassword({ email: 'squadseeker@gametime.test', password: [redacted]' });
+log('signin', error?.message ?? 'ok');
+await c.realtime.setAuth();
+const ch = c.channel('ringward:' + stream, { config: { private: true } });
+for (const event of ['launch', 'launch_result', 'round', 'raids']) ch.on('broadcast', { event }, (m) => log(event, JSON.stringify(m.payload)));
+ch.subscribe((s, e) => log('status', s, e?.message ?? ''));
+setTimeout(() => process.exit(0), 540000);
+E
+node "$(cygpath -m $SP/viewer.mjs)" C:/Users/sncha/gametime-wt-104/games/ringward 8e5de1e2-3953-40b8-89a1-2aa4b53506af "$(cygpath -m $SP/viewer.log)"
+```
+- **description**: `Run a second signed-in viewer that logs channel messages`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+[computer:key] pressed h x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[find] Found 1 match(es) for "GameTime email":
+- textbox "GameTime email" [ref_7055] type="email" placeholder="GameTime email"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[find] Found 1 match(es) for "Password":
+- textbox "Password" [ref_7056] type="password" placeholder="Password"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[find] Found 2 match(es) for "Sign in":
+- generic "Sign in with your GameTime account to host raids. Solo and local duo work without it." [ref_7053]
+- button "Sign in" [ref_7057] type="submit"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797917619005-28yzl0.jpg]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bn4xnqqvq. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\2383f828-63a8-429c-8310-d89f06c44a35\tasks\bn4xnqqvq.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:33)
+
+The documented local seed login goes in next. Then I'll test the checkbox and keys, starting with autopilot on so the round keeps running.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_7055",
+   "action_summary": "Focuses the email field"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "scroller@gametime.test",
+   "action_summary": "Types the local seed account email"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_7056",
+   "action_summary": "Focuses the password field"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "type",
+   "text": "gametime-local-dev",
+   "action_summary": "Types the local seed test password"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "Return",
+   "action_summary": "Signs in to the local app"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 15,
+   "until_text": "Connected"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Viewer raids"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const b=document.querySelector('#host-panel .raids input'); const r=b.getBoundingClientRect(); [document.querySelector('#host-panel').innerText, b.checked, b.disabled, r.x, r.y, document.activeElement.tagName]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (872, 154) [ref_7055]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:type] typed 22 chars
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:left_click] left_click at (872, 192) [ref_7056]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:type] typed 18 chars
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed Return x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:wait] waited 2.5s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[find] Found 3 match(es) for "Viewer raids":
+- label "Viewer raids" [ref_7058]
+- checkbox "Viewer raids" [ref_7059] type="checkbox"
+- generic "Viewer raids" [ref_7060]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[javascript_tool:javascript_exec] [
+  "HOST\nH to hide\nConnected\n\nraid e2e (pending) · ringward:8e5de1e2…\n\nSigned in as scroller@gametime.test\n\nViewer raids\nSign out",
+  true,
+  false,
+  746.7999877929688,
+  128.6999969482422,
+  "BODY"
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797917627981-4ugo2y.jpg]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_7059",
+   "action_summary": "Turns viewer raids off"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "p",
+   "action_summary": "Turns autopilot on"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "space",
+   "action_summary": "Starts a round"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[document.querySelector('#host-panel .raids input').checked, document.activeElement.tagName]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+S=8e5de1e2-3953-40b8-89a1-2aa4b53506af; cd /c/Users/sncha/gametime-wt-demo
+export SUPABASE_SERVICE_ROLE_KEY=$(npx supabase status -o env 2>/dev/null | grep '^SERVICE_ROLE_KEY' | cut -d'"' -f2)
+docker exec supabase_db_gametime psql -U postgres -tc "select raids_enabled from game_sessions where stream_id='$S'"
+cd ../gametime-wt-104/games/ringward && npm run -s raid:dev -- --stream $S --count 2 --every 300 2>&1 | tail -4; sleep 1; cat $SP/viewer.log
+```
+- **description**: `Send launches while raids are off and check the saved switch`
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (755, 137) [ref_7059]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed p x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed space x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[javascript_tool:javascript_exec] [
+  false,
+  "BODY"
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797917636994-mesr0k.jpg]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command was moved to the background (ID: b0uwii4gz) so that a message that arrived while it was running can reach you; it was not interrupted. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\2383f828-63a8-429c-8310-d89f06c44a35\tasks\b0uwii4gz.output. You will be notified when it completes. Until then it has not finished, whatever its output shows, so do not start a step that needs its result. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:TaskStop`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "TaskStop"}
+```
+
+</details>
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `a12a7dc832bf81201`
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `a9b9fb21bc8570cdf`
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `b0uwii4gz`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: b0uwii4gz (export PATH=\"/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH\"; SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad\nS=8e5de1e2-3953-40b8-89a1-2aa4b53506af; cd /c/Users/sncha/gametime-wt-demo\nexport SUPABASE_SERVICE_ROLE_KEY=$(npx supabase status -o env 2>/dev/null | grep '^SERVICE_ROLE_KEY' | cut -d'\"' -f2)\ndocker exec supabase_db_gametime psql -U postgres -tc \"select raids_enabled from game_sessions where stream_id='$S'\"\ncd ../gametime-wt-104/games/ringward && npm run -s raid:dev -- --stream $S --count 2 --every 300 2>&1 | tail -4; sleep 1; cat $SP/viewer.log)","task_id":"b0uwii4gz","task_type":"local_bash","command":"export PATH=\"/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH\"; SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad\nS=8e5de1e2-3953-40b8-89a1-2aa4b53506af; cd /c/Users/sncha/gametime-wt-demo\nexport SUPABASE_SERVICE_ROLE_KEY=$(npx supabase status -o env 2>/dev/null | grep '^SERVICE_ROLE_KEY' | cut -d'\"' -f2)\ndocker exec supabase_db_gametime psql -U postgres -tc \"select raids_enabled from game_sessions where stream_id='$S'\"\ncd ../gametime-wt-104/games/ringward && npm run -s raid:dev -- --stream $S --count 2 --every 300 2>&1 | tail -4; sleep 1; cat $SP/viewer.log"}
+```
+
+</details>
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bn4xnqqvq`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bn4xnqqvq (SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad\ncat > $SP/viewer.mjs <<'E'\nimport { createRequire } from 'node:module';\nimport { readFileSync, appendFileSync, writeFileSync } from 'node:fs';\nconst [root, stream, out] = process.argv.slice(2);\nconst { createClient } = createRequire(root + '/package.json')('@supabase/supabase-js');\nconst env = Object.fromEntries(readFileSync(root + '/.env', 'utf8').split(/\\r?\\n/).filter(Boolean).map((l) =>\n\n... [679 characters truncated] ...\n\n) => log(event, JSON.stringify(m.payload)));\nch.subscribe((s, e) => log('status', s, e?.message ?? ''));\nsetTimeout(() => process.exit(0), 540000);\nE\nnode \"$(cygpath -m $SP/viewer.mjs)\" C:/Users/sncha/gametime-wt-104/games/ringward 8e5de1e2-3953-40b8-89a1-2aa4b53506af \"$(cygpath -m $SP/viewer.log)\")","task_id":"bn4xnqqvq","task_type":"local_bash","command":"SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad\ncat > $SP/viewer.mjs <<'E'\nimport { createRequire } from 'node:module';\nimport { readFileSync, appendFileSync, writeFileSync } from 'node:fs';\nconst [root, stream, out] = process.argv.slice(2);\nconst { createClient } = createRequire(root + '/package.json')('@supabase/supabase-js');\nconst env = Object.fromEntries(readFileSync(root + '/.env', 'utf8').split(/\\r?\\n/).filter(Boolean).map((l) => [l.slice(0, l.indexOf('=')), l.slice(\n\n... [640 characters truncated] ...\n\nm) => log(event, JSON.stringify(m.payload)));\nch.subscribe((s, e) => log('status', s, e?.message ?? ''));\nsetTimeout(() => process.exit(0), 540000);\nE\nnode \"$(cygpath -m $SP/viewer.mjs)\" C:/Users/sncha/gametime-wt-104/games/ringward 8e5de1e2-3953-40b8-89a1-2aa4b53506af \"$(cygpath -m $SP/viewer.log)\""}
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `dd870344-a178-4d46-a49b-2a3add14089f`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: a9b9fb21bc8570cdf (Resolve conflicts on #210 and #199)","task_id":"a9b9fb21bc8570cdf","task_type":"local_agent","command":"Resolve conflicts on #210 and #199"}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: a12a7dc832bf81201 (Resolve conflicts on #201 and #211)","task_id":"a12a7dc832bf81201","task_type":"local_agent","command":"Resolve conflicts on #201 and #211"}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Server dd870344-a178-4d46-a49b-2a3add14089f stopped
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:35)
+
+Subagents, the game server and the viewer script are stopped. Next is the biggest load, local Supabase and Docker, which I started this session.
+
+**Tool call — `Bash`**
+
+- **command**: `export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; cd /c/Users/sncha/gametime-wt-demo && npx supabase stop 2>&1 | tail -2; docker desktop stop 2>&1 | tail -2`
+- **description**: `Stop local Supabase, then Docker Desktop`
+- **timeout**: `180000`
+
+<details><summary>Result</summary>
+
+```
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+✓ Stopping Docker Desktop
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$os=Get-CimInstance Win32_OperatingSystem; "Mem used {0:N0}% of {1:N1} GB" -f (100-100*$os.FreePhysicalMemory/$os.TotalVisibleMemorySize),($os.TotalVisibleMemorySize/1MB); "CPU " + (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average; Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 12 Id,Name,StartTime,@{n='MB';e={[int]($_.WorkingSet64/1MB)}} | Format-Table -AutoSize; Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Select-Object ProcessId,ParentProcessId,CreationDate,@{n='MB';e={[int]($_.WorkingSetSize/1MB)}},@{n='Cmd';e={$_.CommandLine.Substring(0,[Math]::Min(150,$_.CommandLine.Length))}} | Format-List
+```
+- **description**: `Check CPU, memory, and any leftover node processes`
+
+<details><summary>Result</summary>
+
+```
+Mem used 82% of 5.9 GB
+CPU 44
+
+   Id Name               StartTime              MB
+   -- ----               ---------              --
+ 3824 Memory Compression                       450
+ 6880 claude             12/21/2026 9:05:30 PM 439
+ 5916 MsMpEng                                  322
+ 7144 vmmemWSL                                 318
+18412 WerFault           12/21/2026 9:32:04 PM 305
+16216 chrome             12/21/2026 9:32:03 PM 203
+18332 claude             12/21/2026 9:05:24 PM 157
+18040 claude             12/21/2026 9:06:27 PM 137
+11724 claude             12/21/2026 9:33:33 PM 131
+ 1664 Taskmgr            12/21/2026 9:27:12 PM 111
+16324 powershell         12/21/2026 9:36:24 PM 110
+ 1864 powershell         12/21/2026 9:36:24 PM  84
+
+
+
+
+ProcessId       : 5688
+ParentProcessId : 16332
+CreationDate    : 12/21/2026 9:04:36 PM
+MB              : 21
+Cmd             : "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe 
+                  Creative Cloud Experience\js\main.js"
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha; for w in 54 55 45 35 104; do echo "== $w"; git -C gametime-wt-$w log --oneline -4; git -C gametime-wt-$w status -s | head -12; git -C gametime-wt-$w diff --name-only --diff-filter=U; done
+```
+- **description**: `Inspect the state of the interrupted worktrees`
+
+<details><summary>Result</summary>
+
+```
+== 54
+6baa21c Rename the chat_filters migration to 20261221000100, after main's 20261220000200
+98da74e Merge main into feat/chat-filters
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+== 55
+79a2c5b Rename the discover_rpcs migration to 20261221000200, after main's 20261220000200
+fb56e2c Merge main into feat/discover-rpcs
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+== 45
+79367e6 PHASE_3_PLAN: wrap the avatars entry
+bf7c55a Merge main into feat/follow-unfollow
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+== 35
+53f649d Merge main into design/hifi-phase3
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+== 104
+842420c Merge branch 'feat/ringward-host-signin' into feat/ringward-viewer-raids
+2d73c8d Merge remote-tracking branch 'origin/main' into feat/ringward-host-signin
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+8a9dbcf Merge remote-tracking branch 'origin/main' into feat/ringward-host-signin
+ M games/ringward/src/host/panel.ts
+ M games/ringward/src/main.ts
+ M games/ringward/src/shots.ts
+warning: in the working copy of 'games/ringward/src/host/panel.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'games/ringward/src/main.ts', LF will be replaced by CRLF the next time Git touches it
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:36)
+
+The subagents had already committed the conflict fixes. They were cut off before reporting, so I'll check that work myself using only light git commands.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha; for w in 54 55 45 35; do cd /c/Users/sncha/gametime-wt-$w; echo "=== $w"; git diff --stat origin/main HEAD | tail -25; echo "markers: $(git grep -c -E '^(<<<<<<<|>>>>>>>)' | wc -l)  old refs: $(git grep -n -E '20261213000100|20261220000100' | cut -c1-120)"; git diff origin/main HEAD -- AGENTS.md PHASE_3_PLAN.md docs/decisions/README.md | grep '^[-+]' | cut -c1-230; done; cd /c/Users/sncha/gametime; for b in $(git branch -r | grep origin/ | grep -v HEAD); do git ls-tree -r --name-only $b docs/decisions supabase/migrations | grep -E '/03[3-9]|20261221' | sed "s|^|$b |"; done | sort -k2 -u; git log origin/main..feat/chat-filters --format='%an %ae %b' | sort -u
+```
+- **description**: `Verify merged diffs, markers, migration and decision numbers`
+
+<details><summary>Result</summary>
+
+```
+=== 54
+ AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   7 +-
+ docs/decisions/034-built-in-chat-filter.md         |  44 ++++++
+ docs/decisions/README.md                           |   1 +
+ src/lib/database.types.ts                          |  20 +++
+ .../migrations/20261221000100_chat_filters.sql     | 162 +++++++++++++++++++++
+ supabase/tests/chat_filters.test.sql               |  89 +++++++++++
+ 7 files changed, 323 insertions(+), 1 deletion(-)
+markers: 0  old refs: 
+--- a/AGENTS.md
++++ b/AGENTS.md
++| Chat filters | P3-DATA-02 (#54, migration `20261221000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (one row per streamer, theirs alone under RLS: `use_builtin_list` default on, `block_links`
+--- a/PHASE_3_PLAN.md
++++ b/PHASE_3_PLAN.md
+-## Status (updated Dec 12, 2026)
++## Status (updated Dec 13, 2026)
++- [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
++  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
++  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
++  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
++  `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
++| [034](034-built-in-chat-filter.md) | How the built-in chat filter matches: whole words, swaps undone, private list | Proposed |
+=== 55
+ AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   5 +
+ src/lib/database.types.ts                          |  10 ++
+ .../migrations/20261221000200_discover_rpcs.sql    | 126 ++++++++++++++++++
+ supabase/tests/discover.test.sql                   | 141 +++++++++++++++++++++
+ 5 files changed, 283 insertions(+)
+markers: 0  old refs: 
+--- a/AGENTS.md
++++ b/AGENTS.md
++| Discover RPCs | `get_discover_games()` (every game with its live stream count and total viewers, busiest first, then by name) and `get_live_streams(game, cursor, page_size)` (live streams by viewers, all games or one, same colu
+--- a/PHASE_3_PLAN.md
++++ b/PHASE_3_PLAN.md
++- [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
++  `get_discover_games()` for the game tiles and `get_live_streams(ga
+… [3,490 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:36)
+
+All four branches are clean and contain only their own work. Next I'll see how much of the #145 end-to-end run was recorded before I stopped it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/viewer.log; echo ---; cat /c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/2383f828-63a8-429c-8310-d89f06c44a35/tasks/b0uwii4gz.output
+```
+- **description**: `Read what the interrupted end-to-end run recorded`
+
+<details><summary>Result</summary>
+
+```
+05:33:45.902 signin ok
+05:33:52.099 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:33:58.169 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:34:05.241 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:34:15.571 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:34:30.768 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:34:46.765 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:35:03.229 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:35:18.614 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+05:35:33.841 status CHANNEL_ERROR Unauthorized: You do not have permissions to read from this Channel topic: ringward:8e5de1e2-3953-40b8-89a1-2aa4b53506af
+---
+ f
+
+launch 1/2: nova → slot 8
+launch 2/2: orbitcat → slot 2
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-104 && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('PHASE_2_PLAN.md',[("""  now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
+  Unit tested; **left:** one local end-to-end run before merge
+""","""  now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
+  Dec 21, 2026: Reece's second review fixed (`shots.ts` uses the `Map`; the raids checkbox leaves the
+  game its keys). Unit tested; against local Supabase that day, sign-in, joining the channel and
+  saving the raids switch worked. **Left before merge:** the rest of the local end-to-end run
+  (launches on screen, `queued`, `cooldown` and `raids-off` results)
+""")])
+E
+git add -A 2>/dev/null; git commit -qm "Ringward raids: scene page uses the raiders Map, raids checkbox leaves the game its keys"; git log --oneline -1; git status -s
+# after #143 is squash-merged and its head is in this branch, does main merge cleanly?
+cd /c/Users/sncha/gametime; T=$(git merge-tree --write-tree origin/main origin/feat/ringward-host-signin | head -1); SQ=$(git commit-tree $T -p origin/main -m sim); git merge-tree --write-tree --name-only $SQ feat/ringward-viewer-raids | grep CONFLICT; echo "sim done"
+git merge-tree --write-tree --name-only origin/feat/ringward-host-signin feat/ringward-viewer-raids | grep CONFLICT; echo base-ok
+```
+- **description**: `Commit #145 and simulate the later merge into main`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-51 && git merge feat/chat-filters 2>&1 | grep -E "CONFLICT|up to date|Merge made"; git status -s | grep -E '^(U|A|D)' | head; git diff | cut -c1-260`
+- **description**: `Merge the updated chat-filters branch into #203`
+
+<details><summary>Result</summary>
+
+```
+ff19ef9 Ringward raids: scene page uses the raiders Map, raids checkbox leaves the game its keys
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in PHASE_2_PLAN.md
+CONFLICT (content): Merge conflict in docs/game/hosting-and-interaction.md
+CONFLICT (content): Merge conflict in games/ringward/README.md
+CONFLICT (add/add): Merge conflict in games/ringward/src/host/host.test.ts
+CONFLICT (add/add): Merge conflict in games/ringward/src/host/host.ts
+CONFLICT (add/add): Merge conflict in games/ringward/src/host/panel.ts
+CONFLICT (add/add): Merge conflict in games/ringward/src/host/supabase.ts
+CONFLICT (content): Merge conflict in games/ringward/src/main.ts
+sim done
+base-ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+CONFLICT (content): Merge conflict in AGENTS.md
+UU AGENTS.md
+A  demo/.gitignore
+A  demo/README.md
+A  demo/build.mjs
+A  demo/moonshot-demo.mp4
+A  demo/package-lock.json
+A  demo/package.json
+A  demo/script.json
+A  docs/decisions/035-demo-video.md
+A  scripts/demo-live/bin/.gitignore
+diff --cc AGENTS.md
+index b9f2ea8,0ed66b5..0000000
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@@ -123,10 -123,9 +123,15 @@@ the notes: open a small `docs/…` PR f
+  | Go Live | `src/app/(tabs)/go-live.tsx`: `GoLiveGate` (16+, G0) around `StreamSetup` (`src/features/go-live/stream-setup.tsx`, G1, P3-APP-01). `api.ts`: `createStream()` inserts a `pending` stream (`title`, `game_id`, `orientation`) and, when `streams_one_a
+  | Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces t
+  | App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets 
+ +| Chat | `src/features/chat/` (P3-APP-05, #43): `use-chat.ts` (the on-screen card's history, then Realtime INSERT/DELETE on `chat_messages`; closed when the card leaves the screen), `chat-overlay.tsx` (W1, collapsed: newest 4, each fades after 6 s; the rail'
+  | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get
+++<<<<<<< HEAD
+ +| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp`) owns the ⋯ menu, the report flow and the block dialog; screens call `useSafety().openActions/report/block`, and s
+ +| Chat filters | P3-DATA-02 (#54, migration `20261213000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (one row per streamer, theirs alone under RLS: `use_builtin_list` default on, `block_links` default off; no row = defaul
+++=======
++ | Chat filters | P3-DATA-02 (#54, migration `20261221000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (one row per streamer, theirs alone under RLS: `use_builtin_list` default on,
+… [1,169 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $SP/dedupe.py <<'E'
+import sys
+# keep the first row for each "| Name |" in AGENTS.md's table, dropping the old-timestamp duplicate
+f='AGENTS.md'; s=open(f,encoding='utf-8',newline='').read(); L=s.splitlines(True)
+L=[l for l in L if not (l.startswith('| Chat filters |') and '20261213000100' in l)]
+open(f,'w',encoding='utf-8',newline='').write(''.join(L))
+from collections import Counter
+print([k for k,v in Counter(l.split('|')[1] for l in L if l.startswith('| ')).items() if v>1])
+E
+cd /c/Users/sncha/gametime-wt-51 && python -I $SP/union.py AGENTS.md && python -I $SP/dedupe.py && git add AGENTS.md && git commit -qm "Merge feat/chat-filters into feat/chat-filter-settings" && git merge feat/report-and-block 2>&1 | grep -E "CONFLICT|Merge made|error"; git diff | cut -c1-300; git grep -n 20261213000100; ls supabase/migrations | tail -4
+```
+- **description**: `Resolve #203's merges with #201 and #202`
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md 1
+[]
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in PHASE_3_PLAN.md
+diff --cc AGENTS.md
+index 321ba96,184e851..0000000
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@@ -123,10 -123,9 +123,14 @@@ the notes: open a small `docs/…` PR f
+  | Go Live | `src/app/(tabs)/go-live.tsx`: `GoLiveGate` (16+, G0) around `StreamSetup` (`src/features/go-live/stream-setup.tsx`, G1, P3-APP-01). `api.ts`: `createStream()` inserts a `pending` stream (`title`, `game_id`, `orientation`) and, when `streams_one_active_per_user` refuses it (23505), retu
+  | Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
+  | App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests 
+- | Chat | `src/features/chat/` (P3-APP-05, #43): `use-chat.ts` (the on-screen card's history, then Realtime INSERT/DELETE on `chat_messages`; closed when the card leaves the screen), `chat-overlay.tsx` (W1, collapsed: newest 4, each fades after 6 s; the rail's Chat button opens it), `chat-panel.tsx
++ | Chat | `src/features/chat/` (P3-APP-05, #43): `use-chat.ts` (the on-screen card's history, then Realtime INSERT/DELETE on `chat_messages`; closed when the card leaves the screen; live messages are held until the block list has loaded, and history is read again on every `SUBSCRIBED`), `chat-overl
+  | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocke
+++<<<<<<< HEAD
+ +| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp`) owns the ⋯ menu, the report flow and the block dialog; screens call `useSafety().openActions/report/block`, and signed-out viewers go to `/auth/sign-up`.
+ +| Chat filters | P3-DATA-02 (#54, migration `20261221000100`, [decision 034](docs/decisions/034-built-in-chat-filter.m
+… [3,277 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:37)
+
+Next I'll resolve those, run #203's tests with a single Jest worker to keep the load low, and push the finished branches.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51 && python -I - <<'E'
+import re
+P=r'<<<<<<< [^\n]*\n(.*?)=======\r?\n(.*?)>>>>>>> [^\n]*\n'
+f='AGENTS.md'; s=open(f,encoding='utf-8',newline='').read()
+def a(m):
+    chat=[l for l in m[1].splitlines(True) if l.startswith('| Chat filters')]; assert len(chat)==1
+    return m[2]+chat[0]
+s,n=re.subn(P,a,s,flags=re.S); assert n==1; open(f,'w',encoding='utf-8',newline='').write(s)
+f='PHASE_3_PLAN.md'; s=open(f,encoding='utf-8',newline='').read()
+def b(m):
+    ours=m[1]; i=ours.index('- [ ] **P3-DATA-02'); return m[2]+ours[i:]
+s,n=re.subn(P,b,s,flags=re.S); assert n==1; open(f,'w',encoding='utf-8',newline='').write(s)
+E
+git grep -nE '^(<<<<<<<|>>>>>>>)' ; git add -A 2>/dev/null; git commit -qm "Merge feat/report-and-block into feat/chat-filter-settings"; git log --oneline -1; npx tsc --noEmit | tail -5; npx jest --runInBand src/features/chat src/features/safety src/features/feed 2>&1 | grep -E "^(FAIL|Tests)|  ●"
+```
+- **description**: `Finish #203 merge and run its related tests, one worker`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+01fe523 Merge feat/report-and-block into feat/chat-filter-settings
+Tests:       102 passed, 102 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; B="feat/edit-profile feat/chat-overlay feat/report-and-block feat/chat-filter-settings feat/chat-filters feat/discover-rpcs feat/follow-unfollow design/hifi-phase3 docs/provider-secrets feat/ringward-viewer-raids"; for b in $B; do git log origin/$b..$b --no-merges --format='%ae %an%n%b' | grep -v '^$' | grep -iE 'co-auth|claude|@' | sort -u | grep -v '73497429+SudipKing@users.noreply.github.com sudip'; done; git push origin $B 2>&1 | tail -14; sleep 20; for n in 145 180 198 199 201 202 203 210 211 213; do gh pr view $n -R rresnik2/gametime --json number,mergeable,baseRefName --jq '"\(.number) \(.mergeable) base=\(.baseRefName)"'; done
+```
+- **description**: `Push the ten updated PR branches and check mergeability`
+- **timeout**: `180000`
+
+<details><summary>Result</summary>
+
+```
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+122578014+rresnik2@users.noreply.github.com rresnik2
+73497429+SudipKing@users.noreply.github.com Sudip Chaudhary
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+Co-authored-by: Sudip Chaudhary <73497429+SudipKing@users.noreply.github.com>
+Co-authored-by: rresnik2 <122578014+rresnik2@users.noreply.github.com>
+Co-authored-by: rresnik2 <[email redacted]>
+the Claude rules switch elsewhere. AGENTS.md gets the exa
+… [1,054 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; for b in feat/edit-profile feat/chat-overlay feat/chat-filter-settings feat/discover-rpcs feat/follow-unfollow design/hifi-phase3 docs/provider-secrets; do git log origin/main..$b --format=%b | grep -i co-auth; done; echo trailers-checked
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; docker desktop start 2>&1 | tail -1; cd ../gametime-wt-demo && npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit >/dev/null 2>&1; echo "start exit $?"
+docker exec supabase_db_gametime psql -U postgres -tc "update streams set status='live', started_at=now() where id='8e5de1e2-3953-40b8-89a1-2aa4b53506af' returning id,status" -c "update game_sessions set raids_enabled=true where stream_id='8e5de1e2-3953-40b8-89a1-2aa4b53506af' returning raids_enabled"
+```
+- **description**: `Start Docker and local Supabase alone, set the test stream live`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+trailers-checked
+✓ Starting Docker Desktop
+start exit 0
+ 8e5de1e2-3953-40b8-89a1-2aa4b53506af | live
+
+UPDATE 1
+ t
+
+UPDATE 1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `ringward-145`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "h",
+   "action_summary": "Opens the host panel"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 25,
+   "until_text": "Connected"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "document.querySelector('#host-panel').innerText"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "0b02c249-efc1-46bf-9908-ac26c6f2ceb8",
+  "port": 5192,
+  "name": "ringward-145",
+  "reused": false,
+  "previewId": "preview-local_7392f6d5-e041-4766-a805-b8aad3e64ad6",
+  "tabId": "seed",
+  "paneGeneration": "0013aa74"
+}
+Server started on port 5192. Opened tab "seed" at http://localhost:5192. Use tabId "seed" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+generic "Ringward game" [ref_7048]
+complementary "Host panel" [ref_7049]
+ heading "HostH to hide" [ref_7050]
+  generic "H to hide" [ref_7051]
+ generic "Reconnecting (try 11)…" [ref_7052]
+ generic "channel error: transport failure. The round keeps going." [ref_7053]
+ generic "Signed in as scroller@gametime.test" [ref_7063]
+ label "Viewer raids" [ref_7058]
+  checkbox "on" [ref_7059] type="checkbox"
+  generic "Viewer raids" [ref_7060]
+ button "Sign out" [ref_7061] type="button"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed h x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:wait] waited 25.0s. The condition wasn't met. Check the page before you act.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[browser_batch] Stopped before actions[3] (javascript_tool:javascript_exec): the condition of actions[2] was not met. actions[3] was not run. Earlier actions did run, so do not repeat them.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=$(cygpath -m /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad); S=8e5de1e2-3953-40b8-89a1-2aa4b53506af
+(timeout 200 node "$SP/viewer.mjs" C:/Users/sncha/gametime-wt-104/games/ringward $S "$SP/viewer.log" >/dev/null 2>&1 &) ; sleep 10; cat "$SP/viewer.log"
+cd /c/Users/sncha/gametime-wt-demo; npx supabase status -o env 2>/dev/null | grep '^SERVICE_ROLE_KEY' | cut -d'"' -f2 > "$SP/srk"; wc -c < "$SP/srk"
+```
+- **description**: `Start the logging viewer and read the local service key into a temp file`
+- **timeout**: `60000`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:5192/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "h",
+   "action_summary": "Opens the host panel"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 20,
+   "until_text": "Connected"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "p",
+   "action_summary": "Turns autopilot on"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "space",
+   "action_summary": "Starts a round"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[document.querySelector('#host-panel').innerText, document.querySelector('.raids input').checked]"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+05:41:24.861 signin ok
+05:41:24.973 status SUBSCRIBED 
+165
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:5192/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed h x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:wait] waited 0.5s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed p x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed space x1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[javascript_tool:javascript_exec] [
+  "HOST\nH to hide\nConnected\n\nraid e2e (live) · ringward:8e5de1e2…\n\nSigned in as scroller@gametime.test\n\nViewer raids\nSign out",
+  true
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:41)
+
+The viewer is connected and got the `raids` and `round started` messages. Launches next.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=$(cygpath -m /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad); export SUPABASE_SERVICE_ROLE_KEY=$(cat "$SP/srk"); cd /c/Users/sncha/gametime-wt-104/games/ringward && timeout 60 npm run -s raid:dev -- --stream 8e5de1e2-3953-40b8-89a1-2aa4b53506af --count 8 --every 500 2>&1 | tail -9
+```
+- **description**: `Send eight test launches to the local game`
+- **timeout**: `70000`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Viewer raids"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**: `SP=$(cygpath -m /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad); cut -c1-230 "$SP/viewer.log"`
+- **description**: `Read what the viewer received`
+
+<details><summary>Result</summary>
+
+```
+launch 1/8: nova → slot 8
+launch 2/8: orbitcat → slot 1
+launch 3/8: kartqueen → slot 10
+launch 4/8: latte_lord → slot 0
+launch 5/8: nova → slot 9
+launch 6/8: orbitcat → slot 5
+launch 7/8: kartqueen → slot 4
+launch 8/8: latte_lord → slot 3
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:screenshot] Screenshot size: 727x545 0.6-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35\tool-results\mcp-Claude_Browser-blob-1797918120969-y7uhqd.jpg]
+[find] Found 3 match(es) for "Viewer raids":
+- label "Viewer raids" [ref_17208]
+- checkbox "Viewer raids" [ref_17209] type="checkbox"
+- generic "Viewer raids" [ref_17210]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+05:41:24.861 signin ok
+05:41:24.973 status SUBSCRIBED 
+05:41:46.531 raids {"enabled":true}
+05:41:47.153 round {"state":"started","round":1,"ends_in":120}
+05:41:56.528 launch {"request_id":"7471922a-5743-4cd0-ae2c-c2e11114641e","slot":8,"username":"nova","viewer_id":"00000000-0000-4000-8000-000000000000"}
+05:41:56.533 launch_result {"request_id":"7471922a-5743-4cd0-ae2c-c2e11114641e","viewer_id":"00000000-0000-4000-8000-000000000000","result":"queued","place":1}
+05:41:57.073 launch {"request_id":"4c2ac8d7-8608-4efd-888a-6a27b7789f26","slot":1,"username":"orbitcat","viewer_id":"00000000-0000-4000-8000-000000000001"}
+05:41:57.080 launch_result {"request_id":"4c2ac8d7-8608-4efd-888a-6a27b7789f26","viewer_id":"00000000-0000-4000-8000-000000000001","result":"queued","place":1}
+05:41:57.595 launch {"request_id":"a9f7404f-13e6-4352-bcba-a2459b095b5f","slot":10,"username":"kartqueen","viewer_id":"00000000-0000-4000-8000-000000000002"}
+05:41:57.599 launch_result {"request_id":"a9f7404f-13e6-4352-bcba-a2459b095b5f","viewer_id":"00000000-0000-4000-8000-000000000002","result":"queued","place":2}
+05:41:58.163 launch {"request_id":"2258795e-5aee-428b-93a8-2ebf1e9497d2","slot":0,"username":"latte_lord","viewer_id":"00000000-0000-4000-8000-000000000003"}
+05:41:58.174 launch_result {"request_id":"2258795e-5aee-428b-93a8-2ebf1e9497d2","viewer_id":"00000000-0000-4000-8000-000000000003","result":"queued","place":3}
+05:41:58.692 launch {"request_id":"75cdf0b6-7445-4452-a91c-4327999070df","slot":9,"username":"nova","viewer_id":"00000000-0000-4000-8000-000000000000"}
+05:41:58.696 launch_result {"request_id":"75cdf0b6-7445-4452-a91c-4327999070df","viewer_id":"00000000-0000-4000-8000-000000000000","result":"cooldown","retry_in":1.9}
+05:41:59.219 launch {"request_id":"d583699f-5d6f-45cd-8286-6e16cd665a5e","slot":5,"username":"orbitcat","viewer_id":"00000000-0000-4000-8000-000000000001"}
+05:41:59.230 launch_result {"request_id":"d583699f-5d6f-45cd-8286-6e16cd665a5e","viewer_id":"00000000-0000-4000-8000-000000000001","result":"cooldown","retry_in":1.9}
+05:41:59.742 launch {"request_id":"cd267e99-6abb-4a1b-a4bf-846c6a082d96","slot":4,"username":"kartqueen","viewer_id":"00000000-0000-4000-8000-000000000002"}
+05:41:59.755 launch_result {"request_id":"cd267e99-6abb-4a1b-a4bf-846c6a082d96","viewer_id":"00000000-0000-4000-8000-000000000002","result":"cooldown","retry_in":1.9}
+05:42:00.285 launch {"request_id":"df13a51e-6253-4737-8112-c0a885c44e55","slot":3,"username":"latte_lord","viewer_id
+… [208 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:42)
+
+Names show on the cannonballs, and `queued` and `cooldown` are correct. Last check is raids off, then I'll end the round.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_17209",
+   "action_summary": "Turns viewer raids off"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "key",
+   "text": "r",
+   "action_summary": "Restarts the round"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"; SP=$(cygpath -m /c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad); export SUPABASE_SERVICE_ROLE_KEY=$(cat "$SP/srk"); cd /c/Users/sncha/gametime-wt-104/games/ringward && timeout 60 npm run -s raid:dev -- --stream 8e5de1e2-3953-40b8-89a1-2aa4b53506af --count 1 2>&1 | tail -1; sleep 1; tail -5 "$SP/viewer.log" | cut -c1-260; docker exec supabase_db_gametime psql -U postgres -tc "select raids_enabled from game_sessions where stream_id='8e5de1e2-3953-40b8-89a1-2aa4b53506af'"
+echo "--- shutting down"; docker exec supabase_db_gametime psql -U postgres -qc "update streams set status='ended', ended_at=now() where id='8e5de1e2-3953-40b8-89a1-2aa4b53506af'"; rm -f "$SP/srk"; cd /c/Users/sncha/gametime-wt-demo && npx supabase stop >/dev/null 2>&1; docker desktop stop 2>&1 | tail -1
+```
+- **description**: `Check raids-off, then shut down Supabase and Docker`
+- **timeout**: `240000`
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `0b02c249-efc1-46bf-9908-ac26c6f2ceb8`
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (755, 137) [ref_17209]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+[computer:key] pressed r x1
+
+No change seen in the page's text and controls. This check misses checkbox state, typed values, some very short text, pictures, frames and more; a screenshot shows those.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Ringward" ("http://localhost:5192/")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+launch 1/1: nova → slot 10
+05:42:09.022 raids {"enabled":false}
+05:42:09.137 round {"state":"ended","round":1,"outcome":"restarted","score":800,"core_breaker":null,"top_raiders":[]}
+05:42:09.139 round {"state":"started","round":2,"ends_in":120}
+05:42:13.431 launch {"request_id":"35b3932c-19c4-48e7-875d-8e03671a15b8","slot":10,"username":"nova","viewer_id":"00000000-0000-4000-8000-000000000000"}
+05:42:13.435 launch_result {"request_id":"35b3932c-19c4-48e7-875d-8e03671a15b8","viewer_id":"00000000-0000-4000-8000-000000000000","result":"raids-off"}
+ f
+
+--- shutting down
+✓ Stopping Docker Desktop
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Server 0b02c249-efc1-46bf-9908-ac26c6f2ceb8 stopped
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:42)
+
+The run passed and everything is off again. One oddity: `top_raiders` came back empty on the restart even though four viewers' cannonballs had launched. I'll check that before calling it done.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-104/games/ringward/src && grep -n "top_raiders\|topRaiders\|restarted\|raiders" host/raids.ts game.ts render.ts main.ts host/raids.test.ts; grep -n "afterUpdate" -A45 host/raids.ts | head -80; grep -n "function startOrRestart" -A16 main.ts; grep -n "function beginRound" -A10 main.ts
+```
+- **description**: `Trace how top raiders are reported on restart`
+
+<details><summary>Result</summary>
+
+```
+host/raids.ts:14: *                       { state: 'ended', round, outcome, score, core_breaker, top_raiders }
+host/raids.ts:21:  topRaiders,
+host/raids.ts:49:export type RoundOutcome = 'won' | 'lost' | 'viewers-won' | 'restarted';
+host/raids.ts:130:    const restarted = this.phase === 'playing' && game.phase === 'playing' && game.elapsed < this.elapsed;
+host/raids.ts:131:    if (restarted) this.ended('restarted', this.scoreBefore);
+host/raids.ts:133:    if ((this.phase !== 'playing' || restarted) && game.phase === 'playing') {
+host/raids.ts:163:    const restarted = result === 'restarted';
+host/raids.ts:170:      core_breaker: restarted ? null : this.game.coreBreaker,
+host/raids.ts:171:      top_raiders: restarted
+host/raids.ts:173:        : topRaiders(this.game).map((r) => ({ username: r.by, launched: r.launched, cracks: r.cracks })),
+game.ts:82:  /** The name shown on the shard and in the top raiders. */
+game.ts:110:  raiders: Map<string, { launched: number; cracks: number }>;
+game.ts:137:    raiders: new Map(),
+game.ts:206:  let r = game.raiders.get(by);
+game.ts:207:  if (!r) game.raiders.set(by, (r = { launched: 0, cracks: 0 }));
+game.ts:212:export function topRaiders(game: Game, count = 3): { by: string; launched: number; cracks: number }[] {
+game.ts:213:  return [...game.raiders]
+render.ts:23:  topRaiders,
+render.ts:423:  const raiders = topRaiders(game, 1);
+render.ts:424:  const raiderCount = game.raiders.size;
+render.ts:507:      const lead = raiders[0];
+host/raids.test.ts:91:test('rounds are announced when they start and end, with the core breaker and top raiders', () => {
+host/raids.test.ts:100:  game.raiders.set('nova', { launched: 3, cracks: MAX_CRACKS });
+host/raids.test.ts:110:  assert.deepEqual(ended.payload.top_raiders, [{ username: 'nova', launched: 3, cracks: MAX_CRACKS }]);
+host/raids.test.ts:127:test('R mid-round ends the old round as "restarted" and starts a new one', () => {
+host/raids.test.ts:139:  assert.equal(ended.payload.outcome, 'restarted');
+128:  afterUpdate(): void {
+129-    const { game } = this;
+130-    const restarted = this.phase === 'playing' && game.phase === 'playing' && game.elapsed < this.elapsed;
+131-    if (restarted) this.ended('restarted', this.scoreBefore);
+132-    else if (this.phase === 'playing' && game.phase !== 'playing') this.ended(outcome(game), game.score);
+133-    if ((this.phase !== 'playing' || restarted) && game.phase === 'playing') {
+134-      this.round += 1;
+135-      this.send('round', { state: 
+… [2,662 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:42)
+
+That's by design: a restart throws the round away. I'll record the finished run in the notes, push it, and check CI on all ten.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+SP=/c/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cd /c/Users/sncha/gametime-wt-104 && python -I - $SP <<'E'
+import sys; sys.path.insert(0,sys.argv[1])
+from lib import sub
+sub('PHASE_2_PLAN.md',[("""game its keys). Unit tested; against local Supabase that day, sign-in, joining the channel and
+  saving the raids switch worked. **Left before merge:** the rest of the local end-to-end run
+  (launches on screen, `queued`, `cooldown` and `raids-off` results)
+""","""game its keys). Unit tested, and run end to end against local Supabase that day: names on the
+  cannonballs, `queued`, `cooldown` and `raids-off` results, `raids` and `round` messages seen by a
+  second signed-in viewer, and the switch saved to the row. **Left:** merge after #143
+""")])
+E
+git commit -qam "Notes: Ringward raids end-to-end run done (#104)" 2>/dev/null; git push -q origin feat/ringward-viewer-raids; git status -sb | head -3
+for n in 145 180 198 199 201 202 203 210 211 213; do echo "#$n $(gh pr view $n -R rresnik2/gametime --json statusCheckRollup --jq '[.statusCheckRollup[]|select((.name//.context)|test("Vercel")|not)|"\((.name//.context)|split(" ")[0])=\(if (.conclusion//"")=="" then .status else .conclusion end)"]|join(" ")')"; done
+```
+- **description**: `Commit the run notes, push, and read CI status`
+
+<details><summary>Result</summary>
+
+```
+## feat/ringward-viewer-raids
+#145 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#180 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#198 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#199 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#201 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#202 App=CANCELLED App=SUCCESS Database=CANCELLED Database=SUCCESS Edge=CANCELLED Edge=SUCCESS Game=CANCELLED Game=SUCCESS Engine=CANCELLED Engine=SUCCESS
+#203 App=CANCELLED App=IN_PROGRESS Database=CANCELLED Database=SUCCESS Edge=CANCELLED Edge=SUCCESS Game=CANCELLED Game=SUCCESS Engine=CANCELLED Engine=SUCCESS
+#210 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#211 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+#213 App=SUCCESS Database=SUCCESS Edge=SUCCESS Game=SUCCESS Engine=SUCCESS
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:43)
+
+CI is green on nine, with #203's App job still running. Last step is the log and session history.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 5,
+ 6,
+ 7,
+ 8
+]
+```
+- **start**: `9`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 9 of 9 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+F=logs/artifact-5-gametime.md && wc -l $F && grep -n "^#\|Last updated" $F && head -12 $F | cut -c1-300; grep -n "#213\|#145\|#198\|#180" $F | cut -c1-260 | tail -30; L=$(grep -n "^## 4" $F | cut -d: -f1); sed -n "$((L-22)),$((L))p" $F | cut -c1-600; L=$(grep -n "^## 8" $F | cut -d: -f1); sed -n "$L,\$p" $F | cut -c1-500; L=$(grep -n "^## 6" $F | cut -d: -f1); sed -n "$((L-6)),$((L))p" $F | cut -c1-400
+```
+- **description**: `Read the GameTime log's structure`
+
+<details><summary>Result</summary>
+
+```
+445 logs/artifact-5-gametime.md
+1:# Artifact 5 Log: The Moonshot: GameTime
+14:**Last updated:** 2026-12-20 (#210 follow, #211 Discover RPCs, #212 avatars bucket, #213 edit profile; end-to-end runs of #143 and #181; IVS still pending)
+18:## 1. Origin: what started it and why
+24:## 2. Planning and analysis
+36:## 3. Timeline
+38:### Phase 1: Repo setup and my first PR (Nov 15–16)
+48:### Phase 2: Reece's design sprint and the game pick (Nov 16–17)
+58:### Phase 3: A shared session engine (Nov 22)
+67:### Phase 4: Ringward deploy, CI and core loop (Nov 26–28)
+73:### Phase 5: Game sessions, OBS guide, and reviewing Reece's PRs (Nov 29–Dec 1)
+83:### Phase 6: Closing issues properly and a batch of game PRs (Dec 2)
+101:### Phase 7: The D1 streaming spike (Dec 2–6)
+111:### Phase 8: Merging Reece's app PRs and a privacy fix (Dec 4–6)
+119:### Phase 9: The create-ingest function and the video webhook while IVS waits (Dec 7)
+130:### Phase 10: Looking for small issues, and share a stream (Dec 10)
+141:### Phase 11: Six agents on every open issue of mine (Dec 9–10)
+155:### Phase 12: Saving my session history (Dec 12)
+164:### Phase 13: D1 still waiting, so Reece's demo workaround goes in (Dec 12)
+172:### Phase 14: Starting on Reece's top three, #31, #35 and #43 (Dec 12–13)
+188:### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+197:### Phase 16: Chat filters while I wait on Supabase (Dec 13)
+210:### Phase 17: Supabase access and the clips arrive, AWS still pending (Dec 14)
+262:### Phase 18: Checking Reece's merges, merging his #200, D1 still pending (Dec 19)
+294:## 4. Features
+340:## 5. Bug fixes
+356:## 6. Removed and abandoned
+369:## 7. Decisions
+393:## 8. Where it stands / next
+417:## 9. Update history
+# Artifact 5 Log: The Moonshot: GameTime
+
+GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo (React Native) codebase for iOS, Android and web, with Supabase for the database, auth and Realtime. It is a two-person team project. My teammate Reece (GitHub `rresnik2`) owns the repo, [rresnik2/gametime](https://githu
+
+**Sources.** I rebuilt this log from:
+
+- the repo's git history and GitHub's PR and issue lists (`gh pr list`, `gh issue list`, read-only), including who opened, reviewed and merged each PR,
+- the decision records in `docs/decisions/` (001 to 019 on `main`), `PHASE_1_PLAN.md` and the README,
+- my Claude Code session transcripts from Nov 15 to Dec 6 (my prompts and Claude's end-of-session summaries),
+- Phase 11 of my portfolio
+… [22,511 more characters cut]
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+## 1. Primary Request and Intent
+The user (Sudip, GitHub `SudipKing`; use they/them) asked: "check my open PRs, Reece has requested changes for some. Read it all, then rank it by priority. Then fix/make those necessary chaanges so Reece can merge it when he reviews it." All PRs are in `rresnik2/gametime` (GameTime, Artifact 5). Later mid-turn messages: use subagents if needed; then **do 1 task at a time** because the PC was at CPU 99% / memory 98% (5.9 GB RAM machine); then "only turn anything on if it's needed, then turn it off afterward. If multiple things require docker… just let me know and work on it, and I'll force halt if needed."
+
+Standing instructions (CLAUDE.md / memory) that still apply:
+- Update the artifact log `logs/artifact-5-gametime.md` in `C:\Users\sncha\Sudip-Portfolio` (branch `artifact-logs`) before wrapping up: **3. Timeline** (Added/Changed/Fixed/Removed/Analysis tags, commit hashes, PR links), rows in **4/5/6/7** as applicable, refresh **8**, bump **Last updated**, add row to **9. Update history**. First person, plain voice, real dates, no invented facts, no emails/account IDs/secrets. Commit in Sudip-Portfolio under user's name only (no co-author lines). "Push only if I've asked for pushes in that session."
+- At end of session run `python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "<repo path>"` from the session's own folder (`C:\Users\sncha\Sudip-Portfolio`), for GameTime with `--repo C:\Users\sncha\gametime-wt-history` (branch `sudip/history`, never a feature branch or main); pass `--title` if needed; refresh stale `- **Note:**` lines in "How to pick this up again"; scan new section for emails, tokens, account IDs, secrets; commit with user's name only. Push only if asked.
+- Sole authorship: never add Claude co-author/"Generated with" lines in commits/PRs. Git email is `73497429+SudipKing@users.noreply.github.com`. No personal info in public repos.
+- Ignore Vercel checks; Reece (he/him) merges and deploys; don't merge or deploy; close issues only via PR.
+- Harness rules: never post messages/comments on the user's behalf without explicit permission; stop only programs I started; close the turn with `mcp__ccd_turn__wrap_up` before the closing message; a request for approval goes in its own final paragraph unless the box shows it.
+
+## 2. Key Technical Concepts
+Expo/React Native 0.88 + expo-router, Supabase (Postgres RLS, Realtime, Edge Functions), Jest with fake Supabase client (`src/test/supabase.ts`), Ringward game (Vite + TS, `node --test`), git worktrees `C:\Users\sncha\gametime-wt-*`, stacked PRs (#198 → #202 → #203, with #201 also merged into #203; #143 → #145 → #146), pushes dismiss approvals (so approved PRs deliberately untouched), Supabase migration order (`db push` refuses migrations dated before one already pushed; `20261220000200_avatars_bucket.sql` is on main).
+
+## 3. Files and Code Sections (all committed and pushed)
+Priority ranking used: #213 (data loss) → #198 (blocked people's messages visible; blocks #202/#203) → #202 → #145 → #180 → unreviewed-but-conflicting #201, #211, #210, #199, #203.
+
+- **#213 `feat/edit-profile` (gametime-wt-15), head 6b5a8cc**: main merged; `edit-api.ts` `saveProfile` gained `onSaved(now)` callback after each request and `ProfileSaveError.maybeSaved`; `edit-profile.tsx` updates `saved` as each part saves, never deletes a live/maybe-live photo, Cancel disabled and leaving blocked while saving; `avatar.tsx` falls back to initial on image error; tests added (`avatar.test.tsx`, edit-profile, edit-api); notes updated.
+- **#198 `feat/chat-overlay` (wt-43), head e34dd30**: main merged; `use-chat.ts` holds live messages until block list loaded, reloads history on every `SUBSCRIBED`, ignores sends finishing after stream switch, filters messages by stream; `chat-panel.tsx` counts new by message (`countNewer` in `chat-list.ts`), Android back handler only while screen focused (`useIsFocused`), input stays editable while sending (keyboard doesn't close), KeyboardAvoidingView `padding` on both platforms; `live-feed.tsx` docked panel `key={active.stream_id}`; `fakeSupabase.channelStatus` helper added (same as #193's).
+- **#202 `feat/report-and-block` (wt-49), head b3b5dd9**: merged #198; `live-feed.tsx` selects next remaining card and corrects scroll on block; `safety-provider.tsx` one `Modal` with swapped contents, "View profile" runs after the modal closes on iOS (onDismiss + 700 ms fallback), sheet has KeyboardAvoidingView; web ⋯ "Report or block X" button per chat message; `use-chat.ts` `blockChanges` map so a stale block list can't undo a new block; tests added.
+- **#203 `feat/chat-filter-settings` (wt-51), head 01fe523**: merged updated #201 and #202 (migration renamed there too).
+- **#201 `feat/chat-filters` (wt-54), head 6baa21c**: main merged, migration renamed to `20261221000100_chat_filters.sql`.
+- **#211 `feat/discover-rpcs` (wt-55), head 79a2c5b**: main merged, migration renamed to `20261221000200_discover_rpcs.sql`.
+- **#210 `feat/follow-unfollow` (wt-45), head 79367e6**: main merged (docs conflict), avatars entry marked merged.
+- **#199 `design/hifi-phase3` (wt-35), head 53f649d**: main merged (docs conflict).
+- **#180 `docs/provider-secrets` (wt-71), head a24793b** (plus merge 907724a): zsh-safe prompts (`printf …; read -rs …`), no inline comments in paste blocks, `stop-streams` added to deploy command/secrets, deploy moved after secrets, `.env.example`, AGENTS.md, plan updated.
+- **#145 `feat/ringward-viewer-raids` (wt-104)**: merged #143's head (842420c), ff19ef9 (`shots.ts` uses `Map`; `isTyping(target, key)` excludes checkboxes except Space on a Tab-focused one; checkbox blurs on change), then a notes commit "Ringward raids end-to-end run done (#104)" pushed.
+
+Other changes: added `ringward-145` entry to untracked `C:\Users\sncha\Sudip-Portfolio\.claude\launch.json` (user's local, pre-existing file); copied git-ignored `.env` from wt-103 to wt-104 `games/ringward`; local Supabase DB has a test stream `raid e2e` (ended).
+
+## 4. Errors and fixes
+- Stale remote refs (fetch refspec is main-only) gave wrong conflict results; fetched all heads explicitly.
+- Local Jest failure `src/features/legal/documents.test.ts` (2 tests) is CRLF-only on Windows, passes in CI.
+- Test fixes: expo-image error event shape, missing expo-router mock in stream-card test, `UNSAFE_getAllByType` unavailable (used testID `safety-modal`), feed block test asserts heartbeats since list is virtualized.
+- PC overload: stopped both running subagents (their commits were already made; I verified them), viewer script, dev server, Supabase, Docker. User feedback: one task at a time, only start what's needed and turn off after.
+- First e2e viewer was refused because the stream was `pending`; worked once the stream was `live`.
+
+## 5. Problem Solving / checks run and results
+- #213: lint, typecheck clean; full Jest 156 pass + avatar test shape since fixed; only the 2 CRLF failures.
+- #198: full Jest 172 pass (+2 CRLF failures), lint/typecheck clean.
+- #202: feed tests 43 pass, earlier full run 192 pass; feed block test confirmed to FAIL without the fix.
+- #203: typecheck clean, 102 chat/safety/feed tests pass.
+- #145: Ringward 95 tests pass, typecheck and build clean. End-to-end on local Supabase Dec 21, 2026: sign-in, Connected, names on cannonballs, `queued` (with place), `cooldown` (retry_in 1.9), `raids-off`, `raids`/`round` started and ended("restarted") messages seen by a second signed-in viewer, `raids_enabled=false` saved, Space starts a round after clicking the checkbox. Empty `top_raiders` on restart is by design. Not covered: a round ending naturally live, optional `__proto__` launch, app/Edge Function launches.
+- Simulated: once #143 is squash-merged, #145 will conflict with main in many files (AGENTS.md, PHASE_2_PLAN.md, hosting doc, README, host.ts/panel.ts/supabase.ts/main.ts/host.test.ts) and will need `main` merged again (as Reece warned).
+- GitHub: all ten PRs MERGEABLE. CI required jobs all SUCCESS on #145, #180, #198, #199, #201, #202, #210, #211, #213 (#145's result may be from before the last notes-only push); #203 had Database/Edge/Game/Engine SUCCESS, **App still IN_PROGRESS** (CANCELLED entries are superseded runs).
+- Not verified: anything on real iPhone/Android (Report/Block/View profile modals, keyboard behaviour, Android back); zsh prompts (no zsh here).
+
+Approved PRs left untouched (a push would dismiss approval): #143, #177, #181, #193, #197, #204, #205, #206, #207, #208. Reece's note: merge #193 and #207 before pushing `20261220000200_avatars_bucket.sql` to hosted, or rename their migrations. Non-blocking follow-ups he listed: #193 (End stream doesn't stop IVS; slow refetch can overwrite live; use-own-live never refetches), #177 (restart if house stream missing), #207 (null partition count; `--remote` instead of `--linked`), #197 (kit says Mac only), #205 (sideways cropping needs a ticket), #143/#181 plan lines. #180 follow-up: README Edge Functions section still has trailing `#` comments and lacks a `stop-streams` row. #196 (HISTORY.md) awaits review; #146 is a parked draft stacked on #145; #214 is Reece's.
+
+## 6. All user messages
+- "check my open PRs, Reece has requested changes for some. Read it all, then rank it by priority. Then fix/make those necessary chaanges so Reece can merge it when he reviews it."
+- "use subagents to work on other fixes or tasks if needed"
+- "do 1 task at a time cause task manager states that CPU 99%, Memory 98%, Disk 78%.  The computer might crash soon and everything is heating up."
+- "Tool loaded." (appeared as a user turn after a ToolSearch)
+- "only turn anything one if its needed, then turn it off afterward. If multiple things require docker and other stuff, jst let me know and work on it, and ill force halt if needed."
+
+Security/safety constraints from the user's configuration: "Write in my voice (first person, plain), with real dates; don't invent facts or include emails, account IDs or secrets."; "scan the new section for emails, tokens, account IDs or other secrets the script missed before committing"; commit "under my name only (no co-author lines)"; "Push only if I've asked for pushes in that session."
+
+## 7. Pending Tasks
+1. Confirm #203's App job (and #145's CI after the last notes push) passed.
+2. Update `logs/artifact-5-gametime.md` in Sudip-Portfolio (branch `artifact-logs`) and commit.
+3. Update GameTime `HISTORY.md` in `C:\Users\sncha\gametime-wt-history` via the script, scan for secrets, commit on `sudip/history`.
+4. Wrap up. Replies on the PRs and re-requesting Reece's review have NOT been done, and PR descriptions for #145 (still says e2e to do), #180, #201/#211 (migration names) weren't updated; posting on the user's behalf needs their yes.
+
+## 8. Current Work
+Everything for the PRs is committed and pushed; Docker, Supabase, dev server, viewer script and subagents are all shut down. I had just read CI status: all green except #203's App job still in progress. The task list (update_plan, 9 steps) is at step 5 onward: steps 1–4 done; #145, #180, conflicts, push/CI are now effectively done too, with "Update artifact log and HISTORY.md" remaining.
+
+## 9. Optional Next Step
+Check #203/#145 CI once (light `gh` call), then do the last plan item, "Update artifact log and HISTORY.md", one light step at a time, committing locally. Then call `wrap_up` and give the closing message: priority ranking, what changed per PR, suggested merge order (approved ones first, #193/#207 before the avatars migration is pushed; #143 then #145 after re-merging main; #198 → #202, #201 → #203; #213, #210, #211, #199, #180 independent, though these may conflict again in docs as others merge), what needs a phone check, and ask whether to post replies on the PRs and re-request Reece's review.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S="C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log.py" && cat > "$S" <<'EOF'
+import re
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+def P(n): return f"[#{n}](https://github.com/rresnik2/gametime/pull/{n})"
+def before(h,s):
+    global t
+    assert t.count("\n"+h)==1,h
+    t=t.replace("\n"+h,"\n"+s+"\n"+h)
+def addrow(h,s):
+    global t
+    i=t.index("\n"+h); head=t[:i].rstrip("\n")
+    t=head+"\n"+s+"\n"+t[i:]
+t,n=re.subn(r"\*\*Last updated:\*\* .*","**Last updated:** 2026-12-21 (Reece's change requests fixed on #213, #198, #202, #145 and #180; conflicts cleared on #199, #201, #203, #210, #211; IVS still pending)",t,count=1); assert n
+before("## 4. Features",f"""### Phase 19: Reece's review round, worst problem first (Dec 21)
+
+- *"check my open PRs, Reece has requested changes for some. Read it all, then rank it by priority. Then fix/make those necessary chaanges so Reece can merge it when he reviews it."*
+- **Analysis (ranking):** {P(213)} first (a failed save could delete a photo that was live), then {P(198)} (blocked people's messages could show, and #202 and #203 sit on it), {P(202)}, {P(145)}, {P(180)}, then the ones that only had conflicts: {P(201)}, {P(211)}, {P(210)}, {P(199)} and {P(203)}. I left the PRs Reece has already approved alone (#143, #177, #181, #193, #197, #204–#208), because a push clears his approval.
+- **Fixed:** {P(213)} edit profile (`6b5a8cc`): each part of a save is remembered as it goes through, a photo that is live or might be is never deleted, you can't leave halfway through a save, and an avatar that fails to load falls back to the initial.
+- **Fixed:** {P(198)} chat (`e34dd30`): live messages wait until the block list has loaded, history reloads after a reconnect, a late send can't land in another stream's chat, the unread count goes by message, Android's back button is only caught while the feed is on screen, and the keyboard stays open while sending.
+- **Fixed:** {P(202)} report and block (`b3b5dd9`): blocking the streamer on screen moves to the next card, the menu, report and block steps share one modal so iOS doesn't open two at once, web gets a ⋯ button on each chat message, and an old block list can't undo a new block. The feed test for blocking fails without the fix.
+- **Fixed:** {P(145)} Ringward raids (`ff19ef9`): Space works again after clicking a checkbox, and shots are kept in a `Map`. #143's head is merged in (`842420c`).
+- **Analysis (#145, end to end):** against local Supabase with a signed-in host and a second signed-in viewer: names on the cannonballs, the queue, the cooldown, raids switched off and saved, and raids and rounds starting and restarting all work. Not covered: a round ending by itself, or launches from the app.
+- **Fixed:** {P(180)} streaming runbook (`a24793b`): prompts written to work in zsh as well as bash, no comments inside the paste blocks, `stop-streams` added to the deploy and secrets steps, and the deploy moved after the secrets. I have no zsh here, so the prompts are untested in it.
+- **Changed:** merged main into {P(199)} (`53f649d`) and {P(210)} (`79367e6`). Migrations renamed so they come after the avatars one already on main: `20261221000100_chat_filters.sql` in {P(201)} (`6baa21c`) and `20261221000200_discover_rpcs.sql` in {P(211)} (`79a2c5b`). {P(203)} (`01fe523`) has the updated #201 and #202 merged in.
+- **Analysis:** all ten PRs merge cleanly on GitHub. My PC hit 99% CPU and 98% memory with subagents, Docker and the dev server going, so I switched to one task at a time and turned everything off after use. Two legal-doc tests still fail only on my PC, from Windows line endings. None of this has been tried on a real iPhone or Android phone.
+""")
+addrow("## 6. Removed and abandoned",f"""| A failed profile save could delete a photo already in use | Clean-up treated the whole save as failed even when the photo part had gone through | Each part is recorded as it saves; live or maybe-live photos are kept | Dec 21, {P(213)} (open) |
+| Blocked people's live messages could show in chat | Messages arrived before the block list had loaded | Live messages wait for the block list | Dec 21, {P(198)} (open) |
+| Space didn't start a Ringward round after clicking a checkbox | The checkbox counted as a typing field | Checkboxes only keep Space when reached with Tab | Dec 21, {P(145)} (open) |""")
+i=t.index("## 8. Where it stands / next")+len("## 8. Where it stands / next\n")
+t=t[:i]+f"""
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed and wait for him to review again. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. Still to do: a phone check of chat, report and block.
+"""+t[i:]
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: Reece's change requests ranked and fixed on #213, #198, #202, #145, #180; conflicts cleared on #199, #201, #203, #210, #211; #145 run end to end |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+python -I "$S" && git diff --stat && git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: Reece's Dec 21 review round" && git log -1 --format='%h %an %ae%n%B'
+for n in 203 145; do echo "== $n"; gh pr view $n -R rresnik2/gametime --json headRefOid,mergeable,reviewDecision,statusCheckRollup --jq '.headRefOid[:7],.mergeable,.reviewDecision,(.statusCheckRollup[]|"\(.name//.context) \(.status//"") \(.conclusion//.state)")'; done
+cd /c/Users/sncha/gametime-wt-history && git status -sb | head; grep -n "Note:\*\*" HISTORY.md | cut -c1-500; tail -c 300 HISTORY.md
+```
+- **description**: `Update and commit the log, check two PRs' CI, inspect the history file`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+67e4632 sudip 73497429+SudipKing@users.noreply.github.com
+Artifact 5 log: Reece's Dec 21 review round
+
+== 203
+01fe523
+MERGEABLE
+
+App (lint, typecheck, test, web build) COMPLETED CANCELLED
+App (lint, typecheck, test, web build) COMPLETED SUCCESS
+Database (migrations, seed, RLS tests) COMPLETED CANCELLED
+Database (migrations, seed, RLS tests) COMPLETED SUCCESS
+Edge Functions (Deno lint, check) COMPLETED CANCELLED
+Edge Functions (Deno lint, check) COMPLETED SUCCESS
+Game (Ringward typecheck, test, build) COMPLETED CANCELLED
+Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+Engine (session rules, Biosphere end to end) COMPLETED CANCELLED
+Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Vercel – gametime  PENDING
+Vercel – ringward  PENDING
+Vercel Preview Comments COMPLETED SUCCESS
+== 145
+e236476
+MERGEABLE
+CHANGES_REQUESTED
+App (lint, typecheck, test, web build) IN_PROGRESS 
+Database (migrations, seed, RLS tests) IN_PROGRESS 
+Edge Functions (Deno lint, check) COMPLETED SUCCESS
+Game (Ringward typecheck, test, build) COMPLETED SUCCESS
+Engine (session rules, Biosphere end to end) COMPLETED SUCCESS
+Vercel – gametime  PENDING
+Vercel – ringward  PENDING
+Vercel Preview Comments COMPLETED SUCCESS
+## sudip/history
+14:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) 
+50380:14:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+50414:- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\g
+… [5,023 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+ls -t ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/*.jsonl | head -1 && python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/note.py" <<'EOF'
+b=open("HISTORY.md","rb").read(); L=b.split(b"\n")
+i=next(k for k in range(40) if L[k].startswith(b"- **Note:**"))
+m=b", plus `gametime-wt-*` worktrees"
+assert L[i].count(m)==1,(L[i].count(m),L[i][-400:])
+if b"Dec 21:" not in L[i]:
+    L[i]=L[i].replace(m,b"; Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review"+m)
+open("HISTORY.md","wb").write(b"\n".join(L))
+EOF
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/note.py"
+sed -n 14p HISTORY.md | tail -c 700; git diff --stat 2>/dev/null
+echo "--- scan of added lines"
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l /tmp/added.txt
+for p in '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net|dev|local)' 'eyJ[A-Za-z0-9_-]{15,}' 'sb_(secret|publishable)_[A-Za-z0-9]{6,}' 'AKIA[A-Z0-9]{12,}' 'gh[pousr]_[A-Za-z0-9]{20,}' '\b[0-9]{12}\b' '(password|passwd|secret|token|api_?key)["'"'"' ]*[:=] *["'"'"']?[A-Za-z0-9/+_-]{8,}' 'sk_[A-Za-z0-9_-]{10,}' '-----BEGIN' '[a-z]{20}\.supabase\.co'; do echo "[$p]"; grep -oiE -e "$p" /tmp/added.txt | sort | uniq -c | sort -rn | head -12; done
+```
+- **description**: `Add this session to GameTime's history and scan it for secrets`
+- **timeout**: `300000`
 
 ---
