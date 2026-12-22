@@ -53,6 +53,11 @@ export function mergeMessages(current: ChatMessage[], incoming: ChatMessage[]): 
   return merged.length > CHAT_KEEP ? merged.slice(merged.length - CHAT_KEEP) : merged;
 }
 
+/** How many messages are newer than `seen` (the newest one the viewer had scrolled to). */
+export function countNewer(messages: ChatMessage[], seen: ChatMessage): number {
+  return messages.filter((m) => compare(m, seen) > 0).length;
+}
+
 export function removeMessage(current: ChatMessage[], id: number): ChatMessage[] {
   return current.some((m) => m.id === id) ? current.filter((m) => m.id !== id) : current;
 }

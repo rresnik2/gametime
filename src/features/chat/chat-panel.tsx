@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -19,7 +19,7 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
-import { CHAT_MAX_CHARS, charCount, draftProblem, type ChatMessage } from './chat-list';
+import { CHAT_MAX_CHARS, charCount, countNewer, draftProblem, type ChatMessage } from './chat-list';
 import type { ChatStatus, SendResult } from './use-chat';
 
 /** The character count shows once a draft gets this close to the limit. */
@@ -58,45 +58,46 @@ type Props = {
 export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
   const listRef = useRef<FlatList<ChatMessage>>(null);
-  const [atEnd, setAtEnd] = useState(true);
-  const [unseen, setUnseen] = useState(0);
-  const lastCount = useRef(messages.length);
+  const focused = useIsFocused();
+  // Scrolled up: the newest message there was at that moment. Null while following the newest.
+  const [seen, setSeen] = useState<ChatMessage | null>(null);
+  const atEnd = !seen;
+  // By message, not by list length: the list stops growing at CHAT_KEEP.
+  const unseen = seen ? countNewer(messages, seen) : 0;
+  const newest = messages.at(-1);
+  const newestId = newest?.id;
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // New messages: follow them when the viewer is at the newest one, otherwise count them for the
-  // "↓ N new" pill.
+  // New messages: follow them when the viewer is at the newest one; otherwise the "↓ N new" pill
+  // counts them.
   useEffect(() => {
-    const added = messages.length - lastCount.current;
-    lastCount.current = messages.length;
-    if (added <= 0) return;
-    if (atEnd) requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
-    else setUnseen((n) => n + added);
-  }, [messages, atEnd]);
+    if (newestId === undefined || !atEnd) return;
+    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
+  }, [newestId, atEnd]);
 
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
-    setAtEnd(end);
-    if (end) setUnseen(0);
-  }, []);
+    setSeen((current) => (end ? null : (current ?? newest ?? null)));
+  }, [newest]);
 
   const jumpToNewest = useCallback(() => {
     listRef.current?.scrollToEnd({ animated: true });
-    setUnseen(0);
-    setAtEnd(true);
+    setSeen(null);
   }, []);
 
-  // Android's back gesture closes the sheet (W2) instead of leaving the feed.
+  // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
+  // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
   useEffect(() => {
-    if (variant !== 'sheet' || !onClose) return;
+    if (variant !== 'sheet' || !onClose || !focused) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       onClose();
       return true;
     });
     return () => sub.remove();
-  }, [variant, onClose]);
+  }, [variant, onClose, focused]);
 
   const problem = draftProblem(draft);
   const count = charCount(draft.trim());
@@ -107,7 +108,8 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
     const result = await chat.send(draft);
     setSending(false);
     if (result.ok) {
-      setDraft('');
+      // Keep anything typed while it was sending.
+      setDraft((current) => (current === draft ? '' : current));
       jumpToNewest();
     } else if (result.reason === 'signed-out') router.push('/auth/sign-up');
     else setError(result.message);
@@ -218,7 +220,6 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
               returnKeyType="send"
               submitBehavior="submit"
               onSubmitEditing={submit}
-              editable={!sending}
               style={styles.input}
             />
             <Pressable
@@ -251,7 +252,8 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   if (variant === 'docked') return body;
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      // Android too: the app draws edge to edge, so the window doesn't shrink for the keyboard.
+      behavior="padding"
       pointerEvents="box-none"
       style={StyleSheet.absoluteFill}>
       <View pointerEvents="box-none" style={styles.sheetSpacer} />
@@ -274,7 +276,25 @@ function Line({ message, streamer, onActions }: { message: ChatMessage; streamer
   );
   if (!onActions) return text;
   // Long-press opens R0's menu. Screen readers get Report and Block as actions instead (hi-fi R0:
-  // long-press is never the only way); both open the same menu.
+  // long-press is never the only way), and the web a ⋯ button that the keyboard reaches; all open
+  // the same menu.
+  if (Platform.OS === 'web') {
+    return (
+      <View style={styles.webLine}>
+        <Pressable onLongPress={onActions} focusable={false} style={styles.flex}>
+          {text}
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Report or block ${message.username}`}
+          onPress={onActions}
+          hitSlop={spacing.sm}
+          style={styles.lineMenu}>
+          <Ionicons name="ellipsis-horizontal" size={16} color={colors.textSecondary} />
+        </Pressable>
+      </View>
+    );
+  }
   return (
     <Pressable
       onLongPress={onActions}
@@ -328,6 +348,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   line: { flexShrink: 1 },
+  webLine: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  lineMenu: { minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center' },
   name: { color: colors.mint },
   streamerName: { color: colors.primaryText },
   newPill: {

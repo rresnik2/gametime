@@ -18,7 +18,11 @@ type InsertRow = { id: number; stream_id: string; user_id: string; text: string;
  * (`chat_messages` is in the publication). Only while `active` (the card on screen): the channel
  * is closed when the card leaves the screen, and the history is loaded again when it comes back.
  * Messages from accounts the viewer has blocked are left out, including someone blocked while the
- * chat is open (P3-APP-11).
+ * chat is open (P3-APP-11). Until the block list has loaded, live messages are held back rather
+ * than shown.
+ *
+ * Realtime only delivers while the channel is connected, so the history (and block list) is read
+ * again each time the channel (re)subscribes, and merged by id.
  */
 export function useChat(streamId: string, active: boolean) {
   const { session } = useAuth();
@@ -31,16 +35,25 @@ export function useChat(streamId: string, active: boolean) {
   const [arrivedAt] = useState(() => new Map<number, number>());
   const [reloadKey, setReloadKey] = useState(0);
   const instance = useId();
+  // The stream shown now, for a send that finishes after the viewer moved to another one.
+  const streamRef = useRef(streamId);
+  useEffect(() => {
+    streamRef.current = streamId;
+  }, [streamId]);
 
   useEffect(() => {
     blockedRef.current = blocked;
   }, [blocked]);
 
+  // Blocks and unblocks made while this chat is open. A block list read before one of them was
+  // saved can arrive after it, so these are applied on top.
+  const blockChanges = useRef(new Map<string, boolean>());
   // Blocked here (a chat message, a profile): their messages go at once. Unblocked: new ones show
   // again; older ones come back with the next history load.
   useEffect(
     () =>
       onBlockChange((userId, isBlocked) => {
+        blockChanges.current.set(userId, isBlocked);
         const next = new Set(blockedRef.current);
         if (isBlocked) next.add(userId);
         else next.delete(userId);
@@ -54,6 +67,8 @@ export function useChat(streamId: string, active: boolean) {
   useEffect(() => {
     if (!active || !isSupabaseConfigured) return;
     let live = true;
+    // Live messages that arrived before the block list did; null once it has loaded.
+    let held: ChatMessage[] | null = [];
     // Loading is the point of this effect; state updates arrive after the requests.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus('loading');
@@ -61,9 +76,40 @@ export function useChat(streamId: string, active: boolean) {
     arrivedAt.clear();
 
     const add = (message: ChatMessage) => {
-      if (!live || blockedRef.current.has(message.user_id)) return;
+      if (!live) return;
+      if (held) {
+        held.push(message);
+        return;
+      }
+      if (blockedRef.current.has(message.user_id)) return;
       if (!arrivedAt.has(message.id)) arrivedAt.set(message.id, Date.now());
       setMessages((current) => mergeMessages(current, [message]));
+    };
+
+    const load = async () => {
+      try {
+        const [history, blockedIds] = await Promise.all([
+          fetchRecentMessages(streamId),
+          viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
+        ]);
+        if (!live) return;
+        for (const [userId, isBlocked] of blockChanges.current) {
+          if (isBlocked) blockedIds.add(userId);
+          else blockedIds.delete(userId);
+        }
+        blockedRef.current = blockedIds;
+        setBlocked(blockedIds);
+        setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
+        setStatus('ready');
+        const waiting = held ?? [];
+        held = null;
+        waiting.forEach(add);
+      } catch (error) {
+        if (!live) return;
+        console.warn('Loading chat failed', error);
+        // A failed reload keeps the chat that's already showing.
+        if (held) setStatus('error');
+      }
     };
 
     const supabase = getSupabase();
@@ -87,25 +133,12 @@ export function useChat(streamId: string, active: boolean) {
         const row = ((payload as { old?: { id?: number } }).old ?? payload.new) as { id?: number } | undefined;
         if (live && row?.id !== undefined) setMessages((current) => removeMessage(current, row.id as number));
       })
-      .subscribe();
-
-    (async () => {
-      try {
-        const [history, blockedIds] = await Promise.all([
-          fetchRecentMessages(streamId),
-          viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
-        ]);
-        if (!live) return;
-        blockedRef.current = blockedIds;
-        setBlocked(blockedIds);
-        setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
-        setStatus('ready');
-      } catch (error) {
-        if (!live) return;
-        console.warn('Loading chat failed', error);
-        setStatus('error');
-      }
-    })();
+      .subscribe((channelStatus: string) => {
+        // The first connect too: a message sent between the first read and the join would be missed.
+        if (live && channelStatus === 'SUBSCRIBED') load();
+      });
+    // Don't wait for Realtime to show the history: it may be slow to connect, or down.
+    load();
 
     return () => {
       live = false;
@@ -122,6 +155,8 @@ export function useChat(streamId: string, active: boolean) {
       try {
         const author = await fetchAuthor(viewerId);
         const saved = await sendMessage(streamId, viewerId, text, author);
+        // The viewer has moved on: this message belongs to the other stream's chat.
+        if (streamRef.current !== streamId) return { ok: true };
         if (!arrivedAt.has(saved.id)) arrivedAt.set(saved.id, Date.now());
         setMessages((current) => mergeMessages(current, [saved]));
         return { ok: true };
@@ -134,8 +169,14 @@ export function useChat(streamId: string, active: boolean) {
 
   const retry = useCallback(() => setReloadKey((k) => k + 1), []);
 
+  // Right after a switch the state still holds the last stream's messages until the effect clears it.
+  const shown = useMemo(
+    () => (messages.every((m) => m.stream_id === streamId) ? messages : messages.filter((m) => m.stream_id === streamId)),
+    [messages, streamId],
+  );
+
   return useMemo(
-    () => ({ messages, status, arrivedAt, signedIn: !!viewerId, viewerId: viewerId ?? null, send, retry }),
-    [messages, status, arrivedAt, viewerId, send, retry],
+    () => ({ messages: shown, status, arrivedAt, signedIn: !!viewerId, viewerId: viewerId ?? null, send, retry }),
+    [shown, status, arrivedAt, viewerId, send, retry],
   );
 }

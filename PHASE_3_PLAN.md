@@ -103,7 +103,8 @@ one's base is `main` before merging, see AGENTS.md)
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
   Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
-  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, and a run against a real Supabase
+  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
 - [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
   `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
@@ -141,8 +142,9 @@ notes conflict.
   1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
   limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
   wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`
-  (#9B82FF, the hi-fi's readable violet).
-  **Left:** the joined landscape view's lower-left placement (needs #93), long-press → report
+  (#9B82FF, the hi-fi's readable violet). Reece's Dec 21, 2026 review is fixed.
+  **Left:** a check on an Android phone (the keyboard doesn't cover the message box or close after a
+  send; back works with a profile open over the chat), the joined landscape view's lower-left placement (needs #93), long-press → report
   (#49), and the ☺ emoji picker (the system keyboard has emoji)
 
 **Not started:** the rest of Reece's Phase 3 tickets.

@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
@@ -31,6 +31,9 @@ type Safety = {
   block: (user: SafetyUser) => void;
 };
 
+/** Longer than iOS's modal closing animation. */
+const DISMISS_FALLBACK_MS = 700;
+
 const SafetyContext = createContext<Safety | null>(null);
 
 type Open =
@@ -44,12 +47,35 @@ type Open =
  * dialog, so every place that offers them (the feed's ⋯, a chat message, a profile) behaves the
  * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
  * block through `onBlockChange` (./api).
+ *
+ * All of it is one `Modal` whose contents change: iOS can refuse to present a modal while another
+ * is closing, so going from the menu to a report must not close one and open another.
  */
 export function SafetyProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
   const viewerId = session?.user.id ?? null;
   const [open, setOpen] = useState<Open>(null);
   const close = useCallback(() => setOpen(null), []);
+  // Runs once the modal has gone ("View profile" may open a modal of its own).
+  const afterClose = useRef<(() => void) | null>(null);
+  const runAfterClose = useCallback(() => {
+    const run = afterClose.current;
+    afterClose.current = null;
+    run?.();
+  }, []);
+  const closeThen = useCallback(
+    (run: () => void) => {
+      setOpen(null);
+      if (Platform.OS !== 'ios') {
+        run();
+        return;
+      }
+      afterClose.current = run;
+      // In case iOS never reports the dismissal.
+      setTimeout(runAfterClose, DISMISS_FALLBACK_MS);
+    },
+    [runAfterClose],
+  );
 
   const guard = useCallback(
     (next: Exclude<Open, null>) => {
@@ -72,20 +98,31 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
     [guard],
   );
 
+  const shown = viewerId ? open : null;
+  const onViewProfile = shown?.kind === 'actions' ? shown.options.onViewProfile : undefined;
   return (
     <SafetyContext.Provider value={value}>
       {children}
-      {open?.kind === 'actions' ? (
-        <ActionsSheet
-          target={open.target}
-          onViewProfile={open.options.onViewProfile}
-          onReport={() => setOpen({ kind: 'report', target: open.target })}
-          onBlock={() => setOpen({ kind: 'block', user: open.target.user })}
-          onClose={close}
-        />
-      ) : null}
-      {open?.kind === 'report' && viewerId ? <ReportFlow target={open.target} viewerId={viewerId} onClose={close} /> : null}
-      {open?.kind === 'block' && viewerId ? <BlockDialog user={open.user} viewerId={viewerId} onClose={close} /> : null}
+      <Modal
+        testID="safety-modal"
+        visible={!!shown}
+        transparent
+        animationType={shown?.kind === 'block' ? 'fade' : 'slide'}
+        onRequestClose={close}
+        onDismiss={runAfterClose}
+        statusBarTranslucent>
+        {shown?.kind === 'actions' ? (
+          <ActionsSheet
+            target={shown.target}
+            onViewProfile={onViewProfile ? () => closeThen(onViewProfile) : undefined}
+            onReport={() => setOpen({ kind: 'report', target: shown.target })}
+            onBlock={() => setOpen({ kind: 'block', user: shown.target.user })}
+            onClose={close}
+          />
+        ) : null}
+        {shown?.kind === 'report' && viewerId ? <ReportFlow target={shown.target} viewerId={viewerId} onClose={close} /> : null}
+        {shown?.kind === 'block' && viewerId ? <BlockDialog user={shown.user} viewerId={viewerId} onClose={close} /> : null}
+      </Modal>
     </SafetyContext.Provider>
   );
 }
@@ -99,13 +136,14 @@ export function useSafety(): Safety {
 function Sheet({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
-    <Modal visible transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+    // The report's details box is at the bottom: the sheet moves up (and scrolls) over the keyboard.
+    <KeyboardAvoidingView behavior="padding" style={styles.flex}>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]} accessibilityViewIsModal aria-label={label}>
         <View style={styles.handle} />
         {children}
       </View>
-    </Modal>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -146,10 +184,7 @@ function ActionsSheet({
         <MenuRow
           label="View profile"
           icon="person-circle-outline"
-          onPress={() => {
-            onClose();
-            onViewProfile();
-          }}
+          onPress={onViewProfile}
         />
       ) : null}
       <Button label="Cancel" variant="secondary" onPress={onClose} />
@@ -318,25 +353,23 @@ function BlockDialog({ user, viewerId, onClose }: { user: SafetyUser; viewerId: 
   };
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <View style={styles.dialogBackdrop}>
-        <View style={styles.dialog} accessibilityViewIsModal>
-          <AppText variant="title" accessibilityRole="header">
-            Block {user.username}?
+    <View style={styles.dialogBackdrop}>
+      <View style={styles.dialog} accessibilityViewIsModal>
+        <AppText variant="title" accessibilityRole="header">
+          Block {user.username}?
+        </AppText>
+        <AppText color="textSecondary">
+          They can&apos;t chat in your streams, and you won&apos;t see their streams, chat or profile. They aren&apos;t told.
+        </AppText>
+        {error ? (
+          <AppText style={styles.danger} accessibilityLiveRegion="polite">
+            {error}
           </AppText>
-          <AppText color="textSecondary">
-            They can&apos;t chat in your streams, and you won&apos;t see their streams, chat or profile. They aren&apos;t told.
-          </AppText>
-          {error ? (
-            <AppText style={styles.danger} accessibilityLiveRegion="polite">
-              {error}
-            </AppText>
-          ) : null}
-          <Button label="Cancel" variant="secondary" onPress={onClose} />
-          <Button label={sending ? 'Blocking…' : 'Block'} variant="live" disabled={sending} onPress={confirm} />
-        </View>
+        ) : null}
+        <Button label="Cancel" variant="secondary" onPress={onClose} />
+        <Button label={sending ? 'Blocking…' : 'Block'} variant="live" disabled={sending} onPress={confirm} />
       </View>
-    </Modal>
+    </View>
   );
 }
 
@@ -345,6 +378,7 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: colors.scrim },
   sheet: {
     maxHeight: '85%',
+    flexShrink: 1,
     backgroundColor: colors.surface,
     borderTopLeftRadius: radius.lg,
     borderTopRightRadius: radius.lg,

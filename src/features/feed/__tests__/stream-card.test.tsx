@@ -4,6 +4,8 @@ import { ENDED_ADVANCE_SECONDS, StreamCard } from '@/features/feed/stream-card';
 import type { FeedItem } from '@/features/feed/feed-list';
 import { feedRow } from '@/test/fixtures';
 
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
 type PlayerProps = { uri: string; active: boolean; muted: boolean; onPhaseChange?: (phase: string) => void };
 
 // The real player needs expo-video's native view; the card only decides what it should do.
