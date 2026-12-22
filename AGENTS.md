@@ -167,9 +167,16 @@ production) hold the hosted project's values. Only public keys go in `EXPO_PUBLI
 `TYPESAFE_API_KEY` (Jev, decision 013) lives in the maintainer's shell profile (`~/.zshrc`) and as
 a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never with an
 `EXPO_PUBLIC_` prefix.
+Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+(locally `games/ringward/.env`, from its `.env.example`; on Vercel its own project's settings).
 
 ## Tooling pitfalls (each of these has cost time)
 
+- **`npm install` on Windows can drop Linux-only optional packages from a lockfile** (Ringward's
+  `@emnapi/*` and rolldown/lightningcss Linux bindings, npm 11, Dec 2, 2026). CI's `npm ci` then
+  fails with "Missing: … from lock file". Add packages on macOS or Linux, or merge only the new
+  entries into the existing lockfile and check that nothing was removed (`git diff --stat` shows
+  insertions only)
 - **`supabase db query --remote` refuses to run in an agent's shell** ("HostedMutationConsentRequiredError"),
   even for a `select`: pass `--read-only` for reads, and `--yes` for writes only after a person has
   approved them. Its JSON (`--output-format json`) goes to stdout, the update notice to stderr (Dec 12, 2026).

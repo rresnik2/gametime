@@ -178,6 +178,13 @@ Update this list in the same PR as the work.
   deployed yet
 
 **In progress**
+- [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review (#143): host panel (H) signs in with the
+  GameTime account, finds the streamer's Ringward stream (live first, else the newest pending),
+  creates its `game_sessions` row and joins `ringward:<stream_id>`; reconnects with backoff without
+  touching the round. Dec 9, 2026: Reece's Dec 3 review fixed (a revoked or expired session goes
+  back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
+  `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
+  backend; **left:** one end-to-end run against local or hosted Supabase before merge
 - [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, merged Dec 11, 2026 (#139):
   `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
   builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The
