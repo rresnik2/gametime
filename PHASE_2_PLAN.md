@@ -15,11 +15,14 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 12, 2026)
+## Status (updated Dec 16, 2026)
 
 Update this list in the same PR as the work.
 
 **Done**
+- [x] **Demo video** (Dec 16, 2026, [decision 035](docs/decisions/035-demo-video.md)): `demo/moonshot-demo.mp4`,
+  86 s with narration (macOS voice Zoe (Premium)) and burned-in captions, built by `node demo/build.mjs` from the local stack and the
+  replay clips; linked from the GameTime (Artifact 5) card on the portfolio, which serves its own copy
 - [x] **Demo streams without IVS** (Dec 12, 2026, [decision 033](docs/decisions/033-demo-streams-without-ivs.md)):
   `scripts/demo-live/` streams OBS and two looping replays into the production feed from the presenter's Mac or Windows PC
   for the Dec 13 demo, while `gametime-streaming` waits on AWS verification. Temporary
@@ -175,6 +178,13 @@ Update this list in the same PR as the work.
   deployed yet
 
 **In progress**
+- [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review (#143): host panel (H) signs in with the
+  GameTime account, finds the streamer's Ringward stream (live first, else the newest pending),
+  creates its `game_sessions` row and joins `ringward:<stream_id>`; reconnects with backoff without
+  touching the round. Dec 9, 2026: Reece's Dec 3 review fixed (a revoked or expired session goes
+  back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
+  `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
+  backend; **left:** one end-to-end run against local or hosted Supabase before merge
 - [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, merged Dec 11, 2026 (#139):
   `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
   builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The

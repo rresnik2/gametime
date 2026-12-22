@@ -68,6 +68,16 @@ the notes: open a small `docs/…` PR for them.
 - **Before opening a PR:** `npm run lint`, `npm run typecheck`, `npm test`. If you touched
   `supabase/`, also `npm run db:reset`, `npm run db:test` and `npm run db:types` (CI fails if
   `src/lib/database.types.ts` is stale).
+- **Open PRs get an automated check every day** (since Dec 21, 2026): a local scheduled task,
+  `gametime-daily-pr-check`, runs in the Claude desktop app on Reece's Mac at about 3:13 AM (at the
+  next launch if the app was closed) under Reece's GitHub login. It posts one comment-only review per
+  new commit on non-draft PRs, labeled as automated; merges `main` into Reece's and Sudip's PR
+  branches to fix clear conflicts, so pull before you push; and squash-merges their PRs only with the
+  other person's approval on the latest commit, all checks green, no serious findings and no change
+  requests or open threads. To keep a PR from merging, make it a draft or leave a thread unresolved.
+  It never approves, and its review doesn't count as the other person's. Its instructions are in
+  `~/.claude/scheduled-tasks/gametime-daily-pr-check/SKILL.md` on that Mac, not in the repo; Reece
+  can pause or edit it under Scheduled in the app.
 - **Scope is frozen at the MVP column** of the product plan, plus decision 010 (viewer raids
   and a duo mode in Ringward) and decision 017 (The Biosphere Realm ships too). v2 work (Play
   with me, clips, squads, push, mobile capture, a third game) goes in the "Stretch (v2)" list in `docs/backlog.md`, not in a PR.
@@ -120,10 +130,11 @@ the notes: open a small `docs/…` PR for them.
 | Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
 | Profiles | `src/features/profile/`: `api.ts` (`fetchProfile` by username or id: counts, games, last 10 streams, follow and block state), `use-profile.ts` (optimistic follow), `full-profile.tsx` (P1 in the Profile tab, P2 at `/u/[username]`), `mini-profile-sheet.tsx` (W4, from a feed card). `watchLive()` opens the Live tab with `?stream=<id>`; the feed jumps to it or fetches it (`fetchFeedRow`) |
 | Stream summary | `get_stream_summary(stream_id)` (P3-DATA-05, migration `20261209000200`): for the end-of-stream screen (P3-APP-04), the streamer only (others get error `42501`): status, start and end, `duration_seconds` (null if it never went live), `peak_viewer_count`, `new_follower_count` (follows of the streamer made while it was live), `chat_message_count`, `reaction_count`. Security invoker, since every table it reads is public; tests in `supabase/tests/stream_summary.test.sql` |
-| Go Live | `src/app/(tabs)/go-live.tsx`: `GoLiveGate` (16+, G0) around `StreamSetup` (`src/features/go-live/stream-setup.tsx`, G1, P3-APP-01). `api.ts`: `createStream()` inserts a `pending` stream (`title`, `game_id`, `orientation`) and, when `streams_one_active_per_user` refuses it (23505), returns the existing pending/live one; `fetchActiveStream()` resumes it on open. `?game=<id>` pre-fills the game. While the stream is `pending` the screen shows G2, `ConnectObs` (`connect-obs.tsx`, P3-APP-02): server and key from `create-live-stream` (`ingest.ts`; the key is hidden until revealed, never logged; reset asks first), and the OBS steps from `obs-guide.ts` sized for the stream's orientation. **`obs-guide.ts` holds the in-app copy of `docs/obs-setup.md`; change both together.** Copy buttons are web only (no clipboard module in the native apps yet; they show selectable text). The dashboard (P3-APP-03) isn't built yet |
+| Go Live | `src/app/(tabs)/go-live.tsx`: `GoLiveGate` (16+, G0) around `StreamSetup` (`src/features/go-live/stream-setup.tsx`, G1, P3-APP-01). `api.ts`: `createStream()` inserts a `pending` stream (`title`, `game_id`, `orientation`) and, when `streams_one_active_per_user` refuses it (23505), returns the existing pending/live one; `fetchActiveStream()` resumes it on open. `?game=<id>` pre-fills the game. While the stream is `pending` the screen shows G2, `ConnectObs` (`connect-obs.tsx`, P3-APP-02): server and key from `create-live-stream` (`ingest.ts`; the key is hidden until revealed, never logged; reset asks first), and the OBS steps from `obs-guide.ts` sized for the stream's orientation. **`obs-guide.ts` holds the in-app copy of `docs/obs-setup.md`; change both together.** Copy buttons are web only (no clipboard module in the native apps yet; they show selectable text). After setup, `StreamDashboard` (`live-dashboard.tsx`, G2–G4, P3-APP-03) follows the stream row over Realtime (`own-stream-<id>-…`): "Waiting for OBS…" with G2 until the webhook sets `live`, then LIVE with the duration and `viewer_count`, then "Stream ended". **End stream** (and "Cancel this stream" while pending) asks first and calls `end_my_stream(target)` (security definer, ends that stream only if it is the caller's and pending or live, so an old dashboard can't end a newer stream; clients can't write `status`). The row is read again on every (re)subscribe and when the app returns to the foreground. It doesn't stop the broadcast at IVS: the copy says to stop OBS too. Chat on the dashboard waits for P3-APP-05 (#43); the summary is P3-APP-04 (#42). The Go Live tab's ring pulses while live (`use-own-live.ts`, static with reduced motion) |
 | Stream player | `StreamPlayer` in `src/features/player/` (expo-video on iOS/Android, hls.js on web, decision 022); state machine in `player-state.ts`. Dev screen `/dev/player` plays every stream from `get_live_feed` plus a broken URL; `?nativehls` forces the browser's own HLS on web |
 | App test helpers | `src/test/` (P2-OPS-03): fake Supabase client `supabase.ts`, `expo-router` stand-in, `renderWithApp()`, fixtures (`fakeSupabase.realtime()` delivers a Postgres change to the open channels); `setup.ts` runs before every test file (resets them, mocks AsyncStorage). Screen tests mock `@/lib/supabase` and `expo-router` with them; see `src/features/feed/__tests__/feed-states.test.tsx` |
 | Feed and profile RPCs | `get_feed` (ranked: For You and Following; score weights are constants at the top of `supabase/migrations/20261203000200_ranked_feed.sql`), `get_live_feed` (unranked, dev screens), `get_profile_counts`, `is_username_available`, `get_usually_live` (cold start), `has_blocked_me(other)` (signed in only: has this person blocked me?); tests in `supabase/tests/feed.test.sql` and `rls.test.sql` |
+| Avatars | Storage bucket `avatars` (P2-DATA-03, migration `20261220000200`): public, at most 2 MB, JPEG, PNG or WebP. Files go under `<user id>/`; storage policies let a signed-in user write, replace, delete and list only their own folder. Public files are served by URL without a policy, so nobody can list other people's avatars. `profiles.avatar_url` holds the public URL. Tests in `supabase/tests/avatars.test.sql` (direct deletes on `storage.objects` need `storage.allow_delete_query`) |
 | Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's local storage |
 | Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
 | Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with injected dependencies, tested by `npm run test:functions` under Node 24). Shared code in `_shared/`: `sigv4.ts` (AWS request signing, Web Crypto only) `ivs.ts` (the IVS calls we use) and `secrets.ts` (constant-time shared-secret check). `create-live-stream` (P3-VID-01): a streamer's ingest and key reset; secrets `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`, optional `IVS_AWS_REGION`, set as Supabase function secrets (not set yet, #71). `video-webhook` (P3-VID-02): IVS start/end events from an EventBridge API destination (header `x-gametime-webhook-secret`, secret `VIDEO_WEBHOOK_SECRET`, `verify_jwt = false` in `config.toml`) into the service-role-only `apply_stream_event` RPC, which holds the stream lifecycle rules; it also calls IVS `StopStream` when the RPC says `unclaimed_broadcast` (decision 028's amendment), so it needs the IVS secrets too (not set up in AWS yet). `stop-streams` (P3-DATA-01): called only by the `stream-housekeeping` job through `pg_net` (header `x-gametime-housekeeping-secret`, secret `STREAM_HOUSEKEEPING_SECRET`, `verify_jwt = false`), calls IVS `StopStream` for over-cap channels (not deployed yet). The app's lint, typecheck and Jest skip `supabase/functions/`; CI's "Edge Functions" job runs `deno lint` and `deno check` on them (config in `supabase/functions/deno.json`). Deploys and secrets: Reece, per README → "Edge Functions" (P3-OPS-01) |
@@ -134,6 +145,7 @@ the notes: open a small `docs/…` PR for them.
 | Game design | `docs/game/concepts.md` (shortlist), `docs/game/design.md` (one page), `docs/game/playtests.md` (playtest kit and findings), `docs/game/hosting-and-interaction.md` (raids, duo, Realtime channels `ringward:<stream_id>` and `ringward-duo:<stream_id>`, and The Biosphere Realm's `biosphere:<stream_id>`); pick tracked in decision 009, multiplayer in 010 |
 | Viewer Edge Functions | `ringward-launch` (P3-DATA-07): viewer launches into a live Ringward stream, sent to the host on `ringward:<stream_id>`; `biosphere-omen` (P3-DATA-09): viewer omens on `biosphere:<stream_id>`. Both send as the service role through Realtime's HTTP broadcast (`_shared/realtime.ts`). Shared checks (session, live, host switch, blocks, username from `profiles`, cooldown) in `_shared/viewer-action.ts`, real dependencies in `_shared/viewer-deps.ts` (Deno only), test doubles in `_shared/test-deps.ts`; cooldowns in `private.viewer_cooldowns` via the service-role-only `claim_viewer_cooldown` RPC ([decision 030](docs/decisions/030-viewer-functions.md)). Request and answers: docs/game/hosting-and-interaction.md |
 | Jev (TypeSafe), dev tool only | `POST https://api.typesafe.ai/v1/systemone`, model `jev-latest`; docs https://docs.typesafe.ai/llms.txt; local skill copy in `.claude/skills/typesafe-ai/` (git-excluded). Use it when it helps, no per-call approval, under $5/month; rules in [decision 013](docs/decisions/013-jev-dev-tool.md) |
+| Demo video | `demo/moonshot-demo.mp4` (86 s, narrated by macOS's Zoe (Premium) voice, burned-in captions), built by `node demo/build.mjs` from `demo/script.json`: edit the scenes there and re-run. Local stack only; the portfolio's GameTime (Artifact 5) card plays its own copy, `public/GameTimeDemo.mp4` in `rresnik2/rresnik2.github.io`, so copy the MP4 there after a rebuild ([decision 035](docs/decisions/035-demo-video.md)) |
 | CI failure triage | `.github/workflows/ci-triage.yml` (runs when CI fails; comments on the PR) and `scripts/ci-triage/` (questions in `questions.mjs`, live check `probe.mjs`, tests `npm run test:scripts`) |
 
 **Creating The Biosphere Realm's Vercel project (Reece, or Sudip in a browser; #130):** Vercel
@@ -157,9 +169,16 @@ production) hold the hosted project's values. Only public keys go in `EXPO_PUBLI
 `TYPESAFE_API_KEY` (Jev, decision 013) lives in the maintainer's shell profile (`~/.zshrc`) and as
 a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never with an
 `EXPO_PUBLIC_` prefix.
+Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+(locally `games/ringward/.env`, from its `.env.example`; on Vercel its own project's settings).
 
 ## Tooling pitfalls (each of these has cost time)
 
+- **`npm install` on Windows can drop Linux-only optional packages from a lockfile** (Ringward's
+  `@emnapi/*` and rolldown/lightningcss Linux bindings, npm 11, Dec 2, 2026). CI's `npm ci` then
+  fails with "Missing: … from lock file". Add packages on macOS or Linux, or merge only the new
+  entries into the existing lockfile and check that nothing was removed (`git diff --stat` shows
+  insertions only)
 - **`supabase db query --remote` refuses to run in an agent's shell** ("HostedMutationConsentRequiredError"),
   even for a `select`: pass `--read-only` for reads, and `--yes` for writes only after a person has
   approved them. Its JSON (`--output-format json`) goes to stdout, the update notice to stderr (Dec 12, 2026).
@@ -382,6 +401,15 @@ a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never 
   DevTools protocol's `Emulation.setDeviceMetricsOverride` instead. Ringward's `shots.html` takes
   `&stream=1080x1920` to draw at a stream's size and scale it into the window, which is how a
   stream looks in the feed.
+- **Homebrew's ffmpeg (9.1) has no `drawtext` or `subtitles` filter,** so captions can't be added
+  by ffmpeg here. `demo/build.mjs` draws them into a PNG per scene with headless Chrome and
+  overlays the video on it (Dec 16, 2026).
+- **Playwright's `recordVideo` records at the viewport's CSS size:** a larger `size` (say 2x for
+  `deviceScaleFactor: 2`) gives a quarter-size picture in a grey frame. Use the viewport's size.
+- **The feed ignores small scroll steps on web:** its scroll snap is mandatory, so wheel steps under
+  half a card snap back to the same card. Scroll one card's height at once (the list is the screen
+  less the tab bar, 783 px in a 390x844 window). `npx supabase db query --output-format json`
+  prints a command tag (`UPDATE 0`), not JSON, for writes.
 
 ---
 
