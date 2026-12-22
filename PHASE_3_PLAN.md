@@ -95,6 +95,11 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
 
 **In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
+  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md) (proposed). Migration
+  `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
 - [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed; the changes
   requested Dec 21, 2026 are on the branch, waiting for Reece's re-review):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
