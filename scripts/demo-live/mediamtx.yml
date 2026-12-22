@@ -10,13 +10,16 @@ apiAddress: 127.0.0.1:9997
 rtmp: yes
 rtmpAddress: 127.0.0.1:1935
 
-# Viewers: HLS over the tunnel. MPEG-TS segments play on iOS (AVPlayer), Android and hls.js.
+# Viewers: HLS over the tunnel. Low-latency HLS (fMP4 segments split into 200 ms parts) plays on
+# iOS (AVPlayer), Android (ExoPlayer) and hls.js (lowLatencyMode), about 2 s behind MediaMTX
+# through the tunnel; plain MPEG-TS HLS was about 7 s. Segments still cut at OBS's 2 s keyframes.
 hls: yes
 hlsAddress: 127.0.0.1:8888
 hlsAllowOrigins: ['*']
-hlsVariant: mpegts
+hlsVariant: lowLatency
 hlsSegmentCount: 7
-hlsSegmentDuration: 2s
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
 hlsAlwaysRemux: yes
 
 rtsp: no

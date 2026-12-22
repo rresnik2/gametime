@@ -35,6 +35,8 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [029](029-edge-function-aws-credentials.md) | AWS credentials for the Edge Functions: one least-privilege IAM user | **Proposed** (in the #71 PR) |
 | [030](030-viewer-functions.md) | Viewer actions go through Edge Functions with a cooldown in Postgres | **Proposed** |
 | [032](032-phase-3-dates-and-scope.md) | Phase 3: straight through the holidays, search and share cut, SMTP and contact channel added | Decided |
+| [033](033-demo-streams-without-ivs.md) | Demo live streams from the presenter's Mac until IVS is available | Decided (temporary; ends when IVS works) |
+| [035](035-demo-video.md) | The demo video is built by a script, from the local stack | Decided |
 
 ## Adding a record
 
