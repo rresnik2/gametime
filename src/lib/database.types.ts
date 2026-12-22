@@ -328,15 +328,13 @@ isOneToOne: false
 "claim_viewer_cooldown":
 { Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
                            },
-<<<<<<< HEAD
+"end_my_stream":
+{ Args: { "target": string }; Returns: string
+                           },
 "get_discover_games":
 { Args: Record<PropertyKey, never>; Returns: {
               "color": string,"cover_art_url": string,"game_id": string,"is_original": boolean,"live_count": number,"name": string,"play_url": string,"slug": string,"viewer_count": number
             }[]
-=======
-"end_my_stream":
-{ Args: { "target": string }; Returns: string
->>>>>>> origin/main
                            },
 "get_feed":
 { Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
