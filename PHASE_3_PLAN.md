@@ -113,6 +113,10 @@ one's base is `main` before merging, see AGENTS.md)
   "live now" row and the game page, with the feed's block filtering. Migration `20261220000100`,
   pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
   page (#47) use them
+- [ ] **P2-DATA-03 avatars bucket (#20)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+  Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only, users write only `<their id>/…`.
+  Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
+  profile (#15) uploads to it
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
   `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
   streams, "replay loop" title on its stream row, Node tests; left: the recording (#81), a house
