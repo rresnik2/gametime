@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `8aa3d3e HISTORY.md: Dec 21, replies on the ten PRs (2026-12-21)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `59288b6 HISTORY.md: Dec 21, #214 merged and approved PRs checked (2026-12-21)`
 - **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
 - **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -38,7 +38,7 @@ The full step-by-step record follows, oldest session first.
 | 12 | Gametime weekly reflection | 2026-12-14 → 2026-12-14 | 15 |
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
-| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 3 |
+| 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 4 |
 
 ## Where each session ended
 
@@ -300,7 +300,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> #214 passes all the CI jobs we go by, and its diff is still just the one note. I'll approve and merge it.
+> It works as intended: the stop went out 0.2 seconds after ending, a simulated AWS failure was retried 34 seconds later, and going live again stopped the repeats. Docker is off again. Now the PR.
 
 ---
 
@@ -93160,7 +93160,7 @@ git commit -qam "Artifact 5 log: #212 avatars bucket, #213 edit profile" && git 
 ## Session: Open PRs review and fixes
 
 - Transcript id: `2383f828-63a8-429c-8310-d89f06c44a35`
-- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 05:56
+- Dates (UTC): 2026-12-22 05:07 → 2026-12-22 06:08
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-22 05:07)
@@ -99289,6 +99289,1208 @@ git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
 grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co|\[vc\]: #[^ ]{0,20}' /tmp/added.txt | sort | uniq -c
 ```
 - **description**: `Update and push the log; update and scan the history`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+   57453a6..e06d5d5  artifact-logs -> artifact-logs
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 15 session(s), 4.35 MB; updated 'Open PRs review and fixes' from 2383f828-63a8-429c-8310-d89f06c44a35.jsonl
+800
+      1 +122578014+rresnik2@users.noreply.github.com
+      1 +73497429+SudipKing@users.noreply.github.com
+      1 000000000000
+      1 000000000001
+      1 000000000002
+      1 000000000003
+      1 000000000006
+      1 122578014+rresnik2@users.noreply.github.com
+      3 338246302135
+      1 526426610352
+      1 73497429+SudipKing@users.noreply.github.com
+      1 [vc]: [redacted]
+      1 [redacted]
+      1 noreply@anthropic.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:56)
+
+The only hit is a Vercel project ID inside a bot comment, so I'll redact it before pushing.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history && python -I -c "
+import re
+b=open('HISTORY.md','rb').read(); b,n=re.subn(rb'\[vc\]: #\S+',b'[vc]: [redacted]',b); b,m=re.subn(rb'eyJpc01vbm9yZXBv[A-Za-z0-9_=-]+',b'[redacted]',b); print(n,m); open('HISTORY.md','wb').write(b)"
+grep -c 'eyJpc01vbm9' HISTORY.md; git commit -qam "HISTORY.md: Dec 21, #214 merged and approved PRs checked" 2>/dev/null; git log -1 --format='%h %an'; git push origin sudip/history 2>&1 | tail -1; git status -sb | head -2
+```
+- **description**: `Redact the Vercel ID, commit and push the history`
+
+<details><summary>Result</summary>
+
+```
+5 0
+0
+59288b6 sudip
+   8aa3d3e..59288b6  sudip/history -> sudip/history
+## sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Both files are pushed, and Reece's only new GameTime PR, #214, is approved and merged. The ten PRs Reece approved merge together cleanly and pass local checks, but the database tests weren't run on the combination. They still need main merged in, and probably a fresh approval.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 05:56)
+
+Both files are pushed, and I approved and merged Reece's one new PR, [#214](https://github.com/rresnik2/gametime/pull/214). Your ten approved PRs look good to merge, but I left them for Reece.
+
+**What #214 means for you**
+
+It's a docs note about a daily automated check that runs on Reece's Mac under his login. The first run is due around 3:13 AM on Dec 22. According to the note:
+- It can push to your branches by merging `main` into them, so **pull before you push**.
+- It can merge your PRs once Reece has approved the latest commit, all checks are green and nothing is unresolved. To hold one back, make it a draft or leave a thread open.
+
+**Your other PRs**
+
+| PRs | Good to merge? |
+|---|---|
+| #143, #177, #181, #193, #197, #204–#208 | **Yes.** Reece approved them and each passes the required CI. |
+| #213, #198, #202, #145, #180 | **Not yet.** They need Reece to re-review the fixes. |
+| #199, #201, #203, #210, #211 | **Not yet.** They need Reece's first review. |
+| #196 (`HISTORY.md`) | **Not yet.** It still needs Reece's review. |
+| #146 | **No.** It's a draft with conflicts. |
+
+I also merged the ten approved PRs together in a temporary copy, and there were no conflicts. Lint, typecheck, the Ringward build and all the tests I ran passed, except the two that only fail on Windows line endings. I didn't run the database tests on the combination.
+
+**Before they merge**
+- **They probably need approving again:** all ten are behind `main`, and GitHub requires them to be up to date. Merging `main` into #143 cleared its approval last time, so Reece will probably have to update, re-approve and merge them one at a time.
+- **#193 and #207 should go first:** their database migrations are dated before the avatars one, which wasn't on the hosted database yet when Reece checked on Dec 21.
+- **#211 will conflict later:** once the ten are in, its generated database types file will need regenerating.
+
+**Worth fixing after #193:** Reece pointed out that ending a stream in the app doesn't stop the AWS broadcast. If OBS keeps running, it keeps costing money.
+
+### 🧑 Me (2026-12-22 06:00)
+
+fix the End stream issue from #193
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll look at how ending a stream works today, then make it stop the AWS broadcast too.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Read the end-stream and stop-streams code",
+  "status": "in_progress"
+ },
+ {
+  "content": "Make End stream stop the broadcast",
+  "status": "pending"
+ },
+ {
+  "content": "Test it",
+  "status": "pending"
+ },
+ {
+  "content": "Open a PR and check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40 && git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'; git status -sb | head -4; git log --oneline -3; cat supabase/migrations/20261210000100_end_my_stream.sql; ls supabase/functions supabase/functions/*; grep -ln "channels_to_stop\|end_my_stream\|stop-streams" -r supabase src docs *.md .env.example scripts; cat supabase/functions/stop-streams/*.ts | head -400
+```
+- **description**: `Read the end-stream migration and stop-streams function`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40 && cat supabase/migrations/20261209000100_stream_housekeeping.sql; grep -n "channels_to_stop" -r supabase/migrations supabase/tests; ls supabase/migrations supabase/tests
+```
+- **description**: `Read the housekeeping migration`
+
+<details><summary>Result</summary>
+
+```
+## feat/live-dashboard
+7c47260 Live dashboard: end_my_stream(target) ends only this stream, refetch on subscribe and foreground, End stream in the header, You're live! toast
+2661500 Merge remote-tracking branch 'origin/main' into feat/live-dashboard
+981ad98 Notes: Sudip's Dec 11 merges, their migrations on the hosted project (#194)
+-- "End stream" on the live dashboard (P3-APP-03, #41; wireframe G4).
+--
+-- Clients may not write `streams.status` (only the video webhook and housekeeping do, as the
+-- service role), so a streamer ends their own stream through this function. It ends the stream it
+-- is given, only if it is the caller's and still pending or live, and returns its id (null
+-- otherwise, so a double tap or a stream the webhook already ended is not an error).
+--
+-- It takes the stream's id rather than ending "whatever is active": a dashboard left open on a
+-- phone, still showing stream A, must not end stream B started since from the laptop.
+--
+-- It does not stop the broadcast at the provider: the app tells the streamer to stop OBS too
+-- (docs/obs-setup.md, step 7), and an ended stream no longer shows in the feed either way.
+
+create function public.end_my_stream(target uuid)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := (select auth.uid());
+  ended_id uuid;
+begin
+  if uid is null then
+    raise exception 'sign in to end a stream' using errcode = '42501';
+  end if;
+
+  update public.streams
+     set status = 'ended',
+         ended_at = now()
+   where id = target
+     and user_id = uid
+     and status in ('pending', 'live')
+  returning id into ended_id;
+
+  return ended_id;
+end;
+$$;
+
+revoke execute on function public.end_my_stream(uuid) from public;
+grant execute on function public.end_my_stream(uuid) to authenticated;
+
+comment on function public.end_my_stream(uuid) is
+  'Ends the given stream if it is the caller''s and pending or live (the dashboard''s End stream, P3-APP-03). Returns its id, or null if nothing was ended.';
+supabase/functions/deno.json
+
+supabase/functions:
+_shared
+biosphere-omen
+create-live-stream
+deno.json
+ringward-launch
+stop-streams
+video-webhook
+
+supabase/functions/_shared:
+ivs.test.ts
+ivs.ts
+realtime.test.ts
+realtime.ts
+secrets.ts
+sigv4.test.ts
+sigv4.ts
+test-deps.ts
+viewer-action.ts
+viewer-deps.ts
+
+supabase/functions/biosphere-omen:
+handler.test.ts
+handler.ts
+index.ts
+
+supabase/functions/create-live-stream:
+handler.test.ts
+handler.ts
+i
+… [9,446 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+-- Stream lifecycle housekeeping (P3-DATA-01, #53) and the duration cap (P3-VID-03, #61),
+-- decision 028.
+--
+-- The video webhook (apply_stream_event) moves streams pending → live → ended when IVS reports a
+-- broadcast. This job catches what it can't:
+--   * a pending stream whose broadcast never started is ended 30 minutes after Go Live;
+--   * a live stream past the duration cap is ended, and IVS is asked to cut off the broadcast,
+--     because IVS keeps ingesting (and billing) whatever OBS sends whatever our database says.
+-- Both steps only touch rows that still match, so running the job twice changes nothing.
+--
+-- The provider call goes out through pg_net to the `stop-streams` Edge Function, which calls IVS
+-- StopStream. Its URL and shared secret are Vault secrets (`project_url`,
+-- `stream_housekeeping_secret`); until both are set the job still ends rows but sends nothing
+-- (the local stack and CI never send). Setup steps: decision 028.
+
+create extension if not exists pg_net with schema extensions;
+
+-- ---------------------------------------------------------------------------
+-- The caps (one place each; decision 028)
+-- ---------------------------------------------------------------------------
+
+-- Longest a broadcast may stay live. Change it with a new migration that replaces this function.
+create function private.max_stream_duration()
+returns interval
+language sql
+immutable
+set search_path = ''
+as $$ select interval '4 hours' $$;
+
+-- How long a stream may wait in `pending` (Go Live tapped, no video yet).
+create function private.pending_stream_timeout()
+returns interval
+language sql
+immutable
+set search_path = ''
+as $$ select interval '30 minutes' $$;
+
+-- How long after a cap cut-off the job keeps asking IVS to stop the channel. Covers a failed
+-- request and OBS's automatic reconnect (a new IVS session that the webhook can't match to any
+-- stream), unless the streamer has started a new stream in the app in the meantime.
+create function private.provider_stop_window()
+returns interval
+language sql
+immutable
+set search_path = ''
+as $$ select interval '10 minutes' $$;
+
+-- ---------------------------------------------------------------------------
+-- Ending rows
+-- ---------------------------------------------------------------------------
+
+-- Ends stale streams and returns what it ended. Only live streams with a provider session
+-- (playback_id, set by the webhook) are capped, so the local se
+… [6,163 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40 && cat supabase/migrations/20261209000500_unclaimed_broadcasts.sql; cat docs/decisions/028*.md; cat supabase/functions/_shared/ivs.ts | head -170; grep -n "stop OBS\|Stop Streaming\|end_my_stream\|End stream" -ri src docs/obs-setup.md AGENTS.md PHASE_*.md README.md docs/decisions | cut -c1-330
+```
+- **description**: `Read the unclaimed-broadcast logic, decision 028 and related notes`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-40 && cat supabase/functions/video-webhook/handler.ts; cat supabase/tests/stream_housekeeping.test.sql supabase/tests/end_my_stream.test.sql; sed -n 1,200p supabase/migrations/20261207000200_apply_stream_event.sql; grep -n "stream-keys\|reset" -ri supabase/functions/create-live-stream/handler.ts | head
+```
+- **description**: `Read the webhook and the existing database tests`
+
+<details><summary>Result</summary>
+
+```
+// `video-webhook` (P3-VID-02, #60): turns the provider's stream start/end events into
+// `streams` status changes, so the feed only lists streams that are really live.
+//
+// IVS reports broadcasts as EventBridge "IVS Stream State Change" events. An EventBridge rule
+// sends them to this function through an API destination, whose connection adds a secret header
+// (EventBridge can't HMAC-sign requests; a shared secret over HTTPS is what it offers). Anything
+// without the right secret is refused. The state rules themselves are in the database function
+// `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql, replaced by
+// 20261209000500_unclaimed_broadcasts.sql). When it reports an `unclaimed_broadcast` (OBS is
+// live on the channel but the streamer has no pending or live stream), this function stops the
+// broadcast at IVS so it isn't billed for video nobody can watch (decision 028).
+// Dependencies are injected so this runs under `node --test`; `index.ts` wires the real ones.
+
+import { secretsMatch } from '../_shared/secrets.ts';
+
+export { secretsMatch };
+
+export const SECRET_HEADER = 'x-gametime-webhook-secret';
+
+export type StreamEvent = {
+  channelId: string;
+  event: 'start' | 'end';
+  sessionId: string;
+  at: string;
+};
+
+export type Deps = {
+  /** The shared secret the EventBridge connection sends. */
+  secret: [redacted]
+  /** Calls `apply_stream_event`; returns its outcome, throws on database errors. */
+  applyEvent(event: StreamEvent): Promise<string>;
+  /** IVS StopStream on the channel; not broadcasting is not an error. */
+  stopBroadcast(channelId: string): Promise<void>;
+  log(message: string, error?: unknown): void;
+};
+
+/** The database outcome that means "nobody tapped Go Live for this broadcast: stop it". */
+export const UNCLAIMED = 'unclaimed_broadcast';
+
+/** IVS `detail.event_name` → our event. Others (e.g. "Stream Failure") don't change state. */
+const EVENTS: Record<string, StreamEvent['event']> = {
+  'Stream Start': 'start',
+  'Stream End': 'end',
+};
+
+function json(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+}
+
+type Parsed = { ok: true; event: StreamEvent | null; name: string } | { ok: false };
+
+/** Validates an EventBridge IVS Stream State Change; `event` is null for names we ignore. */
+export function parseEvent(body: unknown): Parsed {
+  if (typeof 
+… [17,716 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+-- Unclaimed broadcasts (decision 028, follow-up to P3-VID-02 #60 and P3-DATA-01 #53).
+--
+-- Replaces apply_stream_event with one change: a start that matches no stream now says whether
+-- the streamer has any pending or live stream.
+--   unclaimed_broadcast  no pending or live stream: OBS is broadcasting without a Go Live in the
+--                        app (started before Go Live, or reconnecting after the duration cap cut
+--                        it off). video-webhook calls IVS StopStream on the channel, so it isn't
+--                        billed for video nobody can watch.
+--   no_pending_stream    the streamer has a pending or live stream, so this is a delayed start
+--                        from an older broadcast (or a start too long before Go Live). Nothing is
+--                        stopped: it could be the broadcast that is live now.
+-- Everything else is unchanged from 20261207000200. Grants carry over (create or replace).
+
+create or replace function public.apply_stream_event(
+  channel_id text,
+  event text,
+  session_id text,
+  event_at timestamptz
+)
+returns text
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  owner_id uuid;
+  owner_playback_url text;
+begin
+  if event not in ('start', 'end') then
+    raise exception 'unknown stream event %', event using errcode = '22023';
+  end if;
+
+  -- Lock the streamer's key row so two events for one streamer apply one after the other.
+  select k.user_id, k.playback_url into owner_id, owner_playback_url
+  from public.stream_keys k
+  where k.provider_stream_id = channel_id
+  for update;
+  if not found then
+    return 'unknown_channel';
+  end if;
+
+  if event = 'start' then
+    -- This broadcast was already recorded on a stream (a repeat, or its end came first).
+    if exists (select 1 from public.streams s where s.user_id = owner_id and s.playback_id = session_id) then
+      return 'duplicate';
+    end if;
+    update public.streams s
+    set status = 'live', started_at = event_at, playback_id = session_id, playback_url = owner_playback_url
+    where s.user_id = owner_id
+      and s.status = 'pending'
+      and s.playback_id is null
+      and s.created_at <= event_at + interval '2 minutes';
+    if found then
+      return 'live';
+    end if;
+    -- Nothing to start. If the streamer has no pending or live stream, nobody tapped Go Live for
+    -- this broadcast: the webhook stops it at IVS (decision 028). If they do have one, th
+… [19,218 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree add -b fix/end-stream-stops-broadcast C:/Users/sncha/gametime-wt-endstop origin/feat/live-dashboard 2>&1 | tail -1
+cd /c/Users/sncha/gametime-wt-endstop
+cat > supabase/migrations/20261221000300_end_stream_stops_broadcast.sql <<'EOF'
+-- "End stream" in the app also cuts off the broadcast at IVS (decision 028, amended Dec 21, 2026;
+-- follow-up to P3-APP-03, #41).
+--
+-- end_my_stream only ended our row. If OBS was left running, IVS kept ingesting (and billing) a
+-- broadcast nobody could watch: the housekeeping job stopped channels only at the duration cap,
+-- and the webhook stops an unclaimed broadcast only when it starts.
+--
+-- Now end_my_stream records that the streamer ended the broadcast and asks `stop-streams` to cut
+-- it off right away. The housekeeping job repeats the request every minute for the stop window,
+-- which covers a failed call. After that, OBS reconnecting is a new, unclaimed broadcast, which
+-- video-webhook stops. A new Go Live is never cut off by the old stream (channels_to_stop).
+
+-- Streams whose streamer pressed End stream while a broadcast was running. Private rather than a
+-- column on public.streams, which everyone can read.
+create table private.stream_stop_requests (
+  stream_id uuid primary key references public.streams (id) on delete cascade,
+  requested_at timestamptz not null default now()
+);
+revoke all on private.stream_stop_requests from public, anon, authenticated;
+
+-- IVS channels to cut off: streams ended within the stop window, either at the cap or by the
+-- streamer, whose streamer has no pending or live stream now.
+create or replace function private.channels_to_stop()
+returns table (channel_arn text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select distinct k.provider_stream_id
+  from public.streams s
+  join public.stream_keys k on k.user_id = s.user_id
+  where s.status = 'ended'
+    and s.playback_id is not null
+    and s.ended_at >= now() - private.provider_stop_window()
+    and (
+      s.ended_at - s.started_at >= private.max_stream_duration()
+      or exists (select 1 from private.stream_stop_requests r where r.stream_id = s.id)
+    )
+    and k.provider = 'ivs'
+    and not exists (
+      select 1 from public.streams o
+      where o.user_id = s.user_id and o.status in ('pending', 'live')
+    );
+$$;
+
+-- Asks the stop-streams function to cut off these channels. Returns the pg_net request id, or
+-- null when nothing was sent (no channels, or the Vault secrets aren't set). pg_net sends it
+-- after the transaction commits.
+create function private.request_channel_stop(arns text[])
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  base_url text;
+  secret text;
+begin
+  if coalesce(cardinality(arns), 0) = 0 then
+    return null;
+  end if;
+
+  select ds.decrypted_secret into base_url from vault.decrypted_secrets ds where ds.name = 'project_url';
+  select ds.decrypted_secret into secret from vault.decrypted_secrets ds where ds.name = 'stream_housekeeping_secret';
+  if base_url is null or secret is null then
+    return null;
+  end if;
+
+  return net.http_post(
+    url := rtrim(base_url, '/') || '/functions/v1/stop-streams',
+    body := jsonb_build_object('channel_arns', to_jsonb(arns)),
+    headers := jsonb_build_object(
+      'content-type', 'application/json',
+      'x-gametime-housekeeping-secret', secret
+    ),
+    timeout_milliseconds := 10000
+  );
+end;
+$$;
+revoke execute on function private.request_channel_stop(text[]) from public, anon, authenticated;
+
+-- One run, as before, with the request itself moved to request_channel_stop.
+create or replace function private.run_stream_housekeeping()
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  arns text[];
+begin
+  perform private.end_stale_streams();
+  select array_agg(c.channel_arn order by c.channel_arn) into arns from private.channels_to_stop() c;
+  return private.request_channel_stop(arns);
+end;
+$$;
+
+-- Same rules and result as 20261210000100, plus the stop. Grants carry over (create or replace).
+create or replace function public.end_my_stream(target uuid)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := (select auth.uid());
+  ended_id uuid;
+  session_id text;
+begin
+  if uid is null then
+    raise exception 'sign in to end a stream' using errcode = '42501';
+  end if;
+
+  update public.streams
+     set status = 'ended',
+         ended_at = now()
+   where id = target
+     and user_id = uid
+     and status in ('pending', 'live')
+  returning id, playback_id into ended_id, session_id;
+
+  -- Only a stream with a provider session has a broadcast to stop. One ended while pending has
+  -- none yet; if OBS connects afterwards, the webhook stops it as unclaimed.
+  if session_id is not null then
+    insert into private.stream_stop_requests (stream_id) values (ended_id) on conflict do nothing;
+    begin
+      perform private.request_channel_stop(array(
+        select k.provider_stream_id from public.stream_keys k
+        where k.user_id = uid and k.provider = 'ivs' and k.provider_stream_id is not null
+      ));
+    exception when others then
+      -- The stream must end even if the request can't be queued; housekeeping asks again.
+      raise warning 'end_my_stream could not request the stop for %: %', ended_id, sqlerrm;
+    end;
+  end if;
+
+  return ended_id;
+end;
+$$;
+
+comment on function public.end_my_stream(uuid) is
+  'Ends the given stream if it is the caller''s and pending or live (the dashboard''s End stream, P3-APP-03), and asks IVS to cut off its broadcast. Returns its id, or null if nothing was ended.';
+EOF
+cat > supabase/tests/end_stream_stops_broadcast.test.sql <<'EOF'
+-- End stream cuts off the broadcast at IVS (decision 028, amended Dec 21, 2026).
+-- Run with `npm run db:test`. Uses supabase/seed.sql: pixelpilot ...b001 is live.
+begin;
+select plan(18);
+
+select ok(not has_function_privilege('authenticated', 'private.reques
+… [5,256 more characters cut]
+```
+- **description**: `Create the branch, migration and tests, and read the notes to update`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+ls -la "/c/Program Files/Docker/Docker/Docker Desktop.exe" "$LOCALAPPDATA/Programs/DockerDesktop/Docker Desktop.exe" "$LOCALAPPDATA/Programs/Docker/Docker/Docker Desktop.exe" 2>/dev/null; docker info --format '{{.ServerVersion}}' 2>&1 | tail -1; grep -oE '[^"]{0,120}Docker Desktop.exe[^"]{0,60}' ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/2383f828*.jsonl | sort | uniq -c | tail -5; cat ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/gametime-local-supabase.md
+```
+- **description**: `Find how Docker was started earlier`
+
+<details><summary>Result</summary>
+
+```
+HEAD is now at 7c47260 Live dashboard: end_my_stream(target) ends only this stream, refetch on subscribe and foreground, End stream in the header, You're live! toast
+frames above about 1%, means the upload can't keep up: lower the bitrate or use a wired connection.
+
+A stream that never connects is ended after 30 minutes (P3-DATA-01); start again from Go Live.
+
+## 7. End the stream
+
+1. In the app: **End stream** and confirm, **and** in OBS: **Stop Streaming**. Stopping in OBS
+   alone also ends it: the provider reports the stream idle and the webhook marks it `ended`.
+2. If you end in the app but leave OBS running, OBS keeps sending video. Always stop OBS too.
+3. At the maximum length (4 hours) the stream is ended for you and IVS cuts off OBS (P3-DATA-01).
+   Stop OBS, then start a new stream from Go Live if you want to keep going.
+4. ⛔ live test: how long a dropped connection can reconnect before the stream ends (the
+   wireframes draw 60 s).
+
+## Troubleshooting
+
+   "Waiting for OBS…" (how long? The copy above proposes 60 s), or fold it into the "Waiting for OBS" copy as a hint?
+2. **Duration-cap warning.** Warn before the cap (for example 10 minutes left) on the dashboard, or
+   only show "Stream ended"? The copy above has an optional banner. The cap is 4 hours (decision 028).
+3. **Screenshots per platform.** OBS looks slightly different on Windows and macOS (menu location,
+   capture source names). One set (Windows, the demo laptop?) or both?
+4. **End stream in the app while OBS still sends.** Does the app's End stream also disable or
+   rotate the ingest so a still-running OBS can't restart the stream, or is "Stop OBS too" enough?
+   (The wireframes' G5 already says "Stop OBS too".)
+5. **Ringward hint in step 5.** Show it only when the original game is the selected game (as the
+   desktop wireframe does)?
+6. **Wireframe numbers.** The desktop wireframe (X3) says "720p, 30 fps, 2,500 kbps"; this doc
+AGENTS.md:115:| OBS setup | `docs/obs-setup.md`: provider-neutral OBS settings for streamers (canvas per decision 011, 720p output, bitrate, 2 s keyframes, Custom server and key), plus the in-app guide copy, the exact screenshot spec (files go in `assets/obs-guide/`, not taken yet) and error copy for P3-APP-02 / P3-DES-01. Streamers tap Go Live before Start Streaming in OBS (PR #164's gap). Caps from [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md) (Basic channel, 720p at 2,500 Kbps, 4 hours); values marked ⛔ live test wait on the first OBS 
+… [4,856 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+-rwxr-xr-x 1 Sudip 197121 15739824 Dec 14 09:12 C:\Users\sncha\AppData\Local/Programs/DockerDesktop/Docker Desktop.exe
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+      3 $LOCALAPPDATA/Programs/Docker/Docker/Docker Desktop.exe\
+      3 $LOCALAPPDATA/Programs/DockerDesktop/Docker Desktop.exe\
+      3 /c/Program Files/Docker/Docker/Docker Desktop.exe\
+      3 C:\\Users\\sncha\\AppData\\Local\\Programs\\DockerDesktop\\Docker Desktop.exe\
+      3 ]{0,120}Docker Desktop.exe[^\
+---
+name: gametime-local-supabase
+description: "Docker + local Supabase work on Sudip's PC since 2026-12-20; run from gametime-wt-demo; WinNAT port-reservation fix"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 30307383-6e39-442d-9baf-5e661cf0cd71
+  modified: 2026-12-21T04:25:11.430Z
+---
+
+Since 2026-12-20, Docker Desktop (per-user install, `C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe`, not on the bash PATH) runs on WSL 2 on Sudip's Windows Home PC, and local Supabase for GameTime starts from `C:\Users\sncha\gametime-wt-demo` with CI's command (`npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit`). `supabase db lint` and `supabase test db` pass there (210 tests).
+
+Pitfall: Windows' WinNAT reserved ports 53847–54346, covering Supabase's 54321–54324 ("bind: An attempt was made to access a socket in a way forbidden"). Fix: quit Docker Desktop, then as admin `net stop winnat` and `net start winnat`, then reopen Docker. Check with `netsh interface ipv4 show excludedportrange protocol=tcp`.
+
+**Why:** #143 → #145 and #181 were waiting on end-to-end runs against local Supabase; DB tests used to run only in CI.
+**How to apply:** prepend the Docker bin dir to PATH before `npx supabase`. If ports are reserved again after a reboot, ask Sudip to do the WinNAT restart (admin). See [[gametime-teammate-reece]].
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:01)
+
+The database tests need Docker, so I'm turning on just the database container and will shut it down straight after. While it boots, I'll update the docs.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cmd //c start "" "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"
+cd /c/Users/sncha/gametime-wt-endstop && cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/docs.py" <<'EOF'
+def ed(f,pairs):
+    b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+    for a,n in pairs:
+        assert t.count(a)==1,(f,a,t.count(a)); t=t.replace(a,n)
+    open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+ed("docs/obs-setup.md",[
+("2. If you end in the app but leave OBS running, OBS keeps sending video. Always stop OBS too.\n",
+ "2. If you end in the app but leave OBS running, IVS cuts OBS off (decision 028), but OBS keeps\n   trying to reconnect. Always stop OBS too.\n"),
+("4. **End stream in the app while OBS still sends.** Does the app's End stream also disable or\n   rotate the ingest so a still-running OBS can't restart the stream, or is \"Stop OBS too\" enough?\n   (The wireframes' G5 already says \"Stop OBS too\".)\n",
+ "4. **End stream in the app while OBS still sends.** Answered Dec 21, 2026: End stream also cuts off\n   the broadcast at IVS, and the webhook stops OBS each time it reconnects (decision 028). The key\n   isn't rotated, so \"Stop OBS too\" stays in the copy.\n"),
+])
+ed("docs/decisions/README.md",[("amended the same day: the webhook stops unclaimed broadcasts; not yet","amended the same day: the webhook stops unclaimed broadcasts, and Dec 21: End stream stops the broadcast; not yet")])
+ed("AGENTS.md",[("then posts over-cap channel ARNs to `stop-streams` through `pg_net`.","then posts over-cap channel ARNs to `stop-streams` through `pg_net`. `end_my_stream` posts there too when a streamer ends a live stream, and the job repeats it for 10 minutes (`private.stream_stop_requests`, migration `20261221000300`).")])
+f="docs/decisions/028-stream-caps-and-housekeeping.md"
+b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+a="amended the same day: unclaimed broadcasts, below)"; assert t.count(a)==1
+t=t.replace(a,"amended the same day: unclaimed broadcasts, and Dec 21, 2026: End stream, below)")
+t=t.rstrip("\n")+"""
+
+## Amendment (Dec 21, 2026): End stream stops the broadcast too
+**Context.** Reece's review of #193 found one more broadcast billed with nobody watching: a
+streamer presses End stream and leaves OBS running. `end_my_stream` ended our row only. The job
+stopped channels only at the cap, and the webhook acts only when a broadcast starts.
+
+**Decision.** `end_my_stream` (replaced by migration `20261221000300_end_stream_stops_broadcast.sql`)
+records the stream in `private.stream_stop_requests` and posts its channel to `stop-streams` right
+away. `private.channels_to_stop()` includes those streams, so the job repeats the request every
+minute for the same 10-minute window. OBS reconnecting is an unclaimed broadcast, which the webhook
+stops. A streamer with a new pending or live stream is never cut off by the old one's repeats.
+
+**Why.**
+- Only streams the streamer ended are stopped, not every ended one: when a connection drops, the
+  webhook ends the stream, and there is no broadcast left to stop.
+- Asking at once, not on the job's next run, narrows the gap in which a quick new Go Live would
+  leave the old broadcast running. If the request can't be queued, the stream still ends.
+- Rejected: an Edge Function the app calls, because a closed app or a lost connection would skip it.
+
+**Consequences.**
+- No new setup: it uses the same Vault secrets and `stop-streams` deploy as above. Until those are
+  done, End stream ends the row and sends nothing.
+- If the first request fails and the streamer goes live again within a minute, the old broadcast
+  isn't stopped. They have to restart OBS for the new stream to go live, as before.
+- Not verified live: the first OBS → IVS test (P3-VID-04) should press End stream with OBS running
+  and check that OBS is cut off, and again when it reconnects.
+"""
+open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/docs.py" && git diff --stat 2>/dev/null
+sed -n 44,72p PHASE_3_PLAN.md; grep -n "193" PHASE_3_PLAN.md | cut -c1-200
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"
+for i in $(seq 1 40); do docker info --format '{{.ServerVersion}}' >/dev/null 2>&1 && break; sleep 5; done; docker info --format 'docker {{.ServerVersion}} {{.MemTotal}}' 2>&1 | tail -1; docker ps -a --format '{{.Names}} {{.Status}}'; docker volume ls -q; grep project_id supabase/config.toml
+```
+- **description**: `Start Docker and update the docs while it boots`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md                                          |  2 +-
+ docs/decisions/028-stream-caps-and-housekeeping.md | 28 +++++++++++++++++++++-
+ docs/decisions/README.md                           |  2 +-
+ docs/obs-setup.md                                  |  9 +++----
+ 4 files changed, 34 insertions(+), 7 deletions(-)
+- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
+  (merged Dec 11, 2026; migration `20261209000700` is on the hosted project); The Biosphere Realm's comes later
+
+**Merged Dec 11, 2026** (Sudip's PRs, reviewed and merged by Reece). Their five migrations
+(`20261209000100`, `000200`, `000300`, `000500`, `000700`) are on the hosted project (checked Dec 12,
+2026). **No Edge Function is deployed yet:** `stop-streams`, `ringward-launch`, `biosphere-omen` and the
+updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS secrets (#180)
+- [x] #173 Edge Functions in CI and the deploy runbook (#70)
+- [x] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+  Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
+  Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
+  4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
+  minute) ends pending streams after 30 min and live streams past the cap, and asks the new
+  `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so OBS is cut off.
+  pgTAP tests in `supabase/tests/stream_housekeeping.test.sql`, Node tests for `stop-streams`.
+  **Left:** deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
+  two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
+  cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
+  verification)
+- [x] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+  amendment): when a start event finds the streamer has no pending or live stream,
+  `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
+  so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
+  a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
+  **Left:** `video-webhook` needs the IVS secrets (#71) when deployed
+… [986 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"
+W='C:\Users\sncha\gametime-wt-endstop'; cd /c/Users/sncha/gametime-wt-demo
+npx supabase --workdir "$W" db start 2>&1 | tail -5
+npx supabase --workdir "$W" db reset 2>&1 | tail -6
+npx supabase --workdir "$W" db lint --fail-on error 2>&1 | tail -5
+npx supabase --workdir "$W" test db 2>&1 | tail -45
+```
+- **description**: `Start only the local database, apply migrations, run database tests`
+- **timeout**: `600000`
+
+<details><summary>Result</summary>
+
+```
+Starting database from backup...
+{"status":"started","message":"Started local database."}
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch fix/end-stream-stops-broadcast.
+{"version":"","message":"Reset local database.","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+No schema errors found
+{"results":[],"message":"db lint","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Target: local stack (127.0.0.1:54322)
+/Users/sncha/gametime-wt-endstop/supabase/tests/biosphere_sessions.test.sql .......... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/end_my_stream.test.sql ............... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/end_stream_stops_broadcast.test.sql .. ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/feed.test.sql ........................ ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/game_sessions.test.sql ............... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/games.test.sql ....................... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/rls.test.sql ......................... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/stream_events.test.sql ............... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/stream_housekeeping.test.sql ......... ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/stream_keys.test.sql ................. ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/stream_summary.test.sql .............. ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/viewer_cooldowns.test.sql ............ ok
+/Users/sncha/gametime-wt-endstop/supabase/tests/viewer_counts.test.sql ............... ok
+All tests successful.
+Files=13, Tests=240,  3 wallclock secs ( 0.18 usr  0.12 sys +  0.30 cusr  0.28 csys =  0.88 CPU)
+Result: PASS
+A new version of Supabase CLI is available: 
+… [232 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin:$PATH"
+cd /c/Users/sncha/gametime-wt-endstop
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+cat > $S/stopsrv.mts <<'EOF'
+import http from 'node:http';
+import { handle } from 'file:///C:/Users/sncha/gametime-wt-endstop/supabase/functions/stop-streams/handler.ts';
+let n=0;
+http.createServer(async (q,r)=>{ let b=''; for await(const c of q)b+=c;
+ const res=await handle(new Request('http://x'+q.url,{method:q.method,headers:q.headers as any,body:b}),{secret:[redacted]',log:(m,e)=>console.log('log',m,e??''),
+  ivs:{stopStream:async(a:string)=>{ n++; console.log(new Date().toISOString(),'StopStream',a); if(n===1) throw new Error('simulated IVS failure'); }}});
+ console.log('->',q.url,res.status); r.writeHead(res.status); r.end(await res.text());}).listen(8799,'0.0.0.0',()=>console.log('up'));
+setTimeout(()=>process.exit(0),150000);
+EOF
+node $S/stopsrv.mts > $S/stopsrv.log 2>&1 & SP=$!
+sleep 2
+C=$(docker ps --format '{{.Names}}' | grep supabase_db)
+sql(){ docker exec -i $C psql -U postgres -d postgres -v ON_ERROR_STOP=1 -At; }
+sql <<'EOF'
+select 1 from vault.create_secret('http://host.docker.internal:8799','project_url');
+select 1 from vault.create_secret('e2e-local','stream_housekeeping_secret');
+insert into public.stream_keys(user_id,provider,provider_stream_id,stream_key) values('00000000-0000-4000-b000-000000000001','ivs','arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal','sk_test');
+update public.streams set playback_id='st-e2e',started_at=now()-interval '1 hour' where user_id='00000000-0000-4000-b000-000000000001' and status='live';
+begin;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"00000000-0000-4000-b000-000000000001","role":"authenticated"}';
+select 'ended', public.end_my_stream((select id from public.streams where playback_id='st-e2e')), clock_timestamp();
+commit;
+EOF
+sleep 75
+cat $S/stopsrv.log
+echo "-- go live again: repeats must stop"
+echo "insert into public.streams(user_id,title,game_id) values('00000000-0000-4000-b000-000000000001','again','00000000-0000-4000-a000-000000000001'); select clock_timestamp();" | sql
+sleep 65; cat $S/stopsrv.log | tail -4
+kill $SP 2>/dev/null
+cd ../gametime-wt-demo && npx supabase --workdir 'C:\Users\sncha\gametime-wt-endstop' db reset 2>&1 | grep Finished; npx supabase --workdir 'C:\Users\sncha\gametime-wt-endstop' stop 2>&1 | grep -i stopped
+docker desktop stop 2>&1 | tail -1; docker info --format '{{.ServerVersion}}' 2>&1 | tail -1 | cut -c1-80
+```
+- **description**: `End a stream for real, check the stop request and its retry, then shut everything down`
+- **timeout**: `420000`
+
+<details><summary>Result</summary>
+
+```
+1
+1
+INSERT 0 1
+UPDATE 1
+BEGIN
+SET
+SET
+ended|0e4b6b9c-f326-4f59-beb6-f44f9562ae1b|2026-12-22 06:04:26.216077+00
+COMMIT
+(node:1868) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sncha/gametime-wt-endstop/supabase/functions/stop-streams/handler.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\sncha\gametime-wt-endstop\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+up
+2026-12-22T06:04:26.377Z StopStream arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal
+log stop-streams could not stop arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal Error: simulated IVS failure
+    at Object.stopStream (file:///C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/stopsrv.mts:6:113)
+    at handle (file:///C:/Users/sncha/gametime-wt-endstop/supabase/functions/stop-streams/handler.ts:63:22)
+    at async Server.<anonymous> (file:///C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/stopsrv.mts:5:12)
+-> /functions/v1/stop-streams 502
+2026-12-22T06:05:00.094Z StopStream arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal
+log stop-streams stopped arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal 
+-> /functions/v1/stop-streams 200
+-- go live again: repeats must stop
+INSERT 0 1
+2026-12-22 06:05:42.188739+00
+-> /functions/v1/stop-streams 502
+2026-12-22T06:05:00.094Z StopStream arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal
+log stop-streams stopped arn:aws:ivs:us-west-2:[account redacted]:channel/e2elocal 
+-> /functions/v1/stop-streams 200
+Finished supabase db reset on branch fix/end-stream-stops-broadcast.
+{"project_id_filter":"gametime","backup":true,"message":"Stopped supabase local development setup."}
+✓ Stopping Docker Desktop
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-22 06:08)
+
+It works as intended: the stop went out 0.2 seconds after ending, a simulated AWS failure was retried 34 seconds later, and going live again stopped the repeats. Docker is off again. Now the PR.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 3
+]
+```
+- **start**: `4`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-endstop && S=C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad
+git add -A && git status -s && git commit -qm "End stream also stops the broadcast at IVS" 2>/dev/null; git push -u origin fix/end-stream-stops-broadcast 2>&1 | tail -1
+cat > $S/pr.md <<'EOF'
+Follow-up to Reece's review of #193. Stacked on #193, so merge that first.
+
+**Problem:** End stream only ended our database row. If OBS was left running, IVS kept taking (and billing) a broadcast nobody could watch, because the housekeeping job only stopped channels that hit the 4-hour cap.
+
+**Fix**
+- `end_my_stream` now asks `stop-streams` to cut off the broadcast right away, and records the request in a private table.
+- The every-minute housekeeping job repeats it for 10 minutes, which covers a failed call. After that, an OBS reconnect is an unclaimed broadcast, which `video-webhook` already stops.
+- If the streamer goes live again, the job stops asking, so the new stream isn't cut off.
+- Only streams the streamer ended are stopped this way. If the request can't be queued, the stream still ends.
+
+No app, type or setup changes. It uses the Vault secrets and `stop-streams` deploy from decision 028, and sends nothing until those are done. Decision 028, `docs/obs-setup.md` and the notes are updated.
+
+**Migration order:** `20261221000300` is dated after the ones in #201 and #211. Push those two to the hosted project first, or rename them if this one goes first.
+
+**Checked**
+- Schema lint is clean and all 240 database tests pass locally, 18 of them new.
+- On local Supabase, ending a stream sent the request to the real `stop-streams` handler (with a stand-in for IVS) in under a second. A simulated IVS failure was retried by the next job run, and going live again stopped the repeats.
+
+**Not checked:** real IVS, which is still waiting on AWS verification. The first OBS test should press End stream with OBS running and check that it's cut off, and again when it reconnects.
+
+**Known gap:** if the first request fails and the streamer goes live again within a minute, the old broadcast isn't stopped, and they have to restart OBS. This is noted in decision 028.
+EOF
+U=$(gh pr create -R rresnik2/gametime --base feat/live-dashboard --head fix/end-stream-stops-broadcast --title "End stream also stops the broadcast at IVS (follow-up to #193)" --body-file $S/pr.md); echo $U; N=${U##*/}
+sed -n 100,112p PHASE_3_PLAN.md | cut -c1-220
+python -I - "$N" <<'EOF'
+import sys
+f="PHASE_3_PLAN.md"; b=open(f,"rb").read(); c=b"\r\n" in b; t=b.decode().replace("\r\n","\n")
+a="- [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026\n"; assert t.count(a)==1
+t=t.replace(a,a+f"- [ ] #{sys.argv[1]} End stream also stops the broadcast at IVS (follow-up to #193's review, stacked on it; decision\n  028's Dec 21, 2026 amendment). Migration `20261221000300`: push #201's and #211's first\n")
+open(f,"wb").write((t.replace("\n","\r\n") if c else t).encode())
+EOF
+git diff 2>/dev/null | tail -8; git commit -qam "Notes: End stream PR in the Phase 3 plan" 2>/dev/null; git push 2>&1 | tail -1; git log --format='%h %an %s' -3; git status -sb | head -2
+```
+- **description**: `Commit, push and open the PR on top of #193`
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__ccd_pr__get_status,mcp__ccd_pr__bind_pr`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'supabase/migrations/20261221000300_end_stream_stops_broadcast.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'supabase/tests/end_stream_stops_broadcast.test.sql', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  docs/decisions/028-stream-caps-and-housekeeping.md
+M  docs/decisions/README.md
+M  docs/obs-setup.md
+A  supabase/migrations/20261221000300_end_stream_stops_broadcast.sql
+A  supabase/tests/end_stream_stops_broadcast.test.sql
+branch 'fix/end-stream-stops-broadcast' set up to track 'origin/fix/end-stream-stops-broadcast'.
+https://github.com/rresnik2/gametime/pull/215
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+  IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
+  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+- [ ] #181 Biosphere host sign-in and omens (#132; decision 031): approved Dec 11, 2026, the approval
+  dismissed when its base moved to `main`; needs one end-to-end run against a real Supabase stack
+- [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
+- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+  draft). #143 and #145 need one local end-to-end run before merging
+- [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
+  `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
+ - [ ] #181 Biosphere host sign-in and omens (#132; decision 031): approved Dec 11, 2026, the approval
+   dismissed when its base moved to `main`; needs one end-to-end run against a real Supabase stack
+ - [ ] #193 live dashboard (P3-APP-03, #41): changes requested Dec 11, 2026
++- [ ] #215 End stream also stops the broadcast at IVS (follow-up to #193's review, stacked on it; decision
++  028's Dec 21, 2026 amendment). Migration `20261221000300`: push #201's and #211's first
+ - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+   draft). #143 and #145 need one local end-to-end run before merging
+ - [ ] #177
+… [526 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/215`
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 215,
+    "url": "https://github.com/rresnik2/gametime/pull/215",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "End stream also stops the broadcast at IVS (follow-up to #193)",
+    "state": "open",
+    "draft": false,
+    "base": "feat/live-dashboard",
+    "head": "fix/end-stream-stops-broadcast",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 0,
+    "failing": 0,
+    "pending": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "The repository doesn't allow auto-merge; an admin can turn on \"Allow auto-merge\" in its settings on GitHub.",
+    "auto_archive_on_close": false
+  },
+  "otherBoundPrs": [
+    {
+      "number": 145,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/145",
+      "title": "Ringward viewer raids on the host (P2-GAME-07, #104)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 203,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/203",
+      "title": "Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)",
+      "checks": "pending",
+      "auto_fix": false
+    },
+    {
+      "number": 196,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/196",
+      "title": "Add HISTORY.md: record of my Claude Code sessions on GameTime",
+      "checks": "pending",
+      "auto_fix": false
+    }
+  ]
+}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log4.py" <<'EOF'
+F="logs/artifact-5-gametime.md"
+b=open(F,"rb").read(); crlf=b"\r\n" in b
+t=b.decode("utf-8").replace("\r\n","\n")
+L="[#215](https://github.com/rresnik2/gametime/pull/215)"
+k="which needs regenerating.\n"; assert t.count(k)==1
+t=t.replace(k,k+f"""- *"fix the End stream issue from #193"*
+  - **Analysis:** End stream only ended my database row. With OBS left running, IVS would keep taking and billing the video, because the housekeeping job only stopped channels at the 4-hour cap.
+  - **Fixed:** {L} (`857300a`, stacked on #193 so Reece's approval there stays): `end_my_stream` asks `stop-streams` to cut the broadcast off at once, and the every-minute job repeats it for 10 minutes. OBS reconnecting later was already handled by the webhook, and going live again stops the repeats.
+  - **Analysis (checked):** 240 database tests pass locally, 18 of them new. On local Supabase with a stand-in for IVS, the request arrived 0.2 s after ending, a simulated failure was retried by the next run, and a new Go Live stopped the repeats. Not tried against real IVS, which is still pending. I started only the database container and shut Docker down after.
+""")
+def addrow(h,s):
+    global t
+    i=t.index("\n"+h); t=t[:i].rstrip("\n")+"\n"+s+"\n"+t[i:]
+addrow("## 6. Removed and abandoned",f"| Ending a stream in the app left the IVS broadcast running and billed | End stream only updated the database row | It also asks `stop-streams` to cut the channel off, with retries | Dec 21, {L} (open) |")
+addrow("## 8. Where it stands / next","- **Fix End stream in its own PR, not on #193 (Dec 21).** A push to #193 would clear Reece's approval, and only streams the streamer ends themselves are cut off, so a dropped connection isn't treated the same way.")
+k="or rename them. Still to do:"; assert t.count(k)==1
+t=t.replace(k,f"or rename them. {L} (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. Still to do:")
+t=t.rstrip("\n")+"\n| 2026-12-21 | Phase 19: #215, End stream also stops the IVS broadcast |\n"
+open(F,"wb").write((t.replace("\n","\r\n") if crlf else t).encode("utf-8"))
+EOF
+L=$(grep -n "^## 8" logs/artifact-5-gametime.md | cut -d: -f1); sed -n "$((L-4)),$((L))p" logs/artifact-5-gametime.md | cut -c1-200
+python -I "C:/Users/sncha/AppData/Local/Temp/claude/s/338246302135/scratchpad/log4.py" && git commit -qam "Artifact 5 log: #215 End stream stops the broadcast" 2>/dev/null; git push origin artifact-logs 2>&1 | tail -1
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\2383f828-63a8-429c-8310-d89f06c44a35.jsonl"
+cd /c/Users/sncha/gametime-wt-history && python -I -c "
+import re
+b=open('HISTORY.md','rb').read(); b=re.sub(rb'\[vc\]: #\S+',b'[vc]: [redacted]',b); b=re.sub(rb'eyJpc01vbm9yZXBv[A-Za-z0-9_=-]+',b'[redacted]',b)
+L=b.split(b'\n'); a=b'so pull first, plus'; assert L[13].count(a)==1
+L[13]=L[13].replace(a,b'so pull first; #215 End stream stops the broadcast in \`gametime-wt-endstop\`, stacked on #193, plus'); open('HISTORY.md','wb').write(b'\n'.join(L))"
+git diff 2>/dev/null | grep '^+' > /tmp/added.txt; wc -l < /tmp/added.txt
+grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|edu|org|net)|eyJ[A-Za-z0-9_-]{15,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|AKIA[A-Z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|\b[0-9]{12}\b|sk_[A-Za-z0-9_-]{10,}|[a-z]{20}\.supabase\.co' /tmp/added.txt | sort | uniq -c
+```
+- **description**: `Update and push the log, then update and scan the history`
 - **timeout**: `300000`
 
 ---
