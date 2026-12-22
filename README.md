@@ -43,6 +43,7 @@ date picker). Use a development build instead:
 | `npm run legal:docs` | Rewrite `docs/legal/*.md` from `src/features/legal/documents.ts` (Jest fails if they differ) |
 | `scripts/cost-check/aws-usage.sh`, `supabase-usage.sh` | Read-only IVS and Supabase usage for the cost check (P4-OPS-04); steps in [docs/cost-usage-check.md](docs/cost-usage-check.md) |
 | `node scripts/demo-live/run.mjs --streamer <username>` | Demo live streams without IVS: OBS and two replays into the production feed from this computer, Mac or Windows (decision 033); setup in [scripts/demo-live/README.md](scripts/demo-live/README.md) |
+| `node demo/build.mjs` | Build `demo/moonshot-demo.mp4`, the narrated, captioned demo video, from `demo/script.json` (decision 035). Needs the local stack, the replay clips in `scripts/demo-live/clips/`, Google Chrome, ffmpeg and macOS `say` with the Zoe (Premium) voice; run `npm --prefix demo install` once. About a minute |
 | `scripts/create-backlog-issues.sh` | Validate `docs/backlog.md` and preview its GitHub issues; `--apply` files tickets that don't have an issue yet (public repo: ask the project lead first) |
 | `npm run game` | Install and run the original game, Ringward: fish in a barrel (separate from the app) |
 
@@ -178,6 +179,7 @@ games/
 ├─ ringward/               # the MVP game, fish in a barrel (Vite + TypeScript, own package.json)
 ├─ engine/                 # shared session engine: roles and house rules for every game (decision 014, proposed)
 └─ the-biosphere-realm/    # ships in the MVP too (decision 017): static page, build-web.mjs bundles the engine
+demo/                      # demo video: build.mjs, script.json (scenes, narration, captions), moonshot-demo.mp4
 docs/
 ├─ decisions/              # one record per decision
 └─ wireframes/index.html   # low-fi wireframes for every MVP screen (self-contained)
