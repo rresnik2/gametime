@@ -1,5 +1,5 @@
 import { router, usePreventRemove } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -118,12 +118,16 @@ export function EditProfile({ userId }: { userId: string }) {
     games: gamesError(games.map((g) => g.id)),
   };
 
+  // A photo whose save got no answer: the live profile may already point to it.
+  const maybeLivePhoto = useRef<string | null>(null);
   /** A photo uploaded here but not saved: nothing will use it, so it goes. */
   const dropUnsavedPhoto = useCallback(() => {
-    if (saved && avatarUrl !== saved.avatarUrl) deleteAvatar(avatarUrl, userId);
+    if (saved && avatarUrl !== saved.avatarUrl && avatarUrl !== maybeLivePhoto.current) deleteAvatar(avatarUrl, userId);
   }, [saved, avatarUrl, userId]);
 
-  usePreventRemove(dirty && !done, ({ repeat }) => {
+  // While saving, leaving waits: the save goes back by itself, or fails and says so.
+  usePreventRemove((dirty || saving) && !done, ({ repeat }) => {
+    if (saving) return;
     confirmDiscard().then((discard) => {
       if (!discard) return;
       dropUnsavedPhoto();
@@ -168,18 +172,25 @@ export function EditProfile({ userId }: { userId: string }) {
     if (usernameError(edit.username) || errors.bio || errors.games) return;
     setSaving(true);
     showProfileEdit(userId, edit);
+    // What the database holds, kept up to date as each part is saved.
+    let current = saved;
     try {
-      await saveProfile(userId, saved, edit);
+      await saveProfile(userId, saved, edit, (now) => {
+        // The new photo is live, so the old one can go; from here on Discard must not delete it.
+        if (now.avatarUrl !== current.avatarUrl) deleteAvatar(current.avatarUrl, userId);
+        current = now;
+        setLoad((l) => (l.status === 'ready' ? { ...l, saved: now } : l));
+      });
     } catch (error) {
-      showProfileEdit(userId, saved);
+      showProfileEdit(userId, current);
       const failure =
         error instanceof ProfileSaveError ? error : new ProfileSaveError("Couldn't save your profile. Try again.");
+      if (failure.maybeSaved) maybeLivePhoto.current = edit.avatarUrl;
       setServerError({ field: failure.field, message: failure.message });
       if (failure.field !== 'username') setMessage(failure.message);
       setSaving(false);
       return;
     }
-    if (edit.avatarUrl !== saved.avatarUrl) deleteAvatar(saved.avatarUrl, userId);
     setSaving(false);
     setDone(true);
   }
@@ -299,7 +310,13 @@ export function EditProfile({ userId }: { userId: string }) {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.bar}>
-        <Pressable accessibilityRole="button" onPress={back} hitSlop={spacing.sm} style={styles.barButton}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: saving }}
+          disabled={saving}
+          onPress={back}
+          hitSlop={spacing.sm}
+          style={styles.barButton}>
           <AppText color="textSecondary">Cancel</AppText>
         </Pressable>
         <AppText variant="heading" accessibilityRole="header" style={styles.barTitle}>

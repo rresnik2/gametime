@@ -19,7 +19,7 @@ const MOBA = { id: 'moba', name: 'MOBA', color: '#3D8BFF' };
 const avatarUrl = (path: string) => `http://127.0.0.1:54321/storage/v1/object/public/avatars/${path}`;
 
 /** Answers every read edit profile makes; `profiles` writes go to `onProfileWrite`. */
-function answer({ onProfileWrite = () => ({ error: null }) }: { onProfileWrite?: (q: TableQuery) => FakeResult } = {}) {
+function answer({ onProfileWrite = () => ({ error: null }) }: { onProfileWrite?: (q: TableQuery) => FakeResult | Promise<FakeResult> } = {}) {
   fakeSupabase.onTable('profiles', (q) =>
     q.action === 'update'
       ? onProfileWrite(q)
@@ -178,6 +178,77 @@ describe('edit profile (P2-APP-07, wireframe P3)', () => {
     expect(alert).toHaveBeenLastCalledWith('Discard changes?', undefined, expect.any(Array));
     expect(repeat).toHaveBeenCalled();
     expect(fakeSupabase.calls.storage.at(-1)).toEqual({ bucket: 'avatars', action: 'remove', paths: [path] });
+    alert.mockRestore();
+  });
+
+  it('keeps the live photo when the games fail after the profile was saved (review of #213)', async () => {
+    answer();
+    const oldPhoto = avatarUrl('user-1/1.jpg');
+    fakeSupabase.onTable('profiles', (q) =>
+      q.action === 'update' ? { error: null } : { data: { id: ME, username: 'nova', avatar_url: oldPhoto, bio: null } },
+    );
+    fakeSupabase.onTable('favorite_games', (q) =>
+      q.action === 'select' ? { data: [{ games: KART }, { games: PUZZLE }] } : { error: { message: 'offline' } },
+    );
+    jest.mocked(pickAvatar).mockResolvedValueOnce({ jpeg: new ArrayBuffer(4), previewUri: 'file:///avatar.jpg' });
+    const edits = jest.fn();
+    const stop = onProfileEdited(edits);
+    const alert = jest.spyOn(Alert, 'alert');
+    const user = userEvent.setup();
+    await renderEdit();
+
+    await user.press(screen.getByRole('button', { name: 'Change photo' }));
+    await waitFor(() => expect(saveButton()).toBeEnabled());
+    const path = (fakeSupabase.calls.storage[0] as { path: string }).path;
+    await user.press(screen.getByRole('button', { name: 'Remove Puzzle' }));
+    await user.press(saveButton());
+    expect(await screen.findByText("Couldn't save your games. Try again.")).toBeOnTheScreen();
+    // Other screens keep the new photo (it's saved) and get the old games back.
+    expect(edits.mock.calls.at(-1)[1]).toMatchObject({ avatarUrl: avatarUrl(path), games: [KART, PUZZLE] });
+
+    alert.mockImplementationOnce((_title, _message, buttons) => buttons?.[1].onPress?.());
+    await act(async () => {
+      leaveScreen();
+    });
+    const removed = fakeSupabase.calls.storage.flatMap((c) => (c.action === 'remove' ? c.paths : []));
+    expect(removed).toEqual(['user-1/1.jpg']);
+    alert.mockRestore();
+    stop();
+  });
+
+  it('keeps a photo whose save got no answer: it may be live', async () => {
+    answer({ onProfileWrite: () => ({ error: { message: 'Failed to fetch', code: '' } }) });
+    jest.mocked(pickAvatar).mockResolvedValueOnce({ jpeg: new ArrayBuffer(4), previewUri: 'file:///avatar.jpg' });
+    const alert = jest.spyOn(Alert, 'alert');
+    const user = userEvent.setup();
+    await renderEdit();
+    await user.press(screen.getByRole('button', { name: 'Change photo' }));
+    await waitFor(() => expect(saveButton()).toBeEnabled());
+    await user.press(saveButton());
+    await screen.findByText(/Couldn't save your profile/);
+
+    alert.mockImplementationOnce((_title, _message, buttons) => buttons?.[1].onPress?.());
+    await act(async () => {
+      leaveScreen();
+    });
+    expect(fakeSupabase.calls.storage.some((c) => c.action === 'remove')).toBe(false);
+    alert.mockRestore();
+  });
+
+  it('can’t be left while saving', async () => {
+    let finish!: (r: FakeResult) => void;
+    answer({ onProfileWrite: () => new Promise<FakeResult>((resolve) => (finish = resolve)) });
+    const alert = jest.spyOn(Alert, 'alert');
+    const user = userEvent.setup();
+    await renderEdit();
+    await user.type(screen.getByLabelText('Bio'), '!');
+    await user.press(saveButton());
+
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+    expect(leaveScreen()).not.toHaveBeenCalled();
+    expect(alert).not.toHaveBeenCalled();
+    await act(async () => finish({ error: null }));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/profile'));
     alert.mockRestore();
   });
 

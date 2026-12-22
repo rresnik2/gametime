@@ -51,6 +51,11 @@ export class ProfileSaveError extends Error {
   constructor(
     message: string,
     readonly field: 'username' | 'bio' | 'games' | null = null,
+    /**
+     * The profile row may have been saved even so: the request failed without an answer from the
+     * database (a dropped connection), so the new photo may already be the live one.
+     */
+    readonly maybeSaved = false,
   ) {
     super(message);
     this.name = 'ProfileSaveError';
@@ -60,8 +65,17 @@ export class ProfileSaveError extends Error {
 /**
  * Saves the edit: the profile row, then the favorite games that were added or removed. The
  * database's checks have the final say (username format and uniqueness, bio length).
+ *
+ * These are separate requests, so one can fail after another was saved. `onSaved` is called after
+ * each with what the database holds now; the caller must treat that as the saved profile, even if
+ * this then throws.
  */
-export async function saveProfile(userId: string, before: ProfileEdit, after: ProfileEdit): Promise<void> {
+export async function saveProfile(
+  userId: string,
+  before: ProfileEdit,
+  after: ProfileEdit,
+  onSaved: (now: ProfileEdit) => void = () => undefined,
+): Promise<void> {
   const supabase = getSupabase();
   if (before.username !== after.username || before.bio !== after.bio || before.avatarUrl !== after.avatarUrl) {
     const { error } = await supabase
@@ -71,8 +85,9 @@ export async function saveProfile(userId: string, before: ProfileEdit, after: Pr
     if (error) {
       if (error.code === '23505') throw new ProfileSaveError('That username is taken.', 'username');
       if (error.code === '23514') throw new ProfileSaveError('Check your username and bio.', null);
-      throw new ProfileSaveError("Couldn't save your profile. Check your connection and try again.");
+      throw new ProfileSaveError("Couldn't save your profile. Check your connection and try again.", null, !error.code);
     }
+    onSaved({ ...after, games: before.games });
   }
 
   const beforeIds = new Set(before.games.map((g) => g.id));
@@ -88,6 +103,7 @@ export async function saveProfile(userId: string, before: ProfileEdit, after: Pr
         { onConflict: 'user_id,game_id', ignoreDuplicates: true },
       );
     if (error) throw new ProfileSaveError("Couldn't save your games. Try again.", 'games');
+    onSaved({ ...after, games: [...before.games, ...after.games.filter((g) => !beforeIds.has(g.id))] });
   }
   if (removed.length > 0) {
     const { error } = await supabase.from('favorite_games').delete().eq('user_id', userId).in('game_id', removed);

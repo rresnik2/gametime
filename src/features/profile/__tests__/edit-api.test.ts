@@ -66,6 +66,18 @@ describe('saveProfile', () => {
     expect(fakeSupabase.calls.from.some((q) => q.table === 'profiles')).toBe(false);
   });
 
+  it('reports what is saved after each request, so a later failure loses nothing', async () => {
+    fakeSupabase.onTable('profiles', { error: null });
+    fakeSupabase.onTable('favorite_games', (q) => ({ error: q.action === 'delete' ? { message: 'offline' } : null }));
+    const saved: ProfileEdit[] = [];
+    const after = { ...BEFORE, bio: 'x', games: [KART, MOBA] };
+    await expect(saveProfile(ME, BEFORE, after, (now) => saved.push(now))).rejects.toMatchObject({ field: 'games' });
+    expect(saved).toEqual([
+      { ...after, games: [KART, PUZZLE] },
+      { ...after, games: [KART, PUZZLE, MOBA] },
+    ]);
+  });
+
   it('says when the username is taken', async () => {
     fakeSupabase.onTable('profiles', { error: { message: 'duplicate key', code: '23505' } });
     const failure = saveProfile(ME, BEFORE, { ...BEFORE, username: 'pixelpilot' });

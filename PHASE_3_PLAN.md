@@ -113,11 +113,12 @@ one's base is `main` before merging, see AGENTS.md)
   Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
   profile (#15) uploads to it
 - [ ] **P2-APP-07 edit profile (#15)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
-  Sudip Dec 20, 2026, stacked on #20's PR: `/profile/edit` (wireframe P3) with photo, username,
+  Sudip Dec 20, 2026 (PR #213): `/profile/edit` (wireframe P3) with photo, username,
   bio (160) and favorite games (at least 1, decision 023). Photos are cropped square, resized to
   512 px JPEG and uploaded to `avatars/<id>/<time>.jpg`; a photo that's replaced or never saved is
   deleted. Save shows the change on every profile on screen at once and rolls back with a message
-  if it fails. New native modules `expo-image-picker` and `expo-image-manipulator`: **iOS and
+  if it fails. The profile row and the games are separate requests: what's saved is tracked after each,
+  so a partial save never deletes the live photo, and the screen can't be left while saving. New native modules `expo-image-picker` and `expo-image-manipulator`: **iOS and
   Android need a new development build** (EAS, Reece) before Change photo works there
 - [ ] #177 fallback loop (#79, Phase 4 ticket started early; changes requested Dec 11, 2026):
   `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
