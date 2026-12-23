@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { colors } from '@/theme/tokens';
@@ -11,12 +12,15 @@ export type AvatarProps = {
   size?: number;
 };
 
+/** A round picture, or the username's initial when there's none or it doesn't load (a deleted file). */
 export function Avatar({ username, uri, size = 40 }: AvatarProps) {
+  const [failedUri, setFailedUri] = useState<string | null>(null);
   const shape = { width: size, height: size, borderRadius: size / 2 };
-  if (uri) {
+  if (uri && uri !== failedUri) {
     return (
       <Image
         source={{ uri }}
+        onError={() => setFailedUri(uri)}
         style={[styles.base, shape]}
         accessibilityLabel={`${username}'s avatar`}
       />

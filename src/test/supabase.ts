@@ -31,6 +31,11 @@ export type TableQuery = {
 type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
 type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
 type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
+/** One Storage call: an upload (with its path and options) or a remove (with its paths). */
+export type StorageCall =
+  | { bucket: string; action: 'upload'; path: string; options?: unknown }
+  | { bucket: string; action: 'remove'; paths: string[] };
+type StorageHandler = (call: StorageCall) => FakeResult | Promise<FakeResult>;
 type AuthListener = (event: string, session: Session | null) => void;
 type ChangeFilter = { event: string; schema?: string; table?: string };
 type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
@@ -44,6 +49,7 @@ function createState() {
     rpc: new Map<string, RpcHandler>(),
     tables: new Map<string, TableHandler>(),
     functions: new Map<string, FunctionHandler>(),
+    storage: null as StorageHandler | null,
     session: null as Session | null,
     listeners: new Set<AuthListener>(),
     channels: [] as FakeChannel[],
@@ -52,6 +58,7 @@ function createState() {
       from: [] as TableQuery[],
       channels: [] as string[],
       functions: [] as { name: string; body: unknown }[],
+      storage: [] as StorageCall[],
     },
     unanswered: [] as string[],
   };
@@ -153,6 +160,22 @@ function createClient() {
         return Promise.resolve(handler ? handler(options.body) : noAnswer(`functions.invoke('${name}')`)).then(settle);
       },
     },
+    storage: {
+      from: (bucket: string) => {
+        const call = (c: StorageCall) => {
+          state.calls.storage.push(c);
+          const handler = state.storage;
+          return Promise.resolve(handler ? handler(c) : noAnswer(`storage.${c.action}`)).then(settle);
+        };
+        return {
+          upload: (path: string, _body: unknown, options?: unknown) => call({ bucket, action: 'upload', path, options }),
+          remove: (paths: string[]) => call({ bucket, action: 'remove', paths }),
+          getPublicUrl: (path: string) => ({
+            data: { publicUrl: `http://127.0.0.1:54321/storage/v1/object/public/${bucket}/${path}` },
+          }),
+        };
+      },
+    },
     channel,
     removeChannel: async (ch: { fake?: FakeChannel }) => {
       if (ch.fake) ch.fake.open = false;
@@ -205,6 +228,10 @@ export const fakeSupabase = {
   /** Answers `functions.invoke(name)`: an Edge Function's JSON as `data`, or an `error`. */
   onFunction(name: string, handler: FunctionHandler | FakeResult) {
     state.functions.set(name, typeof handler === 'function' ? handler : () => handler);
+  },
+  /** Answers Storage uploads and removes. */
+  onStorage(handler: StorageHandler | FakeResult) {
+    state.storage = typeof handler === 'function' ? handler : () => handler;
   },
   /** The session `getSession()` returns. Set it before rendering, or call `signIn()` after. */
   setSession(session: Session | null) {
