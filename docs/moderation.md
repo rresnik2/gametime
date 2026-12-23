@@ -26,7 +26,7 @@ Everything below is SQL. Run it in the Supabase dashboard (**SQL Editor**, proje
 from a linked checkout:
 
 ```sh
-npx supabase db query --linked "select * from private.open_reports order by reported_at"
+npx supabase db query --remote "select * from private.open_reports order by reported_at"
 ```
 
 Both run as the `postgres` role, which owns the tables. Nothing here is possible with the app's
@@ -50,7 +50,7 @@ One row per open report:
 | `content` | The message text, the stream title, or the profile bio, as it is now |
 | `stream_id`, `stream_status` | The reported stream, or the stream the message was sent in, and whether it's still live |
 | `content_gone` | True when the message, stream or account no longer exists (or the id was malformed) |
-| `open_reports_against_user` | Open reports against the same person, this one included |
+| `open_reports_against_user` | Open reports against the same person, this one included. Empty when we no longer know who was reported (the content or account is gone) |
 
 Look at the **live** ones first (`stream_status = 'live'`), then oldest first. To see the
 person's history, including closed reports:
