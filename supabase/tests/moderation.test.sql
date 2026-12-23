@@ -3,7 +3,7 @@
 -- closes each report. The statements in the "Team" steps are the runbook's, word for word.
 -- Run with `npm run db:test`.
 begin;
-select plan(19);
+select plan(21);
 
 -- ---------------------------------------------------------------------------
 -- Access
@@ -85,6 +85,17 @@ select is(
   (select content_gone from private.open_reports where target_type = 'chat_message'),
   true,
   'the removed message shows as gone'
+);
+-- Two reports now have no known user (the removed message and the malformed id).
+select is(
+  (select count(*)::int from private.open_reports where reported_user_id is null and open_reports_against_user is null),
+  2,
+  'reports whose user is unknown are not counted together'
+);
+select is(
+  (select open_reports_against_user::int from private.open_reports where target_type = 'user' and target_id <> 'not-an-id'),
+  1,
+  'and known users keep their own count'
 );
 
 -- End a stream.
