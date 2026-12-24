@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `e7bccf8 HISTORY.md: Dec 23, work unblocked by #218 (2026-12-23)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `85762c0 HISTORY.md: Dec 23, #219 Discover tab (2026-12-23)`
 - **Last updated:** 2026-12-23, 16 Claude Code session(s) in this file
-- **Most recently active session:** "Work unblocked by Reece's batch merge" (last active 2026-12-24)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, its tiles open a placeholder until the game page (#47), which is next; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Most recently active session:** "Unblocked work after PR merge" (last active 2026-12-24)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); direct links to `/u/` and `/game/` pages return 404 on the web host, not fixed yet; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -39,7 +39,7 @@ The full step-by-step record follows, oldest session first.
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
-| 16 | Work unblocked by Reece's batch merge | 2026-12-24 → 2026-12-24 | 2 |
+| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 3 |
 
 ## Where each session ended
 
@@ -303,7 +303,7 @@ The full step-by-step record follows, oldest session first.
 
 > #211 is fixed and green, but the push cleared Reece's approval. Last step: the log and history.
 
-### 16. Work unblocked by Reece's batch merge
+### 16. Unblocked work after PR merge
 
 **First prompt:**
 
@@ -311,7 +311,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Now the session history, with the same secret scan as before; CI should finish meanwhile.
+> The whole path works. Pushing and opening the PR, tidying up my temporary bits, and checking how this overlaps with the other open PRs.
 
 ---
 
@@ -104440,10 +104440,10 @@ gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,
 
 ---
 
-## Session: Work unblocked by Reece's batch merge
+## Session: Unblocked work after PR merge
 
 - Transcript id: `48645f5a-8d5b-4c93-906c-09e5fdc39bc5`
-- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 06:38
+- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 06:57
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-24 06:11)
@@ -104791,7 +104791,7 @@ Closes #132, closes #35, closes #54, closes #45, closes #15
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-vercel: [vc]: (Vercel metadata removed)
+vercel: [vc]: #lHNQefmJnZnQq9FQj7SB0W/2xYYV7TYrJ2D4/dTKRNs=:[removed]
 … [25,493 more characters cut]
 ```
 
@@ -106568,7 +106568,7 @@ Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 - **command**:
 
 ```
-cd /c/Users/sncha/gametime-wt-history; git diff | grep '^+' > "$TEMP/h.txt"; grep -c -E '[account redacted]|[account redacted]|[id removed]|[id removed]' "$TEMP/h.txt"; grep -n -o -E '.{60}[removed].{60}' "$TEMP/h.txt" | head -3
+cd /c/Users/sncha/gametime-wt-history; git diff | grep '^+' > "$TEMP/h.txt"; grep -c -E '[account redacted]|[account redacted]|[id removed]|[id removed]|[user]' "$TEMP/h.txt"; grep -n -o -E '.{60}[removed].{60}' "$TEMP/h.txt" | head -3
 python -I - <<'E'
 import re
 s=open('HISTORY.md',encoding='utf-8',newline='').read()
@@ -106576,7 +106576,7 @@ s2=re.sub(r'\[vc\]: #\S+','[vc]: (Vercel metadata removed)',s)
 for t in ('[account redacted]','[account redacted]','[org redacted]','[policy redacted]'): s2=s2.replace(t,'[account id removed]')
 open('HISTORY.md','w',encoding='utf-8',newline='').write(s2); print(len(s)-len(s2))
 E
-git diff | grep '^+' | grep -c -E '[account redacted]|[account redacted]|[id removed]|[id removed]|eyJpc01'
+git diff | grep '^+' | grep -c -E '[account redacted]|[account redacted]|[id removed]|[id removed]|[user]|eyJpc01'
 git add HISTORY.md && git commit -qm "HISTORY.md: Dec 23, work unblocked by #218" && git log --oneline -1
 for p in 203; do gh pr checks $p -R rresnik2/gametime 2>/dev/null | grep -v Vercel | cut -f1,2; done; gh pr view 202 -R rresnik2/gametime --json mergeStateStatus,mergeable,reviewRequests --jq '"\(.mergeable) \(.mergeStateStatus) requested: \([.reviewRequests[].login]|join(","))"'; gh pr view 211 -R rresnik2/gametime --json mergeable,mergeStateStatus,reviewRequests --jq '"\(.mergeable) \(.mergeStateStatus) requested: \([.reviewRequests[].login]|join(","))"'
 ```
@@ -106587,7 +106587,7 @@ for p in 203; do gh pr checks $p -R rresnik2/gametime 2>/dev/null | grep -v Verc
 ```
 warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
 0
-369:vercel: [vc]: (Vercel metadata removed)
+369:vercel: [vc]: #lHNQefmJnZnQq9FQj7SB0W/2xYYV7TYrJ2D4/dTKRNs=:[removed]
 420
 warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
 0
@@ -108580,5 +108580,2401 @@ for i in 1 2 3 4; do o=$(gh pr checks 219 -R rresnik2/gametime 2>/dev/null | gre
 ```
 - **description**: `Refresh and scan HISTORY.md, commit it, check #219's CI`
 - **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 16 session(s), 4.76 MB; updated 'Work unblocked by Reece's batch merge' from 48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl
+      2 [removed]
+      3 [id removed]
+      3 [id removed]
+      1 sb_secret
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+bf5013a HISTORY.md: Dec 23, #219 Discover tab
+Edge Functions (Deno lint, check)	pass
+Database (migrations, seed, RLS tests)	pending
+App (lint, typecheck, test, web build)	pending
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:39)
+
+Three hits are fragments of AWS org IDs, quoted from my own scan commands. Nothing has been pushed, so I'll scrub them and amend that local commit.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for t in ('[id removed]','[id removed]'): s=s.replace(t,'[id removed]')
+s=re.sub(r'[removed]\w*','[removed]',s)
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git log origin/sudip/history..HEAD --oneline; git add HISTORY.md 2>/dev/null && git commit -q --amend --no-edit 2>/dev/null
+git diff origin/sudip/history HEAD | grep '^+' | grep -c -E '[account redacted]|[account redacted]|[id removed]|[id removed]|eyJpc01|[user]'
+git log -p origin/sudip/history..HEAD | grep -c -E '^\+.*([id removed]|[id removed]|[account redacted])'; git log --oneline -1
+gh pr checks 219 -R rresnik2/gametime 2>/dev/null | grep -v Vercel | cut -f1,2
+```
+- **description**: `Scrub ID fragments from the unpushed history commit, recheck CI`
+
+<details><summary>Result</summary>
+
+```
+bf5013a HISTORY.md: Dec 23, #219 Discover tab
+e7bccf8 HISTORY.md: Dec 23, work unblocked by #218
+eef83d3 HISTORY.md: Dec 21, branches brought up to date
+2
+0
+90e891e HISTORY.md: Dec 23, #219 Discover tab
+Edge Functions (Deno lint, check)	pass
+Database (migrations, seed, RLS tests)	pending
+App (lint, typecheck, test, web build)	pending
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; git diff origin/sudip/history HEAD | grep '^+' | grep -o -E '.{25}(eyJpc01|[user]).{12}'
+sed -i 's/|[user]|/|/g; s/|[user]//g' HISTORY.md; git add HISTORY.md 2>/dev/null; git commit -q --amend --no-edit 2>/dev/null; git diff origin/sudip/history HEAD | grep '^+' | grep -c [user]; git show --stat --format='%h %an' HEAD | tail -2
+for i in 1 2 3 4 5; do o=$(gh pr checks 219 -R rresnik2/gametime 2>/dev/null | grep -v Vercel | cut -f1,2); echo "$o" | grep -q pending || break; sleep 11; done; echo "$o"
+```
+- **description**: `Clear the last fragments and wait briefly for CI`
+- **timeout**: `90000`
+
+<details><summary>Result</summary>
+
+```
+id removed]|[id removed]|[user]' "$TEMP/h.t
+0
+ HISTORY.md | 2063 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 2051 insertions(+), 12 deletions(-)
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The Discover tab is up as #219 with CI green, stacked on #211, and Reece has been asked to review #202, #203 and #211. Its tiles open a placeholder until the game page (#47) exists. Not tried on a phone or real Supabase. Logs are committed, not pushed.
+```
+- **ask**: `What should I do next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Build the game page",
+  "line": "Request review on #219, then build #47 stacked on it."
+ },
+ {
+  "label": "Request review only",
+  "line": "Ask Reece to review #219 and stop there until he merges."
+ },
+ {
+  "label": "Test on Supabase first",
+  "line": "Run #219 against local Supabase in Docker before asking for review."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:40)
+
+The Discover tab is built and open as [#219](https://github.com/rresnik2/gametime/pull/219), stacked on #211, with required CI passing. I also asked Reece to review #202, #203 and #211, with a note on each about merge order. I haven't requested his review on #219 yet.
+
+**What Discover does**
+- **Live now:** a sideways row of the 20 streams with the most viewers. Tapping one opens the feed at that stream.
+- **Games:** a tile for every game with its cover or color and how many are live. Our own games come first, then your favorites, then the busiest.
+- **Updates:** counts refresh every 30 seconds while the tab is open. If one of the two lists fails to load, the other still shows, with a "Try again" button.
+
+**Testing:** I added 12 tests. In the web build, at phone and desktop sizes, these all worked:
+- opening a stream
+- opening a game tile and going back
+- a count updating by itself
+- recovering from an error
+
+That browser check used a small stand-in for Supabase, because your PC was too low on memory for Docker. The tab hasn't run against a real Supabase or on a phone.
+
+**Before merging**
+- **The game page is only a placeholder.** Tiles open a screen with just a Back button until #47 is built, so #219 and #47 should merge close together.
+- **Merge order:** #211 goes first, then switch #219's base to `main`.
+
+I assigned you to #46, since it was Reece's ticket. The GameTime log and `HISTORY.md` are committed locally but not pushed.
+
+### 🧑 Me (2026-12-24 06:42)
+
+Build the game page
+Request review on #219, then build #47 stacked on it
+
+### 🤖 Claude (2026-12-24 06:42)
+
+I'll ask for the review, then read what the game page and its filtered feed need to plug into.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **scope**: `continuation`
+- **intro**: `I'll ask Reece to review #219, then build the game page and its filtered feed on top of it.`
+- **items**:
+
+```
+[
+ {
+  "content": "Request Reece's review on #219",
+  "status": "in_progress"
+ },
+ {
+  "content": "Read the feed and Go Live code",
+  "status": "pending"
+ },
+ {
+  "content": "Build the game page",
+  "status": "pending"
+ },
+ {
+  "content": "Build the feed filtered to a game",
+  "status": "pending"
+ },
+ {
+  "content": "Test and check it in the browser",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR, check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (7 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+R=rresnik2/gametime; gh pr edit 219 -R $R --add-reviewer rresnik2 >/dev/null && gh pr view 219 -R $R --json reviewRequests --jq '"requested: "+([.reviewRequests[].login]|join(","))'
+gh pr comment 219 -R $R --body "Ready for review. Merge #211 first, then switch this PR's base to \`main\`. The tiles open a placeholder until the game page (#47), which I'm building next on top of this, so it's best to merge the two close together."
+gh issue edit 47 -R $R --add-assignee SudipKing
+cd /c/Users/sncha/gametime && git worktree add -q -b feat/game-page ../gametime-wt-47 feat/discover-tab && cd ../gametime-wt-47 && powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path 'C:\\Users\\sncha\\gametime-wt-47\\node_modules' -Target 'C:\\Users\\sncha\\gametime-wt-15\\node_modules' | Out-Null"; ls node_modules | wc -l; git log --oneline -1
+for p in 202 203 211 219; do gh pr view $p -R $R --json number,state,reviewDecision,comments --jq '"\(.number) \(.state) \(.reviewDecision)"'; done
+```
+- **description**: `Request review on #219, assign #47, create its branch`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-46; sed -n 330,620p src/features/feed/live-feed.tsx; echo =====FEEDHOOK; cat src/features/feed/use-feed.ts; echo =====LIST; cat src/features/feed/feed-list.ts`
+- **description**: `Read the rest of the feed screen, its hook and list logic`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-46; cat src/features/go-live/stream-setup.tsx | head -170; cat 'src/app/(tabs)/go-live.tsx'; cat src/features/feed/usually-live.ts; sed -n 1,70p supabase/migrations/20261203000400_usually_live.sql; sed -n 85,125p src/features/profile/edit-api.ts; sed -n 1,60p src/features/feed/__tests__/feed-states.test.tsx; grep -n "openURL\|WebBrowser\|LinearGradient" -r src | head; grep -n "lastLiveLabel" -A14 src/features/feed/feed-list.ts | head -20
+```
+- **description**: `Read Go Live setup, usually-live query and favorites code`
+
+<details><summary>Result</summary>
+
+```
+requested: rresnik2
+https://github.com/rresnik2/gametime/pull/219#issuecomment-8023860175
+https://github.com/rresnik2/gametime/issues/47
+666
+040f4f8 Discover tab: live row and game tiles with live counts (P3-APP-08)
+202 OPEN CHANGES_REQUESTED
+203 OPEN 
+211 OPEN REVIEW_REQUIRED
+219 OPEN
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+chatDocked={chatDocked}
+                onChatOpenChange={setChatOpen}
+              />
+            )}
+            ListFooterComponent={
+              coldStart ? (
+                <EndCard
+                  height={height}
+                  live={items}
+                  rows={usuallyLive.rows}
+                  onFollow={followUsuallyLive}
+                  onJump={jumpTo}
+                  topInset={insets.top + minTouchTarget + spacing.lg}
+                />
+              ) : undefined
+            }
+            getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
+            // Swiping to another stream is paused while chat is open (W2).
+            scrollEnabled={!chatOpen}
+            pagingEnabled
+            snapToInterval={height}
+            snapToAlignment="start"
+            decelerationRate="fast"
+            disableIntervalMomentum
+            showsVerticalScrollIndicator={false}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            onEndReached={feed.loadMore}
+            onEndReachedThreshold={2}
+            windowSize={3}
+            initialNumToRender={2}
+            maxToRenderPerBatch={2}
+            removeClippedSubviews={Platform.OS === 'android'}
+            refreshControl={
+              <RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />
+            }
+          />
+        )}
+
+        <View pointerEvents="box-none" style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
+          <View style={styles.pill}>
+            {active && !active.ended ? (
+              <View style={styles.pillRow}>
+                <LivePill viewerCount={active.viewer_count} />
+                {coldStart ? (
+                  <AppText variant="caption" style={styles.counter}>
+                    {activeIndex + 1} of {items.length} live
+                  </AppText>
+                ) : null}
+              </View>
+            ) : null}
+          </View>
+          <View style={styles.toggle} accessibilityRole="tablist">
+            {(['following', 'for_you'] as const).map((m) => (
+              <Pressable
+                key={m}
+                onPress={() => {
+                  setActiveId(undefined);
+                  setOnEndCard(false);
+                  setMode(m);
+                }}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: mode === m }}
+                style={styles.toggleItem}>
+                <AppText var
+… [12,528 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/ui/text-field';
+import { useAuth } from '@/features/auth/session';
+import { getLocalFavorites } from '@/features/favorites/store';
+import { fetchGames, type Game } from '@/features/games/api';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import {
+  createStream,
+  fetchActiveStream,
+  fetchFavoriteGameIds,
+  titleError,
+  TITLE_MAX,
+  type ActiveStream,
+  type StreamOrientation,
+} from './api';
+import { StreamDashboard } from './live-dashboard';
+
+const MAX_WIDTH = 560;
+
+export const ORIENTATIONS: { value: StreamOrientation; label: string; detail: string }[] = [
+  { value: 'landscape', label: 'Landscape', detail: 'PC, console, browser' },
+  { value: 'portrait', label: 'Portrait', detail: 'Phone' },
+];
+
+type Load =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; games: Game[]; favorites: string[]; active: ActiveStream | null };
+
+/**
+ * Go Live setup (P3-APP-01, wireframe G1): name the stream, pick one game and the orientation, and
+ * create it as `pending`. A user who already has a pending or live stream gets that one back.
+ * Shown inside `GoLiveGate`, so the user is signed in and 16+.
+ */
+export function StreamSetup() {
+  const { session } = useAuth();
+  const userId = session?.user.id ?? '';
+  const { game: gameParam } = useLocalSearchParams<{ game?: string }>();
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [stream, setStream] = useState<{ stream: ActiveStream; resumed: boolean } | null>(null);
+
+  const reload = useCallback(() => {
+    setLoad({ status: 'loading' });
+    Promise.all([
+      fetchGames(),
+      fetchFavoriteGameIds(userId).catch(() => [] as string[]),
+      getLocalFavorites().catch(() => [] as string[]),
+      fetchActiveStream(userId),
+    ])
+      .then(([games, account, device, active]) =>
+        setLoad({ status: 'ready', games, favorites: [...new Set([...account, ...device])], active }),
+      )
+      .catch(
+… [13,460 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1,
+ 2
+]
+```
+- **start**: `3`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 7 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; grep -n -i 'favorite\|my games\|at least' docs/decisions/023*.md docs/decisions/004*.md | cut -c1-300; grep -n "bottomInset" src/features/feed/stream-card.tsx; grep -n "useFocusEffect\|useIsFocused\|onProfileEdited\|showProfileEdit" -r src --include=*.ts --include=*.tsx | grep -v __tests__; grep -n 'web-browser\|linear-gradient\|"react-native":\|"expo-router"' package.json; grep -n "game:" src/features/go-live/__tests__/stream-setup.test.tsx; cat src/features/go-live/birth-date.ts | head -60; git diff --stat feat/discover-tab origin/feat/end-of-stream-summary -- src/features/go-live | cat; git diff origin/main origin/feat/end-of-stream-summary -- src/features/go-live/stream-setup.tsx; git diff origin/main origin/feat/report-and-block --stat -- src/features/feed src/app/_layout.tsx; grep -n "ActiveStream | null\|status: 'pending'" -n src/features/go-live/api.ts; sed -n 1,75p src/features/profile/use-profile.ts
+```
+- **description**: `Check favorite rules, insets, profile refresh and overlapping branches`
+
+<details><summary>Result</summary>
+
+```
+docs/decisions/023-wireframe-review-answers.md:16:| 2 | Onboarding: skip, and how many games? | 3 minimum, no skip. Edit profile needs at least 1 |
+docs/decisions/004-anonymous-viewing.md:9:they chat or follow, but onboarding also collects favorite games.
+docs/decisions/004-anonymous-viewing.md:12:1. **Supabase anonymous sign-in:** every viewer gets a session; favorites are stored in the
+docs/decisions/004-anonymous-viewing.md:14:2. **Local storage:** keep favorite games on the device and copy them to the profile on sign-up.
+docs/decisions/004-anonymous-viewing.md:17:**Local storage.** Signed-out viewers' favorite games stay on the device (AsyncStorage on native,
+docs/decisions/004-anonymous-viewing.md:18:local storage on web) and are copied into `favorite_games` when they sign up. Anonymous sign-ins
+docs/decisions/004-anonymous-viewing.md:26:- Rejected: anonymous sign-in, which would keep favorites across reinstalls but adds a user row per
+docs/decisions/004-anonymous-viewing.md:30:- P2-DATA-01 (#18) is a small favorites store with `migrateToProfile()` called after sign-up;
+docs/decisions/004-anonymous-viewing.md:32:- The feed ranking for signed-out viewers needs their favorite games passed in, since the database
+docs/decisions/004-anonymous-viewing.md:34:- Favorites picked before sign-up don't follow the viewer to another device until they sign up.
+30:  bottomInset: number;
+61:  bottomInset,
+96:      <View pointerEvents="none" style={[styles.scrim, { height: 220 + bottomInset }]}>
+99:        <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
+107:        style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+src/features/chat/chat-panel.tsx:2:import { router, useIsFocused } from 'expo-router';
+src/features/chat/chat-panel.tsx:54:  const focused = useIsFocused();
+src/features/feed/use-playback-allowed.ts:1:import { useIsFocused } from 'expo-router';
+src/features/feed/use-playback-allowed.ts:10:  const focused = useIsFocused();
+src/features/profile/edit-api.ts:38:export function onProfileEdited(listener: ProfileListener): () => void {
+src/features/profile/edit-api.ts:45:export function showProfileEdit(profileId: string, edit: ProfileEdit): void {
+src/features/profile/edit-profile.tsx:22:  showProfileEdit,
+src/features/profile/edit-profile.tsx:174:    showProfileEdit(userId, edit);
+src/features/profile/edit-profile.tsx:185:      showProfileEdit(userId, current);
+src/features/profile/full-profile.tsx:2:import { r
+… [9,044 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; mkdir -p 'src/app/game/[slug]' src/features/games/__tests__; git rm -q --cached 'src/app/game/[slug].tsx'; rm 'src/app/game/[slug].tsx'
+cat > src/hooks/use-polled.ts <<'E'
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+
+/** Live counts are read again this often while the screen is in view (hi-fi D1). */
+export const REFRESH_MS = 30_000;
+
+export type Polled<T> = { status: 'loading' | 'error'; data: undefined } | { status: 'ready'; data: T };
+
+const LOADING = { status: 'loading', data: undefined } as const;
+
+/**
+ * Who's looking, as part of a `usePolled` key: an account's id, `signed-out`, or undefined while
+ * the stored session is still being read.
+ */
+export function useViewerKey(): string | undefined {
+  const { session, loading } = useAuth();
+  return loading ? undefined : (session?.user.id ?? 'signed-out');
+}
+
+/**
+ * Data that's read when a screen comes into view, then every 30 s while it stays there. `key` says
+ * what the data is for (the viewer, a game): data for another key never shows, and nothing loads
+ * while it's undefined. A refresh that fails keeps what's showing.
+ */
+export function usePolled<T>(key: string | undefined, inView: boolean, fetcher: () => Promise<T>) {
+  const [state, setState] = useState<{ key: string | undefined; result: Polled<T> }>({ key: undefined, result: LOADING });
+  const [refreshing, setRefreshing] = useState(false);
+  const loadNow = useRef<() => void>(() => undefined);
+  const latestFetcher = useRef(fetcher);
+  useEffect(() => {
+    latestFetcher.current = fetcher;
+  });
+
+  useEffect(() => {
+    if (key === undefined || !inView) return;
+    let current = true;
+    let busy = false;
+    // One load at a time: on a slow connection the next tick waits instead of piling up.
+    const load = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const data = await latestFetcher.current();
+        if (current) setState({ key, result: { status: 'ready', data } });
+      } catch (error) {
+        console.warn('Loading failed', error);
+        if (current) {
+          setState((s) =>
+            s.key === key && s.result.status === 'ready' ? s : { key, result: { status: 'error', data: undefined } },
+          );
+        }
+      } finally {
+        busy = false;
+        if (current) setRefreshing(false);
+      }
+    };
+
+    loadNow.current = load;
+    load();
+    const timer = setInterval(load, REFRESH_MS);
+    return () => {
+      current = false;
+      loadNow.current = () => undefined;
+      clearInterval(timer);
+      setRefreshing(false);
+    };
+  }, [key, inView]);
+
+  /** Pull to refresh. */
+  const refresh = useCallback(() => {
+    setRefreshing(true);
+    loadNow.current();
+  }, []);
+
+  /** Try again after an error: back to the skeleton. Does nothing to data that's showing. */
+  const retry = useCallback(() => {
+    setState((s) => (s.result.status === 'error' ? { ...s, result: LOADING } : s));
+    loadNow.current();
+  }, []);
+
+  const result: Polled<T> = state.key === key ? state.result : LOADING;
+  return { ...result, refreshing, refresh, retry };
+}
+E
+cat > src/features/discover/use-discover.ts <<'E'
+import { useCallback } from 'react';
+
+import { getFavoriteIds } from '@/features/favorites/use-favorite-game';
+import { usePolled, useViewerKey } from '@/hooks/use-polled';
+import { useAuth } from '@/features/auth/session';
+
+import { fetchDiscoverGames, fetchLiveNow, orderGames } from './api';
+
+/** The favorites only change the order, so the tiles still show when they can't be read. */
+async function favoritesOrNone(viewerId: string | undefined): Promise<string[]> {
+  try {
+    return await getFavoriteIds(viewerId);
+  } catch (error) {
+    console.warn('Loading favorite games failed', error);
+    return [];
+  }
+}
+
+/** Discover's two lists (P3-APP-08), each with its own state so one can fail without the other. */
+export function useDiscover(inView: boolean) {
+  const viewerId = useAuth().session?.user.id;
+  const viewer = useViewerKey();
+  const games = usePolled(viewer, inView, async () => {
+    const [all, favorites] = await Promise.all([fetchDiscoverGames(), favoritesOrNone(viewerId)]);
+    return orderGames(all, favorites);
+  });
+  const streams = usePolled(viewer, inView, fetchLiveNow);
+
+  const { refresh: refreshGames, retry: retryGames } = games;
+  const { refresh: refreshStreams, retry: retryStreams } = streams;
+  const refresh = useCallback(() => {
+    refreshGames();
+    refreshStreams();
+  }, [refreshGames, refreshStreams]);
+  const retry = useCallback(() => {
+    retryGames();
+    retryStreams();
+  }, [retryGames, retryStreams]);
+
+  return {
+    games: { status: games.status, data: games.data ?? [] },
+    streams: { status: streams.status, data: streams.data ?? [] },
+    refreshing: games.refreshing || streams.refreshing,
+    refresh,
+    retry,
+  };
+}
+E
+cat > src/features/favorites/use-favorite-game.ts <<'E'
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { fetchFavoriteGameIds } from '@/features/go-live/api';
+import { getSupabase } from '@/lib/supabase';
+
+import { getLocalFavorites, setLocalFavorites } from './store';
+
+/** The viewer's favorite games: the account's, or the device's picks when signed out (decision 004). */
+export async function getFavoriteIds(viewerId: string | undefined): Promise<string[]> {
+  return viewerId ? fetchFavoriteGameIds(viewerId) : getLocalFavorites();
+}
+
+/** Adds or removes one favorite game, on the account or on the device. */
+export async function setFavorite(viewerId: string | undefined, gameId: string, favorite: boolean): Promise<void> {
+  if (!viewerId) {
+    const others = (await getLocalFavorites()).filter((id) => id !== gameId);
+    await setLocalFavorites(favorite ? [...others, gameId] : others);
+    return;
+  }
+  const favorites = getSupabase().from('favorite_games');
+  const { error } = favorite
+  
+… [28,456 more characters cut]
+```
+- **description**: `Write the game page, filtered feed and shared polling, then lint and typecheck`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+typecheck done
+lint done
+warning: in the working copy of 'src/features/discover/use-discover.ts', LF will be replaced by CRLF the next time Git touches it
+ src/app/_layout.tsx                               |   3 +-
+ src/features/discover/__tests__/discover.test.tsx |   2 +-
+ src/features/discover/use-discover.ts             | 121 +++++-----------------
+ src/features/feed/api.ts                          |  11 ++
+ src/features/feed/live-feed.tsx                   | 101 +++++++++++++-----
+ src/features/feed/use-feed.ts                     |  23 ++--
+ src/features/feed/usually-live.ts                 |  14 ++-
+ src/features/go-live/stream-setup.tsx             |  12 ++-
+ 8 files changed, 151 insertions(+), 136 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:46)
+
+Types and lint are clean. One gap I spotted: a `?stream=` link could put another game's stream into a filtered feed, so I'll guard that and then write the tests.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47
+python -I - <<'E'
+p='src/features/feed/live-feed.tsx'; s=open(p,encoding='utf-8',newline='').read()
+def r(a,b):
+    global s; assert s.count(a)==1,a; s=s.replace(a,b)
+r("        if (row) showStream(row);","        // A filtered feed never shows another game's stream, whatever the link says.\n        if (row && (!gameId || row.game_id === gameId)) showStream(row);".replace('\n','\r\n' if '\r\n' in s else '\n'))
+r("  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream]);","  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream, gameId]);")
+r("  const feed = useFeed(mode, playbackAllowed, game?.id);","  const gameId = game?.id;\n  const feed = useFeed(mode, playbackAllowed, gameId);".replace('\n','\r\n' if '\r\n' in s else '\n'))
+open(p,'w',encoding='utf-8',newline='').write(s)
+E
+cat > src/features/games/__tests__/game-page.test.tsx <<'E'
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { Linking } from 'react-native';
+
+import type { DiscoverGame, LiveStream } from '@/features/discover/api';
+import { getLocalFavorites } from '@/features/favorites/store';
+import { GamePage } from '@/features/games/game-page';
+import { mockRouter } from '@/test/expo-router';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+const RINGWARD: DiscoverGame = {
+  game_id: 'g-ring', slug: 'ringward', name: 'Ringward', color: '#E98A3C', cover_art_url: '', is_original: true,
+  play_url: 'https://ringward.example', live_count: 2, viewer_count: 1337,
+};
+const KART: DiscoverGame = { ...RINGWARD, game_id: 'g-kart', slug: 'kart-racing', name: 'Kart Racing', is_original: false, live_count: 0, viewer_count: 0 };
+
+function stream(overrides: Partial<LiveStream>): LiveStream {
+  const { score: _score, ...row } = feedRow();
+  return { ...row, game_id: 'g-ring', game_name: 'Ringward', ...overrides };
+}
+const STREAMS = [
+  stream({ stream_id: 's1', streamer_username: 'pixelpilot', title: 'Fish vs. chat', viewer_count: 1243 }),
+  stream({ stream_id: 's2', streamer_username: 'scroller', title: 'First run', viewer_count: 94 }),
+];
+
+beforeEach(async () => {
+  await AsyncStorage.clear();
+  fakeSupabase.onRpc('get_discover_games', { data: [RINGWARD, KART] });
+  fakeSupabase.onRpc('get_live_streams', (args) => ({ data: args?.game === 'g-ring' ? STREAMS : [] }));
+  fakeSupabase.onRpc('get_usually_live', { data: [] });
+});
+afterEach(() => jest.restoreAllMocks());
+
+const favoriteWrites = () => fakeSupabase.calls.from.filter((q) => q.table === 'favorite_games' && q.action !== 'select');
+
+it("lists the game's live streams and opens the filtered feed at one", async () => {
+  const user = userEvent.setup();
+  await renderWithApp(<GamePage slug="ringward" />);
+  expect(await screen.findByRole('header', { name: 'Ringward' })).toBeOnTheScreen();
+  expect(screen.getByText('2 live · 1.3K watching')).toBeOnTheScreen();
+  await user.press(screen.getByRole('button', { name: 'Watch scroller: First run. 94 watching' }));
+  expect(mockRouter.push).toHaveBeenCalledWith({ pathname: '/game/[slug]/watch', params: { slug: 'ringward', stream: 's2' } });
+  expect(fakeSupabase.unanswered).toEqual([]);
+});
+
+it('links to the web build of our own games only', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const user = userEvent.setup();
+  const view = await renderWithApp(<GamePage slug="ringward" />);
+  await user.press(await screen.findByRole('link', { name: 'Play it' }));
+  expect(open).toHaveBeenCalledWith('https://ringward.example');
+
+  await view.rerender(<GamePage slug="kart-racing" />);
+  await screen.findByRole('header', { name: 'Kart Racing' });
+  expect(screen.queryByRole('link', { name: 'Play it' })).toBeNull();
+});
+
+it('with nobody live: says so, offers Go live with the game, and lists who usually plays it', async () => {
+  fakeSupabase.onRpc('get_usually_live', {
+    data: [
+      usuallyLiveRow({ streamer_id: 'a', streamer_username: 'nova', game_id: 'g-ring' }),
+      usuallyLiveRow({ streamer_id: 'b', streamer_username: 'kartqueen', game_id: 'g-kart' }),
+    ],
+  });
+  const user = userEvent.setup();
+  await renderWithApp(<GamePage slug="kart-racing" />);
+  expect(await screen.findByText("Nobody's playing Kart Racing right now")).toBeOnTheScreen();
+  await user.press(await screen.findByRole('link', { name: 'kartqueen, Live 2 h ago' }));
+  expect(mockRouter.push).toHaveBeenCalledWith({ pathname: '/u/[username]', params: { username: 'kartqueen' } });
+  expect(screen.queryByText('nova')).toBeNull();
+
+  await user.press(screen.getByRole('button', { name: 'Go live with Kart Racing' }));
+  expect(mockRouter.dismissTo).toHaveBeenCalledWith({ pathname: '/go-live', params: { game: 'g-kart' } });
+});
+
+it("adds and removes a signed-out viewer's pick on the device, but keeps the last one", async () => {
+  await AsyncStorage.setItem('gametime.favoriteGames', JSON.stringify(['g-kart']));
+  const user = userEvent.setup();
+  await renderWithApp(<GamePage slug="ringward" />);
+  await user.press(await screen.findByRole('button', { name: 'Add to my games' }));
+  await waitFor(async () => expect(await getLocalFavorites()).toEqual(['g-kart', 'g-ring']));
+  await user.press(screen.getByRole('button', { name: 'In my games' }));
+  await waitFor(async () => expect(await getLocalFavorites()).toEqual(['g-kart']));
+
+  await AsyncStorage.setItem('gametime.favoriteGames', JSON.stringify(['g-ring']));
+  await user.press(screen.getByRole('button', { name: 'Add to my games' }));
+  await user.press(await screen.findByRole('button', { name: 'In
+… [8,153 more characters cut]
+```
+- **description**: `Guard cross-game links, add tests, run the affected suites`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+await user.type(await screen.findByLabelText('Stream title'), 'Ranked grind');
+    await user.press(screen.getByRole('radio', { name: 'Kart Racing' }));
+    await user.press(screen.getByRole('button', { name: 'Next: connect OBS' }));
+
+    expect(await screen.findByRole('header', { name: 'Your stream is waiting' })).toBeOnTheScreen();
+    expect(screen.getByText('From my laptop')).toBeOnTheScreen();
+  });
+
+  it('lists favorite games first and pre-fills a game from the link', async () => {
+    setSearchParams({ game: PUZZLE.id });
+    answer({ favorites: [KART.id] });
+    await renderSetup();
+
+    const radios = await screen.findAllByRole('radio');
+    expect(radios[0]).toHaveAccessibleName('Kart Racing');
+    expect(screen.getByRole('radio', { name: 'Puzzle' })).toBeChecked();
+  });
+
+  it('says so when creating fails, and keeps the form', async () => {
+    answer({ insert: () => ({ error: { message: 'network' } }) });
+    const user = userEvent.setup();
+    await renderSetup();
+
+    await user.type(await screen.findByLabelText('Stream title'), 'Ranked grind');
+    await user.press(screen.getByRole('radio', { name: 'Ringward' }));
+    await user.press(screen.getByRole('button', { name: 'Next: connect OBS' }));
+    expect(screen.getByText('1 of 2 live')).toBeOnTheScreen();
+    expect(screen.getByText('2 streams live right now')).toBeOnTheScreen();
+  });
+
+  it('counts the viewer on the stream on screen (P2-DATA-06)', async () => {
+    fakeSupabase.onRpc('get_feed', {
+      data: [feedRow(), feedRow({ stream_id: 'stream-2', streamer_username: 'kartqueen', title: 'Kart practice' })],
+    });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    fakeSupabase.onRpc('heartbeat_stream', { data: null });
+    await renderFeed();
+
+    expect(await screen.findByText('Ringward speedruns', {}, { timeout: 2000 })).toBeOnTheScreen();
+    await waitFor(() => expect(fakeSupabase.calls.rpc.some((c) => c.name === 'heartbeat_stream')).toBe(true));
+    const beats = fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream');
+    expect(beats.map((c) => c.args?.target_stream)).toEqual([feedRow().stream_id]);
+    expect(beats[0].args?.anon_key).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it('offers to try again when the feed fails to load', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    fakeSupabase.onRpc('get_feed', { error: { message: 'offline' } });
+    const user = userEvent.setup();
+    await renderFeed();
+
+    exp
+… [3,535 more characters cut]
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+1. **Primary Request and Intent**
+   - Turn 1: "Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it." → Done (Reece merged batch PR #218; #202, #203, #211 brought up to date and fixed).
+   - Turn 2: "Request, then Discover / Request those reviews, then build the Discover tab (#46) stacked on #211" → Reviews requested on #202, #203, #211; Discover tab built and opened as PR #219. All that's left is the final CI result, a history leftover check, `wrap_up` and a closing message.
+
+2. **Key Technical Concepts**
+   - GameTime (rresnik2/gametime): Expo/React Native + expo-router, Supabase (RPCs, RLS, Realtime), Jest, static web export; per-PR worktrees `C:\Users\sncha\gametime-wt-*`. Squash merges; stacked PRs; `main` needs Reece's (rresnik2, he/him) approval. Reece merges and deploys; ignore Vercel checks (100 deployments/day limit, so avoid needless pushes).
+   - Merging after a squash: `git merge-tree --merge-base=<approved head>` avoids false conflicts.
+   - PC is low on RAM (0.6–1.6 GB free): no Docker/local Supabase; CI's Database job covers SQL. Keep parallelism modest.
+
+3. **Files and Code Sections**
+   - **#202** (`gametime-wt-49`, `feat/report-and-block`, base now `main`; `36e4fff` merge, `673e473` fixes): `use-chat.ts` clears `blockChanges` when `viewerId` changes; `use-feed.ts` `blockLog`/`withoutBlockedSince` for late pages; `usually-live.ts` listens to `onBlockChange`; `settings-screens.tsx` uses `router.dismissTo('/profile')`; tests added.
+   - **#203** (`gametime-wt-51`, `feat/chat-filter-settings`, still stacked on #202; `a102c27` merge, `465256d`): "Chat filters" link on the live dashboard's stream card; closes #51.
+   - **#211** (`gametime-wt-55`, `feat/discover-rpcs`, `b6afabe`): merged main, notes conflicts only.
+   - **#219** (`gametime-wt-46`, `feat/discover-tab`, `040f4f8`, base `feat/discover-rpcs`, https://github.com/rresnik2/gametime/pull/219, "Closes #46"): new `src/features/discover/{api.ts,use-discover.ts,discover-screen.tsx,__tests__/discover.test.tsx}`, `src/app/game/[slug].tsx` (placeholder until #47), edits to `src/app/(tabs)/discover.tsx`, `src/app/_layout.tsx`, `AGENTS.md`, `PHASE_3_PLAN.md`. Its `node_modules` is a junction to `gametime-wt-15\node_modules` (wt-55 also links to wt-15, wt-51 to wt-49): never recursively delete through these.
+   - **Logs**: `Sudip-Portfolio/logs/artifact-5-gametime.md`, commits `11494ce` and `3753bca` on branch `artifact-logs`. `HISTORY.md` in `gametime-wt-history` (branch `sudip/history`), commits `e7bccf8` and `bf5013a`. None of these pushed.
+   - Things changed that I didn't create: `.claude/launch.json` in Sudip-Portfolio got a temporary `discover-46` entry, since removed (file is untracked, back to its original entries); `npm ci` rerun in `gametime-wt-49`; PR #202/#203 descriptions edited and #202's base changed; #46 now also assigned to SudipKing; comments posted on #202, #203, #211.
+   - Scratch: `C:\Users\sncha\AppData\Local\Temp\claude\s\450901399366\scratchpad\` (`stub46.mjs`, `web46`). Preview server stopped.
+
+4. **Errors and fixes**
+   - First browser load hit CORS on `localhost`; used `http://127.0.0.1:8086` instead.
+   - White desktop scrollbar on the live row → `webScrollbar` style (dark, thin); confirmed in a screenshot.
+   - A first history scan found Vercel metadata; removed before commit.
+   - System notices (several times) asked for faster commands: "make slow commands finish sooner. Still run every test and check you normally would... Split slow commands... run them at the same time in one tool call... make it finish in about a minute... Don't save time in a way that could overload the computer, damage the user's project, or make the results less reliable. Before deleting something you didn't create, look at what it contains, and ask first if it holds anything the user didn't mention. Still ask for authorization when you normally would".
+
+5. **Problem Solving / checks run**
+   - #202: 36 affected tests pass; 4 new checks fail on the old code; typecheck and lint pass; all 5 required CI jobs pass.
+   - #203: typecheck and lint pass; full Jest 246/248 (only the 2 legal-document CRLF tests fail, Windows only); all 5 CI jobs pass.
+   - #211: all 5 CI jobs pass, including Database.
+   - #219: 12 new tests pass; typecheck, lint and web export pass; full Jest 229/231 (same 2 legal tests). Browser check at 375 px and 1280 px against a stand-in API: layout, live card opens the feed at the right stream, tile and Back, count auto-updating 2→3 after 30 s, error and Try again all worked. Not run against a real Supabase or on a phone. CI at last look: Edge Functions, Engine, Game pass; **App and Database still pending**.
+   - Last HISTORY.md scan (run after the replacements, before commit `bf5013a`) matched: 2 `[removed]`, 3 `[id removed]`, 3 `[id removed]`, 1 `sb_secret`. The full IDs were replaced; these are probably fragments from my own scan/replace commands recorded in the transcript, but that was **not verified**. The commit is local only.
+
+6. **All user messages**
+   - "Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it."
+   - "Request, then Discover / Request those reviews, then build the Discover tab (#46) stacked on #211"
+   - "Tool loaded."
+   - Standing constraints from the user's CLAUDE.md/memory: commit "under my name only (no co-author lines)"; "Push only if I've asked for pushes in that session" (logs and HISTORY.md); "don't invent facts or include emails, account IDs or secrets"; scan HISTORY.md "for emails, tokens, account IDs or other secrets the script missed before committing"; commit GameTime's HISTORY.md only on `sudip/history`, "never on a feature branch or `main`"; close issues only through PRs ("Closes #N"), never by hand; Reece merges and deploys.
+
+7. **Pending Tasks**
+   - Confirm #219's App and Database CI jobs.
+   - Check the leftover ID fragments in HISTORY.md; mask them and commit locally if they are real identifiers.
+   - Call `mcp__ccd_turn__wrap_up`, then write the closing message.
+
+8. **Current Work**
+   Finishing the Discover turn: PR #219 open and bound to the session, log and HISTORY.md committed locally, waiting on the last two CI jobs. Task list is on its last step ("Update the log and HISTORY.md").
+
+9. **Optional Next Step**
+   Run one `gh pr checks 219 -R rresnik2/gametime`, inspect the HISTORY.md matches, then wrap up. The user's request was "Request those reviews, then build the Discover tab (#46) stacked on #211". The closing message should say: reviews requested; #219 open and stacked on #211 (switch its base to `main` after #211 merges); tiles open a placeholder game page until #47, so merge those close together; not tested on a real Supabase or phone; logs not pushed. Natural question for the box: what next, e.g. build the game page (#47) stacked on #219, or push the logs. Merge order for Reece: #202 → #203; #211 → #219, and #211 before #215 (approved but conflicting). Don't start #47 without the user's go-ahead.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:47)
+
+All 45 affected tests pass. I'll add one for "Go live" arriving while the form is already open, then run the full suite and web build and set up the browser check.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 3,
+ 4
+]
+```
+- **start**: `5`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 7 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; S=/c/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+cat src/test/expo-router.tsx; sed -n 60,104p src/features/go-live/__tests__/stream-setup.test.tsx; echo ==STUB; cat $S/stub46.mjs; echo ==LAUNCH; cat /c/Users/sncha/Sudip-Portfolio/.claude/launch.json; ls -a ../gametime-wt-46 | grep env; ls -a . | grep env; git status --short
+powershell.exe -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)"; grep -n '"scripts"' -A22 package.json
+```
+- **description**: `Read the router mock, stand-in API and launch config; check free memory`
+
+<details><summary>Result</summary>
+
+```
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+
+/**
+ * A stand-in for `expo-router` in component tests (P2-OPS-03): no navigator, just `router` methods
+ * to assert on. Swap it in per test file:
+ *
+ *   jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+ *
+ * `mockRouter`'s functions are cleared before every test (see `src/test/setup.ts`). Set the route's
+ * params with `setSearchParams()`.
+ */
+
+let searchParams: Record<string, string | undefined> = {};
+
+export const mockRouter = {
+  push: jest.fn(),
+  replace: jest.fn(),
+  navigate: jest.fn(),
+  dismissTo: jest.fn(),
+  back: jest.fn(),
+  canGoBack: jest.fn(() => false),
+  setParams: jest.fn(),
+};
+
+export function setSearchParams(params: Record<string, string | undefined>) {
+  searchParams = params;
+}
+
+type PreventRemoveCallback = (options: { data: { action: unknown }; repeat: () => void }) => void;
+let preventRemove: { prevent: boolean; callback?: PreventRemoveCallback } = { prevent: false };
+
+/** What `usePreventRemove` last asked for: whether leaving is blocked now. */
+export function isLeavingPrevented() {
+  return preventRemove.prevent;
+}
+
+/**
+ * Tries to leave the screen (a back gesture, or `router.back()`), as the navigator would: if the
+ * screen prevents it, its callback runs, and `repeat` is the returned mock. Otherwise the screen
+ * just goes back.
+ */
+export function leaveScreen(): jest.Mock {
+  const repeat = jest.fn();
+  if (preventRemove.prevent && preventRemove.callback) preventRemove.callback({ data: { action: { type: 'GO_BACK' } }, repeat });
+  else mockRouter.back();
+  return repeat;
+}
+
+export function resetMockRouter() {
+  searchParams = {};
+  preventRemove = { prevent: false };
+  for (const fn of Object.values(mockRouter)) fn.mockClear();
+  mockRouter.canGoBack.mockImplementation(() => false);
+}
+
+/** `<Link href asChild>`: pressing the child pushes (or replaces) the href. */
+function Link({ href, replace, asChild, children }: { href: unknown; replace?: boolean; asChild?: boolean; children: ReactNode }) {
+  const go = () => (replace ? mockRouter.replace(href) : mockRouter.push(href));
+  if (asChild && isValidElement(children)) return cloneElement(children as ReactElement<{ onPress?: () => void }>, { onPress: go });
+  return <>{children}</>;
+}
+
+function Redirect({ href }: { href: unknown }) {
+  mockRouter.replace(href);
+  return null;
+}
+
+exp
+… [8,928 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+python -I - "$S" <<'E'
+import sys
+S=sys.argv[1]
+p='src/features/go-live/__tests__/stream-setup.test.tsx'
+s=open(p,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'; s=s.replace('\r\n','\n')
+a="  it('says so when creating fails, and keeps the form', async () => {"
+assert s.count(a)==1
+s=s.replace(a,"""  it('picks the game asked for while the form is already open, and keeps the title', async () => {
+    answer();
+    const user = userEvent.setup();
+    const view = await renderSetup();
+    await user.type(await screen.findByLabelText('Stream title'), 'Ranked grind');
+    await user.press(screen.getByRole('radio', { name: 'Ringward' }));
+
+    setSearchParams({ game: PUZZLE.id });
+    await view.rerender(<StreamSetup />);
+    expect(await screen.findByRole('radio', { name: 'Puzzle' })).toBeChecked();
+    expect(screen.getByLabelText('Stream title')).toHaveDisplayValue('Ranked grind');
+    // Cleared, so asking for the same game again works.
+    expect(mockRouter.setParams).toHaveBeenCalledWith({ game: undefined });
+  });
+
+"""+a)
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n',nl))
+t=open(S+'/stub46.mjs',encoding='utf-8').read()
+def r(a,b):
+    global t; assert t.count(a)==1,a; t=t.replace(a,b)
+r("const port = 8086","const port = 8087")
+r("http.createServer((q, r) => {","http.createServer(async (q, r) => {\n  let body = ''; for await (const c of q) body += c; let args = {}; try { args = JSON.parse(body); } catch {}")
+r("return json(200, streams);","{ if (fail) return json(500, {message:'down'}); return json(200, args.game ? streams.filter((s) => s.game_id === args.game) : streams); }")
+r("    if (p.endsWith('/games'))","""    if (p.endsWith('/get_usually_live')) return json(200, [{ streamer_id: 'u7', streamer_username: 'blockhead', streamer_avatar_url: null, last_live_at: new Date(Date.now() - 7200e3).toISOString(), game_id: 'g5', game_name: 'Block Builder', game_color: '#4CAF50', is_followed: false }, { streamer_id: 'u6', streamer_username: 'nightowl', streamer_avatar_url: null, last_live_at: new Date(Date.now() - 9e7).toISOString(), game_id: 'g8', game_name: 'Puzzle', game_color: '#FFD60A', is_followed: false }]);
+    if (p.endsWith('/games'))""")
+r("p.startsWith('/game/') ? '/game/[slug].html' : ''","/^\\/game\\/[^/]+\\/watch$/.test(p) ? '/game/[slug]/watch.html' : '', p.startsWith('/game/') ? '/game/[slug]/index.html' : '', p.startsWith('/game/') ? '/game/[slug].html' : ''")
+t=t.replace("play_url: null","play_url: orig ? 'https://ringward-umber.vercel.app' : null")
+open(S+'/stub47.mjs','w',encoding='utf-8').write(t)
+E
+grep -n "^import\|renderSetup =\|function renderSetup" -A0 src/features/go-live/__tests__/stream-setup.test.tsx; grep SUPABASE .env.example
+(npx jest -w 2 > "$S/jest47.log" 2>&1; grep -E '^(FAIL|Tests:|Test Suites:|Time:)|●' "$S/jest47.log" | sort -u | head -30) &
+(EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8087 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=stub EXPO_PUBLIC_SUPABASE_ANON_KEY=stub npx expo export --platform web --output-dir "$S/web47" --max-workers 2 > "$S/export47.log" 2>&1; echo "export exit $?"; tail -4 "$S/export47.log"; grep -i 'game/' "$S/export47.log") &
+wait; npx eslint src/features/go-live src/features/games src/features/feed && echo lint ok; git status --short | head -30
+```
+- **description**: `Add the Go Live test, then run the full suite and web build together`
+- **timeout**: `420000`
+
+<details><summary>Result</summary>
+
+```
+1:import { screen, userEvent, waitFor } from '@testing-library/react-native';
+--
+3:import { titleError } from '@/features/go-live/api';
+4:import { StreamSetup } from '@/features/go-live/stream-setup';
+5:import { setSearchParams } from '@/test/expo-router';
+6:import { renderWithApp } from '@/test/render';
+7:import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
+--
+47:const renderSetup = () => renderWithApp(<StreamSetup />, { session: fakeSession(USER) });
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+export exit 0
+/(tabs)/discover (26KB)
+/legal/community-guidelines (37KB)
+
+Exported: C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/web47
+/game/[slug] (27KB)
+  ● Console
+  ● Go Live setup (G1, P3-APP-01) › picks the game asked for while the form is already open, and keeps the title
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/go-live/__tests__/stream-setup.test.tsx (5.118 s)
+FAIL src/features/legal/__tests__/documents.test.ts
+Test Suites: 2 failed, 30 passed, 32 total
+Tests:       3 failed, 242 passed, 245 total
+Time:        59.794 s
+lint ok
+ M src/app/_layout.tsx
+D  src/app/game/[slug].tsx
+ M src/features/discover/__tests__/discover.test.tsx
+ M src/features/discover/use-discover.ts
+ M src/features/feed/api.ts
+ M src/features/feed/live-feed.tsx
+ M src/features/feed/use-feed.ts
+ M src/features/feed/usually-live.ts
+ M src/features/go-live/__tests__/stream-setup.test.tsx
+ M src/features/go-live/stream-setup.tsx
+?? src/app/game/
+?? src/features/favorites/use-favorite-game.ts
+?? src/features/feed/__tests__/game-feed.test.tsx
+?? src/features/games/__tests__/
+?? src/features/games/game-page-api.ts
+?? src/features/games/game-page.tsx
+?? src/features/games/game-watch.tsx
+?? src/hooks/use-polled.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:49)
+
+The new test only lacks an import (`mockRouter`); the other two failures are the known Windows line-ending ones. I'll fix it and open the built app.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+sed -i "s/^import { setSearchParams } from '@\/test\/expo-router'/import { mockRouter, setSearchParams } from '@\/test\/expo-router'/" src/features/go-live/__tests__/stream-setup.test.tsx
+find "$S/web47/game"
+python -I - "$S" <<'E'
+import sys,shutil
+S=sys.argv[1]; p='C:/Users/sncha/Sudip-Portfolio/.claude/launch.json'
+shutil.copy(p,S+'/launch.orig.json')
+s=open(p,encoding='utf-8',newline='').read()
+i=s.index('"configurations": [')+len('"configurations": [')
+s=s[:i]+' {"name":"game-47","runtimeExecutable":"node","runtimeArgs":["%s/stub47.mjs","%s/web47"],"port":8087},'%(S,S)+s[i:]
+open(p,'w',encoding='utf-8',newline='').write(s)
+E
+(npx jest stream-setup 2>&1 | grep -E '^(Tests:)|●|rror' | head) & (npx tsc --noEmit; echo tsc $?) & wait
+```
+- **description**: `Fix the test import, recheck types, add a temporary preview entry`
+- **timeout**: `200000`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `game-47`
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/web47/game
+C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/web47/game/[slug].html
+src/features/games/__tests__/game-page.test.tsx(52,65): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'void | Promise<void>'.
+tsc 2
+    [0m [90m 27 |[39m         [90m// Log the kind only: an error object here never needs to carry a response body.[39m
+     [90m 28 |[39m         [36mconst[39m tooYoung [33m=[39m error [36minstanceof[39m [33mIngestRequestError[39m [33m&&[39m error[33m.[39mkind [33m===[39m [32m'not-old-enough'[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 29 |[39m         console[33m.[39mwarn([32m'Loading the stream key failed:'[39m[33m,[39m error [36minstanceof[39m [33mIngestRequestError[39m [33m?[39m error[33m.[39mkind [33m:[39m [32m'unexpected'[39m)[33m;[39m
+     [90m 30 |[39m         setLoad({ status[33m:[39m [32m'error'[39m[33m,[39m tooYoung })[33m;[39m
+    [0m [90m 27 |[39m         [90m// Log the kind only: an error object here never needs to carry a response body.[39m
+     [90m 28 |[39m         [36mconst[39m tooYoung [33m=[39m error [36minstanceof[39m [33mIngestRequestError[39m [33m&&[39m error[33m.[39mkind [33m===[39m [32m'not-old-enough'[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 29 |[39m         console[33m.[39mwarn([32m'Loading the stream key failed:'[39m[33m,[39m error [36minstanceof[39m [33mIngestRequestError[39m [33m?[39m error[33m.[39mkind [33m:[39m [32m'unexpected'[39m)[33m;[39m
+     [90m 30 |[39m         setLoad({ status[33m:[39m [32m'error'[39m[33m,[39m tooYoung })[33m;[39m
+    [0m [90m 27 |[39m         [90m// Log the kind only: an error object here never needs to carry a response body.[39m
+     [90m 28 |[39m         [36mconst[39m tooYoung [33m=[39m error [36minstanceof[39m [33mIngestRequestError[39m [33m&&[39m error[33m.[39mkind [33m===[39m [32m'not-old-enough'[39m[33m;[39m
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "b154a8ed-5be3-4ce1-87f4-f9b173d3a2d2",
+  "port": 8087,
+  "name": "game-47",
+  "reused": false,
+  "previewId": "preview-local_133fb1b3-a656-4d5c-8ee6-17e1848ad3b6",
+  "tabId": "tab-1",
+  "paneGeneration": "985d0237"
+}
+Server started on port 8087. Opened tab "tab-1" at http://localhost:8087. Use tabId "tab-1" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+link [ref_24207]
+ generic "Log in" [ref_24208]
+heading "What do you play?" [ref_24209]
+generic "Pick 3 or more. We'll find live streams for them." [ref_24210]
+generic "Search games" [ref_24211]
+textbox "Search games" [ref_24212] placeholder="Search games"
+generic "Loading games" [ref_24213]
+generic "0 picked" [ref_24214]
+button "Pick 3 more" [ref_24215] type="button"
+ generic "Pick 3 more" [ref_24216]
+
+New in the console:
+[error] Access to fetch at 'http://127.0.0.1:8087/rest/v1/games?select=id%2Cslug%2Cname%2Ccolor%2Ccover_art_url%2Cis_original&order=is_original.desc%2Cname.asc' from origin 'http://localhost:8087' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A
+[error] Failed to load resource: net::ERR_FAILED
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:50)
+
+The build only has `game/[slug].html` and no `watch` route, so I need to know whether this export contains my code at all before I trust anything in the browser.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+head -40 "$S/export47.log"; for t in "Nobody's playing" "Add to my games" "everyone playing" "Couldn't load this game"; do echo "$t: $(grep -rl "$t" "$S/web47" | wc -l)"; done
+grep -rhoE '.{0,40}game/\[slug\].{0,40}' "$S/web47/_expo" | sort -u | head; find src/app/game; ls -d "$TEMP"/metro* 2>/dev/null; cat metro.config.js 2>/dev/null; grep -n '"output"\|"web"' -A3 app.json; sed -i "s/jest.spyOn(Linking, 'openURL').mockResolvedValue(true)/jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined)/" src/features/games/__tests__/game-page.test.tsx
+```
+- **description**: `Check what the web build actually contains`
+
+<details><summary>Result</summary>
+
+```
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+Static rendering is enabled. Learn more: https://docs.expo.dev/router/web/static-rendering/
+λ Bundled 16274ms ..\gametime-wt-15\node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1088 modules)
+Web Bundled 19430ms ..\gametime-wt-15\node_modules\expo-router\entry.js (1056 modules)
+
+› web bundles (21):
+_expo/static/js/web/__common-d65d4749db5324474af40bcd1e73d128.js (1.1MB)
+_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js (9.9KB)
+_expo/static/js/web/_layout-0a67ae05d3149478e6e859a85dd61b6d.js (1.8KB)
+_expo/static/js/web/_layout-46fd0ccf6ec046da6f3c7f2d28cd2c0b.js (14KB)
+_expo/static/js/web/_layout-7434d19da93d071f2abd3be018bd23b2.js (23KB)
+_expo/static/js/web/[slug]-efffbeb8adcd1d3ed64814d282d90651.js (1.8KB)
+_expo/static/js/web/[username]-1cd0a617d6269a717d6d4b5e246a293f.js (431B)
+_expo/static/js/web/community-guidelines-3648c6215a597c35ac99be1d9bf53361.js (462B)
+_expo/static/js/web/discover-cea13a0cede86010cdbad0c2487d9a2f.js (14KB)
+_expo/static/js/web/edit-d77c6695e2f1a11ad76b73a0292e97e7.js (33KB)
+_expo/static/js/web/entry-27f61bb39727d9e439749f581f05ede8.js (1.1MB)
+_expo/static/js/web/go-live-4185b6763bd07b7ab94a4853ae45cb28.js (38KB)
+_expo/static/js/web/index-f22810aff09fdd8525ecb320465907dc.js (58KB)
+_expo/static/js/web/log-in-63cf3fbad3772be5db75c636b220c3a8.js (2.4KB)
+_expo/static/js/web/onboarding-117e57f676eaf58c412bf3ec591b7b57.js (6.3KB)
+_expo/static/js/web/player-67d024eef78838956d00aac16ae2d4ce.js (4KB)
+_expo/static/js/web/profile-f80680c208e6b6a4d56b3e8f7c0d3111.js (2KB)
+_expo/static/js/web/sign-up-9a04331f2ad3b4620537031820be9cb6.js (6.9KB)
+_expo/static/js/web/spike-70d597fd487013fc1706ae8b8e66ba42.js (21KB)
+_expo/static/js/web/terms-850e47e679611d9bfae717d0b6ce3ec1.js (467B)
+_expo/static/js/web/too-young-0600bc38a957ce7c74381682e49c8935.js (1.3KB)
+
+› Static routes (21):
+/spike (29KB)
+/ (index) (26KB)
+/go-live (26KB)
+/profile (26KB)
+/_sitemap (21KB)
+/discover (26KB)
+/onboarding (29KB)
+/+not-found (21KB)
+Nobody's playing: 1
+Add to my games: 0
+everyone playing: 1
+Couldn't load this game: 0
+ame]"}),(0,_.jsx)(c.Stack.Screen,{name:"game/[slug]"}),(0,_.jsx)(c.Stack.Screen,{name:"prof
+e:!0,get:()=>r(d[1])(d[11],d.paths)},"./game/[slug].tsx":{enumerable:!0,get:()=>r(d[1])(d[1
+o.slug?(f=()=>i.router.push({pathname:"/game/[slug]",params:{slug:o.slug}}),l[0]=o.slug,l[1
+ter.back():s.router.
+… [1,060 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; mkdir -p $S/tmp47
+grep -n 'game/' src/app/_layout.tsx
+(TEMP="$(cygpath -w $S/tmp47)" TMP="$(cygpath -w $S/tmp47)" EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8087 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=stub npx expo export --platform web --output-dir "$S/web47" --max-workers 2 > "$S/export47.log" 2>&1; echo "export $?"; find $S/web47/game -type f; grep -rl "Add to my games" $S/web47/_expo | wc -l) &
+(npx tsc --noEmit; echo tsc $?) & wait
+npx jest stream-setup game-page -w 2 2>&1 | grep -E '^(Tests:)|●' | sort -u
+```
+- **description**: `Rebuild the web app with a private cache, recheck types and the two fixed suites`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+57:          <Stack.Screen name="game/[slug]/index" />
+58:          <Stack.Screen name="game/[slug]/watch" />
+tsc 0
+export 0
+C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/web47/game/[slug]/watch.html
+C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/web47/game/[slug].html
+1
+Tests:       16 passed, 16 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:53)
+
+The build is right now, and the 16 tests in the two fixed suites pass. Checking the browser flow, plus whether the host routes `/game/<slug>/watch` links when opened directly.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-47; cat vercel.json; grep -rn "u/\[username\]\|game/\[slug\]" --include=*.md --include=*.json --include=*.mjs --include=*.yml . --exclude-dir=node_modules | head`
+- **description**: `Check how the host serves dynamic routes`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/kart-racing"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/ringward"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/puzzle"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/kart-racing/watch?stream=s3"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "limit": 30
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}
+./AGENTS.md:132:| Profiles | `src/features/profile/`: `api.ts` (`fetchProfile` by username or id: counts, games, last 10 streams, follow and block state), `use-profile.ts` (optimistic follow), `full-profile.tsx` (P1 in the Profile tab, P2 at `/u/[username]`), `mini-profile-sheet.tsx` (W4, from a feed card). `watchLive()` opens the Live tab with `?stream=<id>`; the feed jumps to it or fetches it (`fetchFeedRow`) |
+./AGENTS.md:139:| Discover tab | `src/features/discover/` (P3-APP-08, #46): `api.ts` (the two RPCs, `orderGames`: originals, favorites, then the server's order), `use-discover.ts` (each list has its own loading and error state, read again every 30 s while in view, never shown across accounts), `discover-screen.tsx` (live row and tiles, 2 to 6 per row). A live card opens `/?stream=<id>`; a tile opens `/game/[slug]`, a placeholder until P3-APP-09 (#47) |
+./docs/decisions/023-wireframe-review-answers.md:27:| 13 | Share links | Web URLs `/s/[streamId]` and `/u/[username]` in the MVP, opening without onboarding; native app links later (Phase 4) |
+./PHASE_2_PLAN.md:124:  profile (Profile tab, with log out and the legal links in every state), P2 `/u/[username]` (Watch
+./PHASE_3_PLAN.md:123:  while the tab is on screen. Tiles open `/game/[slug]`, a placeholder until the game page (#47). **Left:** a run
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/game/kart-racing
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 281x609 0.6-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798095223586-uaomdr.jpg]
+[navigate] navigated to http://127.0.0.1:8087/game/ringward
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/ringward" ("http://127.0.0.1:8087/game/ringward")
+- Viewport: emulating 375x
+… [5,871 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:53)
+
+The pages look right, but I see two things to chase: the feed opened at `kartqueen` while its header still says "1 of 2" with the other stream's 412 viewers, and Ringward's cover is blank.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const e=[...document.querySelectorAll('*')].filter(x=>x.scrollHeight>x.clientHeight+100&&getComputedStyle(x).overflowY!=='visible'); const st=e.map(x=>[x.scrollTop,x.clientHeight,x.scrollHeight]); const img=await fetch('https://ringward-umber.vercel.app/cover.png',{mode:'no-cors'}).then(r=>'ok '+r.type,x=>String(x)); JSON.stringify({st,img,vis:document.visibilityState})"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/kart-racing"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Watch kartqueen"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; sed -n 60,275p src/features/feed/live-feed.tsx; curl -s -o /dev/null -w 'cover %{http_code} %{content_type}\n' https://ringward-umber.vercel.app/cover.png; grep -rn "cover" supabase/seed.sql supabase/migrations/*.sql | grep -i ringward | cut -c1-200 | head -4; grep -rhoE 'https://gametime[a-z0-9-]*\.vercel\.app' --include=*.md . --exclude-dir=node_modules | sort | uniq -c | head
+```
+- **description**: `Read the feed's scroll tracking and check the cover image`
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 235x508 0.5-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798095239488-rb14ad.jpg]
+[javascript_tool:javascript_exec] "{\"st\":[[812,812,2436]],\"img\":\"ok opaque\",\"vis\":\"visible\"}"
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/game/kart-racing
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[find] Found 1 match(es) for "Watch kartqueen":
+- button "Watch kartqueen: Chill races. 6 watching" [ref_31044] type="button"
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0
+… [243 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+const CHAT_DOCK_WIDTH = 360;
+
+/** The one game a feed is filtered to. */
+export type FeedGame = { id: string; name: string; slug: string };
+
+/**
+ * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
+ * visible card plays; its neighbours mount their players paused so the next swipe starts fast,
+ * and everything further away has no player at all (P2-VID-02).
+ *
+ * With a `game`, the same feed over that game's page (P3-APP-09, D4): only its streams, a way back
+ * in place of the Following / For You toggle, and an end card after the last one.
+ */
+export function LiveFeed({ game }: { game?: FeedGame } = {}) {
+  const { session } = useAuth();
+  const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
+  const playbackAllowed = usePlaybackAllowed();
+  const [mode, setMode] = useState<FeedMode>('for_you');
+  const gameId = game?.id;
+  const feed = useFeed(mode, playbackAllowed, gameId);
+  const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
+  // `/?stream=<id>` (a profile's LIVE badge or "Watch live") opens the feed at that stream.
+  const { stream: streamParam } = useLocalSearchParams<{ stream?: string }>();
+  // The streamer whose mini-profile (W4) is open over the feed.
+  const [sheetFor, setSheetFor] = useState<string | null>(null);
+  const [height, setHeight] = useState(0);
+  // The card on screen, remembered with the load it belongs to: after a full reload (log in or
+  // out, retry) the new list starts at the top, so an older choice no longer applies.
+  const [selected, setSelected] = useState<{ id: string; listKey: number } | undefined>(undefined);
+  const activeId = selected?.listKey === feed.listKey ? selected.id : undefined;
+  const { listKey } = feed;
+  const setActiveId = useCallback(
+    (id: string | undefined) => setSelected(id ? { id, listKey } : undefined),
+    [listKey],
+  );
+  const [muted, setMuted] = useState(true);
+  const [hint, setHint] = useState(false);
+  const [onEndCard, setOnEndCard] = useState(false);
+  const listRef = useRef<FlatList<FeedItem>>(null);
+
+  const found = items.findIndex((i) => i.stream_id === activeId);
+  const activeIndex = found === -1 ? 0 : found;
+  const active = onEndCard ? undefined : items[activeIndex];
+  // Chat for the card on screen (P3-APP-05): one Realtime channel, closed while the tab is away.
+  const { width } = useWindowDimensions();
+  const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
+  const chat = useChat(active?.stream_id 
+… [7,570 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:54)
+
+The header was just one frame behind and settles on "2 of 2". Next I'll walk the real path from Discover, and recheck the cover once it's had time to load.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_31044",
+   "action_summary": "Opens the stream in the filtered feed"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const l=[...document.querySelectorAll('*')].find(x=>x.scrollHeight>x.clientHeight+700&&getComputedStyle(x).overflowY!=='visible'); l.scrollTop=l.scrollHeight; await new Promise(r=>setTimeout(r,1200)); [location.pathname,l.scrollTop,l.clientHeight,l.scrollHeight]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[...document.querySelectorAll('[aria-label=\"Back to Kart Racing\"]')].pop().click(); await new Promise(r=>setTimeout(r,1000)); const a=location.pathname; [...document.querySelectorAll('[role=button],button')].find(b=>b.textContent.includes('Go live with')).click(); await new Promise(r=>setTimeout(r,1500)); [a, location.pathname+location.search]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/ringward"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 4
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[...document.querySelectorAll('[aria-label=\"Add to my games\"]')].pop().click(); await new Promise(r=>setTimeout(r,500)); JSON.stringify({imgs:[...document.images].map(i=>[i.src,i.complete,i.naturalWidth]), fav:Object.entries(localStorage).filter(([k])=>k.includes('avor'))})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "width": 1280,
+   "height": 800
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/nope"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for u in / /discover /u/ringward /u/nobody; do curl -s -o /dev/null -w "$u %{http_code}\n" https://gametime-gold.vercel.app$u; done; gh issue list -R rresnik2/gametime --search "deep link OR rewrites OR 404" --state all --limit 8 | cut -c1-120
+```
+- **description**: `Check whether the live site serves dynamic links opened directly`
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (188, 378) [ref_31044]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  "/game/kart-racing/watch",
+  1624,
+  812,
+  2436
+]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 235x508 0.5-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798095267305-ized7s.jpg]
+[javascript_tool:javascript_exec] [
+  "/game/kart-racing",
+  "/onboarding"
+]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/onboarding" ("http://127.0.0.1:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 235x508 0.5-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/onboa
+… [5,557 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+C:/Program Files/Git/ 200/nC:/Program Files/Git/discover 200/nU:/ringward 404/nU:/nobody 404/n50	OPEN	[P3-APP-12] Share a stream	ws:app, size:S	2026-12-12T19:21:41Z
+158	CLOSED	is_blocked_by is callable through the API and exposes anyone's block list	bug, safety, size:S, ws:backend	202
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "localStorage.setItem('gametime.favoriteGames', JSON.stringify(['g1','g2','g4'])); location.href='/discover'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const w=ms=>new Promise(r=>setTimeout(r,ms)); const out=[location.pathname]; const tile=[...document.querySelectorAll('[role=button],[role=link],button,a')].filter(b=>/Puzzle/.test(b.getAttribute('aria-label')||b.textContent)).pop(); out.push(tile&&tile.getAttribute('aria-label')); tile.click(); await w(1500); out.push(location.pathname); [...document.querySelectorAll('[role=button],button')].find(b=>b.textContent.includes('Go live with')).click(); await w(1500); out.push(location.pathname+location.search); out"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; grep -n "Discover tab\|P3-APP-09\|#47\|usually-live\|use-feed" AGENTS.md PHASE_3_PLAN.md | cut -c1-900; sed -n 112,135p PHASE_3_PLAN.md; gh issue view 47 -R rresnik2/gametime --json title,body --jq '.title,.body'; gh issue view 50 -R rresnik2/gametime --json body --jq .body; gh pr view 219 -R rresnik2/gametime --json body,title,labels --jq '.title,.body'; grep -n "Discover\|#219" /c/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md | cut -c1-400; head -12 /c/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md
+```
+- **description**: `Read the plan, agent notes, issues and log lines to update`
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/nope" ("http://127.0.0.1:8087/game/nope")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/game/nope" ("http://127.0.0.1:8087/game/nope")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/onboarding" ("http://127.0.0.1:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[browser_batch] actions[3] (javascript_tool:javascript_exec) failed: javascript_tool failed: TypeError: Cannot read properties of undefined (reading 'click')
+    at <anonymous>:1:290
+Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/onboarding" ("http://127.0.0.1:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798095287151-2otvfp.jpg]
+[browser_batch] Stopped before actions[3] (javascript_tool:javascript_exec) could finish: it failed, and may have partly taken effect. The 2 actions after it were not run. Earlier actions di
+… [95 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md:131:| Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
+AGENTS.md:139:| Discover tab | `src/features/discover/` (P3-APP-08, #46): `api.ts` (the two RPCs, `orderGames`: originals, favorites, then the server's order), `use-discover.ts` (each list has its own loading and error state, read again every 30 s while in view, never shown across accounts), `discover-screen.tsx` (live row and tiles, 2 to 6 per row). A live card opens `/?stream=<id>`; a tile opens `/game/[slug]`, a placeholder until P3-APP-09 (#47) |
+AGENTS.md:277:  (`use-feed.ts` adds `useId()`) (Dec 4, 2026).
+PHASE_3_PLAN.md:120:- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #211:
+PHASE_3_PLAN.md:123:  while the tab is on screen. Tiles open `/game/[slug]`, a placeholder until the game page (#47). **Left:** a run
+PHASE_3_PLAN.md:128:  pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
+PHASE_3_PLAN.md:129:  page (#47) use them
+PHASE_3_PLAN.md:194:| 8 (Jan 4–8) | #55 P3-DATA-03 Discover RPCs (game tiles and live counts; no search results) · #46 P3-APP-08 Discover · #47 P3-APP-09 game page · #106 P3-APP-15 Raid sheet · #127 P3-APP-16 Omen sheet · #93 P2-APP-10 landscape join · #72 P3-OPS-03 web smoke test · #69 P3-DES-02 usability test · #73 P3-OPS-04 preview builds (only with Reece's go-ahead: EAS credits) · then #17 web/tablet layout, #15 + #20 edit profile and avatars, #32 hi-fi for the Phase 2 screens |
+  `video-webhook` API destination (the spike's rule only logs). Local secrets in
+  `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
+  Reece runs the AWS steps and Reece the Supabase step
+- [x] #181 Biosphere host sign-in and omens (#132; decision 031); Sudip ran it end to end on local
+  Supabase on Dec 20, 2026
+- [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
+- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+  draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #211:
+  `src/features/discover/` (hi-fi D1, D1b; wireframe X2). "Live now" row (top 20 by viewers; a card opens the
+… [9,011 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    234,
+    971
+   ],
+   "action_summary": "Finishes onboarding in the local test build"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Discover"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const w=ms=>new Promise(r=>setTimeout(r,ms)); const pick=re=>[...document.querySelectorAll('[role=button],[role=link],[role=tab],button,a')].filter(b=>re.test(b.getAttribute('aria-label')||b.textContent)).pop(); const out=[location.pathname]; pick(/Discover/)?.click(); await w(2500); out.push(location.pathname); pick(/Puzzle/)?.click(); await w(1500); out.push(location.pathname); pick(/Go live with/)?.click(); await w(1500); out.push(location.pathname+location.search); out"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-47; python -I - <<'E'
+def sub(p,*prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+sub('AGENTS.md',
+("`use-discover.ts` (each list has its own loading and error state, read again every 30 s while in view, never shown across accounts)","`use-discover.ts` (each list has its own loading and error state; `usePolled` in `src/hooks/use-polled.ts` reads it again every 30 s while in view and never shows it across accounts)"),
+("a tile opens `/game/[slug]`, a placeholder until P3-APP-09 (#47) |","a tile opens the game page |\n| Game page | `src/features/games/` (P3-APP-09, #47): `game-page.tsx` at `/game/[slug]` (live streams, \"Play it\" for originals, \"Add to my games\", Go live with the game picked, \"Usually live\" when nobody is), `game-watch.tsx` at `/game/[slug]/watch?stream=<id>` (`LiveFeed` with a `game`: only its streams, no Following / For You toggle, an end card). The favorite toggle is `src/features/favorites/use-favorite-game.ts` |"))
+sub('PHASE_3_PLAN.md',
+("- [ ] **P3-APP-08 Discover tab (#46)**","""- [ ] **P3-APP-09 game page and filtered feed (#47)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on
+  #219: `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
+  "Add to my games", and "Go live with <game>". A stream opens the feed filtered to the game, starting there.
+  **Left:** a run against a real Supabase and a check on a phone
+- [ ] **P3-APP-08 Discover tab (#46)**"""),
+("Tiles open `/game/[slug]`, a placeholder until the game page (#47). **Left:**","Tiles open the game page (#47). **Left:**"))
+E
+git add -A; git reset -q node_modules 2>/dev/null; git status --short
+npx eslint src/features src/hooks src/app && git commit -q -m "Game page and feed filtered to a game (P3-APP-09)" 2>/dev/null; git log --format='%h %an %s%n%b' -1; git show --stat --format= HEAD | tail -22
+```
+- **description**: `Update the plan and agent notes, lint and commit`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (234, 971)
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/onboarding" ("http://127.0.0.1:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[find] Found 2 match(es) for "Discover":
+- tab "Discover" [ref_39684] href="/discover"
+- generic "Discover" [ref_39685]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  "/",
+  "/discover",
+  "/game/puzzle",
+  "/go-live?game=g8"
+]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/go-live?game=g8" ("http://127.0.0.1:8087/go-live?game=g8")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 235x508 0.5-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/go-live?game=g8" ("http://127.0.0.1:8087/go-live?game=g8")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798095310289-j0oid9.jpg]
+[resize_window] Viewport emulation cleared; the tab is back to the pane's responsive size (desktop).
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://127.0.0.1:8087/go-live?game=g8" ("http://127.0.0.1:8087/go-live?game=g8")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/discover/use-discover.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/go-live/__tests__/stream-setup.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/game/[slug]/index.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/game/[slug]/watch.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/favorites/use-favorite-game.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/game-feed.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/games/__tests__/game-page.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/games/game-page-api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/games/game-page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/games/game-watch.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/hooks/use-polled.ts', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+M  src/app/_layout.tsx
+D  src/app/game/[slug].tsx
+A  src/app/game/[slug]/index.tsx
+A  src/app/game/[slug]/watch.tsx
+M  src/features/discover/__tests__/discover.test.tsx
+M  src/features/discover/use-discover.ts
+A  src/features/favorites/use-favorite-game.ts
+A  src/features/feed/__tests__/game-feed.test.tsx
+M  src/features/feed/api.ts
+M  src/features/feed/live-feed.tsx
+M  src/features/feed/use-feed.ts
+M  src/features/feed/usually-live.ts
+A  src/features/games/__tests__/game-page.test.tsx
+A  src/features/games/game-page-api.ts
+A  src/features/games/game-page.tsx
+A  src/features/games/game-watch.tsx
+M  src/features/go-live/__tests__/stream-setup.test.tsx
+M  src/features/go-live/stream-setup.tsx
+A  src/hooks/use-polled.ts
+954d988 sudip Game page and feed filtered to a game (P3-APP-09)
+
+ AGENTS.md                                          |   3 +-
+ PHASE_3_PLAN.md                                    |   6 +-
+ src/app/_layout.tsx                                |   3 +-
+ src/app/game/[slug].tsx                            |  20 --
+ sr
+… [1,201 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:56)
+
+The whole path works. Pushing and opening the PR, tidying up my temporary bits, and checking how this overlaps with the other open PRs.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `b154a8ed-5be3-4ce1-87f4-f9b173d3a2d2`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 7 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__ccd_pr__bind_pr,mcp__ccd_pr__get_status`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cp $S/launch.orig.json /c/Users/sncha/Sudip-Portfolio/.claude/launch.json
+cd /c/Users/sncha/gametime-wt-47; git log -1 --format=%ae | grep -c noreply
+for b in feat/report-and-block feat/chat-filter-settings feat/end-of-stream-summary; do echo "== $b"; git merge-tree --write-tree --name-only HEAD origin/$b | grep '^CONFLICT'; done
+cat > $S/pr47.md <<'E'
+Closes #47. Reece's ticket.
+
+**Stacked on #219** (the Discover tab), which is stacked on #211. Merge those first, then switch this PR's base to `main`.
+
+## What it does (hi-fi D3, D3b, D4)
+- **Game page** (`/game/[slug]`, from Discover's tiles): the game's live streams, most viewers first, with counts that refresh every 30 s.
+- **Play it:** GameTime's own games link to their web build.
+- **Add to my games:** saved to the account, or on the device when signed out. The last game can't be removed (decision 023: at least 1).
+- **Go live with the game:** opens Go Live with it picked, even if the form was already open.
+- **Nobody live:** says so, and lists up to 5 people who streamed that game in the last week.
+- **Filtered feed** (`/game/[slug]/watch`): tapping a stream opens the feed with only that game's streams, starting there. The header shows the game and "2 of 5" in place of Following / For You, and there's an end card after the last stream. A link to another game's stream is ignored.
+
+The 30 s refresh moved out of Discover into `src/hooks/use-polled.ts`, so both screens share it.
+
+## Tests
+14 new tests (game page, filtered feed, Go Live). Lint and typecheck pass. Jest passes apart from the two legal-document tests that fail only on Windows (CRLF).
+
+I also ran the web build against a small stand-in API: Discover → tile → page → stream → end card → back, the empty, not-found and "Add to my games" states, and Go live.
+
+## Not done
+- Not run against a real Supabase or on a phone. In the browser, Go live was only checked signed out, up to the sign-up prompt; picking the game is covered by tests.
+- **Opening a link directly will 404 on the web app.** `/u/<name>` already does this in production, because the static host has no rewrites for dynamic routes. Game pages will too until that's fixed; getting there from inside the app is fine.
+- "Usually live" filters the 20 rows the query returns, so on a busy site it could miss someone.
+E
+git push -q -u origin feat/game-page 2>&1 | tail -2; gh pr create -R rresnik2/gametime --base feat/discover-tab --head feat/game-page --title "Game page and feed filtered to a game (P3-APP-09, #47)" --body-file $S/pr47.md
+```
+- **description**: `Push the branch, open the PR, restore the launch config, check overlaps`
+
+<details><summary>Result</summary>
+
+```
+Server b154a8ed-5be3-4ce1-87f4-f9b173d3a2d2 stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1
+== feat/report-and-block
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in PHASE_3_PLAN.md
+CONFLICT (content): Merge conflict in src/app/(tabs)/profile.tsx
+CONFLICT (content): Merge conflict in src/app/_layout.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/__tests__/use-chat.test.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/chat-panel.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/use-chat.ts
+CONFLICT (content): Merge conflict in src/features/feed/live-feed.tsx
+CONFLICT (content): Merge conflict in src/features/feed/stream-card.tsx
+CONFLICT (content): Merge conflict in src/features/feed/use-feed.ts
+== feat/chat-filter-settings
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in PHASE_3_PLAN.md
+CONFLICT (add/add): Merge conflict in docs/decisions/034-built-in-chat-filter.md
+CONFLICT (content): Merge conflict in docs/decisions/README.md
+CONFLICT (content): Merge conflict in src/app/(tabs)/profile.tsx
+CONFLICT (content): Merge conflict in src/app/_layout.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/__tests__/use-chat.test.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/chat-panel.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/use-chat.ts
+CONFLICT (content): Merge conflict in src/features/feed/live-feed.tsx
+CONFLICT (content): Merge conflict in src/features/feed/stream-card.tsx
+CONFLICT (content): Merge conflict in src/features/feed/use-feed.ts
+== feat/end-of-stream-summary
+CONFLICT (add/add): Merge conflict in src/features/go-live/__tests__/live-dashboard.test.tsx
+CONFLICT (content): Merge conflict in src/features/go-live/api.ts
+CONFLICT (add/add): Merge conflict in src/features/go-live/live-dashboard.tsx
+CONFLICT (content): Merge conflict in src/features/go-live/stream-setup.tsx
+CONFLICT (content): Merge conflict in src/lib/database.types.ts
+remote:      https://github.com/rresnik2/gametime/pull/new/feat/game-page        
+remote: 
+https://github.com/rresnik2/gametime/pull/220
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__bind_pr`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/220`
+
+<details><summary>Result</summary>
+
+```
+rresnik2/gametime#220 is already bound to this session.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 7 of 7 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; sed -n 325,349p logs/artifact-5-gametime.md; echo ----; sed -n 446,458p logs/artifact-5-gametime.md; echo ----; sed -n 512,520p logs/artifact-5-gametime.md; git status --short; echo ---; grep -n '^- \*\*Note' -A3 /c/Users/sncha/gametime-wt-history/HISTORY.md | cut -c1-1500; cat /c/Users/sncha/gametime-wt-47/../gametime/.gitignore | grep -n launch
+B=$(git -C /c/Users/sncha/gametime-wt-47 merge-base origin/main origin/feat/report-and-block); echo base $B
+git -C /c/Users/sncha/gametime-wt-47 log --oneline origin/main..feat/game-page
+```
+- **description**: `Read the log sections and history notes to update`
+
+<details><summary>Result</summary>
+
+```
+- **Fixed (my mistake):** #211 conflicted in the generated types file. My first push (`02466d1`) still had the conflict markers in it, because the push ran even though the fix had failed. CI caught it; `8b539e9` fixes it. Pushing cleared Reece's approval there.
+
+### Phase 20: What Reece's batch merge unblocked (Dec 23)
+
+- *"Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it."*
+- **Analysis:** yes. Reece merged [#218](https://github.com/rresnik2/gametime/pull/218) (`29a68d1`), one PR holding nine of mine he had approved (#177, #180, #181, #198, #199, #201, #204, #210, #213), to stay under Vercel's 100 deployments a day. He also merged #145 (`063d432`) and #216 (`838a5ac`). That freed [#202](https://github.com/rresnik2/gametime/pull/202) (stacked on #198) and [#203](https://github.com/rresnik2/gametime/pull/203) (needed #201), and left [#211](https://github.com/rresnik2/gametime/pull/211) in conflict.
+- **Changed:** merged `main` into #202 (`36e4fff`) and #211 (`b6afabe`), and #202 into #203 (`a102c27`). #202's base is now `main`; #203 stays stacked on it. The conflicts were in notes, one comment and the app's screen list.
+- **Fixed (#202, `673e473`):** four points from the automated review. The serious one: blocks and unblocks made by one account carried over to the next account that logged in on the same device, so it could see people it had blocked. Also, a feed page requested before a block no longer brings the streamer back, a blocked streamer leaves "Usually live" at once, and logging out in Settings no longer adds a second copy of the tabs. Each has a test that fails without the fix.
+- **Added (#203, `465256d`):** a "Chat filters" link on the live dashboard's stream card, the part that was waiting for #193. #203 now closes #51.
+- **Analysis (checked):** lint and typecheck pass on #202 and #203. The full app suite on #203, which contains #202, passes 246 of 248; the other two are the legal-document tests that fail only on my PC. My PC was low on memory, so I left the database tests to CI, and they pass on #211. Not run in a browser, on a phone or against a real Supabase.
+- *"Request those reviews, then build the Discover tab (#46) stacked on #211"*: requested Reece's review on #202, #203 and #211 with a note on merge order, and assigned myself to #46 (his ticket).
+  - **Added:** [#219](https://github.com/rresnik2/gametime/pull/219) (closes #46, `040f4f8`, stacked on #211): the Discover tab from the D1 mockup. A "Live 
+… [11,380 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'E'
+p='logs/artifact-5-gametime.md'; s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+P='[#220](https://github.com/rresnik2/gametime/pull/220)'
+def r(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("(Discover tab built in #219;","(game page built in #220 and Discover tab in #219;")
+a="so the two should merge close together.\n"
+r(a,a+f"""- *"Build the game page / Request review on #219, then build #47 stacked on it"*: requested Reece's review on #219 and assigned myself to #47 (his ticket).
+  - **Added:** {P} (closes #47, `954d988`, stacked on #219): the game page from the D3 and D4 mockups, in place of the placeholder. It lists the game's live streams, links our own games to their web build ("Play it"), adds the game to your favorites, and opens Go Live with the game picked. With nobody live it lists who usually streams that game. Tapping a stream opens the feed with only that game's streams, starting there, with a way back and an end card.
+  - **Changed:** the 30-second refresh moved out of Discover into a shared hook, so both screens use it.
+  - **Analysis (checked):** 14 new tests; 243 of 245 app tests pass (the other two are the Windows-only legal ones). I ran the web build against the stand-in API from Discover to a stream and back, plus the empty, not-found and favorite states. My first web build silently mixed old and new code from a shared build cache, so I rebuilt with an empty one before checking. Not run against a real Supabase or on a phone.
+  - **Analysis:** on the live site, opening a `/u/<name>` link directly returns 404, because the host has no rule for pages with a name in the address. Game page links will do the same until that's fixed.
+""")
+a="| Discover tab (Reece's #46, in review)"
+r(a,f"| Game page and filtered feed (Reece's #47, in review) | A game's live streams, Play it, add to favorites, Go live with it; a feed with only that game's streams | Dec 23, `954d988` ({P}, stacked on #219) |\n"+a)
+r("Then #47, the game page, which its tiles open.",f"Then {P}, the game page (#47), which its tiles open; it and #202 both change the feed, so whichever goes second needs a conflict fix. To fix: links straight to a profile or game page return 404 on the web.")
+a="| 2026-12-23 | Phase 20: reviews requested on #202, #203 and #211; #219, the Discover tab (#46) |\n"
+s=s if s.endswith('\n') else s+'\n'
+r(a,a+"| 2026-12-23 | Phase 20: review requested on #219; #220, the game page and filtered feed (#47) |\n")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git add logs/artifact-5-gametime.md 2>/dev/null; git commit -q -m "Artifact 5 log: #220 game page and filtered feed"; git show --stat --format='%h %an' HEAD
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -5
+cd /c/Users/sncha/gametime-wt-history; python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for t in ('[id removed]','[id removed]','[account redacted]','[account redacted]'): s=s.replace(t,'[id removed]')
+s=re.sub(r'[removed]\w*','[removed]',s)
+L=s.split('\n')
+i=next(k for k,l in enumerate(L[:40]) if l.startswith('- **Note:**'))
+print(L[i][-700:])
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git diff HEAD 2>/dev/null | grep '^+' > "$TEMP/h.txt"; wc -l < "$TEMP/h.txt"
+echo emails; grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}' "$TEMP/h.txt" | sort | uniq -c
+echo secrets; grep -oE 'sb_secret_?[A-Za-z0-9]{0,6}|eyJ[A-Za-z0-9_-]{12}|AKIA[A-Z0-9]{8}|gh[pous]_[A-Za-z0-9]{8}|team_[A-Za-z0-9]{8}|prj_[A-Za-z0-9]{8}|dpl_[A-Za-z0-9]{8}|\b[0-9]{12}\b|[user]' "$TEMP/h.txt" | sort | uniq -c
+```
+- **description**: `Commit the log, add this session to HISTORY.md and scan it for secrets`
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/220`
 
 ---
