@@ -111,7 +111,7 @@ the notes: open a small `docs/…` PR for them.
 | Thing | Where |
 |---|---|
 | GitHub | `rresnik2/gametime` (public) |
-| Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
+| Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview. A new dynamic page (`src/app/…/[x].tsx`) needs a rewrite in `vercel.json`, or opening its link directly is a 404; `scripts/web-links/rewrites.test.mjs` checks |
 | Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
 | Database | Supabase project `ptswfeemhjkbmhgrjdqj` (us-west-1), GameTime org |
 | Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in at the access portal https://ssoins-7223101eef75d471.portal.us-east-1.app.aws with your AWS Builder ID (Identity Center lives in us-east-1), pick `gametime-streaming`, then switch the console to us-west-2; never the management account or root. The organization also holds an unrelated project's account: give GameTime people access to `gametime-streaming` only, by assigning them to that account in Identity Center (Multi-account permissions → AWS accounts), not by adding them to an existing `<account ID>-AdministratorAccess` group ([decision 019](docs/decisions/019-aws-account-for-streaming.md)) |
