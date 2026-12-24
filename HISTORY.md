@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `8be285d HISTORY.md: Dec 23, #222 reactions (2026-12-23)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `448961d HISTORY.md: Raid button and sheet (#223) (2026-12-23)`
 - **Last updated:** 2026-12-23, 16 Claude Code session(s) in this file
 - **Most recently active session:** "Unblocked work after PR merge" (last active 2026-12-24)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -39,7 +39,7 @@ The full step-by-step record follows, oldest session first.
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
-| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 8 |
+| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 9 |
 
 ## Where each session ended
 
@@ -311,7 +311,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Button appears only on the Ringward stream, and the private channel is joined. Now the sheet's flow.
+> Works both ways with the real host code. I'll publish both changes and update the logs.
 
 ---
 
@@ -104443,7 +104443,7 @@ gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,
 ## Session: Unblocked work after PR merge
 
 - Transcript id: `48645f5a-8d5b-4c93-906c-09e5fdc39bc5`
-- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 07:42
+- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 07:51
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-24 06:11)
@@ -115386,5 +115386,1390 @@ Plan updated: step 6 of 6 is in progress. App actions available now: create_pr.
 ```
 
 </details>
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+| 2026-12-23 | Phase 20: review requested on #219; #220, the game page and filtered feed (#47) |
+| 2026-12-23 | Phase 20: review requested on #220; #221, direct web links |
+| 2026-12-23 | Phase 20: logs pushed; review requested on #221; #222, reactions (#44) |
+| 2026-12-23 | Phase 20: review requested on #222; #223, the Raid button and sheet (#106) |
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+push 0
+## artifact-logs...origin/artifact-logs
+?? .claude/
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 16 session(s), 5.08 MB; updated 'Unblocked work after PR merge' from 48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl
+on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+ HISTORY.md | 1823 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 1818 insertions(+), 5 deletions(-)
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+     10 450901399366
+      3 111111111111
+      2 sk-notification
+      2 73497429+SudipKing@users.noreply.github.com
+      1 viewer@gametime.test
+      1 159271581911
+      1 159271581546
+      1 159271581470
+      1 159271581454
+      1 159271580970
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; git diff 2>/dev/null | grep '^+' | grep -oE ".{60}15927158.{40}" | head -3
+python -I - <<'E'
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+a='#222 reactions (#44) in `gametime-wt-44`, stacked on #202;'
+i=s.index('- **Note:**'); j=s.index('\n',i); n=s[i:j]; assert n.count(a)==1
+s=s[:i]+n.replace(a,a+' #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host;')+s[j:]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git add HISTORY.md 2>/dev/null; git commit -qm "HISTORY.md: Raid button and sheet (#223)"; git log -1 --format='%h %an'
+git -C /c/Users/sncha/gametime-wt-106 status -sb | head -3
+```
+- **description**: `Check flagged numbers, refresh the note and commit HISTORY.md`
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+
+
+<details><summary>Result</summary>
+
+```
+448961d sudip
+## feat/raid-sheet
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 223,
+    "url": "https://github.com/rresnik2/gametime/pull/223",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "Raid button and sheet for Ringward streams (P3-APP-15, #106)",
+    "state": "open",
+    "draft": false,
+    "base": "feat/reactions",
+    "head": "feat/raid-sheet",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 4,
+    "failing": 0,
+    "pending": 4,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "UNSTABLE",
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "Nothing that the base branch requires is outstanding, so auto-merge has nothing to wait for. A merge now would not wait for other checks either, whether running, failing or not yet started.",
+    "auto_archive_on_close": false
+  },
+  "otherBoundPrs": [
+    {
+      "number": 211,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/211",
+      "title": "Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 203,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/203",
+      "title": "Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 219,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/219",
+      "title": "Discover tab: live row and game tiles with live counts (P3-APP-08, #46)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 220,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/220",
+      "title": "Game page and feed filtered to a game (P3-APP-09, #47)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+… [1,875 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; git show HEAD~0 | grep -oE ".{0,70}15927158(1|0)[0-9]{3}.{0,20}" | head -4; git show | grep -c '[user]'; git push -q; echo push $?; sleep 75; gh pr checks 223 -R rresnik2/gametime | cut -f1,2
+```
+- **description**: `Confirm the flagged numbers are harmless, push HISTORY.md, read CI`
+
+<details><summary>Result</summary>
+
+```
+g	0	https://github.com/rresnik2/gametime/actions/runs/51535430700/job/159271581911	
+g	0	https://github.com/rresnik2/gametime/actions/runs/51535430700/job/159271581454	
+g	0	https://github.com/rresnik2/gametime/actions/runs/51535430700/job/159271581546	
+g	0	https://github.com/rresnik2/gametime/actions/runs/51535430700/job/159271581470	
+0
+push 0
+Database (migrations, seed, RLS tests)	pending
+App (lint, typecheck, test, web build)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel Preview Comments	pass
+Vercel – gametime	pending
+Vercel – ringward	pending
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:44)
+
+The Raid button PR is up, and the logs and HISTORY.md are pushed. I'm reading the last CI job, Database, before I wrap up.
+
+**Tool call — `Bash`**
+
+- **command**: `timeout 100 bash -c 'until gh pr checks 223 -R rresnik2/gametime | grep "^Database" | grep -qv pending; do sleep 10; done'; gh pr checks 223 -R rresnik2/gametime | cut -f1,2 | grep -v Vercel`
+- **description**: `Read the result of the last CI job`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The Raid button and sheet (#106) are built in PR #223, stacked on #222, and all five CI jobs pass. Review on #222 is requested, and the log and HISTORY.md are pushed. It hasn't been run against a real Supabase, a real Ringward host or a phone.
+```
+- **ask**: `What should I do next on GameTime?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Request, fix rounds",
+  "line": "Ask Reece to review #223, then make the game repeat its round for late viewers."
+ },
+ {
+  "label": "Request review",
+  "line": "Only ask Reece to review #223, with the merge order; no new code."
+ },
+ {
+  "label": "Request, then Omen",
+  "line": "Ask for review, then build the Omen sheet (#127); leave the round gap."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:44)
+
+I requested Reece's review on #222, then built the Raid button and sheet (#106) in [PR #223](https://github.com/rresnik2/gametime/pull/223). All five CI jobs pass. I haven't tried it against a real Supabase, a real Ringward host or a phone.
+
+**What it does**
+- **Button:** a Raid button sits at the top of the feed card's buttons, only on Ringward streams with raids on.
+- **Sheet:** it shows the 12 slots laid out like the game's rim. You tap one to throw a cannonball, then see your place in line and a 4-second cooldown.
+- **Other answers:** the sheet also covers raid full, raids off, waiting for the next round, and "You can't raid this stream" for blocked viewers. Signed-out viewers go to sign-up.
+
+**Checks**
+- I added 16 tests. The full app suite passes except the two legal-document tests that only fail on Windows.
+- I also went through the main flow in the web build at phone size, against a stand-in for the API and Realtime.
+
+**Points for Reece** (all in the PR description)
+- **Joining mid-round:** the game announces a round only when it starts, so someone who arrives later doesn't know one is on. For them the sheet accepts a throw and lets the game's answer decide. A tap can therefore go out when no round is running, which the ticket says shouldn't happen. The proper fix is for the game to repeat its round now and then.
+- **Between rounds:** the button stays and the sheet waits, as in the mockup. The hosting doc said otherwise, so I updated it.
+- **Raid full:** the mockup lets you tap again straight away, but the server has already started the 4-second cooldown, so the sheet shows that.
+
+**Merge order:** #202, then #222, then #223, switching each one's base to `main` as the one below it merges. I haven't asked Reece to review #223 yet.
+
+The GameTime log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2026-12-24 07:45)
+
+Request, fix rounds
+Ask Reece to review #223, then make the game repeat its round for late viewers
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll ask Reece to review #223, then make the Ringward host repeat its round so late viewers know whether one is on.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Request Reece's review on #223",
+  "status": "in_progress"
+ },
+ {
+  "content": "Read how the host announces rounds",
+  "status": "pending"
+ },
+ {
+  "content": "Make the host repeat its round",
+  "status": "pending"
+ },
+ {
+  "content": "Test the game and app together",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR and check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; gh pr edit 223 -R rresnik2/gametime --add-reviewer rresnik2; gh pr view 223 -R rresnik2/gametime --json reviewRequests,state -q '.state,.reviewRequests[].login'
+gh pr comment 223 -R rresnik2/gametime --body "Ready for review. Merge order: #202, #222, then this one, switching each base to \`main\`. The mid-round question in the description is getting its own small PR on the game's side."
+git fetch -q origin main; git log -1 --oneline FETCH_HEAD; git log --oneline -1 feat/raid-sheet
+git diff --stat FETCH_HEAD feat/raid-sheet -- games/ringward docs/game | tail -5
+cd ../gametime-wt-106; ls games/ringward games/ringward/src games/ringward/src/host; cat games/ringward/src/host/raids.ts
+```
+- **description**: `Request review on #223 and read the host's raid code`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106/games/ringward; grep -rn "RaidHost\|raids\.\|from './raids\|host/raids" src test* --include=*.ts --include=*.mjs | grep -v "^src/host/raids.ts" | cut -c1-200; f=$(ls src/host/*raids*test* test/*raids* 2>/dev/null); echo "$f"; cat $f | head -230; cat package.json | head -40; ls ../../ | grep -i node_modules; ls node_modules | head -3
+```
+- **description**: `Read where the host's raids are used and how they're tested`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/223
+OPEN
+rresnik2
+https://github.com/rresnik2/gametime/pull/223#issuecomment-8025445342
+29a68d1 Batch: nine approved PRs (#177, #180, #181, #198, #199, #201, #204, #210, #213) (#218)
+bd72e36 Raid button and sheet for Ringward streams (P3-APP-15)
+ docs/game/hosting-and-interaction.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+games/ringward:
+README.md
+index.html
+package-lock.json
+package.json
+public
+scripts
+shots.html
+src
+tsconfig.json
+vercel.json
+vite.config.ts
+
+games/ringward/src:
+art.ts
+fx.test.ts
+fx.ts
+game.test.ts
+game.ts
+host
+main.ts
+render.ts
+session.test.ts
+session.ts
+shots.ts
+sound-mix.test.ts
+sound-mix.ts
+sound.ts
+waves.ts
+
+games/ringward/src/host:
+host.test.ts
+host.ts
+panel.ts
+raids.test.ts
+raids.ts
+supabase.ts
+/**
+ * Viewer raids on the host (P2-GAME-07). Launch requests arrive on `ringward:<stream_id>` from the
+ * `ringward-launch` Edge Function (P3-DATA-07), which attaches the viewer's real username and
+ * enforces blocks; only the service role and the stream's owner may send on that channel, so a
+ * viewer can't fake one. The host still runs every request through the rules' `launch()` (round
+ * running, valid slot, cooldown, queue of 8) and broadcasts what happened.
+ *
+ * No DOM or network: messages go out through `send`, so this is unit tested.
+ *
+ * Messages (payloads use snake_case, like the database):
+ * - in  `launch`        { request_id, viewer_id, username, slot }
+ * - out `launch_result` { request_id, viewer_id, result, place?, retry_in? }
+ * - out `round`         { state: 'started', round, ends_in } |
+ *                       { state: 'ended', round, outcome, score, core_breaker, top_raiders }
+ * - out `raids`         { enabled }
+ */
+import {
+  ROUND_SECONDS,
+  cooldownLeft,
+  launch,
+  topRaiders,
+  type Game,
+  type LaunchResult,
+  type Phase,
+} from '../game.ts';
+
+/** Longest username kept from a message; the screen shortens further (12 characters). */
+export const MAX_USERNAME = 32;
+
+export interface LaunchMessage {
+  requestId: string;
+  viewerId: string;
+  username: string;
+  slot: number;
+}
+
+export type RaidResult = LaunchResult | 'raids-off';
+
+export interface LaunchReply {
+  request_id: string;
+  viewer_id: string;
+  result: RaidResult;
+  /** Place in the queue when queued: 1 spawns next. */
+  place?: number;
+  /** Seconds until this viewer may launch again, when refused for cooldown. */
+  retry_in?: number;
+}
+
+export type
+… [5,395 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+grep: test*: No such file or directory
+src/host/host.ts:358:        detail: state.error ?? 'Sign in with your GameTime account to host raids. Solo and local duo work without it.',
+src/host/raids.test.ts:5:import { MAX_USERNAME, RaidHost, cleanUsername, handleLaunch, parseLaunch, type LaunchMessage } from './raids.ts';
+src/host/raids.test.ts:77:  const raidHost = new RaidHost(game, (event, payload) => sent.push({ event, payload }), () => raids);
+src/main.ts:32:import { RaidHost } from './host/raids.ts';
+src/main.ts:98:const raids = new RaidHost(game, (event, payload) => host.send(event, payload), () => host.raidsEnabled());
+src/main.ts:102:    const reply = raids.onLaunch(payload);
+src/main.ts:105:  onRaidsChanged: (enabled) => raids.raidsChanged(enabled),
+src/main.ts:106:  onConnected: () => raids.resync(host.raidsEnabled()),
+src/main.ts:204:  raids.afterUpdate();
+src/host/raids.test.ts
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { MAX_CRACKS, RAID_QUEUE_MAX, VIEWER_COOLDOWN_SECONDS, createGame, startRound, update, type Game } from '../game.ts';
+import { MAX_USERNAME, RaidHost, cleanUsername, handleLaunch, parseLaunch, type LaunchMessage } from './raids.ts';
+
+function playing(): Game {
+  const game = createGame(() => 0.5);
+  startRound(game);
+  game.untilSpawn = 999; // Keep the queue still so tests control it.
+  return game;
+}
+
+function msg(username: string, slot = 3, n = 1): LaunchMessage {
+  return { requestId: `r${n}`, viewerId: `v-${username}`, username, slot };
+}
+
+function wire(payload: Record<string, unknown> = {}) {
+  return { request_id: 'r1', viewer_id: 'v1', username: 'nova', slot: 3, ...payload };
+}
+
+test('a launch is queued with its place in line', () => {
+  const game = playing();
+  assert.deepEqual(handleLaunch(game, msg('nova'), true), { request_id: 'r1', viewer_id: 'v-nova', result: 'queued', place: 1 });
+  assert.equal(handleLaunch(game, msg('orbitcat', 5, 2), true).place, 2);
+  assert.deepEqual(game.raidQueue.map((l) => l.by), ['nova', 'orbitcat']);
+});
+
+test('raids off refuses every launch without touching the queue', () => {
+  const game = playing();
+  assert.equal(handleLaunch(game, msg('nova'), false).result, 'raids-off');
+  assert.equal(game.raidQueue.length, 0);
+});
+
+test('a second launch inside the cooldown says how long to wait', () => {
+  const game = playing();
+  handleLaunch(game, msg('nova'), true);
+  game.elapsed += 1.5;
+  const reply = handleLaunch
+… [7,234 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106/games/ringward; sed -n 88,112p src/main.ts; sed -n 170,225p src/main.ts; grep -n -i "pause\|hidden\|visib" src/*.ts src/host/*.ts | head -20; grep -n "  send(" -A12 src/host/host.ts; grep -n "ROUND_SECONDS =" src/game.ts; for d in /c/Users/sncha/gametime /c/Users/sncha/gametime-wt-*; do [ -d $d/games/ringward/node_modules ] && echo "$d $(cmp $d/games/ringward/package-lock.json package-lock.json && echo same)"; done; grep -n "games/ringward" ../../AGENTS.md | cut -c1-250; grep -n "resends\|raids.ts" -r ../../docs ../../*.md README.md | cut -c1-200; sed -n 1,30p scripts/send-launches.mjs
+```
+- **description**: `Read the game loop, pausing and where dependencies are installed`
+
+<details><summary>Result</summary>
+
+```
+canvas.addEventListener('pointermove', (e) => {
+  pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
+});
+canvas.addEventListener('pointerdown', (e) => {
+  sound.unlock();
+  pointerAngle = Math.atan2(e.clientY - layout.cy, e.clientX - layout.cx);
+  startOrRestart();
+});
+// Viewer raids (P2-GAME-07): launches from the stream channel go through the rules' launch().
+// The callbacks only run after setup, so `host` exists by then.
+const raids = new RaidHost(game, (event, payload) => host.send(event, payload), () => host.raidsEnabled());
+const host = setupHost({
+  onMessage: (event, payload) => {
+    if (event !== 'launch') return;
+    const reply = raids.onLaunch(payload);
+    if (reply) host.showRaid(`Last raid: ${reply.result}${reply.place ? ` (#${reply.place} in line)` : ''}`);
+  },
+  onRaidsChanged: (enabled) => raids.raidsChanged(enabled),
+  onConnected: () => raids.resync(host.raidsEnabled()),
+});
+
+window.addEventListener('keydown', (e) => {
+  if (isTyping(e.target, e.key)) return; // Typing in the host panel's sign-in form.
+  const k = e.key.toLowerCase();
+  keys.add(k);
+ */
+function drawFpsMeter(): void {
+  if (frameMs.length === 0) return;
+  const avg = frameMs.reduce((a, b) => a + b, 0) / frameMs.length;
+  const worst = Math.max(...frameMs);
+  const draw = drawMs.reduce((a, b) => a + b, 0) / Math.max(1, drawMs.length);
+  const lines = [
+    `${(1000 / avg).toFixed(0)} fps`,
+    `worst ${worst.toFixed(1)} ms`,
+    `draw ${draw.toFixed(1)} ms`,
+    `${canvas.width}×${canvas.height}`,
+  ];
+  ctx.save();
+  ctx.font = '600 13px ui-monospace, Consolas, monospace';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  ctx.fillRect(8, 8, 128, lines.length * 17 + 8);
+  ctx.fillStyle = avg > 17.5 ? '#FF7A6B' : '#B8F2C8';
+  lines.forEach((line, i) => ctx.fillText(line, 14, 13 + i * 17));
+  ctx.restore();
+}
+
+function frame(now: number): void {
+  pushSample(frameMs, now - lastTime);
+  const dt = Math.min(MAX_STEP, (now - lastTime) / 1000);
+  lastTime = now;
+  const workStart = performance.now();
+
+  if (autopilot && game.phase !== 'playing' && now - endedAt > 2500) beginRound();
+  if (game.phase === 'playing') simulateViewers(dt);
+
+  const wasPlaying = game.phase === 'playing';
+  update(game, autopilot ? autopilotInputs(game) : playerInputs(), dt);
+  raids.afterUpdate();
+  if (wasPlaying && game.phase !== 'playing') {
+    endedAt = now;
+    recordRound(session, game, !autopilot);
+  }
+  sound.update(game, 
+… [6,526 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git worktree add -q -b feat/ringward-repeat-round ../gametime-wt-round FETCH_HEAD; cd ../gametime-wt-round; git log -1 --oneline
+powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path 'C:\\Users\\sncha\\gametime-wt-round\\games\\ringward\\node_modules' -Target 'C:\\Users\\sncha\\gametime-wt-104\\games\\ringward\\node_modules' | Out-Null"
+cat > /c/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/ed.py <<'E'
+def sub(p,*prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a,s.count(a)); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+python - <<'E'
+import sys; sys.path.insert(0,'C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad')
+from ed import sub
+sub('games/ringward/src/host/raids.ts',
+(""" *                       { state: 'ended', round, outcome, score, core_breaker, top_raiders }
+""",""" *                       { state: 'ended', round, outcome, score, core_breaker, top_raiders } |
+ *                       { state: 'waiting', round? }: no round is on (`round`: the last one played)
+ *   `started` or `waiting` is repeated every REPEAT_SECONDS, for viewers who arrive later.
+"""),
+("export const MAX_USERNAME = 32;\n","""export const MAX_USERNAME = 32;
+
+/** How often the round is repeated: a viewer who just arrived knows within this long if one is on. */
+export const REPEAT_SECONDS = 10;
+"""),
+("  private scoreBefore = 0;\n","  private scoreBefore = 0;\n  /** When the round was last sent (ms, `afterUpdate`'s clock). */\n  private sentAt: number | null = null;\n"),
+("  /** Call after every `update()`: announces rounds starting and ending. */\n  afterUpdate(): void {",
+"""  /**
+   * Call after every `update()`: announces rounds starting and ending, and repeats what's true now.
+   * `now` is a real clock in ms, because the game's own stands still between rounds.
+   */
+  afterUpdate(now: number = performance.now()): void {"""),
+("""      this.round += 1;
+      this.send('round', { state: 'started', round: this.round, ends_in: Math.round(ROUND_SECONDS - game.elapsed) });
+    }
+""","""      this.round += 1;
+      this.sendRound();
+      this.sentAt = now;
+    } else if (this.phase === 'playing' && game.phase !== 'playing') {
+      this.sentAt = now; // `ended` went out just now.
+    }
+    this.sentAt ??= now;
+    if (now - this.sentAt >= REPEAT_SECONDS * 1000) {
+      this.sendRound();
+      this.sentAt = now;
+    }
+"""),
+("so send what's true now (the raids switch, and the round if one is running).","so send what's true now (the raids switch, and whether a round is on)."),
+("""    if (this.game.phase === 'playing') {
+      this.send('round', {
+        state: 'started',
+        round: this.round,
+        ends_in: Math.round(ROUND_SECONDS - this.game.elapsed),
+      });
+    }
+  }
+""","""    this.sendRound();
+  }
+
+  /** Whether a round is on right now. */
+  private sendRound(): void {
+    const { game, round } = this;
+    if (game.phase === 'playing') {
+      this.send('round', { state: 'started', round, ends_in: Math.round(ROUND_SECONDS - game.elapsed) });
+    } else {
+      this.send('round', round > 0 ? { state: 'waiting', round } : { state: 'waiting' });
+    }
+  }
+"""))
+sub('games/ringward/src/main.ts',("  raids.afterUpdate();","  raids.afterUpdate(now);"))
+sub('games/ringward/src/host/raids.test.ts',
+("import { MAX_USERNAME, RaidHost,","import { MAX_USERNAME, REPEAT_SECONDS, RaidHost,"),
+("test('nothing is announced while idle on the title card', () => {","test('nothing is announced at once on the title card', () => {"),
+("  assert.deepEqual(idle.sent, [{ event: 'raids', payload: { enabled: true } }], 'no round between rounds');\n});\n",
+"""  assert.deepEqual(idle.sent, [
+    { event: 'raids', payload: { enabled: true } },
+    { event: 'round', payload: { state: 'waiting' } },
+  ], 'no round yet');
+});
+
+test('the round is repeated for viewers who arrive later, and only every REPEAT_SECONDS', () => {
+  const REPEAT = REPEAT_SECONDS * 1000;
+  const game = createGame(() => 0.5);
+  const { sent, raidHost } = host(game);
+  const rounds = () => sent.splice(0).map((m) => [m.payload.state, m.payload.round, m.payload.ends_in]);
+  const run = (from: number, to: number) => {
+    for (let now = from; now < to; now += 100) raidHost.afterUpdate(now);
+  };
+
+  run(0, REPEAT);
+  assert.deepEqual(rounds(), []);
+  raidHost.afterUpdate(REPEAT);
+  assert.deepEqual(rounds(), [['waiting', undefined, undefined]], 'on the title card');
+
+  startRound(game);
+  game.elapsed = 0;
+  raidHost.afterUpdate(REPEAT + 5_000);
+  assert.deepEqual(rounds(), [['started', 1, 120]]);
+  game.elapsed = 10;
+  run(REPEAT + 5_100, 2 * REPEAT + 5_000);
+  assert.deepEqual(rounds(), [], 'counted from the last message');
+  raidHost.afterUpdate(2 * REPEAT + 5_000);
+  assert.deepEqual(rounds(), [['started', 1, 110]], 'with the time left now');
+
+  game.cracks = MAX_CRACKS;
+  update(game, [], 1 / 60);
+  const over = 2 * REPEAT + 6_000;
+  raidHost.afterUpdate(over);
+  assert.deepEqual(rounds(), [['ended', 1, undefined]]);
+  run(over + 100, over + REPEAT);
+  assert.deepEqual(rounds(), []);
+  raidHost.afterUpdate(over + REPEAT);
+  assert.deepEqual(rounds(), [['waiting', 1, undefined]], 'the results are sent only once');
+});
+"""))
+sub('docs/game/hosting-and-interaction.md',
+("top_raiders: [{username, launched, cracks}]}` |","top_raiders: [{username, launched, cracks}]}` or `{state: 'waiting', round?}` (no round is on; `round` is the last one played) |"),
+("After every join or rejoin the host\n  resends `raids` and, mid-round, `round` `started`, because messages sent while disconnected are\n  dropped.","After every join or rejoin the host\n  resends `raids` and `round` (`started` or `waiting`), because messages sent while disconnected are\n  dropped. It also repeats `round` every 10 s (Dec 23, 2026), so a viewer who arrives m
+… [3,810 more characters cut]
+```
+- **description**: `Branch from main, make the host repeat its round, adjust the app, run both test sets`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+29a68d1 Batch: nine approved PRs (#177, #180, #181, #198, #199, #201, #204, #210, #213) (#218)
+Once connected, viewer launches from the app arrive on that channel (P2-GAME-07). Each one goes
+through the rules' `launch()` (round on, valid slot, 4 s cooldown per viewer id, queue of 8) and
+the host broadcasts the result, round starts and ends, and the final bonk and top raiders. After
+every join or rejoin it resends the raids switch and the running round, since anything sent while
+disconnected is dropped. The panel's **Viewer raids** switch turns raids off and on at once and
+saves to `game_sessions.raids_enabled` (one save at a time, always the latest value; a failed save
+puts the switch back to what the database has); it also shows the last launch's result. Message formats: `src/host/raids.ts` and
+[hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md).
+
+ℹ tests 96
+ℹ suites 0
+ℹ pass 96
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1987.6491
+gametsc 0
+tsc 0
+Tests:       17 passed, 17 total
+ docs/game/hosting-and-interaction.md  |  7 +++---
+ games/ringward/README.md              |  3 ++-
+ games/ringward/src/host/raids.test.ts | 44 ++++++++++++++++++++++++++++++++---
+ games/ringward/src/host/raids.ts      | 44 ++++++++++++++++++++++++++---------
+ games/ringward/src/main.ts            |  2 +-
+ 5 files changed, 81 insertions(+), 19 deletions(-)
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/__tests__/raid.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/use-raid.ts', LF will be replaced by CRLF the next time Git touches it
+ AGENTS.md                                  |  2 +-
+ docs/game/hosting-and-interaction.md       |  4 ++--
+ src/features/raids/__tests__/raid.test.tsx | 12 ++++++++++++
+ src/features/raids/api.ts                  |  6 +++++-
+ src/features/raids/use-raid.ts             | 14 +++++++++-----
+ 5 files changed, 29 insertions(+), 9 deletions(-)
+ M docs/game/hosting-and-interaction.md
+ M games/ringward/README.md
+ M games/ringward/src/host/raids.test.ts
+ M games/ringward/src/host/raids.ts
+ M games/ringward/src/main.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:47)
+
+Both sides pass their tests. Now a check of the two together: the app's web build against the game's real host code, with the viewer arriving mid-round.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+python -I - "$S" <<'E'
+import sys; S=sys.argv[1]
+t=open(S+'/stub106.mjs',encoding='utf-8').read()
+def r(a,b):
+    global t; assert t.count(a)==1,(a,t.count(a)); t=t.replace(a,b)
+r("if (p === '/__host') {","""if (p === '/__game') { if (args.do === 'start') { startRound(game); game.untilSpawn = 999; } if (args.do === 'end') { game.cracks = MAX_CRACKS; } return json(200, { phase: game.phase, elapsed: game.elapsed, log }); }
+  if (p === '/__host') {""")
+r("  if (p === '/__sent')","  if (p === '/functions/v1/ringward-launch-old') return json(200, {});\n  if (p === '/__sent')")
+r("""    setTimeout(() => cast('launch_result', mode === 'full' ? { request_id, viewer_id, result: 'full' } : { request_id, viewer_id, result: 'queued', place: 3 }), 400);""","""    setTimeout(() => raids.onLaunch({ request_id, viewer_id, username: 'tester', slot: args.slot }), 200);""")
+t+="""
+import { MAX_CRACKS, createGame, startRound, update } from 'file:///C:/Users/sncha/gametime-wt-round/games/ringward/src/game.ts';
+import { RaidHost } from 'file:///C:/Users/sncha/gametime-wt-round/games/ringward/src/host/raids.ts';
+const game = createGame(); const log = []; const raids = new RaidHost(game, (e, p) => { log.push([Date.now(), e, p.state ?? p.result, p.ends_in]); cast(e, p); }, () => true);
+let last = performance.now(); setInterval(() => { const now = performance.now(); update(game, [], (now - last) / 1000); last = now; raids.afterUpdate(now); }, 16);
+"""
+open(S+'/stub-round.mjs','w',encoding='utf-8').write(t)
+p='C:/Users/sncha/Sudip-Portfolio/.claude/launch.json'
+s=open(p,encoding='utf-8',newline='').read(); k='"configurations": ['; i=s.index(k)+len(k)
+open(p,'w',encoding='utf-8',newline='').write(s[:i]+' {"name":"round","runtimeExecutable":"node","runtimeArgs":["%s/stub-round.mjs","%s/web106"],"port":8087},'%(S,S)+s[i:])
+E
+grep -n "const cast\|const socks\|const topics" $S/stub-round.mjs | cut -c1-60
+(cd /c/Users/sncha/gametime-wt-106; TEMP="$(cygpath -w $S/tmp106)" TMP="$(cygpath -w $S/tmp106)" EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8087 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=stub npx expo export --platform web --output-dir "$S/web106" --max-workers 2 > "$S/export106.log" 2>&1; echo "export $?") &
+(cd /c/Users/sncha/gametime-wt-round/games/ringward; npx vite build --outDir "$S/ringward-dist" --emptyOutDir 2>&1 | tail -2) & wait
+```
+- **description**: `Build the app and game, and wire the real host code into the stand-in`
+- **timeout**: `300000`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `round`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await fetch('/__game',{method:'POST',body:'{\"do\":\"start\"}'}).then(r=>r.json()); await new Promise(r=>setTimeout(r,4000)); localStorage.getItem('sb-127-auth-token')?.length"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "scroll",
+   "coordinate": [
+    180,
+    400
+   ],
+   "scroll_direction": "down",
+   "scroll_amount": 8
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));const lab=()=>document.querySelector('[aria-label^=\"Raid\"]')?.getAttribute('aria-label');const t0=Date.now();const seen=[];let prev;while(Date.now()-t0<14000){const l=lab();if(l!==prev){seen.push([Date.now()-t0,l]);prev=l;}if(l==='Raid Ringward, round on')break;await wait(50);}const g=await fetch('/__game',{method:'POST',body:'{}'}).then(r=>r.json());({seen,phase:g.phase,elapsed:g.elapsed,log:g.log.map(x=>x.slice(1))})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    414,
+    491
+   ],
+   "action_summary": "Opens the Raid sheet"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await wait(700);document.querySelector('[aria-label=\"Throw from 3 o\\'clock\"]').click();await wait(900);const txt=()=>document.querySelector('[aria-modal]')?.innerText;const a=txt();await fetch('/__game',{method:'POST',body:'{\"do\":\"end\"}'});await wait(400);({queued:a,after:txt()})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+4:const socks = new Set(); let me = null, mode = 'ok', sessi
+5:const cast = (event, payload) => { for (const s of socks) 
+
+[32m✓ built in 421ms[39m
+export 0
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "f4019a9c-b96c-46bb-887f-740a1598d397",
+  "port": 8087,
+  "name": "round",
+  "reused": false,
+  "previewId": "preview-local_133fb1b3-a656-4d5c-8ee6-17e1848ad3b6",
+  "tabId": "tab-5",
+  "paneGeneration": "985d0237"
+}
+Server started on port 8087. Opened tab "tab-5" at http://localhost:8087. Use tabId "tab-5" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+link [ref_74129]
+ generic "Log in" [ref_74130]
+heading "What do you play?" [ref_74131]
+generic "Pick 3 or more. We'll find live streams for them." [ref_74132]
+generic "Search games" [ref_74133]
+textbox "Search games" [ref_74134] placeholder="Search games"
+generic "Loading games" [ref_74135]
+generic "0 picked" [ref_74136]
+button "Pick 3 more" [ref_74137] type="button"
+ generic "Pick 3 more" [ref_74138]
+
+New in the console:
+[error] Access to fetch at 'http://127.0.0.1:8087/rest/v1/games?select=id%2Cslug%2Cname%2Ccolor%2Ccover_art_url%2Cis_original&order=is_original.desc%2Cname.asc' from origin 'http://localhost:8087' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A
+[error] Failed to load resource: net::ERR_FAILED
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 429
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:scroll] scrolled down at the middle of the view, not at your coordinate: you have no screenshot of the tab as it is now, so what you aimed at may not have scrolled. Take one (computer{action:"screenshot"}) before clicking by `coordinate`
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: 
+… [1,897 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:48)
+
+The late viewer learned about the round from the host's 10-second repeat. Now I'll throw, end the round, then arrive between rounds.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    414,
+    491
+   ],
+   "action_summary": "Opens the Raid sheet"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));window.txt=()=>document.querySelector('[aria-modal]')?.innerText.replace(/\\n+/g,' | ');await wait(700);document.querySelector('[aria-label=\"Throw from 3 o\\'clock\"]').click();await wait(900);const a=txt();await fetch('/__game',{method:'POST',body:'{\"do\":\"end\"}'});await wait(400);({queued:a,after:txt()})"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "scroll",
+   "coordinate": [
+    180,
+    400
+   ],
+   "scroll_direction": "down",
+   "scroll_amount": 8
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));const lab=()=>document.querySelector('[aria-label^=\"Raid\"]')?.getAttribute('aria-label');const seen=[];let p;for(let i=0;i<240;i++){const l=lab();if(l!==p){seen.push([i*50,l]);p=l}if(l==='Raid, next round soon')break;await wait(50)}document.querySelector('[aria-label^=\"Raid\"]').click();await wait(600);({seen,sheet:document.querySelector('[aria-modal]')?.innerText.replace(/\\n+/g,' | '),log:(await fetch('/__game',{method:'POST',body:'{}'}).then(r=>r.json())).log.map(x=>x.slice(1).join(' '))})"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106; npx jest -w 2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›" | sort -u; npx eslint src/features/raids; echo lint $?; grep -n "raids.ts\|repeat" AGENTS.md | cut -c1-120; grep -n "Ringward" ../gametime-wt-round/PHASE_3_PLAN.md | cut -c1-140 | head
+```
+- **description**: `Run the full app suite on the updated #223`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (414, 491)
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] {
+  "after": "Raid | Round 1 over |  | Pick a spot on the barrel. Your cannonball flies in from there with your name on it. |  | 12 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |  | Waiting for the next round | Raids open when pixelpilot starts it.",
+  "queued": "Raid | Round 1 · 1:39 left |  | Pick a spot on the barrel. Your cannonball flies in from there with your name on it. |  | 12 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 4 | Your cannonball is next | Watch the stream: it lands in a few seconds."
+}
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 94x203 0.2-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Cla
+… [1,490 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+Tests:       2 failed, 267 passed, 269 total
+lint 0
+106:  frames you touched, check them against the brief, fix, repeat until a pass finds nothing, and
+132:| Reactions | `src/features/reactions/` (P3-APP-06, #44): `use-reactions.ts` (the on-screen card's heart count, send
+39:- [x] **P3-GAME-02 (#64)** Ringward sound, moved into Phase 2 (decision 021), merged Dec 7, 2026
+40:- [x] **P3-GAME-04 (#66)** Ringward production deploy and `play_url`, closed Dec 8, 2026
+44:- [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
+84:- [x] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:50)
+
+Works both ways with the real host code. I'll publish both changes and update the logs.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `f4019a9c-b96c-46bb-887f-740a1598d397`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cp $S/launch.orig.json /c/Users/sncha/Sudip-Portfolio/.claude/launch.json
+cat > $S/prround.md <<'E'
+The game announced a round only when it started or ended, so a viewer who opened a Ringward stream mid-round had no way to know one was on. Follow-up to #223 (Raid button and sheet), which raised this.
+
+**On `main`, can merge in any order with #223.** Both edit `docs/game/hosting-and-interaction.md`, in different places.
+
+## What changes
+- While connected, the host repeats the round every 10 s: `started` with the time left during a round, or the new `{ state: 'waiting', round? }` between rounds.
+- After a (re)join it also sends `waiting` when no round is on. Before, it sent only a running round.
+- `ended`, with the results, is still sent once.
+
+#223 now reads `waiting`, and corrects its clock if a repeat differs by 2 s or more. Its sheet still accepts a throw until the first message arrives, at most 10 s after joining while the host is connected.
+
+**Cost:** one more Realtime message every 10 s per live Ringward stream, delivered to each signed-in viewer watching it. `REPEAT_SECONDS` in `raids.ts` sets the interval.
+
+## Tests
+One new test and one extended. All 96 game tests, the typecheck and the build pass.
+
+I also ran #223's web build against this branch's host code, with a stand-in for Realtime and the Edge Function: a viewer arriving mid-round saw it on at the next repeat and could throw, and one arriving between rounds saw "Waiting for the next round".
+
+Not run through a real Supabase Realtime channel.
+E
+cd /c/Users/sncha/gametime-wt-round; git add docs games; git commit -qm "Ringward host repeats its round for viewers who arrive later" ; git status --short; git push -q -u origin feat/ringward-repeat-round 2>/dev/null; echo push $?
+U=$(gh pr create -R rresnik2/gametime --base main --head feat/ringward-repeat-round --title "Ringward: repeat the round for viewers who arrive later" --body-file $S/prround.md); echo $U; N=${U##*/}
+cd ../gametime-wt-106; git add -u 2>/dev/null; git commit -qm "Raid sheet: follow the round the host repeats"; git push -q 2>/dev/null || git push -q origin HEAD:feat/raid-sheet; git log -1 --format=%h; git ls-remote origin feat/raid-sheet | cut -c1-7
+N=$N python -I - "$S" <<'E'
+import sys,os; p=sys.argv[1]+'/pr106.md'; n=os.environ['N']
+s=open(p,encoding='utf-8').read(); i=s.index('- **Joining mid-round:**'); j=s.index('- **Between rounds**')
+s=s[:i]+f"- **Joining mid-round:** #{n} makes the game repeat its round every 10 s, so a late viewer soon knows whether one is on. Until the first message arrives, the slots still accept a throw and the host's answer settles it, so a tap can go out with no round on (the ticket says it shouldn't) and cost the viewer the 4 s cooldown. Without #{n}, that lasts until the next round starts or ends.\n"+s[j:]
+s=s.replace('16 new tests.','17 new tests.')
+open(p,'w',encoding='utf-8').write(s)
+E
+gh pr edit 223 -R rresnik2/gametime --body-file $S/pr106.md
+gh pr comment 223 -R rresnik2/gametime --body "The mid-round fix is #$N, on \`main\`. I pushed a small commit here so the app reads the repeated round; the description is updated."
+git -C /c/Users/sncha/gametime-wt-round log -1 --format=%h
+```
+- **description**: `Commit and push both branches, open the game PR, update #223`
+
+<details><summary>Result</summary>
+
+```
+Server f4019a9c-b96c-46bb-887f-740a1598d397 stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+push 0
+https://github.com/rresnik2/gametime/pull/224
+3f1a692
+3f1a692
+https://github.com/rresnik2/gametime/pull/223
+https://github.com/rresnik2/gametime/pull/223#issuecomment-8025595082
+5d12741
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__bind_pr`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/224`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'E'
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+U='https://github.com/rresnik2/gametime/pull/'
+def r(a,b):
+    global s; assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+r('2026-12-23 (Raid button and sheet built in #223;','2026-12-23 (Ringward repeats its round in #224; Raid button and sheet built in #223;')
+a='The full fix is for the game to repeat its round now and then.\n'
+r(a,a+f'''- *"Request, fix rounds / Ask Reece to review #223, then make the game repeat its round for late viewers"*: requested Reece's review on #223, then fixed the gap on the game's side.
+  - **Fixed:** [#224]({U}224) (`5d12741`, on `main`, can merge in any order with #223): the game now repeats every 10 s whether a round is on, with the time left, and says so when it reconnects between rounds too. The results still go out once.
+  - **Changed:** #223 (`3f1a692`) reads the repeated message. Its sheet still accepts a throw until the first one arrives, 10 s at most while the game is connected.
+  - **Analysis (checked):** all 96 game tests pass, and 267 of 269 app tests (the other two are the Windows-only legal ones). I ran #223's web build against the game's real host code: a viewer arriving mid-round saw the round at the next repeat and could throw, and one arriving between rounds saw "Waiting for the next round". Not run through a real Supabase channel.
+''')
+r('the Raid button and sheet (#106), the same way.',f'the Raid button and sheet (#106), the same way. [#224]({U}224), the game repeating its round, is on `main` and can go in any time.')
+i=s.index('## 5. Bug fixes'); print(s[i:i+900])
+s=s.rstrip('\n')+'\n| 2026-12-23 | Phase 20: review requested on #223; #224, Ringward repeats its round |\n'
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+gh pr checks 224 -R rresnik2/gametime | cut -f1,2; echo; gh pr checks 223 -R rresnik2/gametime | cut -f1,2
+```
+- **description**: `Update the GameTime log and read CI on both PRs`
+
+<details><summary>Result</summary>
+
+```
+Bound rresnik2/gametime#224 to this session.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+## 5. Bug fixes
+
+| Bug | Cause | Fix | Date / commit |
+|---|---|---|---|
+| Ringward at 55�57 fps at 1080p | Full-screen `multiply` blend for the sepia wash every frame | Moved the wash to a CSS layer over the canvas | Nov 28, `caf4a77` ([#120](https://github.com/rresnik2/gametime/pull/120)) |
+| CI build work landed on the wrong branch | #117 was stacked on #116 and never retargeted to `main` | Replayed #117's commit onto `main` in #119; closed the conflicting #118 | Nov 28, `3c34fbf` ([#119](https://github.com/rresnik2/gametime/pull/119)) |
+| Game-sessions test run failed in CI | Typo in the test fixtures from a find-and-replace | Qualified the last fixture insert, no bare select | Nov 29, `6ee4f59` ([#123](https://github.com/rresnik2/gametime/pull/123)) |
+| Best score saved in the browser | Went against the ticket's "no saves" rule | Best score kept for the session only | Dec 2, `2daf2c
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Game (Ringward typecheck, test, build)	pending
+Edge Functions (Deno lint, check)	pass
+Vercel Preview Comments	pass
+Engine (session rules, Biosphere end to end)	pending
+Vercel – gametime	pending
+Vercel – ringward	pending
+
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pending
+Engine (session rules, Biosphere end to end)	pending
+Game (Ringward typecheck, test, build)	pending
+Vercel Preview Comments	pass
+Vercel – gametime	pending
+Vercel – ringward	pending
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'E'
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'
+i=s.index('## 5. Bug fixes'); j=s.index('## 6.',i); k=s.rindex('|',i,j)+1
+s=s[:k]+nl+"| Viewers who joined a Ringward stream mid-round couldn't tell a round was on (in review) | The game announced a round only when it started or ended | It repeats whether a round is on every 10 s | Dec 23, `5d12741` ([#224](https://github.com/rresnik2/gametime/pull/224)) |"+s[k:]
+open(p,'w',encoding='utf-8',newline='').write(s)
+E
+git diff --stat 2>/dev/null; git add logs/artifact-5-gametime.md 2>/dev/null; git commit -qm "Artifact 5 log: #224 Ringward repeats its round"; git push -q; echo push $?
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo 'C:\Users\sncha\gametime-wt-history'
+cd ../gametime-wt-history
+python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for f in ['[id removed]','[id removed]','[account redacted]','[account redacted]']: s=s.replace(f,'[id removed]')
+s=re.sub(r'[removed]\w*|ssoins-[0-9a-f]{16}','[removed]',s); s=re.sub('sudip'+r'c(?=@|\b)','[user]',s)
+a='not yet tried against a real host;'
+i=s.index('- **Note:**'); j=s.index('\n',i); n=s[i:j]; assert n.count(a)==1
+s=s[:i]+n.replace(a,a+' #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`;')+s[j:]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git diff 2>/dev/null | grep '^+' | grep -oiE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b[0-9]{12}\b|gh[pousr]_[A-Za-z0-9]{10,}|sk-[A-Za-z0-9-]{12,}|AKIA[A-Z0-9]{8,}|eyJ[A-Za-z0-9_-]{15,}|sb_secret\w+" | sort | uniq -c
+```
+- **description**: `Finish and push the log, refresh and scan HISTORY.md`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for n in 223 224; do (timeout 280 bash -c "until ! gh pr checks $n -R rresnik2/gametime | grep -v Vercel | grep -q pending; do sleep 12; done"; echo "#$n"; gh pr checks $n -R rresnik2/gametime | cut -f1,2 | grep -v Vercel) & done; wait
+```
+- **description**: `Read the CI results for both PRs`
+- **timeout**: `300000`
 
 ---
