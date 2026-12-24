@@ -123,6 +123,11 @@ one's base is `main` before merging, see AGENTS.md)
 - [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
+  `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
+  "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
+  pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
+  page (#47) use them
 - [x] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
   shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
   counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared
