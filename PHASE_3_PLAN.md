@@ -99,6 +99,9 @@ hosted project yet: merge and push #216's older `20261220000300` first
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #202:
+  `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts
+  float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;

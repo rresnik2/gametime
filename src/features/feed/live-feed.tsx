@@ -28,6 +28,7 @@ import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import type { ChatMessage } from '@/features/chat/chat-list';
 import { onBlockChange } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
+import { useReactions } from '@/features/reactions/use-reactions';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
@@ -106,6 +107,8 @@ export function LiveFeed() {
     (open: boolean) => setChatOpenFor(open && active ? active.stream_id : null),
     [active],
   );
+  // Hearts for the card on screen (P3-APP-06), on their own Realtime channel like chat.
+  const reactions = useReactions(active?.stream_id ?? '', !!active && !active.ended && playbackAllowed);
   // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
   useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
 
@@ -373,6 +376,7 @@ export function LiveFeed() {
                 chatOpen={index === activeIndex && chatOpen}
                 chatDocked={chatDocked}
                 onChatOpenChange={setChatOpen}
+                reactions={index === activeIndex && !onEndCard ? reactions : undefined}
                 onMore={item.streamer_id === viewerId ? undefined : openStreamActions}
                 onMessageActions={openMessageActions}
               />
