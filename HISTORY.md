@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `40df5e5 HISTORY.md: Dec 23, #220 game page (2026-12-23)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `c73f954 HISTORY.md: Dec 23, #221 direct web links (2026-12-23)`
 - **Last updated:** 2026-12-23, 16 Claude Code session(s) in this file
 - **Most recently active session:** "Unblocked work after PR merge" (last active 2026-12-24)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -39,7 +39,7 @@ The full step-by-step record follows, oldest session first.
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
-| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 4 |
+| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 6 |
 
 ## Where each session ended
 
@@ -311,7 +311,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The push had landed; only the tracking setup was missing. [#221](https://github.com/rresnik2/gametime/pull/221) is open, so now the log and history.
+> The history script has to run from this session's own folder, so I'll rerun it there while CI finishes.
 
 ---
 
@@ -104443,7 +104443,7 @@ gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,
 ## Session: Unblocked work after PR merge
 
 - Transcript id: `48645f5a-8d5b-4c93-906c-09e5fdc39bc5`
-- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 07:04
+- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 07:23
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-24 06:11)
@@ -111930,5 +111930,1648 @@ git diff HEAD 2>/dev/null | grep '^+' > "$TEMP/h.txt"; wc -l < "$TEMP/h.txt"; gr
 gh pr checks 221 -R rresnik2/gametime 2>/dev/null | cut -f1,2
 ```
 - **description**: `Update the log and HISTORY.md, scan for secrets, check CI`
+
+<details><summary>Result</summary>
+
+```
+394:## 5. Bug fixes
+395-
+396-| Bug | Cause | Fix | Date / commit |
+397-|---|---|---|---|
+398-| Ringward at 55–57 fps at 1080p | Full-screen `multiply` blend for the sepia wash every frame | Moved the wash to a CSS layer over the canvas | Nov 28, `caf4a77` ([#120](https://github.com/rresnik2/gametime/pull/120)) |
+399-| CI build work landed on the wrong branch | #117 was stacked on #116 and never retargeted to `main` | Replayed #117's commit onto `main` in #119; closed the conflicting #118 | Nov 28, `3c34fbf` ([#119](https://github.com/rresnik2/gametime/pull/119)) |
+400-| Game-sessions test run failed in CI | Typo in the test fixtures from a find-and-replace | Qualified the last fixture insert, no bare select | Nov 29, `6ee4f59` ([#123](https://github.com/rresnik2/gametime/pull/123)) |
+| Bug | Cause | Fix | Date / commit |
+4
+397:## 5. Bug fixes
+398-
+399-| Bug | Cause | Fix | Date / commit |
+400-|---|---|---|---|
+401-| Profile links opened directly on the web were a 404 | No rule told Vercel to serve the profile page for a given name | Rewrites in `vercel.json`, with a test that every such page has one | Dec 23, `37ab723` ([#221](https://github.com/rresnik2/gametime/pu
+402-| Ringward at 55–57 fps at 1080p | Full-screen `multiply` blend for the sepia wash every frame | Moved the wash to a CSS layer over the canvas | Nov 28, `caf4a77` ([#120](https://github.com/rresnik2/gametime/pull/120)) |
+403-| CI build work landed on the wrong branch | #117 was stacked on #116 and never retargeted to `main` | Replayed #117's commit onto `main` in #119; closed the conflicting #118 | Nov 28, `3c34fbf` ([#119](https://github.com/rresnik2/gametime/pull/119)) |
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 16 session(s), 4.91 MB; updated 'Unblocked work after PR merge' from 48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl
+971
+      5 450901399366
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pending
+Game (Ringward typecheck, test, build)	pass
+Engine (session rules, Biosphere end to end)	pending
+Vercel Preview Comments	pass
+Vercel – gametime	pending
+Vercel – ringward	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'E'
+p='logs/artifact-5-gametime.md'; L=open(p,encoding='utf-8',newline='').read().split('\n')
+i=next(k for k,l in enumerate(L) if l.startswith('| Profile links opened directly')); row=L.pop(i)
+while L[i].startswith('|'): i+=1
+L.insert(i,row); print(L[i-1][:120]); open(p,'w',encoding='utf-8',newline='').write('\n'.join(L))
+E
+git add logs/artifact-5-gametime.md 2>/dev/null; git commit -q -m "Artifact 5 log: #221 direct web links"; git log --format='%h %an %s' -1; git status --short
+cd /c/Users/sncha/gametime-wt-history; git add HISTORY.md 2>/dev/null; git commit -q -m "HISTORY.md: Dec 23, #221 direct web links"; git log --format='%h %an %s' -1
+for i in $(seq 1 11); do o=$(gh pr checks 221 -R rresnik2/gametime 2>/dev/null | cut -f1,2); echo "$o" | grep -v Vercel | grep -q pending || break; sleep 14; done; echo "$o"
+```
+- **description**: `Commit the log and history, then wait for CI`
+- **timeout**: `190000`
+
+<details><summary>Result</summary>
+
+```
+| Unrelated open reports were counted as one person's | Reports with deleted content or a bad id all share an empty user
+8a40383 sudip Artifact 5 log: #221 direct web links
+?? .claude/
+c73f954 sudip HISTORY.md: Dec 23, #221 direct web links
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel Preview Comments	pass
+Vercel – gametime	pass
+Vercel – ringward	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Direct links to profile and game pages are fixed in #221, on main with CI green, and Reece has been asked to review #220. The fix isn't checked on Vercel itself, and Reece hasn't been asked to review #221. Logs are committed, not pushed.
+```
+- **ask**: `Should I ask Reece to review #221?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Request review"
+ },
+ {
+  "label": "Not yet"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:07)
+
+Direct links to profile and game pages are fixed in [#221](https://github.com/rresnik2/gametime/pull/221), with CI passing. I also asked Reece to review #220, but I haven't asked him to review #221 yet.
+
+**Cause:** the web build has one file for all profile pages, and nothing told Vercel to serve it for an address like `/u/ringward`.
+
+**Fix:** `vercel.json` now has rules for profiles, the game page and its filtered feed. I also added a test that fails if someone adds a page like this without a rule.
+
+**Testing:** I ran the config through Vercel's own routing library and served the web build using only those rules. All three kinds of link opened the right page, and unknown addresses still gave a 404. I couldn't try it on Vercel itself, because previews need Reece's login.
+
+**Merging**
+- **Order:** #221 is based on `main`, so it can merge at any time. It fixes profile links right away; game links start working once #219 and #220 are in.
+- **After the deploy:** open https://gametime-gold.vercel.app/u/ringward. It should load an app page instead of a 404.
+- **Small change:** a profile that doesn't exist now shows the app's "No one here" page instead of Vercel's 404.
+
+The GameTime log and `HISTORY.md` are up to date and committed locally, not pushed.
+
+### 🧑 Me (2026-12-24 07:10)
+
+Request review
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+R=rresnik2/gametime; gh pr edit 221 -R $R --add-reviewer rresnik2 >/dev/null; gh pr view 221 -R $R --json reviewRequests,mergeStateStatus --jq '"requested: "+([.reviewRequests[].login]|join(","))+" "+.mergeStateStatus'
+gh pr comment 221 -R $R --body "Ready for review. It's based on \`main\` and doesn't depend on the other open PRs, so it can merge any time. After the deploy, https://gametime-gold.vercel.app/u/ringward should load an app page instead of a 404."
+```
+- **description**: `Request Reece's review on #221 with a short note`
+
+<details><summary>Result</summary>
+
+```
+requested: rresnik2 BLOCKED
+https://github.com/rresnik2/gametime/pull/221#issuecomment-8024533004
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:10)
+
+I asked Reece to review [#221](https://github.com/rresnik2/gametime/pull/221) and left a note saying it can merge at any time, with the link to check after the deploy. It can't merge until he approves it.
+
+All of these are now waiting on him:
+- **#221** (direct links): any time.
+- **#202, then #203** (report and block, chat filter settings).
+- **#211, then #219, then #220** (Discover queries, Discover tab, game page).
+- **#215** (End stream stops the broadcast): already approved, but it goes after #211 and I need to fix its conflicts first.
+- **#217 and #196** are also still waiting for his review.
+
+#202 and #220 both change the feed code, so whichever merges second will need a conflict fix from me.
+
+### 🧑 Me (2026-12-24 07:10)
+
+push the logs and HISTORY.md, then work on the next issue
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **scope**: `continuation`
+- **intro**: `I'll push the logs and HISTORY.md, then pick the next unblocked issue and build it.`
+- **items**:
+
+```
+[
+ {
+  "content": "Push the logs and HISTORY.md",
+  "status": "in_progress"
+ },
+ {
+  "content": "Pick the next unblocked issue",
+  "status": "pending"
+ },
+ {
+  "content": "Build it",
+  "status": "pending"
+ },
+ {
+  "content": "Test it",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR, check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update and push the logs",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; git fetch -q origin; git log --oneline @{u}..HEAD 2>/dev/null | cat || true; git diff origin/artifact-logs HEAD 2>/dev/null | grep '^+' | grep -cE '[A-Za-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}|\b[0-9]{12}\b'; git push origin artifact-logs 2>&1 | tail -1
+cd /c/Users/sncha/gametime-wt-history; git fetch -q origin sudip/history; git log --format='%h %ae' origin/sudip/history..HEAD | sed 's/ .*noreply.*/ noreply/'; git push origin sudip/history 2>&1 | tail -1
+```
+- **description**: `Check then push the log and history branches`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+R=rresnik2/gametime; gh pr list -R $R --limit 40 --json number,title,headRefName,baseRefName,reviewDecision,isDraft --jq '.[]|"\(.number) \(.reviewDecision) \(if .isDraft then "draft " else "" end)\(.headRefName)->\(.baseRefName) \(.title)"'
+echo; gh issue list -R $R --state open --limit 100 --json number,title,assignees,labels --jq '.[]|"\(.number) [\([.assignees[].login]|join(","))] \(.title) {\([.labels[].name]|join(","))}"'
+cd /c/Users/sncha/gametime-wt-47; sed -n 186,205p PHASE_3_PLAN.md
+```
+- **description**: `List open PRs, open issues and the plan's order of work`
+
+<details><summary>Result</summary>
+
+```
+8a40383 Artifact 5 log: #221 direct web links
+5f6af92 Artifact 5 log: #220 game page and filtered feed
+3753bca Artifact 5 log: #219 Discover tab
+11494ce Artifact 5 log: #218 merged, #202, #203 and #211 brought onto main
+0
+   1880f2a..8a40383  artifact-logs -> artifact-logs
+c73f954 noreply
+40df5e5 noreply
+85762c0 noreply
+e7bccf8 noreply
+eef83d3 noreply
+   eef83d3..c73f954  sudip/history -> sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+221 REVIEW_REQUIRED fix/web-deep-links->main Open profile and game page links directly on the web
+220  feat/game-page->feat/discover-tab Game page and feed filtered to a game (P3-APP-09, #47)
+219  feat/discover-tab->feat/discover-rpcs Discover tab: live row and game tiles with live counts (P3-APP-08, #46)
+217 REVIEW_REQUIRED feat/end-of-stream-summary->main End-of-stream summary (P3-APP-04, #42)
+215 APPROVED fix/end-stream-stops-broadcast->main End stream also stops the broadcast at IVS (follow-up to #193)
+211 REVIEW_REQUIRED feat/discover-rpcs->main Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)
+203  feat/chat-filter-settings->feat/report-and-block Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)
+202 CHANGES_REQUESTED feat/report-and-block->main Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)
+196 REVIEW_REQUIRED sudip/history->main Add HISTORY.md: record of my Claude Code sessions on GameTime
+146 REVIEW_REQUIRED draft feat/ringward-online-duo->main Ringward online duo partner (P2-GAME-08, #105)
+
+186 [rresnik2] [P3-OPS-05] Custom SMTP for auth email {safety,size:S,ws:devops-qa}
+185 [rresnik2] [P3-APP-17] Contact the GameTime team {ws:app,safety,size:S}
+131 [SudipKing] [P3-GAME-07] The Biosphere Realm: stream readability through OBS {size:S,ws:game}
+130 [SudipKing] [P3-GAME-06] The Biosphere Realm: public build and deploy {size:S,ws:game}
+127 [rresnik2] [P3-APP-16] Omen button and sheet (The Biosphere Realm) {ws:app,size:M}
+106 [rresnik2] [P3-APP-15] Raid button and sheet {ws:app,size:M}
+105 [SudipKing] [P2-GAME-08] Online duo partner {size:L,ws:game}
+93 [rresnik2] [P2-APP-10] Join a landscape stream in landscape full screen {ws:app,size:L}
+90 [rresnik2] [P4-OPS-06] Final handover notes {size:S,ws:devops-qa}
+89 [rresnik2] [P4-OPS-05] Demo-day setup and dry runs {size:M,ws:devops-qa,demo}
+88 [SudipKing] [P4-OPS-04] Cost and usage check {size:S,ws:devops-qa}
+87 [rresnik2] [P4-OPS-03] Production release {size:M,ws:devops-qa}
+86 [rresnik2] [P4-OPS-02] Bug bash {size:S,ws:devops-qa}
+85 [rresnik2] [P4-OPS-01] Test plan and regression pass {size:M,ws:devops-qa}
+84 [rresnik2] [P4-DES-03] Store-style screenshots and demo assets {size:S,ws:design,demo}
+83 [rresnik2] [P4-DES-02] Demo script and slides {size:M,ws:design,demo}
+82 [rresnik2] [P4-DES-01] Team streaming schedule {size:S,cold-start,ws:design}
+81 [SudipKing] [P4-GAME-02] Record gameplay for the fal
+… [4,612 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:11)
+
+Both are pushed. By the plan's order, the next unblocked issue is #44, reactions: #42, #49 and #51 are in review, and #52 waits on #202. I'll read what it needs.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+R=rresnik2/gametime; gh issue view 44 -R $R --comments; gh issue view 44 -R $R --json body --jq .body; cd /c/Users/sncha/gametime; git fetch -q origin; git show origin/main:PHASE_3_PLAN.md | grep -n -i reaction; git grep -n -i "reaction" origin/main -- docs/decisions docs/backlog.md docs/wireframes docs/hifi/REVIEW.md src supabase PRD.md docs/prd.md AGENTS.md ':!*.html' | cut -c1-420 | head -60
+```
+- **description**: `Read issue #44 and everything the repo says about reactions`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git show origin/feat/report-and-block:src/features/feed/stream-card.tsx; echo ==== CHAT; git show origin/feat/report-and-block:src/features/chat/use-chat.ts; echo; git show origin/main:docs/hifi/index.html | grep -n -i "react" | cut -c1-500 | head -40; git ls-tree -r --name-only origin/main | grep -iE "reaction|broadcast|haptic"; git grep -n "broadcast\|private: true" origin/main -- src games/engine supabase/migrations | cut -c1-200 | head -30
+```
+- **description**: `Read the feed card, chat channel and the reaction mockups`
+
+<details><summary>Result</summary>
+
+```
+- **Size:** M · **Owner:** Reece · **Depends on:** P2-APP-04 · **Blocked on:** —
+
+Flow 2: double-tap to react.
+
+- [ ] Double-tap on the stream or the heart on the action rail sends a heart; haptic on native
+- [ ] Floating heart animation for your own and others' reactions (Realtime); a static count instead with reduced motion
+- [ ] Client-side throttle so holding the button doesn't flood the table
+
+---
+Ticket `P3-APP-06` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+
+71:  stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
+183:| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-11 report and block · #51 P3-APP-13 filter settings · #56 P3-DATA-04 moderation runbook · #52 P3-APP-14 signed-out prompts · #45 P3-APP-07 follow (partly built in #154/#156: check what's left) |
+origin/main:AGENTS.md:124:| High-fidelity mockups | `docs/hifi/index.html` (P2-DES-04, #35): one self-contained page with Go Live, chat, reactions and the action rail, Discover and the game page, report, block and chat filters, the raid and omen sheets, joined landscape and web, in the app's real tokens and components. Built screens are drawn as built, recommended changes marked under the frame. Preview with the `hif
+origin/main:AGENTS.md:133:| Stream summary | `get_stream_summary(stream_id)` (P3-DATA-05, migration `20261209000200`): for the end-of-stream screen (P3-APP-04), the streamer only (others get error `42501`): status, start and end, `duration_seconds` (null if it never went live), `peak_viewer_count`, `new_follower_count` (follows of the streamer made while it was live), `chat_message_count`, `reaction_count`. Security 
+origin/main:docs/backlog.md:450:- [ ] Chat overlay (collapsed, expanded, docked on web), reactions, action rail
+origin/main:docs/backlog.md:528:- [ ] After the stream ends: duration, peak viewers, new followers, chat message count and reactions
+origin/main:docs/backlog.md:543:#### P3-APP-06 · Reactions
+origin/main:docs/backlog.md:549:- [ ] Floating heart animation for your own and others' reactions (Realtime); a static count instead with reduced motion
+origin/main:docs/backlog.md:685:- [ ] `get_stream_summary(stream_id)` for the owner: duration, peak viewers, new followers during t
+… [4,443 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { ChatOverlay } from '@/features/chat/chat-overlay';
+import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
+import { StreamPlayer } from '@/features/player/stream-player';
+import type { PlayerPhase } from '@/features/player/player-state';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { isLandscape, type FeedItem } from './feed-list';
+
+export const ENDED_ADVANCE_SECONDS = 5;
+
+type Props = {
+  item: FeedItem;
+  height: number;
+  /** On screen: plays (when playback is allowed). */
+  active: boolean;
+  /** Mounted with a player: the visible card and its neighbours (preloading). */
+  mounted: boolean;
+  playbackAllowed: boolean;
+  muted: boolean;
+  onMutedChange: (muted: boolean) => void;
+  /** Space above the bottom of the card that the tab bar covers. */
+  bottomInset: number;
+  reducedMotion: boolean;
+  onFollow: (item: FeedItem) => void;
+  /** Tap on the streamer's avatar or name: the mini-profile (W4). */
+  onOpenProfile: (item: FeedItem) => void;
+  onEnded: (streamId: string) => void;
+  /** The on-screen card's video is playing (the feed's dev-only first-frame timing, #25). */
+  onPlaying?: (streamId: string) => void;
+  onAdvance: () => void;
+  /** The on-screen card's chat (P3-APP-05); other cards have none. */
+  chat?: ChatState & { arrivedAt: ReadonlyMap<number, number> };
+  /** Chat is expanded over this card (W2). */
+  chatOpen?: boolean;
+  /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
+  chatDocked?: boolean;
+  onChatOpenChange?: (open: boolean) => void;
+  /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */
+  onMore?: (item: FeedItem) => void;
+  /** Long-press on a chat message: report or block its author (R0). */
+  onMessageActions?: ChatPanelProps['onMessageActions'];
+};
+
+/**
+ * One full-screen stream in the feed (P2-APP-04, wireframe W1). Portrait streams fill the card;
+ * landscape ones play fitted to width over the game's color (decision 011: nothing is cropped,
+ * the feed stays portrait). Ended streams show "Stream ende
+… [22,228 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; gh issue edit 44 -R rresnik2/gametime --add-assignee SudipKing; git worktree add -q -b feat/reactions ../gametime-wt-44 origin/feat/report-and-block; cd ../gametime-wt-44; git log --oneline -1; powershell.exe -NoProfile -Command "(Get-Item 'C:\\Users\\sncha\\gametime-wt-49\\node_modules').LinkType; New-Item -ItemType Junction -Path 'C:\\Users\\sncha\\gametime-wt-44\\node_modules' -Target 'C:\\Users\\sncha\\gametime-wt-49\\node_modules' | Out-Null"; ls node_modules | wc -l
+sed -n 835,905p docs/hifi/index.html; grep -n "reaction\|heart\|W3" docs/hifi/index.html | cut -c1-300 | tail -15; grep -rn "ouble-tap\|W3" docs/wireframes* docs/hifi/REVIEW.md | cut -c1-400 | head
+sed -n 185,197p supabase/migrations/20261115000000_initial_schema.sql; sed -n 322,335p supabase/migrations/20261115000000_initial_schema.sql; grep -rln "reactions" supabase/migrations; cat src/lib/supabase.ts | head -40
+```
+- **description**: `Assign #44, create its branch, read the mockup and table rules`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; B=origin/feat/report-and-block; git show $B:src/features/player/stream-player.tsx; git show $B:src/features/chat/chat-overlay.tsx | head -90; git show $B:src/test/supabase.ts; git show $B:src/test/setup.ts; git grep -n "useReducedMotion\|reanimated\|gesture-handler\|Animated" $B -- src package.json jest.config.js | cut -c1-180; git show $B:src/features/feed/live-feed.tsx | sed -n 90,130p; git show $B:src/features/feed/live-feed.tsx | sed -n 325,400p; git show $B:src/theme/tokens.ts | head -40
+```
+- **description**: `Read the player, chat overlay, test helpers and motion usage`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/issues/44
+b3b5dd9 Report and block: keep the feed on a visible card after a block, one Modal, keyboard room, web menu button
+666
+sed: can't read docs/hifi/index.html: No such file or directory
+grep: docs/hifi/index.html: No such file or directory
+grep: docs/hifi/REVIEW.md: No such file or directory
+docs/wireframes/index.html:324:      <a class="node" href="#W2">Chat expanded <small>W2</small></a><span class="to">double-tap video</span>
+docs/wireframes/index.html:541:  <p class="lede">Swipe up for the next stream → tap to show chat → double-tap to react → tap avatar to follow. Landscape OBS streams (16:9) sit inside the vertical feed, fitted to width, with a blurred copy of the stream filling the space <span class="q">Q1</span>.</p>
+docs/wireframes/index.html:578:        <li><b>Following / For You</b>. For You is the default. Following needs an account (<a href="#A1">A1</a>); with nobody live → <a href="#W3">W3</a>.</li>
+docs/wireframes/index.html:580:        <li><b>Video.</b> Only the visible card plays; the next one preloads. Single tap shows or hides all overlays (clean view); it waits ~250 ms to rule out a double-tap. <b>Double-tap = heart</b>: a heart floats from the tap point (reduced motion: no float, the rail count ticks). Sound on by default in the apps; on web it starts muted with a "Tap for sound" chip 
+docs/wireframes/index.html:627:    <div class="frame" id="W3">
+docs/wireframes/index.html:628:      <div class="fh"><span class="id">W3</span>Following · nobody you follow is live<span class="route">/(tabs)/index?tab=following</span></div>
+docs/wireframes/index.html:1168:      <div class="from">From <a href="#W4">W4</a>, <a href="#D2">D2</a>, <a href="#W3">W3</a></div>
+docs/wireframes/index.html:1577:    <li class="g"><b>Screen readers.</b> Every rail and icon button has a label that includes its count ("Send a heart, 3.4 thousand"). The feed card is one element announcing "nova, live, Kart Racing, 1.2 thousand watching, Ranked grind to diamond", with custom actions Next stream / Previous stream / Send heart / Open chat, because swipe and double-tap gestures are
+Binary file docs/wireframes/review/go-live-key-and-dashboard.jpg matches
+Binary file docs/wireframes/review/watch-feed-and-chat.jpg matches
+create index chat_messages_by_stream on public.chat_messages (stream_id, created_at desc);
+
+create table public.reactions (
+  id bigint generated always as identity primary key,
+  stream_id uuid not null references 
+… [2,849 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useCallback, useEffect, useReducer, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { initialPlayerState, phaseMessage, playerReducer, type PlayerPhase } from './player-state';
+import { VideoSurface } from './video-surface';
+
+export type StreamPlayerProps = {
+  /** HLS URL (`streams.playback_url`). */
+  uri: string;
+  /** Play when true, pause when false. Default true. */
+  active?: boolean;
+  /**
+   * Muted state, controlled by the caller so one tap unmutes the whole feed. Leave it out to let
+   * the player keep its own. Playback always starts muted: browsers block autoplay with sound.
+   */
+  muted?: boolean;
+  onMutedChange?: (muted: boolean) => void;
+  /** 'contain' (default) letterboxes; 'cover' fills and crops. */
+  contentFit?: 'contain' | 'cover';
+  /** Width over height of the video itself, once known (P2-APP-10 compares it with `streams.orientation`). */
+  onAspectRatio?: (ratio: number) => void;
+  onPhaseChange?: (phase: PlayerPhase) => void;
+  /** Show the built-in "Tap to unmute" pill. Off when the caller has its own sound control (the feed's rail). */
+  showMuteControl?: boolean;
+  style?: StyleProp<ViewStyle>;
+};
+
+/**
+ * Plays one live stream on iOS, Android and web (P2-VID-01), with loading, buffering, error and
+ * ended states and a tap-to-unmute control. Provider-agnostic: it only needs an HLS URL.
+ */
+export function StreamPlayer({
+  uri,
+  active = true,
+  muted: mutedProp,
+  onMutedChange,
+  contentFit = 'contain',
+  onAspectRatio,
+  onPhaseChange,
+  showMuteControl = true,
+  style,
+}: StreamPlayerProps) {
+  const [state, dispatch] = useReducer(playerReducer, initialPlayerState);
+  const [ownMuted, setOwnMuted] = useState(true);
+  const muted = mutedProp ?? ownMuted;
+  const setMuted = useCallback(
+    (next: boolean) => {
+      if (mutedProp === undefined) setOwnMuted(next);
+      onMutedChange?.(next);
+    },
+    [mutedProp, onMutedChange],
+  );
+
+  // Taps on the play control after a refused autoplay; each one makes the surface call play().
+  const [playRequest, setPlayRequest] = useState(0);
+
+  // A new URL starts over: the surface below is keyed by it and emits 'load' when it mounts.
+  useEffect(() => onPhaseChange?.(state.phase), [state.phase, onPhase
+… [24,898 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git config --get-all remote.origin.fetch; git ls-remote origin feat/report-and-block feat/game-page feat/end-of-stream-summary | cut -c1-8,41-; git rev-parse --short feat/report-and-block
+cd ../gametime-wt-44; git status --short | head -3; git fetch -q origin feat/report-and-block && git reset -q --hard FETCH_HEAD; git log --oneline -1; git branch --unset-upstream 2>/dev/null
+echo "== #220 vs current #202"; git merge-tree --write-tree --name-only feat/game-page HEAD | grep ^CONFLICT
+git fetch -q origin feat/end-of-stream-summary; echo "== #220 vs current #217"; git merge-tree --write-tree --name-only feat/game-page FETCH_HEAD | grep ^CONFLICT
+sed -n 862,905p docs/hifi/index.html; grep -n "44\|W3\|eaction\|eart" docs/hifi/REVIEW.md | cut -c1-500; grep -n -i "heart" docs/hifi/index.html | cut -c1-400 | head -30; sed -n 580p docs/wireframes/index.html; sed -n 1577p docs/wireframes/index.html; for f in src/features/feed/stream-card.tsx src/features/feed/live-feed.tsx src/features/chat/use-chat.ts; do git diff --stat b3b5dd9 HEAD -- $f | tail -1; done; ls src/components/ui; grep -n "useReducedMotion" -B2 -A14 src/hooks/use-reduced-motion.ts; grep -n "is_blocked\|auth" src/features/safety/api.ts | head; grep -n "export" src/features/chat/api.ts src/features/feed/follow.ts src/components/ui/live-pill.tsx
+```
+- **description**: `Rebase the new branch on #202's real head, redo the overlap check, read the mockup`
+
+<details><summary>Result</summary>
+
+```
++refs/heads/main:refs/remotes/origin/main
+b119559c	refs/heads/feat/end-of-stream-summary
+954d9889	refs/heads/feat/game-page
+673e4735	refs/heads/feat/report-and-block
+673e473
+673e473 Blocks: forget them when the account changes, keep late feed pages and Usually live in step; log out returns to the tabs in the stack
+== #220 vs current #202
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in src/app/_layout.tsx
+CONFLICT (content): Merge conflict in src/features/feed/use-feed.ts
+== #220 vs current #217
+        <li>Loading: three grey skeleton lines (no shimmer with reduced motion). Empty: "No messages yet · Say hi to get chat going." (as in G3b).</li>
+        <li>Stream ended: the box is replaced by "Chat is closed" and the messages stay.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W3">
+      <figcaption class="fh"><span class="id">W3</span>Double-tap to react<span class="st new">New · P3-APP-06</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#B388FF 15%,var(--bg))">
+          <div class="vid fit" data-v="kart"></div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="tog"><span>Following</span><span class="on">For You</span></span></div>
+          <i class="hrt ic s40" data-i="heartf" style="left:150px;top:330px"></i>
+          <i class="hrt ic s28" data-i="heartf" style="left:170px;top:270px;opacity:.75"></i>
+          <i class="hrt ic s20" data-i="heartf" style="left:140px;top:220px;opacity:.45"></i>
+          <i class="hrt ic s20" data-i="heartf" style="left:318px;top:380px;opacity:.7"></i>
+          <i class="hrt ic s16" data-i="heartf" style="left:330px;top:340px;opacity:.4"></i>
+          <div class="cov" style="bottom:148px">
+            <div class="cm"><b>kartqueen</b>gg that was close</div>
+            <div class="cm"><b>combo_king</b>CLUTCH</div>
+          </div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av">N</span>nova</div>
+              <div>Ranked grind to diamond, then viewer races</div>
+              <span class="chip" style="--c:#B388FF">Kart Racing</span>
+            </div>
+            <div class="rail">
+              <div class="rb"><i class="ic s28" data-i="personcheck"></i>Following</div>
+              <div class="rb"><i class="ic s28 
+… [8,256 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; cat src/features/feed/follow.ts; cat src/features/player/video-surface.tsx | tail -45; ls src/features/player; cat src/features/feed/__tests__/stream-card.test.tsx | head -75; grep -n "createContext\|export function useAuth" -A8 src/features/auth/session.tsx; grep -rn "StreamCard\b" src --include=*.tsx -l; grep -n "ltx" docs/hifi/index.html | head -2; cat src/test/render.tsx; sed -n 1,20p src/components/ui/live-pill.tsx; grep -n "Live feed\|Follow" AGENTS.md | cut -c1-600; grep -n "P3-APP-11\|P3-APP-13" PHASE_3_PLAN.md | cut -c1-200
+```
+- **description**: `Read the follow helper, video surface and card tests`
+
+<details><summary>Result</summary>
+
+```
+import * as Haptics from 'expo-haptics';
+import { Platform } from 'react-native';
+
+import { setFollowing } from './api';
+
+/** Follows being saved right now, as `follower:followee`. Shared by every screen. */
+const pending = new Set<string>();
+
+/** A light tap on iOS and Android when the viewer follows or unfollows (P3-APP-07); nothing on web. */
+export function followHaptic(): void {
+  if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+}
+
+/**
+ * Follows or unfollows optimistically, the same way on a feed card, the mini-profile and a profile
+ * page: `apply(next)` and a haptic at once, then the write, then `apply(!next)` if it fails.
+ *
+ * While a write for this pair is in flight, another tap (a double tap, or the feed card and the
+ * mini-profile both pressed) is ignored, so an insert and a delete never race and the button can't
+ * end up showing the opposite of what was saved. Resolves to false when the tap was ignored.
+ */
+export async function toggleFollow(
+  followerId: string,
+  followeeId: string,
+  next: boolean,
+  apply: (followed: boolean) => void,
+): Promise<boolean> {
+  const key = `${followerId}:${followeeId}`;
+  if (pending.has(key)) return false;
+  pending.add(key);
+  apply(next);
+  followHaptic();
+  try {
+    await setFollowing(followerId, followeeId, next);
+  } catch (error) {
+    console.warn('Follow failed', error);
+    apply(!next);
+  } finally {
+    pending.delete(key);
+  }
+  return true;
+}
+    setBuffer(player, active);
+    if (active) player.play();
+    else player.pause();
+  }, [player, active]);
+
+  useEffect(() => {
+    if (playRequest > 0) player.play();
+  }, [player, playRequest]);
+
+  useEventListener(player, 'statusChange', ({ status, error }) => {
+    if (status === 'loading') onEventRef.current({ type: 'waiting' });
+    else if (status === 'error') onEventRef.current({ type: 'error', detail: error?.message });
+    else if (status === 'readyToPlay') {
+      // After a stall iOS may keep `playing` true without a new playingChange, so report it here
+      // too; otherwise the overlay would stay on "buffering".
+      if (player.playing) onEventRef.current({ type: 'playing' });
+      else if (activeRef.current) player.play();
+    }
+  });
+  useEventListener(player, 'playingChange', ({ isPlaying }) => {
+    if (isPlaying) onEventRef.current({ type: 'playing' });
+    else if (player.status !== 'loading') onEventRef.cur
+… [9,048 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:13)
+
+I have everything I need. Writing it now.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; mkdir -p src/features/reactions/__tests__
+cat > src/features/reactions/use-reactions.ts <<'E'
+import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+
+import { useAuth } from '@/features/auth/session';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+/** At most one heart per this many ms, however fast the viewer taps (hi-fi W3). */
+export const REACTION_THROTTLE_MS = 300;
+/** Other viewers' hearts are added to the count this often, so a busy stream doesn't re-render the feed for each. */
+export const COUNT_FLUSH_MS = 500;
+
+export type Reactions = {
+  /** Hearts on this stream so far; undefined until it's known. Approximate while hearts are arriving. */
+  count: number | undefined;
+  /** The viewer has sent a heart since opening this stream. */
+  sent: boolean;
+  signedIn: boolean;
+  /** Sends a heart. False when it didn't: too soon after the last one, or signed out (opens sign-up). */
+  react: () => boolean;
+  /** Calls back for each heart another viewer sends. Returns the function that stops it. */
+  onHeart: (listener: () => void) => () => void;
+};
+
+async function fetchCount(streamId: string): Promise<number> {
+  const { count, error } = await getSupabase()
+    .from('reactions')
+    .select('id', { count: 'exact', head: true })
+    .eq('stream_id', streamId);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+type State = { streamId: string; count: number | undefined; sent: boolean };
+
+/**
+ * One stream's hearts (P3-APP-06): the count, the viewer's own, and everyone else's over Realtime
+ * (`reactions` is in the publication). Only while `active` (the card on screen), like chat. Your
+ * own heart counts at once and is taken back if saving it fails.
+ */
+export function useReactions(streamId: string, active: boolean): Reactions {
+  const { session } = useAuth();
+  const viewerId = session?.user.id;
+  const [state, setState] = useState<State>({ streamId, count: undefined, sent: false });
+  const listeners = useRef(new Set<() => void>());
+  const lastSent = useRef(0);
+  const viewerRef = useRef(viewerId);
+  useEffect(() => {
+    viewerRef.current = viewerId;
+  }, [viewerId]);
+  const instance = useId();
+
+  /** Changes this stream's state, starting it if the last one was for another stream. */
+  const update = useCallback(
+    (change: (s: State) => State) =>
+      setState((s) => change(s.streamId === streamId ? s : { streamId, count: undefined, sent: false })),
+    [streamId],
+  );
+  const add = useCallback(
+    (by: number) => update((s) => (s.count === undefined ? s : { ...s, count: Math.max(0, s.count + by) })),
+    [update],
+  );
+
+  useEffect(() => {
+    if (!active || !isSupabaseConfigured) return;
+    let live = true;
+    let waiting = 0;
+
+    const load = () =>
+      fetchCount(streamId)
+        .then((count) => {
+          if (!live) return;
+          waiting = 0;
+          update((s) => ({ ...s, count }));
+        })
+        .catch((error) => console.warn('Loading the heart count failed', error));
+
+    const supabase = getSupabase();
+    const channel = supabase
+      .channel(`reactions-${streamId}-${instance}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'reactions', filter: `stream_id=eq.${streamId}` },
+        (payload) => {
+          const row = payload.new as { stream_id: string; user_id: string };
+          // The viewer's own hearts were counted and shown when they were sent.
+          if (!live || row.stream_id !== streamId || row.user_id === viewerRef.current) return;
+          waiting += 1;
+          listeners.current.forEach((listener) => listener());
+        },
+      )
+      // Read again after a (re)connect: hearts sent while it was down never arrive.
+      .subscribe((status: string) => {
+        if (live && status === 'SUBSCRIBED') load();
+      });
+    load();
+    const flush = setInterval(() => {
+      if (waiting === 0) return;
+      add(waiting);
+      waiting = 0;
+    }, COUNT_FLUSH_MS);
+
+    return () => {
+      live = false;
+      clearInterval(flush);
+      supabase.removeChannel(channel);
+    };
+  }, [active, streamId, instance, update, add]);
+
+  const react = useCallback(() => {
+    if (!active) return false;
+    if (!viewerId) {
+      router.push('/auth/sign-up');
+      return false;
+    }
+    const now = Date.now();
+    if (now - lastSent.current < REACTION_THROTTLE_MS) return false;
+    lastSent.current = now;
+    update((s) => ({ ...s, sent: true }));
+    add(1);
+    if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+    (async () => {
+      const { error } = await getSupabase().from('reactions').insert({ stream_id: streamId, user_id: viewerId });
+      if (error) throw error;
+    })().catch((error) => {
+      console.warn('Sending a heart failed', error);
+      add(-1);
+    });
+    return true;
+  }, [active, viewerId, streamId, update, add]);
+
+  const onHeart = useCallback((listener: () => void) => {
+    const all = listeners.current;
+    all.add(listener);
+    return () => {
+      all.delete(listener);
+    };
+  }, []);
+
+  const mine = state.streamId === streamId;
+  const count = mine ? state.count : undefined;
+  const sent = mine && state.sent;
+  return useMemo(
+    () => ({ count, sent, signedIn: !!viewerId, react, onHeart }),
+    [count, sent, viewerId, react, onHeart],
+  );
+}
+E
+cat > src/features/reactions/hearts.tsx <<'E'
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Animated, Easing, Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { formatViewerCount } from '@/components/ui/live-pill';
+import { colors, minTouchTarget, spacing } from
+… [15,886 more characters cut]
+```
+- **description**: `Write reactions and their tests, then typecheck, lint and test`
+- **timeout**: `280000`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/api.ts:33:    .from('chat_messages')
+src/features/chat/api.ts:50:        .from('profiles')
+src/features/chat/api.ts:71:  const { data, error } = await getSupabase().from('blocks').select('blocked_id').eq('blocker_id', viewerId);
+src/features/chat/api.ts:84:    .from('chat_messages')
+src/features/safety/api.ts:50:    .from('reports')
+src/features/safety/api.ts:74:  const { error } = await getSupabase().from('blocks').insert({ blocker_id: viewerId, blocked_id: userId });
+src/features/safety/api.ts:81:  const { error } = await getSupabase().from('blocks').delete().eq('blocker_id', viewerId).eq('blocked_id', userId);
+src/features/safety/api.ts:91:    .from('blocks')
+tsc 0
+lint 0
+Test Suites: 4 passed, 4 total
+Tests:       42 passed, 42 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:16)
+
+All pass. Now the full suite and a web build in parallel (own cache again), with a signed-in stand-in session so I can send real taps in the browser.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; mkdir -p $S/tmp44
+sed -i "/onTable('user_blocks'/d" src/features/reactions/__tests__/reactions.test.tsx
+python -I - "$S" <<'E'
+import sys
+S=sys.argv[1]
+t=open(S+'/stub47.mjs',encoding='utf-8').read()
+def r(a,b):
+    global t; assert t.count(a)==1,a; t=t.replace(a,b)
+r("  if (p.startsWith('/rest/')","""  if (p === '/__sent') return json(200, sent);
+  if (p === '/rest/v1/reactions') {
+    if (q.method === 'POST') { if (fail) return json(500, { message: 'down' }); sent.push({ at: Date.now(), ...args }); r.writeHead(201); return r.end(); }
+    r.writeHead(200, { 'content-range': `0-0/${3400 + sent.length}`, 'content-type': 'application/json' }); return r.end();
+  }
+  if (p.startsWith('/rest/')""")
+r("let fail = false;","let fail = false; const sent = [];")
+open(S+'/stub44.mjs','w',encoding='utf-8').write(t)
+p='C:/Users/sncha/Sudip-Portfolio/.claude/launch.json'
+s=open(p,encoding='utf-8',newline='').read(); k='"configurations": ['; i=s.index(k)+len(k)
+open(p,'w',encoding='utf-8',newline='').write(s[:i]+' {"name":"hearts-44","runtimeExecutable":"node","runtimeArgs":["%s/stub44.mjs","%s/web44"],"port":8087},'%(S,S)+s[i:])
+E
+(TEMP="$(cygpath -w $S/tmp44)" TMP="$(cygpath -w $S/tmp44)" EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8087 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=stub npx expo export --platform web --output-dir "$S/web44" --max-workers 2 > "$S/export44.log" 2>&1; echo "export $?"; grep -rl "Send a heart" $S/web44/_expo | wc -l) &
+(npx jest -w 2 > "$S/jest44.log" 2>&1; grep -E '^(FAIL|Tests:|Test Suites:)|●.*›' "$S/jest44.log" | sort -u) & wait
+```
+- **description**: `Run the full suite and build the web app in parallel`
+- **timeout**: `400000`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `hearts-44`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/legal/terms"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const b=o=>btoa(JSON.stringify(o)).replace(/=/g,'').replace(/\\+/g,'-').replace(/\\//g,'_'); const exp=Math.floor(Date.now()/1000)+86400; const id='11111111-1111-4111-8111-111111111111'; localStorage.setItem('sb-127-auth-token', JSON.stringify({access_token:[redacted]'HS256',typ:'JWT'})+'.'+b({sub:id,exp,role:'authenticated'})+'.x',refresh_token:'stub',token_type:'bearer',expires_in:86400,expires_at:exp,user:{id,email:'viewer@gametime.test',aud:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-12-01T00:00:00Z'}})); localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.favoriteGames',JSON.stringify(['g1','g2','g4'])); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 4
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "JSON.stringify({path:location.pathname,keys:Object.keys(localStorage),hearts:[...document.querySelectorAll('[aria-label^=\"Send a heart\"]')].map(e=>e.getAttribute('aria-label'))})"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+Test Suites: 1 failed, 31 passed, 32 total
+Tests:       2 failed, 250 passed, 252 total
+export 0
+1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "78f4a577-94cc-4c23-b1ae-fd8d2bbe88d7",
+  "port": 8087,
+  "name": "hearts-44",
+  "reused": false,
+  "previewId": "preview-local_133fb1b3-a656-4d5c-8ee6-17e1848ad3b6",
+  "tabId": "tab-3",
+  "paneGeneration": "985d0237"
+}
+Server started on port 8087. Opened tab "tab-3" at http://localhost:8087. Use tabId "tab-3" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+link [ref_50595]
+ generic "Log in" [ref_50596]
+heading "What do you play?" [ref_50597]
+generic "Pick 3 or more. We'll find live streams for them." [ref_50598]
+generic "Search games" [ref_50599]
+textbox "Search games" [ref_50600] placeholder="Search games"
+generic "Loading games" [ref_50601]
+generic "0 picked" [ref_50602]
+button "Pick 3 more" [ref_50603] type="button"
+ generic "Pick 3 more" [ref_50604]
+
+New in the console:
+[error] Access to fetch at 'http://127.0.0.1:8087/rest/v1/games?select=id%2Cslug%2Cname%2Ccolor%2Ccover_art_url%2Cis_original&order=is_original.desc%2Cname.asc' from origin 'http://localhost:8087' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A
+[error] Failed to load resource: net::ERR_FAILED
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/legal/terms
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/legal/terms" ("http://127.0.0.1:8087/legal/terms")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/legal/terms" ("http://127.0.0.1:8087/legal/terms")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 4s
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 281x609 0.6-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude
+… [570 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:19)
+
+Rail looks like the mockup. Now a real double-click on the video, a rail tap, a hold, and a failed save.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.__log=[]; new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.querySelector&&(n.dataset?.testid==='floating-heart'||n.querySelector('[data-testid=floating-heart]'))){const e=n.dataset?.testid?n:n.querySelector('[data-testid=floating-heart]');const c=e.closest('[aria-hidden]')?.getBoundingClientRect();window.__log.push([Math.round(e.offsetLeft+e.offsetWidth/2),Math.round(e.offsetTop+e.offsetHeight/2),e.offsetWidth])}}))).observe(document.body,{childList:true,subtree:true}); 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    200,
+    400
+   ],
+   "action_summary": "Single tap on the video, which should send nothing"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "(await (await fetch('/__sent')).json()).length"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "double_click",
+   "coordinate": [
+    200,
+    400
+   ],
+   "action_summary": "Double-taps the video in the local test build"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(1800); const n=async()=>(await (await fetch('/__sent')).json()).length; const out={afterDouble:await n(),at:JSON.stringify(window.__log),left:document.querySelectorAll('[data-testid=floating-heart]').length}; const b=document.querySelector('[aria-label^=\"Send a heart\"]'); const r=b.getBoundingClientRect(); const o={bubbles:true,cancelable:true,button:0,buttons:1,clientX:r.x+20,clientY:r.y+20,view:window}; b.dispatchEvent(new MouseEvent('mousedown',o)); await w(2100); out.floatingWhileHeld=document.querySelectorAll('[data-testid=floating-heart]').length; b.dispatchEvent(new MouseEvent('mouseup',{...o,buttons:0})); b.dispatchEvent(new MouseEvent('click',{...o,buttons:0})); await w(100); out.afterHold=await n(); await w(1200); out.afterRelease=await n(); await fetch('/__fail?on=1'); await w(200); b.click(); await w(50); out.label=b.getAttribute('aria-label'); await w(800); out.afterFail=await n(); await fetch('/__fail?on=0'); JSON.stringify(out)"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    414,
+    634
+   ],
+   "action_summary": "Taps the heart in the local test build"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "onlyErrors": true,
+   "limit": 10
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] 1
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:left_click] left_click at (200, 400)
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 0
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:double_click] double_click at (200, 400)
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 281x608 0.6-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798096809237-qwup2z.jpg]
+[javascript_tool:javascript_exec] "{\"afterDouble\":1,\"at\":\"[[160,322,44]]\",\"left\":0,\"floatingWhileHeld\":4,\"afterHold\":6,\"
+… [2,137 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const a=document.querySelector('[data-testid=double-tap]'); JSON.stringify({scale:visualViewport.scale,vw:visualViewport.width,iw:innerWidth,dpr:devicePixelRatio,meta:document.querySelector('meta[name=viewport]')?.content,touchAction:getComputedStyle(a).touchAction,cursor:getComputedStyle(a).cursor,tab:a.tabIndex,scrollerTA:getComputedStyle(a.parentElement).touchAction})"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "visualViewport.scale+' '+innerWidth"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "coordinate": [
+    414,
+    634
+   ],
+   "action_summary": "Taps the heart in the local test build"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; grep -rn "touchAction\|user-scalable\|viewport" src/app/+html.tsx src --include=*.tsx | head; grep -n "touchAction" node_modules/react-native/Libraries/StyleSheet/StyleSheetTypes.d.ts node_modules/react-native-web/dist/exports/Pressable/index.js
+```
+- **description**: `Check for existing zoom and touch-action handling`
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] "{\"scale\":1,\"vw\":375.20001220703125,\"iw\":375,\"dpr\":1.25,\"meta\":\"width=device-width, initial-scale=1, shrink-to-fit=no\",\"touchAction\":\"manipulation\",\"cursor\":\"auto\",\"tab\":0,\"scrollerTA\":\"auto\"}"
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "1 375"
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 234x507 0.5-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798096821977-86tisb.jpg]
+[computer:left_click] left_click at (414, 634)
+
+
+Tab Context:
+- Executed on tabId: tab-3
+- Available tabs:
+  • tabId tab-3: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you f
+… [747 more characters cut]
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 2
+grep: src/app/+html.tsx: No such file or directory
+grep: node_modules/react-native/Libraries/StyleSheet/StyleSheetTypes.d.ts: No such file or directory
+node_modules/react-native-web/dist/exports/Pressable/index.js:144:    touchAction: 'manipulation'
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `78f4a577-94cc-4c23-b1ae-fd8d2bbe88d7`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cp $S/launch.orig.json /c/Users/sncha/Sudip-Portfolio/.claude/launch.json
+sed -n 115,140p node_modules/react-native-web/dist/exports/Pressable/index.js
+python -I - <<'E'
+def sub(p,*prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+sub('src/features/reactions/hearts.tsx',("accessible={false} focusable={false} onPress","accessible={false} tabIndex={-1} onPress"),
+("themselves) and use the rail's heart.","themselves) and the keyboard's Tab does too; both have the rail's heart."))
+sub('src/features/reactions/__tests__/reactions.test.tsx',("  expect(floating()[0]).toHaveStyle({ left: 98, top: 278 });\n","  expect(floating()[0]).toHaveStyle({ left: 98, top: 278 });\n  // The Tab key skips it; the rail's heart is the way in without a pointer.\n  expect(screen.getByTestId('double-tap').props.tabIndex ?? -1).toBe(-1);\n"))
+s=open('AGENTS.md',encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'; L=s.split(nl)
+i=next(k for k,l in enumerate(L) if l.startswith('| Live feed |'))
+L.insert(i+1,"| Reactions | `src/features/reactions/` (P3-APP-06, #44): `use-reactions.ts` (the on-screen card's heart count, sending with a 300 ms throttle, others' hearts over Realtime), `hearts.tsx` (double-tap area over the video, the rail's heart with hold to repeat, the floating hearts). Reduced motion: only the count changes |")
+open('AGENTS.md','w',encoding='utf-8',newline='').write(nl.join(L))
+s=open('PHASE_3_PLAN.md',encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'; L=s.split(nl)
+i=next(k for k,l in enumerate(L) if '**P3-APP-11 report and block (#49)' in l)
+L[i:i]=["- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #202:","  `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts","  float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)"]
+open('PHASE_3_PLAN.md','w',encoding='utf-8',newline='').write(nl.join(L))
+E
+(npx tsc --noEmit; echo tsc $?) & (npx eslint src/features; echo lint $?) & (npx jest reactions stream-card -w 1 2>&1 | grep -E '^Tests|●') & wait
+git add -A 2>/dev/null; git status --short; git commit -q -m "Reactions: double-tap or tap the heart, floating hearts over Realtime (P3-APP-06)"; git log --format='%h %an' -1
+git push origin feat/reactions 2>&1 | tail -1
+for b in feat/game-page; do echo "== vs $b"; git merge-tree --write-tree --name-only HEAD $b | grep ^CONFLICT; done
+cat > $S/pr44.md <<'E'
+Closes #44. Reece's ticket.
+
+**Stacked on #202**, because both add to the feed card's rail: merge that first, then switch this PR's base to `main`.
+
+## What it does (hi-fi W3)
+- **Send a heart:** double-tap the video, or tap the new heart on the rail. Holding the rail's heart keeps sending. A light haptic on iOS and Android.
+- **Throttle:** at most one heart every 300 ms, however it's sent.
+- **Floating hearts:** yours rise from where you tapped, larger; other viewers' rise along the rail, over Realtime. At most 16 float at once, and the rest still count.
+- **Count:** shown under the heart. Yours counts at once and is taken back if saving fails. Others' are added every half second, so a busy stream doesn't redraw the feed for each one.
+- **Reduced motion:** nothing floats; the count ticks and the icon fills.
+- **Signed out:** opens sign-up, like Follow. Coming back to finish the action is #52.
+
+No database change: the `reactions` table, its access rules and Realtime were already there.
+
+## Tests
+9 new tests. Lint and typecheck pass. Jest passes apart from the two legal-document tests that fail only on Windows (CRLF).
+
+I also ran the web build at phone size against a small stand-in API: a single tap sends nothing, a double-tap sends one from the tapped spot, a hold repeats and stops on release, and a failed save isn't counted.
+
+## Not done
+- Not run against a real Supabase or on a phone. Other viewers' hearts are only covered by tests, and the double-tap and haptics need a check on iOS and Android.
+- **The 300 ms limit is only in the app**, as the ticket asks. Someone calling the API directly could still flood the table; a database limit would be a separate change.
+- The count is approximate while hearts are pouring in, and is read again on every reconnect.
+- The wireframe's single tap to hide the overlays isn't part of this ticket.
+E
+git ls-remote origin feat/reactions | grep -q . && gh pr create -R rresnik2/gametime --base feat/report-and-block --head feat/reactions --title "Reactions: double-tap or tap to send a heart (P3-APP-06, #44)" --body-file $S/pr44.md
+```
+- **description**: `Fix keyboard focus, recheck, commit, push and open the PR`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Server 78f4a577-94cc-4c23-b1ae-fd8d2bbe88d7 stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+onKeyDown(e);
+    }
+  }, [onKeyDown, onKeyDownPress]);
+  var _tabIndex;
+  if (tabIndex !== undefined) {
+    _tabIndex = tabIndex;
+  } else {
+    _tabIndex = disabled ? -1 : 0;
+  }
+  return /*#__PURE__*/React.createElement(View, _extends({}, rest, pressEventHandlers, {
+    "aria-disabled": disabled,
+    onBlur: blurHandler,
+    onContextMenu: contextMenuHandler,
+    onFocus: focusHandler,
+    onKeyDown: keyDownHandler,
+    ref: setRef,
+    style: [disabled ? styles.disabled : styles.active, typeof style === 'function' ? style(interactionState) : style],
+    tabIndex: _tabIndex
+  }), typeof children === 'function' ? children(interactionState) : children);
+}
+function useForceableState(forced) {
+  var _useState = useState(false),
+    bool = _useState[0],
+    setBool = _useState[1];
+  return [bool || forced, setBool];
+}
+tsc 0
+Tests:       26 passed, 26 total
+lint 0
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+M  src/features/feed/live-feed.tsx
+M  src/features/feed/stream-card.tsx
+A  src/features/reactions/__tests__/reactions.test.tsx
+A  src/features/reactions/hearts.tsx
+A  src/features/reactions/use-reactions.ts
+a27f359 sudip
+ * [new branch]      feat/reactions -> feat/reactions
+== vs feat/game-page
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in src/app/_layout.tsx
+CONFLICT (content): Merge conflict in src/features/feed/use-feed.ts
+https://github.com/rresnik2/gametime/pull/222
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 4,
+ 5
+]
+```
+- **start**: `6`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; F=src/features/reactions/__tests__/reactions.test.tsx
+sed -i "s/  expect(screen.getByTestId('double-tap').props.tabIndex ?? -1).toBe(-1);/  expect(screen.getByTestId('double-tap').props.focusable).toBe(false);/" $F
+npx jest reactions -w 1 2>&1 | grep -E '^Tests|●.*›|Received'
+echo "-- without the fix"; cp src/features/reactions/hearts.tsx "$TEMP/h.tsx"; sed -i 's/ tabIndex={-1}//' src/features/reactions/hearts.tsx; npx jest reactions -w 1 -t 'double-tap' 2>&1 | grep -E '^Tests|Received'; cp "$TEMP/h.tsx" src/features/reactions/hearts.tsx; git status --short
+```
+- **description**: `Make the keyboard check real and confirm it fails without the fix`
+- **timeout**: `120000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'E'
+p='logs/artifact-5-gametime.md'; s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+P='[#222](https://github.com/rresnik2/gametime/pull/222)'
+def r(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("(direct web links fixed in #221;","(reactions built in #222; direct web links fixed in #221;")
+a="so check `/u/ringward` on the live site after the deploy.\n"
+r(a,a+f"""- *"push the logs and HISTORY.md, then work on the next issue"*: pushed both, asked Reece to review #221 too, and took #44, reactions (his ticket), the next one in the plan that nothing was blocking.
+  - **Added:** {P} (closes #44, `a27f359`, stacked on #202 because both add to the feed card's buttons): double-tap the video or tap the new heart to react, hold the heart to keep sending, at most one every 300 ms. Your hearts float up from where you tapped, and other viewers' float along the side. The count sits under the heart. With reduced motion only the count changes. Signed out, it opens sign-up. No database change was needed.
+  - **Analysis (checked):** 9 new tests; 250 of 252 app tests pass (the other two are the Windows-only legal ones). In the web build against the stand-in API, a single tap sent nothing, a double-tap sent one heart from that spot, holding repeated and stopped on release, and a failed save wasn't counted. That run also showed the Tab key could land on the video's tap area, which I fixed. Other viewers' hearts are only covered by tests. Not run against a real Supabase or on a phone.
+  - **Analysis:** the 300 ms limit is only in the app, as the ticket asks. Someone calling the API directly could still flood the table.
+""")
+a="| Game page and filtered feed (Reece's #47, in review)"
+r(a,f"| Reactions (Reece's #44, in review) | Double-tap or tap to send a heart, hold to repeat; floating hearts and a live count | Dec 23, `a27f359` ({P}, stacked on #202) |\n"+a)
+r("Next once #202 is in: #52 signed-out prompts.",f"Once #202 is in: {P}, reactions (#44), with its base switched to `main`. Next once #202 is in: #52 signed-out prompts.")
+a="| 2026-12-23 | Phase 20: review requested on #220; #221, direct web links |\n"
+r(a,a+"| 2026-12-23 | Phase 20: logs pushed; review requested on #221; #222, reactions (#44) |\n")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git add logs/artifact-5-gametime.md 2>/dev/null; git commit -q -m "Artifact 5 log: #222 reactions"; git push origin artifact-logs 2>&1 | tail -1; git status --short
+```
+- **description**: `Update, commit and push the GameTime log`
+
+<details><summary>Result</summary>
+
+```
+Received: true
+Tests:       1 failed, 8 passed, 9 total
+-- without the fix
+    Received: true
+Tests:       1 failed, 8 skipped, 9 total
+ M src/features/reactions/__tests__/reactions.test.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+8a40383..47b585e  artifact-logs -> artifact-logs
+?? .claude/
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:22)
+
+Glad I checked: on iOS and Android the area was still focusable, because `tabIndex` only works on the web. It needs both settings.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-44; sed -i 's/accessible={false} tabIndex={-1} onPress/accessible={false} focusable={false} tabIndex={-1} onPress/' src/features/reactions/hearts.tsx
+(npx jest reactions stream-card -w 1 2>&1 | grep -E '^Tests|●.*›|Received') & (npx eslint src/features/reactions && npx tsc --noEmit; echo lint+tsc $?) & wait
+git commit -qam "Reactions: keyboard focus skips the double-tap area on native too" 2>/dev/null; git push origin feat/reactions 2>&1 | tail -1; git log --format=%h -1
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1
+cd ../gametime-wt-history; python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for t in ('[id removed]','[id removed]','[account redacted]','[account redacted]'): s=s.replace(t,'[id removed]')
+s=re.sub(r'[removed]\w*','[removed]',s).replace('[user]','[user]')
+s=re.sub(r'ssoins-[0-9a-f]{16}','[id removed]',s)
+a="#52 after #202, plus `gametime-wt-*` worktrees)"
+i=s.index(a); s=s[:i]+"#222 reactions (#44) in `gametime-wt-44`, stacked on #202; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; "+s[i:]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git diff HEAD 2>/dev/null | grep '^+' > "$TEMP/h.txt"; wc -l < "$TEMP/h.txt"; grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|sb_secret_[A-Za-z0-9]{4,}|eyJ[A-Za-z0-9_-]{12}|AKIA[A-Z0-9]{8}|gh[pous]_[A-Za-z0-9]{8}|(team|prj|dpl)_[A-Za-z0-9]{8}|ssoins-\w+|\b[0-9]{12}\b' "$TEMP/h.txt" | sort | uniq -c
+```
+- **description**: `Fix focus on native, recheck and push; add this session to HISTORY.md and scan it`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Tests:       26 passed, 26 total
+lint+tsc 0
+   a27f359..a369a9e  feat/reactions -> feat/reactions
+a369a9e
+no transcripts found for C:\Users\sncha\gametime-wt-44 (looked for project folder C--Users-sncha-gametime-wt-44)
+2
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:23)
+
+The history script has to run from this session's own folder, so I'll rerun it there while CI finishes.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1
+cd ../gametime-wt-history; python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for t in ('[id removed]','[id removed]','[account redacted]','[account redacted]'): s=s.replace(t,'[id removed]')
+s=re.sub(r'[removed]\w*','[removed]',s).replace('[user]','[user]')
+s=re.sub(r'ssoins-[0-9a-f]{16}','[id removed]',s)
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+print('note kept:', '#222 reactions (#44) in `gametime-wt-44`' in s[:12000])
+E
+git diff HEAD 2>/dev/null | grep '^+' > "$TEMP/h.txt"; wc -l < "$TEMP/h.txt"; grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|sb_secret_[A-Za-z0-9]{4,}|eyJ[A-Za-z0-9_-]{12}|AKIA[A-Z0-9]{8}|gh[pous]_[A-Za-z0-9]{8}|(team|prj|dpl)_[A-Za-z0-9]{8}|ssoins-\w+|\b[0-9]{12}\b' "$TEMP/h.txt" | sort | uniq -c
+for i in $(seq 1 9); do o=$(gh pr checks 222 -R rresnik2/gametime 2>/dev/null | grep -v Vercel | cut -f1,2); echo "$o" | grep -q pending || break; sleep 13; done; echo "$o"
+```
+- **description**: `Update and scan HISTORY.md, then check CI on #222`
+- **timeout**: `170000`
 
 ---
