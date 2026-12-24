@@ -59,7 +59,11 @@ export type LaunchResult = {
   place?: number;
   retry_in?: number;
 };
-export type RoundMessage = { state: 'started'; round: number; ends_in: number } | { state: 'ended'; round: number };
+export type RoundMessage =
+  | { state: 'started'; round: number; ends_in: number }
+  | { state: 'ended'; round: number }
+  /** Repeated between rounds; `round` is the last one played, if any. */
+  | { state: 'waiting'; round?: number };
 export type RaidsMessage = { enabled: boolean };
 
 export type RaidChannelHandlers = {

@@ -110,6 +110,18 @@ it('takes throws only while a round runs, and wakes up for the next one', async 
   expect(slot(3)).toBeEnabled();
 });
 
+it("follows the round the host repeats: the time left stays steady, and a late viewer hears there's none", async () => {
+  await openSheet();
+  await host('round', { state: 'waiting' });
+  expect(screen.getByText('Waiting for the next round')).toBeOnTheScreen();
+  expect(slot(3)).toBeDisabled();
+  await startRound(60);
+  await startRound(61);
+  expect(screen.getByText('Round 2 · 1:00 left')).toBeOnTheScreen();
+  await startRound(90);
+  expect(screen.getByText('Round 2 · 1:30 left')).toBeOnTheScreen();
+});
+
 it("learns that no round is on from the host's answer, for a viewer who just arrived", async () => {
   await openSheet();
   await fireEvent.press(slot(3));

@@ -18,9 +18,12 @@ export const ANSWER_TIMEOUT_MS = 8_000;
 /** A round this long past its end has no host telling us about it any more. */
 const ROUND_GRACE_MS = 10_000;
 
+/** The host repeats the round's time left in whole seconds; smaller differences are only rounding. */
+const ROUND_DRIFT_MS = 2_000;
+
 /**
- * `unknown` until the host says something: it announces a round when it starts, not to a viewer who
- * arrives in the middle. They may throw, and the host's answer tells.
+ * `unknown` until the host says something: it repeats the round every 10 s, so that's a viewer's
+ * first seconds here, or a host that went quiet. They may throw, and the host's answer tells.
  */
 export type Round = { state: 'unknown' } | { state: 'playing'; round: number; endsAt: number } | { state: 'over'; round?: number };
 
@@ -133,9 +136,10 @@ export function useRaid(streamId: string, viewerId: string | undefined, onSigned
       onRound: (message) => {
         if (message.state === 'started') {
           setRound((r) => {
-            const same = r.state === 'playing' && r.round === message.round;
-            // The host repeats this after it reconnects; the first end time is the steadier one.
-            return same ? r : { state: 'playing', round: message.round, endsAt: Date.now() + message.ends_in * 1000 };
+            const endsAt = Date.now() + message.ends_in * 1000;
+            // A repeat keeps the first end time, so the clock doesn't jitter, unless the game fell behind.
+            const same = r.state === 'playing' && r.round === message.round && Math.abs(r.endsAt - endsAt) < ROUND_DRIFT_MS;
+            return same ? r : { state: 'playing', round: message.round, endsAt };
           });
         } else {
           setRound({ state: 'over', round: message.round });
