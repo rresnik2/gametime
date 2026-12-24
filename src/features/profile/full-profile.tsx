@@ -114,7 +114,9 @@ export function FullProfile({ who, showBack = false, footer }: Props) {
       content = (
         <View style={styles.body}>
           <ProfileHeader profile={profile} />
-          {isOwn ? null : (
+          {isOwn ? (
+            <Button label="Edit profile" variant="secondary" onPress={() => router.push('/profile/edit')} />
+          ) : (
             <View style={styles.actions}>
               {live ? (
                 <Button label="Watch live" variant="live" style={styles.action} onPress={() => watchLive(live.id)} />

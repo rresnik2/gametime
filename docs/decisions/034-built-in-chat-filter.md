@@ -1,6 +1,6 @@
 # 034. How the built-in chat filter matches
 
-- **Status:** Proposed (Sudip; for Reece to accept in review of P3-DATA-02)
+- **Status:** Decided (proposed by Sudip; accepted by Reece in the review of #201, Dec 22, 2026)
 - **Date:** Dec 13, 2026
 - **Decided by:** Sudip, while building #54 (Reece's ticket)
 

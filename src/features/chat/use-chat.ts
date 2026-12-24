@@ -48,6 +48,11 @@ export function useChat(streamId: string, active: boolean) {
   // Blocks and unblocks made while this chat is open. A block list read before one of them was
   // saved can arrive after it, so these are applied on top.
   const blockChanges = useRef(new Map<string, boolean>());
+  // They belong to the account that made them, so they go when another one signs in (or this one
+  // signs out). Declared before the effect that loads the new account's list.
+  useEffect(() => {
+    blockChanges.current.clear();
+  }, [viewerId]);
   // Blocked here (a chat message, a profile): their messages go at once. Unblocked: new ones show
   // again; older ones come back with the next history load.
   useEffect(
