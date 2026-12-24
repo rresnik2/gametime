@@ -11,7 +11,9 @@
  * - in  `launch`        { request_id, viewer_id, username, slot }
  * - out `launch_result` { request_id, viewer_id, result, place?, retry_in? }
  * - out `round`         { state: 'started', round, ends_in } |
- *                       { state: 'ended', round, outcome, score, core_breaker, top_raiders }
+ *                       { state: 'ended', round, outcome, score, core_breaker, top_raiders } |
+ *                       { state: 'waiting', round? }: no round is on (`round`: the last one played)
+ *   `started` or `waiting` is repeated every REPEAT_SECONDS, for viewers who arrive later.
  * - out `raids`         { enabled }
  */
 import {
@@ -26,6 +28,9 @@ import {
 
 /** Longest username kept from a message; the screen shortens further (12 characters). */
 export const MAX_USERNAME = 32;
+
+/** How often the round is repeated: a viewer who just arrived knows within this long if one is on. */
+export const REPEAT_SECONDS = 10;
 
 export interface LaunchMessage {
   requestId: string;
@@ -106,6 +111,8 @@ export class RaidHost {
   private elapsed: number;
   private round = 0;
   private scoreBefore = 0;
+  /** When the round was last sent (ms, `afterUpdate`'s clock). */
+  private sentAt: number | null = null;
 
   constructor(game: Game, send: Send, raidsEnabled: () => boolean) {
     this.game = game;
@@ -124,15 +131,26 @@ export class RaidHost {
     return reply;
   }
 
-  /** Call after every `update()`: announces rounds starting and ending. */
-  afterUpdate(): void {
+  /**
+   * Call after every `update()`: announces rounds starting and ending, and repeats what's true now.
+   * `now` is a real clock in ms, because the game's own stands still between rounds.
+   */
+  afterUpdate(now: number = performance.now()): void {
     const { game } = this;
     const restarted = this.phase === 'playing' && game.phase === 'playing' && game.elapsed < this.elapsed;
     if (restarted) this.ended('restarted', this.scoreBefore);
     else if (this.phase === 'playing' && game.phase !== 'playing') this.ended(outcome(game), game.score);
     if ((this.phase !== 'playing' || restarted) && game.phase === 'playing') {
       this.round += 1;
-      this.send('round', { state: 'started', round: this.round, ends_in: Math.round(ROUND_SECONDS - game.elapsed) });
+      this.sendRound();
+      this.sentAt = now;
+    } else if (this.phase === 'playing' && game.phase !== 'playing') {
+      this.sentAt = now; // `ended` went out just now.
+    }
+    this.sentAt ??= now;
+    if (now - this.sentAt >= REPEAT_SECONDS * 1000) {
+      this.sendRound();
+      this.sentAt = now;
     }
     this.phase = game.phase;
     this.elapsed = game.elapsed;
@@ -146,16 +164,20 @@ export class RaidHost {
 
   /**
    * After every (re)join of the channel: messages sent while the host wasn't connected were
-   * dropped, so send what's true now (the raids switch, and the round if one is running).
+   * dropped, so send what's true now (the raids switch, and whether a round is on).
    */
   resync(raidsEnabled: boolean): void {
     this.send('raids', { enabled: raidsEnabled });
-    if (this.game.phase === 'playing') {
-      this.send('round', {
-        state: 'started',
-        round: this.round,
-        ends_in: Math.round(ROUND_SECONDS - this.game.elapsed),
-      });
+    this.sendRound();
+  }
+
+  /** Whether a round is on right now. */
+  private sendRound(): void {
+    const { game, round } = this;
+    if (game.phase === 'playing') {
+      this.send('round', { state: 'started', round, ends_in: Math.round(ROUND_SECONDS - game.elapsed) });
+    } else {
+      this.send('round', round > 0 ? { state: 'waiting', round } : { state: 'waiting' });
     }
   }
 
