@@ -89,7 +89,8 @@ export function SettingsScreen() {
             setSigningOut(true);
             try {
               await signOut();
-              router.replace('/profile');
+              // Back to the tabs already in the stack; `replace` would add a second copy of them.
+              router.dismissTo('/profile');
             } finally {
               setSigningOut(false);
             }

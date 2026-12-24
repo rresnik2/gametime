@@ -229,6 +229,7 @@ describe('Settings (P4) and Blocked accounts (P5)', () => {
     expect(mockRouter.push).toHaveBeenCalledWith('/settings/blocked');
     await user.press(screen.getByRole('button', { name: 'Log out' }));
     await waitFor(() => expect(fakeSupabase.client.auth.signOut).toHaveBeenCalled());
+    await waitFor(() => expect(mockRouter.dismissTo).toHaveBeenCalledWith('/profile'));
   });
 
   it('lists blocked accounts, unblocks with Undo, and blocks again', async () => {
