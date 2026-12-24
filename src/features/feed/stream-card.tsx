@@ -6,6 +6,8 @@ import { AppText } from '@/components/ui/app-text';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { GameChip } from '@/components/ui/game-chip';
+import { ChatOverlay } from '@/features/chat/chat-overlay';
+import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
 import type { PlayerPhase } from '@/features/player/player-state';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
@@ -34,6 +36,17 @@ type Props = {
   /** The on-screen card's video is playing (the feed's dev-only first-frame timing, #25). */
   onPlaying?: (streamId: string) => void;
   onAdvance: () => void;
+  /** The on-screen card's chat (P3-APP-05); other cards have none. */
+  chat?: ChatState & { arrivedAt: ReadonlyMap<number, number> };
+  /** Chat is expanded over this card (W2). */
+  chatOpen?: boolean;
+  /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
+  chatDocked?: boolean;
+  onChatOpenChange?: (open: boolean) => void;
+  /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */
+  onMore?: (item: FeedItem) => void;
+  /** Long-press on a chat message: report or block its author (R0). */
+  onMessageActions?: ChatPanelProps['onMessageActions'];
 };
 
 /**
@@ -56,6 +69,12 @@ export function StreamCard({
   onEnded,
   onPlaying,
   onAdvance,
+  chat,
+  chatOpen = false,
+  chatDocked = false,
+  onChatOpenChange,
+  onMore,
+  onMessageActions,
 }: Props) {
   const [aspect, setAspect] = useState<number | undefined>(undefined);
   const landscape = isLandscape(item.orientation, aspect);
@@ -92,7 +111,16 @@ export function StreamCard({
         pointerEvents="box-none"
         aria-hidden={!!item.ended}
         style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
-        <View style={styles.meta}>
+        <View style={styles.meta} pointerEvents="box-none">
+          {chat && !chatDocked && !chatOpen ? (
+            <ChatOverlay
+              messages={chat.messages}
+              arrivedAt={chat.arrivedAt}
+              streamerId={item.streamer_id}
+              reducedMotion={reducedMotion}
+              onOpen={() => onChatOpenChange?.(true)}
+            />
+          ) : null}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`${item.streamer_username}'s profile`}
@@ -117,6 +145,17 @@ export function StreamCard({
             <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
             <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
           </Pressable>
+          {chat && !chatDocked ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Chat"
+              accessibilityHint="Shows every message and the message box"
+              onPress={() => onChatOpenChange?.(true)}
+              style={styles.railButton}>
+              <Ionicons name="chatbubble-ellipses-outline" size={28} color={colors.text} />
+              <AppText variant="caption">Chat</AppText>
+            </Pressable>
+          ) : null}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
@@ -125,6 +164,17 @@ export function StreamCard({
             <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />
             <AppText variant="caption">{muted ? 'Sound off' : 'Sound on'}</AppText>
           </Pressable>
+          {onMore ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="More"
+              accessibilityHint={`Report or block ${item.streamer_username}`}
+              onPress={() => onMore(item)}
+              style={styles.railButton}>
+              <Ionicons name="ellipsis-horizontal" size={28} color={colors.text} />
+              <AppText variant="caption">More</AppText>
+            </Pressable>
+          ) : null}
         </View>
       </View>
 
@@ -135,6 +185,17 @@ export function StreamCard({
           reducedMotion={reducedMotion}
           onFollow={onFollow}
           onAdvance={onAdvance}
+        />
+      ) : null}
+
+      {chat && chatOpen && !chatDocked ? (
+        <ChatPanel
+          chat={chat}
+          streamerId={item.streamer_id}
+          readOnly={!!item.ended}
+          variant="sheet"
+          onClose={() => onChatOpenChange?.(false)}
+          onMessageActions={onMessageActions}
         />
       ) : null}
     </View>

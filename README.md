@@ -36,7 +36,8 @@ date picker). Use a development build instead:
 | `npm run lint` | ESLint (`eslint-config-expo`) |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Jest (`jest-expo`) |
-| `npm run test:scripts` | Node tests for repo scripts (CI failure triage in `scripts/ci-triage/`) |
+| `npm run test:scripts` | Node tests for repo scripts (CI failure triage in `scripts/ci-triage/`, the fallback loop in `scripts/fallback-loop/`) |
+| `node scripts/fallback-loop/run.mjs` | Demo-hours replay loop to a house account's IVS ingest (P4-VID-01); setup and variables in [its README](scripts/fallback-loop/README.md). `--dry-run` only prints decisions |
 | `npm run test:functions` | Node tests for the Edge Functions in `supabase/functions/` (no Deno needed) |
 | `npm run build:web` | Static web export to `dist/` |
 | `npm run icons` | Regenerate the app icons, splash and favicon from `assets/brand/mark.svg` |
@@ -88,6 +89,10 @@ Vercel and EAS (preview and production) already have its URL and publishable key
 - **Auth settings:** edit `supabase/config.toml`; production values live under
   `[remotes.production]`. Preview with `npx supabase config diff`, apply with
   `npx supabase config push`.
+- **Edge Function secrets and the IVS webhook:** set by a person with the scripts in
+  `scripts/streaming-setup/`; steps, checks and undo in [docs/streaming-setup.md](docs/streaming-setup.md).
+  Locally, `cp supabase/functions/.env.example supabase/functions/.env` (git-ignored) before
+  `npx supabase functions serve`.
 - **Stream housekeeping (decision 028):** after the `20261209000100` migration is pushed, deploy
   `stop-streams` and set its secret, then store the same secret and the project URL in Vault.
   The steps are in [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md#consequences).
@@ -274,7 +279,7 @@ dashboard (Add New → Project → import `rresnik2/gametime` again) with:
 | Node.js version | 24.x |
 | Production branch | `main` |
 | Preview deployments | Automatic Git previews on. Disable **Skip deployment** for unaffected changes if it is enabled: an engine-only change is outside the Root Directory and must still redeploy |
-| Environment variables | None |
+| Environment variables | `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for **Preview** and **Production**: the hosted GameTime project's public URL and publishable key, for host sign-in (#132). Never a secret or service-role key (the build refuses one). Without them the game builds with host sign-in off |
 
 Then open the production URL and `…/?session&host&players=2&ai=2&viewers=40`: the world draws,
 the session panel shows, and the browser console has no errors. Record the verified production
