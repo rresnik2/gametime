@@ -195,6 +195,10 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 - **`supabase db query --remote` refuses to run in an agent's shell** ("HostedMutationConsentRequiredError"),
   even for a `select`: pass `--read-only` for reads, and `--yes` for writes only after a person has
   approved them. Its JSON (`--output-format json`) goes to stdout, the update notice to stderr (Dec 12, 2026).
+- **`db query --remote --read-only` can't call functions that use `private.is_blocked_by`** (`get_discover_games()`,
+  `get_live_streams()`): "permission denied for function is_blocked_by", because it runs as
+  `supabase_read_only_user`, which has no grant. The app's roles do. To check such a function in production, call
+  `/rest/v1/rpc/<name>` with the publishable key (Dec 24, 2026).
 - **A new worktree isn't linked to the hosted Supabase project** ("Cannot find project ref"). Copy
   `supabase/.temp/` from the main checkout or run `npx supabase link --project-ref ptswfeemhjkbmhgrjdqj`.
 - **Supabase CLI 3 targets the local stack by default.** Pass `--remote` for the hosted project
