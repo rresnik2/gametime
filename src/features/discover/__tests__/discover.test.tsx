@@ -3,7 +3,7 @@ import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/rea
 
 import { orderGames, type DiscoverGame, type LiveStream } from '@/features/discover/api';
 import { DiscoverScreen, tileColumns } from '@/features/discover/discover-screen';
-import { REFRESH_MS } from '@/features/discover/use-discover';
+import { REFRESH_MS } from '@/hooks/use-polled';
 import { mockRouter } from '@/test/expo-router';
 import { feedRow } from '@/test/fixtures';
 import { renderWithApp } from '@/test/render';

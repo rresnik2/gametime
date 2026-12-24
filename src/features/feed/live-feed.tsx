@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -58,18 +59,25 @@ export const CHAT_DOCK_MIN_WIDTH = 1024;
 /** The docked chat column's width. */
 const CHAT_DOCK_WIDTH = 360;
 
+/** The one game a feed is filtered to. */
+export type FeedGame = { id: string; name: string; slug: string };
+
 /**
  * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
  * visible card plays; its neighbours mount their players paused so the next swipe starts fast,
  * and everything further away has no player at all (P2-VID-02).
+ *
+ * With a `game`, the same feed over that game's page (P3-APP-09, D4): only its streams, a way back
+ * in place of the Following / For You toggle, and an end card after the last one.
  */
-export function LiveFeed() {
+export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   const { session } = useAuth();
   const insets = useSafeAreaInsets();
   const reducedMotion = useReducedMotion();
   const playbackAllowed = usePlaybackAllowed();
   const [mode, setMode] = useState<FeedMode>('for_you');
-  const feed = useFeed(mode, playbackAllowed);
+  const gameId = game?.id;
+  const feed = useFeed(mode, playbackAllowed, gameId);
   const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
   // `/?stream=<id>` (a profile's LIVE badge or "Watch live") opens the feed at that stream.
   const { stream: streamParam } = useLocalSearchParams<{ stream?: string }>();
@@ -121,8 +129,9 @@ export function LiveFeed() {
   );
   // Cold start (P2-APP-08): with 0–2 streams live, For You ends with "Usually live" streamers
   // and the Go Live call to action instead of a blank screen or a loop.
-  const coldStart = mode === 'for_you' && feed.status === 'ready' && items.length <= 2;
+  const coldStart = !game && mode === 'for_you' && feed.status === 'ready' && items.length <= 2;
   const usuallyLive = useUsuallyLive(coldStart);
+  const gameEnd = !!game && feed.status === 'ready' && !feed.hasMore && items.length > 0;
 
   useEffect(() => {
     AsyncStorage.getItem(HINT_KEY)
@@ -159,11 +168,12 @@ export function LiveFeed() {
     pendingJump.current = streamParam;
     fetchFeedRow(streamParam, session?.user.id)
       .then((row) => {
-        if (row) showStream(row);
+        // A filtered feed never shows another game's stream, whatever the link says.
+        if (row && (!gameId || row.game_id === gameId)) showStream(row);
         else pendingJump.current = undefined;
       })
       .catch((error) => console.warn('Opening the stream failed', error));
-  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream]);
+  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream, gameId]);
 
   useEffect(() => {
     const target = pendingJump.current;
@@ -216,7 +226,7 @@ export function LiveFeed() {
   function onScroll(e: NativeSyntheticEvent<NativeScrollEvent>) {
     if (!height) return;
     const raw = Math.max(0, Math.round(e.nativeEvent.contentOffset.y / height));
-    setOnEndCard(coldStart && raw >= items.length);
+    setOnEndCard((coldStart || gameEnd) && raw >= items.length);
     const index = Math.min(items.length - 1, raw);
     const next = items[index];
     if (settleTimer.current) clearTimeout(settleTimer.current);
@@ -243,8 +253,9 @@ export function LiveFeed() {
   const advance = useCallback(() => {
     const next = items[activeIndex + 1];
     if (next) listRef.current?.scrollToIndex({ index: activeIndex + 1, animated: !reducedMotion });
+    else if (gameEnd) listRef.current?.scrollToEnd({ animated: !reducedMotion });
     else refresh();
-  }, [items, activeIndex, reducedMotion, refresh]);
+  }, [items, activeIndex, reducedMotion, refresh, gameEnd]);
 
   const follow = useCallback(
     (item: FeedItem) => {
@@ -292,7 +303,9 @@ export function LiveFeed() {
             <Button label="Log in" variant="secondary" onPress={() => router.push('/auth/log-in')} />
           </Message>
         ) : items.length === 0 ? (
-          mode === 'following' ? (
+          game ? (
+            <GameEnd game={game} title={`Nobody's playing ${game.name} right now`} />
+          ) : mode === 'following' ? (
             <Message title="Nobody you follow is live" body="We'll show them here when they go live.">
               <Button label="Watch For You" onPress={() => setMode('for_you')} />
             </Message>
@@ -317,7 +330,8 @@ export function LiveFeed() {
                 playbackAllowed={playbackAllowed}
                 muted={muted}
                 onMutedChange={setMuted}
-                bottomInset={0}
+                // The tab bar covers the bottom inset; the filtered feed has no tab bar.
+                bottomInset={game ? insets.bottom : 0}
                 reducedMotion={reducedMotion}
                 onFollow={follow}
                 onOpenProfile={openProfile}
@@ -341,6 +355,10 @@ export function LiveFeed() {
                   onJump={jumpTo}
                   topInset={insets.top + minTouchTarget + spacing.lg}
                 />
+              ) : game && gameEnd ? (
+                <View style={{ height }}>
+                  <GameEnd game={game} title={`That's everyone playing ${game.name}`} />
+                </View>
               ) : undefined
             }
             getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
@@ -379,24 +397,43 @@ export function LiveFeed() {
               </View>
             ) : null}
           </View>
-          <View style={styles.toggle} accessibilityRole="tablist">
-            {(['following', 'for_you'] as const).map((m) => (
-              <Pressable
-                key={m}
-                onPress={() => {
-                  setActiveId(undefined);
-                  setOnEndCard(false);
-                  setMode(m);
-                }}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: mode === m }}
-                style={styles.toggleItem}>
-                <AppText variant="bodyStrong" color={mode === m ? 'text' : 'textSecondary'}>
-                  {m === 'following' ? 'Following' : 'For You'}
+          {game ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Back to ${game.name}`}
+              onPress={() => backToGame(game)}
+              style={[styles.toggle, styles.gameChip]}>
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
+              <AppText variant="bodyStrong" numberOfLines={1} style={styles.gameName}>
+                {game.name}
+              </AppText>
+              {active ? (
+                <AppText variant="bodyStrong">
+                  {/* The total is only known once every page has loaded. */}
+                  {feed.hasMore ? `· ${activeIndex + 1}` : `· ${activeIndex + 1} of ${items.length}`}
                 </AppText>
-              </Pressable>
-            ))}
-          </View>
+              ) : null}
+            </Pressable>
+          ) : (
+            <View style={styles.toggle} accessibilityRole="tablist">
+              {(['following', 'for_you'] as const).map((m) => (
+                <Pressable
+                  key={m}
+                  onPress={() => {
+                    setActiveId(undefined);
+                    setOnEndCard(false);
+                    setMode(m);
+                  }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: mode === m }}
+                  style={styles.toggleItem}>
+                  <AppText variant="bodyStrong" color={mode === m ? 'text' : 'textSecondary'}>
+                    {m === 'following' ? 'Following' : 'For You'}
+                  </AppText>
+                </Pressable>
+              ))}
+            </View>
+          )}
         </View>
 
         {hint && items.length > 1 && feed.status === 'ready' ? (
@@ -422,6 +459,22 @@ export function LiveFeed() {
         </View>
       ) : null}
     </View>
+  );
+}
+
+/** The filtered feed sits over its game page; opened from a link, there's nothing to go back to. */
+function backToGame(game: FeedGame) {
+  if (router.canGoBack()) router.back();
+  else router.replace({ pathname: '/game/[slug]', params: { slug: game.slug } });
+}
+
+/** D4: after the game's last stream, or when none is live. */
+function GameEnd({ game, title }: { game: FeedGame; title: string }) {
+  return (
+    <Message title={title} body="Go back for more about the game, or watch something else.">
+      <Button label={`Back to ${game.name}`} onPress={() => backToGame(game)} />
+      <Button label="Watch For You" variant="secondary" onPress={() => router.dismissTo('/')} />
+    </Message>
   );
 }
 
@@ -471,6 +524,8 @@ const styles = StyleSheet.create({
   pillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   counter: { backgroundColor: colors.scrim, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radius.sm },
   toggle: { flexDirection: 'row', backgroundColor: colors.scrim, borderRadius: radius.pill, paddingHorizontal: spacing.xs },
+  gameChip: { alignItems: 'center', gap: spacing.xs, minHeight: minTouchTarget, paddingRight: spacing.md, flexShrink: 1, marginLeft: spacing.sm },
+  gameName: { flexShrink: 1 },
   toggleItem: { minHeight: minTouchTarget, paddingHorizontal: spacing.md, justifyContent: 'center' },
   skeleton: { flex: 1, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   skeletonMeta: { position: 'absolute', left: spacing.lg, bottom: spacing.xl, gap: spacing.sm },

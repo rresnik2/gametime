@@ -2,7 +2,7 @@ import { screen, userEvent, waitFor } from '@testing-library/react-native';
 
 import { titleError } from '@/features/go-live/api';
 import { StreamSetup } from '@/features/go-live/stream-setup';
-import { setSearchParams } from '@/test/expo-router';
+import { mockRouter, setSearchParams } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type TableQuery } from '@/test/supabase';
 
@@ -118,6 +118,21 @@ describe('Go Live setup (G1, P3-APP-01)', () => {
     const radios = await screen.findAllByRole('radio');
     expect(radios[0]).toHaveAccessibleName('Kart Racing');
     expect(screen.getByRole('radio', { name: 'Puzzle' })).toBeChecked();
+  });
+
+  it('picks the game asked for while the form is already open, and keeps the title', async () => {
+    answer();
+    const user = userEvent.setup();
+    const view = await renderSetup();
+    await user.type(await screen.findByLabelText('Stream title'), 'Ranked grind');
+    await user.press(screen.getByRole('radio', { name: 'Ringward' }));
+
+    setSearchParams({ game: PUZZLE.id });
+    await view.rerender(<StreamSetup />);
+    expect(await screen.findByRole('radio', { name: 'Puzzle' })).toBeChecked();
+    expect(screen.getByLabelText('Stream title')).toHaveDisplayValue('Ranked grind');
+    // Cleared, so asking for the same game again works.
+    expect(mockRouter.setParams).toHaveBeenCalledWith({ game: undefined });
   });
 
   it('says so when creating fails, and keeps the form', async () => {
