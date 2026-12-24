@@ -49,6 +49,7 @@ See [the repository deployment guide](../../README.md#deploying-ringward-to-verc
 | G | Show the 9:16 crop guides (what survives in GameTime's vertical feed) |
 | P | Autopilot on/off |
 | F | Frame-rate meter on/off |
+| H | Host panel on/off: GameTime sign-in and the stream channel (see "Hosting a stream") |
 | M | Sound on/off (a note shows at the bottom for a moment) |
 | - / = (or [ / ]) | Volume down / up in 10% steps (default 80%) |
 
@@ -64,6 +65,48 @@ URL options (combine with `&`):
 | `?sound` | Start the sound at load instead of on the first click or key. Browsers block that unless autoplay is allowed; an OBS browser source allows it, so use `?autopilot&sound` there with **Control audio via OBS** ticked ([OBS setup](../../docs/obs-setup.md)) |
 
 In dev, the console has `ringward` (the game state) and `ringwardLaunch({ slot, by })`.
+
+## Hosting a stream
+
+Raids and online duo need the streamer signed in on the game page (P2-GAME-06). Solo and local duo
+never need it, and work the same signed out or offline.
+
+1. Press **H** for the host panel and sign in with your GameTime email and password.
+2. The page finds your Ringward stream: a live one, or else one you've created in the app that OBS
+   isn't sending yet. It makes sure the stream has a `game_sessions` row, then joins the private
+   Realtime channel `ringward:<stream_id>`. With no stream yet it checks again every 15 s.
+3. The panel shows the state. If the connection drops it retries (1 s, 2 s, 4 s … up to 30 s) and
+   the round keeps going; going offline waits for the connection to come back.
+4. Every 30 s while connected it checks the stream again: if it ended, or a newer one went live,
+   the host leaves the old channel and joins the right one.
+
+If the sign-in ends without you pressing Sign out (signed out elsewhere, or the session expired),
+the panel says so and shows the sign-in form again; the round isn't touched.
+
+Once connected, viewer launches from the app arrive on that channel (P2-GAME-07). Each one goes
+through the rules' `launch()` (round on, valid slot, 4 s cooldown per viewer id, queue of 8) and
+the host broadcasts the result, round starts and ends, and the final bonk and top raiders. After
+every join or rejoin it resends the raids switch and the running round, since anything sent while
+disconnected is dropped. The panel's **Viewer raids** switch turns raids off and on at once and
+saves to `game_sessions.raids_enabled` (one save at a time, always the latest value; a failed save
+puts the switch back to what the database has); it also shows the last launch's result. Message formats: `src/host/raids.ts` and
+[hosting-and-interaction.md](../../docs/game/hosting-and-interaction.md).
+
+To test raids without the app, send launches as the service role against **local** Supabase (the
+script refuses any other URL):
+
+```bash
+SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY from npx supabase status -o env>   npm run raid:dev -- --stream <stream_id> --count 10 --every 700 --viewers 4
+```
+
+The panel sits at the right edge, outside the 9:16 column, so a portrait OBS crop leaves it out;
+if the window is too narrow it says so, and **H** hides it. The sign-in lasts for this tab only
+(`sessionStorage`), so a reload keeps it but closing the tab signs out.
+
+Settings: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (public values only). For
+`npm run dev`, copy [.env.example](.env.example) to `.env` in this folder; on Vercel they're the
+project's Environment Variables. Without them the panel says sign-in isn't set up. The Supabase
+client loads only when they're set, so solo play doesn't download it.
 
 ## Sound
 
@@ -119,6 +162,11 @@ draw times in the page title (AGENTS.md pitfalls has the headless Chrome recipe)
 | `shots.html`, `src/shots.ts` | Dev only (not in the build): fixed scenes for screenshots, the cover art and a headless frame-rate check; see below |
 | `public/cover.png` | Cover art for the app's game tiles (`games.cover_art_url`), served at `/cover.png` |
 | `src/main.ts` | Canvas setup, input, simulated viewers, the frame loop |
+| `src/host/host.ts` | Host connection state machine (sign-in, find the stream, `game_sessions`, channel, reconnect), behind a `HostBackend` interface so it's unit tested |
+| `src/host/supabase.ts` | The real `HostBackend` on `@supabase/supabase-js`, loaded only when the settings exist |
+| `src/host/raids.ts` | Viewer raids: validates `launch` messages, runs them through `launch()`, broadcasts results and round events; unit tested |
+| `src/host/panel.ts` | The host panel (H), with the raids switch |
+| `scripts/send-launches.mjs` | `npm run raid:dev`: fake viewer launches as the service role, local Supabase only |
 | `src/session.ts` | Round flow across a session: the best score (in memory only, no saves) and when a restart is allowed |
 | `src/sound-mix.ts` | Sound without Web Audio, so it's unit tested: which cues a frame plays (from `game.events`, new shards and phase changes), mixing levels and headroom, volume steps, the music pattern |
 | `src/sound.ts` | Web Audio: the synthesised voices for each cue, the music scheduler, mute and volume, the limiter chain |

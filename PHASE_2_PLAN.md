@@ -178,16 +178,40 @@ Update this list in the same PR as the work.
   deployed yet
 
 **In progress**
+- [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review (#143): host panel (H) signs in with the
+  GameTime account, finds the streamer's Ringward stream (live first, else the newest pending),
+  creates its `game_sessions` row and joins `ringward:<stream_id>`; reconnects with backoff without
+  touching the round. Dec 9, 2026: Reece's Dec 3 review fixed (a revoked or expired session goes
+  back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
+  `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
+  backend; **left:** one end-to-end run against local or hosted Supabase before merge
+- [ ] **P2-GAME-07 Ringward viewer raids (#104)**, in review (#145, on top of #143): launches on
+  `ringward:<stream_id>` go through `launch()`; the host broadcasts results, round start/end, final
+  bonk and top raiders; raids switch on the host panel saved to `game_sessions.raids_enabled`;
+  `npm run raid:dev` sends fake launches against local Supabase. Dec 9, 2026: Reece's Dec 3 review
+  fixed (a viewer named `__proto__` could skip the cooldown and fill the queue: per-viewer state is
+  now in `Map`s; cooldown by viewer id; state resent after each rejoin; raids saves serialised).
+  Dec 21, 2026: Reece's second review fixed (`shots.ts` uses the `Map`; the raids checkbox leaves the
+  game its keys). Unit tested, and run end to end against local Supabase that day: names on the
+  cannonballs, `queued`, `cooldown` and `raids-off` results, `raids` and `round` messages seen by a
+  second signed-in viewer, and the switch saved to the row. **Left:** merge after #143
 - [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, merged Dec 11, 2026 (#139):
   `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
   builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The
   "Claude rules" bridge is only called from localhost or with `?bridge`. **Left:** Reece (or Sudip in
   a browser) creates the Vercel project (steps in AGENTS.md "Where things live"), the URL goes in
   `AGENTS.md`, and a follow-up migration sets the row's `games.play_url` (left null by `20261208000200`)
+- [x] **P3-GAME-08 Biosphere host sign-in and viewer omens (#132)** (#181, in the Dec 22, 2026 batch): H opens a host panel in its own window (out of the OBS capture, [decision 031](docs/decisions/031-biosphere-host-panel.md));
+  sign-in, stream, `game_sessions` row, `biosphere:<stream_id>`; omens `{ request_id, viewer_id, kind, kingdom, by }` (#179's payload) go
+  through the session adapter; `state` goes out when it changes; the switches save to
+  `omens_enabled` / `chaos_enabled`; `npm run omens:dev` sends omens to local Supabase. Run end to end on
+  local Supabase Dec 20, 2026. **Left:** once deployed, `SUPABASE_URL` /
+  `SUPABASE_PUBLISHABLE_KEY` in the Biosphere Vercel project (Reece, with #130)
 - [ ] **P2-GAME-05 Playtest #1 (#31)**, Reece's since Dec 8, 2026: the kit is ready in
   [docs/game/playtests.md](docs/game/playtests.md) (goals, checklist, script, run sheet, 5-second
   check, observer sheet, questions, findings template). **Left:** run it with 3–5 classmates before
-  Dec 15 and fill in the findings. Real raids and in-app watching wait for playtest #2
+  Dec 15 and fill in the findings. The phone viewer can now watch in the app through decision
+  033's demo setup (kit updated Dec 12, 2026); real raids and the app's own Go Live wait for playtest #2
 - [x] **P2-DATA-06 Viewer counts (#23)**, merged Dec 8, 2026 (#169; reassigned to Reece that day, with #31):
   heartbeats every 20 s from the card on screen, a pg_cron snapshot every 30 s into
   `streams.viewer_count` and the new `peak_viewer_count` ([decision 027](docs/decisions/027-viewer-counts-from-heartbeats.md),

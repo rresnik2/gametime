@@ -63,6 +63,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"chat_filters": {
+                  Row: {
+                    "block_links": boolean,"use_builtin_list": boolean,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "block_links"?: boolean,"use_builtin_list"?: boolean,"user_id"?: string
+                  }
+                  Update: {
+                    "block_links"?: boolean,"use_builtin_list"?: boolean,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_filters_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"chat_messages": {
                   Row: {
                     "created_at": string,"id": number,"stream_id": string,"text": string,"user_id": string
@@ -327,6 +347,9 @@ isOneToOne: false
                            },
 "claim_viewer_cooldown":
 { Args: { "cooldown": string,"seconds": number,"viewer": string }; Returns: number
+                           },
+"end_my_stream":
+{ Args: { "target": string }; Returns: string
                            },
 "get_feed":
 { Args: { "cursor"?: string,"favorite_game_ids"?: (string)[],"mode"?: string,"page_size"?: number }; Returns: {
