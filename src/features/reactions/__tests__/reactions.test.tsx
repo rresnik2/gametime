@@ -74,7 +74,7 @@ it('sends one on a double-tap, from where it was, but not on a single tap', asyn
   expect(sends()).toHaveLength(1);
   expect(floating()[0]).toHaveStyle({ left: 98, top: 278 });
   // The Tab key skips it; the rail's heart is the way in without a pointer.
-  expect(screen.getByTestId('double-tap').props.tabIndex ?? -1).toBe(-1);
+  expect(screen.getByTestId('double-tap').props.focusable).toBe(false);
 });
 
 it('throttles fast taps, and keeps sending while held until let go', async () => {

@@ -121,7 +121,7 @@ export function DoubleTapArea({ onDoubleTap, children }: { onDoubleTap: (at: Poi
     onDoubleTap({ x: at.locationX ?? at.offsetX ?? 0, y: at.locationY ?? at.offsetY ?? 0 });
   };
   return (
-    <Pressable testID="double-tap" accessible={false} tabIndex={-1} onPress={onPress} style={[StyleSheet.absoluteFill, styles.area]}>
+    <Pressable testID="double-tap" accessible={false} focusable={false} tabIndex={-1} onPress={onPress} style={[StyleSheet.absoluteFill, styles.area]}>
       {children}
     </Pressable>
   );
