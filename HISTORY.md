@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `448961d HISTORY.md: Raid button and sheet (#223) (2026-12-23)`
-- **Last updated:** 2026-12-23, 16 Claude Code session(s) in this file
+- **Branch when this file was last updated:** `sudip/history`, latest commit `7b6d0fb HISTORY.md: Ringward repeats its round (#224) (2026-12-23)`
+- **Last updated:** 2026-12-24, 16 Claude Code session(s) in this file
 - **Most recently active session:** "Unblocked work after PR merge" (last active 2026-12-24)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -39,7 +39,7 @@ The full step-by-step record follows, oldest session first.
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
-| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 9 |
+| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 
 ## Where each session ended
 
@@ -311,7 +311,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Works both ways with the real host code. I'll publish both changes and update the logs.
+> It appears on the second visit but not on the first load. That could be a real bug or just a slow start, so I'll time a fresh load.
 
 ---
 
@@ -104443,7 +104443,7 @@ gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,
 ## Session: Unblocked work after PR merge
 
 - Transcript id: `48645f5a-8d5b-4c93-906c-09e5fdc39bc5`
-- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 07:51
+- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 08:11
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-24 06:11)
@@ -116771,5 +116771,2105 @@ for n in 223 224; do (timeout 280 bash -c "until ! gh pr checks $n -R rresnik2/g
 ```
 - **description**: `Read the CI results for both PRs`
 - **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+logs/artifact-5-gametime.md | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+push 0
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 16 session(s), 5.13 MB; updated 'Unblocked work after PR merge' from 48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl
+      1 111111111111
+      1 159271580970
+      2 159271581454
+      2 159271581470
+      2 159271581546
+      2 159271581911
+      5 450901399366
+      1 73497429+SudipKing@users.noreply.github.com
+      1 sk-notification
+      1 viewer@gametime.test
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+#224
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+#223
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:54)
+
+Only harmless CI job numbers and test values in the scan, so I'll push it.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-history; git add HISTORY.md 2>/dev/null; git commit -qm "HISTORY.md: Ringward repeats its round (#224)"; git push -q; echo push $?; git status -sb | head -2`
+- **description**: `Commit and push HISTORY.md`
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Reece's review is requested on #223, and the game now repeats its round every 10 seconds in PR #224, on main. All five CI jobs pass on both, and the log and HISTORY.md are pushed. Not run through a real Supabase channel; #224 has no review request yet.
+```
+- **ask**: `What should I do next on GameTime?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Request, then Omen",
+  "line": "Ask Reece to review #224, then build the Omen sheet (#127) on top of #223."
+ },
+ {
+  "label": "Request review",
+  "line": "Only ask Reece to review #224; no new code."
+ },
+ {
+  "label": "Request, test for real",
+  "line": "Ask for review, then try raids on local Supabase; needs Docker and free memory."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+push 0
+## sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:54)
+
+Reece's review is requested on [#223](https://github.com/rresnik2/gametime/pull/223), and the game now repeats its round for late viewers in [PR #224](https://github.com/rresnik2/gametime/pull/224). All five CI jobs pass on both PRs. I haven't run this through a real Supabase channel, and I haven't asked Reece to review #224 yet.
+
+**In the game (#224)**
+- While connected, the game says every 10 seconds whether a round is on, with the time left.
+- It also says so when it reconnects between rounds. Before, it only did that during a round.
+- The end-of-round results still go out once.
+- The cost is one extra Realtime message every 10 seconds per live Ringward stream, sent to each signed-in viewer watching it.
+
+**In the app (#223)**
+- After requesting the review, I pushed a small commit so the sheet understands the repeated message. I left Reece a comment and updated the description.
+- The sheet still accepts a throw until the first message arrives, which takes 10 seconds at most while the game is connected. So a tap can still go out with no round on, but only in that short window.
+
+**Checks**
+- All 96 game tests pass. The app suite passes except the two legal-document tests that only fail on Windows.
+- I ran the app's web build against the game's real host code, with a stand-in for Realtime. A viewer arriving mid-round saw the round at the next repeat and could throw. One arriving between rounds saw "Waiting for the next round".
+
+**Merging:** #224 is on `main` and can go in at any time. #223 still waits for #202 and then #222.
+
+The GameTime log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2026-12-24 07:56)
+
+Request, then Omen
+Ask Reece to review #224, then build the Omen sheet (#127) on top of #223
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll ask Reece to review #224, then build the Omen sheet (#127) on top of the Raid sheet's branch.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Request Reece's review on #224",
+  "status": "in_progress"
+ },
+ {
+  "content": "Read #127, mockups and omen backend",
+  "status": "pending"
+ },
+ {
+  "content": "Build the Omen button and sheet",
+  "status": "pending"
+ },
+ {
+  "content": "Test and check in the browser",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR and check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106; gh pr edit 224 -R rresnik2/gametime --add-reviewer rresnik2; gh pr view 224 -R rresnik2/gametime --json reviewRequests -q '.reviewRequests[].login'
+gh issue view 127 -R rresnik2/gametime --json title,body,assignees,state,comments -q '.title,.state,(.assignees|map(.login)|join(",")),.body,(.comments[].body)'
+gh pr list -R rresnik2/gametime --state open --json number,title,headRefName -q '.[]|"\(.number) \(.headRefName) \(.title)"'
+grep -n 'id="OM\|id="O[0-9]\|men' docs/hifi/index.html | cut -c1-220 | head -60; grep -n -i "omen" docs/hifi/REVIEW.md | cut -c1-500; ls supabase/functions; cat supabase/functions/biosphere-omen/handler.ts
+```
+- **description**: `Request the review, then read issue #127 and the omen function`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106; sed -n 120,148p docs/game/hosting-and-interaction.md; grep -rln -i "omen" --include=*.md --include=*.ts --include=*.js --include=*.sql --include=*.html . --exclude-dir=node_modules | head -40; ls docs/decisions | grep -i "01[789]\|02\|03"; cat docs/decisions/018*.md
+```
+- **description**: `Read the Biosphere viewer-omen docs and decision`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/224
+rresnik2
+[P3-APP-16] Omen button and sheet (The Biosphere Realm)
+OPEN
+rresnik2
+- **Size:** M · **Owner:** Reece · **Depends on:** P3-DATA-09, P3-APP-15, P3-APP-14 · **Blocked on:** —
+
+[decision 017](decisions/017-biosphere-in-mvp.md): viewers of The Biosphere Realm send omens from the stream, the way Ringward's viewers raid.
+Reuse the Raid sheet's pieces (P3-APP-15).
+
+- [ ] On streams of The Biosphere Realm with omens on, the action rail shows an Omen button (44 pt target, screen-reader label)
+- [ ] A bottom sheet lists the kingdoms and the omens the host allows (rain, harvest, festival, herd; lightning only with chaos on), both from the host's latest channel state, and shows the answer: sent, cooldown, "omens are off"
+- [ ] Signed-out viewers get the sign-in prompt (P3-APP-14); a viewer the streamer blocked sees a neutral "You can't send omens on this stream"
+- [ ] Respects reduced motion; nothing the viewer types reaches the stream
+
+---
+Ticket `P3-APP-16` from [docs/backlog.md](https://github.com/rresnik2/gametime/blob/main/docs/backlog.md). Once filed, this issue is the source of truth for owner and progress.
+224 feat/ringward-repeat-round Ringward: repeat the round for viewers who arrive later
+223 feat/raid-sheet Raid button and sheet for Ringward streams (P3-APP-15, #106)
+222 feat/reactions Reactions: double-tap or tap to send a heart (P3-APP-06, #44)
+221 fix/web-deep-links Open profile and game page links directly on the web
+220 feat/game-page Game page and feed filtered to a game (P3-APP-09, #47)
+219 feat/discover-tab Discover tab: live row and game tiles with live counts (P3-APP-08, #46)
+217 feat/end-of-stream-summary End-of-stream summary (P3-APP-04, #42)
+215 fix/end-stream-stops-broadcast End stream also stops the broadcast at IVS (follow-up to #193)
+211 feat/discover-rpcs Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)
+203 feat/chat-filter-settings Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)
+202 feat/report-and-block Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)
+196 sudip/history Add HISTORY.md: record of my Claude Code sessions on GameTime
+146 feat/ringward-online-duo Ringward online duo partner (P2-GAME-08, #105)
+296:    <p><span class="badge">P2-DES-04 · #35 · draft for review</span>Go Live, chat, reactions and the action rail, Discover and the game page, report and block, chat fil
+… [11,138 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+`signed-out` (401), `anonymous` (403), `bad-request` / `bad-slot` (400), `not-live`,
+  `raids-off` (409; also when the stream has no `game_sessions` row), `blocked`, `no-profile`
+  (403), `cooldown` with `retry_in` seconds (429, 4 s per viewer, kept in Postgres so it
+  survives cold starts), `error` (500). It sends the `launch` event the host reads
+  (`request_id`, `viewer_id`, `username` from `profiles`, `slot`) through Realtime's HTTP
+  broadcast endpoint with the service role; any name in the request is ignored. The host's
+  `launch_result` carries the same `request_id`.
+
+## Why raids stay fair at any audience size
+A viewer's shot **replaces** the next cannonball the game would have fired; it never adds one.
+Timing comes from the wave table, so 0, 10 or 10,000 viewers make the same difficulty, and
+spam can't overwhelm the streamer. With no viewers (cold start), the game spawns everything
+itself. Unit tests cover this ("viewers launching constantly cannot make a round unwinnable").
+
+## Stream delay
+Viewers watch the stream a few seconds behind the host (D1: about 2–5 s in low-latency mode,
+10 s or more in standard HLS). The design absorbs it:
+- Viewers pick **where** (a slot), never **when**, so being late can't make a launch "miss".
+- The app answers instantly ("queued, 3rd in line", slot lights up, cooldown ring), and the
+  stream shows the outcome a few seconds later with the viewer's name on the cannonball.
+- Bonk credits and the "final bonk by" viewer appear on the result card in the stream.
+- **Risk:** if D1 picks standard latency, raids feel sluggish. Prefer the low-latency mode.
+
+## Duo partner
+- The host panel on the game page makes an invite link; the partner opens it signed in. (No app
+  change needed: host and partner are both at a desktop.)
+- The partner sends input at 30 Hz; the host simulates and sends compact state at 20 Hz
+  (two shield angles, at most ~10 cannonballs, score, bonks, timer: well under 1 KB).
+- The partner's own shield is predicted locally so it feels instant; cannonballs are interpolated.
+./AGENTS.md
+./docs/backlog.md
+./docs/decisions/012-game-session-length.md
+./docs/decisions/014-game-session-engine.md
+./docs/decisions/017-biosphere-in-mvp.md
+./docs/decisions/018-biosphere-mvp-scope.md
+./docs/decisions/028-stream-caps-and-housekeeping.md
+./docs/decisions/030-viewer-functions.md
+./docs/decisions/031-biosphere-host-panel.md
+./docs/decisions/README.md
+./docs/game/concepts.md
+./docs/game/design.md
+./docs/game/hosting-and-in
+… [3,398 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106; sed -n 1392,1510p docs/hifi/index.html | cut -c1-900; grep -n -i "biosphere:<\|omen" docs/game/hosting-and-interaction.md docs/decisions/030*.md docs/decisions/031*.md AGENTS.md | cut -c1-900; sed -n 80,92p docs/hifi/REVIEW.md
+```
+- **description**: `Read the omen mockups and channel documentation`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-106/games/the-biosphere-realm/src; wc -l host.js session.js stream.js; cat session.js; cat host.js | sed -n 1,330p; ls ..; ls ../tools; ls ../test* 2>/dev/null`
+- **description**: `Read the Biosphere session adapter and host`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-106; sed -n 1,200p supabase/migrations/20261208000300_biosphere_sessions_and_realtime.sql; grep -n "biosphere" supabase/seed.sql | cut -c1-250; grep -n "game_sessions: {" -A14 src/lib/database.types.ts | head -30; grep -rn "omens_enabled" src/lib | head -4; sed -n 185,200p docs/game/hosting-and-interaction.md
+```
+- **description**: `Read the Biosphere channel rules and session columns`
+
+<details><summary>Result</summary>
+
+```
+<figure class="fr" id="OM1">
+      <figcaption class="fh"><span class="id">OM1</span>Biosphere stream, Omen on the rail<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#2EF2C3 12%,var(--bg))">
+          <div class="vid fit" data-v="bio"></div>
+          <div class="fsbtn" style="top:248px"><i class="ic s20" data-i="expand"></i>Full screen</div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">86</span></span><span class="tog"><span>Following</span><span class="on">For You</span></span></div>
+          <div class="cov" style="bottom:148px">
+            <div class="cm"><b>blockhead</b>rain on Aldra pls</div>
+            <div class="cm"><b>scroller</b>the herd!!</div>
+          </div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av" style="background:#0E8C6E">S</span>sylvan</div>
+              <div>Gods of the valley, year 214</div>
+              <span class="chip" style="--c:#2EF2C3">The Biosphere Realm</span>
+            </div>
+            <div class="rail" style="gap:12px">
+              <div class="rb hot"><span class="bub"><i class="ic s28" data-i="omen"></i></span>Omen</div>
+              <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+              <div class="rb"><i class="ic s28" data-i="heart"></i>54</div>
+              <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+              <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+              <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The Biosphere Realm streams landscape, so it's fitted to width in the feed; Full screen joins it (L2).</li>
+        <li>Omen shows only with <code>omens_enabled</code> (on by default).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="OM2">
+      <figcaption class="fh"><span class="id">OM2</span>Omen sheet<span class="st new">New · P3-APP-16</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#2EF2C3 12%,var(--bg))"><div class="vid fit" data-v="bio"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sh
+… [13,091 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+-- The Biosphere Realm's session settings and Realtime channel policy (P3-DATA-08, decisions 017
+-- and 018).
+--
+-- The same model as Ringward's (20261129000000_game_sessions_and_realtime.sql): the streamer's
+-- browser hosts the game, Supabase Realtime carries its messages, and the database decides who
+-- may use the private broadcast channel:
+--
+--   biosphere:<stream_id>  signed-in users receive; only the stream's owner sends (the host's
+--                          state: kingdoms, allowed omens, omens on/off). Viewer omens are sent
+--                          by the `biosphere-omen` Edge Function (P3-DATA-09) with the service
+--                          role, which bypasses these policies.
+--
+-- A Biosphere stream's session is a `game_sessions` row like Ringward's: the existing policies
+-- already let a streamer create one for their own pending or live stream of an original game
+-- (`games.is_original`, set for The Biosphere Realm by P3-DATA-06).
+
+-- ---------------------------------------------------------------------------
+-- game_sessions: Biosphere's host switches
+-- ---------------------------------------------------------------------------
+
+-- Only Biosphere reads these; on a Ringward session they are unused.
+alter table public.game_sessions
+  -- The app reads this to show or hide the Omen button; the host panel toggles it.
+  add column omens_enabled boolean not null default true,
+  -- Lightning omens are allowed only with chaos on (P3-DATA-09 checks it).
+  add column chaos_enabled boolean not null default false;
+
+-- The streamer sets both, at insert and later. The existing update policy limits updates to the
+-- host's own row.
+grant insert (omens_enabled, chaos_enabled) on public.game_sessions to authenticated;
+grant update (omens_enabled, chaos_enabled) on public.game_sessions to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Realtime Authorization: biosphere:<stream_id>
+-- ---------------------------------------------------------------------------
+
+-- Whether a user may use a Biosphere channel. Reads streams with elevated rights so the answer
+-- doesn't depend on that table's read policies; it only ever answers yes/no.
+-- In `private` (not served by the Data API), like `private.is_blocked_by()` (#158): a definer
+-- helper in `public` would be callable over HTTP with any uid. The policies below still call it.
+--   action 'receive' or 'send'; topic is realtime.topic().
+-- public.ringward_topic_s
+… [2,521 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+276 host.js
+  221 session.js
+   66 stream.js
+  563 total
+"use strict";
+/* ============ The Biosphere Realm on the GameTime session engine ============
+   The adapter that plugs this game into games/engine (GTEngine): who can do what in a shared,
+   streamed world.
+
+   - Host (optional, the streamer): plays with the whole power tray as usual, and holds the
+     session controls: viewer omens on or off, chaos omens on or off, AI seats on or off, mute,
+     kick, block. The host can also issue an edict for any kingdom.
+   - Players: each rules one kingdom, with the same moves Claude has as a ruler (ruler.js):
+     war, peace, alliances, villages, patronage, plus a festival. One decree a year.
+   - AIs: rule a kingdom like a player, with the same menu and checks. Any decide() works:
+     the local ruler below (no model, offline), or Claude through the ruler bridge.
+   - Viewers: send an omen to a kingdom they name from a list (rain, harvest, festival, a herd;
+     lightning only when the host allows chaos). Viewers pick WHERE, never WHEN, so a stream a
+     few seconds behind can't make an omen miss, and they can't type anything onto the stream.
+
+   The engine applies actions between simulation steps (ui.js calls SESSION.tick()), checks
+   each one when it is sent and again when it is applied, and keeps viewer impact the same at
+   any audience size. Try it locally: index.html?session&players=2&ai=2&viewers=40&host */
+const SESSION=(()=>{
+  if(typeof GTEngine==='undefined')return {tick(){},live:null};
+  const MONTH=YEAR/12;
+  const MOVES=Object.keys(RULER.ACTIONS).filter(k=>k!=='wait');
+  const OMENS={
+    rain:{icon:'🌧️',desc:'Rain falls on the kingdom: more food.'},
+    harvest:{icon:'🌾',desc:'A bountiful harvest fills the stores.'},
+    festival:{icon:'🎉',desc:'The kingdom celebrates its god: devotion and its people’s gift.'},
+    herd:{icon:'🐑',desc:'A herd of animals wanders in near the capital.'},
+    lightning:{icon:'⚡',desc:'Lightning strikes the wilds near the kingdom (chaos: only when the host allows it).',chaos:true},
+  };
+  const seats=new Map(); /* tribe id -> member id */
+  let worldRef=null,chaosOmens=false;
+
+  const alive=T=>T&&T.alive&&T.pop>0;
+  const tribeOf=ctx=>ctx.seat&&ctx.seat.tribe!=null&&tribes[ctx.seat.tribe]&&tribes[ctx.seat.tribe].title===ctx.seat.title?tribes[ctx.seat.tribe]:null;
+  const byTitle=t=>tribes.find(T=>alive(T)&&T.title===t)||null;
+  const titles=()=>tribes.filter(alive).map(T=>T.tit
+… [24,617 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git worktree add -q -b feat/omen-sheet ../gametime-wt-127 feat/raid-sheet; cd ../gametime-wt-127; git log --oneline -1
+powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path 'C:\\Users\\sncha\\gametime-wt-127\\node_modules' -Target 'C:\\Users\\sncha\\gametime-wt-49\\node_modules' | Out-Null"
+sed -n 1,75p games/the-biosphere-realm/test/host.test.cjs; cat games/the-biosphere-realm/test/load-headless.cjs | head -60; grep -n "cooldown\|budget\|queue" games/engine/gametime-engine.js | cut -c1-200 | head -30; grep -rn "plural:" games/the-biosphere-realm/src/*.js | cut -c1-200 | head -6; grep -n "syncState\|KEEPALIVE" games/the-biosphere-realm/src/host-panel.js | cut -c1-200; cat src/components/ui/app-text.tsx; grep -n "colors = {" -A32 src/theme/tokens.ts; grep -rn "chip" src/components/ui -l; grep -o '"balloon"\|"rainy"\|"leaf"\|"paw"\|"flash"\|"sparkles"\|"lock-closed"' node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json
+```
+- **description**: `Create the omen branch and read the host tests, tokens and icons`
+
+<details><summary>Result</summary>
+
+```
+3f1a692 Raid sheet: follow the round the host repeats
+'use strict';
+/* Hosting on GameTime (P3-GAME-08): viewer omens from the stream channel go through the session
+   adapter's checks, the host's state goes out when it changes, the switches are saved, and the
+   sign-in / stream / channel state machine. The real game runs headless; Supabase is faked. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { loadBiosphere } = require('./load-headless.cjs');
+
+const { run } = loadBiosphere({ seed: 'gametime-host-test' });
+const HOST = run('HOST');
+const SESSION = run('SESSION');
+const plain = (v) => JSON.parse(JSON.stringify(v));
+const kingdoms = () => plain(run('tribes.filter(t=>t.alive&&t.pop>0).map(t=>t.title)'));
+const chronicle = () => run('logs[0].m');
+
+/** A session with the host in it and a game host whose messages and saves are recorded. */
+function hostedGame() {
+  let clock = 0;
+  const S = SESSION.create({ now: () => clock });
+  S.join({ id: 'host', role: 'host', name: 'Host' });
+  const sent = [];
+  const saved = [];
+  const game = HOST.createGameHost({
+    session: S, hostId: 'host', chaos: SESSION.chaos,
+    send: (event, payload) => sent.push({ event, payload: plain(payload) }),
+    save: (sw) => { saved.push(plain(sw)); },
+  });
+  return { S, game, sent, saved, later: (ms) => { clock += ms; } };
+}
+
+test('the page loads with the host scripts and does nothing until H (no settings, no sign-in)', () => {
+  assert.equal(run('typeof HOST_CONFIG'), 'object');
+  assert.equal(run('HOST_CONFIG.url'), '', 'the repo copy has no Supabase settings');
+  assert.equal(run('typeof HOST_SUPABASE.createBackend'), 'function');
+  assert.equal(run('gtHost.state'), null, 'no connection was started');
+});
+
+test('omen payloads: only {kind, kingdom, by} with a real GameTime username get through', () => {
+  const ok = { kind: 'harvest', kingdom: 'Dominion of Iskizzar', by: 'wren_7' };
+  assert.deepEqual(plain(HOST.parseOmen(ok)), ok);
+  assert.deepEqual(plain(HOST.parseOmen({ ...ok, name: 'Mallory', extra: 1 })), ok, 'extra fields are left behind');
+  for (const by of ['Wren', 'wren 7', '<b>admin</b>', 'ab', 'a'.repeat(21), '', 7, null]) {
+    assert.equal(HOST.parseOmen({ ...ok, by }), null, `by=${JSON.stringify(by)}`);
+  }
+  assert.equal(HOST.parseOmen({ ...ok, kingdom: '' }), null);
+  assert.equal(HOST.parseOmen({ ...ok, kingdom: 'x'.repeat(81
+… [9,556 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-127/src/features; mkdir -p viewer-actions omens/__tests__
+cat > viewer-actions/api.ts <<'E'
+import { getSupabase } from '@/lib/supabase';
+
+/** A stream's row in `game_sessions`: which original game it runs, and that game's host switches. */
+export type GameSession = {
+  slug: string | undefined;
+  raidsEnabled: boolean;
+  omensEnabled: boolean;
+  chaosEnabled: boolean;
+};
+
+/** The stream's game session, or null when it has none (not an original game, or not connected yet). */
+export async function fetchGameSession(streamId: string): Promise<GameSession | null> {
+  const { data, error } = await getSupabase()
+    .from('game_sessions')
+    .select('raids_enabled, omens_enabled, chaos_enabled, streams(games(slug))')
+    .eq('stream_id', streamId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    slug: data.streams?.games?.slug,
+    raidsEnabled: data.raids_enabled,
+    omensEnabled: data.omens_enabled,
+    chaosEnabled: data.chaos_enabled,
+  };
+}
+
+/** What a viewer Edge Function answers (`_shared/viewer-action.ts`, decision 030). */
+export type FunctionAnswer = { result: string; request_id?: string; retry_in?: number };
+
+/** Calls a viewer Edge Function. Never throws: a refusal or a failure (`error`) is an answer too. */
+export async function callViewerFunction(name: string, body: Record<string, unknown>): Promise<FunctionAnswer> {
+  try {
+    const { data, error } = await getSupabase().functions.invoke(name, { body });
+    // A refusal has a 4xx status, which supabase-js reports as an error holding the response.
+    const response = (error as { context?: { json?: () => Promise<unknown> } } | null)?.context;
+    const answer = (error ? await response?.json?.() : data) as FunctionAnswer | null | undefined;
+    if (typeof answer?.result === 'string') return answer;
+    console.warn(`${name} failed`, error);
+  } catch (error) {
+    console.warn(`${name} failed`, error);
+  }
+  return { result: 'error' };
+}
+
+/**
+ * Channels still being left, by topic. The topic is fixed (the host uses the same one), and
+ * supabase-js hands back the channel it's leaving if the same topic is opened again too soon.
+ */
+const leaving = new Map<string, Promise<unknown>>();
+
+/**
+ * Listens to a game's host on its stream's private channel: one listener per broadcast event.
+ * Signed-in viewers only (Realtime Authorization). `onDrop`: messages may be missed until it's back.
+ */
+export function joinHostChannel(
+  topic: string,
+  listeners: Record<string, (payload: unknown) => void>,
+  onDrop: () => void,
+): () => void {
+  const supabase = getSupabase();
+  let left = false;
+  let leave: (() => Promise<unknown>) | null = null;
+
+  (async () => {
+    await leaving.get(topic);
+    await supabase.realtime.setAuth();
+    if (left) return;
+    const channel = supabase.channel(topic, { config: { private: true } });
+    for (const [event, listener] of Object.entries(listeners)) {
+      channel.on('broadcast', { event }, ({ payload }) => listener(payload));
+    }
+    channel.subscribe((status: string) => {
+      if (!left && status !== 'SUBSCRIBED') onDrop();
+    });
+    leave = () => supabase.removeChannel(channel);
+  })().catch((error) => console.warn('Joining the game channel failed', error));
+
+  return () => {
+    left = true;
+    if (!leave) return;
+    const done: Promise<unknown> = leave()
+      .catch(() => undefined)
+      .finally(() => {
+        if (leaving.get(topic) === done) leaving.delete(topic);
+      });
+    leaving.set(topic, done);
+  };
+}
+E
+cat > viewer-actions/use-game-session.ts <<'E'
+import { useCallback, useEffect, useState } from 'react';
+
+import { fetchGameSession, type GameSession } from './api';
+
+/** The session is read again this often: the host may connect the game, or flip a switch, after the viewer arrives. */
+export const SESSION_POLL_MS = 30_000;
+
+/** `session` is undefined while loading, null without one. `patch` applies what the host said on its channel. */
+export function useGameSession(streamId: string) {
+  const [session, setSession] = useState<GameSession | null>();
+
+  useEffect(() => {
+    let current = true;
+    const load = () =>
+      fetchGameSession(streamId)
+        .then((loaded) => current && setSession(loaded))
+        .catch((error) => console.warn('Loading the game session failed', error));
+    load();
+    const timer = setInterval(load, SESSION_POLL_MS);
+    return () => {
+      current = false;
+      clearInterval(timer);
+    };
+  }, [streamId]);
+
+  const patch = useCallback((changes: Partial<GameSession>) => setSession((s) => (s ? { ...s, ...changes } : s)), []);
+  return { session, patch };
+}
+E
+cat > viewer-actions/use-host-request.ts <<'E'
+import * as Haptics from 'expo-haptics';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+
+import { callViewerFunction, type FunctionAnswer } from './api';
+
+/** How long to wait for the host's answer. */
+export const ANSWER_TIMEOUT_MS = 8_000;
+
+/** Where the viewer's last request stands; a game adds the host's answers it shows. `target` is what they picked. */
+export type RequestStatus<Target> =
+  | { kind: 'idle' }
+  | { kind: 'sending' | 'sent'; target: Target }
+  | { kind: 'cooldown' }
+  | { kind: 'no-answer' }
+  | { kind: 'failed' };
+
+const IDLE = { kind: 'idle' } as const;
+
+/** Why this viewer can't act on this stream at all. */
+export type Refused = 'blocked' | 'no-profile' | null;
+
+type Options<Target, Answer, Shown> = {
+  /** The Edge Function, and its cooldown (decision 030). */
+  functionName: string;
+  cooldownSeconds: number;
+  /** What the host's answer shows as; may update the game's own state. Memoize it. */
+  settle: (answer: Answer, target: Target, coolFor: (seconds: number) => void) => RequestStatus<Target> | Shown;
+  /** The game's own refusals (raids off, say): true when handled. Memoize it. */
+  onRefusal: (result: string) => boolean;
+  onSignedOut: () => void;
+};
+
+/**
+ * One viewer's requests to
+… [44,261 more characters cut]
+```
+- **description**: `Pull the shared pieces out of the Raid sheet, write the Omen feature, typecheck and rerun the raid tests`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { GameChip } from '@/components/ui/game-chip';
+import { ChatOverlay } from '@/features/chat/chat-overlay';
+import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
+import { StreamPlayer } from '@/features/player/stream-player';
+import type { PlayerPhase } from '@/features/player/player-state';
+import { DoubleTapArea, HeartButton, HeartLayer, type HeartLayerHandle } from '@/features/reactions/hearts';
+import type { Reactions } from '@/features/reactions/use-reactions';
+import { GameActions } from '@/features/viewer-actions/game-actions';
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import { isLandscape, type FeedItem } from './feed-list';
+
+export const ENDED_ADVANCE_SECONDS = 5;
+
+type Props = {
+  item: FeedItem;
+  height: number;
+  /** On screen: plays (when playback is allowed). */
+  active: boolean;
+  /** Mounted with a player: the visible card and its neighbours (preloading). */
+  mounted: boolean;
+  playbackAllowed: boolean;
+  muted: boolean;
+Tests:       17 passed, 17 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 08:01)
+
+The raid tests pass unchanged on the shared pieces. Next: omen tests, docs, and a stand-in that runs the real Biosphere game.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cd /c/Users/sncha/gametime-wt-127
+cat > src/features/omens/__tests__/omens.test.tsx <<'E'
+import { act, fireEvent, screen } from '@testing-library/react-native';
+
+import { WORLD_STALE_MS } from '@/features/omens/use-omens';
+import { GameActions } from '@/features/viewer-actions/game-actions';
+import { ANSWER_TIMEOUT_MS } from '@/features/viewer-actions/use-host-request';
+import { mockRouter } from '@/test/expo-router';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+
+const STREAM = 'stream-1';
+const ALDRA = 'Kingdom of Aldra';
+const SYLVE = 'Realm of Sylve';
+
+const session = (over = {}) => ({
+  data: { raids_enabled: true, omens_enabled: true, chaos_enabled: false, streams: { games: { slug: 'the-biosphere-realm' } }, ...over },
+});
+/** A refusal, as supabase-js reports a 4xx: an error holding the response. */
+const refusal = (body: object) => ({ error: { message: 'non-2xx', context: { json: async () => body } } }) as FakeResult;
+const world = (over = {}) => ({
+  kingdoms: [{ name: ALDRA, people: 'Humans' }, { name: SYLVE, people: 'Elves' }],
+  omens: ['rain', 'harvest', 'festival', 'herd'],
+  omens_enabled: true,
+  chaos_enabled: false,
+  paused: false,
+  ...over,
+});
+
+const ui = (props = {}) => <GameActions streamId={STREAM} streamerName="sylvan" reducedMotion={false} {...props} />;
+const pass = (ms: number) => act(async () => jest.advanceTimersByTime(ms));
+const host = (event: string, payload: Record<string, unknown>) => act(async () => fakeSupabase.broadcast(`biosphere:${STREAM}`, event, payload));
+const answer = (payload: object) => host('omen_result', { request_id: 'req-1', viewer_id: 'me', ...payload });
+const omenButton = () => screen.findByRole('button', { name: 'Send an omen' });
+const button = (name: string) => screen.getByRole('button', { name });
+const radio = (name: RegExp) => screen.getByRole('radio', { name });
+const sent = () => fakeSupabase.calls.functions.filter((c) => c.name === 'biosphere-omen').map((c) => c.body);
+
+async function openSheet(props = {}) {
+  await renderWithApp(ui(props), { session: fakeSession('me') });
+  await fireEvent.press(await omenButton());
+}
+async function sendRain() {
+  await host('state', world());
+  await fireEvent.press(radio(/^Kingdom of Aldra/));
+  await fireEvent.press(radio(/^Rain/));
+  await fireEvent.press(button(`Send rain to ${ALDRA}`));
+}
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  fakeSupabase.onTable('game_sessions', session());
+  fakeSupabase.onFunction('biosphere-omen', { data: { result: 'sent', request_id: 'req-1' } });
+});
+afterEach(() => {
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
+
+it('shows no Omen button with omens off, and only Raid on a Ringward stream', async () => {
+  fakeSupabase.onTable('game_sessions', session({ omens_enabled: false }));
+  const view = await renderWithApp(ui());
+  await pass(100);
+  expect(screen.queryByRole('button')).toBeNull();
+  await view.unmount();
+  fakeSupabase.onTable('game_sessions', session({ streams: { games: { slug: 'ringward' } } }));
+  await renderWithApp(ui());
+  expect(await screen.findByRole('button', { name: /^Raid/ })).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: 'Send an omen' })).toBeNull();
+});
+
+it("lists the host's kingdoms and omens once it has sent them, with lightning locked while chaos is off", async () => {
+  await openSheet();
+  expect(screen.getByText(/Waiting for the kingdoms/)).toBeOnTheScreen();
+  await host('state', world());
+  expect(screen.getByText('2 kingdoms')).toBeOnTheScreen();
+  expect(radio(/^Realm of Sylve, Elves/)).toBeEnabled();
+  expect(radio(/^Lightning/)).toBeDisabled();
+  expect(screen.getByText('Lightning needs chaos, which sylvan has off.')).toBeOnTheScreen();
+  await host('state', world({ omens: ['rain', 'lightning'], chaos_enabled: true }));
+  expect(radio(/^Lightning/)).toBeEnabled();
+  expect(radio(/^Herd/)).toBeDisabled();
+});
+
+it('sends an omen, says so when the host takes it, and waits out the cooldown', async () => {
+  await openSheet();
+  await host('state', world());
+  expect(button('Pick a kingdom')).toBeDisabled();
+  await sendRain();
+  expect(sent()).toEqual([{ stream_id: STREAM, kind: 'rain', kingdom: ALDRA }]);
+  await answer({ viewer_id: 'other', result: 'refused' });
+  expect(screen.queryByText('The gods are busy')).toBeNull();
+  await answer({ result: 'queued' });
+  expect(screen.getByText(`Rain sent to ${ALDRA}`)).toBeOnTheScreen();
+  expect(screen.getByLabelText('Next omen in 5 s')).toBeOnTheScreen();
+  expect(button('Next omen in 5 s')).toBeDisabled();
+  await pass(5_300);
+  expect(button(`Send rain to ${ALDRA}`)).toBeEnabled();
+});
+
+it('says when the host refuses, or never answers', async () => {
+  await openSheet();
+  await sendRain();
+  await answer({ result: 'refused', reason: 'full: the audience has used every action for now' });
+  expect(screen.getByText('The gods are busy')).toBeOnTheScreen();
+  await pass(5_300);
+  await fireEvent.press(button(`Send rain to ${ALDRA}`));
+  await pass(ANSWER_TIMEOUT_MS);
+  expect(screen.getByText("The game didn't answer")).toBeOnTheScreen();
+});
+
+it('asks for another kingdom when the picked one falls', async () => {
+  await openSheet();
+  await host('state', world());
+  await fireEvent.press(radio(/^Kingdom of Aldra/));
+  await fireEvent.press(radio(/^Rain/));
+  await host('state', world({ kingdoms: [{ name: SYLVE, people: 'Elves' }] }));
+  expect(screen.getByText('That kingdom has fallen')).toBeOnTheScreen();
+  expect(button('Pick a kingdom')).toBeDisabled();
+  await fireEvent.press(radio(/^Realm of Sylve/));
+  expect(button(`Send rain to ${SYLVE}`)).toBeEnabled();
+});
+
+it('waits while the world is paused, and when the host goes qu
+… [5,991 more characters cut]
+```
+- **description**: `Write omen tests, wire the real Biosphere host into the stand-in, build and run all tests`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+● counts down without the ring of dots under reduced motion
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● sends an omen, says so when the host takes it, and waits out the cooldown
+FAIL src/features/legal/__tests__/documents.test.ts
+FAIL src/features/omens/__tests__/omens.test.tsx (8.225 s)
+Tests:       4 failed, 279 passed, 283 total
+  ● sends an omen, says so when the host takes it, and waits out the cooldown
+
+    Found multiple elements with accessibility label: Next omen in 5 s
+
+    [0m [90m 94 |[39m   [36mawait[39m answer({ result[33m:[39m [32m'queued'[39m })[33m;[39m
+     [90m 95 |[39m   expect(screen[33m.[39mgetByText([32m`Rain sent to ${ALDRA}`[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+    [31m[1m>[22m[39m[90m 96 |[39m   expect(screen[33m.[39mgetByLabelText([32m'Next omen in 5 s'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 97 |[39m   expect(button([32m'Next omen in 5 s'[39m))[33m.[39mtoBeDisabled()[33m;[39m
+     [90m 98 |[39m   [36mawait[39m pass([35m5[39m_300)[33m;[39m
+     [90m 99 |[39m   expect(button([32m`Send rain to ${ALDRA}`[39m))[33m.[39mtoBeEnabled()[33m;[39m[0m
+
+      at Object.getByLabelText (src/features/omens/__tests__/omens.test.tsx:96:17)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● counts down without the ring of dots under reduced motion
+
+    Found multiple elements with accessibility label: Next omen in 5 s
+
+    [0m [90m 183 |[39m   [36mawait[39m openSheet({ reducedMotion[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 184 |[39m   [36mawait[39m sendRain()[33m;[39m
+    [31m[1m>[22m[39m[90m 185 |[39m   expect(screen[33m.[39mgetByLabelText([32m'Next omen in 5 s'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 186 |[39m   expect(screen[33m.[39mqueryAllByTestId([32m'countdown-dot'[39m))[33m.[39mtoHaveLength([35m0[39m)[33m;[39m
+     [90m 187 |[39m })[33m;[39m
+     [90m 188 |[39m[0m
+
+      at Object.getByLabelText (src/features/omens/__tests__/omens.test.tsx:185:17)
+      at asyncG
+… [1,058 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-127; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+python - <<'E'
+import sys; sys.path.insert(0,'C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad')
+from ed import sub
+sub('src/features/viewer-actions/action-sheet.tsx',
+("/** Seconds until the next one, in a ring of dots that go out. Reduced motion: only the number. */","/**\n * Seconds until the next one, in a ring of dots that go out. Reduced motion: only the number.\n * Without a `label` it's hidden from screen readers, for sheets that already say it elsewhere.\n */"),
+("totalSeconds: number; label: string;","totalSeconds: number; label?: string;"),
+("    <View style={styles.countdown} accessible accessibilityLabel={`${label} in ${seconds} s`}>","    <View style={styles.countdown} accessible={!!label} accessibilityLabel={label ? `${label} in ${seconds} s` : undefined} aria-hidden={!label}>"))
+sub('src/features/omens/omen-sheet.tsx',(""" label="Next omen" reducedMotion""",""" reducedMotion"""),
+("        countdown={\n","        // The Send button says the time left.\n        countdown={\n"))
+sub('src/features/omens/__tests__/omens.test.tsx',
+("  expect(screen.getByLabelText('Next omen in 5 s')).toBeOnTheScreen();\n  expect(button('Next omen in 5 s')).toBeDisabled();","  expect(button('Next omen in 5 s')).toBeDisabled();\n  expect(screen.getAllByTestId('countdown-dot', { includeHiddenElements: true })).toHaveLength(12);"),
+("  expect(screen.getByLabelText('Next omen in 5 s')).toBeOnTheScreen();\n  expect(screen.queryAllByTestId('countdown-dot')).toHaveLength(0);","  expect(button('Next omen in 5 s')).toBeDisabled();\n  expect(screen.queryAllByTestId('countdown-dot', { includeHiddenElements: true })).toHaveLength(0);"))
+E
+(npx tsc --noEmit; echo tsc $?) & (npx jest -w 2 src/features/omens src/features/raids 2>&1 | grep -E "^(FAIL|Tests:)|●") & 
+(TEMP="$(cygpath -w $S/tmp127)" TMP="$(cygpath -w $S/tmp127)" EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8087 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=stub npx expo export --platform web --output-dir "$S/web127" --max-workers 2 > "$S/export127.log" 2>&1; echo "export $?") & wait
+```
+- **description**: `Silence the duplicate countdown, retest and rebuild`
+- **timeout**: `300000`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `omen`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "scroll",
+   "coordinate": [
+    180,
+    400
+   ],
+   "scroll_direction": "down",
+   "scroll_amount": 8
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));window.txt=()=>document.querySelector('[aria-modal]')?.innerText.replace(/\\n+/g,' | ');window.bio=b=>fetch('/__bio',{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());document.querySelector('[aria-label=\"Send an omen\"][role=button]').click();const t=Date.now();while(!document.querySelector('[role=radio]')&&Date.now()-t<18000)await wait(100);({ms:Date.now()-t,topics:(await fetch('/__topics').then(r=>r.json())).slice(-3),text:txt()})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+Tests:       31 passed, 31 total
+export 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+The dev server exited during startup (code 1). Fix the error in the output below, then start the server again.
+
+Output:
+file:///C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad/stub-omen.mjs:78
+const S = SESSION.create({}); S.join({ id: 'host', role: 'host', name: 'Host' });
+      ^
+
+SyntaxError: Identifier 'S' has already been declared
+[90m    at compileSourceTextModule (node:internal/modules/esm/utils:318:16)[39m
+[90m    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:111:18)[39m
+[90m    at #translate (node:internal/modules/esm/loader:473:20)[39m
+[90m    at afterLoad (node:internal/modules/esm/loader:529:29)[39m
+[90m    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:534:12)[39m
+[90m    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:571:36)[39m
+[90m    at afterResolve (node:internal/modules/esm/loader:624:52)[39m
+[90m    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:630:12)[39m
+[90m    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:649:32)[39m
+[90m    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)[39m
+
+Node.js v24.13.0
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-5
+- Available tabs:
+  • tabId tab-5: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+
+actions[1] (navigate) failed: http://127.0.0.1:8087 refused the connection: nothing is listening there. Start the server or check its port, then navigate again. (1 completed, 6 remaining)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 08:07)
+
+A name clash in my stand-in script; renaming it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; sed -i 's/const S = SESSION.create({}); S\.join/const GS = SESSION.create({}); GS.join/; s/session: S, hostId/session: GS, hostId/; s/S\.tick(); bio/GS.tick(); bio/; s/{ S\.control(/{ GS.control(/; s/) S\.control(/) GS.control(/g' stub-omen.mjs; grep -o ".\{0,2\}S\.control\|.S\.tick" stub-omen.mjs; node --check stub-omen.mjs; echo ok $?
+```
+- **description**: `Rename the clashing variable in the stand-in`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `omen`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "scroll",
+   "coordinate": [
+    180,
+    400
+   ],
+   "scroll_direction": "down",
+   "scroll_amount": 8
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));window.txt=()=>document.querySelector('[aria-modal]')?.innerText.replace(/\\n+/g,' | ');window.bio=b=>fetch('/__bio',{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());document.querySelector('[aria-label=\"Send an omen\"]').click();const t=Date.now();while(!document.querySelector('[role=radio]')&&Date.now()-t<18000)await wait(100);({ms:Date.now()-t,topics:(await fetch('/__topics').then(r=>r.json())).slice(-3),text:txt()})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+GS.control
+ GS.control
+GS.tick
+ok 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "268f1034-c57f-45b1-a6dc-0d4d236009bd",
+  "port": 8087,
+  "name": "omen",
+  "reused": false,
+  "previewId": "preview-local_133fb1b3-a656-4d5c-8ee6-17e1848ad3b6",
+  "tabId": "tab-6",
+  "paneGeneration": "985d0237"
+}
+Server started on port 8087. Opened tab "tab-6" at http://localhost:8087. Use tabId "tab-6" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+The page was still loading or busy.
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+actions[0] (resize_window) failed: Policy check in progress for this tab; retry. (0 completed, 7 remaining)
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "scroll",
+   "coordinate": [
+    180,
+    400
+   ],
+   "scroll_direction": "down",
+   "scroll_amount": 8
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));window.txt=()=>document.querySelector('[aria-modal]')?.innerText.replace(/\\n+/g,' | ');window.bio=b=>fetch('/__bio',{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());document.querySelector('[aria-label=\"Send an omen\"]').click();const t=Date.now();while(!document.querySelector('[role=radio]')&&Date.now()-t<18000)await wait(100);({ms:Date.now()-t,topics:(await fetch('/__topics').then(r=>r.json())).slice(-3),text:txt()})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 187x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798099663276-2m6aov.jpg]
+[computer:scroll] scrolled down at (180, 400)
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[comp
+… [1,380 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 08:07)
+
+The stand-in put Biosphere first, but its button didn't show. Checking why.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await fetch('/rest/v1/game_sessions?stream_id=eq.s4').then(r=>r.text())"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "scroll",
+   "coordinate": [
+    180,
+    400
+   ],
+   "scroll_direction": "up",
+   "scroll_amount": 8
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "read_network_requests",
+  "input": {
+   "urlPattern": "game_sessions"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "({t:(await fetch('/__topics').then(r=>r.json())).slice(-14),b:[...document.querySelectorAll('[aria-label=\"Send an omen\"]')].length})"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] "[{\"raids_enabled\":true,\"omens_enabled\":true,\"chaos_enabled\":false,\"streams\":{\"games\":{\"slug\":\"the-biosphere-realm\"}}}]"
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:scroll] scrolled up at (180, 400)
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798099672005-perd28.jpg]
+[read_network_requests] [20200.58] GET http://127.0.0.1:8087/rest/v1/game_sessions?select=raids_enabled%2Comens_enabled%2Cchaos_enabled%2Cstreams%28games%28slug%29%29&stream_id=eq.s4 → 200 OK
+[20200.67] GET http://127.0.0.1:8087/rest/v1/game_sessions?select=raids_enabled%2Comens_enabled%2Cchaos_enabled%2Cstreams%28games%28slug%29%29&stream_id=eq.s2 → 200 OK
+[20200.88] GET http://127.0.0.1:8087/rest/v1/game_sessions?stream_id=eq.s4 → 200 OK
+[20200.89] GET http://127.0.0.1:8087/rest/v1/game_sessions?select=raids_enabled%2Comens_enabled%2Cchaos_enabled%2Cstreams%28games%28slug%29%29&stream_id=eq.s4 → 200 OK
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http
+… [1,002 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 08:07)
+
+It appears on the second visit but not on the first load. That could be a real bug or just a slow start, so I'll time a fresh load.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));const seen=[];let p;for(let i=0;i<100;i++){const s=[!!document.querySelector('[aria-label=\"Send an omen\"]'),!!document.querySelector('[aria-label*=\"Follow\"]'),document.visibilityState].join();if(s!==p){seen.push([Math.round(performance.now()),s]);p=s}if(s.startsWith('true'))break;await wait(100)}({seen,req:performance.getEntriesByType('resource').filter(e=>/game_sessions|get_feed/.test(e.name)).map(e=>[e.name.slice(21,55),Math.round(e.startTime),Math.round(e.responseEnd)])})"
+  }
+ }
+]
+```
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "({now:Math.round(performance.now()),b:!!document.querySelector('[aria-label=\"Send an omen\"]'),req:performance.getEntriesByType('resource').filter(e=>/game_sessions|get_feed/.test(e.name)).map(e=>[e.name.slice(21,55),Math.round(e.startTime),Math.round(e.responseEnd)])})"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] {
+  "req": [
+    [
+      "/rest/v1/rpc/get_feed",
+      448,
+      459
+    ],
+    [
+      "/rest/v1/game_sessions?select=raid",
+      655,
+      662
+    ]
+  ],
+  "seen": [
+    [
+      1461,
+      "true,true,visible"
+    ]
+  ]
+}
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] {
+  "b": false,
+  "now": 3604,
+  "req": [
+    [
+      "/rest/v1/rpc/get_feed",
+      1074,
+      1090
+    ]
+  ]
+}
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-127; grep -n "playbackAllowed" -r src --include=*.ts --include=*.tsx | grep -v test; grep -n "const playbackAllowed" -B25 -A5 src/features/feed/live-feed.tsx`
+- **description**: `See what the button's visibility depends on`
+
+**Tool call — `mcp__Claude_Browser__javascript_tool`**
+
+- **action**: `javascript_exec`
+- **text**:
+
+```
+const o=[];for(let i=0;i<30;i++){o.push([Math.round(performance.now()),!!document.querySelector('[aria-label="Send an omen"]'),performance.getEntriesByType('resource').filter(e=>/game_sessions/.test(e.name)).map(e=>Math.round(e.startTime)).join(),document.hasFocus(),document.visibilityState].join('/'));await new Promise(r=>setTimeout(r,300));if(o.at(-1).includes('true/'))break}[o[0],o.at(-1)]
+```
+
+<details><summary>Result</summary>
+
+```
+src/features/feed/live-feed.tsx:74:  const playbackAllowed = usePlaybackAllowed();
+src/features/feed/live-feed.tsx:76:  const feed = useFeed(mode, playbackAllowed);
+src/features/feed/live-feed.tsx:103:  const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
+src/features/feed/live-feed.tsx:111:  const reactions = useReactions(active?.stream_id ?? '', !!active && !active.ended && playbackAllowed);
+src/features/feed/live-feed.tsx:113:  useViewerHeartbeat(active && !active.ended && playbackAllowed ? active.stream_id : undefined);
+src/features/feed/live-feed.tsx:119:    if (firstFrame && activeStreamId && !activeEnded && playbackAllowed) firstFrame.start(activeStreamId);
+src/features/feed/live-feed.tsx:120:  }, [activeStreamId, activeEnded, playbackAllowed]);
+src/features/feed/live-feed.tsx:364:                playbackAllowed={playbackAllowed}
+src/features/feed/live-feed.tsx:380:                gameActions={index === activeIndex && !onEndCard && playbackAllowed}
+src/features/feed/stream-card.tsx:29:  playbackAllowed: boolean;
+src/features/feed/stream-card.tsx:69:  playbackAllowed,
+src/features/feed/stream-card.tsx:101:            active={active && playbackAllowed}
+49-const firstFrame = __DEV__ ? createFirstFrameTimer(() => performance.now()) : undefined;
+50-if (firstFrame) {
+51-  (globalThis as { __feedFirstFrame?: unknown }).__feedFirstFrame = {
+52-    samples: firstFrame.samples,
+53-    reset: firstFrame.reset,
+54-    summary: () => summarize(firstFrame.samples()),
+55-  };
+56-}
+57-
+58-const HINT_KEY = 'gametime.swipeHintSeen';
+59-
+60-/** From this window width chat is a column beside the stream instead of an overlay (web, tablets). */
+61-export const CHAT_DOCK_MIN_WIDTH = 1024;
+62-/** The docked chat column's width. */
+63-const CHAT_DOCK_WIDTH = 360;
+64-
+65-/**
+66- * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
+67- * visible card plays; its neighbours mount their players paused so the next swipe starts fast,
+68- * and everything further away has no player at all (P2-VID-02).
+69- */
+70-export function LiveFeed() {
+71-  const { session } = useAuth();
+72-  const insets = useSafeAreaInsets();
+73-  const reducedMotion = useReducedMotion();
+74:  const playbackAllowed = usePlaybackAllowed();
+75-  const [mode, setMode] = useState<FeedMode>('for_you');
+76-  const feed = useFeed(mode, playbackAllowed);
+77-  const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
+78-  // `/?stream=<id>` (a
+… [205 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[
+  "9601/false//false/visible",
+  "10217/true/9980/false/visible"
+]
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 8
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await new Promise(r=>setTimeout(r,4000));performance.getEntriesByType('resource').filter(e=>/8087\\/(rest|func)|m3u8/.test(e.name)).map(e=>e.name.split('/').slice(-1)[0].slice(0,28)+' '+Math.round(e.startTime)+'-'+Math.round(e.responseEnd))"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://127.0.0.1:8087/
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 8s
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  "streams?select=id&user_id=eq 714-724",
+  "get_feed 715-723",
+  "chat_messages?select=id%2Cst 835-844",
+  "blocks?select=blocked_id&blo 836-847",
+  "reactions?select=id&stream_i 838-848",
+  "get_usually_live 840-858",
+  "heartbeat_stream 843-861",
+  "chat_messages?select=id%2Cst 848-867",
+  "blocks?select=blocked_id&blo 849-870",
+  "reactions?select=id&stream_i 862-874",
+  "x36xhzz.m3u8 8822-8830",
+  "x36xhzz.m3u8 8825-8830",
+  "game_sessions?select=raids_e 8826-8837",
+  "193039199_mp4_h264_aac_hd_7. 8840-8844",
+  "193039199_mp4_h264_aac_hd_7. 8842-8846",
+  "193039199_mp4_h264_aac_fhd_7 8973-8978",
+  "193039199_mp4_h264_aac_fhd_7 8975-8979"
+]
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.wait=ms=>new Promise(r=>setTimeout(r,ms));window.txt=()=>document.querySelector('[aria-modal]')?.innerText.replace(/\\n+/g,' | ');window.bio=b=>fetch('/__bio',{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());document.querySelector('[aria-label=\"Send an omen\"]').click();const t=Date.now();while(!document.querySelector('[role=radio]')&&Date.now()-t<18000)await wait(100);await wait(500);({ms:Date.now()-t,text:txt(),n:document.querySelectorAll('[role=radiogroup]')[0]?.children[0]?.children.length})"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const rs=()=>[...document.querySelectorAll('[role=radio]')];rs()[0].click();rs().find(e=>e.ariaLabel.startsWith('Harvest')).click();await wait(200);const send=[...document.querySelectorAll('[aria-modal] [role=button],[aria-modal] button')].find(e=>/^Send /.test(e.ariaLabel));const l=send.ariaLabel;send.click();await wait(900);l"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const g=await bio({chaos:true});await wait(1600);const li=[...document.querySelectorAll('[role=radio]')].find(e=>e.ariaLabel.startsWith('Lightning'));const unlocked=li.getAttribute('aria-disabled')!=='true'&&!li.disabled;const sizes=[...document.querySelectorAll('[role=radio]')].map(e=>Math.round(e.getBoundingClientRect().height));await wait(3500);await fetch('/__mode?m=blocked');[...document.querySelectorAll('[aria-modal] [role=button],[aria-modal] button')].find(e=>/^Send /.test(e.ariaLabel)).click();await wait(500);const blocked=txt();await bio({omens:false});await wait(1500);({chron:(await bio({})),unlocked,sizes,blocked,off:txt(),button:!!document.querySelector('[aria-label=\"Send an omen\"]:not([aria-modal])')})"
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "onlyErrors": true,
+   "limit": 8
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] {
+  "ms": 602,
+  "n": 7,
+  "text": "Send an omen | 7 kingdoms |  | Kingdom | Kingdom of Rosmere | Realm of Luandor | Hold of Thorgrim | Horde of Durgor | Burrow of Mottspindle | Warren of Rathole | Dominion of Ssaloth | Omen |  | Rain |  | Harvest |  | Festival |  | Herd |  | Lightning |  | Lightning needs chaos, which sylvan has off. |  | Pick a kingdom and an omen. | Pick a kingdom"
+}
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798099728624-hhtl6l.jpg]
+[javascript_tool:javascript_exec] "Send harvest to Kingdom of Rosmere"
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\mcp-Claude_Browser-blob-1798099728624-zxavmx.jpg]
+[javascript_tool:javascript_exec] {
+  "blocked": " |  | You can't send omens on this stream | You can still watch. | OK",
+  "button": true,
+  "chron": {
+  
+… [1,521 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__resize_window`**
+
+- **preset**: `desktop`
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `268f1034-c57f-45b1-a6dc-0d4d236009bd`
+
+<details><summary>Result</summary>
+
+```
+Viewport emulation cleared; the tab is back to the pane's responsive size (desktop).
+
+
+Tab Context:
+- Executed on tabId: tab-6
+- Available tabs:
+  • tabId tab-6: "http://127.0.0.1:8087/" ("http://127.0.0.1:8087/")
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cp $S/launch.orig.json /c/Users/sncha/Sudip-Portfolio/.claude/launch.json
+cd /c/Users/sncha/gametime-wt-127
+python - <<'E'
+import sys; sys.path.insert(0,'C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad')
+from ed import sub
+sub('src/features/omens/omen-sheet.tsx',("{ title: `${sent.name} sent to ${to}`, detail: 'Watch the stream: it arrives in a few seconds.' }","{ title: `${sent.name} sent`, detail: `It reaches ${to} on the stream in a few seconds.` }"))
+sub('src/features/omens/__tests__/omens.test.tsx',("screen.getByText(`Rain sent to ${ALDRA}`)","screen.getByText(`It reaches ${ALDRA} on the stream in a few seconds.`)"))
+def lines(p,start,new,replace=False):
+    s=open(p,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'; L=s.split(nl)
+    i=[n for n,l in enumerate(L) if l.startswith(start)]; assert len(i)==1,(p,i); i=i[0]
+    j=i+1
+    if start.startswith('- ['):
+        while L[j].startswith('  '): j+=1
+    L[(i if replace else j):j]=new; open(p,'w',encoding='utf-8',newline='').write(nl.join(L))
+lines('AGENTS.md','| Raid button and sheet |',[
+"| Viewer actions (Raid, Omen) | `src/features/viewer-actions/`: what both games' rail buttons share. `game-actions.tsx` picks the button from the stream's `game_sessions` row, `use-host-request.ts` sends through the Edge Function and matches the host's answer by request id, `api.ts` joins the private channel, `action-sheet.tsx` has the sheet, status card and countdown |",
+"| Raid button and sheet | `src/features/raids/` (P3-APP-15, #106): `use-raid.ts` (the round and the host's answers), `raid-sheet.tsx` (12-slot ring). Only on Ringward streams with raids on. Until the host says whether a round is on, a throw is allowed and its answer tells |",
+"| Omen button and sheet | `src/features/omens/` (P3-APP-16, #127): `api.ts` (the omens, copied from the adapter's `OMENS`; the host's `state`), `use-omens.ts`, `omen-sheet.tsx`. Only on The Biosphere Realm's streams with omens on. The sheet waits for the host's first `state` (15 s at most) |"],True)
+s=open('PHASE_3_PLAN.md',encoding='utf-8').read(); k=[l for l in s.split('\n') if 'P3-APP-15 Raid button and sheet (#106)' in l and l.startswith('- [')][0]
+lines('PHASE_3_PLAN.md',k,["- [ ] **P3-APP-16 Omen button and sheet (#127)**, Reece's ticket taken by Sudip Dec 24, 2026, stacked on #223:","  `src/features/omens/` (hi-fi OM1 to OM4). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it"])
+sub('docs/game/hosting-and-interaction.md',("the app's Omen sheet is P3-APP-16.","the app's Omen sheet is P3-APP-16\n  (`src/features/omens/`)."))
+E
+git diff --stat; sed -n 60,72p docs/game/hosting-and-interaction.md
+(npx tsc --noEmit; echo tsc $?) & (npx eslint src/features src/test; echo lint $?) & (npx jest -w 2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›|● [a-z]" | sort -u) & wait
+```
+- **description**: `Shorten the status text, update docs, rerun all checks`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Server 268f1034-c57f-45b1-a6dc-0d4d236009bd stopped
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/raids/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/raid-control.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/raid-sheet.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/use-raid.ts', LF will be replaced by CRLF the next time Git touches it
+ AGENTS.md                                  |   4 +-
+ PHASE_3_PLAN.md                            |   2 +
+ docs/game/hosting-and-interaction.md       |   3 +-
+ src/features/feed/stream-card.tsx          |   6 +-
+ src/features/raids/__tests__/raid.test.tsx |   7 +-
+ src/features/raids/api.ts                  |  96 -----------
+ src/features/raids/raid-control.tsx        |  55 ++-----
+ src/features/raids/raid-sheet.tsx          | 255 +++++++----------------------
+ src/features/raids/use-raid.ts             | 219 ++++++++-----------------
+ 9 files changed, 157 insertions(+), 490 deletions(-)
+  `harvest`, `festival`, `herd`, `lightning`). Refusals beyond Ringward's: `bad-omen`,
+  `bad-kingdom` (400: empty, over 64 characters, or control and direction characters),
+  `omens-off` (409; also with no `game_sessions` row), `chaos-off` (409: lightning while
+  `chaos_enabled` is off); cooldown 5 s per viewer, the adapter's `viewerCooldownMs`. It sends
+  event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
+  from `profiles`. The host must still check the kingdom against its living kingdoms and run the
+  request through the adapter's `omen` action (its own cooldown and budget). The host side is
+  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16
+  (`src/features/omens/`).
+
+  **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
+  H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
+  | Event | Direction | Payload |
+tsc 0
+lint 0
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+Tests:       2 failed, 281 passed, 283 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cd /c/Users/sncha/gametime-wt-127
+cat > $S/pr127.md <<'E'
+Closes #127. Reece's ticket.
+
+**Stacked on #223**, whose sheet it reuses. Merge order: #202, #222, #223, then this one, switching each base to `main`.
+
+## What it does (hi-fi OM1 to OM4)
+- **Omen button** at the top of the rail, only on The Biosphere Realm's streams with omens on.
+- **Sheet** with the living kingdoms and the omens the host allows, both from the host's `state` message. Lightning is locked while chaos is off. Past three rows, the kingdoms scroll.
+- **Answers:** sent, "The gods are busy" when the host refuses, a 5 s cooldown, the world is paused, the picked kingdom has fallen, or omens are off. If the host never answers, it says so after 8 s.
+- **Refusals:** a blocked viewer sees "You can't send omens on this stream"; someone without a username is sent to their profile.
+- **Signed out or anonymous:** opens sign-up, like Follow and Raid.
+- **Reduced motion:** the cooldown is a number without the ring.
+- Viewers only pick from lists, so nothing they type reaches the stream.
+
+No database or Edge Function change.
+
+## Changes to #223's code
+What both games need moved to `src/features/viewer-actions/`: reading the game session, the Edge Function call, the private channel, the request and its cooldown, and the sheet's parts. Raids behave as before, and their 17 tests pass with only their imports and the component they render changed.
+
+## Please check
+- **Waiting for the kingdoms:** the host sends its state every 15 s or when it changes, so a viewer who opens the sheet right after arriving can wait up to 15 s.
+- **Left out of the mockup:** the year and the kingdoms' colours, which the host doesn't send.
+- **Many kingdoms:** scrolling past three rows is my answer to REVIEW.md's open question 8.
+
+## Tests
+14 new tests. Lint and typecheck pass. Jest passes apart from the two legal-document tests that fail only on Windows (CRLF).
+
+I also ran the web build at phone size against the real game (running without a screen) and its host code, with a stand-in for Realtime and the Edge Function. A harvest reached the game and its Chronicle named the viewer. Turning chaos on unlocked Lightning, and the blocked and omens-off screens showed.
+
+## Not done
+- Not run against a real Supabase, a streamer's real game page or a phone.
+- The joined landscape view isn't built yet (#93), so the button is only in the feed card for now.
+E
+git add AGENTS.md PHASE_3_PLAN.md docs src 2>/dev/null; git commit -qm "Omen button and sheet for The Biosphere Realm; shared viewer-action pieces (P3-APP-16)"; git status --short
+git push -q -u origin feat/omen-sheet 2>/dev/null; echo push $?; git log -1 --format='%h %ae'
+gh pr create -R rresnik2/gametime --base feat/raid-sheet --head feat/omen-sheet --title "Omen button and sheet for The Biosphere Realm (P3-APP-16, #127)" --body-file $S/pr127.md
+gh issue edit 127 -R rresnik2/gametime --add-assignee SudipKing
+grep -n "^- \*\*Phase\|^### Phase\|^### " /c/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md | tail -4; date
+```
+- **description**: `Commit, push and open the Omen PR, assign the issue`
+
+<details><summary>Result</summary>
+
+```
+push 0
+9f2f9b3 73497429+SudipKing@users.noreply.github.com
+https://github.com/rresnik2/gametime/pull/225
+https://github.com/rresnik2/gametime/issues/127
+210:### Phase 17: Supabase access and the clips arrive, AWS still pending (Dec 14)
+262:### Phase 18: Checking Reece's merges, merging his #200, D1 still pending (Dec 19)
+294:### Phase 19: Reece's review round, worst problem first (Dec 21)
+327:### Phase 20: What Reece's batch merge unblocked (Dec 23)
+Thu Dec 24 00:11:10 PST 2026
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__bind_pr`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/225`
+
+<details><summary>Result</summary>
+
+```
+rresnik2/gametime#225 is already bound to this session.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'E'
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+U='https://github.com/rresnik2/gametime/pull/'
+def r(a,b):
+    global s; assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+r('**Last updated:** 2026-12-23 (Ringward repeats','**Last updated:** 2026-12-24 (Omen button and sheet built in #225; Ringward repeats')
+r("What Reece's batch merge unblocked (Dec 23)","What Reece's batch merge unblocked (Dec 23 to 24)")
+a='one arriving between rounds saw "Waiting for the next round". Not run through a real Supabase channel.\n'
+r(a,a+f'''- *"Request, then Omen / Ask Reece to review #224, then build the Omen sheet (#127) on top of #223"*: requested Reece's review on #224, then built his #127 (Dec 24).
+  - **Added:** [#225]({U}225) (closes #127, `9f2f9b3`, stacked on #223): The Biosphere Realm's streams get an Omen button. Its sheet lists the living kingdoms and the omens the streamer allows (rain, harvest, festival, herd, and lightning only with chaos on). You pick one of each and send, then wait 5 seconds. It also says when the game refuses, the world is paused, the kingdom has fallen, omens are off or the streamer blocked you.
+  - **Changed:** what the Raid and Omen sheets share is now in one place (`src/features/viewer-actions/`), so there's one copy of the request, cooldown and channel code. The raid tests still pass.
+  - **Fixed (before the PR):** a screen reader would have read the countdown twice, from the ring and from the Send button. My tests caught it.
+  - **Analysis (checked):** 14 new tests; 281 of 283 app tests pass (the other two are the Windows-only legal ones). I ran the web build against the real game and its host code: a harvest reached the game, and its Chronicle named the viewer. Not run against a real Supabase, a streamer's real game page or a phone.
+''')
+a="| Raid button and sheet (Reece's #106, in review)"
+r(a,f"| Omen button and sheet (Reece's #127, in review) | On The Biosphere Realm's streams: pick a kingdom and an omen, see the game's answer and the cooldown | Dec 24, `9f2f9b3` ([#225]({U}225), stacked on #223) |\n"+a)
+a='the Raid button and sheet (#106), the same way.'
+r(a,a+f' Then [#225]({U}225), the Omen button and sheet (#127), the same way.')
+s=s.rstrip('\n')+'\n| 2026-12-24 | Phase 20: review requested on #224; #225, the Omen button and sheet (#127) |\n'
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git add logs/artifact-5-gametime.md 2>/dev/null; git commit -qm "Artifact 5 log: #225 Omen button and sheet"; git push -q; echo push $?
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo 'C:\Users\sncha\gametime-wt-history'
+cd ../gametime-wt-history
+python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for f in ['[id removed]','[id removed]','[account redacted]','[account redacted]']: s=s.replace(f,'[id removed]')
+s=re.sub(r'[removed]\w*|ssoins-[0-9a-f]{16}','[removed]',s); s=re.sub('sudip'+r'c(?=@|\b)','[user]',s)
+a='#224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`;'
+i=s.index('- **Note:**'); j=s.index('\n',i); n=s[i:j]; assert n.count(a)==1
+s=s[:i]+n.replace(a,a+' #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`;')+s[j:]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git diff 2>/dev/null | grep '^+' | grep -oiE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b[0-9]{12}\b|gh[pousr]_[A-Za-z0-9]{10,}|sk-[A-Za-z0-9-]{12,}|AKIA[A-Z0-9]{8,}|eyJ[A-Za-z0-9_-]{15,}|sb_secret\w+" | sort | uniq -c
+```
+- **description**: `Update and push the GameTime log, refresh and scan HISTORY.md`
+
+**Tool call — `Bash`**
+
+- **command**: `timeout 270 bash -c "until ! gh pr checks 225 -R rresnik2/gametime | grep -v Vercel | grep -q pending; do sleep 12; done"; gh pr checks 225 -R rresnik2/gametime | cut -f1,2 | grep -v Vercel`
+- **description**: `Read the CI results for the Omen PR`
+- **timeout**: `290000`
 
 ---
