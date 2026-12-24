@@ -70,8 +70,8 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
   stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
   invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
-  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
-  the summary screen is P3-APP-04
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. The
+  summary screen (P3-APP-04, #42) is #217, stacked on #193
 - [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
 - [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
   for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
