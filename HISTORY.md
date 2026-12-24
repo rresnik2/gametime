@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `a6de02f HISTORY.md: Dec 21, #217 end-of-stream summary (2026-12-21)`
-- **Last updated:** 2026-12-21, 15 Claude Code session(s) in this file
-- **Most recently active session:** "Open PRs review and fixes" (last active 2026-12-22)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Branch when this file was last updated:** `sudip/history`, latest commit `eef83d3 HISTORY.md: Dec 21, branches brought up to date (2026-12-21)`
+- **Last updated:** 2026-12-23, 16 Claude Code session(s) in this file
+- **Most recently active session:** "Work unblocked by Reece's batch merge" (last active 2026-12-24)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, next is #52 after #202 and #46/#47 after #211, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -39,6 +39,7 @@ The full step-by-step record follows, oldest session first.
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
+| 16 | Work unblocked by Reece's batch merge | 2026-12-24 → 2026-12-24 | 1 |
 
 ## Where each session ended
 
@@ -301,6 +302,16 @@ The full step-by-step record follows, oldest session first.
 **Claude's last message:**
 
 > #211 is fixed and green, but the push cleared Reece's approval. Last step: the log and history.
+
+### 16. Work unblocked by Reece's batch merge
+
+**First prompt:**
+
+> Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it.
+
+**Claude's last message:**
+
+> #202 and #211 are fully green. I'll commit the log and write the session history while #203's last two jobs finish.
 
 ---
 
@@ -104426,5 +104437,2109 @@ gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,
 ```
 - **description**: `Update and push the log and history, final PR check`
 - **timeout**: `300000`
+
+---
+
+## Session: Work unblocked by Reece's batch merge
+
+- Transcript id: `48645f5a-8d5b-4c93-906c-09e5fdc39bc5`
+- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 06:24
+- Git branches seen: `artifact-logs`
+
+### 🧑 Me (2026-12-24 06:11)
+
+Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it.
+
+### 🤖 Claude (2026-12-24 06:11)
+
+I'll check the open GameTime PRs and what the log says is waiting on them.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll check which GameTime PRs Reece has merged, then start on whatever that unblocks.`
+- **scope**: `first_task`
+- **items**:
+
+```
+[
+ {
+  "content": "Check PR status and what's blocked",
+  "status": "in_progress"
+ },
+ {
+  "content": "Set up a branch for the unblocked work",
+  "status": "pending"
+ },
+ {
+  "content": "Build and test it",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (4 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh pr list -R rresnik2/gametime --state all --limit 25 --json number,title,state,author,mergedAt,updatedAt,headRefName,baseRefName,reviewDecision --template '{{range .}}{{.number}} | {{.state}} | {{.author.login}} | merged {{.mergedAt}} | upd {{.updatedAt}} | {{.headRefName}} -> {{.baseRefName}} | {{.reviewDecision}} | {{.title}}{{"\n"}}{{end}}'
+```
+- **description**: `List recent GameTime pull requests`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; f=logs/artifact-5-gametime.md; wc $f; grep -n '^## ' $f; grep -n -i -E 'block|waiting|once .*merge|after .*merge' $f | cut -c1-700 | tail -40; echo ======; sed -n '/^## 8/,/^## 9/p' $f; tail -8 $f | cut -c1-600
+```
+- **description**: `Read the GameTime log's current status and blocked items`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/{gametime-pr-handoff-to-reece,gametime-teammate-reece,close-issues-via-pr,gametime-d1-spike-progress,gametime-local-supabase}.md; cd /c/Users/sncha/gametime && git worktree list && sed -n '/pick this up/,/^## /p' ../gametime-wt-history/HISTORY.md | head -60 | cut -c1-900
+```
+- **description**: `Read saved GameTime notes and list worktrees`
+
+<details><summary>Result</summary>
+
+```
+218 | MERGED | rresnik2 | merged 2026-12-23T18:35:48Z | upd 2026-12-23T18:35:50Z | chore/batch-approved-prs -> main | REVIEW_REQUIRED | Batch: nine approved PRs (#177, #180, #181, #198, #199, #201, #204, #210, #213)
+217 | OPEN | SudipKing | merged <no value> | upd 2026-12-22T11:57:48Z | feat/end-of-stream-summary -> main | REVIEW_REQUIRED | End-of-stream summary (P3-APP-04, #42)
+216 | MERGED | SudipKing | merged 2026-12-23T18:09:24Z | upd 2026-12-23T18:11:08Z | fix/moderation-followups -> main | APPROVED | Open reports: count per known user only; runbook uses --remote (follow-up to #207)
+215 | OPEN | SudipKing | merged <no value> | upd 2026-12-23T18:06:36Z | fix/end-stream-stops-broadcast -> main | APPROVED | End stream also stops the broadcast at IVS (follow-up to #193)
+214 | MERGED | rresnik2 | merged 2026-12-22T05:55:42Z | upd 2026-12-22T06:38:28Z | docs/daily-pr-check -> main | APPROVED | Notes: the daily automated PR check
+213 | CLOSED | SudipKing | merged <no value> | upd 2026-12-24T04:56:19Z | feat/edit-profile -> main | APPROVED | Edit profile: photo, username, bio and games, shown at once (P2-APP-07, #15)
+212 | MERGED | SudipKing | merged 2026-12-21T23:31:03Z | upd 2026-12-21T23:31:06Z | feat/avatars-bucket -> main | REVIEW_REQUIRED | Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20)
+211 | OPEN | SudipKing | merged <no value> | upd 2026-12-22T11:57:45Z | feat/discover-rpcs -> main | REVIEW_REQUIRED | Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)
+210 | CLOSED | SudipKing | merged <no value> | upd 2026-12-24T04:56:18Z | feat/follow-unfollow -> main | APPROVED | Follow and unfollow: haptic, no double-tap race, profiles stay in step (P3-APP-07, #45)
+209 | MERGED | rresnik2 | merged 2026-12-21T23:34:49Z | upd 2026-12-21T23:34:51Z | docs/demo-video -> main | REVIEW_REQUIRED | Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035)
+208 | MERGED | SudipKing | merged 2026-12-22T07:47:11Z | upd 2026-12-22T07:47:13Z | fix/biosphere-session-before-load -> main | APPROVED | The Biosphere Realm: no error toast when a frame runs before session.js loads
+207 | MERGED | SudipKing | merged 2026-12-22T07:03:25Z | upd 2026-12-22T07:03:29Z | feat/moderation-runbook -> main | APPROVED | Moderation runbook and open-reports view (P3-DATA-04, #56)
+206 | MERGED | SudipKing | merged 2026-12-22T08:06:09Z | upd 2026-12-22T08:06:12Z | docs/obs-guide-screenshots -> main | APPROVED | O
+… [2,396 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+497  17259 112801 logs/artifact-5-gametime.md
+18:## 1. Origin: what started it and why
+24:## 2. Planning and analysis
+36:## 3. Timeline
+327:## 4. Features
+374:## 5. Bug fixes
+395:## 6. Removed and abandoned
+408:## 7. Decisions
+433:## 8. Where it stands / next
+461:## 9. Update history
+238:- **Analysis (what's next):** every issue of mine without a PR is waiting on something outside the code. #130 needs Biosphere's Vercel project created in Reece's Vercel team (steps in AGENTS.md); #58's last item, Biosphere's cover URL, follows from that. #65's tuning needs playtest #1's findings. Reece's #52 (sign-up prompts) changes screens still in #198 and #202, and follow and reactions aren't built, so it waits for those to merge.
+247:- **Analysis (D1):** my AWS sign-in still works and there are no IVS channels, but the approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, even with the payment method in. Nothing was created. The spike stays blocked on AWS Support.
+251:- **The demo isn't the spike.** Seeing my stream on my phone felt like D1 was done, and I asked if it was. It isn't: the demo goes around IVS, so none of the IVS-blocked issues move. Writing down exactly what it does and doesn't prove kept me from closing the wrong things.
+256:- **I had left review feedback sitting for two days.** Five of my PRs had drifted into conflicts, and three had change requests from Reece on Dec 12 that I'd never answered. Fixing them was straightforward. Reece's question about the AWS region policy on #180 turned out to be right: a read-only check showed Secrets Manager and CloudWatch are blocked, so the runbook would have failed halfway. From now on I check my open PRs' review state and mergeability before starting anything new.
+260:By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143, #177, #180, #181 and #193) are waiting on Reece, and every issue of mine without a PR is waiting on someone else (Reece's Vercel and AWS admin steps, playtest #1, or AWS verification). The demo is stopped with every demo stream ended.
+267:- Reece had two open PRs waiting on me: #200 (demo streams on Windows, plus low-latency HLS since Dec 14) and #209 (the 86-second class demo video, built by `demo/build.mjs`, decision 035). I read both diffs: scripts and docs only, no app code or migrations, all CI green, and #209's script refuses to run unless `.env` points at the local Supabase stack, so it writes nothing to production.
+269:- **Analys
+… [18,780 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+---
+name: gametime-pr-handoff-to-reece
+description: "GameTime workflow - ignore Vercel checks, finish issues and open PRs; Reece merges and deploys, results checked next session"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: fc12d09e-026c-4856-9c86-e915991f6aa1
+  modified: 2026-12-11T06:20:31.003Z
+---
+
+On GameTime (rresnik2/gametime), ignore the "Vercel – gametime" / "Vercel – ringward" preview checks: only Reece has Vercel, and they often sit pending for 15–30 min. A PR is ready when the required jobs (App, Database, Engine, Game) pass.
+
+The job is: finish the issue's work, open the PR, get required CI green. Reece merges (Sudip has push, not admin; main needs his approval) and then deploys, pushes migrations and sets secrets. Whether it worked gets checked in the next session.
+
+**Why:** Sudip said so on Dec 10, 2026, after agents kept waiting on Vercel previews and asking about merging.
+**How to apply:** Don't wait on or report Vercel checks; don't try to merge or deploy. At the start of a later GameTime session, check which PRs Reece merged and deployed and whether they worked. See [[gametime-teammate-reece]] and [[close-issues-via-pr]].
+---
+name: gametime-teammate-reece
+description: "GameTime repo (rresnik2/gametime) is owned by Reece (he/him), the user's teammate; main needs 1 approval + up-to-date branch, squash merges"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 41b8e3eb-2ce3-4975-ade4-e7d403886838
+  modified: 2026-12-01T04:24:57.569Z
+---
+
+GameTime (Artifact 5 in the portfolio) lives at github.com/rresnik2/gametime. The GitHub login rresnik2 is **Reece** (he/him), the user's teammate (not "Ryan").
+
+Repo rules as of 2026-11-30: `main` requires 1 approving review, branches must be up to date with main before merging, merged branches auto-delete, history uses squash merges. Sudip's own PRs need Reece's approval.
+
+**Why:** User corrected the name; repo rules affect how PRs can be merged.
+**How to apply:** Call him Reece. After squash-merging a PR that another PR is stacked on, rebase the stacked one with `git rebase --onto origin/main <old base head>`; a plain merge conflicts.
+---
+name: close-issues-via-pr
+description: "Close GitHub issues only through a PR that finishes the work (Closes #N), never by hand"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 32bcdae1-d038-46fd-bb9d-d934f6d73d99
+  modified: 2026-12-02T19:44:18.960Z
+---
+
+When the user says to close an issue, finish its remaining check
+… [12,837 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:11)
+
+Reece did merge: his batch PR #218 took in nine of mine, including #198 (chat) and #201 (chat filters). Next I'm checking what that leaves for the PRs stacked on them.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git fetch -q origin --prune; git log origin/main --oneline -12; gh pr view 218 --json body,comments --jq '.body, (.comments[]|.author.login+": "+.body)'; echo; for p in 202 203 145 211 215 217 196 146; do echo "=== $p"; gh pr view $p --json title,isDraft,mergeable,mergeStateStatus,baseRefName,reviewDecision,headRefOid,statusCheckRollup,reviews,comments --jq '"\(.title) | draft \(.isDraft) | \(.mergeable) \(.mergeStateStatus) | base \(.baseRefName) | \(.reviewDecision) | \(.headRefOid[:7])", ([.statusCheckRollup[]|select((.conclusion//.state)!="SUCCESS")|(.name//.context)+":"+(.conclusion//.state)]|join(", ")), (.reviews[-2:][]|"REVIEW \(.author.login) \(.state) \(.submittedAt): \(.body)"), (.comments[-2:][]|"COMMENT \(.author.login) \(.createdAt): \(.body[:1800])")'; done
+```
+- **description**: `Read the batch PR and the state of my open PRs`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; gh issue list --state open --limit 100 --json number,title,assignees,labels --jq '.[]|"\(.number) | \([.assignees[].login]|join(",")) | \(.title)"'; for i in 52 44 49 51; do echo "=== #$i"; gh issue view $i --json title,state,body,comments --jq '.title+" "+.state, .body, (.comments[]|"COMMENT \(.author.login) \(.createdAt): \(.body)")'; done
+```
+- **description**: `List open issues and read the likely unblocked ones`
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (34.9KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\buwtu30wp.txt
+
+Preview (first 2KB):
+29a68d1 Batch: nine approved PRs (#177, #180, #181, #198, #199, #201, #204, #210, #213) (#218)
+063d432 Ringward viewer raids on the host (P2-GAME-07, #104) (#145)
+838a5ac Open reports: count per known user only; runbook uses --remote (follow-up to #207) (#216)
+d63ffee Playtest #1 kit: watch in the app through the demo setup (decision 033) (#197)
+1ae391f Ringward: OBS-to-phone readability check and 5-second test (P2-GAME-04, #30) (#205)
+204d360 OBS guide screenshots: the ten shots, OBS 33 names in the guide (P3-DES-01, #68) (#206)
+9192d8e The Biosphere Realm: a frame before session.js loads no longer throws (#208)
+95adcc7 Moderation runbook and open-reports view (P3-DATA-04, #56) (#207)
+ba03b81 Live dashboard: waiting → LIVE → ended, End stream, pulsing tab (P3-APP-03, #41) (#193)
+580a70c Ringward host sign-in and stream channel (P2-GAME-06, #103) (#143)
+9fc58ce Notes: the daily automated PR check (gametime-daily-pr-check) (#214)
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+Combines nine PRs that Reece already approved into one merge. Merging them one by one means updating the other branches each time, which used up Vercel's 100 deployments a day on Dec 22, 2026.
+
+## What's in it
+
+| PR | Change |
+|---|---|
+| #177 | Fallback looping stream script |
+| #180 | Runbook and scripts for function secrets and the IVS webhook |
+| #181 | The Biosphere Realm: host sign-in and viewer omens |
+| #198 | Chat overlay and panel |
+| #199 | High-fidelity mockups |
+| #201 | Chat filters (migration `20261221000100`) |
+| #204 | The Biosphere Realm: stream view panel and readability notes |
+| #210 | Follow and unfollow |
+| #213 | Edit profile |
+
+## What to review
+
+The nine branches are merged in unchanged at the commits Reece approved. New here:
+
+- **Conflicts:** `PHASE_3_PLAN.md` (#199, #201: both sides' entries kept) and the imports in `profile-screens.test.tsx` (#210 with #213: both kept).
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+186 | rresnik2 | [P3-OPS-05] Custom SMTP for auth email
+185 | rresnik2 | [P3-APP-17] Contact the GameTime team
+131 | SudipKing | [P3-GAME-07] The Biosphere Realm: stream readability through OBS
+130 | SudipKing | [P3-GAME-06] The Biosphere Realm: public build and deploy
+127 | rresnik2 | [P3-APP-16] Omen button and sheet (The Biosphere Realm)
+106 | rresnik2 | [P3-APP-15] Raid button and sheet
+105 | SudipKing | [P2-GAME-08] Online duo partner
+93 | rresnik2 | [P2-APP-10] Join a landscape stream in landscape full screen
+90 | rresnik2 | [P4-OPS-06] Final handover notes
+89 | rresnik2 | [P4-OPS-05] Demo-day setup and dry runs
+88 | SudipKing | [P4-OPS-04] Cost and usage check
+87 | rresnik2 | [P4-OPS-03] Production release
+86 | rresnik2 | [P4-OPS-02] Bug bash
+85 | rresnik2 | [P4-OPS-01] Test plan and regression pass
+84 | rresnik2 | [P4-DES-03] Store-style screenshots and demo assets
+83 | rresnik2 | [P4-DES-02] Demo script and slides
+82 | rresnik2 | [P4-DES-01] Team streaming schedule
+81 | SudipKing | [P4-GAME-02] Record gameplay for the fallback loop and demo
+80 | SudipKing | [P4-GAME-01] Game bug fixing and freeze
+79 | SudipKing | [P4-VID-01] Fallback looping stream for gaps
+78 | rresnik2 | [P4-DATA-02] Safety verification
+77 | rresnik2 | [P4-DATA-01] Production streamers and schedule
+76 | rresnik2 | [P4-APP-03] Performance pass
+75 | rresnik2 | [P4-APP-02] Polish pass
+74 | rresnik2 | [P4-APP-01] Accessibility audit and fixes
+73 | rresnik2 | [P3-OPS-04] Mid-quarter preview builds
+72 | rresnik2 | [P3-OPS-03] Web end-to-end smoke test
+71 | SudipKing | [P3-OPS-02] Provider secrets and webhook URL
+69 | rresnik2 | [P3-DES-02] Usability test of the full loop
+67 | SudipKing | [P3-GAME-05] Playtest #2 through the real Go Live path
+65 | SudipKing | [P3-GAME-03] Polish and tuning
+62 | SudipKing | [P3-VID-04] End-to-end OBS test on every platform
+61 | SudipKing | [P3-VID-03] Stream caps and OBS settings
+60 | SudipKing | [P3-VID-02] Video webhook Edge Function
+59 | SudipKing | [P3-VID-01] Create-ingest Edge Function
+58 | SudipKing | [P3-DATA-06] Production games list and original game row
+55 | SudipKing,rresnik2 | [P3-DATA-03] Discover RPCs
+52 | rresnik2 | [P3-APP-14] Signed-out prompts and auth hand-off
+51 | SudipKing,rresnik2 | [P3-APP-13] Streamer chat filter settings
+50 | rresnik2 | [P3-APP-12] Share a stream
+49 | SudipKing,rresnik2 | [P3-APP-11] Report and block
+48 | rresnik2 | [P3-APP-10] Search results
+47 | rresnik2 | [P3-APP-09] Game page and filtered feed
+46 | rresnik2
+… [3,151 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `f="/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/48645f5a-8d5b-4c93-906c-09e5fdc39bc5/tool-results/buwtu30wp.txt"; sed -n '13,400p' "$f" | cut -c1-2500 | head -c 28000`
+- **description**: `Read the rest of the PR details`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49 && git status --short | head; git log --oneline -8; git -C ../gametime-wt-51 status --short | head; git -C ../gametime-wt-51 log --oneline -8; echo; git merge-base HEAD origin/main; echo "--- conflicts 202 vs main"; git merge-tree --write-tree --name-only HEAD origin/main | tail -n +2 | head -30; echo "--- conflicts 203 vs main"; git -C ../gametime-wt-51 merge-tree --write-tree --name-only HEAD origin/main | tail -n +2 | head -30
+```
+- **description**: `Check the stacked branches and predict merge conflicts`
+
+<details><summary>Result</summary>
+
+```
+Combines nine PRs that Reece already approved into one merge. Merging them one by one means updating the other branches each time, which used up Vercel's 100 deployments a day on Dec 22, 2026.
+
+## What's in it
+
+| PR | Change |
+|---|---|
+| #177 | Fallback looping stream script |
+| #180 | Runbook and scripts for function secrets and the IVS webhook |
+| #181 | The Biosphere Realm: host sign-in and viewer omens |
+| #198 | Chat overlay and panel |
+| #199 | High-fidelity mockups |
+| #201 | Chat filters (migration `20261221000100`) |
+| #204 | The Biosphere Realm: stream view panel and readability notes |
+| #210 | Follow and unfollow |
+| #213 | Edit profile |
+
+## What to review
+
+The nine branches are merged in unchanged at the commits Reece approved. New here:
+
+- **Conflicts:** `PHASE_3_PLAN.md` (#199, #201: both sides' entries kept) and the imports in `profile-screens.test.tsx` (#210 with #213: both kept).
+- **Notes commit:** plan items ticked, decision 034 marked Decided (Reece accepted it when approving #201), and a pitfall about the Vercel limit.
+
+The minor findings in the automated reviews on each PR are not fixed here.
+
+## Checks run locally
+
+Lint, typecheck, 219 app tests, script, function, game and engine tests, both game builds, the web build, schema lint, 284 database tests, and the generated types are up to date. `deno lint` and `deno check` were not run locally; CI runs them. The combined app was not opened in a browser or on a phone.
+
+## Merging
+
+- Needs Sudip's approval, since GitHub doesn't let Reece approve a PR opened from Reece's account.
+- **Migration order:** merge and push #216 (`20261220000300`) before pushing this PR's `20261221000100` to the hosted project, or `db push` will refuse #216's.
+- After merging, close the nine original PRs with a link to this one. A squash merge won't mark them as merged.
+- Change photo (#213) needs new iOS and Android development builds.
+
+Closes #132, closes #35, closes #54, closes #45, closes #15
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+vercel: [vc]: (Vercel metadata removed)
+… [25,493 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+b3b5dd9 Report and block: keep the feed on a visible card after a block, one Modal, keyboard room, web menu button
+ce29996 Merge feat/chat-overlay into feat/report-and-block
+e34dd30 Chat: hold messages until the block list loads, refetch on reconnect, no mixing between streams
+d91dfb3 Merge remote-tracking branch 'origin/main' into feat/chat-overlay
+5b98316 Demo video: 86 s, narrated and captioned, built by demo/build.mjs (decision 035) (#209)
+3773c40 Avatars storage bucket: public read, own folder only, 2 MB images (P2-DATA-03, #20) (#212)
+9abb528 Demo streams: run on Windows too (decision 033) (#200)
+7f07aec Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49)
+01fe523 Merge feat/report-and-block into feat/chat-filter-settings
+fd1c4e7 Merge feat/chat-filters into feat/chat-filter-settings
+6baa21c Rename the chat_filters migration to 20261221000100, after main's 20261220000200
+98da74e Merge main into feat/chat-filters
+b3b5dd9 Report and block: keep the feed on a visible card after a block, one Modal, keyboard room, web menu button
+ce29996 Merge feat/chat-overlay into feat/report-and-block
+e34dd30 Chat: hold messages until the block list loads, refetch on reconnect, no mixing between streams
+d91dfb3 Merge remote-tracking branch 'origin/main' into feat/chat-overlay
+
+5b983160d321b57f80c46f4c5f24bc6ad741df5f
+--- conflicts 202 vs main
+AGENTS.md
+PHASE_3_PLAN.md
+src/app/(tabs)/profile.tsx
+src/app/_layout.tsx
+src/features/chat/__tests__/use-chat.test.tsx
+src/features/chat/chat-panel.tsx
+src/features/chat/use-chat.ts
+src/features/feed/live-feed.tsx
+src/features/feed/stream-card.tsx
+
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging PHASE_3_PLAN.md
+CONFLICT (content): Merge conflict in PHASE_3_PLAN.md
+Auto-merging src/app/(tabs)/profile.tsx
+CONFLICT (content): Merge conflict in src/app/(tabs)/profile.tsx
+Auto-merging src/app/_layout.tsx
+CONFLICT (content): Merge conflict in src/app/_layout.tsx
+Auto-merging src/features/chat/__tests__/use-chat.test.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/__tests__/use-chat.test.tsx
+Auto-merging src/features/chat/chat-panel.tsx
+CONFLICT (add/add): Merge conflict in src/features/chat/chat-panel.tsx
+Auto-merging src/features/chat/use-chat.ts
+CONFLICT (add/add): Merge conflict in src/features/chat/use-chat.ts
+Auto-merging src/features/feed/live-feed.tsx
+CONFLICT (content): Merge conflict in src/features/feed/live-feed.tsx
+Auto-merging src/features/feed/
+… [1,528 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **scope**: `first_task`
+- **intro**: `Reece's batch PR #218 is merged, so I'll bring #202, #203 and #211 up to date with it and fix the review findings.`
+- **items**:
+
+```
+[
+ {
+  "content": "Check PR status and what's blocked",
+  "status": "completed"
+ },
+ {
+  "content": "Move #202 onto main, fix block-list bug",
+  "status": "in_progress"
+ },
+ {
+  "content": "Update #203, add dashboard Filters link",
+  "status": "pending"
+ },
+ {
+  "content": "Resolve #211's conflicts with main",
+  "status": "pending"
+ },
+ {
+  "content": "Run tests, push, check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+echo "--- 202 with base e34dd30"; T=$(git merge-tree --write-tree --merge-base=e34dd30 HEAD origin/main | tee /dev/stderr | head -1) 2>&1; 
+echo "TREE $T"; git diff HEAD $T --stat | tail -3
+for f in $(git grep -l '^<<<<<<< ' $T -- | sed "s/^$T://"); do echo "##### $f"; git show "$T:$f" | grep -n -A40 '^<<<<<<< ' | cut -c1-900; done
+echo "--- 211"; cd ../gametime-wt-55; git status --short | head -5; T=$(git merge-tree --write-tree HEAD origin/main | head -1); for f in $(git grep -l '^<<<<<<< ' $T -- | sed "s/^$T://"); do echo "##### $f"; git show "$T:$f" | grep -n -A30 '^<<<<<<< ' | cut -c1-900; done
+```
+- **description**: `Preview the real conflicts for the two branches without touching them`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49; cat src/features/chat/use-chat.ts; echo "=================="; cat src/features/feed/use-feed.ts; ls node_modules | wc -l; ls ../gametime-wt-51/node_modules | wc -l; ls ../gametime-wt-55/node_modules | wc -l
+```
+- **description**: `Read the chat and feed hooks`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49; git show origin/main:package.json | sed -n '/"scripts"/,/}/p'; grep -rn -i 'usually' src --include=*.ts --include=*.tsx -l; grep -rn 'onBlockChange\|subscribeBlock\|blockChanges' src | head -30; cat src/features/safety/settings-screens.tsx | head -150; cat src/features/chat/__tests__/use-chat.test.tsx | head -140; git show origin/main:.github/workflows/ci.yml | head -150
+```
+- **description**: `Read test scripts, block listeners, settings screen and CI jobs`
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (34.4KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\48645f5a-8d5b-4c93-906c-09e5fdc39bc5\tool-results\b35i220ia.txt
+
+Preview (first 2KB):
+012f5e36189345004d1c50ec3aTREE 012f5e36189345004d1c50ec3afdf84f392ec1ae
+ supabase/tests/end_my_stream.test.sql              |   75 +
+ supabase/tests/moderation.test.sql                 |  162 ++
+ 118 files changed, 9551 insertions(+), 158 deletions(-)
+##### AGENTS.md
+139:<<<<<<< HEAD
+140-| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp`) owns the ⋯ menu, the report flow and the block dialog, all in one `Modal` whose contents change (iOS can refuse to present a modal while another closes); screens call `useSafety().openActions/report/block`, and signed-out viewers go to `/auth/sign-up`. Reports insert into `reports` with `reason` = "<reason>: <details>" (details up to 450 characters). `blockUser`/`unblockUser` emit `onBlockChange`, which the feed (drops that streamer's cards and moves to the next one), chat (hides their messages) and profiles (refresh) listen to. Settings is `/settings` (gear on your own profile), the block list `/settings/blocked`. Chat messages take long-press, screen-reader actions or, on web, a ⋯ button (`ChatPanel`'s `onMessageActions`) |
+141-=======
+142-| Chat filters | P3-DATA-02 (#54, migration `20261221000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (one row per streamer, theirs alone under RLS: `use_builtin_list` default on, `block_links` default off; no row = defaults). Trigger `chat_messages_filter` (`private.enforce_chat_filters()`) rejects a filtered message with P0001 "Not sent: blocked by the streamer's chat filters", which the app shows as it is. The built-in list is `private.chat_filter_terms` (no client can read it; add terms in a new migration); matching in `private.normalize_chat_text` and `private.chat_term_pattern`, links in `private.chat_text_has_link`. Tests in `supabase/tests/chat_filters.test.sql` |
+143->>>>>>> origin/main
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { onBlockChange } from '@/features/safety/api';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
+import { draftProblem, mergeMessages, removeMessage, withoutBlocked, type ChatMessage } from './chat-list';
+
+export type ChatStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export type SendResult = { ok: true } | { ok: false; reason: 'signed-out' } | { ok: false; reason: 'error'; message: string };
+
+type InsertRow = { id: number; stream_id: string; user_id: string; text: string; created_at: string };
+
+/**
+ * One stream's chat (P3-APP-05): the recent history, then new messages over Realtime
+ * (`chat_messages` is in the publication). Only while `active` (the card on screen): the channel
+ * is closed when the card leaves the screen, and the history is loaded again when it comes back.
+ * Messages from accounts the viewer has blocked are left out, including someone blocked while the
+ * chat is open (P3-APP-11). Until the block list has loaded, live messages are held back rather
+ * than shown.
+ *
+ * Realtime only delivers while the channel is connected, so the history (and block list) is read
+ * again each time the channel (re)subscribes, and merged by id.
+ */
+export function useChat(streamId: string, active: boolean) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id;
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [status, setStatus] = useState<ChatStatus>('idle');
+  const [blocked, setBlocked] = useState<ReadonlySet<string>>(() => new Set());
+  const blockedRef = useRef(blocked);
+  // When this device received each message, for the collapsed overlay's fade (history is old).
+  const [arrivedAt] = useState(() => new Map<number, number>());
+  const [reloadKey, setReloadKey] = useState(0);
+  const instance = useId();
+  // The stream shown now, for a send that finishes after the viewer moved to another one.
+  const streamRef = useRef(streamId);
+  useEffect(() => {
+    streamRef.current = streamId;
+  }, [streamId]);
+
+  useEffect(() => {
+    blockedRef.current = blocked;
+  }, [blocked]);
+
+  // Blocks and unblocks made while this chat is open. A block list read before one of them was
+  // saved can arrive after it, so th
+… [12,376 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+"scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:scripts": "node --test 'scripts/**/*.test.mjs'",
+    "test:functions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"supabase/functions/**/*.test.ts\"",
+    "test:games": "node --test \"games/engine/test/*.test.cjs\" \"games/the-biosphere-realm/test/*.test.cjs\"",
+    "omens:dev": "node games/the-biosphere-realm/scripts/send-omens.mjs",
+    "build:web": "expo export --platform web",
+    "game": "npm --prefix games/ringward install && npm --prefix games/ringward run dev",
+    "doctor": "expo-doctor",
+    "icons": "node scripts/generate-icons.mjs",
+    "legal:docs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/legal-docs.mjs",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:lint": "supabase db lint",
+    "db:types": "supabase gen types typescript --local > src/lib/database.types.ts",
+    "build:dev": "npx eas-cli@latest build --profile development",
+    "build:dev:sim": "npx eas-cli@latest build --profile development-simulator --platform ios",
+    "build:preview": "npx eas-cli@latest build --profile preview",
+    "build:prod": "npx eas-cli@latest build --profile production"
+  },
+src/features/feed/cold-start.tsx
+src/features/feed/live-feed.tsx
+src/features/feed/usually-live.ts
+src/features/feed/__tests__/feed-states.test.tsx
+src/lib/database.types.ts
+src/test/fixtures.ts
+src/features/chat/use-chat.ts:4:import { onBlockChange } from '@/features/safety/api';
+src/features/chat/use-chat.ts:50:  const blockChanges = useRef(new Map<string, boolean>());
+src/features/chat/use-chat.ts:55:      onBlockChange((userId, isBlocked) => {
+src/features/chat/use-chat.ts:56:        blockChanges.current.set(userId, isBlocked);
+src/features/chat/use-chat.ts:96:        for (const [userId, isBlocked] of blockChanges.current) {
+src/features/feed/live-feed.tsx:29:import { onBlockChange } from '@/features/safety/api';
+src/features/feed/live-feed.tsx:213:      onBlockChange((userId, blocked) => {
+src/features/feed/use-feed.ts:7:import { onBlockChange } from '@/features/safety/api';
+src/features/feed/use-feed.ts:132:      onBlockChange((userId, blocked) => {
+src/features/profile/full-profile.tsx:10:import { onBlockChange } from '@/fea
+… [13,457 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `f="/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/48645f5a-8d5b-4c93-906c-09e5fdc39bc5/tool-results/b35i220ia.txt"; tail -n +8 "$f" | cut -c1-520 | head -c 27000`
+- **description**: `Read the remaining conflicts`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49; git cat-file -p 'origin/main:.github/workflows/ci.yml' | grep -n 'run:\|name:' | head -70; cat src/features/feed/usually-live.ts; sed -n 1,80p src/features/safety/api.ts; git show origin/main --stat -- src | tail -3; git diff e34dd30 origin/main --stat -- src package.json package-lock.json
+```
+- **description**: `List CI steps, the usually-live hook, and app changes on main`
+
+<details><summary>Result</summary>
+
+```
+141-=======
+142-| Chat filters | P3-DATA-02 (#54, migration `20261221000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (one row per streamer, theirs alone under RLS: `use_builtin_list` default on, `block_links` default off; no row = defaults). Trigger `chat_messages_filter` (`private.enforce_chat_filters()`) rejects a filtered message with P0001 "Not sent: blocked by the streamer's chat filters", which the app shows as it is. The built-in list is `private.chat_filter_terms` (no client can rea
+143->>>>>>> origin/main
+144-| Avatars | Storage bucket `avatars` (P2-DATA-03, migration `20261220000200`): public, at most 2 MB, JPEG, PNG or WebP. Files go under `<user id>/`; storage policies let a signed-in user write, replace, delete and list only their own folder. Public files are served by URL without a policy, so nobody can list other people's avatars. `profiles.avatar_url` holds the public URL. Tests in `supabase/tests/avatars.test.sql` (direct deletes on `storage.objects` need `storage.allow_delete_query`) |
+145-| Edit profile | `src/app/profile/edit.tsx` → `src/features/profile/edit-profile.tsx` (P2-APP-07, wireframe P3); saving and avatar uploads in `edit-api.ts`, picking and cropping in `pick-avatar.ts` (`expo-image-picker`, `expo-image-manipulator`). `showProfileEdit`/`onProfileEdited` keep every profile on screen in step, like `onFollowSaved` for follows. Feed cards keep the avatar they loaded until the next refresh; `Avatar` shows the initial when a picture doesn't load (a replaced photo's file is deleted) |
+146-| Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`, `gametime.favoritesPendingFor`; decision 004). Picks go to an account only when it's signed up on this device: `sign-up.tsx` calls `migrateToProfile()`, or with email confirmation `AuthProvider` does at that account's first sign-in. Migrating clears the device's picks; logging in to an existing account never takes them. To see onboarding again on web, clear the site's loc
+147-| Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/community-guidelines`, and `npm run legal:docs` writes `docs/legal/*.md` from it. A class-project draft, not reviewed by a lawyer |
+148-| Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with
+… [24,439 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+fatal: Not a valid object name origin\main;.github\workflows\ci.yml
+import { useCallback, useEffect, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getLocalFavorites } from '@/features/favorites/store';
+import type { Database } from '@/lib/database.types';
+import { getSupabase } from '@/lib/supabase';
+
+import { onFollowSaved } from './api';
+
+export type UsuallyLiveRow = Database['public']['Functions']['get_usually_live']['Returns'][number];
+
+/** "Usually live" streamers for the cold-start screens (P2-DATA-05, decision 023). */
+export function useUsuallyLive(enabled: boolean) {
+  const { session } = useAuth();
+  const signedIn = !!session;
+  const [rows, setRows] = useState<UsuallyLiveRow[]>([]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let current = true;
+    (async () => {
+      const favorites = signedIn ? [] : await getLocalFavorites();
+      const { data, error } = await getSupabase().rpc('get_usually_live', {
+        max_rows: 5,
+        favorite_game_ids: favorites.length ? favorites : undefined,
+      });
+      if (error) throw error;
+      if (current) setRows(data ?? []);
+    })().catch((error) => console.warn('Loading "Usually live" failed', error));
+    return () => {
+      current = false;
+    };
+  }, [enabled, signedIn]);
+
+  const setFollowed = useCallback((streamerId: string, followed: boolean) => {
+    setRows((r) => r.map((row) => (row.streamer_id === streamerId ? { ...row, is_followed: followed } : row)));
+  }, []);
+
+  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+
+  return { rows, setFollowed };
+}
+import { getSupabase } from '@/lib/supabase';
+
+/** Someone who can be reported or blocked. */
+export type SafetyUser = { id: string; username: string };
+
+/** What a report is about (`reports.target_type`), and who's behind it. */
+export type ReportTarget =
+  | { type: 'stream'; streamId: string; user: SafetyUser }
+  | { type: 'user'; user: SafetyUser }
+  | { type: 'chat_message'; messageId: number; user: SafetyUser };
+
+/** Hi-fi R1's reasons, in its order (decision 023). */
+export const REPORT_REASONS = [
+  'Spam or scam',
+  'Harassment or hate',
+  'Sexual content',
+  'Violence or threats',
+  'Self-harm',
+  'Someone under 13',
+  'Something else',
+] as const;
+
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/** The optional details (R2): with the reason, inside the schema's 500-character `reports.reason`. */
+export const REPORT_DE
+… [4,446 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:12)
+
+Only four files truly conflict on #202, and they're small. I'll do the #202 and #211 merges now, and get dependencies and the local database ready in parallel.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+T=$(git merge-tree --write-tree --merge-base=e34dd30 HEAD origin/main | head -1)
+git merge --no-commit --no-ff -s ours origin/main 2>&1 | tail -1
+git read-tree -u -m HEAD $T && git diff --name-only -G'^<<<<<<< ' HEAD
+cat > "$TEMP/res.py" <<'E'
+import re,sys
+def hunks(p,fns):
+    s=open(p,encoding='utf-8',newline='').read(); i=iter(fns)
+    s=re.sub(r'<<<<<<< [^\n]*\n(.*?)=======\r?\n(.*?)>>>>>>> [^\n]*\n',lambda m:next(i)(m[1],m[2]),s,flags=re.S)
+    assert '<<<<<<<' not in s and next(i,None) is None,p
+    open(p,'w',encoding='utf-8',newline='').write(s)
+both=lambda a,b:a+b
+theirs=lambda a,b:b
+hunks('AGENTS.md',[both])
+def plan(a,b):
+    k=a.index('- [ ] #180'); a=a[:k]
+    return a.replace('Sudip Dec 13, 2026, stacked on #198 (chat):**','Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):**')+b
+hunks('PHASE_3_PLAN.md',[lambda a,b:b.replace('Dec 22','Dec 23'),plan])
+hunks('src/app/(tabs)/profile.tsx',[lambda a,b:""" * in: your own profile, with Edit profile (P2-APP-07) and Settings (P3-APP-11) behind the bar's
+ * gear. Log out and the terms also stay at the bottom, so they work even when the profile doesn't load.
+"""])
+hunks('src/app/_layout.tsx',[lambda a,b:a.replace('            <Stack.Screen name="settings/index" />','            <Stack.Screen name="profile/edit" />\n            <Stack.Screen name="settings/index" />')])
+E
+python -I "$(cygpath -w "$TEMP/res.py")"; git diff HEAD -- src/app 'src/features/profile/full-profile.tsx' | head -120; sed -n 95,125p PHASE_3_PLAN.md
+echo "=== 211"; cd ../gametime-wt-55; git merge --no-commit --no-ff origin/main 2>&1 | grep CONFLICT; for f in $(git diff --name-only --diff-filter=U); do echo "## $f"; grep -n '^<<<<<<<\|^=======\|^>>>>>>>' $f; done; grep -n -A24 '^<<<<<<<' PHASE_3_PLAN.md
+```
+- **description**: `Merge main into #202 and start #211's merge`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="$PATH:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin"; docker ps --format '{{.Names}} {{.Status}}' 2>&1 | head; ls -ld /c/Users/sncha/gametime-wt-49/node_modules /c/Users/sncha/gametime-wt-51/node_modules /c/Users/sncha/gametime-wt-55/node_modules; ls "/c/Users/sncha/AppData/Local/Programs/DockerDesktop/"; git -C /c/Users/sncha/gametime-wt-demo status --short | head; ls /c/Users/sncha/gametime-wt-demo/supabase/migrations | tail -4; nproc; powershell.exe -NoProfile -Command '[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)'; cat 'C:/Users/sncha/gametime-wt-49/.github/workflows/ci.yml' | grep -n 'run:'
+```
+- **description**: `Check Docker, dependencies, machine resources and CI commands`
+
+<details><summary>Result</summary>
+
+```
+Automatic merge went well; stopped before committing as requested
+AGENTS.md
+PHASE_3_PLAN.md
+src/app/(tabs)/profile.tsx
+src/app/_layout.tsx
+warning: in the working copy of 'src/app/(tabs)/profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/_layout.tsx', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/app/(tabs)/profile.tsx b/src/app/(tabs)/profile.tsx
+index eb5d80b..13d4027 100644
+--- a/src/app/(tabs)/profile.tsx
++++ b/src/app/(tabs)/profile.tsx
+@@ -12,8 +12,8 @@ import { colors, spacing } from '@/theme/tokens';
+ 
+ /**
+  * The Profile tab (P2-APP-06, wireframe P1). Signed out: the way into sign-up and log-in. Signed
+- * in: your own profile, with Settings (P3-APP-11) behind the bar's gear. Log out and the terms
+- * also stay at the bottom, so they work even when the profile doesn't load.
++ * in: your own profile, with Edit profile (P2-APP-07) and Settings (P3-APP-11) behind the bar's
++ * gear. Log out and the terms also stay at the bottom, so they work even when the profile doesn't load.
+  */
+ export default function ProfileScreen() {
+   const { session, loading, signOut } = useAuth();
+diff --git a/src/app/_layout.tsx b/src/app/_layout.tsx
+index e3b7858..c6cf499 100644
+--- a/src/app/_layout.tsx
++++ b/src/app/_layout.tsx
+@@ -56,6 +56,7 @@ export default function RootLayout() {
+             <Stack.Screen name="onboarding" />
+             <Stack.Screen name="auth" />
+             <Stack.Screen name="u/[username]" />
++            <Stack.Screen name="profile/edit" />
+             <Stack.Screen name="settings/index" />
+             <Stack.Screen name="settings/blocked" />
+           </Stack>
+diff --git a/src/app/profile/edit.tsx b/src/app/profile/edit.tsx
+new file mode 100644
+index 0000000..239aa54
+--- /dev/null
++++ b/src/app/profile/edit.tsx
+@@ -0,0 +1,12 @@
++import { Redirect } from 'expo-router';
++
++import { useAuth } from '@/features/auth/session';
++import { EditProfile } from '@/features/profile/edit-profile';
++
++/** Edit profile (P2-APP-07, wireframe P3), a stack screen over the Profile tab. */
++export default function EditProfileScreen() {
++  const { session, loading } = useAuth();
++  if (loading) return null;
++  if (!session) return <Redirect href="/auth/log-in" />;
++  return <EditProfile userId={session.user.id} />;
++}
+diff --git a/src/features/profile/full-profile.tsx b/src/features/profile/full-profile.tsx
+index 2c23b1d..f356c6b 100644
+--- a/src/features/profile/full-
+… [5,664 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+drwxr-xr-x 1 Sudip 197121  0 Dec 13 23:30 /c/Users/sncha/gametime-wt-49/node_modules
+lrwxrwxrwx 1 Sudip 197121 42 Dec 13 23:47 /c/Users/sncha/gametime-wt-51/node_modules -> /c/Users/sncha/gametime-wt-49/node_modules
+lrwxrwxrwx 1 Sudip 197121 42 Dec 21 22:55 /c/Users/sncha/gametime-wt-55/node_modules -> /c/Users/sncha/gametime-wt-15/node_modules
+7zr.exe
+Docker Desktop Installer.exe
+Docker Desktop Installer.exe.config
+Docker Desktop Installer.pdb
+Docker Desktop.exe
+Docker.Core.dll
+Docker.Core.pdb
+DockerCli.exe
+HttpOverStream.Client.dll
+HttpOverStream.NamedPipe.dll
+HttpOverStream.Server.Owin.dll
+HttpOverStream.dll
+InstallerCli.exe
+InstallerCli.exe.config
+InstallerCli.pdb
+Microsoft.Owin.Hosting.dll
+Microsoft.Owin.dll
+Microsoft.Windows.ComputeVirtualization.dll
+NLog.dll
+Newtonsoft.Json.Bson.dll
+Newtonsoft.Json.dll
+Owin.dll
+Semver.dll
+SimCim.Core.dll
+SimCim.Root.V2.dll
+SimCim.Root.Virtualization.V2.dll
+System.Buffers.dll
+System.Diagnostics.DiagnosticSource.dll
+System.Management.Automation.dll
+System.Memory.dll
+System.Net.Http.Formatting.dll
+System.Numerics.Vectors.dll
+System.Reactive.Core.dll
+System.Reactive.Interfaces.dll
+System.Reactive.Linq.dll
+System.Runtime.CompilerServices.Unsafe.dll
+System.Threading.Tasks.Extensions.dll
+System.ValueTuple.dll
+System.Web.Http.Owin.dll
+System.Web.Http.dll
+com.docker.service
+com.docker.service.config
+com.docker.service.pdb
+courgette64.exe
+frontend
+microsoft.management.infrastructure.dll
+microsoft.management.infrastructure.native.dll
+microsoft.management.infrastructure.native.unmanaged.dll
+resources
+ M package-lock.json
+20261209000200_stream_summary.sql
+20261209000300_viewer_cooldowns.sql
+20261209000500_unclaimed_broadcasts.sql
+20261209000700_ringward_cover_art.sql
+8
+0.6
+22:      - run: npm ci
+24:        run: npm run lint
+26:        run: npm run typecheck
+28:        run: npm test -- --ci
+30:        run: npm run test:scripts
+32:        run: npm run test:functions
+34:        run: npm run build:web
+45:      - run: npm ci
+49:        run: npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit
+51:        run: npx supabase db lint --fail-on error
+53:        run: npx supabase test db
+55:        run: |
+66:      run:
+74:        run: deno lint
+76:        run: deno check */ind
+… [208 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+(npm ci --no-audit --no-fund > "$TEMP/npmci49.log" 2>&1; tail -3 "$TEMP/npmci49.log") &
+cat src/test/expo-router.tsx; grep -n "dismissTo\|replace(" -r src --include=*.tsx --include=*.ts | head -30; grep -n "Log out" -B3 -A22 src/features/safety/__tests__/*.tsx | head -90; sed -n 140,400p src/features/chat/__tests__/use-chat.test.tsx; cat src/test/render.tsx; ls src/features/feed/__tests__; grep -n "block" src/features/feed/__tests__/*.tsx | head -20; cat src/features/auth/session.tsx | head -120; git diff e34dd30 b3b5dd9 -- src/features/feed/live-feed.tsx
+wait
+```
+- **description**: `Install dependencies and read the related tests and helpers`
+- **timeout**: `400000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55
+cat > "$TEMP/res55.py" <<'E'
+import re
+def hunks(p,fns):
+    s=open(p,encoding='utf-8',newline='').read(); i=iter(fns)
+    s=re.sub(r'<<<<<<< [^\n]*\n(.*?)=======\r?\n(.*?)>>>>>>> [^\n]*\n',lambda m:next(i)(m[1],m[2]),s,flags=re.S)
+    assert '<<<<<<<' not in s and next(i,None) is None,p
+    open(p,'w',encoding='utf-8',newline='').write(s)
+hunks('AGENTS.md',[lambda a,b:a+b])
+hunks('PHASE_3_PLAN.md',[lambda a,b:a[:a.index('- [ ] **P2-DATA-03')]+b])
+E
+python -I "$(cygpath -w "$TEMP/res55.py")" && git add -A && git diff --cached --check | grep -v 'trailing\|^+' | head; git diff --cached origin/main --stat; git status --short | grep -v '^[AMDR]  ' | head
+cat package.json | grep -c image-picker; ls node_modules | grep image-picker
+```
+- **description**: `Resolve #211's two documentation conflicts`
+
+<details><summary>Result</summary>
+
+```
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+
+/**
+ * A stand-in for `expo-router` in component tests (P2-OPS-03): no navigator, just `router` methods
+ * to assert on. Swap it in per test file:
+ *
+ *   jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+ *
+ * `mockRouter`'s functions are cleared before every test (see `src/test/setup.ts`). Set the route's
+ * params with `setSearchParams()`.
+ */
+
+let searchParams: Record<string, string | undefined> = {};
+
+export const mockRouter = {
+  push: jest.fn(),
+  replace: jest.fn(),
+  navigate: jest.fn(),
+  dismissTo: jest.fn(),
+  back: jest.fn(),
+  canGoBack: jest.fn(() => false),
+  setParams: jest.fn(),
+};
+
+export function setSearchParams(params: Record<string, string | undefined>) {
+  searchParams = params;
+}
+
+type PreventRemoveCallback = (options: { data: { action: unknown }; repeat: () => void }) => void;
+let preventRemove: { prevent: boolean; callback?: PreventRemoveCallback } = { prevent: false };
+
+/** What `usePreventRemove` last asked for: whether leaving is blocked now. */
+export function isLeavingPrevented() {
+  return preventRemove.prevent;
+}
+
+/**
+ * Tries to leave the screen (a back gesture, or `router.back()`), as the navigator would: if the
+ * screen prevents it, its callback runs, and `repeat` is the returned mock. Otherwise the screen
+ * just goes back.
+ */
+export function leaveScreen(): jest.Mock {
+  const repeat = jest.fn();
+  if (preventRemove.prevent && preventRemove.callback) preventRemove.callback({ data: { action: { type: 'GO_BACK' } }, repeat });
+  else mockRouter.back();
+  return repeat;
+}
+
+export function resetMockRouter() {
+  searchParams = {};
+  preventRemove = { prevent: false };
+  for (const fn of Object.values(mockRouter)) fn.mockClear();
+  mockRouter.canGoBack.mockImplementation(() => false);
+}
+
+/** `<Link href asChild>`: pressing the child pushes (or replaces) the href. */
+function Link({ href, replace, asChild, children }: { href: unknown; replace?: boolean; asChild?: boolean; children: ReactNode }) {
+  const go = () => (replace ? mockRouter.replace(href) : mockRouter.push(href));
+  if (asChild && isValidElement(children)) return cloneElement(children as ReactElement<{ onPress?: () => void }>, { onPress: go });
+  return <>{children}</>;
+}
+
+function Redirect({ href }: { href: unknown }) {
+  mockRouter.replace(href);
+  return null;
+}
+
+exp
+… [20,495 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md                                          |   1 +
+ PHASE_3_PLAN.md                                    |   5 +
+ src/lib/database.types.ts                          |  10 ++
+ .../migrations/20261221000200_discover_rpcs.sql    | 126 ++++++++++++++++++
+ supabase/tests/discover.test.sql                   | 141 +++++++++++++++++++++
+ 5 files changed, 283 insertions(+)
+1
+expo-image-picker
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:17)
+
+#211's diff against `main` is now just its own five files. I'll push it so CI can run the database checks while I write the #202 fixes.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-55; sed -i 's/^\(  "live now" row and the game page, with the feed.s block filtering\)/\1/' PHASE_3_PLAN.md; git config user.email | sed 's/^[0-9]*+*//;s/.*@/@/'; git add -A; git commit -qm "Merge main (#218 batch) into feat/discover-rpcs" && git push -q origin feat/discover-rpcs && git log --oneline -1
+```
+- **description**: `Commit and push #211's merge with main`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+cat > "$TEMP/fix49.py" <<'E'
+def sub(p,*prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a,s.count(a)); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+sub('src/features/chat/use-chat.ts',("""  const blockChanges = useRef(new Map<string, boolean>());
+""","""  const blockChanges = useRef(new Map<string, boolean>());
+  // They belong to the account that made them, so they go when another one signs in (or this one
+  // signs out). Declared before the effect that loads the new account's list.
+  useEffect(() => {
+    blockChanges.current.clear();
+  }, [viewerId]);
+"""))
+sub('src/features/feed/use-feed.ts',
+("""  const generation = useRef(0);
+""","""  const generation = useRef(0);
+  // Streamers blocked (true) or unblocked here, in order. A page requested before a block can be
+  // answered after it, so each request leaves out whoever was blocked while it was on its way.
+  const blockLog = useRef<{ userId: string; blocked: boolean }[]>([]);
+"""),
+("""        const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
+        if (gen !== generation.current) return false;
+        setItems(page);
+""","""        const asked = blockLog.current.length;
+        const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
+        if (gen !== generation.current) return false;
+        setItems(withoutBlockedSince(page, blockLog.current.slice(asked)));
+"""),
+("""      const page = await fetchFeedPage({ mode, cursor: last.next_cursor, favoriteGameIds });
+      if (gen !== generation.current) return;
+      setItems((current) => appendPage(current, page));
+""","""      const asked = blockLog.current.length;
+      const page = await fetchFeedPage({ mode, cursor: last.next_cursor, favoriteGameIds });
+      if (gen !== generation.current) return;
+      const shown = withoutBlockedSince(page, blockLog.current.slice(asked));
+      setItems((current) => appendPage(current, shown));
+"""),
+("""      onBlockChange((userId, blocked) => {
+        if""","""      onBlockChange((userId, blocked) => {
+        blockLog.current.push({ userId, blocked });
+        if"""),
+("""/**
+ * The Live tab's list""","""/** A page without the streamers whose last change since it was requested was a block. */
+function withoutBlockedSince(page: FeedRow[], changes: { userId: string; blocked: boolean }[]): FeedRow[] {
+  if (!changes.length) return page;
+  const last = new Map(changes.map((c) => [c.userId, c.blocked]));
+  return page.filter((row) => !last.get(row.streamer_id));
+}
+
+/**
+ * The Live tab's list"""))
+sub('src/features/feed/usually-live.ts',
+("import { getSupabase } from '@/lib/supabase';\n","import { onBlockChange } from '@/features/safety/api';\nimport { getSupabase } from '@/lib/supabase';\n"),
+("""  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+""","""  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+
+  // Someone blocked here leaves the list at once; the next load leaves them out too (P3-APP-11).
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        if (blocked) setRows((r) => r.filter((row) => row.streamer_id !== userId));
+      }),
+    [],
+  );
+"""))
+sub('src/features/safety/settings-screens.tsx',("""              router.replace('/profile');
+            } finally""","""              // Back to the tabs already in the stack; `replace` would add a second copy of them.
+              router.dismissTo('/profile');
+            } finally"""))
+sub('src/features/safety/__tests__/safety.test.tsx',("""expect(fakeSupabase.client.auth.signOut).toHaveBeenCalled());
+""","""expect(fakeSupabase.client.auth.signOut).toHaveBeenCalled());
+    await waitFor(() => expect(mockRouter.dismissTo).toHaveBeenCalledWith('/profile'));
+"""))
+E
+python -I "$(cygpath -w "$TEMP/fix49.py")"
+cat src/features/feed/__tests__/use-feed-block.test.tsx src/test/supabase.ts; grep -n "sually live" -B3 -A25 src/features/feed/__tests__/feed-states.test.tsx | head -90; grep -n "export" src/test/fixtures.ts; grep -n "supabase\.\|safety/api\|get_usually_live" -r supabase/migrations/*usually* | head; git grep -n "id === blocked\|is_blocked" -- supabase/migrations | grep -i usually
+```
+- **description**: `Fix the account-switch bug and the review's minor findings`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51; git diff b3b5dd9 01fe523 --stat -- src PHASE_3_PLAN.md AGENTS.md; git diff 6baa21c 01fe523 --stat -- src | tail -1; ls src/features/safety src/app/settings; cat src/features/safety/*filter*.ts* | head -200; git diff b3b5dd9 01fe523 -- PHASE_3_PLAN.md; git show origin/main:src/features/go-live/live-dashboard.tsx; git show origin/main:src/features/go-live/__tests__/live-dashboard.test.tsx | head -90; grep -rn -i "filters" docs/design/*.md docs/design/**/*.md docs/wireframes* 2>/dev/null | head -12
+```
+- **description**: `Read #203's code and the live dashboard it should link from`
+
+<details><summary>Result</summary>
+
+```
+@users.noreply.github.com
+warning: in the working copy of 'PHASE_3_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+b6afabe Merge main (#218 batch) into feat/discover-rpcs
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { Text } from 'react-native';
+
+import { useFeed } from '@/features/feed/use-feed';
+import { blockUser } from '@/features/safety/api';
+import { feedRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+function Harness() {
+  const feed = useFeed('for_you');
+  return <Text testID="items">{feed.items.map((i) => i.streamer_username).join(',')}</Text>;
+}
+
+it("takes a blocked streamer's streams out of the feed at once (P3-APP-11)", async () => {
+  fakeSupabase.onRpc('get_feed', {
+    data: [
+      feedRow({ stream_id: 's1', streamer_id: 'nova-id', streamer_username: 'nova' }),
+      feedRow({ stream_id: 's2', streamer_id: 'kq-id', streamer_username: 'kartqueen' }),
+    ],
+  });
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWithApp(<Harness />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('items')).toHaveTextContent('nova,kartqueen'));
+
+  await act(async () => {
+    await blockUser('me', 'nova-id');
+  });
+  expect(screen.getByTestId('items')).toHaveTextContent('kartqueen');
+});
+import type { Session } from '@supabase/supabase-js';
+
+/**
+ * A fake Supabase client for Jest (P2-OPS-03). A test file swaps it in for the app's client:
+ *
+ *   jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+ *
+ * then answers the calls it expects with `fakeSupabase.onRpc()` and `fakeSupabase.onTable()`, and
+ * reads what the app sent from `fakeSupabase.calls`. A call with no answer resolves to an error
+ * (so the screen shows its error state) and is listed in `fakeSupabase.unanswered`.
+ * `fakeSupabase.reset()` runs before every test (see `src/test/setup.ts`).
+ */
+
+export type FakeError = { message: string; code?: string };
+export type FakeResult = { data?: unknown; error?: FakeError | null; count?: number | null };
+
+export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+
+/** One query the app built with `from(table)`, as the fake saw it. */
+export type TableQuery = {
+  table: string;
+  action: TableAction;
+  /** The rows passed to insert, upsert or update. */
+  values?: unknown;
+  /** Filters in the order they were added, for example `{ op: 'eq', column: 'user_id', value: 'u1' }`. */
+  filters: {
+… [12,419 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md                                     |   1 +
+ PHASE_3_PLAN.md                               |   9 ++
+ src/app/_layout.tsx                           |   1 +
+ src/app/settings/chat-filters.tsx             |   3 +
+ src/features/safety/__tests__/safety.test.tsx |  50 ++++++++-
+ src/features/safety/chat-filters.ts           |  33 ++++++
+ src/features/safety/settings-screens.tsx      | 155 +++++++++++++++++++++++++-
+ src/lib/database.types.ts                     |  20 ++++
+ 8 files changed, 268 insertions(+), 4 deletions(-)
+ 28 files changed, 3154 insertions(+), 130 deletions(-)
+src/app/settings:
+blocked.tsx
+chat-filters.tsx
+index.tsx
+
+src/features/safety:
+__tests__
+api.ts
+chat-filters.ts
+safety-provider.tsx
+settings-screens.tsx
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * A streamer's chat filters (P3-DATA-02, decision 034). The database applies them to every
+ * message on insert, so a change counts from the next message, even mid-stream.
+ */
+export type ChatFilters = { useBuiltinList: boolean; blockLinks: boolean };
+
+/** What a streamer with no `chat_filters` row gets (the migration's defaults, hi-fi P6). */
+export const DEFAULT_CHAT_FILTERS: ChatFilters = { useBuiltinList: true, blockLinks: false };
+
+export async function fetchChatFilters(userId: string): Promise<ChatFilters> {
+  const { data, error } = await getSupabase()
+    .from('chat_filters')
+    .select('use_builtin_list, block_links')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return DEFAULT_CHAT_FILTERS;
+  const row = data as { use_builtin_list: boolean; block_links: boolean };
+  return { useBuiltinList: row.use_builtin_list, blockLinks: row.block_links };
+}
+
+/** Saves both switches (an upsert: the first save creates the row). */
+export async function saveChatFilters(userId: string, filters: ChatFilters): Promise<void> {
+  const { error } = await getSupabase()
+    .from('chat_filters')
+    .upsert(
+      { user_id: userId, use_builtin_list: filters.useBuiltinList, block_links: filters.blockLinks },
+      { onConflict: 'user_id' },
+    );
+  if (error) throw new Error(error.message);
+}
+diff --git a/PHASE_3_PLAN.md b/PHASE_3_PLAN.md
+index 693c78e..8a86979 100644
+--- a/PHASE_3_PLAN.md
++++ b/PHASE_3_PLAN.md
+@@ -95,12 +95,21 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
+ 
+ **In review: Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+ one's base is `main` b
+… [21,197 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:18)
+
+Now the #202 merge commit, the new tests, and proof that the account-switch test fails without the fix.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+git add AGENTS.md PHASE_3_PLAN.md src/app && git commit -qm "Merge main (#218 batch, with #198) into feat/report-and-block" && git log --oneline -1
+cat >> src/features/chat/__tests__/use-chat.test.tsx <<'E'
+
+it("doesn't carry one account's blocks and unblocks over to the next account (P3-APP-11)", async () => {
+  // A has nobody blocked; B has u2 blocked.
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) => {
+    if (q.action !== 'select') return { error: null };
+    return { data: q.filters.some((f) => f.value === 'account-b') ? [{ blocked_id: 'u2' }] : [] };
+  });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('account-a') });
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u1', 'u2']));
+
+  // A blocks u1 and unblocks u2, then logs out, and B logs in on the same device.
+  await act(async () => {
+    await blockUser('account-a', 'u1');
+    await unblockUser('account-a', 'u2');
+  });
+  await act(async () => {
+    await fakeSupabase.client.auth.signOut();
+  });
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u1', 'u2']));
+  await act(async () => fakeSupabase.signIn(fakeSession('account-b')));
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u1']));
+  expect(latest.viewerId).toBe('account-b');
+});
+E
+sed -i "s/^import { blockUser } from '@\/features\/safety\/api';/import { blockUser, unblockUser } from '@\/features\/safety\/api';/" src/features/chat/__tests__/use-chat.test.tsx
+cat > src/features/feed/__tests__/use-feed-block.test.tsx <<'E'
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
+import { Text } from 'react-native';
+
+import { FEED_PAGE_SIZE } from '@/features/feed/api';
+import { useFeed } from '@/features/feed/use-feed';
+import { useUsuallyLive } from '@/features/feed/usually-live';
+import { blockUser } from '@/features/safety/api';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+let feed: ReturnType<typeof useFeed>;
+
+function Harness() {
+  const value = useFeed('for_you');
+  useEffect(() => {
+    feed = value;
+  });
+  return <Text testID="items">{value.items.map((i) => i.streamer_username).join(',')}</Text>;
+}
+
+function UsuallyLiveHarness() {
+  const { rows } = useUsuallyLive(true);
+  return <Text testID="rows">{rows.map((r) => r.streamer_id).join(',')}</Text>;
+}
+
+it("takes a blocked streamer's streams out of the feed at once (P3-APP-11)", async () => {
+  fakeSupabase.onRpc('get_feed', {
+    data: [
+      feedRow({ stream_id: 's1', streamer_id: 'nova-id', streamer_username: 'nova' }),
+      feedRow({ stream_id: 's2', streamer_id: 'kq-id', streamer_username: 'kartqueen' }),
+    ],
+  });
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWithApp(<Harness />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('items')).toHaveTextContent('nova,kartqueen'));
+
+  await act(async () => {
+    await blockUser('me', 'nova-id');
+  });
+  expect(screen.getByTestId('items')).toHaveTextContent('kartqueen');
+});
+
+it("doesn't bring a streamer back from a page that was requested before the block (P3-APP-11)", async () => {
+  const first = Array.from({ length: FEED_PAGE_SIZE }, (_, i) =>
+    feedRow({ stream_id: `s${i}`, streamer_id: `id-${i}`, streamer_username: `user${i}`, next_cursor: `c${i}` }),
+  );
+  let answer!: (r: FakeResult) => void;
+  fakeSupabase.onRpc('get_feed', () =>
+    fakeSupabase.calls.rpc.filter((c) => c.name === 'get_feed').length === 1
+      ? { data: first }
+      : new Promise<FakeResult>((resolve) => (answer = resolve)),
+  );
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWithApp(<Harness />, { session: fakeSession('me') });
+  await waitFor(() => expect(feed.items).toHaveLength(FEED_PAGE_SIZE));
+
+  await act(async () => {
+    feed.loadMore();
+  });
+  await act(async () => {
+    await blockUser('me', 'nova-id');
+  });
+  await act(async () =>
+    answer({
+      data: [
+        feedRow({ stream_id: 'late-1', streamer_id: 'nova-id', streamer_username: 'nova' }),
+        feedRow({ stream_id: 'late-2', streamer_id: 'kq-id', streamer_username: 'kartqueen' }),
+      ],
+    }),
+  );
+  await waitFor(() => expect(feed.items.at(-1)?.streamer_username).toBe('kartqueen'));
+  expect(feed.items.some((i) => i.streamer_id === 'nova-id')).toBe(false);
+});
+
+it('takes a blocked streamer out of "Usually live" (P3-APP-11)', async () => {
+  fakeSupabase.onRpc('get_usually_live', {
+    data: [usuallyLiveRow({ streamer_id: 'nova-id' }), usuallyLiveRow({ streamer_id: 'kq-id' })],
+  });
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWithApp(<UsuallyLiveHarness />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('rows')).toHaveTextContent('nova-id,kq-id'));
+  await act(async () => {
+    await blockUser('me', 'nova-id');
+  });
+  expect(screen.getByTestId('rows')).toHaveTextContent('kq-id');
+});
+E
+powershell.exe -NoProfile -Command '"free GB: " + [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)'
+time npx jest use-chat use-feed-block safety.test -w 2 2>&1 | tail -70
+```
+- **description**: `Commit #202's merge, add regression tests, run the affected ones`
+- **timeout**: `300000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh run list -R rresnik2/gametime --branch feat/discover-rpcs --limit 2 --json databaseId,status,conclusion,workflowName,headSha --jq '.[]|"\(.databaseId) \(.workflowName) \(.status) \(.conclusion) \(.headSha[:7])"'
+```
+- **description**: `Check CI on #211`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/app/(tabs)/profile.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/_layout.tsx', LF will be replaced by CRLF the next time Git touches it
+36e4fff Merge main (#218 batch, with #198) into feat/report-and-block
+free GB: 1
+
+Test Suites: 3 passed, 3 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        31.67 s, estimated 41 s
+Ran all test suites matching use-chat|use-feed-block|safety.test.
+
+real	0m49.280s
+user	0m0.245s
+sys	0m0.476s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+51525321353 CI in_progress  b6afabe
+50995612127 CI completed success 8b539e9
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:19)
+
+All 36 pass. Next I'll check that the new tests really fail against the old code, then run lint and typecheck side by side.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+F="src/features/chat/use-chat.ts src/features/feed/use-feed.ts src/features/feed/usually-live.ts src/features/safety/settings-screens.tsx"
+git diff -- $F > "$TEMP/fix49.patch"; git apply -R "$TEMP/fix49.patch" && npx jest use-chat use-feed-block safety.test -w 2 2>&1 | grep -E '●|^Tests:' | sort -u; git apply "$TEMP/fix49.patch"; git diff --stat
+echo "--- lint and typecheck"
+(npm run -s typecheck > "$TEMP/tc49.log" 2>&1; echo "typecheck exit $?"; tail -15 "$TEMP/tc49.log") &
+(npm run -s lint > "$TEMP/l49.log" 2>&1; echo "lint exit $?"; tail -20 "$TEMP/l49.log") &
+wait
+```
+- **description**: `Confirm new tests fail on the old code, then lint and typecheck`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/safety/settings-screens.tsx', LF will be replaced by CRLF the next time Git touches it
+  ● Settings (P4) and Blocked accounts (P5) › links to the block list and logs out when signed in
+  ● doesn't bring a streamer back from a page that was requested before the block (P3-APP-11)
+  ● doesn't carry one account's blocks and unblocks over to the next account (P3-APP-11)
+  ● takes a blocked streamer out of "Usually live" (P3-APP-11)
+Tests:       4 failed, 32 passed, 36 total
+warning: in the working copy of 'src/features/chat/__tests__/use-chat.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/use-feed-block.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/__tests__/safety.test.tsx', LF will be replaced by CRLF the next time Git touches it
+ src/features/chat/__tests__/use-chat.test.tsx      | 27 ++++++++-
+ src/features/chat/use-chat.ts                      |  5 ++
+ .../feed/__tests__/use-feed-block.test.tsx         | 66 ++++++++++++++++++++--
+ src/features/feed/use-feed.ts                      | 18 +++++-
+ src/features/feed/usually-live.ts                  | 10 ++++
+ src/features/safety/__tests__/safety.test.tsx      |  1 +
+ src/features/safety/settings-screens.tsx           |  3 +-
+ 7 files changed, 122 insertions(+), 8 deletions(-)
+--- lint and typecheck
+typecheck exit 0
+lint exit 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:20)
+
+All four new checks fail on the old code and pass with the fixes, and lint and types are clean. Next I'll push #202, point it at `main`, and merge it into #203.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-49
+git add -A && git commit -qm "Blocks: forget them when the account changes, keep late feed pages and Usually live in step; log out returns to the tabs in the stack" && git push -q origin feat/report-and-block && gh pr edit 202 --base main >/dev/null && git log --oneline -1
+gh pr view 202 --json body --jq .body
+echo "=== 203 merge"; cd ../gametime-wt-51
+git merge --no-commit --no-ff feat/report-and-block 2>&1 | grep CONFLICT
+for f in $(git diff --name-only --diff-filter=U); do echo "## $f"; grep -n -A60 '^<<<<<<<' "$f" | cut -c1-260 | head -110; done
+gh pr view 203 --json body --jq .body
+```
+- **description**: `Push #202, retarget it to main, merge it into #203`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51; sed -n 1512,1545p docs/wireframes/index.html | cut -c1-600; grep -n "variant" src/components/ui/button.tsx | head; grep -n "is_16\|16+\|chat-filters\|birth\|can_go_live\|Stream" src/features/safety/settings-screens.tsx | head -20; sed -n 1,45p src/features/go-live/__tests__/stream-setup.test.tsx; gh pr checks 211 -R rresnik2/gametime 2>/dev/null | grep -v Vercel
+```
+- **description**: `Check the wireframe, button styles and #211's CI`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/chat/__tests__/use-chat.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/__tests__/use-feed-block.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/__tests__/safety.test.tsx', LF will be replaced by CRLF the next time Git touches it
+673e473 Blocks: forget them when the account changes, keep late feed pages and Usually live in step; log out returns to the tabs in the stack
+Part of #49. Reece's ticket. **Stacked on #198 (chat)** because long-press on a chat message builds on that branch: merge #198 first, then switch this PR's base to `main`.
+
+## What it does (hi-fi #199: W4, R0–R3, B1, P4, P5)
+- **One safety provider** (`src/features/safety/`, mounted in `src/app/_layout.tsx`) owns the ⋯ menu, the report flow and the block dialog, so every place that offers them behaves the same. Signed-out viewers are sent to sign up.
+- **Report** a stream (new **More** button on the feed's action rail), a person (⋯ in their profile's bar) or a chat message (long-press; screen readers get it as an action). R1 has the seven reasons (Next disabled until one is picked; the self-harm note), R2 has optional details (450 characters, so reason + details fit `reports.reason`'s 500) and **Also block** (unticked), and R3 says thanks. A failed send keeps the text and shows "Couldn't send. Try again."; a retry after a failed block doesn't send the report twice.
+- **Block** with B1's confirm. `blockUser` emits `onBlockChange`: the feed drops that streamer's cards at once (the next card slides in), the open chat hides their messages and ignores new ones, and a profile on screen refreshes. "Already blocked" (23505) counts as done.
+- **Settings** (gear on your own profile): Blocked accounts, Terms, Community Guidelines, Log out; signed out shows only About. **Blocked accounts** lists who you blocked (newest first, "Blocked Dec 10"), Unblock is immediate and the row offers Undo. A profile you blocked now links there too.
+- Your own stream has no More button, and your own chat messages have no menu.
+
+## Tests
+14 new tests in `src/features/safety/__tests__/safety.test.tsx` (report text, the whole report flow with also-block, the self-harm note, send failure, signed-out redirect, menu → block, 23505, block failure, long-press on someone else's message but not your own, Settings signed in and out, the block li
+… [13,326 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+</div>
+
+  <div class="frame wide" id="X4" style="margin-top:28px">
+    <div>
+      <div class="fh"><span class="id">X4</span>Desktop web · Live dashboard<span class="route">/go-live/dashboard</span></div>
+      <div class="desk" data-side="golive" data-url="gametime-gold.vercel.app/go-live/dashboard">
+        <div class="dmain" style="left:240px;right:340px;padding:24px 28px">
+          <div class="flex"><span class="live" style="font-size:13px;padding:7px 10px">LIVE</span><b style="font:800 22px var(--ui)">00:42:13</b><span class="sm" style="color:var(--mint)">● Signal good · 720p30</span><div class="btn line red" style="margin-left:auto;height:44px">End stream</div></div>
+          <div class="flex" style="gap:20px;align-items:flex-start">
+            <div class="img" style="width:480px;height:270px;border-radius:12px"><span>your stream, muted preview</span></div>
+            <div class="col" style="flex:1;gap:12px">
+              <div class="statbox"><b>23</b><span>watching now · peak 31</span></div>
+              <div class="statbox"><b>210</b><span>hearts</span></div>
+              <div class="statbox"><b>+4</b><span>new followers</span></div>
+            </div>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center"><div class="grow"><b class="sm">Ranked grind to diamond</b><div class="xs muted">Kart Racing</div></div><span class="sm b" style="color:var(--primary)">Edit</span><span class="sm b" style="color:var(--primary);margin-left:16px">Chat filters</span></div>
+          <span class="m" style="top:20px;left:520px">1</span>
+        </div>
+        <div class="dchat">
+          <div class="hd">Your chat<span class="muted sm">23 here</span></div>
+          <div class="ms"><div><b>kartqueen</b>gg that was close</div><div><b>scroller</b>first time here 👋</div><div><b>combo_king</b>CLUTCH</div><div><b>pixelpilot</b>how do you drift like that</div><div><b style="color:var(--primary)">nova</b>hold drift + tap boost twice</div></div>
+          <div class="field in" style="border-radius:22px">Chat as nova…</div>
+          <span class="m" style="top:60px;right:20px">2</span>
+        </div>
+      </div>
+    </div>
+    <ol class="notes">
+      <li>Same content as <a href="#G3">G3</a>. End stream → the same confirm (<a href="#G4">G4</a>) and summary (<a href="#G5">G5</a>) as centered cards.</li>
+      <li>Chat docked right, like viewers see it. Pop-out chat (its own window next to OBS) is v2 <span class="q">Q14</span>.</li>
+  
+… [3,530 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:21)
+
+#211 is fully green, including the database job. Next I'll finish #203: resolve the notes conflicts and add the "Chat filters" link to the live dashboard, as wireframe X4 shows.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 4
+]
+```
+- **start**: `3`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51
+cat > "$TEMP/res51.py" <<'E'
+import re
+def hunks(p,fns):
+    s=open(p,encoding='utf-8',newline='').read(); i=iter(fns)
+    s=re.sub(r'<<<<<<< [^\n]*\n(.*?)=======\r?\n(.*?)>>>>>>> [^\n]*\n',lambda m:next(i)(m[1],m[2]),s,flags=re.S)
+    assert '<<<<<<<' not in s and next(i,None) is None,p
+    open(p,'w',encoding='utf-8',newline='').write(s)
+def sub(p,*prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a,s.count(a)); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+th=lambda a,b:b
+hunks('PHASE_3_PLAN.md',[lambda a,b:a[:a.index('- [ ] **P3-APP-11')].replace(', stacked on #202 with #201 merged in:**',' (#203, stacked on #202):**').replace("**Left:** the live dashboard's\r\n","The live\r\n").replace("**Left:** the live dashboard's\n","The live\n").replace('''"Filters" link, once #193 and this are both in `main`''','''dashboard's stream card links there too ("Chat filters", X4)''')+b,th])
+hunks('docs/decisions/034-built-in-chat-filter.md',[th]); hunks('docs/decisions/README.md',[th])
+sub('PHASE_3_PLAN.md',("**Left:** the chat\n  filter row (#51), the contact row","The chat filter\n  row is #203 (#51). **Left:** the contact row"))
+E
+python -I "$(cygpath -w "$TEMP/res51.py")" && sed -n 100,118p PHASE_3_PLAN.md && git add -A && git commit -qm "Merge feat/report-and-block (with main, #218) into feat/chat-filter-settings" && git log --oneline -1
+cat > "$TEMP/dash.py" <<'E'
+exec(open(__file__.replace('dash.py','res51.py'),encoding='utf-8').read().split("th=lambda")[0])
+sub('src/features/go-live/live-dashboard.tsx',
+("import * as Haptics from 'expo-haptics';\n","import * as Haptics from 'expo-haptics';\nimport { router } from 'expo-router';\n"),
+("import { AppState, Platform, ScrollView,","import { AppState, Platform, Pressable, ScrollView,"),
+("import { colors, radius, spacing } from","import { colors, minTouchTarget, radius, spacing } from"),
+("function StreamCard({ stream, children }: { stream: ActiveStream; children?: ReactNode }) {","function StreamCard({ stream, children, footer }: { stream: ActiveStream; children?: ReactNode; footer?: ReactNode }) {"),
+("""      <GameChip name={stream.gameName} color={stream.gameColor} />
+    </View>""","""      <GameChip name={stream.gameName} color={stream.gameColor} />
+      {footer}
+    </View>"""),
+("""      <StreamCard stream={stream} />
+      {/* Chat with""","""      <StreamCard
+        stream={stream}
+        footer={
+          // X4: the two switches (P3-APP-13). They count from the next message, so no restart.
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Chat filters"
+            onPress={() => router.push('/settings/chat-filters')}
+            style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
+            <AppText variant="bodyStrong" color="primary">
+              Chat filters
+            </AppText>
+          </Pressable>
+        }
+      />
+      {/* Chat with"""),
+("""  chat: { minHeight: 160 },
+""","""  chat: { minHeight: 160 },
+  link: { minHeight: minTouchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
+  pressed: { opacity: 0.7 },
+"""))
+sub('src/features/go-live/__tests__/live-dashboard.test.tsx',
+("import { renderWithApp } from '@/test/render';\n","import { mockRouter } from '@/test/expo-router';\nimport { renderWithApp } from '@/test/render';\n"),
+("""  it('ignores updates for other streams',""","""  it('links to the chat filters while live (X4, P3-APP-13)', async () => {
+    setUp();
+    const user = userEvent.setup();
+    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+    await user.press(await screen.findByRole('link', { name: 'Chat filters' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/settings/chat-filters');
+  });
+
+  it('ignores updates for other streams',"""))
+E
+python -I "$(cygpath -w "$TEMP/dash.py")"; git diff --stat; grep -n "Chat filter settings\|chat-filters" AGENTS.md | cut -c1-900; grep -n "pressed:" -r src --include=*.tsx | head -4
+powershell.exe -NoProfile -Command '"free GB: " + [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)'
+(npm run -s typecheck > "$TEMP/tc51.log" 2>&1; echo "typecheck exit $?"; tail -8 "$TEMP/tc51.log") &
+(npm run -s lint > "$TEMP/l51.log" 2>&1; echo "lint exit $?"; tail -12 "$TEMP/l51.log") &
+wait
+```
+- **description**: `Finish #203's merge, add the dashboard link, lint and typecheck`
+- **timeout**: `300000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh pr checks 202 -R rresnik2/gametime 2>/dev/null | grep -v Vercel; gh pr view 202 -R rresnik2/gametime --json baseRefName,mergeable,changedFiles --jq '"\(.baseRefName) \(.mergeable) files \(.changedFiles)"'
+```
+- **description**: `Check CI on #202`
+
+<details><summary>Result</summary>
+
+```
+**Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-APP-13 chat filter settings (#51), Reece's ticket taken by Sudip Dec 13, 2026 (#203, stacked on #202):**
+  `/settings/chat-filters` (hi-fi P6) with the two switches, each saved at once (flips back with "Couldn't save. Try again."
+  on failure), and a "Chat filters for my streams" row in Settings for 16+ accounts. The live
+  dashboard's stream card links there too ("Chat filters", X4)
+- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
+  stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
+  details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
+  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
+  row is #203 (#51). **Left:** the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
+- [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
+  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md). Migration
+  `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+- [x] #180 function secrets and IVS webhook runbook (#71 stays open until it's run; decision 029, proposed):
+  [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
+a102c27 Merge feat/report-and-block (with main, #218) into feat/chat-filter-settings
+ .../go-live/__tests__/live-dashboard.test.tsx      |  9 ++++++++
+ src/features/go-live/live-dashboard.tsx            | 26 ++++++++++++++++++----
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+src/components/ui/button.tsx:48:  pressed: { opacity: 0.8 },
+src/features/go-live/live-dashboard.tsx:344:  pressed: { opacity: 0.7 },
+src/features/onboarding/game-tile.tsx:56:  pressed: { opacity: 0.8 },
+src/features/profile/profile-parts.tsx:
+… [129 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Engine (session rules, Biosphere end to end)	pass	24s	https://github.com/rresnik2/gametime/actions/runs/51525751107/job/159239968190	
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/51525751107/job/159239967581	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/51525751107/job/159239967960	
+Edge Functions (Deno lint, check)	pass	7s	https://github.com/rresnik2/gametime/actions/runs/51525751107/job/159239968065	
+Game (Ringward typecheck, test, build)	pass	11s	https://github.com/rresnik2/gametime/actions/runs/51525751107/job/159239968096	
+main MERGEABLE files 21
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:22)
+
+Clean. I'll push #203 so CI starts, and run the whole app suite locally on that branch, since it contains #202's code too.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 3
+]
+```
+- **start**: `5`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-51; sed -i 's/  pressed: { opacity: 0.7 },/  pressed: { opacity: 0.8 },/' src/features/go-live/live-dashboard.tsx
+git add -A && git commit -qm "Live dashboard: Chat filters link on the stream card (P3-APP-13)" && git push -q origin feat/chat-filter-settings && git log --oneline -1
+npx jest -w 3 2>&1 | grep -E '●|^Tests:|^Test Suites:|^Time:|^FAIL' | sort -u
+```
+- **description**: `Push #203 and run the full app test suite`
+- **timeout**: `400000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$TEMP"
+gh pr view 202 -R rresnik2/gametime --json body --jq .body > b202.md; gh pr view 203 -R rresnik2/gametime --json body --jq .body > b203.md
+cat > bodies.py <<'E'
+import re
+def sub(p,prs):
+    s=open(p,encoding='utf-8').read().replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='\n').write(s)
+sub('b202.md',[("**Stacked on #198 (chat)** because long-press on a chat message builds on that branch: merge #198 first, then switch this PR's base to `main`.","The base is now `main`: #198 (chat), which this was stacked on, went in with #218."),
+("## Not done\n","""## Since the Dec 22 reviews
+- Blocks and unblocks made by one account no longer carry over to the next account that logs in on the same device.
+- A feed page requested before a block and answered after it doesn't bring the streamer back.
+- A blocked streamer leaves "Usually live" at once.
+- Logging out in Settings uses `router.dismissTo`, so it doesn't add a second copy of the tabs.
+
+Each has a test that fails without the fix.
+
+## Not done
+"""),
+("comes with its screen in #51 (P3-APP-13)","comes with its screen in #203 (#51, P3-APP-13)")])
+sub('b203.md',[("Part of #51. Reece's ticket.","Closes #51. Reece's ticket."),
+("""**Stacked on #202 (report and block, itself on #198) with #201 (chat filters) merged in**, because the screen hangs off #202's Settings and needs #201's `chat_filters` table. Until #201 is in `main`, this PR's diff also shows #201's files; review those in #201. Merge order: #198 → #202 → #201 → this, switching each base to `main` as the one under it merges.""","""**Stacked on #202 (report and block)**, because the screen hangs off #202's Settings. #198 and #201 are in `main` since #218, so only #202 is left: merge it first, then switch this PR's base to `main`."""),
+("shown only to accounts that can stream (16+, the same birth-date check as Go Live).","shown only to accounts that can stream (16+, the same birth-date check as Go Live).\n- **Live dashboard:** a \"Chat filters\" link on the stream card while live (wireframe X4)."),
+("4 new tests in `src/features/safety/__tests__/safety.test.tsx`","One new test in `live-dashboard.test.tsx` for the link, and 4 in `src/features/safety/__tests__/safety.test.tsx`")])
+s=open('b203.md',encoding='utf-8').read(); s=re.sub(r"- \*\*The live dashboard's \"Filters\" link\*\*.*\n","",s); open('b203.md','w',encoding='utf-8',newline='\n').write(s)
+E
+python -I bodies.py && tail -5 b203.md; gh issue view 51 -R rresnik2/gametime --json state --jq .state
+```
+- **description**: `Draft updated descriptions for #202 and #203`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/go-live/live-dashboard.tsx', LF will be replaced by CRLF the next time Git touches it
+465256d Live dashboard: Chat filters link on the stream card (P3-APP-13)
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts (5.948 s)
+Test Suites: 1 failed, 30 passed, 31 total
+Tests:       2 failed, 246 passed, 248 total
+Time:        51.223 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+## Tests
+One new test in `live-dashboard.test.tsx` for the link, and 4 in `src/features/safety/__tests__/safety.test.tsx`: the row for 16+ and not for 15, the defaults and an immediate save with the right values, and the saved values plus the flip-back on a failed save. Typecheck and lint pass. Jest passes apart from the two legal-document tests that fail only on Windows (CRLF).
+
+## Not done
+- Not tried against a real Supabase or by hand.
+OPEN
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:23)
+
+246 of 248 pass. The two failures are the known Windows line-ending ones in the legal documents, which pass in CI. I'll update both PR descriptions and write the log.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$TEMP"; gh pr edit 202 -R rresnik2/gametime --body-file b202.md; gh pr edit 203 -R rresnik2/gametime --body-file b203.md
+cd /c/Users/sncha/Sudip-Portfolio; f=logs/artifact-5-gametime.md; sed -n 1,17p $f | cut -c1-500; sed -n 286,326p $f | cut -c1-700; grep -n '#202\|#203\|#211\|#198\|#201' $f | sed -n '/^3[3-9][0-9]\|^4[0-3][0-9]/p' | cut -c1-330; tail -3 $f; git status --short
+```
+- **description**: `Update PR descriptions and read the log's latest phase`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sed -n 1,60p /c/Users/sncha/.claude/tools/history/update_history.py | cut -c1-200; ls -t /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/*.jsonl | head -3; cd /c/Users/sncha/gametime-wt-history; git status --short | head; git log --oneline -3; git status -sb | head -1; grep -n '^- \*\*Note' HISTORY.md | cut -c1-3500
+```
+- **description**: `Check the history tool and the history branch`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/202
+https://github.com/rresnik2/gametime/pull/203
+# Artifact 5 Log: The Moonshot: GameTime
+
+GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo (React Native) codebase for iOS, Android and web, with Supabase for the database, auth and Realtime. It is a two-person team project. My teammate Reece (GitHub `rresnik2`) owns the repo, [rresnik2/gametime](https://github.com/rresnik2/gametime), leads the project and builds the app. I build the original browser games and the streaming backend. The web app is live at <https://gametime-gold.vercel.app/>, and our first 
+
+**Sources.** I rebuilt this log from:
+
+- the repo's git history and GitHub's PR and issue lists (`gh pr list`, `gh issue list`, read-only), including who opened, reviewed and merged each PR,
+- the decision records in `docs/decisions/` (001 to 019 on `main`), `PHASE_1_PLAN.md` and the README,
+- my Claude Code session transcripts from Nov 15 to Dec 6 (my prompts and Claude's end-of-session summaries),
+- Phase 11 of my portfolio log (`logs/artifact-1-portfolio.md`) for the portfolio card.
+
+Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a da
+
+**Last updated:** 2026-12-21 (Reece's change requests fixed on #213, #198, #202, #145 and #180; conflicts cleared on #199, #201, #203, #210, #211; IVS still pending)
+
+---
+
+  - **Fixed (local):** my end-to-end test streams had broken two older database tests locally, so I reset the local database to the seed (`supabase db reset`).
+  - **Analysis:** #210 and #211 both add a line at the same spot in PHASE_3_PLAN.md, so whichever merges second has a one-line conflict. Next in line, #46 (Discover tab) and #47 (game page), need #211 and the hi-fi mockups in #199, both still in review.
+- *"Avatars and edit profile"*. I assigned myself to #20 and #15.
+  - **Added:** [#212](https://github.com/rresnik2/gametime/pull/212) (closes #20, `b47c974`): migration `20261220000200` creates a public `avatars` bucket (2 MB, JPEG, PNG or WebP) with storage policies that let a sign
+… [12,792 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+"""Add (or refresh) one Claude Code session in a repo's HISTORY.md.
+
+usage: python -I update_history.py [--repo PATH] [--transcript FILE.jsonl] [--title TITLE] [--note TEXT]
+
+  --repo        repo to write HISTORY.md in (default: git top level of the current folder)
+  --transcript  session transcript (default: the newest .jsonl in ~/.claude/projects/<current folder>)
+  --title       session title (default: the title saved in the transcript)
+  --note        extra "Note:" line for the "How to pick this up again" section
+
+If HISTORY.md already has this session (same transcript id) its section is replaced, so running
+this again at the end of a session is safe. Sessions already in the file are kept even when their
+transcripts are no longer on this machine. The header (resume section, session table, where each
+session ended) is rebuilt from the sessions in the file.
+"""
+import argparse, glob, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tohistory as th  # noqa: E402
+
+sys.stdout.reconfigure(encoding="utf-8")
+SPLIT = re.compile(r"\n---\n\n(?=## Session: )")
+
+
+def git(repo, *a):
+    return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, encoding="utf-8").stdout.strip()
+
+
+def newest_transcript(folder):
+    enc = re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(folder))
+    files = glob.glob(os.path.join(os.path.expanduser("~"), ".claude", "projects", enc, "*.jsonl"))
+    if not files:
+        sys.exit(f"no transcripts found for {folder} (looked for project folder {enc})")
+    return max(files, key=os.path.getmtime)
+
+
+def meta_from_md(md):
+    title = md.split("\n", 1)[0].replace("## Session: ", "").strip()
+    sid = (re.search(r"- Transcript id: `([^`]+)`", md) or [None, "?"])[1]
+    d = re.search(r"- Dates \(UTC\): (.+?) → (.+)", md)
+    t0, t1 = (d[1].strip(), d[2].strip()) if d else ("?", "?")
+    me = re.findall(r"### 🧑 Me \([^)]*\)\n\n(.*?)(?=\n### |\n\*\*Tool call|\n<details>|\Z)", md, re.S)
+    cl = re.findall(r"### 🤖 Claude \([^)]*\)\n\n(.*?)(?=\n### |\n\*\*Tool call|\n<details>|\Z)", md, re.S)
+    return {"title": title, "sid": sid, "t0": t0, "t1": t1, "turns": len(me),
+            "first": me[0].strip() if me else "", "last": cl[-1].strip() if cl else ""}
+
+
+def header(project, metas, repo, notes):
+    remote = re.sub(r"\.git$", "", git(repo, "remote", "get-url", "origin")) or "(no remote)"
+    branch = git(repo, "branch", "--show-current")
+    last = git(repo, "log", "-1", "--format=%h %s 
+… [5,530 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > "$TEMP/log.py" <<'E'
+p='logs/artifact-5-gametime.md'
+raw=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in raw; s=raw.replace('\r\n','\n')
+P=lambda n:f'[#{n}](https://github.com/rresnik2/gametime/pull/{n})'
+def r(a,b):
+    global s
+    assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+i=s.index('**Last updated:**'); j=s.index('\n',i)
+s=s[:i]+"**Last updated:** 2026-12-23 (Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main` and the account-switch block bug fixed; IVS not rechecked)"+s[j:]
+phase=f"""### Phase 20: What Reece's batch merge unblocked (Dec 23)
+
+- *"Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it."*
+- **Analysis:** yes. Reece merged {P(218)} (`29a68d1`), one PR holding nine of mine he had approved (#177, #180, #181, #198, #199, #201, #204, #210, #213), to stay under Vercel's 100 deployments a day. He also merged #145 (`063d432`) and #216 (`838a5ac`). That freed {P(202)} (stacked on #198) and {P(203)} (needed #201), and left {P(211)} in conflict.
+- **Changed:** merged `main` into #202 (`36e4fff`) and #211 (`b6afabe`), and #202 into #203 (`a102c27`). #202's base is now `main`; #203 stays stacked on it. The conflicts were in notes, one comment and the app's screen list.
+- **Fixed (#202, `673e473`):** four points from the automated review. The serious one: blocks and unblocks made by one account carried over to the next account that logged in on the same device, so it could see people it had blocked. Also, a feed page requested before a block no longer brings the streamer back, a blocked streamer leaves "Usually live" at once, and logging out in Settings no longer adds a second copy of the tabs. Each has a test that fails without the fix.
+- **Added (#203, `465256d`):** a "Chat filters" link on the live dashboard's stream card, the part that was waiting for #193. #203 now closes #51.
+- **Analysis (checked):** lint and typecheck pass on #202 and #203. The full app suite on #203, which contains #202, passes 246 of 248; the other two are the legal-document tests that fail only on my PC. My PC was low on memory, so I left the database tests to CI, and they pass on #211. Not run in a browser, on a phone or against a real Supabase.
+
+"""
+r('## 4. Features\n',phase+'## 4. Features\n')
+r("(Reece's #43, in review)","(Reece's #43, merged Dec 23 in #218)")
+r("(Reece's #54, in review)","(Reece's #54, merged Dec 23 in #218)")
+r("saved at once; Settings row for 16+ |","saved at once; Settings row for 16+; link on the live dashboard (Dec 23) |")
+r("stacked on #202 with #201)","stacked on #202)")
+r("[#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |","[#202](https://github.com/rresnik2/gametime/pull/202)) |")
+old="| Live messages wait for the block list | Dec 21, [#198](https://github.com/rresnik2/gametime/pull/198) (open) |\n"
+r(old,old.replace('(open)','(merged Dec 23)')+f"| One account's blocks carried over to the next account on the same device | The chat kept its list of recent block changes when the account changed | The list is cleared when the account changes | Dec 23, {P(202)} (open) |\n")
+r("**Update (Dec 21, late):**",f"""**Update (Dec 23):** nine of my PRs are on `main` through {P(218)}, plus #145 and #216. Waiting on Reece: {P(202)} (his change request is still standing), then {P(203)} once its base is switched to `main`; {P(211)}, then {P(215)} (approved, but it conflicts now and goes after #211 because of migration order); {P(217)}; and {P(196)}. Next once #202 is in: #52 signed-out prompts. Once #211 is in: #46 the Discover tab and #47 the game page. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
+
+**Update (Dec 21, late):**""")
+s=s.rstrip('\n')+"\n| 2026-12-23 | Phase 20: Reece merged #218 (nine of my PRs); #202, #203 and #211 updated, block-list bug fixed, Chat filters link added |\n"
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+cd /c/Users/sncha/Sudip-Portfolio && python -I "$(cygpath -w "$TEMP/log.py")" && git diff --stat && git log -1 --format='%an <%ae>' | sed 's/<[0-9]*+*[^@]*@/<…@/'
+for p in 202 203 211; do echo "== $p"; gh pr checks $p -R rresnik2/gametime 2>/dev/null | grep -v Vercel | cut -f1,2; done
+gh pr view 203 -R rresnik2/gametime --json baseRefName,mergeable,files --jq '.baseRefName+" "+.mergeable, (.files[].path)'
+```
+- **description**: `Write the log entry and check CI on the three PRs`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+sudip <…@users.noreply.github.com>
+== 202
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+== 203
+Edge Functions (Deno lint, check)	pass
+Game (Ringward typecheck, test, build)	pass
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Engine (session rules, Biosphere end to end)	pass
+== 211
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+feat/report-and-block MERGEABLE
+PHASE_3_PLAN.md
+src/app/_layout.tsx
+src/app/settings/chat-filters.tsx
+src/features/go-live/__tests__/live-dashboard.test.tsx
+src/features/go-live/live-dashboard.tsx
+src/features/safety/__tests__/safety.test.tsx
+src/features/safety/chat-filters.ts
+src/features/safety/settings-screens.tsx
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:24)
+
+#202 and #211 are fully green. I'll commit the log and write the session history while #203's last two jobs finish.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: #218 merged, #202, #203 and #211 brought onto main" && git log --oneline -1
+H=/c/Users/sncha/gametime-wt-history
+python -I "C:\\Users\\sncha\\.claude\\tools\\history\\update_history.py" --repo "C:\\Users\\sncha\\gametime-wt-history" --transcript "C:\\Users\\sncha\\.claude\\projects\\C--Users-sncha-Sudip-Portfolio\\48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl" --title "Work unblocked by Reece's batch merge" 2>&1 | tail -5
+cd $H; python -I - <<'E'
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+a="so #145, #211, #215 and #217 were brought up to date and wait for his review, plus"
+i=s.find(a); assert 0<i<12000
+b=a[:-6]+"; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, next is #52 after #202 and #46/#47 after #211, plus"
+s=s[:i]+b+s[i+len(a):]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git diff --stat; git diff | grep '^+' | grep -n -i -o -E '[A-Za-z0-9._%-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b[0-9]{12}\b|o-[a-z0-9]{10}\b|p-[a-z0-9]{8}\b|gh[pous]_[A-Za-z0-9]{10,}|sk_[a-z]+[A-Za-z0-9_]*|AKIA[A-Z0-9]+|eyJ[A-Za-z0-9_-]{12}|sb_(secret|publishable)[A-Za-z0-9_]*|p[rt][a-z]*_[A-Za-z0-9]{20,}|team_[A-Za-z0-9]{15,}' | sort -t: -k2 | awk -F: '{print $2}' | sort | uniq -c
+```
+- **description**: `Commit the log, refresh HISTORY.md, scan it for secrets`
 
 ---
