@@ -13,6 +13,8 @@ import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import { endMyStream, fetchStream, type ActiveStream } from './api';
 import { ConnectObs } from './connect-obs';
+import { formatDuration } from './format-duration';
+import { StreamSummaryDetails } from './stream-summary';
 
 const MAX_WIDTH = 560;
 
@@ -80,26 +82,31 @@ export function useStreamRow(initial: ActiveStream): [ActiveStream, (s: ActiveSt
   return [stream, setStream];
 }
 
-/** "1:02:03" or "4:05": time since the stream went live. */
-export function formatDuration(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = String(s % 60).padStart(2, '0');
-  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
-}
-
 /**
- * Everything after setup (wireframes G2–G4, P3-APP-02/03): "Waiting for OBS…" with the OBS steps
- * until the webhook marks the stream live, then the live dashboard, then "Stream ended".
- * `onDone` goes back to setup for a new stream (the summary, G5, is P3-APP-04).
+ * Everything after setup (wireframes G2–G5, P3-APP-02/03/04): "Waiting for OBS…" with the OBS steps
+ * until the webhook marks the stream live, then the live dashboard, then the end-of-stream summary.
+ * `onGoLiveAgain` goes back to setup for a new stream; `onDone` leaves Go Live.
  */
-export function StreamDashboard({ initial, resumed, onDone }: { initial: ActiveStream; resumed: boolean; onDone: () => void }) {
+export function StreamDashboard({
+  initial,
+  resumed,
+  onDone,
+  onGoLiveAgain,
+}: {
+  initial: ActiveStream;
+  resumed: boolean;
+  onDone: () => void;
+  onGoLiveAgain: () => void;
+}) {
   const [stream, setStream] = useStreamRow(initial);
-  const ended = () => setStream({ ...stream, status: 'ended' });
+  const [endedHere, setEndedHere] = useState(false);
+  const ended = () => {
+    setEndedHere(true);
+    setStream({ ...stream, status: 'ended' });
+  };
   const justLive = useJustWentLive(stream.status);
 
-  if (stream.status === 'ended') return <EndedView stream={stream} onDone={onDone} />;
+  if (stream.status === 'ended') return <EndedView stream={stream} endedHere={endedHere} onDone={onDone} onGoLiveAgain={onGoLiveAgain} />;
   if (stream.status === 'live') return <LiveView stream={stream} justLive={justLive} onEnded={ended} />;
   return <WaitingView stream={stream} resumed={resumed} onEnded={ended} />;
 }
@@ -314,15 +321,25 @@ function EndControl({
   );
 }
 
-function EndedView({ stream, onDone }: { stream: ActiveStream; onDone: () => void }) {
+/** G5: the summary, then a new stream or the streamer's own profile, which lists this one. */
+function EndedView({
+  stream,
+  endedHere,
+  onDone,
+  onGoLiveAgain,
+}: {
+  stream: ActiveStream;
+  endedHere: boolean;
+  onDone: () => void;
+  onGoLiveAgain: () => void;
+}) {
   return (
     <Page>
-      <AppText variant="display" accessibilityRole="header">
-        Stream ended
-      </AppText>
-      <AppText color="textSecondary">Click Stop Streaming in OBS too, or it keeps sending video.</AppText>
-      <StreamCard stream={stream} />
-      <Button label="Go live again" onPress={onDone} />
+      <StreamSummaryDetails streamId={stream.id} startedAt={stream.startedAt} endedHere={endedHere}>
+        <StreamCard stream={stream} />
+      </StreamSummaryDetails>
+      <Button label="Go live again" onPress={onGoLiveAgain} />
+      <Button label="Done" variant="secondary" onPress={onDone} />
     </Page>
   );
 }
