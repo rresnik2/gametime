@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 23, 2026)
+## Status (updated Dec 24, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -94,8 +94,10 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   usage, Reece checks the budget and spend cap
 
 **Dec 22, 2026 batch:** #177, #180, #181, #198, #199, #201, #204, #210 and #213, each approved by Reece,
-merged as one PR to save Vercel deployments; ticked below. #201's migration `20261221000100` isn't on the
-hosted project yet: merge and push #216's older `20261220000300` first
+merged as one PR to save Vercel deployments; ticked below.
+
+**Hosted database:** every migration up to `20261221000200` is on the hosted project (Dec 24, 2026), so the
+built-in chat filter (`20261221000100`) is on for every stream in production
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
@@ -123,7 +125,7 @@ one's base is `main` before merging, see AGENTS.md)
 - [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
+- [x] **P3-DATA-03 Discover RPCs (#55)**, merged Dec 24, 2026 (#211), Reece's ticket taken by Sudip Dec 20, 2026:
   `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
   "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
   pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
