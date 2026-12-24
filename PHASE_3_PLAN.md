@@ -117,6 +117,11 @@ one's base is `main` before merging, see AGENTS.md)
 - [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #211:
+  `src/features/discover/` (hi-fi D1, D1b; wireframe X2). "Live now" row (top 20 by viewers; a card opens the
+  feed at that stream) and the game tiles: originals, then favorites, then by live count. Read again every 30 s
+  while the tab is on screen. Tiles open `/game/[slug]`, a placeholder until the game page (#47). **Left:** a run
+  against a real Supabase and a check on a phone
 - [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
   `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
   "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
