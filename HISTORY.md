@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `85762c0 HISTORY.md: Dec 23, #219 Discover tab (2026-12-23)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `40df5e5 HISTORY.md: Dec 23, #220 game page (2026-12-23)`
 - **Last updated:** 2026-12-23, 16 Claude Code session(s) in this file
 - **Most recently active session:** "Unblocked work after PR merge" (last active 2026-12-24)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); direct links to `/u/` and `/game/` pages return 404 on the web host, not fixed yet; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -39,7 +39,7 @@ The full step-by-step record follows, oldest session first.
 | 13 | Supabase access, demo clips and AWS retry | 2026-12-14 → 2026-12-15 | 33 |
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
-| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 3 |
+| 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 4 |
 
 ## Where each session ended
 
@@ -116,7 +116,7 @@ The full step-by-step record follows, oldest session first.
 
 **First prompt:**
 
-> their is 8 prs open, which need to be merged first? Also I have acess to EXPO - https://expo.dev/accounts/rresniks-team/projects/gametime and AWS - https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/#/?tab=applications if needed
+> their is 8 prs open, which need to be merged first? Also I have acess to EXPO - https://expo.dev/accounts/rresniks-team/projects/gametime and AWS - https://[id removed].portal.us-east-1.app.aws/#/?tab=applications if needed
 
 **Claude's last message:**
 
@@ -311,7 +311,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The whole path works. Pushing and opening the PR, tidying up my temporary bits, and checking how this overlaps with the other open PRs.
+> The push had landed; only the tracking setup was missing. [#221](https://github.com/rresnik2/gametime/pull/221) is open, so now the log and history.
 
 ---
 
@@ -15627,7 +15627,7 @@ I resolved #123's merge conflict with `main` and pushed it as merge commit `5a76
 
 ### 🧑 Me (2026-12-01 04:20)
 
-their is 8 prs open, which need to be merged first? Also I have acess to EXPO - https://expo.dev/accounts/rresniks-team/projects/gametime and AWS - https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/#/?tab=applications if needed
+their is 8 prs open, which need to be merged first? Also I have acess to EXPO - https://expo.dev/accounts/rresniks-team/projects/gametime and AWS - https://[id removed].portal.us-east-1.app.aws/#/?tab=applications if needed
 
 **Tool call — `mcp__ccd_turn__update_plan`**
 
@@ -27594,7 +27594,7 @@ i need help:
 <pasted_content id="1053">
 PS C:\Users\sncha\Sudip-Portfolio> & 'C:\Program Files\Amazon\AWSCLIV2\aws.exe' configure sso --profile gametime      
 SSO session name (Recommended): sudip
-SSO start URL [None]: https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/
+SSO start URL [None]: https://[id removed].portal.us-east-1.app.aws/
 SSO region [None]: us-east-1
 SSO registration scopes [sso:account:access]:
 Attempting to open your default browser. If the browser does not open, open the following URL.
@@ -27611,12 +27611,12 @@ PS C:\Users\sncha\Sudip-Portfolio>
 
 The sign-in itself worked. The browser step went through, but AWS then reported no accounts you're allowed into. So the problem is access, not anything you typed. Two likely causes:
 
-1. **Wrong portal.** If the portal at `https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/` belongs to a different Identity Center instance than the team's, it won't list **gametime-streaming**. Decision 019 says the team's is run from the "gametime Identity Delegated Admin" account.
+1. **Wrong portal.** If the portal at `https://[id removed].portal.us-east-1.app.aws/` belongs to a different Identity Center instance than the team's, it won't list **gametime-streaming**. Decision 019 says the team's is run from the "gametime Identity Delegated Admin" account.
 2. **No permission set yet.** Your user exists but hasn't been given a permission set on **gametime-streaming**, or the assignment hasn't finished applying. Decision 019 says you had access on Nov 30, so it may have been removed or never saved.
 
 **Quick check:** open that portal link in your browser and sign in. If the **AWS accounts** tab is empty or doesn't show `gametime-streaming`, Reece needs to fix it. You can send him this:
 
-> Hey Reece, I'm trying to set up the AWS CLI for the D1 IVS spike, but my Identity Center sign-in shows "No AWS accounts are available". I signed in at https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/ (us-east-1). Can you check, in IAM Identity Center (from the delegated admin account), that my user has a permission set assigned on **gametime-streaming**, with access to IVS, EventBridge and CloudWatch Logs? And is that the right portal URL for our org's Identity Center?
+> Hey Reece, I'm trying to set up the AWS CLI for the D1 IVS spike, but my Identity Center sign-in shows "No AWS accounts are available". I signed in at https://[id removed].portal.us-east-1.app.aws/ (us-east-1). Can you check, in IAM Identity Center (from the delegated admin account), that my user has a permission set assigned on **gametime-streaming**, with access to IVS, EventBridge and CloudWatch Logs? And is that the right portal URL for our org's Identity Center?
 
 When he's done it, the AWS accounts tab should show **gametime-streaming**. Then tell me and I'll rerun the sign-in. Nothing has been created in AWS, so there's nothing to clean up.
 
@@ -27677,7 +27677,7 @@ Summary:
      - Use your own tab, since subagents share the pane.
    - **AWS:**
      - Account `gametime-streaming`, region us-west-2 (decision 019).
-     - IAM Identity Center sign-in. The portal URL is `https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/` and the SSO region is us-east-1.
+     - IAM Identity Center sign-in. The portal URL is `https://[id removed].portal.us-east-1.app.aws/` and the SSO region is us-east-1.
      - The spike uses IVS Basic low-latency, EventBridge "IVS Stream State Change" events, and ffmpeg/OBS RTMPS ingest.
 
 3. Files and Code Sections (all are in the gametime repo unless noted):
@@ -27815,7 +27815,7 @@ Summary:
    - "i have to leave, well resume tis later"
    - "lets start this again"
    - "can you start again"
-   - "i need help:" followed by pasted terminal output showing the session name sudip, the start URL https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/, SSO region us-east-1, and "aws: [ERROR]: No AWS accounts are available to you."
+   - "i need help:" followed by pasted terminal output showing the session name sudip, the start URL https://[id removed].portal.us-east-1.app.aws/, SSO region us-east-1, and "aws: [ERROR]: No AWS accounts are available to you."
    - "he said he fixed it so lets try again"
    - Standing rules from memory and the user (still apply):
      - Never add Claude co-author or footer lines to commits or PRs, in any repo (sole authorship).
@@ -27843,14 +27843,14 @@ Summary:
    - The previous sign-in used the terminal tool, running `& 'C:\Program Files\Amazon\AWSCLIV2\aws.exe' configure sso --profile gametime` in a new terminal tab. The last tab was c3, which exited with code 255.
    - Known answers for the prompts:
      - Session name: `sudip`
-     - Start URL: `https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/`
+     - Start URL: `https://[id removed].portal.us-east-1.app.aws/`
      - SSO region: `us-east-1`
      - Scopes: the default
      - Then sign in through the browser, pick account **gametime-streaming** and a role, default region `us-west-2`, output `json`.
 
 9. Optional Next Step:
    - In response to "he said he fixed it so lets try again", start a new terminal tab running `& 'C:\Program Files\Amazon\AWSCLIV2\aws.exe' configure sso --profile gametime` (cwd `C:\Users\sncha\Sudip-Portfolio`).
-   - Give Sudip the prompt answers above (session `sudip`, start URL `https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/`, region `us-east-1`, then choose gametime-streaming, `us-west-2`, `json`).
+   - Give Sudip the prompt answers above (session `sudip`, start URL `https://[id removed].portal.us-east-1.app.aws/`, region `us-east-1`, then choose gametime-streaming, `us-west-2`, `json`).
    - After he confirms, check the sign-in with `"/c/Program Files/Amazon/AWSCLIV2/aws.exe" sts get-caller-identity --profile gametime`, then create the approved IVS channel and EventBridge rule.
 
 If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\32bcdae1-d038-46fd-bb9d-d934f6d73d99.jsonl
@@ -27987,7 +27987,7 @@ The AWS sign-in is running again in the [AWS sign-in](#terminal/c4) tab. It's wa
 | Prompt | Answer |
 |---|---|
 | SSO session name | `sudip` |
-| SSO start URL | `https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/` |
+| SSO start URL | `https://[id removed].portal.us-east-1.app.aws/` |
 | SSO region | `us-east-1` |
 | SSO registration scopes | press Enter to accept the default |
 
@@ -28057,7 +28057,7 @@ sso_role_name = AdministratorAccess
 region = us-west-2
 output = json
 [sso-session sudip]
-sso_start_url = https://ssoins-7223101eef75d471.portal.us-east-1.app.aws/
+sso_start_url = https://[id removed].portal.us-east-1.app.aws/
 sso_region = us-east-1
 sso_registration_scopes = sso:account:access
 ```
@@ -104443,7 +104443,7 @@ gh pr list -R rresnik2/gametime --state open --limit 60 --json number,mergeable,
 ## Session: Unblocked work after PR merge
 
 - Transcript id: `48645f5a-8d5b-4c93-906c-09e5fdc39bc5`
-- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 06:57
+- Dates (UTC): 2026-12-24 06:11 → 2026-12-24 07:04
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-24 06:11)
@@ -110976,5 +110976,959 @@ echo secrets; grep -oE 'sb_secret_?[A-Za-z0-9]{0,6}|eyJ[A-Za-z0-9_-]{12}|AKIA[A-
 **Tool call — `mcp__ccd_pr__get_status`**
 
 - **url**: `https://github.com/rresnik2/gametime/pull/220`
+
+<details><summary>Result</summary>
+
+```
+5f6af92 sudip
+
+ logs/artifact-5-gametime.md | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 16 session(s), 4.87 MB; updated 'Unblocked work after PR merge' from 48645f5a-8d5b-4c93-906c-09e5fdc39bc5.jsonl
+time-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, its tiles open a placeholder until the game page (#47), which is next; #52 after #202, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+2408
+emails
+secrets
+     12 450901399366
+      2 sb_secret
+      1 sb_secret_
+      9 [user]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 220,
+    "url": "https://github.com/rresnik2/gametime/pull/220",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "Game page and feed filtered to a game (P3-APP-09, #47)",
+    "state": "open",
+    "draft": false,
+    "base": "feat/discover-tab",
+    "head": "feat/game-page",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 0,
+    "failing": 0,
+    "pending": 2,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "The repository doesn't allow auto-merge; an admin can turn on \"Allow auto-merge\" in its settings on GitHub.",
+    "auto_archive_on_close": false
+  },
+  "otherBoundPrs": [
+    {
+      "number": 211,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/211",
+      "title": "Discover RPCs: game tiles with live counts, live streams by game (P3-DATA-03, #55)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 203,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/203",
+      "title": "Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 219,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/219",
+      "title": "Discover tab: live row and game tiles with live counts (P3-APP-08, #46)",
+      "checks": "passed",
+      "auto_fix": false
+    }
+  ]
+}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; grep -oE '.{30}(sb_secret|[user]).{20}' "$TEMP/h.txt" | sort | uniq -c
+python -I - <<'E'
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+s=s.replace('[user]','[user]')
+a="its tiles open a placeholder until the game page (#47), which is next; #52 after #202, plus"
+i=s.index(a); s=s[:i]+"#220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); direct links to `/u/` and `/game/` pages return 404 on the web host, not fixed yet; #52 after #202, plus"+s[i+len(a):]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git add HISTORY.md 2>/dev/null; git commit -q -m "HISTORY.md: Dec 23, #220 game page"; git log --format='%h %an' -1; git show HEAD | grep '^+' | grep -c [user]
+for i in 1 2 3 4 5; do o=$(gh pr checks 220 -R rresnik2/gametime 2>/dev/null | cut -f1,2); echo "$o" | grep -v Vercel | grep -q pending || break; sleep 15; done; echo "$o"
+```
+- **description**: `Finish the history note, commit it, and check CI on the new PR`
+- **timeout**: `110000`
+
+<details><summary>Result</summary>
+
+```
+1 _[A-Za-z0-9]{8}|\b[0-9]{12}\b|[user]' "$TEMP/h.txt" | so
+      1 ed]|[id removed]|[id removed]|[user]' "$TEMP/h.txt"; gre
+      1 moved]`, 3 `[id removed]`, 1 `sb_secret`. The full IDs were
+      1 ry HEAD | grep '^+' | grep -c [user]; git show --stat --
+40df5e5 sudip
+0
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel Preview Comments	pass
+Vercel – gametime	pending
+Vercel – ringward	pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:58)
+
+Only the app and database jobs are left, so I'll give them a little longer.
+
+**Tool call — `Bash`**
+
+- **command**: `for i in $(seq 1 10); do o=$(gh pr checks 220 -R rresnik2/gametime 2>/dev/null | grep -v Vercel | cut -f1,2); echo "$o" | grep -q pending || break; sleep 14; done; echo "$o"`
+- **description**: `Wait for the last two CI jobs`
+- **timeout**: `170000`
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The game page and its filtered feed are up as #220, stacked on #219, with CI green. Reece has been asked to review #219 but not #220. Not tried on a phone or real Supabase, and direct links to game or profile pages 404 on the web. Logs are committed, not pushed.
+```
+- **ask**: `What should I do next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Request review, fix links",
+  "line": "Ask Reece to review #220, then fix the 404s in a separate PR."
+ },
+ {
+  "label": "Request review only",
+  "line": "Ask Reece to review #220 and stop there until he merges."
+ },
+ {
+  "label": "Test on Supabase first",
+  "line": "Run #220 against local Supabase in Docker before asking for review."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Do not call wrap_up again this turn; the advice that follows is for your next call. A reply label is a button, 1–3 words (4 at most, 24 characters); "Request review, fix links" is too long and the button clips it. Keep the label to the answer itself. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 06:59)
+
+The game page is built and open as [#220](https://github.com/rresnik2/gametime/pull/220), stacked on #219, with required CI passing. I asked Reece to review #219 and assigned you to #47, which was his ticket. I haven't asked him to review #220 yet.
+
+**What it does**
+- **Game page:** Discover's tiles now open a page with that game's live streams. Counts refresh every 30 seconds.
+- **Buttons:** our own games get "Play it", and every game gets "Add to my games". "Go live with…" opens Go Live with that game already picked.
+- **Nobody live:** it says so and lists people who streamed that game in the last week.
+- **Filtered feed:** tapping a stream opens the feed at that stream, with only that game's streams. It has a back button and an end card after the last one.
+
+**Testing:** I added 14 tests. In the web build I went from Discover to a game page, and from a game page into a stream, on to the end card and back. That used a stand-in for Supabase, so it hasn't run against the real one or on a phone. I only tried "Go live" signed out, up to the sign-up prompt; a test covers the game being picked.
+
+**Things to know**
+- **Direct links return 404 on the web:** the live site already does this for `/u/<name>` profile links, and game pages will do the same. Getting there from inside the app works. This needs its own small fix.
+- **Merge order:** #211, then #219, then #220, switching each one's base to `main` as the one before it merges.
+- **Conflict with #202:** #202 and #220 both change the feed code, so whichever merges second will need a conflict fix. The filtered feed will also need #202's fix that keeps blocked streamers from reappearing.
+
+The GameTime log and `HISTORY.md` are committed locally but not pushed.
+
+### 🧑 Me (2026-12-24 07:02)
+
+Request review, fix links
+Ask Reece to review #220, then fix the 404s in a separate PR
+
+### 🤖 Claude (2026-12-24 07:02)
+
+I'll request the review, then confirm exactly which routes 404 and why.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **scope**: `continuation`
+- **intro**: `I'll ask Reece to review #220, then fix direct links to profile and game pages in their own PR.`
+- **items**:
+
+```
+[
+ {
+  "content": "Request Reece's review on #220",
+  "status": "in_progress"
+ },
+ {
+  "content": "Find the cause of the 404s",
+  "status": "pending"
+ },
+ {
+  "content": "Fix the host's routing",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR and test its preview",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+R=rresnik2/gametime; gh pr edit 220 -R $R --add-reviewer rresnik2 >/dev/null; gh pr view 220 -R $R --json reviewRequests --jq '"requested: "+([.reviewRequests[].login]|join(","))'
+gh pr comment 220 -R $R --body "Ready for review. Merge order: #211, #219, then this one, switching each base to \`main\` as the one before it merges. This and #202 both change the feed code, so I'll fix the conflict on whichever goes second. I'm fixing the direct-link 404s in a separate PR."
+cd /c/Users/sncha/gametime; git fetch -q origin; git worktree add -q -b fix/web-deep-links ../gametime-wt-links origin/main; cd ../gametime-wt-links; git log --oneline -1
+echo "main:"; git ls-files 'src/app' | grep '\['; echo "game-page:"; git ls-tree -r --name-only origin/feat/game-page src/app | grep '\['
+export MSYS_NO_PATHCONV=1; for u in '/u/%5Busername%5D' '/u/ringward' '/nope' '/profile/edit'; do curl -s -o "$TEMP/o.html" -w "$u %{http_code} %{size_download} " "https://gametime-gold.vercel.app$u"; grep -oE '<title[^>]*>[^<]*' "$TEMP/o.html" | head -1; echo; done
+grep -n -i "vercel\|deep link\|rewrite" AGENTS.md README.md docs/*.md | cut -c1-260 | head -30; ls .github/workflows scripts; gh issue list -R $R --state open --search "smoke in:title" | cat
+```
+- **description**: `Request review on #220, create a fix branch, check which routes 404`
+
+<details><summary>Result</summary>
+
+```
+requested: rresnik2
+https://github.com/rresnik2/gametime/pull/220#issuecomment-8024337816
+29a68d1 Batch: nine approved PRs (#177, #180, #181, #198, #199, #201, #204, #210, #213) (#218)
+main:
+src/app/u/[username].tsx
+game-page:
+fatal: Not a valid object name origin/feat/game-page
+/u/%5Busername%5D 200 27462 
+/u/ringward 404 79 
+/nope 404 79 
+/profile/edit 200 26099 
+AGENTS.md:114:| Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
+AGENTS.md:148:| Original games | `games/<slug>/`, standalone web builds kept out of the Expo app's lint, typecheck and Jest. The MVP game: `games/ringward/` (decision 009; final art drawn in code since Dec 10, 2026, see its README; Vite + TypeScript, own `pack
+AGENTS.md:157:**Creating The Biosphere Realm's Vercel project (Reece, or Sudip in a browser; #130):** Vercel
+AGENTS.md:162:`vercel.json`); Node.js 24.x; production branch `main`; automatic Git previews on and **Skip
+AGENTS.md:167:Vercel promotes the first deployment to production whatever its branch, so redeploy `main`
+AGENTS.md:173:Locally they come from `.env` (local Supabase); Vercel (production, preview) and EAS (preview,
+AGENTS.md:177:a GitHub Actions repository secret: never in the repo, Vercel or EAS, and never with an
+AGENTS.md:180:(locally `games/ringward/.env`, from its `.env.example`; on Vercel its own project's settings).
+AGENTS.md:219:  with the number the user sees); Vercel's CLI runs its own device flow. Never ask for or paste
+AGENTS.md:221:- **Vercel** promotes a new project's first deployment to production regardless of branch.
+AGENTS.md:222:  Preview URLs sit behind Vercel login (deployment protection, Hobby plan: owner only).
+AGENTS.md:245:  self-contained `dist/web/` (engine at `engine/`); its Vercel project must keep "Include files outside the
+AGENTS.md:314:  Supabase) and `adb reverse tcp:8081 tcp:8081` (Metro). Prebuild rewrites the `android` and `ios`
+AGENTS.md:328:- **Vercel's free plan allows 100 deployments a day,** and every push can use two (`gametime` and
+AGENTS.md:330:  up on Dec 22, 2026, and every later push got a failed Vercel check. Update only the PR you're about to
+README.md:44:| `npm run legal:docs` | Rewrite `docs/legal/*.md` from `src/features/legal/documents.ts` (Jest fails if they differ) |
+README.md:85:Vercel and EAS (preview and production) already have its URL and publishable key.
+README.md:224:### Deploying Ringward to Vercel
+README.md:226:The game gets its own Verc
+… [1,849 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 1,
+ 2
+]
+```
+- **start**: `3`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-links; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+cat > vercel.json <<'E'
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/u/:username", "destination": "/u/[username]" },
+    { "source": "/game/:slug", "destination": "/game/[slug]" },
+    { "source": "/game/:slug/watch", "destination": "/game/[slug]/watch" }
+  ]
+}
+E
+mkdir -p scripts/web-links
+cat > scripts/web-links/rewrites.test.mjs <<'E'
+// The web build has one HTML file per dynamic route (`/u/[username]`), and the host only serves it
+// for `/u/ringward` if vercel.json rewrites that path to it. Without the rewrite, opening or
+// reloading such a link is a 404, while getting there from inside the app works.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const root = new URL('../../', import.meta.url);
+const { rewrites } = JSON.parse(readFileSync(new URL('vercel.json', root), 'utf8'));
+
+const dynamicRoutes = readdirSync(new URL('src/app', root), { recursive: true })
+  .map((file) => file.replaceAll('\\', '/'))
+  .filter((file) => file.includes('[') && file.endsWith('.tsx') && !/(^|\/)_layout\.tsx$/.test(file))
+  // The URL leaves out `(groups)` and a last `index`.
+  .map((file) => `/${file.replace(/\.tsx$/, '').replace(/\([^)]+\)\//g, '').replace(/\/index$/, '')}`);
+
+test('every dynamic page has a rewrite in vercel.json, so its links open directly', () => {
+  assert.ok(dynamicRoutes.length > 0);
+  for (const route of dynamicRoutes) {
+    const source = route.replace(/\[([^\]]+)\]/g, ':$1');
+    assert.ok(
+      rewrites.some((r) => r.source === source && r.destination === route),
+      `vercel.json needs { "source": "${source}", "destination": "${route}" }`,
+    );
+  }
+});
+E
+node --test scripts/web-links/rewrites.test.mjs 2>&1 | grep -E '^# (pass|fail)'
+echo "-- without the rewrites:"; cp vercel.json $S/v.json; sed -i '/"rewrites"/,/^  \]/d; s/"cleanUrls": true,/"cleanUrls": true, "rewrites": []/' vercel.json; node --test scripts/web-links/rewrites.test.mjs 2>&1 | grep -E '^# (pass|fail)|needs' | head -3; cp $S/v.json vercel.json
+echo "-- against the game page branch:"; mkdir -p $S/gp && git archive feat/game-page src/app | tar -x -C $S/gp; cp -r scripts vercel.json $S/gp/; node --test $S/gp/scripts/web-links/rewrites.test.mjs 2>&1 | grep -E '^# (pass|fail)|needs'
+mkdir -p $S/routing && cd $S/routing && npm init -y >/dev/null && npm i --ignore-scripts --no-audit --no-fund --silent @vercel/routing-utils && cat > check.cjs <<'E'
+const { getTransformedRoutes } = require('@vercel/routing-utils');
+const { cleanUrls, rewrites } = JSON.parse(require('fs').readFileSync(process.argv[2]));
+const { routes, error } = getTransformedRoutes({ cleanUrls, rewrites });
+if (error) throw error;
+console.log(JSON.stringify(routes, null, 1));
+for (const p of ['/u/ringward', '/game/kart-racing', '/game/kart-racing/watch', '/u/a/b', '/nope', '/discover']) {
+  const hit = routes.filter((r) => r.dest && r.src).find((r) => new RegExp(r.src).test(p));
+  console.log(p, '->', hit ? p.replace(new RegExp(hit.src), hit.dest) : 'no rewrite');
+}
+E
+node check.cjs C:/Users/sncha/gametime-wt-links/vercel.json; grep -n "test:scripts" /c/Users/sncha/gametime-wt-links/.github/workflows/ci.yml
+```
+- **description**: `Add rewrites and a guard test, then check them with Vercel's routing library`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-links; sed -n 110,118p AGENTS.md | cut -c1-500; sed -n 319,335p AGENTS.md; grep -n "scripts/" AGENTS.md | cut -c1-160 | head`
+- **description**: `Find where the agent notes cover web hosting`
+
+<details><summary>Result</summary>
+
+```
+-- without the rewrites:
+  AssertionError [ERR_ASSERTION]: vercel.json needs { "source": "/u/:username", "destination": "/u/[username]" }
+-- against the game page branch:
+[
+ {
+  "src": "^/(?:(.+)/)?index(?:\\.html)?/?$",
+  "headers": {
+   "Location": "/$1"
+  },
+  "status": 308
+ },
+ {
+  "src": "^/(.*)\\.html/?$",
+  "headers": {
+   "Location": "/$1"
+  },
+  "status": 308
+ },
+ {
+  "handle": "filesystem"
+ },
+ {
+  "src": "^/u(?:/([^/]+?))$",
+  "dest": "/u/[username]?username=$1",
+  "check": true
+ },
+ {
+  "src": "^/game(?:/([^/]+?))$",
+  "dest": "/game/[slug]?slug=$1",
+  "check": true
+ },
+ {
+  "src": "^/game(?:/([^/]+?))/watch$",
+  "dest": "/game/[slug]/watch?slug=$1",
+  "check": true
+ }
+]
+/u/ringward -> /u/[username]?username=ringward
+/game/kart-racing -> /game/[slug]?slug=kart-racing
+/game/kart-racing/watch -> /game/[slug]/watch?slug=kart-racing
+/u/a/b -> no rewrite
+/nope -> no rewrite
+/discover -> no rewrite
+30:        run: npm run test:scripts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+| Thing | Where |
+|---|---|
+| GitHub | `rresnik2/gametime` (public) |
+| Web hosting | Vercel project `gametime`, production at https://gametime-gold.vercel.app; every PR gets a preview |
+| Native builds | Expo project `@rresniks-team/gametime`; profiles in `eas.json` |
+| Database | Supabase project `[project-ref]` (us-west-1), GameTime org |
+| Streaming provider (spike) | AWS member account `gametime-streaming`, region us-west-2 (IVS). Sign in at the access portal https://[id removed].portal.us-east-1.app.aws with your AWS Builder ID (Identity Center lives in us-east-1), pick `gametime-streaming`, then switch the console to us-west-2; never the management account or root. The organization also holds an unrelated project's account: give GameTime people access to `gametime-streaming` only, by assigning them to that account 
+| App IDs | iOS bundle ID and Android package `com.rresnik2.gametime` |
+  on #116's branch, which wasn't deleted after #116 merged, so #117 landed there and had to be
+  redone as #119 (Nov 28, 2026). GitHub now deletes merged branches, which retargets stacked PRs
+  to `main`; still check a PR's base is `main` before merging.
+- **`db push --remote` refuses a migration dated before the last one already on the hosted
+  project.** A PR that sits open for days can fall behind: #140 and #141 (`20261202…`) had to be
+  renumbered to `20261208000200`/`000300` on Dec 8, 2026. Before merging a migration, compare its
+  timestamp with `npx supabase migration list --remote=<ref>` and rename it if it's older (only if
+  it has never been pushed). Two PRs can also pick the same timestamp (#156 and #163 both used
+  `20261207000100`): check `supabase/migrations/` on `main` first.
+- **Vercel's free plan allows 100 deployments a day,** and every push can use two (`gametime` and
+  `ringward`). `main` requires up-to-date branches, so updating all open PRs after each merge used it
+  up on Dec 22, 2026, and every later push got a failed Vercel check. Update only the PR you're about to
+  merge, or combine approved PRs into one batch PR.
+- **A PR in a GitHub stack can't be merged with `gh pr merge`** ("part of a stack and must be
+  merged using the asynchronous merge REST API"), and a draft can't merge at all. Mark it ready
+  (`gh pr ready <n>`), then `gh api -X PUT repos/rresnik2/gametime/pulls/<n>/merge-async -f
+  merge_method=squash -f merge_action=direct_merge -f sha=<head sha>` (add `-F bypass_rules=true`
+92:  `scripts/create-backlog-issues.sh` (dry
+… [1,392 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:03)
+
+The rules compile to what's intended, but the pass counts didn't print, so I'll rerun those. I'll also open links directly in a real build, served only by these compiled Vercel rules (no fallbacks).
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-links; S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad
+echo here; node --test --test-reporter=tap scripts/web-links/rewrites.test.mjs | grep -E '^# (pass|fail)'; echo game-page; node --test --test-reporter=tap $S/gp/scripts/web-links/rewrites.test.mjs | grep -E '^# (pass|fail)'
+python -I - "$S" <<'E'
+import sys,re
+S=sys.argv[1]
+t=open(S+'/stub47.mjs',encoding='utf-8').read()
+i=t.index("  for (const f of [p,"); j=t.index("  r.writeHead(404); r.end();")
+t=t[:i]+"""  const file = (f) => { const x = path.join(root, f); return x.startsWith(path.resolve(root)) && fs.existsSync(x) && fs.statSync(x).isFile() ? x : null; };
+  const page = (f) => file(f) ?? file(f + '.html') ?? file(f + '/index.html');
+  let hit = page(p);
+  if (!hit) for (const x of rules) if (new RegExp(x.src).test(p)) { hit = page(p.replace(new RegExp(x.src), x.dest).split('?')[0]); break; }
+  if (hit) { r.writeHead(200, { 'content-type': types[path.extname(hit)] ?? 'application/octet-stream' }); return fs.createReadStream(hit).pipe(r); }
+"""+t[j:]
+t=t.replace("const root = process.argv[2];","""import { createRequire } from 'node:module';
+const { getTransformedRoutes } = createRequire('%s/routing/')('@vercel/routing-utils');
+const cfg = JSON.parse(fs.readFileSync(process.argv[3]));
+const rules = getTransformedRoutes({ cleanUrls: cfg.cleanUrls, rewrites: cfg.rewrites }).routes.filter((x) => x.dest);
+const root = process.argv[2];"""%S)
+open(S+'/links.mjs','w',encoding='utf-8').write(t)
+p='C:/Users/sncha/Sudip-Portfolio/.claude/launch.json'
+s=open(p,encoding='utf-8',newline='').read(); k='"configurations": ['; i=s.index(k)+len(k)
+open(p,'w',encoding='utf-8',newline='').write(s[:i]+' {"name":"links","runtimeExecutable":"node","runtimeArgs":["%s/links.mjs","%s/web47","C:/Users/sncha/gametime-wt-links/vercel.json"],"port":8087},'%(S,S)+s[i:])
+p='AGENTS.md'; s=open(p,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'
+a="production at https://gametime-gold.vercel.app; every PR gets a preview |"; assert s.count(a)==1
+s=s.replace(a,a[:-2]+". A new dynamic page (`src/app/…/[x].tsx`) needs a rewrite in `vercel.json`, or opening its link directly is a 404; `scripts/web-links/rewrites.test.mjs` checks |")
+open(p,'w',encoding='utf-8',newline='').write(s)
+E
+git diff --stat 2>/dev/null; ls eslint.config.js && npx --prefix ../gametime-wt-15 eslint --version >/dev/null 2>&1; true
+```
+- **description**: `Rerun the guard test and prepare a server that follows only the Vercel rules`
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **name**: `links`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/kart-racing"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "get_page_text",
+  "input": {}
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/game/kart-racing/watch?stream=s3"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "get_page_text",
+  "input": {}
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://127.0.0.1:8087/u/kartqueen"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "get_page_text",
+  "input": {}
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const out={path:location.pathname,search:location.search,asked:performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/profiles/.test(n)).map(n=>decodeURIComponent(n.split('?')[1]).slice(-60))}; for (const p of ['/u/ringward','/u/a/b','/nope','/game/x']) out[p]=(await fetch(p)).status; JSON.stringify(out)"
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "onlyErrors": true
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+here
+# pass 1
+# fail 0
+game-page
+# pass 1
+# fail 0
+ AGENTS.md   | 2 +-
+ vercel.json | 7 ++++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+eslint.config.js
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "547c6045-eecf-47c0-95bb-aa128f1a67c4",
+  "port": 8087,
+  "name": "links",
+  "reused": false,
+  "previewId": "preview-local_133fb1b3-a656-4d5c-8ee6-17e1848ad3b6",
+  "tabId": "tab-2",
+  "paneGeneration": "985d0237"
+}
+Server started on port 8087. Opened tab "tab-2" at http://localhost:8087. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+link [ref_40963]
+ generic "Log in" [ref_40964]
+heading "What do you play?" [ref_40965]
+generic "Pick 3 or more. We'll find live streams for them." [ref_40966]
+generic "Search games" [ref_40967]
+textbox "Search games" [ref_40968] placeholder="Search games"
+generic "Loading games" [ref_40969]
+generic "0 picked" [ref_40970]
+button "Pick 3 more" [ref_40971] type="button"
+ generic "Pick 3 more" [ref_40972]
+
+New in the console:
+[error] Access to fetch at 'http://127.0.0.1:8087/rest/v1/games?select=id%2Cslug%2Cname%2Ccolor%2Ccover_art_url%2Cis_original&order=is_original.desc%2Cname.asc' from origin 'http://localhost:8087' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A
+[error] Failed to load resource: net::ERR_FAILED
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://localhost:8087/onboarding" ("http://localhost:8087/onboarding")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://127.0.0.1:8087/game/kart-racing
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+[get_page_text] Title: 
+URL: http://127.0.0.1:8087/game/kart-racing
+Source element: <body>
+---
+
+Kart Racing
+2 live · 418 watching
+
+In my games
+Live now
+LIVE
+412
+Time trials + viewer races
+combo_king
+LIVE
+6
+Chill races
+kartqueen
+Go live with Kart Racing
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/game/kart-racing" ("http://127.0.0.1:8087/game/kart-racing")
+[navigate] navigated to http://127.0.0.1:8087/game/kart-racing/watch?stream=s3
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/game/kart-racing/watch?stream=s3" ("http://127.0.0.1:8087/game/kart-racing/watch?stream=s3")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/game/kart-racing/watch?stream=s3" ("http://127.0.0.1:8087/game/kart-racing/watch?stream=s3")
+[get_page_text] Title: 
+URL: http://127.0.0.1:8087/game/kart-racing/watch
+Source element: <body>
+---
+C
+combo_king
+Time trials + viewer races
+Kart Racing
+
+Follow
+
+Sound off
+K
+kartqueen
+Chill races
+Kart Racing
+
+Follow
+
+Sound off
+That's everyone playing Kart Racing
+Go back for more about the game, or watch something else.
+Back to Kart Racing
+Watch For You
+LIVE
+6
+
+Kart Racing
+· 2 of 2
+Chat
+Be kind. Chat is public.
+No messages yet. Say hi!
+Sign up to chat.
+Sign up
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/game/kart-racing/watch" ("http://127.0.0.1:8087/game/kart-racing/watch")
+[navigate] navigated to http://127.0.0.1:8087/u/kartqueen
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/u/kartqueen" ("http://127.0.0.1:8087/u/kartqueen")
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "http://127.0.0.1:8087/u/kartqueen" ("http://127.0.0.1:8087/u/kartqueen")
+[get_page_text] Title: 
+URL: http://127.0.0.1:8087/u/kartqueen
+Source element: <body>
+---
+
+Profile
+No one here
+This account doesn't exist, or it was dele
+… [1,211 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:04)
+
+Every link opens the right page directly, and unknown paths still 404. The profile page asked for `kartqueen` correctly; the stand-in just has no profiles to return.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_stop`**
+
+- **serverId**: `547c6045-eecf-47c0-95bb-aa128f1a67c4`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cp $S/launch.orig.json /c/Users/sncha/Sudip-Portfolio/.claude/launch.json
+cd /c/Users/sncha/gametime-wt-links; git add -A 2>/dev/null; git commit -q -m "Open profile and game page links directly on the web"; git show --stat --format='%h %an' HEAD
+cat > $S/prlinks.md <<'E'
+Opening or reloading a profile link on the web (`/u/<name>`) is a 404 in production today. Getting there from inside the app works.
+
+**Cause:** the static build has one HTML file per dynamic route (`/u/[username]`, which does return 200), but nothing told Vercel to serve it for `/u/ringward`.
+
+**Fix:** rewrites in `vercel.json` for `/u/:username`, and for the game page and its feed (`/game/:slug`, `/game/:slug/watch`, #219 and #220). Until those merge, the game links stay a 404 as they are now, so this can merge in any order.
+
+A new test, `scripts/web-links/rewrites.test.mjs` (part of `npm run test:scripts`), fails if a dynamic page has no rewrite, and names the line to add. It passes here and on #220's branch, and fails without the rewrites.
+
+## Checked
+I compiled `vercel.json` with Vercel's own `@vercel/routing-utils` and served #220's web build using only those rules. `/u/<name>`, `/game/<slug>` and `/game/<slug>/watch?stream=<id>` each opened the right page directly, and unknown paths still returned 404.
+
+**Not checked on Vercel itself,** because previews need the owner's login. After the deploy, https://gametime-gold.vercel.app/u/ringward should load a page instead of a 404.
+
+A profile that doesn't exist now loads the app's "No one here" page (status 200) instead of Vercel's 404.
+E
+git push -q -u origin fix/web-deep-links 2>&1 | grep -i error; gh pr create -R rresnik2/gametime --base main --title "Open profile and game page links directly on the web" --body-file $S/prlinks.md
+```
+- **description**: `Restore the launch config, commit, push and open the PR`
+
+<details><summary>Result</summary>
+
+```
+Server 547c6045-eecf-47c0-95bb-aa128f1a67c4 stopped
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+37ab723 sudip
+
+ AGENTS.md                           |  2 +-
+ scripts/web-links/rewrites.test.mjs | 26 ++++++++++++++++++++++++++
+ vercel.json                         |  7 ++++++-
+ 3 files changed, 33 insertions(+), 2 deletions(-)
+aborted: you must first push the current branch to a remote, or use the --head flag
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/450901399366/scratchpad; cd /c/Users/sncha/gametime-wt-links; git status -sb | head -2; git ls-remote origin fix/web-deep-links; git push -u origin fix/web-deep-links 2>&1 | tail -4
+git ls-remote origin fix/web-deep-links | grep -q . && gh pr create -R rresnik2/gametime --base main --head fix/web-deep-links --title "Open profile and game page links directly on the web" --body-file $S/prlinks.md
+```
+- **description**: `Check whether the push landed, then open the PR`
+
+<details><summary>Result</summary>
+
+```
+## fix/web-deep-links
+37ab723cab1d2a1beac536b9a183f07e1497a321	refs/heads/fix/web-deep-links
+Everything up-to-date
+branch 'fix/web-deep-links' set up to track 'origin/fix/web-deep-links'.
+https://github.com/rresnik2/gametime/pull/221
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-24 07:04)
+
+The push had landed; only the tracking setup was missing. [#221](https://github.com/rresnik2/gametime/pull/221) is open, so now the log and history.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__bind_pr`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/221`
+
+<details><summary>Result</summary>
+
+```
+rresnik2/gametime#221 is already bound to this session.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; grep -n '^## 5' -A6 logs/artifact-5-gametime.md | cut -c1-300; python -I - <<'E'
+import re
+p='logs/artifact-5-gametime.md'; s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+P='[#221](https://github.com/rresnik2/gametime/pull/221)'
+def r(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("(game page built in #220 and","(direct web links fixed in #221; game page built in #220 and")
+a="Game page links will do the same until that's fixed.\n"
+r(a,a+f"""- *"Request review, fix links / Ask Reece to review #220, then fix the 404s in a separate PR"*: requested Reece's review on #220.
+  - **Fixed:** {P} (`37ab723`, on `main`, can merge in any order): opening or reloading a profile link on the web was a 404. The build has one file per kind of page, and nothing told Vercel which one to serve for a given name. `vercel.json` now has a rule for profiles, the game page and its feed, and a new test fails if a page like that is added without one.
+  - **Analysis (checked):** I ran the config through Vercel's own routing library and served #220's web build with only those rules: all three kinds of link opened the right page, and unknown addresses still gave a 404. I couldn't try it on Vercel, because previews need Reece's login, so check `/u/ringward` on the live site after the deploy.
+""")
+i=s.index('\n## 5'); h=re.search(r'\n\|[-| ]+\|\n',s[i:]); 
+cols=s[i:i+h.end()].strip().split('\n')[-2]; print(cols)
+row="| Profile links opened directly on the web were a 404 | No rule told Vercel to serve the profile page for a given name | Rewrites in `vercel.json`, with a test that every such page has one | Dec 23, `37ab723` ("+P+", in review) |\n"
+n=cols.count('|')-1; print(n)
+if n==3: row="| Profile links opened directly on the web were a 404; no rule told Vercel to serve the profile page for a given name | Rewrites in `vercel.json`, with a test that every such page has one | Dec 23, `37ab723` ("+P+", in review) |\n"
+s=s[:i+h.end()]+row+s[i+h.end():]
+r("To fix: links straight to a profile or game page return 404 on the web.",f"Also with Reece: {P}, which makes links straight to a profile or game page work on the web; check it on the live site after the deploy.")
+a="| 2026-12-23 | Phase 20: review requested on #219; #220, the game page and filtered feed (#47) |\n"
+r(a,a+"| 2026-12-23 | Phase 20: review requested on #220; #221, direct web links |\n")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+grep -n '^## 5' -A6 logs/artifact-5-gametime.md | cut -c1-260
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" 2>&1 | tail -1
+cd /c/Users/sncha/gametime-wt-history; python -I - <<'E'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+for t in ('[id removed]','[id removed]','[account redacted]','[account redacted]'): s=s.replace(t,'[id removed]')
+s=re.sub(r'[removed]\w*','[removed]',s).replace('[user]','[user]')
+s=re.sub(r'ssoins-[0-9a-f]{16}','[id removed]',s)
+a="direct links to `/u/` and `/game/` pages return 404 on the web host, not fixed yet;"
+i=s.index(a); s=s[:i]+"#221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy;"+s[i+len(a):]
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+E
+git diff HEAD 2>/dev/null | grep '^+' > "$TEMP/h.txt"; wc -l < "$TEMP/h.txt"; grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|sb_secret_[A-Za-z0-9]{4,}|eyJ[A-Za-z0-9_-]{12}|AKIA[A-Z0-9]{8}|gh[pous]_[A-Za-z0-9]{8}|(team|prj|dpl)_[A-Za-z0-9]{8}|ssoins-\w+|\b[0-9]{12}\b' "$TEMP/h.txt" | sort | uniq -c
+gh pr checks 221 -R rresnik2/gametime 2>/dev/null | cut -f1,2
+```
+- **description**: `Update the log and HISTORY.md, scan for secrets, check CI`
 
 ---
