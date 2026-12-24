@@ -63,8 +63,23 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   `chaos_enabled` is off); cooldown 5 s per viewer, the adapter's `viewerCooldownMs`. It sends
   event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
   from `profiles`. The host must still check the kingdom against its living kingdoms and run the
-  request through the adapter's `omen` action (its own cooldown and budget). Not listened to yet:
-  the Biosphere host's side is P3-GAME-08 (#132), the app's Omen sheet P3-APP-16.
+  request through the adapter's `omen` action (its own cooldown and budget). The host side is
+  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16.
+
+  **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
+  H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
+  | Event | Direction | Payload |
+  |---|---|---|
+  | `omen` | in, from `biosphere-omen` | `{ request_id, viewer_id, kind, kingdom, by }`, `by` the viewer's username from `profiles` (the ids are optional; the viewer is keyed by `viewer_id`, else `by`) |
+  | `state` | out, when it changes and every 15 s | `{ kingdoms: [{ name, people }], omens: [kind], omens_enabled, chaos_enabled, paused }` |
+  | `omen_result` | out, for each well-formed omen | `{ request_id?, viewer_id?, by, kind, kingdom, result: 'queued' \| 'refused', reason? }` |
+
+  Each omen goes through the session adapter (`games/the-biosphere-realm/src/session.js`) as the
+  viewer `viewer:<viewer_id>` (or `viewer:<by>`): kingdom and kind from its lists (lightning only with chaos), the engine's
+  per-viewer cooldown and audience budget, a paused world refuses. A `by` that isn't a valid
+  username (`^[a-z0-9_]{3,20}$`) drops the message, so the Chronicle shows only names as the function
+  sent them. The panel's switches write `omens_enabled` / `chaos_enabled`; on the first connect to a
+  stream the saved values win.
 - **Why an Edge Function for launches:** a broadcast payload is whatever the client sends, so a
   name in it could be faked or offensive. The function attaches the viewer's real username from
   `profiles`, refuses viewers the streamer has blocked (`public.is_blocked_by()`), and enforces
@@ -81,8 +96,24 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   session first, and Supabase's `SIGNED_OUT` event (revoked, expired, or signed out in another
   tab) sends the panel back to sign-in instead of retrying against RLS forever. While connected it
   re-checks every 30 s for the live stream (else the newest pending one) and moves to it if the
-  stream ended or a newer one went live. Nothing reaches the rules yet: launches arrive in
-  P2-GAME-07.
+  stream ended or a newer one went live.
+- **As built (P2-GAME-07, Dec 2, 2026):** `games/ringward/src/host/raids.ts`. Messages on
+  `ringward:<stream_id>` (snake_case payloads):
+  | Event | From | Payload |
+  |---|---|---|
+  | `launch` | Edge Function (service role) | `request_id`, `viewer_id`, `username`, `slot` (0–11) |
+  | `launch_result` | host | `request_id`, `viewer_id`, `result` (`queued`, `cooldown`, `full`, `not-playing`, `bad-slot`, `raids-off`), `place` when queued (1 spawns next), `retry_in` seconds on cooldown |
+  | `round` | host | `{state: 'started', round, ends_in}` or `{state: 'ended', round, outcome (won, lost, viewers-won, restarted), score, core_breaker, top_raiders: [{username, launched, cracks}]}` or `{state: 'waiting', round?}` (no round is on; `round` is the last one played) |
+  | `raids` | host | `enabled`, when the host panel's switch changes |
+
+  The host drops malformed launches, strips control and direction characters from usernames and
+  keeps at most 32 characters (the screen shows 12). The cooldown is keyed by `viewer_id`, so a
+  rename mid-round doesn't reset it; per-viewer state in the rules is in `Map`s, so names such as
+  `__proto__` are ordinary keys (Dec 9, 2026 review fix). After every join or rejoin the host
+  resends `raids` and `round` (`started` or `waiting`), because messages sent while disconnected are
+  dropped. It also repeats `round` every 10 s (Dec 23, 2026), so a viewer who arrives mid-round or
+  between rounds knows within that time whether one is on. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  Supabase, without the app or the Edge Function below.
 - **As built (P3-DATA-07, Dec 9, 2026):** `supabase/functions/ringward-launch/` with the shared
   checks in `_shared/viewer-action.ts` ([decision 030](../decisions/030-viewer-functions.md)).
   The app calls `POST /functions/v1/ringward-launch` with the viewer's session and

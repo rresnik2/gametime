@@ -7,6 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/app-text';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { onBlockChange } from '@/features/safety/api';
+import { useSafety } from '@/features/safety/safety-provider';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
 
 import { ProfileGames, ProfileHeader, RecentStreams, watchLive } from './profile-parts';
@@ -37,6 +39,18 @@ export function FullProfile({ who, showBack = false, footer }: Props) {
     if (focused && !wasFocused.current) refresh();
     wasFocused.current = focused;
   }, [focused, refresh]);
+
+  // Blocked or unblocked from the ⋯ menu here or in Settings: show the new state.
+  const shownId = state.status === 'ready' ? state.profile.id : null;
+  useEffect(
+    () =>
+      onBlockChange((userId) => {
+        if (userId === shownId) refresh();
+      }),
+    [shownId, refresh],
+  );
+  const safety = useSafety();
+  let barAction: ReactNode = null;
 
   let content: ReactNode;
   let title = 'Profile';
@@ -69,20 +83,40 @@ export function FullProfile({ who, showBack = false, footer }: Props) {
         </View>
       );
     } else if (profile.blockedByViewer) {
-      // Wireframe P2: avatar and name only. Unblocking comes with Settings → Blocked accounts (P3-APP-11).
+      // Wireframe P2: avatar and name only. Unblocking is in Settings → Blocked accounts (P3-APP-11).
       content = (
         <View style={styles.message}>
           <Avatar username={profile.username} uri={profile.avatarUrl} size={72} />
           <AppText variant="title">{profile.username}</AppText>
           <AppText color="textSecondary">You blocked @{profile.username}. Their streams don&apos;t appear in your feed.</AppText>
+          {viewerId ? (
+            <Button label="Blocked accounts" variant="secondary" onPress={() => router.push('/settings/blocked')} />
+          ) : null}
         </View>
       );
     } else {
       const live = profile.live;
+      // Report or block someone else (P3-APP-11); signed-out viewers are sent to sign up.
+      if (!isOwn) {
+        const user = { id: profile.id, username: profile.username };
+        barAction = (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="More"
+            accessibilityHint={`Report or block ${profile.username}`}
+            onPress={() => safety.openActions({ type: 'user', user })}
+            hitSlop={spacing.sm}
+            style={styles.barButton}>
+            <Ionicons name="ellipsis-horizontal" size={24} color={colors.text} />
+          </Pressable>
+        );
+      }
       content = (
         <View style={styles.body}>
           <ProfileHeader profile={profile} />
-          {isOwn ? null : (
+          {isOwn ? (
+            <Button label="Edit profile" variant="secondary" onPress={() => router.push('/profile/edit')} />
+          ) : (
             <View style={styles.actions}>
               {live ? (
                 <Button label="Watch live" variant="live" style={styles.action} onPress={() => watchLive(live.id)} />
@@ -122,6 +156,18 @@ export function FullProfile({ who, showBack = false, footer }: Props) {
         <AppText variant="heading" numberOfLines={1} style={styles.barTitle}>
           {title}
         </AppText>
+        {isOwn && viewerId ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Settings"
+            onPress={() => router.push('/settings')}
+            hitSlop={spacing.sm}
+            style={styles.barButton}>
+            <Ionicons name="settings-outline" size={24} color={colors.text} />
+          </Pressable>
+        ) : (
+          barAction
+        )}
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.column}>

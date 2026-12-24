@@ -32,9 +32,12 @@ One file per decision, numbered in order. 001–006 match D1–D6 in `PHASE_1_PL
 | [026](026-email-confirmation-on.md) | Email confirmation is back on | Decided |
 | [027](027-viewer-counts-from-heartbeats.md) | Viewer counts from heartbeats, not Realtime Presence | Decided |
 | [028](028-stream-caps-and-housekeeping.md) | Stream caps (Basic, 720p at 2,500 Kbps, 4 hours) and cutting off over-cap broadcasts | Decided (Dec 9, 2026, amended the same day: the webhook stops unclaimed broadcasts, and Dec 21: End stream stops the broadcast; not yet tried against IVS) |
+| [029](029-edge-function-aws-credentials.md) | AWS credentials for the Edge Functions: one least-privilege IAM user | **Proposed** (in the #71 PR) |
 | [030](030-viewer-functions.md) | Viewer actions go through Edge Functions with a cooldown in Postgres | **Proposed** |
+| [031](031-biosphere-host-panel.md) | The Biosphere Realm hosts from a panel in its own window, with supabase-js vendored | Proposed |
 | [032](032-phase-3-dates-and-scope.md) | Phase 3: straight through the holidays, search and share cut, SMTP and contact channel added | Decided |
 | [033](033-demo-streams-without-ivs.md) | Demo live streams from the presenter's Mac until IVS is available | Decided (temporary; ends when IVS works) |
+| [034](034-built-in-chat-filter.md) | How the built-in chat filter matches: whole words, swaps undone, private list | Decided |
 | [035](035-demo-video.md) | The demo video is built by a script, from the local stack | Decided |
 
 ## Adding a record

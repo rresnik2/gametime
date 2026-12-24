@@ -66,8 +66,12 @@ function build(): Game {
       : []),
   ];
   if (viewers) {
-    game.raiders = { kartqueen: { launched: 5, cracks: 1 }, pixelpilot: { launched: 4, cracks: 0 }, nova: { launched: 3, cracks: 0 } };
-    for (let i = 0; i < 9; i++) game.raiders[`viewer${i}`] = { launched: 1, cracks: 0 };
+    game.raiders = new Map([
+      ['kartqueen', { launched: 5, cracks: 1 }],
+      ['pixelpilot', { launched: 4, cracks: 0 }],
+      ['nova', { launched: 3, cracks: 0 }],
+    ]);
+    for (let i = 0; i < 9; i++) game.raiders.set(`viewer${i}`, { launched: 1, cracks: 0 });
   }
   return game;
 }
