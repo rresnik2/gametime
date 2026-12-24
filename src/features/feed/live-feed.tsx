@@ -377,6 +377,7 @@ export function LiveFeed() {
                 chatDocked={chatDocked}
                 onChatOpenChange={setChatOpen}
                 reactions={index === activeIndex && !onEndCard ? reactions : undefined}
+                gameActions={index === activeIndex && !onEndCard && playbackAllowed}
                 onMore={item.streamer_id === viewerId ? undefined : openStreamActions}
                 onMessageActions={openMessageActions}
               />
