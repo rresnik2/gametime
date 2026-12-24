@@ -25,6 +25,9 @@ import { useAuth } from '@/features/auth/session';
 import { ChatPanel } from '@/features/chat/chat-panel';
 import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { onBlockChange } from '@/features/safety/api';
+import { useSafety } from '@/features/safety/safety-provider';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
@@ -177,11 +180,52 @@ export function LiveFeed() {
   const closeSheet = useCallback(() => setSheetFor(null), []);
   const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);
 
+  // Report and block (P3-APP-11): the rail's ⋯ (W4) and a long-press on a chat message (R0).
+  const safety = useSafety();
+  const viewerId = session?.user.id;
+  const openStreamActions = useCallback(
+    (item: FeedItem) =>
+      safety.openActions(
+        { type: 'stream', streamId: item.stream_id, user: { id: item.streamer_id, username: item.streamer_username } },
+        { onViewProfile: () => openProfile(item) },
+      ),
+    [safety, openProfile],
+  );
+  const openMessageActions = useCallback(
+    (m: ChatMessage) =>
+      safety.openActions(
+        { type: 'chat_message', messageId: m.id, user: { id: m.user_id, username: m.username } },
+        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },
+      ),
+    [safety],
+  );
+
   // The list as last rendered, for work that runs after a delay (settle).
   const itemsRef = useRef(items);
   useEffect(() => {
     itemsRef.current = items;
   }, [items]);
+
+  // Blocking a streamer takes their cards out of the list (useFeed). If theirs was on screen, the
+  // next card that's left takes its place; either way the list moves so the card that's active is
+  // the one in view, or chat and the viewer count would follow a card nobody sees.
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        const before = itemsRef.current;
+        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;
+        const left = before.filter((i) => i.streamer_id !== userId);
+        const next = before.slice(activeIndex).find((i) => i.streamer_id !== userId) ?? left.at(-1);
+        if (!next) {
+          setOnEndCard(false);
+          return;
+        }
+        setActiveId(next.stream_id);
+        const index = onEndCard ? left.length : left.indexOf(next);
+        requestAnimationFrame(() => listRef.current?.scrollToOffset({ offset: index * height, animated: false }));
+      }),
+    [activeIndex, onEndCard, height, setActiveId],
+  );
 
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -329,6 +373,8 @@ export function LiveFeed() {
                 chatOpen={index === activeIndex && chatOpen}
                 chatDocked={chatDocked}
                 onChatOpenChange={setChatOpen}
+                onMore={item.streamer_id === viewerId ? undefined : openStreamActions}
+                onMessageActions={openMessageActions}
               />
             )}
             ListFooterComponent={
@@ -418,6 +464,7 @@ export function LiveFeed() {
             streamerId={active.streamer_id}
             readOnly={!!active.ended}
             variant="docked"
+            onMessageActions={openMessageActions}
           />
         </View>
       ) : null}

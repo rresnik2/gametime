@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 
 import { clearAuthorCache } from '@/features/chat/api';
 import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { blockUser, unblockUser } from '@/features/safety/api';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
 
@@ -243,4 +244,64 @@ describe('send', () => {
     });
     expect(result).toEqual({ ok: false, reason: 'error', message: text });
   });
+});
+
+it('keeps someone hidden who was blocked while an older block list was loading (P3-APP-11)', async () => {
+  let blocksLoaded!: (r: FakeResult) => void;
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) =>
+    q.action === 'select' ? new Promise<FakeResult>((resolve) => (blocksLoaded = resolve)) : { error: null },
+  );
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(fakeSupabase.calls.from.some((q) => q.table === 'blocks')).toBe(true));
+  await act(async () => {
+    await blockUser('me', 'u1');
+  });
+  await act(async () => blocksLoaded({ data: [] }));
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u2']));
+});
+
+it('hides someone blocked while the chat is open, now and from then on (P3-APP-11)', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) => (q.action === 'select' ? { data: [] } : { error: null }));
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi', { exact: false }));
+
+  await act(async () => {
+    await blockUser('me', 'u1');
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nightowl', { exact: false });
+  expect(screen.getByTestId('messages')).toHaveTextContent('kartqueen: nice block', { exact: false });
+
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u1', text: 'still here', created_at: '2026-12-12T20:00:05Z' });
+  });
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('still here', { exact: false });
+});
+
+it("doesn't carry one account's blocks and unblocks over to the next account (P3-APP-11)", async () => {
+  // A has nobody blocked; B has u2 blocked.
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) => {
+    if (q.action !== 'select') return { error: null };
+    return { data: q.filters.some((f) => f.value === 'account-b') ? [{ blocked_id: 'u2' }] : [] };
+  });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('account-a') });
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u1', 'u2']));
+
+  // A blocks u1 and unblocks u2, then logs out, and B logs in on the same device.
+  await act(async () => {
+    await blockUser('account-a', 'u1');
+    await unblockUser('account-a', 'u2');
+  });
+  await act(async () => {
+    await fakeSupabase.client.auth.signOut();
+  });
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u1', 'u2']));
+  await act(async () => fakeSupabase.signIn(fakeSession('account-b')));
+  await waitFor(() => expect(latest.messages.map((m) => m.user_id)).toEqual(['u1']));
+  expect(latest.viewerId).toBe('account-b');
 });

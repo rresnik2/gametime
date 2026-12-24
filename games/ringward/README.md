@@ -86,7 +86,8 @@ the panel says so and shows the sign-in form again; the round isn't touched.
 Once connected, viewer launches from the app arrive on that channel (P2-GAME-07). Each one goes
 through the rules' `launch()` (round on, valid slot, 4 s cooldown per viewer id, queue of 8) and
 the host broadcasts the result, round starts and ends, and the final bonk and top raiders. After
-every join or rejoin it resends the raids switch and the running round, since anything sent while
+every join or rejoin it resends the raids switch and whether a round is on (repeated every 10 s for viewers
+who arrive later), since anything sent while
 disconnected is dropped. The panel's **Viewer raids** switch turns raids off and on at once and
 saves to `game_sessions.raids_enabled` (one save at a time, always the latest value; a failed save
 puts the switch back to what the database has); it also shows the last launch's result. Message formats: `src/host/raids.ts` and
