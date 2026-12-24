@@ -5,6 +5,7 @@
     { "name": "wireframes", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8090", "--directory", "docs/wireframes"], "port": 8090 },
     { "name": "ringward", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "games/ringward", "exec", "--", "vite", "games/ringward", "--port", "5180", "--strictPort"], "port": 5180 },
     { "name": "biosphere", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8092", "--directory", "games"], "port": 8092 },
+    { "name": "hifi", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8094", "--directory", "docs/hifi"], "port": 8094 },
     { "name": "game-mockups", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8091", "--directory", "docs"], "port": 8091 }
   ]
 }

@@ -34,14 +34,17 @@ function stub(name = 'stub') {
   return proxy;
 }
 
-/** Returns a vm context with the whole game loaded (world generated, nothing rendering). */
-function loadBiosphere({ root = path.join(__dirname, '..'), seed = 'gametime-test', extra = [] } = {}) {
+/** Returns a vm context with the whole game loaded (world generated, nothing rendering).
+    `stopAfter` loads index.html's scripts only up to that one (as a browser has while it is still
+    fetching the rest), and `frames` collects requestAnimationFrame callbacks instead of dropping them. */
+function loadBiosphere({ root = path.join(__dirname, '..'), seed = 'gametime-test', extra = [], stopAfter, frames } = {}) {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+  let files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+  if (stopAfter) files = files.slice(0, files.indexOf(stopAfter) + 1);
   const doc = stub('document');
   const ctx = {
     console, Math, Date, JSON, Promise, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
-    requestAnimationFrame: () => 0, cancelAnimationFrame() {}, performance: { now: () => Date.now() },
+    requestAnimationFrame: (cb) => { if (frames) frames.push(cb); return 0; }, cancelAnimationFrame() {}, performance: { now: () => Date.now() },
     matchMedia: () => ({ matches: false, addEventListener() {} }), devicePixelRatio: 1, innerWidth: 1280, innerHeight: 800,
     addEventListener() {}, removeEventListener() {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     location: { search: '', hash: '', href: 'http://localhost/' }, navigator: { userAgent: 'node', clipboard: {} },

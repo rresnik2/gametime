@@ -124,6 +124,12 @@ the feed. Decide who presents before you start.
 
 ## Pitfalls
 
+- Streaming The Biosphere Realm from OBS: add `stream` to the game's URL, for example
+  `http://127.0.0.1:8092/the-biosphere-realm/?stream&session&host&players=2&ai=2&viewers=40`
+  (serve `games/` as in the setup). Without it the stream shows the desktop layout, which can't be
+  read on a phone.
+- The replay clips record only the game's `<canvas>`, so HTML on top of it (Biosphere's status
+  banner, its panels) is never in a replay.
 - Each run gets a new tunnel URL, so rows from an earlier run can't play: `run.mjs` ends them first.
 - MediaMTX 1.22 answers `/<path>/index.m3u8` with a 302 that adds `?session=`; players follow it.
 - `record-clip.mjs` sometimes hangs in headless Chrome; it gives up after the clip length + 90 s.
