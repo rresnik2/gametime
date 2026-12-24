@@ -64,7 +64,8 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
   from `profiles`. The host must still check the kingdom against its living kingdoms and run the
   request through the adapter's `omen` action (its own cooldown and budget). The host side is
-  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16.
+  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16
+  (`src/features/omens/`).
 
   **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
   H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
