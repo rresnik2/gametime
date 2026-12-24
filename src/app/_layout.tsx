@@ -59,6 +59,7 @@ export default function RootLayout() {
             <Stack.Screen name="profile/edit" />
             <Stack.Screen name="settings/index" />
             <Stack.Screen name="settings/blocked" />
+            <Stack.Screen name="settings/chat-filters" />
           </Stack>
         </ThemeProvider>
       </SafetyProvider>
