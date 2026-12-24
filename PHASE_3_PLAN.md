@@ -70,8 +70,8 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
   stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
   invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
-  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
-  the summary screen is P3-APP-04
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. The
+  summary screen (P3-APP-04, #42) is #217, stacked on #193
 - [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
 - [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
   for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
@@ -99,7 +99,7 @@ hosted project yet: merge and push #216's older `20261220000300` first
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
-- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #202:
+- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026 (#222):
   `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts
   float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a

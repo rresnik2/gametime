@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -46,6 +46,8 @@ export function StreamSetup() {
   const { game: gameParam } = useLocalSearchParams<{ game?: string }>();
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [stream, setStream] = useState<{ stream: ActiveStream; resumed: boolean } | null>(null);
+  /** The game just streamed: "Go live again" starts with it picked (mockup G5). */
+  const [lastGameId, setLastGameId] = useState<string>();
 
   const reload = useCallback(() => {
     setLoad({ status: 'loading' });
@@ -96,20 +98,29 @@ export function StreamSetup() {
         key={current.stream.id}
         initial={current.stream}
         resumed={current.resumed}
-        onDone={() => {
+        onGoLiveAgain={() => {
+          setLastGameId(current.stream.gameId);
           setStream(null);
           reload();
+        }}
+        onDone={() => {
+          // Own profile, where the stream is now under Recent streams; this tab goes back to setup.
+          setLastGameId(undefined);
+          setStream(null);
+          reload();
+          router.navigate('/profile');
         }}
       />
     );
   }
 
+  const preselected = lastGameId ?? gameParam;
   return (
     <SetupForm
       userId={userId}
       games={load.games}
       favorites={load.favorites}
-      initialGameId={load.games.some((g) => g.id === gameParam) ? gameParam : undefined}
+      initialGameId={load.games.some((g) => g.id === preselected) ? preselected : undefined}
       onCreated={setStream}
     />
   );
