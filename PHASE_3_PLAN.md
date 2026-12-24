@@ -121,6 +121,8 @@ one's base is `main` before merging, see AGENTS.md)
 - [x] #181 Biosphere host sign-in and omens (#132; decision 031); Sudip ran it end to end on local
   Supabase on Dec 20, 2026
 - [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
+- [ ] #215 End stream also stops the broadcast at IVS (follow-up to #193's review; decision
+  028's Dec 21, 2026 amendment). Migration `20261221000300`; the ones before it are on the hosted project (Dec 24, 2026)
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
 - [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:

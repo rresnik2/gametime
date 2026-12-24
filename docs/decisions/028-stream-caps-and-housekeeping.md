@@ -1,7 +1,7 @@
 # 028. Stream caps (Basic, 720p, 4 hours) and cutting off over-cap broadcasts
 
 - **Status:** Decided. Not yet tried against IVS: the AWS account is waiting on verification
-- **Date:** Dec 9, 2026 (amended the same day: unclaimed broadcasts, below)
+- **Date:** Dec 9, 2026 (amended the same day: unclaimed broadcasts, and Dec 21, 2026: End stream, below)
 - **Decided by:** Sudip (owner of P3-VID-03 #61 and P3-DATA-01 #53); Reece reviews in the PR
 
 ## Context
@@ -118,3 +118,29 @@ with no stream in the app, which is a broadcast we want stopped anyway.
   `npx supabase functions deploy video-webhook`. It refuses to start without them.
 - Not verified live: the first OBS → IVS test (P3-VID-04) should start OBS before Go Live and
   check that it's cut off, then tap Go Live and check that the reconnect goes live.
+
+## Amendment (Dec 21, 2026): End stream stops the broadcast too
+**Context.** Reece's review of #193 found one more broadcast billed with nobody watching: a
+streamer presses End stream and leaves OBS running. `end_my_stream` ended our row only. The job
+stopped channels only at the cap, and the webhook acts only when a broadcast starts.
+
+**Decision.** `end_my_stream` (replaced by migration `20261221000300_end_stream_stops_broadcast.sql`)
+records the stream in `private.stream_stop_requests` and posts its channel to `stop-streams` right
+away. `private.channels_to_stop()` includes those streams, so the job repeats the request every
+minute for the same 10-minute window. OBS reconnecting is an unclaimed broadcast, which the webhook
+stops. A streamer with a new pending or live stream is never cut off by the old one's repeats.
+
+**Why.**
+- Only streams the streamer ended are stopped, not every ended one: when a connection drops, the
+  webhook ends the stream, and there is no broadcast left to stop.
+- Asking at once, not on the job's next run, narrows the gap in which a quick new Go Live would
+  leave the old broadcast running. If the request can't be queued, the stream still ends.
+- Rejected: an Edge Function the app calls, because a closed app or a lost connection would skip it.
+
+**Consequences.**
+- No new setup: it uses the same Vault secrets and `stop-streams` deploy as above. Until those are
+  done, End stream ends the row and sends nothing.
+- If the first request fails and the streamer goes live again within a minute, the old broadcast
+  isn't stopped. They have to restart OBS for the new stream to go live, as before.
+- Not verified live: the first OBS → IVS test (P3-VID-04) should press End stream with OBS running
+  and check that OBS is cut off, and again when it reconnects.
