@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
+import { onBlockChange } from '@/features/safety/api';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
@@ -16,8 +17,9 @@ type InsertRow = { id: number; stream_id: string; user_id: string; text: string;
  * One stream's chat (P3-APP-05): the recent history, then new messages over Realtime
  * (`chat_messages` is in the publication). Only while `active` (the card on screen): the channel
  * is closed when the card leaves the screen, and the history is loaded again when it comes back.
- * Messages from accounts the viewer has blocked are left out: until the block list has loaded,
- * live messages are held back rather than shown.
+ * Messages from accounts the viewer has blocked are left out, including someone blocked while the
+ * chat is open (P3-APP-11). Until the block list has loaded, live messages are held back rather
+ * than shown.
  *
  * Realtime only delivers while the channel is connected, so the history (and block list) is read
  * again each time the channel (re)subscribes, and merged by id.
@@ -42,6 +44,30 @@ export function useChat(streamId: string, active: boolean) {
   useEffect(() => {
     blockedRef.current = blocked;
   }, [blocked]);
+
+  // Blocks and unblocks made while this chat is open. A block list read before one of them was
+  // saved can arrive after it, so these are applied on top.
+  const blockChanges = useRef(new Map<string, boolean>());
+  // They belong to the account that made them, so they go when another one signs in (or this one
+  // signs out). Declared before the effect that loads the new account's list.
+  useEffect(() => {
+    blockChanges.current.clear();
+  }, [viewerId]);
+  // Blocked here (a chat message, a profile): their messages go at once. Unblocked: new ones show
+  // again; older ones come back with the next history load.
+  useEffect(
+    () =>
+      onBlockChange((userId, isBlocked) => {
+        blockChanges.current.set(userId, isBlocked);
+        const next = new Set(blockedRef.current);
+        if (isBlocked) next.add(userId);
+        else next.delete(userId);
+        blockedRef.current = next;
+        setBlocked(next);
+        if (isBlocked) setMessages((current) => withoutBlocked(current, next));
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (!active || !isSupabaseConfigured) return;
@@ -72,6 +98,10 @@ export function useChat(streamId: string, active: boolean) {
           viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
         ]);
         if (!live) return;
+        for (const [userId, isBlocked] of blockChanges.current) {
+          if (isBlocked) blockedIds.add(userId);
+          else blockedIds.delete(userId);
+        }
         blockedRef.current = blockedIds;
         setBlocked(blockedIds);
         setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
@@ -151,7 +181,7 @@ export function useChat(streamId: string, active: boolean) {
   );
 
   return useMemo(
-    () => ({ messages: shown, status, arrivedAt, signedIn: !!viewerId, send, retry }),
+    () => ({ messages: shown, status, arrivedAt, signedIn: !!viewerId, viewerId: viewerId ?? null, send, retry }),
     [shown, status, arrivedAt, viewerId, send, retry],
   );
 }

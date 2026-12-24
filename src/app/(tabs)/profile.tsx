@@ -12,8 +12,8 @@ import { colors, spacing } from '@/theme/tokens';
 
 /**
  * The Profile tab (P2-APP-06, wireframe P1). Signed out: the way into sign-up and log-in. Signed
- * in: your own profile, with Edit profile (P2-APP-07). Settings (P3-APP-11) is still to come; until
- * then Log out and the terms sit at the bottom.
+ * in: your own profile, with Edit profile (P2-APP-07) and Settings (P3-APP-11) behind the bar's
+ * gear. Log out and the terms also stay at the bottom, so they work even when the profile doesn't load.
  */
 export default function ProfileScreen() {
   const { session, loading, signOut } = useAuth();
