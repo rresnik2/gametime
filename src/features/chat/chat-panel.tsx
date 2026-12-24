@@ -6,6 +6,7 @@ import {
   BackHandler,
   FlatList,
   KeyboardAvoidingView,
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -30,9 +31,13 @@ export type ChatState = {
   messages: ChatMessage[];
   status: ChatStatus;
   signedIn: boolean;
+  /** The signed-in viewer: their own messages have no report or block. */
+  viewerId?: string | null;
   send: (draft: string) => Promise<SendResult>;
   retry: () => void;
 };
+
+export type ChatPanelProps = Props;
 
 type Props = {
   chat: ChatState;
@@ -45,10 +50,12 @@ type Props = {
    */
   variant: 'sheet' | 'docked';
   onClose?: () => void;
+  /** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */
+  onMessageActions?: (message: ChatMessage) => void;
 };
 
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
-export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Props) {
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const focused = useIsFocused();
@@ -152,7 +159,13 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Prop
             ref={listRef}
             data={messages}
             keyExtractor={(m) => String(m.id)}
-            renderItem={({ item }) => <Line message={item} streamer={item.user_id === streamerId} />}
+            renderItem={({ item }) => (
+              <Line
+                message={item}
+                streamer={item.user_id === streamerId}
+                onActions={onMessageActions && item.user_id !== chat.viewerId ? () => onMessageActions(item) : undefined}
+              />
+            )}
             onScroll={onScroll}
             scrollEventThrottle={32}
             onContentSizeChange={() => {
@@ -249,11 +262,10 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose }: Prop
   );
 }
 
-function Line({ message, streamer }: { message: ChatMessage; streamer: boolean }) {
-  return (
-    <AppText
-      style={styles.line}
-      accessibilityLabel={`${message.username}${streamer ? ', streamer' : ''}: ${message.text}`}>
+function Line({ message, streamer, onActions }: { message: ChatMessage; streamer: boolean; onActions?: () => void }) {
+  const label = `${message.username}${streamer ? ', streamer' : ''}: ${message.text}`;
+  const text = (
+    <AppText style={styles.line} accessibilityLabel={onActions ? undefined : label}>
       <AppText variant="bodyStrong" style={streamer ? styles.streamerName : styles.name}>
         {message.username}
         {streamer ? ' · streamer' : ''}
@@ -261,6 +273,41 @@ function Line({ message, streamer }: { message: ChatMessage; streamer: boolean }
       {'  '}
       {message.text}
     </AppText>
+  );
+  if (!onActions) return text;
+  // Long-press opens R0's menu. Screen readers get Report and Block as actions instead (hi-fi R0:
+  // long-press is never the only way), and the web a ⋯ button that the keyboard reaches; all open
+  // the same menu.
+  if (Platform.OS === 'web') {
+    return (
+      <View style={styles.webLine}>
+        <Pressable onLongPress={onActions} focusable={false} style={styles.flex}>
+          {text}
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Report or block ${message.username}`}
+          onPress={onActions}
+          hitSlop={spacing.sm}
+          style={styles.lineMenu}>
+          <Ionicons name="ellipsis-horizontal" size={16} color={colors.textSecondary} />
+        </Pressable>
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      onLongPress={onActions}
+      accessible
+      accessibilityLabel={label}
+      accessibilityHint="Long-press for report and block"
+      accessibilityActions={[
+        { name: 'longpress', label: 'Report or block' },
+        { name: 'activate', label: 'Report or block' },
+      ]}
+      onAccessibilityAction={onActions}>
+      {text}
+    </Pressable>
   );
 }
 
@@ -301,6 +348,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   line: { flexShrink: 1 },
+  webLine: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  lineMenu: { minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center' },
   name: { color: colors.mint },
   streamerName: { color: colors.primaryText },
   newPill: {

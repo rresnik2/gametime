@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import type { Database } from '@/lib/database.types';
+import { onBlockChange } from '@/features/safety/api';
 import { getSupabase } from '@/lib/supabase';
 
 import { onFollowSaved } from './api';
@@ -41,6 +42,15 @@ export function useUsuallyLive(enabled: boolean, gameId?: string) {
   }, []);
 
   useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+
+  // Someone blocked here leaves the list at once; the next load leaves them out too (P3-APP-11).
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        if (blocked) setRows((r) => r.filter((row) => row.streamer_id !== userId));
+      }),
+    [],
+  );
 
   return { rows, setFollowed };
 }

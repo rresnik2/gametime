@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 22, 2026)
+## Status (updated Dec 23, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -70,8 +70,8 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
   stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
   invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
-  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
-  the summary screen is P3-APP-04
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. The
+  summary screen (P3-APP-04, #42) is #217, stacked on #193
 - [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
 - [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
   for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
@@ -99,6 +99,12 @@ hosted project yet: merge and push #216's older `20261220000300` first
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
+  stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
+  details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
+  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
+  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
 - [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
   `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
@@ -121,7 +127,7 @@ one's base is `main` before merging, see AGENTS.md)
   #219: `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
   "Add to my games", and "Go live with <game>". A stream opens the feed filtered to the game, starting there.
   **Left:** a run against a real Supabase and a check on a phone
-- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #211:
+- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026 (#219):
   `src/features/discover/` (hi-fi D1, D1b; wireframe X2). "Live now" row (top 20 by viewers; a card opens the
   feed at that stream) and the game tiles: originals, then favorites, then by live count. Read again every 30 s
   while the tab is on screen. Tiles open the game page (#47). **Left:** a run

@@ -72,6 +72,43 @@ describe('Go Live setup (G1, P3-APP-01)', () => {
     expect(await screen.findByRole('radio', { name: 'Landscape: PC, console, browser' })).toBeChecked();
   });
 
+  describe('after a stream (G5, P3-APP-04)', () => {
+    /** Resumes a live stream, ends it, and leaves the summary on screen. */
+    async function endStream() {
+      let active: unknown = streamRow({ status: 'live', started_at: new Date().toISOString() });
+      answer();
+      fakeSupabase.onTable('streams', () => ({ data: active }));
+      fakeSupabase.onRpc('end_my_stream', () => {
+        active = null;
+        return { data: 's-1' };
+      });
+      fakeSupabase.onRpc('get_stream_summary', {
+        data: [{ duration_seconds: 60, peak_viewer_count: 2, new_follower_count: 0, chat_message_count: 0, reaction_count: 0 }],
+      });
+      const user = userEvent.setup();
+      await renderSetup();
+      await user.press(await screen.findByRole('button', { name: 'End stream' }));
+      const confirm = screen.getAllByRole('button', { name: 'End stream' });
+      await user.press(confirm[confirm.length - 1]);
+      await screen.findByRole('header', { name: 'Nice stream!' });
+      return user;
+    }
+
+    it('Go live again opens setup with the same game picked', async () => {
+      const user = await endStream();
+      await user.press(screen.getByRole('button', { name: 'Go live again' }));
+      expect(await screen.findByRole('radio', { name: 'Kart Racing' })).toBeChecked();
+      expect(mockRouter.navigate).not.toHaveBeenCalled();
+    });
+
+    it('Done opens the streamer\'s own profile and puts this tab back to setup', async () => {
+      const user = await endStream();
+      await user.press(screen.getByRole('button', { name: 'Done' }));
+      expect(mockRouter.navigate).toHaveBeenCalledWith('/profile');
+      expect(await screen.findByRole('radio', { name: 'Kart Racing' })).not.toBeChecked();
+    });
+  });
+
   it('resumes the stream the user already has instead of making another', async () => {
     answer({ active: streamRow({ title: 'Still setting up' }) });
     await renderSetup();
