@@ -152,7 +152,9 @@ Viewers watch the stream a few seconds behind the host (D1: about 2–5 s in low
 ## In the GameTime app
 When the playing stream's game is Ringward, the action rail gets a **Raid** button that opens a
 bottom sheet: the 12-slot ring (same layout as the rim ticks in the game), a cooldown ring, and
-"your cannonball is Nth in line". Slots are 44 pt targets. The sheet only appears while a round is on.
+"your cannonball is Nth in line". Slots are 44 pt targets. Built in P3-APP-15 (`src/features/raids/`): between
+rounds the button stays and the sheet waits for the next one (hi-fi RD5). A viewer who arrives mid-round hasn't
+heard that it's on, so their sheet accepts a throw and learns the round from the host's answer.
 
 ## Hosting
 - The game is a static Vite build on its own Vercel project (README → "Deploying the game to
