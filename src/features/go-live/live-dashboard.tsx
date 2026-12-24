@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { AppState, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AppState, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
@@ -8,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { GameChip } from '@/components/ui/game-chip';
 import { formatViewerCount, LivePill } from '@/components/ui/live-pill';
 import { getSupabase } from '@/lib/supabase';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import { endMyStream, fetchStream, type ActiveStream } from './api';
 import { ConnectObs } from './connect-obs';
@@ -134,12 +135,13 @@ function Page({ children }: { children: ReactNode }) {
   );
 }
 
-function StreamCard({ stream, children }: { stream: ActiveStream; children?: ReactNode }) {
+function StreamCard({ stream, children, footer }: { stream: ActiveStream; children?: ReactNode; footer?: ReactNode }) {
   return (
     <View style={styles.card}>
       {children}
       <AppText variant="heading">{stream.title}</AppText>
       <GameChip name={stream.gameName} color={stream.gameColor} />
+      {footer}
     </View>
   );
 }
@@ -231,7 +233,21 @@ function LiveView({ stream, justLive, onEnded }: { stream: ActiveStream; justLiv
           </AppText>
         </View>
       </View>
-      <StreamCard stream={stream} />
+      <StreamCard
+        stream={stream}
+        footer={
+          // X4: the two switches (P3-APP-13). They count from the next message, so no restart.
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Chat filters"
+            onPress={() => router.push('/settings/chat-filters')}
+            style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
+            <AppText variant="bodyStrong" color="primary">
+              Chat filters
+            </AppText>
+          </Pressable>
+        }
+      />
       {/* Chat with the streamer's own send box comes with P3-APP-05 (#43). */}
       <View style={[styles.card, styles.chat]}>
         <AppText variant="heading">Chat</AppText>
@@ -324,4 +340,6 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: spacing.xl },
   stat: { gap: spacing.xxs },
   chat: { minHeight: 160 },
+  link: { minHeight: minTouchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
+  pressed: { opacity: 0.8 },
 });
