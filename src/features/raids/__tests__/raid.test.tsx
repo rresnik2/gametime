@@ -1,7 +1,8 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
-import { RaidControl } from '@/features/raids/raid-control';
-import { ANSWER_TIMEOUT_MS, SESSION_POLL_MS } from '@/features/raids/use-raid';
+import { GameActions } from '@/features/viewer-actions/game-actions';
+import { SESSION_POLL_MS } from '@/features/viewer-actions/use-game-session';
+import { ANSWER_TIMEOUT_MS } from '@/features/viewer-actions/use-host-request';
 import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
@@ -17,7 +18,7 @@ const session = (enabled = true, slug = 'ringward') => ({ data: { raids_enabled:
 /** A refusal, as supabase-js reports a 4xx: an error holding the response. */
 const refusal = (body: object) => ({ error: { message: 'non-2xx', context: { json: async () => body } } }) as FakeResult;
 
-const ui = (props = {}) => <RaidControl streamId={STREAM} streamerName="pixelpilot" reducedMotion={false} {...props} />;
+const ui = (props = {}) => <GameActions streamId={STREAM} streamerName="pixelpilot" reducedMotion={false} {...props} />;
 const pass = (ms: number) => act(async () => jest.advanceTimersByTime(ms));
 const host = (event: string, payload: Record<string, unknown>) => act(async () => fakeSupabase.broadcast(TOPIC, event, payload));
 const startRound = (ends_in = 90) => host('round', { state: 'started', round: 2, ends_in });
