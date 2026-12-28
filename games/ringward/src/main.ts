@@ -201,7 +201,7 @@ function frame(now: number): void {
 
   const wasPlaying = game.phase === 'playing';
   update(game, autopilot ? autopilotInputs(game) : playerInputs(), dt);
-  raids.afterUpdate();
+  raids.afterUpdate(now);
   if (wasPlaying && game.phase !== 'playing') {
     endedAt = now;
     recordRound(session, game, !autopilot);

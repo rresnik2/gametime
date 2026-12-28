@@ -103,15 +103,16 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   |---|---|---|
   | `launch` | Edge Function (service role) | `request_id`, `viewer_id`, `username`, `slot` (0–11) |
   | `launch_result` | host | `request_id`, `viewer_id`, `result` (`queued`, `cooldown`, `full`, `not-playing`, `bad-slot`, `raids-off`), `place` when queued (1 spawns next), `retry_in` seconds on cooldown |
-  | `round` | host | `{state: 'started', round, ends_in}` or `{state: 'ended', round, outcome (won, lost, viewers-won, restarted), score, core_breaker, top_raiders: [{username, launched, cracks}]}` |
+  | `round` | host | `{state: 'started', round, ends_in}` or `{state: 'ended', round, outcome (won, lost, viewers-won, restarted), score, core_breaker, top_raiders: [{username, launched, cracks}]}` or `{state: 'waiting', round?}` (no round is on; `round` is the last one played) |
   | `raids` | host | `enabled`, when the host panel's switch changes |
 
   The host drops malformed launches, strips control and direction characters from usernames and
   keeps at most 32 characters (the screen shows 12). The cooldown is keyed by `viewer_id`, so a
   rename mid-round doesn't reset it; per-viewer state in the rules is in `Map`s, so names such as
   `__proto__` are ordinary keys (Dec 9, 2026 review fix). After every join or rejoin the host
-  resends `raids` and, mid-round, `round` `started`, because messages sent while disconnected are
-  dropped. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
+  resends `raids` and `round` (`started` or `waiting`), because messages sent while disconnected are
+  dropped. It also repeats `round` every 10 s (Dec 23, 2026), so a viewer who arrives mid-round or
+  between rounds knows within that time whether one is on. `npm run raid:dev` in `games/ringward` sends launches as the service role against local
   Supabase, without the app or the Edge Function below.
 - **As built (P3-DATA-07, Dec 9, 2026):** `supabase/functions/ringward-launch/` with the shared
   checks in `_shared/viewer-action.ts` ([decision 030](../decisions/030-viewer-functions.md)).

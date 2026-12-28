@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { MAX_CRACKS, RAID_QUEUE_MAX, VIEWER_COOLDOWN_SECONDS, createGame, startRound, update, type Game } from '../game.ts';
-import { MAX_USERNAME, RaidHost, cleanUsername, handleLaunch, parseLaunch, type LaunchMessage } from './raids.ts';
+import { MAX_USERNAME, REPEAT_SECONDS, RaidHost, cleanUsername, handleLaunch, parseLaunch, type LaunchMessage } from './raids.ts';
 
 function playing(): Game {
   const game = createGame(() => 0.5);
@@ -142,7 +142,7 @@ test('R mid-round ends the old round as "restarted" and starts a new one', () =>
   assert.deepEqual(started.payload, { state: 'started', round: 2, ends_in: 120 });
 });
 
-test('nothing is announced while idle on the title card', () => {
+test('nothing is announced at once on the title card', () => {
   const game = createGame();
   const { sent, raidHost } = host(game);
   raidHost.afterUpdate();
@@ -184,7 +184,45 @@ test('after a (re)join the host resends the raids switch and the running round',
 
   const idle = host(createGame());
   idle.raidHost.resync(true);
-  assert.deepEqual(idle.sent, [{ event: 'raids', payload: { enabled: true } }], 'no round between rounds');
+  assert.deepEqual(idle.sent, [
+    { event: 'raids', payload: { enabled: true } },
+    { event: 'round', payload: { state: 'waiting' } },
+  ], 'no round yet');
+});
+
+test('the round is repeated for viewers who arrive later, and only every REPEAT_SECONDS', () => {
+  const REPEAT = REPEAT_SECONDS * 1000;
+  const game = createGame(() => 0.5);
+  const { sent, raidHost } = host(game);
+  const rounds = () => sent.splice(0).map((m) => [m.payload.state, m.payload.round, m.payload.ends_in]);
+  const run = (from: number, to: number) => {
+    for (let now = from; now < to; now += 100) raidHost.afterUpdate(now);
+  };
+
+  run(0, REPEAT);
+  assert.deepEqual(rounds(), []);
+  raidHost.afterUpdate(REPEAT);
+  assert.deepEqual(rounds(), [['waiting', undefined, undefined]], 'on the title card');
+
+  startRound(game);
+  game.elapsed = 0;
+  raidHost.afterUpdate(REPEAT + 5_000);
+  assert.deepEqual(rounds(), [['started', 1, 120]]);
+  game.elapsed = 10;
+  run(REPEAT + 5_100, 2 * REPEAT + 5_000);
+  assert.deepEqual(rounds(), [], 'counted from the last message');
+  raidHost.afterUpdate(2 * REPEAT + 5_000);
+  assert.deepEqual(rounds(), [['started', 1, 110]], 'with the time left now');
+
+  game.cracks = MAX_CRACKS;
+  update(game, [], 1 / 60);
+  const over = 2 * REPEAT + 6_000;
+  raidHost.afterUpdate(over);
+  assert.deepEqual(rounds(), [['ended', 1, undefined]]);
+  run(over + 100, over + REPEAT);
+  assert.deepEqual(rounds(), []);
+  raidHost.afterUpdate(over + REPEAT);
+  assert.deepEqual(rounds(), [['waiting', 1, undefined]], 'the results are sent only once');
 });
 
 test('the raids switch is broadcast', () => {

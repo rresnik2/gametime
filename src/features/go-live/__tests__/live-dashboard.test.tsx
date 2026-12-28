@@ -2,7 +2,8 @@ import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import type { ActiveStream } from '@/features/go-live/api';
-import { formatDuration, StreamDashboard } from '@/features/go-live/live-dashboard';
+import { formatDuration } from '@/features/go-live/format-duration';
+import { StreamDashboard } from '@/features/go-live/live-dashboard';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase } from '@/test/supabase';
 
@@ -27,10 +28,24 @@ function setUp() {
     data: { ingest_url: 'rtmps://x.global-contribute.live-video.net:443/app/', stream_key: 'sk_test', playback_url: null },
   });
   fakeSupabase.onRpc('end_my_stream', { data: 's-1' });
+  fakeSupabase.onRpc('get_stream_summary', { data: [summary()] });
 }
 
-const renderDashboard = (initial: ActiveStream = pending, onDone = jest.fn()) =>
-  renderWithApp(<StreamDashboard initial={initial} resumed={false} onDone={onDone} />, { session: fakeSession() });
+const summary = (overrides: Record<string, unknown> = {}) => ({
+  status: 'ended', started_at: '2026-12-21T20:00:00Z', ended_at: '2026-12-21T21:12:40Z', duration_seconds: 4360,
+  peak_viewer_count: 31, new_follower_count: 4, chat_message_count: 186, reaction_count: 1210, ...overrides,
+});
+const live = (): ActiveStream => ({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+const endedByRealtime = () =>
+  act(async () => {
+    fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'ended' });
+  });
+const summaryCalls = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'get_stream_summary');
+
+const renderDashboard = (initial: ActiveStream = pending, onDone = jest.fn(), onGoLiveAgain = jest.fn()) =>
+  renderWithApp(<StreamDashboard initial={initial} resumed={false} onDone={onDone} onGoLiveAgain={onGoLiveAgain} />, {
+    session: fakeSession(),
+  });
 
 describe('live dashboard (G3–G4, P3-APP-03)', () => {
   it('waits for OBS, then goes live when the webhook marks the stream live', async () => {
@@ -92,7 +107,8 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
     setUp();
     const user = userEvent.setup();
     const onDone = jest.fn();
-    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString(), viewerCount: 23 }, onDone);
+    const onGoLiveAgain = jest.fn();
+    await renderDashboard({ ...live(), viewerCount: 23 }, onDone, onGoLiveAgain);
 
     await user.press(await screen.findByRole('button', { name: 'End stream' }));
     expect(screen.getByRole('header', { name: 'End your stream?' })).toBeOnTheScreen();
@@ -104,19 +120,28 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
     const confirm = screen.getAllByRole('button', { name: 'End stream' });
     await user.press(confirm[confirm.length - 1]);
 
-    expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
-    expect(fakeSupabase.calls.rpc).toEqual([{ name: 'end_my_stream', args: { target: 's-1' } }]);
+    expect(await screen.findByRole('header', { name: 'Nice stream!' })).toBeOnTheScreen();
+    expect(fakeSupabase.calls.rpc).toEqual([
+      { name: 'end_my_stream', args: { target: 's-1' } },
+      { name: 'get_stream_summary', args: { stream_id: 's-1' } },
+    ]);
     await user.press(screen.getByRole('button', { name: 'Go live again' }));
-    expect(onDone).toHaveBeenCalled();
+    expect(onGoLiveAgain).toHaveBeenCalledTimes(1);
+    expect(onDone).not.toHaveBeenCalled();
+    await user.press(screen.getByRole('button', { name: 'Done' }));
+    expect(onDone).toHaveBeenCalledTimes(1);
   });
 
-  it('cancels a stream that is still waiting for OBS', async () => {
+  it('cancels a stream that is still waiting for OBS, with no stats to show', async () => {
     setUp();
+    fakeSupabase.onRpc('get_stream_summary', { data: [summary({ started_at: null, duration_seconds: null, peak_viewer_count: 0 })] });
     const user = userEvent.setup();
     await renderDashboard();
     await user.press(await screen.findByRole('button', { name: 'Cancel this stream' }));
     await user.press(screen.getByRole('button', { name: 'Cancel stream' }));
     expect(await screen.findByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+    expect(screen.getByText(/It didn.t go live/)).toBeOnTheScreen();
+    expect(screen.queryByText('streamed')).toBeNull();
   });
 
   it('shows the end when OBS stops or housekeeping ends the stream', async () => {
@@ -195,6 +220,67 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
       fakeSupabase.channelStatus('SUBSCRIBED');
     });
     expect(screen.getByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+  });
+
+  it('shows the stream\'s numbers, read with their labels (G5, P3-APP-04)', async () => {
+    setUp();
+    await renderDashboard(live());
+    await endedByRealtime();
+    for (const label of ['1:12:40 streamed', '31 peak viewers', '+4 new followers', '186 chat messages', '1.2K reactions']) {
+      expect(await screen.findByLabelText(label)).toBeOnTheScreen();
+    }
+    // Ended without End stream here: it may have been on purpose, in OBS or on another device.
+    expect(screen.getByText(/If you didn.t stop it yourself/)).toBeOnTheScreen();
+  });
+
+  it('uses the singular for one, and no plus sign for zero followers', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', {
+      data: [summary({ peak_viewer_count: 1, new_follower_count: 0, chat_message_count: 1, reaction_count: 0 })],
+    });
+    await renderDashboard(live());
+    await endedByRealtime();
+    for (const label of ['1 peak viewer', '0 new followers', '1 chat message', '0 reactions']) {
+      expect(await screen.findByLabelText(label)).toBeOnTheScreen();
+    }
+  });
+
+  it('says when the time limit ended the stream', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', { data: [summary({ duration_seconds: 4 * 3600 })] });
+    await renderDashboard(live());
+    await endedByRealtime();
+    expect(await screen.findByRole('header', { name: 'Stream ended: time limit' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('4:00:00 streamed')).toBeOnTheScreen();
+  });
+
+  it('shows dashes while the numbers load, with the buttons already working', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', (() => new Promise(() => undefined)) as never);
+    const user = userEvent.setup();
+    const onDone = jest.fn();
+    await renderDashboard(live(), onDone);
+    await endedByRealtime();
+    expect(await screen.findByLabelText('peak viewers: loading')).toBeOnTheScreen();
+    await user.press(screen.getByRole('button', { name: 'Done' }));
+    expect(onDone).toHaveBeenCalled();
+  });
+
+  it('offers to try again when the numbers can\'t load', async () => {
+    setUp();
+    fakeSupabase.onRpc('get_stream_summary', { error: { message: 'network' } });
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const user = userEvent.setup();
+    await renderDashboard(live());
+    await endedByRealtime();
+    expect(await screen.findByText(/Couldn.t load your stats/)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Go live again' })).toBeEnabled();
+
+    fakeSupabase.onRpc('get_stream_summary', { data: [summary()] });
+    await user.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByLabelText('31 peak viewers')).toBeOnTheScreen();
+    expect(summaryCalls()).toHaveLength(2);
+    warn.mockRestore();
   });
 
   it('formats the duration', () => {
