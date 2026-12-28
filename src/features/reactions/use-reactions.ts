@@ -125,7 +125,10 @@ export function useReactions(streamId: string, active: boolean): Reactions {
       if (error) throw error;
     })().catch((error) => {
       console.warn('Sending a heart failed', error);
-      add(-1);
+      // Not `add()`: the viewer may have swiped on, and that would reset the next stream's count.
+      setState((s) =>
+        s.streamId === streamId && s.count !== undefined ? { ...s, count: Math.max(0, s.count - 1) } : s,
+      );
     });
     return true;
   }, [active, viewerId, streamId, update, add]);
