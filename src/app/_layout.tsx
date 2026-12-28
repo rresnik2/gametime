@@ -56,7 +56,8 @@ export default function RootLayout() {
             <Stack.Screen name="onboarding" />
             <Stack.Screen name="auth" />
             <Stack.Screen name="u/[username]" />
-            <Stack.Screen name="game/[slug]" />
+            <Stack.Screen name="game/[slug]/index" />
+            <Stack.Screen name="game/[slug]/watch" />
             <Stack.Screen name="profile/edit" />
             <Stack.Screen name="settings/index" />
             <Stack.Screen name="settings/blocked" />
