@@ -60,7 +60,6 @@ export async function fetchActiveStream(userId: string): Promise<ActiveStream | 
   return data ? toActive(data as ActiveRow) : null;
 }
 
-/** The title as it will be saved: trimmed, and an error message if it can't be. */
 /** One stream of the user's, as it is now (the dashboard refetches it after missing Realtime updates). */
 export async function fetchStream(streamId: string): Promise<ActiveStream | null> {
   const { data, error } = await getSupabase().from('streams').select(ACTIVE_COLUMNS).eq('id', streamId).maybeSingle();
@@ -68,6 +67,7 @@ export async function fetchStream(streamId: string): Promise<ActiveStream | null
   return data ? toActive(data as ActiveRow) : null;
 }
 
+/** The title as it will be saved: trimmed, and an error message if it can't be. */
 export function titleError(title: string): string | null {
   const trimmed = title.trim();
   if (!trimmed) return 'Give your stream a title.';
@@ -121,4 +121,30 @@ export async function endMyStream(streamId: string): Promise<string | null> {
   const { data, error } = await getSupabase().rpc('end_my_stream', { target: streamId });
   if (error) throw error;
   return data ?? null;
+}
+
+/** A finished stream's numbers, for its streamer only (P3-APP-04). */
+export type StreamSummary = {
+  /** Null when the stream never went live. */
+  durationSeconds: number | null;
+  peakViewers: number;
+  newFollowers: number;
+  chatMessages: number;
+  reactions: number;
+};
+
+/** `get_stream_summary` (P3-DATA-05): refused with 42501 for anyone but the streamer. */
+export async function fetchStreamSummary(streamId: string): Promise<StreamSummary> {
+  const { data, error } = await getSupabase().rpc('get_stream_summary', { stream_id: streamId });
+  if (error) throw error;
+  const row = data?.[0];
+  if (!row) throw new Error('get_stream_summary returned nothing');
+  return {
+    // The generated type says number, but it is null for a stream that never went live.
+    durationSeconds: row.duration_seconds as number | null,
+    peakViewers: row.peak_viewer_count,
+    newFollowers: row.new_follower_count,
+    chatMessages: row.chat_message_count,
+    reactions: row.reaction_count,
+  };
 }

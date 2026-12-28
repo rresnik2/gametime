@@ -70,8 +70,8 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
   stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
   invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
-  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
-  the summary screen is P3-APP-04
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. The
+  summary screen (P3-APP-04, #42) is #217, stacked on #193
 - [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
 - [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
   for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
@@ -99,7 +99,7 @@ hosted project yet: merge and push #216's older `20261220000300` first
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
-- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #202:
+- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026 (#222):
   `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts
   float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)
 - [ ] **P3-APP-15 Raid button and sheet (#106)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on #44's PR:
@@ -130,6 +130,11 @@ one's base is `main` before merging, see AGENTS.md)
 - [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
+  `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
+  "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
+  pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
+  page (#47) use them
 - [x] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
   shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
   counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared

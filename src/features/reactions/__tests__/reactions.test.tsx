@@ -18,12 +18,14 @@ jest.mock('@/features/player/stream-player', () => {
 const ROW = feedRow({ playback_url: 'https://x.test/1.m3u8' });
 const ME = 'me';
 
-function Card({ active = true, reducedMotion = false }: { active?: boolean; reducedMotion?: boolean }) {
-  const reactions = useReactions(ROW.stream_id, active);
+type CardProps = { active?: boolean; reducedMotion?: boolean; row?: typeof ROW };
+
+function Card({ active = true, reducedMotion = false, row = ROW }: CardProps) {
+  const reactions = useReactions(row.stream_id, active);
   const none = () => undefined;
   return (
     <StreamCard
-      item={ROW} height={800} active mounted playbackAllowed muted onMutedChange={none} bottomInset={0}
+      item={row} height={800} active mounted playbackAllowed muted onMutedChange={none} bottomInset={0}
       reducedMotion={reducedMotion} onFollow={none} onOpenProfile={none} onEnded={none} onAdvance={none} reactions={reactions}
     />
   );
@@ -127,6 +129,26 @@ it("takes the count back when a heart isn't saved", async () => {
   await renderReady();
   await fireEvent.press(heart('5'));
   await waitFor(() => heart('5'));
+});
+
+it("leaves the next stream's count alone when a heart fails after swiping on", async () => {
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  let fail = () => undefined as void;
+  const saving = new Promise<{ error: { message: string } }>((resolve) => {
+    fail = () => resolve({ error: { message: 'offline' } });
+  });
+  const next = feedRow({ stream_id: 'next-stream', playback_url: 'https://x.test/2.m3u8' });
+  fakeSupabase.onTable('reactions', (q) => {
+    if (q.action === 'insert') return saving;
+    return { count: q.filters.some((f) => f.value === next.stream_id) ? 9 : 5 };
+  });
+  const view = await renderReady();
+  await fireEvent.press(heart('5'));
+  await view.rerender(<Card row={next} />);
+  await waitFor(() => heart('9'));
+  await act(async () => fail());
+  expect(console.warn).toHaveBeenCalledWith('Sending a heart failed', { message: 'offline' });
+  expect(heart('9')).toBeOnTheScreen();
 });
 
 it('opens sign-up when signed out, once, even when held', async () => {
