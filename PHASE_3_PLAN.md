@@ -125,8 +125,8 @@ one's base is `main` before merging, see AGENTS.md)
   028's Dec 21, 2026 amendment). Migration `20261221000300`; the ones before it are on the hosted project (Dec 24, 2026)
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] **P3-APP-09 game page and filtered feed (#47)**, Reece's ticket taken by Sudip Dec 23, 2026, stacked on
-  #219: `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
+- [ ] **P3-APP-09 game page and filtered feed (#47)**, Reece's ticket taken by Sudip Dec 23, 2026
+  (#220): `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
   "Add to my games", and "Go live with <game>". A stream opens the feed filtered to the game, starting there.
   **Left:** a run against a real Supabase and a check on a phone
 - [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026 (#219):
