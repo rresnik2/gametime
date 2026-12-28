@@ -99,11 +99,15 @@ hosted project yet: merge and push #216's older `20261220000300` first
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-APP-13 chat filter settings (#51), Reece's ticket taken by Sudip Dec 13, 2026 (#203):**
+  `/settings/chat-filters` (hi-fi P6) with the two switches, each saved at once (flips back with "Couldn't save. Try again."
+  on failure), and a "Chat filters for my streams" row in Settings for 16+ accounts. The live
+  dashboard's stream card links there too ("Chat filters", X4)
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
-  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
-  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
+  row is #203 (#51). **Left:** the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
   check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
 - [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
