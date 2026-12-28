@@ -157,6 +157,21 @@ describe('Go Live setup (G1, P3-APP-01)', () => {
     expect(screen.getByRole('radio', { name: 'Puzzle' })).toBeChecked();
   });
 
+  it('picks the game asked for while the form is already open, and keeps the title', async () => {
+    answer();
+    const user = userEvent.setup();
+    const view = await renderSetup();
+    await user.type(await screen.findByLabelText('Stream title'), 'Ranked grind');
+    await user.press(screen.getByRole('radio', { name: 'Ringward' }));
+
+    setSearchParams({ game: PUZZLE.id });
+    await view.rerender(<StreamSetup />);
+    expect(await screen.findByRole('radio', { name: 'Puzzle' })).toBeChecked();
+    expect(screen.getByLabelText('Stream title')).toHaveDisplayValue('Ranked grind');
+    // Cleared, so asking for the same game again works.
+    expect(mockRouter.setParams).toHaveBeenCalledWith({ game: undefined });
+  });
+
   it('says so when creating fails, and keeps the form', async () => {
     answer({ insert: () => ({ error: { message: 'network' } }) });
     const user = userEvent.setup();

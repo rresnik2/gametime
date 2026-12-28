@@ -4,6 +4,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 import type { ActiveStream } from '@/features/go-live/api';
 import { formatDuration } from '@/features/go-live/format-duration';
 import { StreamDashboard } from '@/features/go-live/live-dashboard';
+import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase } from '@/test/supabase';
 
@@ -81,6 +82,14 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
     await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString() });
     await screen.findByRole('header', { name: "You're live" });
     expect(screen.queryByText("You're live!")).toBeNull();
+  });
+
+  it('links to the chat filters while live (X4, P3-APP-13)', async () => {
+    setUp();
+    const user = userEvent.setup();
+    await renderDashboard({ ...pending, status: 'live', startedAt: new Date().toISOString() });
+    await user.press(await screen.findByRole('link', { name: 'Chat filters' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/settings/chat-filters');
   });
 
   it('ignores updates for other streams', async () => {
