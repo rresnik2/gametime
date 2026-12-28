@@ -6,7 +6,7 @@ import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { onBlockChange } from '@/features/safety/api';
 
-import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
+import { fetchFeedPage, fetchGameFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
 import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
 
 export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
@@ -22,10 +22,11 @@ function withoutBlockedSince(page: FeedRow[], changes: { userId: string; blocked
  * The Live tab's list (P2-APP-04): pages of `get_feed` for the mode, kept up to date by Realtime
  * (`streams` is in the publication): viewer counts change and ended streams are marked
  * (P2-VID-03). Signed-out viewers send their device's favorite games (decision 004).
+ * With a `gameId` it's that game's live streams instead, and the mode doesn't matter (P3-APP-09).
  * `live` is false while the Live tab is out of view; the Realtime channel is closed then.
  * The returned object and its functions keep their identity between renders.
  */
-export function useFeed(mode: FeedMode, live = true) {
+export function useFeed(mode: FeedMode, live = true, gameId?: string) {
   const { session, loading: authLoading } = useAuth();
   const signedIn = !!session;
   const [items, setItems] = useState<FeedItem[]>([]);
@@ -46,7 +47,7 @@ export function useFeed(mode: FeedMode, live = true) {
     async (kind: 'initial' | 'refresh'): Promise<boolean> => {
       if (authLoading) return false;
       const gen = ++generation.current;
-      if (mode === 'following' && !signedIn) {
+      if (!gameId && mode === 'following' && !signedIn) {
         setItems([]);
         setStatus('signed-out');
         setRefreshing(false);
@@ -59,7 +60,9 @@ export function useFeed(mode: FeedMode, live = true) {
       try {
         const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
         const asked = blockLog.current.length;
-        const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
+        const page = gameId
+          ? await fetchGameFeedPage(gameId, null)
+          : await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
         if (gen !== generation.current) return false;
         setItems(withoutBlockedSince(page, blockLog.current.slice(asked)));
         setHasMore(page.length === FEED_PAGE_SIZE);
@@ -74,7 +77,7 @@ export function useFeed(mode: FeedMode, live = true) {
         if (gen === generation.current) setRefreshing(false);
       }
     },
-    [mode, signedIn, authLoading],
+    [mode, signedIn, authLoading, gameId],
   );
 
   const loadMore = useCallback(async () => {
@@ -85,7 +88,9 @@ export function useFeed(mode: FeedMode, live = true) {
     try {
       const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
       const asked = blockLog.current.length;
-      const page = await fetchFeedPage({ mode, cursor: last.next_cursor, favoriteGameIds });
+      const page = gameId
+        ? await fetchGameFeedPage(gameId, last.next_cursor)
+        : await fetchFeedPage({ mode, cursor: last.next_cursor, favoriteGameIds });
       if (gen !== generation.current) return;
       const shown = withoutBlockedSince(page, blockLog.current.slice(asked));
       setItems((current) => appendPage(current, shown));
@@ -95,7 +100,7 @@ export function useFeed(mode: FeedMode, live = true) {
     } finally {
       loadingMore.current = false;
     }
-  }, [items, hasMore, status, mode, signedIn]);
+  }, [items, hasMore, status, mode, signedIn, gameId]);
 
   useEffect(() => {
     // Fetching is the point of this effect; state updates arrive after the request.
@@ -158,7 +163,7 @@ export function useFeed(mode: FeedMode, live = true) {
   const retry = useCallback(() => load('initial'), [load]);
 
   return useMemo(
-    () => ({ items, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
-    [items, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
+    () => ({ items, hasMore, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
+    [items, hasMore, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
   );
 }
