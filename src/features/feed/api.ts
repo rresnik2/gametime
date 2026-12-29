@@ -20,6 +20,17 @@ export async function fetchFeedPage(options: {
   return data ?? [];
 }
 
+/** One page of a game's live streams, most viewers first, as feed rows (P3-APP-09's filtered feed). */
+export async function fetchGameFeedPage(gameId: string, cursor: string | null): Promise<FeedRow[]> {
+  const { data, error } = await getSupabase().rpc('get_live_streams', {
+    game: gameId,
+    cursor: cursor || undefined,
+    page_size: FEED_PAGE_SIZE,
+  });
+  if (error) throw error;
+  return (data ?? []).map((row) => ({ ...row, score: 0 }));
+}
+
 /**
  * One live stream as a feed row, for opening the feed at a stream that isn't in the loaded pages
  * (a profile's LIVE badge, P2-APP-06). Null if it isn't live any more.

@@ -14,8 +14,8 @@ jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabase
 
 let feed: ReturnType<typeof useFeed>;
 
-function Harness() {
-  const value = useFeed('for_you');
+function Harness({ gameId }: { gameId?: string }) {
+  const value = useFeed('for_you', true, gameId);
   useEffect(() => {
     feed = value;
   });
@@ -44,18 +44,21 @@ it("takes a blocked streamer's streams out of the feed at once (P3-APP-11)", asy
   expect(screen.getByTestId('items')).toHaveTextContent('kartqueen');
 });
 
-it("doesn't bring a streamer back from a page that was requested before the block (P3-APP-11)", async () => {
+it.each([
+  ['the main feed', 'get_feed', undefined],
+  ["a game's feed (P3-APP-09)", 'get_live_streams', 'game-1'],
+])("doesn't bring a streamer back from a page that was requested before the block (P3-APP-11): %s", async (_, rpc, gameId) => {
   const first = Array.from({ length: FEED_PAGE_SIZE }, (_, i) =>
     feedRow({ stream_id: `s${i}`, streamer_id: `id-${i}`, streamer_username: `user${i}`, next_cursor: `c${i}` }),
   );
   let answer!: (r: FakeResult) => void;
-  fakeSupabase.onRpc('get_feed', () =>
-    fakeSupabase.calls.rpc.filter((c) => c.name === 'get_feed').length === 1
+  fakeSupabase.onRpc(rpc, () =>
+    fakeSupabase.calls.rpc.filter((c) => c.name === rpc).length === 1
       ? { data: first }
       : new Promise<FakeResult>((resolve) => (answer = resolve)),
   );
   fakeSupabase.onTable('blocks', { error: null });
-  await renderWithApp(<Harness />, { session: fakeSession('me') });
+  await renderWithApp(<Harness gameId={gameId} />, { session: fakeSession('me') });
   await waitFor(() => expect(feed.items).toHaveLength(FEED_PAGE_SIZE));
 
   await act(async () => {

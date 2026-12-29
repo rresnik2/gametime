@@ -99,6 +99,10 @@ hosted project yet: merge and push #216's older `20261220000300` first
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-APP-13 chat filter settings (#51), Reece's ticket taken by Sudip Dec 13, 2026 (#203):**
+  `/settings/chat-filters` (hi-fi P6) with the two switches, each saved at once (flips back with "Couldn't save. Try again."
+  on failure), and a "Chat filters for my streams" row in Settings for 16+ accounts. The live
+  dashboard's stream card links there too ("Chat filters", X4)
 - [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026 (#222):
   `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts
   float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)
@@ -107,8 +111,8 @@ one's base is `main` before merging, see AGENTS.md)
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
-  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. **Left:** the chat
-  filter row (#51), the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
+  row is #203 (#51). **Left:** the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
   check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
 - [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
@@ -126,8 +130,19 @@ one's base is `main` before merging, see AGENTS.md)
 - [x] #181 Biosphere host sign-in and omens (#132; decision 031); Sudip ran it end to end on local
   Supabase on Dec 20, 2026
 - [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
+- [ ] #215 End stream also stops the broadcast at IVS (follow-up to #193's review; decision
+  028's Dec 21, 2026 amendment). Migration `20261221000300`; the ones before it are on the hosted project (Dec 24, 2026)
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
+- [ ] **P3-APP-09 game page and filtered feed (#47)**, Reece's ticket taken by Sudip Dec 23, 2026
+  (#220): `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
+  "Add to my games", and "Go live with <game>". A stream opens the feed filtered to the game, starting there.
+  **Left:** a run against a real Supabase and a check on a phone
+- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026 (#219):
+  `src/features/discover/` (hi-fi D1, D1b; wireframe X2). "Live now" row (top 20 by viewers; a card opens the
+  feed at that stream) and the game tiles: originals, then favorites, then by live count. Read again every 30 s
+  while the tab is on screen. Tiles open the game page (#47). **Left:** a run
+  against a real Supabase and a check on a phone
 - [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
   `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
   "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,

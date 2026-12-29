@@ -147,6 +147,16 @@ function SetupForm({
   const [saving, setSaving] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
 
+  // "Go live with <game>" (the game page, P3-APP-09) can come while this form is already open in its
+  // tab. The param is cleared once used, so asking for the same game again works too.
+  const { game: asked } = useLocalSearchParams<{ game?: string }>();
+  useEffect(() => {
+    if (!asked) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (games.some((g) => g.id === asked)) setGameId(asked);
+    router.setParams({ game: undefined });
+  }, [asked, games]);
+
   // Favorites first (account and device picks), then the rest in the list's own order.
   const ordered = useMemo(() => {
     const fav = new Set(favorites);
