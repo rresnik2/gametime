@@ -133,6 +133,7 @@ outside the repo that you delete afterwards, so the value never lands in shell h
 |---|---|---|
 | `create-live-stream` | `IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY` (IAM user for IVS, #71); optional `IVS_AWS_REGION` (default `us-west-2`) | Called by the app with the user's JWT |
 | `video-webhook` | `VIDEO_WEBHOOK_SECRET` (the same value goes in the EventBridge connection's `x-gametime-webhook-secret` header) | `verify_jwt = false`; called by EventBridge |
+| `ringward-launch`, `biosphere-omen` | None | Called by the app with the user's JWT; need migrations `20261208000300` and `20261209000300` |
 
 After deploying, `npx supabase functions list --project-ref ptswfeemhjkbmhgrjdqj` shows the new
 version, and the function's logs are in the dashboard (Edge Functions → the function → Logs).

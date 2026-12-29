@@ -46,8 +46,9 @@ Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded her
 
 **Merged Dec 11, 2026** (Sudip's PRs, reviewed and merged by Reece). Their five migrations
 (`20261209000100`, `000200`, `000300`, `000500`, `000700`) are on the hosted project (checked Dec 12,
-2026). **No Edge Function is deployed yet:** `stop-streams`, `ringward-launch`, `biosphere-omen` and the
-updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS secrets (#180)
+2026). **Edge Functions:** `ringward-launch` and `biosphere-omen` are deployed (Dec 28, 2026); both refuse
+signed-out callers, and no real launch or omen has been sent in production yet. `create-live-stream`,
+`video-webhook` and `stop-streams` are **not deployed**: they wait for the IVS secrets (#180)
 - [x] #173 Edge Functions in CI and the deploy runbook (#70)
 - [x] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
   Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
@@ -71,7 +72,7 @@ updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS
   stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
   invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
   tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. The
-  summary screen (P3-APP-04, #42) is #217, stacked on #193
+  summary screen (P3-APP-04, #42) is #217, merged Dec 24, 2026
 - [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
 - [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
   for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
@@ -101,18 +102,18 @@ built-in chat filter (`20261221000100`) is on for every stream in production
 
 **Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
 one's base is `main` before merging, see AGENTS.md)
-- [ ] **P3-APP-13 chat filter settings (#51), Reece's ticket taken by Sudip Dec 13, 2026 (#203):**
+- [x] **P3-APP-13 chat filter settings (#51), merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 13, 2026 (#203):**
   `/settings/chat-filters` (hi-fi P6) with the two switches, each saved at once (flips back with "Couldn't save. Try again."
   on failure), and a "Chat filters for my streams" row in Settings for 16+ accounts. The live
   dashboard's stream card links there too ("Chat filters", X4)
-- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026 (#222):
+- [x] **P3-APP-06 reactions (#44)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 23, 2026 (#222):
   `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts
   float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)
-- [ ] **P3-APP-15 Raid button and sheet (#106)**, Reece's ticket taken by Sudip Dec 23, 2026 (#223):
+- [x] **P3-APP-15 Raid button and sheet (#106)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 23, 2026 (#223):
   `src/features/raids/` (hi-fi RD1 to RD6). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
-- [ ] **P3-APP-16 Omen button and sheet (#127)**, Reece's ticket taken by Sudip Dec 24, 2026 (#225):
+- [x] **P3-APP-16 Omen button and sheet (#127)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 24, 2026 (#225):
   `src/features/omens/` (hi-fi OM1 to OM4). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
-- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
+- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202, merged Dec 24, 2026; #49 stays open for what's left):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
   Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
