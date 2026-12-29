@@ -64,7 +64,8 @@ Partner ──input {turn, targetAngle} 30 Hz──▶ Host ──state 20 Hz─
   event `omen` with `{ request_id, viewer_id, kind, kingdom, by }`, `by` being the username
   from `profiles`. The host must still check the kingdom against its living kingdoms and run the
   request through the adapter's `omen` action (its own cooldown and budget). The host side is
-  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16.
+  below (P3-GAME-08, #132); the app's Omen sheet is P3-APP-16
+  (`src/features/omens/`).
 
   **The host page (P3-GAME-08, Dec 9, 2026; [decision 031](../decisions/031-biosphere-host-panel.md)):**
   H opens the host panel in its own window (out of the OBS capture). Messages, payloads in snake_case:
@@ -153,7 +154,9 @@ Viewers watch the stream a few seconds behind the host (D1: about 2–5 s in low
 ## In the GameTime app
 When the playing stream's game is Ringward, the action rail gets a **Raid** button that opens a
 bottom sheet: the 12-slot ring (same layout as the rim ticks in the game), a cooldown ring, and
-"your cannonball is Nth in line". Slots are 44 pt targets. The sheet only appears while a round is on.
+"your cannonball is Nth in line". Slots are 44 pt targets. Built in P3-APP-15 (`src/features/raids/`): between
+rounds the button stays and the sheet waits for the next one (hi-fi RD5). Until the host has said
+whether a round is on, the sheet accepts a throw and learns it from the host's answer.
 
 ## Hosting
 - The game is a static Vite build on its own Vercel project (README → "Deploying the game to

@@ -39,7 +39,15 @@ type StorageHandler = (call: StorageCall) => FakeResult | Promise<FakeResult>;
 type AuthListener = (event: string, session: Session | null) => void;
 type ChangeFilter = { event: string; schema?: string; table?: string };
 type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
-type FakeChannel = { topic: string; open: boolean; changes: ChangeListener[]; onStatus?: (status: string) => void };
+type BroadcastListener = { event: string; callback: (message: { payload: unknown }) => void };
+type FakeChannel = {
+  topic: string;
+  private: boolean;
+  open: boolean;
+  changes: ChangeListener[];
+  broadcasts: BroadcastListener[];
+  onStatus?: (status: string) => void;
+};
 
 const FILTERS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'match', 'not', 'or'];
 const MODIFIERS = ['order', 'limit', 'range', 'abortSignal'];
@@ -125,15 +133,16 @@ function emit(event: string, session: Session | null) {
 }
 
 function createClient() {
-  const channel = (topic: string) => {
+  const channel = (topic: string, options?: { config?: { private?: boolean } }) => {
     state.calls.channels.push(topic);
-    const fake: FakeChannel = { topic, open: true, changes: [] };
+    const fake: FakeChannel = { topic, private: !!options?.config?.private, open: true, changes: [], broadcasts: [] };
     state.channels.push(fake);
     const ch = {
       topic,
       fake,
-      on: (type: string, filter: ChangeFilter, callback: ChangeListener['callback']) => {
+      on: (type: string, filter: ChangeFilter, callback: ChangeListener['callback'] & BroadcastListener['callback']) => {
         if (type === 'postgres_changes') fake.changes.push({ filter, callback });
+        if (type === 'broadcast') fake.broadcasts.push({ event: filter.event, callback });
         return ch;
       },
       subscribe: (onStatus?: (status: string) => void) => {
@@ -177,6 +186,7 @@ function createClient() {
       },
     },
     channel,
+    realtime: { setAuth: async () => undefined },
     removeChannel: async (ch: { fake?: FakeChannel }) => {
       if (ch.fake) ch.fake.open = false;
       return 'ok';
@@ -253,6 +263,13 @@ export const fakeSupabase = {
         if (filter.event !== '*' && filter.event !== event) continue;
         callback({ eventType: event, new: row });
       }
+    }
+  },
+  /** Delivers a broadcast to every open private channel on `topic`, as the game's host would send it. */
+  broadcast(topic: string, event: string, payload: Record<string, unknown>) {
+    for (const ch of state.channels) {
+      if (!ch.open || !ch.private || ch.topic !== topic) continue;
+      for (const listener of ch.broadcasts) if (listener.event === event) listener.callback({ payload });
     }
   },
   /** Reports a channel status (`SUBSCRIBED` after a (re)connect) to every open channel, as Realtime would. */

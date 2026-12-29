@@ -10,6 +10,9 @@ import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
 import type { PlayerPhase } from '@/features/player/player-state';
+import { DoubleTapArea, HeartButton, HeartLayer, type HeartLayerHandle } from '@/features/reactions/hearts';
+import type { Reactions } from '@/features/reactions/use-reactions';
+import { GameActions } from '@/features/viewer-actions/game-actions';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
 
 import { isLandscape, type FeedItem } from './feed-list';
@@ -43,6 +46,10 @@ type Props = {
   /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
   chatDocked?: boolean;
   onChatOpenChange?: (open: boolean) => void;
+  /** The on-screen card's hearts (P3-APP-06); other cards have none. */
+  reactions?: Reactions;
+  /** Offers the game's own actions on the rail (Raid or Omen): the on-screen card, while it's live. */
+  gameActions?: boolean;
   /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */
   onMore?: (item: FeedItem) => void;
   /** Long-press on a chat message: report or block its author (R0). */
@@ -73,29 +80,37 @@ export function StreamCard({
   chatOpen = false,
   chatDocked = false,
   onChatOpenChange,
+  reactions,
+  gameActions = false,
   onMore,
   onMessageActions,
 }: Props) {
   const [aspect, setAspect] = useState<number | undefined>(undefined);
   const landscape = isLandscape(item.orientation, aspect);
+  const hearts = useRef<HeartLayerHandle>(null);
+  const sendHeart = (from: Parameters<HeartLayerHandle['float']>[0]) => {
+    if (reactions?.react()) hearts.current?.float(from);
+  };
 
   return (
     <View style={[styles.card, { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface }]}>
       {mounted && item.playback_url && !item.ended ? (
-        <StreamPlayer
-          uri={item.playback_url}
-          active={active && playbackAllowed}
-          muted={muted}
-          onMutedChange={onMutedChange}
-          contentFit={landscape ? 'contain' : 'cover'}
-          onAspectRatio={setAspect}
-          showMuteControl={false}
-          onPhaseChange={(phase: PlayerPhase) => {
-            if (phase === 'ended') onEnded(item.stream_id);
-            if (phase === 'playing' && active) onPlaying?.(item.stream_id);
-          }}
-          style={StyleSheet.absoluteFill}
-        />
+        <DoubleTapArea onDoubleTap={sendHeart}>
+          <StreamPlayer
+            uri={item.playback_url}
+            active={active && playbackAllowed}
+            muted={muted}
+            onMutedChange={onMutedChange}
+            contentFit={landscape ? 'contain' : 'cover'}
+            onAspectRatio={setAspect}
+            showMuteControl={false}
+            onPhaseChange={(phase: PlayerPhase) => {
+              if (phase === 'ended') onEnded(item.stream_id);
+              if (phase === 'playing' && active) onPlaying?.(item.stream_id);
+            }}
+            style={StyleSheet.absoluteFill}
+          />
+        </DoubleTapArea>
       ) : null}
 
       {/* Bottom scrim so the text reads over any video. */}
@@ -136,6 +151,9 @@ export function StreamCard({
           <GameChip name={item.game_name} color={item.game_color} />
         </View>
         <View style={styles.rail}>
+          {gameActions && !item.ended ? (
+            <GameActions streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
+          ) : null}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
@@ -145,6 +163,7 @@ export function StreamCard({
             <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
             <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
           </Pressable>
+          {reactions ? <HeartButton reactions={reactions} onSend={() => sendHeart('rail')} /> : null}
           {chat && !chatDocked ? (
             <Pressable
               accessibilityRole="button"
@@ -177,6 +196,10 @@ export function StreamCard({
           ) : null}
         </View>
       </View>
+
+      {reactions && !item.ended ? (
+        <HeartLayer ref={hearts} onHeart={reactions.onHeart} reducedMotion={reducedMotion} bottomInset={bottomInset} />
+      ) : null}
 
       {item.ended ? (
         <EndedOverlay
@@ -272,7 +295,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   meta: { flex: 1, gap: spacing.sm },
-  rail: { gap: spacing.lg, alignItems: 'center' },
+  rail: { gap: spacing.md, alignItems: 'center' },
   streamer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   railButton: {
     minWidth: minTouchTarget,
