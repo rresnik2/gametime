@@ -10,6 +10,7 @@ import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
 import type { PlayerPhase } from '@/features/player/player-state';
+import { RaidControl } from '@/features/raids/raid-control';
 import { DoubleTapArea, HeartButton, HeartLayer, type HeartLayerHandle } from '@/features/reactions/hearts';
 import type { Reactions } from '@/features/reactions/use-reactions';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
@@ -47,6 +48,8 @@ type Props = {
   onChatOpenChange?: (open: boolean) => void;
   /** The on-screen card's hearts (P3-APP-06); other cards have none. */
   reactions?: Reactions;
+  /** Offers the game's own actions on the rail (Raid, P3-APP-15): the on-screen card, while it's live. */
+  gameActions?: boolean;
   /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */
   onMore?: (item: FeedItem) => void;
   /** Long-press on a chat message: report or block its author (R0). */
@@ -78,6 +81,7 @@ export function StreamCard({
   chatDocked = false,
   onChatOpenChange,
   reactions,
+  gameActions = false,
   onMore,
   onMessageActions,
 }: Props) {
@@ -147,6 +151,9 @@ export function StreamCard({
           <GameChip name={item.game_name} color={item.game_color} />
         </View>
         <View style={styles.rail}>
+          {gameActions && !item.ended ? (
+            <RaidControl streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
+          ) : null}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
@@ -288,7 +295,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   meta: { flex: 1, gap: spacing.sm },
-  rail: { gap: spacing.lg, alignItems: 'center' },
+  rail: { gap: spacing.md, alignItems: 'center' },
   streamer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   railButton: {
     minWidth: minTouchTarget,
