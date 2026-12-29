@@ -10,9 +10,9 @@ import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
 import type { PlayerPhase } from '@/features/player/player-state';
-import { RaidControl } from '@/features/raids/raid-control';
 import { DoubleTapArea, HeartButton, HeartLayer, type HeartLayerHandle } from '@/features/reactions/hearts';
 import type { Reactions } from '@/features/reactions/use-reactions';
+import { GameActions } from '@/features/viewer-actions/game-actions';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
 
 import { isLandscape, type FeedItem } from './feed-list';
@@ -48,7 +48,7 @@ type Props = {
   onChatOpenChange?: (open: boolean) => void;
   /** The on-screen card's hearts (P3-APP-06); other cards have none. */
   reactions?: Reactions;
-  /** Offers the game's own actions on the rail (Raid, P3-APP-15): the on-screen card, while it's live. */
+  /** Offers the game's own actions on the rail (Raid or Omen): the on-screen card, while it's live. */
   gameActions?: boolean;
   /** The rail's ⋯: report or block the streamer (W4, P3-APP-11). Left out for your own stream. */
   onMore?: (item: FeedItem) => void;
@@ -152,7 +152,7 @@ export function StreamCard({
         </View>
         <View style={styles.rail}>
           {gameActions && !item.ended ? (
-            <RaidControl streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
+            <GameActions streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
           ) : null}
           <Pressable
             accessibilityRole="button"
