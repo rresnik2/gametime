@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 
 import { clearAuthorCache } from '@/features/chat/api';
 import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { showProfileEdit } from '@/features/profile/edit-api';
 import { blockUser, unblockUser } from '@/features/safety/api';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
@@ -200,6 +201,23 @@ describe('send', () => {
       fakeSupabase.realtime('chat_messages', 'INSERT', { id: 9, stream_id: 's1', user_id: 'me', text: 'hello 🔥', created_at: '2026-12-12T20:01:00Z' });
     });
     expect(latest.messages.filter((m) => m.id === 9)).toHaveLength(1);
+  });
+
+  it('sends under your new username after you change it', async () => {
+    let id = 0;
+    fakeSupabase.onTable('chat_messages', (q: TableQuery) =>
+      q.action === 'insert'
+        ? { data: { id: ++id, stream_id: 's1', user_id: 'me', text: 'hello', created_at: `2026-12-12T20:01:0${id}Z` } }
+        : { data: [] },
+    );
+    fakeSupabase.onTable('blocks', { data: [] });
+    answerProfiles();
+    await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+    await act(async () => void (await latest.send('hello')));
+    await act(async () => showProfileEdit('me', { username: 'new_me', bio: null, avatarUrl: null, games: [] }));
+    await act(async () => void (await latest.send('hello')));
+    expect(latest.messages.map((m) => m.username)).toEqual(['sudip', 'new_me']);
   });
 
   it("doesn't add a message to the next stream's chat when the viewer moved on while it was sending", async () => {
