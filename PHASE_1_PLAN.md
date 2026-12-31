@@ -16,7 +16,7 @@ has a deployable skeleton app that CI builds on every pull request.
 
 ---
 
-## Status (updated Dec 9, 2026)
+## Status (updated Dec 30, 2026)
 
 Update this list in the same PR as the work.
 
@@ -55,7 +55,8 @@ Update this list in the same PR as the work.
 - [x] **Ringward CI and previews (P2-OPS-01, #36):** CI job "Game" builds it and publishes `ringward-dist`; every PR gets a `Vercel – ringward` preview check (passing on #135, Dec 1, 2026). `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are set in its Vercel project for Production and Preview (public values only), ready for host sign-in (#103)
 - [x] **Game sessions and Realtime channel policies (P2-DATA-08, #102):** `game_sessions` table and the `ringward:` / `ringward-duo:` channel policies, with pgTAP tests ([as built](docs/game/hosting-and-interaction.md)); the CI database job starts Realtime so `realtime.messages` exists. Merged Nov 30, 2026 (#123) and pushed to the hosted project the same day (migration `20261129000000`; `db lint --remote` clean)
 - [ ] **Ringward core loop (P2-GAME-02, #28):** three of its four items are done: the full loop with a visible score and goal, win/lose cards (a raid win names how many throwers were beaten), and the original name, rules and art (final art drawn in code since #188, Dec 10, 2026). Measured Nov 29, 2026: a steady 60 fps at 1080p (1.25× scaling) in Chrome on an AMD Vega 10 laptop iGPU, solo, duo and FRENZY!, after moving the sepia wash into CSS. `?fps` (or F) shows a frame-rate meter. Left: check 60 fps on the OBS capture machine (Sudip: Chrome full screen at 1920×1080, https://ringward-umber.vercel.app/?fps&autopilot&viewers=20 for about 30 s, post the fps and slowest frame on #28); not run yet
-- [ ] Game (Sudip): stream the greybox through OBS into the app once to check it reads on a phone (exit criterion 8; needs the D1 spike) with a portrait OBS canvas. `?autopilot` makes it play itself for the test
+- [x] Game (Sudip): streamed through OBS into the app and read on an Android phone on Dec 14, 2026, over the no-IVS demo path ([decision 033](docs/decisions/033-demo-streams-without-ivs.md)), and passed the 5-second test (#205; notes in [docs/game/design.md](docs/game/design.md)). Exit criterion 8 is met
+- [x] **Age check no longer public** (Dec 30, 2026): `can_stream()` let anyone ask whether a user is 16+ over the Data API. Migration `20261230000100` moves it to `private`; push it to the hosted project after merging ([decision 005](docs/decisions/005-age-gate.md))
 - [x] Production games list: the two originals plus nine genres ([decision 025](docs/decisions/025-launch-games-list.md)), merged and pushed to the hosted project Dec 8, 2026 (P3-DATA-06, #140)
 - [ ] **Proposed, in review:** a shared session engine for every game (optional host, players, viewers, AIs; one set of house rules) in `games/engine/`, tested on The Biosphere Realm (`?session` locally; headless end-to-end tests in CI) ([decision 014](docs/decisions/014-game-session-engine.md)). The project lead decides scope and whether Ringward moves onto it; the answer on Nov 30, 2026 was "maybe". The Biosphere Realm's source of truth is now this repo's copy, which Sudip reworked for streaming at Reece's request (Nov 22, 2026)
 - [ ] `docs/obs-setup.md` (Sudip): **drafted Nov 29, 2026**, provider-neutral, with the in-app guide copy, screenshot list and error copy for P3-DES-01 (#68). Server URL format filled in for IVS (Dec 7, 2026). Left: fill the other ⛔ D1 placeholders (final bitrate and keyframe check, maximum stream length, reconnect window) and take the screenshots

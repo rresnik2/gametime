@@ -11,7 +11,9 @@ data model had no age field.
 ## Decision
 Collect a birth date at sign-up (passed as `birth_date` in the sign-up metadata). Store it in
 `account_details`, which only its owner can read; profiles are public. A trigger rejects
-under-13s; `public.can_stream()` gates creating streams on 16+.
+under-13s; `private.can_stream()` gates creating streams on 16+. *(Dec 30, 2026: it was in `public`,
+where anyone could ask it about any user. `public.can_stream()` now runs for the service role only,
+for the `create-live-stream` Edge Function.)*
 
 ## Why
 Enforcing it in the database means the app can't skip it.

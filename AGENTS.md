@@ -217,8 +217,8 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 - **Put `security definer` helpers in the `private` schema, never in `public`.** Every function
   in `public` is callable over HTTP (`/rest/v1/rpc/<name>`), and Postgres grants execute to
   everyone by default, so a definer helper there lets anyone ask what RLS hides.
-  `public.is_blocked_by()` leaked every block list this way (#158). `private` isn't in
-  `config.toml`'s `api.schemas`; grant `anon`/`authenticated` execute on the helper so policies
+  `public.is_blocked_by()` leaked every block list this way (#158). `public.can_stream()` leaked who
+  is 16+ the same way (migration `20261230000100`). `private` isn't in `config.toml`'s `api.schemas`; grant `anon`/`authenticated` execute on the helper so policies
   and `security invoker` functions can still call it.
 - **Column-level privileges on `streams`:** clients may only insert `user_id, title, game_id` and
   update `title, game_id`. Status, playback info and viewer counts are service-role only (the
