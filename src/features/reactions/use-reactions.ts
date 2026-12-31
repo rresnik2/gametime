@@ -1,9 +1,9 @@
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useAuth } from '@/features/auth/session';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 /** At most one heart per this many ms, however fast the viewer taps (hi-fi W3). */
@@ -17,7 +17,7 @@ export type Reactions = {
   /** The viewer has sent a heart since opening this stream. */
   sent: boolean;
   signedIn: boolean;
-  /** Sends a heart. False when it didn't: too soon after the last one, or signed out (opens sign-up). */
+  /** Sends a heart. False when it didn't: too soon after the last one, or signed out (asks to sign up). */
   react: () => boolean;
   /** Calls back for each heart another viewer sends. Returns the function that stops it. */
   onHeart: (listener: () => void) => () => void;
@@ -111,7 +111,7 @@ export function useReactions(streamId: string, active: boolean): Reactions {
   const react = useCallback(() => {
     if (!active) return false;
     if (!viewerId) {
-      router.push('/auth/sign-up');
+      askToSignUp({ title: 'Sign up to send hearts', streamId, resume: 'heart' });
       return false;
     }
     const now = Date.now();

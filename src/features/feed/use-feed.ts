@@ -31,6 +31,8 @@ export function useFeed(mode: FeedMode, live = true, gameId?: string) {
   const signedIn = !!session;
   const [items, setItems] = useState<FeedItem[]>([]);
   const [status, setStatus] = useState<FeedStatus>('loading');
+  // Whether the loaded list is the signed-in viewer's: for a moment after signing in it isn't yet.
+  const [forViewer, setForViewer] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const loadingMore = useRef(false);
@@ -66,6 +68,7 @@ export function useFeed(mode: FeedMode, live = true, gameId?: string) {
         if (gen !== generation.current) return false;
         setItems(withoutBlockedSince(page, blockLog.current.slice(asked)));
         setHasMore(page.length === FEED_PAGE_SIZE);
+        setForViewer(signedIn);
         setStatus('ready');
         return true;
       } catch (error) {
@@ -163,7 +166,7 @@ export function useFeed(mode: FeedMode, live = true, gameId?: string) {
   const retry = useCallback(() => load('initial'), [load]);
 
   return useMemo(
-    () => ({ items, hasMore, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
-    [items, hasMore, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
+    () => ({ items, hasMore, status, forViewer, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
+    [items, hasMore, status, forViewer, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
   );
 }

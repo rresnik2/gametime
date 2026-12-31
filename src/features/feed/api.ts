@@ -10,6 +10,7 @@ export async function fetchFeedPage(options: {
   cursor: string | null;
   favoriteGameIds: string[];
 }): Promise<FeedRow[]> {
+  const mark = followMark();
   const { data, error } = await getSupabase().rpc('get_feed', {
     mode: options.mode,
     cursor: options.cursor ?? undefined,
@@ -17,18 +18,19 @@ export async function fetchFeedPage(options: {
     favorite_game_ids: options.favoriteGameIds.length ? options.favoriteGameIds : undefined,
   });
   if (error) throw error;
-  return data ?? [];
+  return withFollowsSince(data ?? [], mark);
 }
 
 /** One page of a game's live streams, most viewers first, as feed rows (P3-APP-09's filtered feed). */
 export async function fetchGameFeedPage(gameId: string, cursor: string | null): Promise<FeedRow[]> {
+  const mark = followMark();
   const { data, error } = await getSupabase().rpc('get_live_streams', {
     game: gameId,
     cursor: cursor || undefined,
     page_size: FEED_PAGE_SIZE,
   });
   if (error) throw error;
-  return (data ?? []).map((row) => ({ ...row, score: 0 }));
+  return withFollowsSince((data ?? []).map((row) => ({ ...row, score: 0 })), mark);
 }
 
 /**
@@ -36,6 +38,7 @@ export async function fetchGameFeedPage(gameId: string, cursor: string | null): 
  * (a profile's LIVE badge, P2-APP-06). Null if it isn't live any more.
  */
 export async function fetchFeedRow(streamId: string, viewerId: string | undefined): Promise<FeedRow | null> {
+  const mark = followMark();
   const supabase = getSupabase();
   const { data: s, error } = await supabase
     .from('streams')
@@ -56,7 +59,7 @@ export async function fetchFeedRow(streamId: string, viewerId: string | undefine
     if (followError) throw followError;
     isFollowed = (count ?? 0) > 0;
   }
-  return {
+  const row: FeedRow = {
     stream_id: s.id,
     streamer_id: s.user_id,
     streamer_username: s.profiles?.username ?? '',
@@ -74,10 +77,28 @@ export async function fetchFeedRow(streamId: string, viewerId: string | undefine
     score: 0,
     next_cursor: '',
   };
+  return withFollowsSince([row], mark)[0];
 }
 
 type FollowListener = (followeeId: string, followed: boolean) => void;
 const followListeners = new Set<FollowListener>();
+/** Every follow and unfollow saved since the app started, in order. */
+const savedFollows: { followeeId: string; followed: boolean }[] = [];
+
+/** Take one before asking for rows, and pass it to `withFollowsSince` with the answer. */
+export function followMark(): number {
+  return savedFollows.length;
+}
+
+/**
+ * Rows with the follows saved since `mark`. A list asked for before a follow can be answered after
+ * it; signing up to follow someone does exactly that, because the feed reloads at the same moment.
+ */
+export function withFollowsSince<Row extends { streamer_id: string; is_followed: boolean }>(rows: Row[], mark: number): Row[] {
+  const since = new Map(savedFollows.slice(mark).map((f) => [f.followeeId, f.followed]));
+  if (since.size === 0) return rows;
+  return rows.map((row) => ({ ...row, is_followed: since.get(row.streamer_id) ?? row.is_followed }));
+}
 
 /**
  * Calls `listener` after any follow or unfollow is saved, wherever it was made (a feed card, the
@@ -97,5 +118,6 @@ export async function setFollowing(followerId: string, followeeId: string, follo
     : await follows.delete().eq('follower_id', followerId).eq('followee_id', followeeId);
   // 23505: already following (a double tap), which is the state we wanted.
   if (error && error.code !== '23505') throw error;
+  savedFollows.push({ followeeId, followed: follow });
   for (const listener of followListeners) listener(followeeId, follow);
 }

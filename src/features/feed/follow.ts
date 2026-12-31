@@ -12,6 +12,14 @@ export function followHaptic(): void {
 }
 
 /**
+ * The follow a signed-out viewer asked for, once they've signed in (P3-APP-14). Lists learn about it
+ * from `onFollowSaved`. They may have logged in as the streamer, who can't follow themselves.
+ */
+export function followAfterSignUp(viewerId: string, streamerId: string): void {
+  if (viewerId !== streamerId) toggleFollow(viewerId, streamerId, true, () => undefined);
+}
+
+/**
  * Follows or unfollows optimistically, the same way on a feed card, the mini-profile and a profile
  * page: `apply(next)` and a haptic at once, then the write, then `apply(!next)` if it fails.
  *

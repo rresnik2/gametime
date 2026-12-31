@@ -10,6 +10,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { AuthProvider } from '@/features/auth/session';
+import { SignUpSheet } from '@/features/auth/sign-up-sheet';
 import { SafetyProvider } from '@/features/safety/safety-provider';
 import { colors } from '@/theme/tokens';
 
@@ -65,6 +66,7 @@ export default function RootLayout() {
           </Stack>
         </ThemeProvider>
       </SafetyProvider>
+      <SignUpSheet />
     </AuthProvider>
   );
 }

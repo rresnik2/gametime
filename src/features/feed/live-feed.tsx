@@ -23,6 +23,7 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { LivePill } from '@/components/ui/live-pill';
 import { useAuth } from '@/features/auth/session';
+import { askToSignUp, forgetPendingAction, usePendingAction, type StreamAction } from '@/features/auth/sign-up-prompt';
 import { ChatPanel } from '@/features/chat/chat-panel';
 import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
@@ -36,7 +37,7 @@ import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 import { fetchFeedRow } from './api';
 import { EndCard, NobodyLive } from './cold-start';
 import type { FeedItem, FeedMode } from './feed-list';
-import { toggleFollow } from './follow';
+import { followAfterSignUp, toggleFollow } from './follow';
 import { createFirstFrameTimer, summarize } from './first-frame-timer';
 import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
@@ -62,6 +63,9 @@ const HINT_KEY = 'gametime.swipeHintSeen';
 export const CHAT_DOCK_MIN_WIDTH = 1024;
 /** The docked chat column's width. */
 const CHAT_DOCK_WIDTH = 360;
+
+/** An action asked for before signing up that can't be finished in this long is dropped (a game that went away). */
+const RESUME_TIMEOUT_MS = 10_000;
 
 /** The one game a feed is filtered to. */
 export type FeedGame = { id: string; name: string; slug: string };
@@ -163,23 +167,61 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     },
     [height, setActiveId],
   );
+  const viewerId = session?.user.id;
+  const openStream = useCallback(
+    (streamId: string) => {
+      const loaded = items.findIndex((i) => i.stream_id === streamId);
+      if (loaded !== -1) {
+        jumpToStream(streamId, loaded);
+        return;
+      }
+      pendingJump.current = streamId;
+      fetchFeedRow(streamId, viewerId)
+        .then((row) => {
+          // A filtered feed never shows another game's stream, whatever the link says.
+          if (row && (!gameId || row.game_id === gameId)) showStream(row);
+          else pendingJump.current = undefined;
+        })
+        .catch((error) => console.warn('Opening the stream failed', error));
+    },
+    [items, viewerId, showStream, jumpToStream, gameId],
+  );
   useEffect(() => {
     if (!streamParam || feed.status === 'loading' || !height) return;
     router.setParams({ stream: undefined });
-    const loaded = items.findIndex((i) => i.stream_id === streamParam);
-    if (loaded !== -1) {
-      jumpToStream(streamParam, loaded);
-      return;
-    }
-    pendingJump.current = streamParam;
-    fetchFeedRow(streamParam, session?.user.id)
-      .then((row) => {
-        // A filtered feed never shows another game's stream, whatever the link says.
-        if (row && (!gameId || row.game_id === gameId)) showStream(row);
-        else pendingJump.current = undefined;
-      })
-      .catch((error) => console.warn('Opening the stream failed', error));
-  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream, gameId]);
+    openStream(streamParam);
+  }, [streamParam, feed.status, height, openStream]);
+
+  // Back from signing up (P3-APP-14): signing in reloads the list from its top, so go back to the
+  // stream the viewer was on, and finish there what they tapped.
+  const pendingAction = usePendingAction();
+  const [resume, setResume] = useState<{ streamId: string; action: StreamAction } | null>(null);
+  const [chatFocusFor, setChatFocusFor] = useState<string | null>(null);
+  const cameBack = pendingAction?.stage === 'signed-in' && feed.status === 'ready' && feed.forViewer && playbackAllowed && height > 0;
+  useEffect(() => {
+    if (!cameBack || !pendingAction?.streamId) return;
+    const { streamId, resume: action } = pendingAction;
+    // `run` is SignUpSheet's to take first.
+    if (pendingAction.run) return;
+    forgetPendingAction();
+    openStream(streamId);
+    if (action === 'chat') {
+      // Coming back is an event from outside this screen, not state derived from its own.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setChatOpenFor(streamId);
+      setChatFocusFor(streamId);
+    } else if (action) setResume({ streamId, action });
+  }, [cameBack, pendingAction, openStream]);
+  const onResumed = useCallback(() => setResume(null), []);
+  useEffect(() => {
+    if (!resume) return;
+    const timer = setTimeout(onResumed, RESUME_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [resume, onResumed]);
+  const signUpToChat = useCallback(
+    () => askToSignUp({ title: 'Sign up to chat', streamId: activeStreamId, resume: 'chat' }),
+    [activeStreamId],
+  );
 
   useEffect(() => {
     const target = pendingJump.current;
@@ -195,7 +237,6 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
 
   // Report and block (P3-APP-11): the rail's ⋯ (W4) and a long-press on a chat message (R0).
   const safety = useSafety();
-  const viewerId = session?.user.id;
   const openStreamActions = useCallback(
     (item: FeedItem) =>
       safety.openActions(
@@ -280,6 +321,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     settleTimer.current = setTimeout(() => settle(next?.stream_id), 300);
     if (!next || next.stream_id === active?.stream_id) return;
     setActiveId(next.stream_id);
+    setChatFocusFor(null);
     if (hint) dismissHint();
     if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
   }
@@ -307,7 +349,11 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   const follow = useCallback(
     (item: FeedItem) => {
       if (!session) {
-        router.push('/auth/sign-up');
+        askToSignUp({
+          title: `Sign up to follow ${item.streamer_username}`,
+          streamId: item.stream_id,
+          run: (id) => followAfterSignUp(id, item.streamer_id),
+        });
         return;
       }
       toggleFollow(session.user.id, item.streamer_id, !item.is_followed, (followed) =>
@@ -320,7 +366,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   const followUsuallyLive = useCallback(
     (row: UsuallyLiveRow) => {
       if (!session) {
-        router.push('/auth/sign-up');
+        askToSignUp({ title: `Sign up to follow ${row.streamer_username}`, run: (id) => followAfterSignUp(id, row.streamer_id) });
         return;
       }
       toggleFollow(session.user.id, row.streamer_id, !row.is_followed, (followed) =>
@@ -366,6 +412,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
         ) : (
           <FlatList
             ref={listRef}
+            testID="feed-list"
             data={items}
             keyExtractor={(i) => i.stream_id}
             renderItem={({ item, index }) => (
@@ -390,6 +437,10 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
                 chatOpen={index === activeIndex && chatOpen}
                 chatDocked={chatDocked}
                 onChatOpenChange={setChatOpen}
+                onChatSignUp={signUpToChat}
+                chatAutoFocus={chatFocusFor === item.stream_id}
+                resume={index === activeIndex && !onEndCard && resume?.streamId === item.stream_id ? resume.action : undefined}
+                onResumed={onResumed}
                 reactions={index === activeIndex && !onEndCard ? reactions : undefined}
                 gameActions={index === activeIndex && !onEndCard && playbackAllowed}
                 onMore={item.streamer_id === viewerId ? undefined : openStreamActions}
@@ -495,7 +546,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
           </View>
         ) : null}
 
-        <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
+        <MiniProfileSheet streamerId={sheetFor} streamId={activeStreamId} onClose={closeSheet} onFollowChange={setFollowed} />
       </View>
       {chatDocked && active && feed.status === 'ready' ? (
         <View style={styles.dock}>
@@ -506,6 +557,8 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
             streamerId={active.streamer_id}
             readOnly={!!active.ended}
             variant="docked"
+            onSignUp={signUpToChat}
+            autoFocus={chatFocusFor === active.stream_id}
             onMessageActions={openMessageActions}
           />
         </View>

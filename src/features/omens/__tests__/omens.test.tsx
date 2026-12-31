@@ -3,7 +3,6 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { WORLD_STALE_MS } from '@/features/omens/use-omens';
 import { GameActions } from '@/features/viewer-actions/game-actions';
 import { ANSWER_TIMEOUT_MS } from '@/features/viewer-actions/use-host-request';
-import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
 
@@ -175,7 +174,7 @@ it('ignores a malformed state', async () => {
 it('asks a signed-out viewer to sign up, and does not open the private channel for them', async () => {
   await renderWithApp(ui());
   await fireEvent.press(await omenButton());
-  expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');
+  expect(screen.getByRole('header', { name: 'Sign up to send omens' })).toBeOnTheScreen();
   expect(fakeSupabase.openChannels).toEqual([]);
 });
 

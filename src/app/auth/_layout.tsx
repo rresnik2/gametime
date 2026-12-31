@@ -1,7 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack } from 'expo-router';
+import { useEffect } from 'react';
 import { Pressable } from 'react-native';
 
+import { authClosed } from '@/features/auth/sign-up-prompt';
 import { colors, fonts, minTouchTarget } from '@/theme/tokens';
 
 /**
@@ -22,6 +24,8 @@ function BackButton() {
 }
 
 export default function AuthLayout() {
+  // Leaving by any route: the back button, a gesture, or the 13+ screen's OK.
+  useEffect(() => authClosed, []);
   return (
     <Stack
       screenOptions={{

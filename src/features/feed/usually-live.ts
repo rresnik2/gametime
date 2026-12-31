@@ -6,7 +6,7 @@ import type { Database } from '@/lib/database.types';
 import { onBlockChange } from '@/features/safety/api';
 import { getSupabase } from '@/lib/supabase';
 
-import { onFollowSaved } from './api';
+import { followMark, onFollowSaved, withFollowsSince } from './api';
 
 export type UsuallyLiveRow = Database['public']['Functions']['get_usually_live']['Returns'][number];
 
@@ -25,12 +25,13 @@ export function useUsuallyLive(enabled: boolean, gameId?: string) {
     let current = true;
     (async () => {
       const favorites = signedIn ? [] : await getLocalFavorites();
+      const mark = followMark();
       const { data, error } = await getSupabase().rpc('get_usually_live', {
         max_rows: gameId ? 20 : 5,
         favorite_game_ids: favorites.length ? favorites : undefined,
       });
       if (error) throw error;
-      if (current) setRows((data ?? []).filter((row) => !gameId || row.game_id === gameId).slice(0, 5));
+      if (current) setRows(withFollowsSince((data ?? []).filter((row) => !gameId || row.game_id === gameId).slice(0, 5), mark));
     })().catch((error) => console.warn('Loading "Usually live" failed', error));
     return () => {
       current = false;

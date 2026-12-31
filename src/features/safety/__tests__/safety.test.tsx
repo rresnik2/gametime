@@ -114,7 +114,7 @@ describe('menu and block (W4, R0, B1)', () => {
     const user = userEvent.setup();
     await renderWithApp(<Opener action="actions" />);
     await user.press(screen.getByRole('button', { name: 'Open' }));
-    expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');
+    expect(screen.getByRole('header', { name: 'Sign up to report or block troll_42' })).toBeOnTheScreen();
     expect(screen.queryByText('Report message')).toBeNull();
   });
 

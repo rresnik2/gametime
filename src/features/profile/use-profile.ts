@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
-import { onFollowSaved } from '@/features/feed/api';
+import { followMark, onFollowSaved, withFollowsSince } from '@/features/feed/api';
 import { toggleFollow as saveFollow } from '@/features/feed/follow';
 
 import { fetchProfile, type Profile } from './api';
@@ -48,9 +48,15 @@ export function useProfile(
       if (!quiet) setKeyed({ key, status: 'loading' });
       try {
         const lookup = key.startsWith('id:') ? { id: key.slice(3) } : { username: key.slice(2) };
+        const mark = followMark();
         const profile = await fetchProfile(lookup, viewerId);
         if (request !== latest.current) return;
-        setKeyed(profile ? { key, status: 'ready', profile } : { key, status: 'not-found' });
+        if (!profile) {
+          setKeyed({ key, status: 'not-found' });
+          return;
+        }
+        const [{ is_followed: followed }] = withFollowsSince([{ streamer_id: profile.id, is_followed: profile.isFollowed }], mark);
+        setKeyed(withFollowed({ key, status: 'ready', profile }, profile.id, followed));
       } catch (error) {
         if (request !== latest.current) return;
         console.warn('Loading the profile failed', error);

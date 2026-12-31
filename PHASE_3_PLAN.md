@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 28, 2026)
+## Status (updated Dec 30, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -113,6 +113,10 @@ one's base is `main` before merging, see AGENTS.md)
   `src/features/raids/` (hi-fi RD1 to RD6). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
 - [x] **P3-APP-16 Omen button and sheet (#127)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 24, 2026 (#225):
   `src/features/omens/` (hi-fi OM1 to OM4). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
+- [ ] **P3-APP-14 signed-out prompts (#52)**, Reece's ticket taken by Sudip Dec 30, 2026: one sheet (hi-fi W2d)
+  for chat, follow, heart, report, block, raid and omen, then back to the same stream with the action finished
+  (`src/features/auth/sign-up-prompt.ts`). Onboarding picks already carried over (decision 004). Left: a run against
+  a real Supabase and a check on a phone (on iOS, the sheet after the mini-profile closes)
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202, merged Dec 24, 2026; #49 stays open for what's left):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
@@ -160,7 +164,7 @@ one's base is `main` before merging, see AGENTS.md)
   counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared
   `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
   while the first write is in flight, and profile screens that show a follow saved elsewhere.
-  Signed out, follow still opens sign-up; the sign-up sheet is #52
+  Signed out, follow opens the sign-up sheet (#52)
 - [x] **P2-DATA-03 avatars bucket (#20)**, merged Dec 21, 2026 (#212). Reece's ticket (moved to
   Phase 3 by decision 016) taken by Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only,
   users write only `<their id>/…`.

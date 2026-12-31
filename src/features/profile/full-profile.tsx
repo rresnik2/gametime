@@ -7,6 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/app-text';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
+import { followAfterSignUp } from '@/features/feed/follow';
 import { onBlockChange } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
@@ -96,7 +98,7 @@ export function FullProfile({ who, showBack = false, footer }: Props) {
       );
     } else {
       const live = profile.live;
-      // Report or block someone else (P3-APP-11); signed-out viewers are sent to sign up.
+      // Report or block someone else (P3-APP-11); signed-out viewers are asked to sign up.
       if (!isOwn) {
         const user = { id: profile.id, username: profile.username };
         barAction = (
@@ -126,7 +128,11 @@ export function FullProfile({ who, showBack = false, footer }: Props) {
                 variant={profile.isFollowed ? 'secondary' : 'primary'}
                 accessibilityState={{ selected: profile.isFollowed }}
                 style={styles.action}
-                onPress={() => (viewerId ? toggleFollow() : router.push('/auth/sign-up'))}
+                onPress={() =>
+                  viewerId
+                    ? toggleFollow()
+                    : askToSignUp({ title: `Sign up to follow ${profile.username}`, run: (id) => followAfterSignUp(id, profile.id) })
+                }
               />
             </View>
           )}

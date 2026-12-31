@@ -5,6 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
+import { followAfterSignUp } from '@/features/feed/follow';
+import { useAfterDismiss } from '@/hooks/use-after-dismiss';
 import { colors, radius, spacing } from '@/theme/tokens';
 
 import { ProfileGames, ProfileHeader } from './profile-parts';
@@ -13,6 +16,8 @@ import { useProfile } from './use-profile';
 type Props = {
   /** The streamer to show; null closes the sheet. */
   streamerId: string | null;
+  /** The stream it's open over: signing up to follow comes back to it. */
+  streamId?: string;
   onClose: () => void;
   /** Keeps the feed card's Follow button in step with the sheet's. */
   onFollowChange: (streamerId: string, followed: boolean) => void;
@@ -22,8 +27,9 @@ type Props = {
  * Wireframe W4: a half-height sheet over the feed. The stream keeps playing above it; swipe down,
  * tap outside or press back to close. Follow updates at once; View profile opens P2.
  */
-export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props) {
+export function MiniProfileSheet({ streamerId, streamId, onClose, onFollowChange }: Props) {
   const insets = useSafeAreaInsets();
+  const { onDismiss, afterDismiss } = useAfterDismiss();
   // Follow changes made here (and a rollback after a failed write) reach the feed card too.
   const { state, reload, toggleFollow, viewerId, isOwn } = useProfile(streamerId ? { id: streamerId } : null, {
     onFollowChange,
@@ -48,7 +54,7 @@ export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props)
   const hidden = profile && (profile.blockedByViewer || profile.blockedViewer);
 
   return (
-    <Modal visible={!!streamerId} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+    <Modal visible={!!streamerId} transparent animationType="slide" onRequestClose={onClose} onDismiss={onDismiss} statusBarTranslucent>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close profile" accessibilityRole="button" />
       <View
         style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}
@@ -79,7 +85,13 @@ export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props)
                       return;
                     }
                     onClose();
-                    router.push('/auth/sign-up');
+                    afterDismiss(() =>
+                      askToSignUp({
+                        title: `Sign up to follow ${profile.username}`,
+                        streamId,
+                        run: (id) => followAfterSignUp(id, profile.id),
+                      }),
+                    );
                   }}
                 />
               )}
