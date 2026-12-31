@@ -1,7 +1,7 @@
 -- End stream cuts off the broadcast at IVS (decision 028, amended Dec 21, 2026).
 -- Run with `npm run db:test`. Uses supabase/seed.sql: pixelpilot ...b001 is live.
 begin;
-select plan(18);
+select plan(20);
 
 select ok(not has_function_privilege('authenticated', 'private.request_channel_stop(text[])', 'execute'), 'signed-in users may not stop channels');
 select ok(not has_table_privilege('authenticated', 'private.stream_stop_requests', 'select, insert, update, delete'), 'signed-in users may not touch stop requests');
@@ -75,6 +75,22 @@ select results_eq($$ select channel_arn from private.channels_to_stop() $$, $$ v
   'after 10 minutes the job stops asking');
 delete from private.stream_stop_requests;
 select is((select count(*)::int from private.channels_to_stop()), 0, 'a stream the streamer did not end is left alone');
+
+-- More channels than stop-streams takes in one request (20) go out in several.
+create temp table before_batches as select coalesce(max(id), 0) as id from net.http_request_queue;
+select isnt(
+  private.request_channel_stop((select array_agg('arn:test:channel/' || lpad(n::text, 2, '0') order by n) from generate_series(1, 45) n)),
+  null, 'many channels are sent'
+);
+select results_eq(
+  $$ select jsonb_array_length(b.arns), b.arns ->> 0, b.arns ->> -1
+     from (select id, convert_from(body, 'utf8')::jsonb -> 'channel_arns' as arns from net.http_request_queue) b
+     where b.id > (select id from before_batches) order by b.id $$,
+  $$ values (20, 'arn:test:channel/01', 'arn:test:channel/20'),
+            (20, 'arn:test:channel/21', 'arn:test:channel/40'),
+            (5, 'arn:test:channel/41', 'arn:test:channel/45') $$,
+  'at most 20 to a request, every channel once'
+);
 
 select * from finish();
 rollback;
