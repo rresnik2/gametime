@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { FlatList } from 'react-native';
+import { FlatList, Platform } from 'react-native';
 
 import { setLocalFavorites } from '@/features/favorites/store';
 import { EndCard, NobodyLive } from '@/features/feed/cold-start';
@@ -195,6 +195,87 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
     await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false }));
     await waitFor(() => expect(watching()).toBe('stream-2'));
     scrollToOffset.mockRestore();
+  });
+
+  describe('another page over the feed on web, which hides it (its height becomes 0)', () => {
+    const list = () => screen.root!.queryAll((n) => n.type === 'RCTScrollView')[0];
+    // The view that measures the feed is the one around the list, its header and its sheets.
+    const measure = (height: number) =>
+      fireEvent(screen.getByRole('tab', { name: 'For You' }), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height } } });
+    const scrollTo = (y: number, height = 844) =>
+      fireEvent.scroll(list(), {
+        nativeEvent: {
+          contentOffset: { x: 0, y },
+          contentSize: { width: 390, height: height * 4 },
+          layoutMeasurement: { width: 390, height },
+        },
+      });
+    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+    const watching = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream').at(-1)?.args?.target_stream;
+
+    async function openAt(n: number) {
+      fakeSupabase.onRpc('get_feed', {
+        data: [1, 2, 3, 4].map((n) =>
+          feedRow({ stream_id: `stream-${n}`, streamer_id: `streamer-${n}`, title: `Title ${n}`, playback_url: `https://example.test/stream-${n}.m3u8` }),
+        ),
+      });
+      fakeSupabase.onRpc('get_usually_live', { data: [] });
+      fakeSupabase.onRpc('heartbeat_stream', { data: null });
+      fakeSupabase.onTable('blocks', { data: [], error: null });
+      fakeSupabase.onTable('chat_messages', { data: [] });
+      await renderFeed(true);
+      await screen.findByText('Title 1');
+      await scrollTo(844 * (n - 1));
+      await waitFor(() => expect(watching()).toBe(`stream-${n}`));
+    }
+
+    it('comes back to the stream that was on screen', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      await openAt(2);
+      const before = list();
+
+      // The late "scroll ended" event of the swipe, read from a list that's hidden by now. It can
+      // come before or after the feed is measured.
+      await scrollTo(0, 0);
+      await measure(0);
+      await scrollTo(0, 0);
+      expect(screen.queryByLabelText('Loading streams')).not.toBeOnTheScreen();
+      expect(playing(2)).toBeOnTheScreen();
+      expect(scrollToOffset).not.toHaveBeenCalled();
+
+      const dispatchEvent = jest.fn();
+      const node = jest.spyOn(FlatList.prototype, 'getScrollableNode').mockReturnValue({ dispatchEvent });
+      const os = jest.replaceProperty(Platform, 'OS', 'web');
+      await measure(844);
+      os.restore();
+      node.mockRestore();
+      expect(list()).toBe(before);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844, animated: false });
+      // FlatList is told to read its position again, or it would draw the cards around the top.
+      expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: 'scroll' }));
+      await scrollTo(844);
+      expect(playing(2)).toBeOnTheScreen();
+      expect(watching()).toBe('stream-2');
+      // Swiping works again.
+      await scrollTo(0);
+      expect(playing(1)).toBeOnTheScreen();
+      scrollToOffset.mockRestore();
+    });
+
+    it('lines up with the stream on screen when the list changed meanwhile', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      await openAt(3);
+
+      await measure(0);
+      await act(async () => blockUser('user-1', 'streamer-1'));
+      // That block moves the list on the next frame, which does nothing while it's hidden.
+      await waitFor(() => expect(scrollToOffset).toHaveBeenCalled());
+      scrollToOffset.mockClear();
+      await measure(844);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844, animated: false });
+      expect(playing(3)).toBeOnTheScreen();
+      scrollToOffset.mockRestore();
+    });
   });
 
   // The 5 s countdown itself, and that it moves on only once, are in stream-card.test.tsx; here

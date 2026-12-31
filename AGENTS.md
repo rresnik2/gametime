@@ -437,6 +437,11 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
   half a card snap back to the same card. Scroll one card's height at once (the list is the screen
   less the tab bar, 783 px in a 390x844 window). `npx supabase db query --output-format json`
   prints a command tag (`UPDATE 0`), not JSON, for writes.
+- **On web, a screen under another page or tab is hidden with `display: none`, not unmounted,** so
+  `onLayout` reports a height of 0, scrolling it does nothing, and react-native-web's scroll-end event
+  (100 ms late) reads as the top. The Live tab came back on the first stream because it treated 0 as
+  "not laid out yet" (Dec 30, 2026). Keep the last real size, ignore scroll events whose
+  `layoutMeasurement` is 0, and set the scroll position again when the size returns, as `live-feed.tsx` does.
 
 ---
 
