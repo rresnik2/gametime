@@ -86,6 +86,26 @@ describe('Profile tab (P1, P2-APP-06)', () => {
   });
 });
 
+describe('a profile\'s streams', () => {
+  it('leaves out a Go Live that never went live, from the count and the list', async () => {
+    answerProfiles();
+    const game = { id: 'g-1', name: 'Kart Racing', color: '#3DA9FC' };
+    const rows = [
+      { id: 's-1', title: 'Real stream', status: 'ended', started_at: '2026-12-20T20:00:00Z', ended_at: '2026-12-20T21:00:00Z', games: game },
+      { id: 's-2', title: 'Cancelled', status: 'ended', started_at: null, ended_at: '2026-12-21T20:00:00Z', games: game },
+    ];
+    // The database's side of `started_at is not null`.
+    fakeSupabase.onTable('streams', (q) => {
+      const data = q.filters.some((f) => f.op === 'not' && f.column === 'started_at') ? rows.filter((r) => r.started_at) : rows;
+      return { data, count: data.length };
+    });
+    await renderWithApp(<FullProfile who={{ username: 'alice' }} showBack />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByText('Real stream')).toBeOnTheScreen();
+    expect(screen.getByText('1 stream')).toBeOnTheScreen();
+    expect(screen.queryByText('Cancelled')).toBeNull();
+  });
+});
+
 describe('mini-profile sheet (W4)', () => {
   it("shows the streamer it was opened for, even when an earlier streamer's profile arrives last", async () => {
     let releaseAlice: () => void = () => undefined;

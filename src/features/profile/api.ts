@@ -65,14 +65,17 @@ export async function fetchProfile(
       .from('streams')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', id)
+      // A Go Live that was cancelled or got no video is `ended` too, with no start.
+      .not('started_at', 'is', null)
       .in('status', ['live', 'ended']),
     supabase.from('favorite_games').select('games(id, name, color)').eq('user_id', id),
     supabase
       .from('streams')
       .select('id, title, status, started_at, ended_at, games(id, name, color)')
       .eq('user_id', id)
+      .not('started_at', 'is', null)
       .in('status', ['live', 'ended'])
-      .order('started_at', { ascending: false, nullsFirst: false })
+      .order('started_at', { ascending: false })
       .limit(RECENT_STREAMS),
     other
       ? supabase.from('follows').select('followee_id', { count: 'exact', head: true }).eq('follower_id', other).eq('followee_id', id)

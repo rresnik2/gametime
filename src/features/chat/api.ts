@@ -1,3 +1,4 @@
+import { onProfileEdited } from '@/features/profile/edit-api';
 import { getSupabase } from '@/lib/supabase';
 
 import { CHAT_HISTORY, type ChatMessage } from './chat-list';
@@ -60,6 +61,11 @@ export function fetchAuthor(userId: string): Promise<Author> {
   }
   return author;
 }
+
+// Your own name and photo, changed in edit profile (and back, if saving it fails).
+onProfileEdited((id, edit) => {
+  authors.set(id, Promise.resolve({ username: edit.username, avatar_url: edit.avatarUrl ?? '' }));
+});
 
 /** For tests: forget the cached usernames. */
 export function clearAuthorCache() {

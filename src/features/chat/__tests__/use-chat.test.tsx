@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 
 import { clearAuthorCache } from '@/features/chat/api';
 import { useChat, type SendResult } from '@/features/chat/use-chat';
+import { showProfileEdit } from '@/features/profile/edit-api';
 import { blockUser, unblockUser } from '@/features/safety/api';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
@@ -136,6 +137,36 @@ it('reads the history again when the channel reconnects, and keeps the chat if t
   warn.mockRestore();
 });
 
+it('drops a message that was deleted while the channel was down, and keeps the rest', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />);
+  await waitFor(() => expect(latest.messages.map((m) => m.id)).toEqual([1, 2]));
+
+  // A moderator deleted message 1. A live message arrives after the new read is sent, before it answers.
+  let answer!: (r: FakeResult) => void;
+  fakeSupabase.onTable('chat_messages', () => new Promise<FakeResult>((resolve) => (answer = resolve)));
+  await act(async () => fakeSupabase.channelStatus('SUBSCRIBED'));
+  await act(async () => {
+    fakeSupabase.realtime('chat_messages', 'INSERT', { id: 3, stream_id: 's1', user_id: 'u3', text: 'gg', created_at: '2026-12-12T20:00:03Z' });
+  });
+  await waitFor(() => expect(latest.messages.map((m) => m.id)).toEqual([1, 2, 3]));
+  await act(async () => answer({ data: [historyRows[0]] }));
+  expect(latest.messages.map((m) => m.id)).toEqual([2, 3]);
+});
+
+it("doesn't bring back a message deleted while the history was loading", async () => {
+  let answer!: (r: FakeResult) => void;
+  fakeSupabase.onTable('chat_messages', () => new Promise<FakeResult>((resolve) => (answer = resolve)));
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />);
+  await waitFor(() => expect(answer).toBeDefined());
+  await act(async () => fakeSupabase.realtime('chat_messages', 'DELETE', { id: 1 }));
+  await act(async () => answer({ data: historyRows }));
+  await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+  expect(latest.messages.map((m) => m.id)).toEqual([2]);
+});
+
 it('only listens while active: the channel closes when the card leaves the screen', async () => {
   fakeSupabase.onTable('chat_messages', { data: [] });
   const view = await renderWithApp(<Harness streamId="s1" active={false} />);
@@ -200,6 +231,23 @@ describe('send', () => {
       fakeSupabase.realtime('chat_messages', 'INSERT', { id: 9, stream_id: 's1', user_id: 'me', text: 'hello 🔥', created_at: '2026-12-12T20:01:00Z' });
     });
     expect(latest.messages.filter((m) => m.id === 9)).toHaveLength(1);
+  });
+
+  it('sends under your new username after you change it', async () => {
+    let id = 0;
+    fakeSupabase.onTable('chat_messages', (q: TableQuery) =>
+      q.action === 'insert'
+        ? { data: { id: ++id, stream_id: 's1', user_id: 'me', text: 'hello', created_at: `2026-12-12T20:01:0${id}Z` } }
+        : { data: [] },
+    );
+    fakeSupabase.onTable('blocks', { data: [] });
+    answerProfiles();
+    await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+    await act(async () => void (await latest.send('hello')));
+    await act(async () => showProfileEdit('me', { username: 'new_me', bio: null, avatarUrl: null, games: [] }));
+    await act(async () => void (await latest.send('hello')));
+    expect(latest.messages.map((m) => m.username)).toEqual(['sudip', 'new_me']);
   });
 
   it("doesn't add a message to the next stream's chat when the viewer moved on while it was sending", async () => {

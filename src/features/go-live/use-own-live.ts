@@ -1,11 +1,14 @@
 import { useEffect, useId, useState } from 'react';
+import { AppState, Platform } from 'react-native';
 
 import { useAuth } from '@/features/auth/session';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 /**
  * Whether the signed-in user is live right now, for the Go Live tab's pulsing ring (P3-APP-03).
- * Reads their stream once, then follows their rows in `streams` over Realtime.
+ * Follows their rows in `streams` over Realtime, and reads the stream again each time the channel
+ * (re)subscribes and when the app or browser tab comes back: a change missed in between (OBS stopped
+ * while the phone was locked) would otherwise leave the ring wrong.
  */
 export function useOwnLive(): boolean {
   const { session } = useAuth();
@@ -18,16 +21,29 @@ export function useOwnLive(): boolean {
     if (!userId || !isSupabaseConfigured) return;
     const setLive = (value: boolean) => setLiveFor({ userId, live: value });
     const supabase = getSupabase();
-    let cancelled = false;
-    supabase
-      .from('streams')
-      .select('id')
-      .eq('user_id', userId)
-      .eq('status', 'live')
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled) setLive(!!data);
-      });
+    // Counts reads and Realtime changes, so a read that was overtaken by either is dropped.
+    let latest = 0;
+    const refetch = () => {
+      const request = ++latest;
+      supabase
+        .from('streams')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('status', 'live')
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (request === latest && !error) setLive(!!data);
+        });
+    };
+    refetch();
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refetch();
+    });
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refetch();
+    };
+    const web = Platform.OS === 'web' && typeof document !== 'undefined';
+    if (web) document.addEventListener('visibilitychange', onVisible);
     const channel = supabase
       .channel(`own-live-${userId}-${instance}`)
       .on(
@@ -36,12 +52,17 @@ export function useOwnLive(): boolean {
         (payload: { new: unknown }) => {
           const row = payload.new as { user_id?: string; status?: string };
           if (row.user_id !== userId || !row.status) return;
+          latest += 1;
           setLive(row.status === 'live');
         },
       )
-      .subscribe();
+      .subscribe((status: string) => {
+        if (status === 'SUBSCRIBED') refetch();
+      });
     return () => {
-      cancelled = true;
+      latest += 1;
+      appState.remove();
+      if (web) document.removeEventListener('visibilitychange', onVisible);
       supabase.removeChannel(channel);
     };
   }, [userId, instance]);
