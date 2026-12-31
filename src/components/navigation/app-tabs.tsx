@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs, type TabTriggerSlotProps } from 'expo-router/ui';
 import { useEffect, useState, type ComponentProps } from 'react';
 import { Animated, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -7,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/app-text';
 import { useOwnLive } from '@/features/go-live/use-own-live';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { colors, minTouchTarget, radius, sidebarBreakpoint, spacing } from '@/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -52,6 +54,7 @@ export function AppTabs() {
     <Tabs style={[styles.root, sidebar && styles.rootSidebar]}>
       <TabSlot style={styles.slot} />
       <TabList
+        accessibilityRole="tablist"
         style={
           sidebar
             ? styles.sidebar
@@ -81,13 +84,14 @@ export function AppTabs() {
 type ButtonProps = Omit<TabTriggerSlotProps, 'ref'> & { tab: TabDef; sidebar: boolean };
 
 function TabButton({ tab, sidebar, isFocused, ...props }: ButtonProps) {
-  const tint = isFocused ? colors.primary : colors.textSecondary;
+  const tint = isFocused ? colors.primaryText : colors.textSecondary;
   return (
     <Pressable
       {...props}
+      {...pressOnSpace(() => router.navigate(tab.href))}
       accessibilityRole="tab"
       accessibilityLabel={tab.label}
-      accessibilityState={{ selected: isFocused }}
+      aria-selected={!!isFocused}
       style={[styles.tab, sidebar && styles.tabSidebar, isFocused && sidebar && styles.tabActive]}>
       <Ionicons name={isFocused ? tab.iconFocused : tab.icon} size={24} color={tint} />
       <AppText variant="caption" style={{ color: tint }}>
@@ -124,9 +128,10 @@ function GoLiveButton({ tab, sidebar, isFocused, ...props }: ButtonProps) {
   return (
     <Pressable
       {...props}
+      {...pressOnSpace(() => router.navigate(tab.href))}
       accessibilityRole="tab"
       accessibilityLabel={live ? 'Go live, you are live now' : 'Go live'}
-      accessibilityState={{ selected: isFocused }}
+      aria-selected={!!isFocused}
       style={[styles.tab, sidebar && styles.tabSidebar]}>
       <View style={[styles.goLive, isFocused && styles.goLiveFocused]}>
         {live ? (

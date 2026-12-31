@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import type { Refused } from './use-host-request';
@@ -46,8 +47,9 @@ export function ActionRailButton({ title, icon, label, hint, onPress }: { title:
 
 export function ActionSheet({ visible, label, onClose, children }: { visible: boolean; label: string; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+    <Modal aria-label={label} visible={visible} transparent animationType={reducedMotion ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]} accessibilityViewIsModal aria-label={label}>
         <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
   railButton: { minWidth: minTouchTarget, minHeight: minTouchTarget, alignItems: 'center', justifyContent: 'center', gap: spacing.xxs },
-  bubble: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
+  bubble: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryFill },
   // The game stays in view behind it, so this is lighter than other sheets' (hi-fi RD2).
   backdrop: { flex: 1, minHeight: spacing.xxxl, backgroundColor: 'rgba(0, 0, 0, 0.35)' },
   sheet: {

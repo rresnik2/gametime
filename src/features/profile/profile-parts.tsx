@@ -33,19 +33,20 @@ export function ProfileHeader({
   return (
     <View style={styles.header}>
       <View style={styles.identity}>
-        <View>
-          <Avatar username={profile.username} uri={profile.avatarUrl} size={avatarSize} />
-          {live ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`${profile.username} is live: watch`}
-              onPress={() => watchLive(live.id)}
-              hitSlop={spacing.sm}
-              style={styles.liveBadge}>
+        {live ? (
+          // The whole picture opens the stream: the badge alone is too small to tap.
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${profile.username} is live: watch`}
+            onPress={() => watchLive(live.id)}>
+            <Avatar username={profile.username} uri={profile.avatarUrl} size={avatarSize} />
+            <View style={styles.liveBadge}>
               <AppText variant="stat">LIVE</AppText>
-            </Pressable>
-          ) : null}
-        </View>
+            </View>
+          </Pressable>
+        ) : (
+          <Avatar username={profile.username} uri={profile.avatarUrl} size={avatarSize} />
+        )}
         <View style={styles.names}>
           <AppText variant="title" accessibilityRole="header" numberOfLines={1}>
             {profile.username}
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: -6,
     alignSelf: 'center',
-    backgroundColor: colors.live,
+    backgroundColor: colors.liveFill,
     borderRadius: radius.sm,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xxs,

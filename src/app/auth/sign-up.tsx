@@ -21,6 +21,7 @@ import {
 import { migrateToProfile, setPendingMigration } from '@/features/favorites/store';
 import { LegalLinks } from '@/features/legal/legal-links';
 import { getSupabase } from '@/lib/supabase';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 type Availability = 'idle' | 'checking' | 'available' | 'taken' | 'unknown';
@@ -218,7 +219,7 @@ export default function SignUpScreen() {
             )
           }
           autoCapitalize="none"
-          autoComplete="username-new"
+          autoComplete={Platform.OS === 'web' ? 'username' : 'username-new'}
           textContentType="username"
           maxLength={21}
           returnKeyType="done"
@@ -238,9 +239,10 @@ export default function SignUpScreen() {
         <View>
           <Pressable
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: agreed }}
+            aria-checked={agreed}
             accessibilityLabel="I agree to the Terms and Community Guidelines"
             onPress={() => setAgreed((a) => !a)}
+            {...pressOnSpace(() => setAgreed((a) => !a))}
             style={styles.agreeRow}>
             <View style={[styles.checkbox, agreed && styles.checkboxOn]}>
               {agreed ? (
@@ -269,7 +271,7 @@ export default function SignUpScreen() {
           <AppText color="textSecondary">Have an account?</AppText>
           <Link href="/auth/log-in" replace asChild>
             <Pressable accessibilityRole="link" hitSlop={spacing.md} style={styles.link}>
-              <AppText color="primary">Log in</AppText>
+              <AppText color="primaryText">Log in</AppText>
             </Pressable>
           </Link>
         </View>
@@ -287,15 +289,15 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: radius.sm,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.textSecondary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  checkboxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  checkboxOn: { backgroundColor: colors.primaryFill, borderColor: colors.primaryFill },
   tick: { color: colors.text },
   termsLinks: { paddingLeft: 24 + spacing.md },
   switchRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.xs },
-  link: { minHeight: minTouchTarget, justifyContent: 'center' },
+  link: { minWidth: minTouchTarget, minHeight: minTouchTarget, justifyContent: 'center' },
   centered: { flex: 1, padding: spacing.xl, gap: spacing.lg, justifyContent: 'center', alignItems: 'center' },
   centerText: { textAlign: 'center', maxWidth: 420 },
 });

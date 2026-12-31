@@ -209,7 +209,7 @@ function LiveView({ stream, justLive, onEnded }: { stream: ActiveStream; justLiv
       {/* G3: End stream sits in the header, beside the timer; its confirm (G4) opens below it. */}
       <View style={styles.liveHeader}>
         <LivePill />
-        <AppText variant="heading" accessibilityLabel={`Live for ${formatDuration(seconds)}`}>
+        <AppText variant="heading" role="timer" accessibilityLabel={`Live for ${formatDuration(seconds)}`}>
           {formatDuration(seconds)}
         </AppText>
         <View style={styles.headerEnd}>
@@ -249,7 +249,7 @@ function LiveView({ stream, justLive, onEnded }: { stream: ActiveStream; justLiv
             accessibilityLabel="Chat filters"
             onPress={() => router.push('/settings/chat-filters')}
             style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
-            <AppText variant="bodyStrong" color="primary">
+            <AppText variant="bodyStrong" color="primaryText">
               Chat filters
             </AppText>
           </Pressable>
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   liveHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   headerEnd: { marginLeft: 'auto' },
-  toast: { alignSelf: 'center', paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, borderRadius: radius.md, backgroundColor: colors.live },
+  toast: { alignSelf: 'center', paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, borderRadius: radius.md, backgroundColor: colors.liveFill },
   stats: { flexDirection: 'row', gap: spacing.xl },
   stat: { gap: spacing.xxs },
   chat: { minHeight: 160 },

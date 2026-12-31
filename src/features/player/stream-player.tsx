@@ -103,6 +103,7 @@ export function StreamPlayer({
             name={state.phase === 'error' ? 'cloud-offline-outline' : 'radio-outline'}
             size={40}
             color={colors.textSecondary}
+            aria-hidden
           />
           <AppText color="textSecondary" style={styles.message}>
             {message}

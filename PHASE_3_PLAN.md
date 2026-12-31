@@ -200,6 +200,9 @@ notes conflict.
   (decision 032). Proposes three contrast colours (`primaryFill`, `primaryText`, `liveFill`) and a
   few changes to the built Go Live screens; Reece's answers to the open questions in
   [docs/hifi/REVIEW.md](docs/hifi/REVIEW.md) decide what the app tickets build
+- [ ] #74 P4-APP-01 accessibility pass, started early (Sudip, Dec 30, 2026): contrast (decision 036),
+  labels, states and keyboard on the web, touch targets, reduced motion. **Left:** VoiceOver, TalkBack
+  and a spoken web screen reader, on real devices
 
 **Not started:** the rest of Reece's Phase 3 tickets.
 

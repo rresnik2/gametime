@@ -156,7 +156,7 @@ export function HeartButton({ reactions, onSend }: { reactions: Reactions; onSen
       onLongPress={hold}
       onPressOut={stop}
       style={styles.button}>
-      <Ionicons name={sent ? 'heart' : 'heart-outline'} size={28} color={sent ? colors.live : colors.text} />
+      <Ionicons name={sent ? 'heart' : 'heart-outline'} size={28} color={sent ? colors.liveOnVideo : colors.text} />
       <AppText variant="caption">{count === undefined ? 'Heart' : formatViewerCount(count)}</AppText>
     </Pressable>
   );

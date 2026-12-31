@@ -4,13 +4,15 @@ import {
   SpaceGrotesk_700Bold,
 } from '@expo-google-fonts/space-grotesk';
 import { useFonts } from 'expo-font';
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, Stack, ThemeProvider, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { AuthProvider } from '@/features/auth/session';
 import { SafetyProvider } from '@/features/safety/safety-provider';
+import { pageTitle } from '@/lib/page-title';
 import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -43,6 +45,11 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
+
+  const pathname = usePathname();
+  useEffect(() => {
+    if (Platform.OS === 'web') document.title = pageTitle(pathname);
+  }, [pathname]);
 
   if (!ready) return null;
 

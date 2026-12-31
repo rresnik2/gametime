@@ -10,6 +10,7 @@ import { TextField } from '@/components/ui/text-field';
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { fetchGames, type Game } from '@/features/games/api';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import {
@@ -208,7 +209,7 @@ function SetupForm({
           />
 
           <View style={styles.section}>
-            <AppText variant="heading">Game</AppText>
+            <AppText variant="heading" accessibilityRole="header">Game</AppText>
             <TextField label="Search games" value={query} onChangeText={setQuery} placeholder="Search games" autoCapitalize="none" />
             <View style={styles.games} accessibilityRole="radiogroup" accessibilityLabel="Game">
               {shown.map((g) => {
@@ -217,9 +218,10 @@ function SetupForm({
                   <Pressable
                     key={g.id}
                     accessibilityRole="radio"
-                    accessibilityState={{ checked: selected }}
+                    aria-checked={selected}
                     accessibilityLabel={g.name}
                     onPress={() => setGameId(g.id)}
+                    {...pressOnSpace(() => setGameId(g.id))}
                     style={[
                       styles.game,
                       { borderColor: selected ? colors.primary : `${g.color}88`, backgroundColor: `${g.color}${selected ? '55' : '22'}` },
@@ -234,7 +236,7 @@ function SetupForm({
           </View>
 
           <View style={styles.section}>
-            <AppText variant="heading">Orientation</AppText>
+            <AppText variant="heading" accessibilityRole="header">Orientation</AppText>
             <View style={styles.orientations} accessibilityRole="radiogroup" accessibilityLabel="Orientation">
               {ORIENTATIONS.map((o) => {
                 const selected = o.value === orientation;
@@ -242,9 +244,10 @@ function SetupForm({
                   <Pressable
                     key={o.value}
                     accessibilityRole="radio"
-                    accessibilityState={{ checked: selected }}
+                    aria-checked={selected}
                     accessibilityLabel={`${o.label}: ${o.detail}`}
                     onPress={() => setOrientation(o.value)}
+                    {...pressOnSpace(() => setOrientation(o.value))}
                     style={[styles.orientation, selected && styles.orientationSelected]}>
                     <Ionicons
                       name={o.value === 'landscape' ? 'desktop-outline' : 'phone-portrait-outline'}

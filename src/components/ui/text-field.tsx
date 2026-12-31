@@ -1,5 +1,6 @@
-import { forwardRef, useState, type ReactNode } from 'react';
+import { forwardRef, useId, useState, type ReactNode } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -33,6 +34,9 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
   ref,
 ) {
   const [hidden, setHidden] = useState(true);
+  const messageId = useId();
+  // The web has no accessibilityHint: the input points at the message under it instead.
+  const webProps = Platform.OS === 'web' && error ? { 'aria-invalid': true, 'aria-describedby': messageId } : null;
   return (
     <View style={[styles.wrap, containerStyle]}>
       <AppText variant="caption" color="textSecondary">
@@ -49,6 +53,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
           secureTextEntry={password && hidden}
           autoCorrect={false}
           style={[styles.input, style]}
+          {...webProps}
           {...props}
         />
         {password ? (
@@ -56,16 +61,15 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
             accessibilityRole="button"
             accessibilityLabel={hidden ? 'Show password' : 'Hide password'}
             onPress={() => setHidden((h) => !h)}
-            hitSlop={spacing.sm}
             style={styles.toggle}>
-            <AppText variant="caption" color="primary">
+            <AppText variant="caption" color="primaryText">
               {hidden ? 'Show' : 'Hide'}
             </AppText>
           </Pressable>
         ) : null}
       </View>
       {error ? (
-        <AppText variant="caption" color="live" accessibilityLiveRegion="polite">
+        <AppText nativeID={messageId} variant="caption" color="live" accessibilityLiveRegion="polite">
           {error}
         </AppText>
       ) : typeof hint === 'string' ? (
@@ -100,5 +104,5 @@ const styles = StyleSheet.create({
     fontFamily: fonts.body,
     fontSize: 16,
   },
-  toggle: { minHeight: minTouchTarget, justifyContent: 'center', paddingLeft: spacing.sm },
+  toggle: { minWidth: minTouchTarget, minHeight: minTouchTarget, alignItems: 'flex-end', justifyContent: 'center', paddingLeft: spacing.sm },
 });

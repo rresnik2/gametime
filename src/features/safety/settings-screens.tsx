@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, type Href } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { SwitchRow } from '@/components/ui/switch-row';
 import { useAuth } from '@/features/auth/session';
 import { useOwnBirthDate } from '@/features/go-live/birth-date';
 import { streamEligibility } from '@/features/go-live/eligibility';
@@ -232,44 +233,6 @@ export function BlockedAccountsScreen() {
 
 type FiltersState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; filters: ChatFilters };
 
-function SwitchRow({
-  label,
-  detail,
-  value,
-  disabled,
-  onChange,
-}: {
-  label: string;
-  detail?: string;
-  value: boolean;
-  disabled: boolean;
-  onChange: (value: boolean) => void;
-}) {
-  return (
-    <View style={styles.row}>
-      <View style={styles.flex}>
-        <AppText variant="bodyStrong">{label}</AppText>
-        {detail ? (
-          <AppText variant="caption" color="textSecondary">
-            {detail}
-          </AppText>
-        ) : null}
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        disabled={disabled}
-        accessibilityLabel={label}
-        accessibilityRole="switch"
-        testID={label}
-        accessibilityState={{ checked: value, disabled }}
-        trackColor={{ false: colors.border, true: colors.primary }}
-        thumbColor={colors.text}
-      />
-    </View>
-  );
-}
-
 /**
  * Chat filters (hi-fi P6, P3-APP-13): the streamer's two switches from decision 023. Each switch
  * saves at once and flips back with "Couldn't save. Try again." if the save fails. The database
@@ -335,17 +298,21 @@ export function ChatFiltersScreen() {
         <View style={styles.group}>
           <SwitchRow
             label="Hide slurs and insults"
-            detail="Our built-in word list"
             value={f.useBuiltinList}
             disabled={saving}
-            onChange={(v) => change({ ...f, useBuiltinList: v })}
-          />
+            onChange={(v) => change({ ...f, useBuiltinList: v })}>
+            <AppText variant="bodyStrong">Hide slurs and insults</AppText>
+            <AppText variant="caption" color="textSecondary">
+              Our built-in word list
+            </AppText>
+          </SwitchRow>
           <SwitchRow
             label="Hide messages with links"
             value={f.blockLinks}
             disabled={saving}
-            onChange={(v) => change({ ...f, blockLinks: v })}
-          />
+            onChange={(v) => change({ ...f, blockLinks: v })}>
+            <AppText variant="bodyStrong">Hide messages with links</AppText>
+          </SwitchRow>
         </View>
         {error ? (
           <AppText style={styles.danger} accessibilityLiveRegion="polite">

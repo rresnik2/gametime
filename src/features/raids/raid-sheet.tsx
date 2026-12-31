@@ -164,6 +164,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  slotPicked: { backgroundColor: colors.primary, borderColor: colors.primary },
+  slotPicked: { backgroundColor: colors.primaryFill, borderColor: colors.primaryFill },
   slotLocked: { opacity: 0.4 },
 });

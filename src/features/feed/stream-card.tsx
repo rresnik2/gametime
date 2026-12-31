@@ -13,7 +13,7 @@ import type { PlayerPhase } from '@/features/player/player-state';
 import { DoubleTapArea, HeartButton, HeartLayer, type HeartLayerHandle } from '@/features/reactions/hearts';
 import type { Reactions } from '@/features/reactions/use-reactions';
 import { GameActions } from '@/features/viewer-actions/game-actions';
-import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import { isLandscape, type FeedItem } from './feed-list';
 
@@ -136,19 +136,20 @@ export function StreamCard({
               onOpen={() => onChatOpenChange?.(true)}
             />
           ) : null}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`${item.streamer_username}'s profile`}
-            onPress={() => onOpenProfile(item)}
-            hitSlop={spacing.xs}
-            style={styles.streamer}>
-            <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
-            <AppText variant="bodyStrong" numberOfLines={1}>
-              {item.streamer_username}
-            </AppText>
-          </Pressable>
-          <AppText numberOfLines={2}>{item.title}</AppText>
-          <GameChip name={item.game_name} color={item.game_color} />
+          <View style={styles.details}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${item.streamer_username}'s profile`}
+              onPress={() => onOpenProfile(item)}
+              style={styles.streamer}>
+              <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
+              <AppText variant="bodyStrong" numberOfLines={1}>
+                {item.streamer_username}
+              </AppText>
+            </Pressable>
+            <AppText numberOfLines={2}>{item.title}</AppText>
+            <GameChip name={item.game_name} color={item.game_color} />
+          </View>
         </View>
         <View style={styles.rail}>
           {gameActions && !item.ended ? (
@@ -177,7 +178,7 @@ export function StreamCard({
           ) : null}
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
+            accessibilityLabel={muted ? 'Sound off. Turn sound on' : 'Sound on. Mute'}
             onPress={() => onMutedChange(!muted)}
             style={styles.railButton}>
             <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />
@@ -262,9 +263,11 @@ function EndedOverlay({
 
   return (
     <View style={styles.ended} accessibilityLiveRegion="polite">
-      <Ionicons name="radio-outline" size={40} color={colors.textSecondary} />
-      <AppText variant="title">Stream ended</AppText>
-      <AppText color="textSecondary">
+      <Ionicons name="radio-outline" size={40} color={colors.textSecondaryOnVideo} aria-hidden />
+      <AppText variant="title" accessibilityRole="header">
+        Stream ended
+      </AppText>
+      <AppText color="textSecondaryOnVideo">
         {item.streamer_username} is offline now.
         {autoAdvance ? ` Next stream in ${secondsLeft} s.` : ''}
       </AppText>
@@ -295,8 +298,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   meta: { flex: 1, gap: spacing.sm },
-  rail: { gap: spacing.md, alignItems: 'center' },
-  streamer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  // White text needs a dark background of its own: the video can be white, and the rail is taller
+  // than the bottom scrim.
+  details: { gap: spacing.sm, alignSelf: 'flex-start', maxWidth: '100%', padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.scrim },
+  rail: { gap: spacing.md, alignItems: 'center', paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, borderRadius: radius.lg, backgroundColor: colors.scrim },
+  streamer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: minTouchTarget },
   railButton: {
     minWidth: minTouchTarget,
     minHeight: minTouchTarget,
