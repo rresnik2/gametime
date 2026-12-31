@@ -15,7 +15,7 @@ Fri Dec 4, 2026, inside week 3.
 
 ---
 
-## Status (updated Dec 16, 2026)
+## Status (updated Dec 28, 2026)
 
 Update this list in the same PR as the work.
 
@@ -27,8 +27,8 @@ Update this list in the same PR as the work.
   `scripts/demo-live/` streams OBS and two looping replays into the production feed from the presenter's Mac or Windows PC
   for the Dec 13 demo, while `gametime-streaming` waits on AWS verification. Temporary
 - [x] **Migrations `20261209000100`–`000700` pushed to the hosted project** (Dec 12, 2026). The Edge
-  Functions `stop-streams`, `ringward-launch`, `biosphere-omen` and the updated `video-webhook` are
-  not deployed yet (they need their secrets)
+  Functions `ringward-launch` and `biosphere-omen` are deployed (Dec 28, 2026); `stop-streams` and the
+  updated `video-webhook` are not yet (they need their secrets)
 - [x] **D1 decided** (Dec 7, 2026, [decision 001](docs/decisions/001-streaming-provider.md)):
   Amazon IVS, on cost. `blocked:D1` is off #40, #59, #60, #61, #71, #79 and #88. The rest of the
   spike (Sudip: OBS ingest, start/end events, latency, Android) is still open, and the channel type
@@ -156,14 +156,14 @@ Update this list in the same PR as the work.
   starts (`claim_viewer_cooldown`, migration `20261209000300`, pgTAP in
   `supabase/tests/viewer_cooldowns.test.sql`), then sends the host's `launch` message on
   `ringward:<stream_id>` with the username from `profiles`. Node tests for every refusal and a
-  spoofed name. Migration on the hosted project (checked Dec 12, 2026). **Left (Reece):** deploy the
-  function (README → "Edge Functions", from #173); no secrets of its own. The app's Raid sheet (P3-APP-15) calls it
+  spoofed name. Migration on the hosted project (checked Dec 12, 2026). Deployed
+  Dec 28, 2026; no secrets of its own. The app's Raid sheet (P3-APP-15) calls it
 - [x] **P3-DATA-09 `biosphere-omen` Edge Function (#129)**, merged Dec 11, 2026 (#179): same checks as `ringward-launch` (shared `_shared/viewer-action.ts`), plus omens on,
   lightning only with chaos on, the adapter's five kinds and a 5 s cooldown (the adapter's
   `viewerCooldownMs`); sends `omen` `{ request_id, viewer_id, kind, kingdom, by }` on
-  `biosphere:<stream_id>`. Node tests for every refusal and a spoofed name. **Left:** deploy
-  (Reece); the Biosphere host doesn't listen on the channel yet
-  (P3-GAME-08, #132) and the app's Omen sheet (P3-APP-16) isn't built
+  `biosphere:<stream_id>`. Node tests for every refusal and a spoofed name. Deployed
+  Dec 28, 2026. The Biosphere host (P3-GAME-08, #132) listens on the channel, and the app's Omen
+  sheet (P3-APP-16, #127) calls it
 
 - [x] **Ringward's channel check moved to `private`** (Dec 8, 2026): `can_use_ringward_channel`
   was `security definer` in `public`, callable over the Data API with any user's id. Migration
@@ -174,8 +174,8 @@ Update this list in the same PR as the work.
   early): CI job "Edge Functions (Deno lint, check)" runs `deno lint` and `deno check` on
   `supabase/functions/` (Deno 2.5, `denoland/setup-deno@v2`; not a required check), next to the
   Node tests in the App job. README → "Edge Functions" is the deploy runbook with each function's
-  secrets. Deploys and `secrets set` are Reece's (Sudip isn't in the Supabase org); nothing is
-  deployed yet
+  secrets. Deploys and `secrets set` are Reece's (Sudip isn't in the Supabase org); what's
+  deployed is in PHASE_3_PLAN.md
 
 **In progress**
 - [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review (#143): host panel (H) signs in with the
