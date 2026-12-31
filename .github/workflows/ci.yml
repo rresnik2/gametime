@@ -86,16 +86,6 @@ jobs:
       - name: Smoke test
         run: npm test
         working-directory: e2e
-      - name: TEMP repeat 5 times
-        run: npm test -- --repeat-each=5
-        working-directory: e2e
-      - name: TEMP the test must fail when live chat is broken
-        run: |
-          sed -i "s/event: 'INSERT', schema: 'public', table: 'chat_messages'/event: 'INSERT', schema: 'public', table: 'reactions'/" src/features/chat/use-chat.ts
-          git diff --stat -- src
-          eval "$(npx supabase status -o env 2>/dev/null | grep '^PUBLISHABLE_KEY=')"
-          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$PUBLISHABLE_KEY" npm run build:web -- --clear > /dev/null
-          cd e2e && if npm test; then echo "NOT CAUGHT"; exit 1; else echo "CAUGHT"; fi
       - name: Upload the trace and screenshot
         if: failure()
         uses: actions/upload-artifact@v6
