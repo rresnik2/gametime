@@ -83,6 +83,26 @@ export async function unblockUser(viewerId: string, userId: string): Promise<voi
   emitBlockChange(userId, false);
 }
 
+type UndoListener = (userId: string) => void;
+const undoListeners = new Set<UndoListener>();
+
+/**
+ * Tells screens that a block was taken straight back ("Blocked nova · Undo"), after `onBlockChange`
+ * has said it's gone. A screen that hid something for the block brings it back. An unblock from
+ * Settings, maybe weeks later, only counts from the next load. Returns the unsubscribe.
+ */
+export function onBlockUndone(listener: UndoListener): () => void {
+  undoListeners.add(listener);
+  return () => {
+    undoListeners.delete(listener);
+  };
+}
+
+export async function undoBlock(viewerId: string, userId: string): Promise<void> {
+  await unblockUser(viewerId, userId);
+  for (const listener of undoListeners) listener(userId);
+}
+
 export type BlockedAccount = { id: string; username: string; avatarUrl: string | null; blockedAt: string };
 
 /** P5's list: the viewer's blocks, newest first. */

@@ -4,7 +4,7 @@ import { FlatList } from 'react-native';
 import { setLocalFavorites } from '@/features/favorites/store';
 import { EndCard, NobodyLive } from '@/features/feed/cold-start';
 import { LiveFeed } from '@/features/feed/live-feed';
-import { blockUser } from '@/features/safety/api';
+import { blockUser, undoBlock } from '@/features/safety/api';
 import { mockRouter } from '@/test/expo-router';
 import { feedRow, usuallyLiveRow } from '@/test/fixtures';
 import { renderWithApp } from '@/test/render';
@@ -195,6 +195,33 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
     await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false }));
     await waitFor(() => expect(watching()).toBe('stream-2'));
     scrollToOffset.mockRestore();
+  });
+
+  it.each([
+    ['live', 'stream-1'],
+    ['ended', 'stream-2'],
+  ])('undoing the block of the streamer on screen goes back to their stream if it is still live: %s', async (status, expected) => {
+    const row = (n: number) =>
+      feedRow({ stream_id: `stream-${n}`, streamer_id: `streamer-${n}`, title: `Title ${n}`, playback_url: `https://example.test/stream-${n}.m3u8` });
+    fakeSupabase.onRpc('get_feed', { data: [1, 2, 3].map(row) });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    fakeSupabase.onRpc('heartbeat_stream', { data: null });
+    fakeSupabase.onTable('blocks', { data: [], error: null });
+    fakeSupabase.onTable('chat_messages', { data: [] });
+    fakeSupabase.onTable('follows', { data: [], count: 0 });
+    fakeSupabase.onTable('streams', {
+      data: { id: 'stream-1', user_id: 'streamer-1', title: 'Title 1', status, playback_url: 'https://example.test/stream-1.m3u8', orientation: 'portrait' },
+    });
+    await renderFeed(true);
+    await screen.findByText('Title 1');
+    const watching = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream').at(-1)?.args?.target_stream;
+    await waitFor(() => expect(watching()).toBe('stream-1'));
+    await act(async () => blockUser('user-1', 'streamer-1'));
+    await waitFor(() => expect(watching()).toBe('stream-2'));
+
+    await act(async () => undoBlock('user-1', 'streamer-1'));
+    await waitFor(() => expect(watching()).toBe(expected));
+    expect(screen.queryByText('Title 1') !== null).toBe(status === 'live');
   });
 
   // The 5 s countdown itself, and that it moves on only once, are in stream-card.test.tsx; here

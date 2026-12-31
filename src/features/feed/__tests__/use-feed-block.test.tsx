@@ -5,7 +5,7 @@ import { Text } from 'react-native';
 import { FEED_PAGE_SIZE } from '@/features/feed/api';
 import { useFeed } from '@/features/feed/use-feed';
 import { useUsuallyLive } from '@/features/feed/usually-live';
-import { blockUser } from '@/features/safety/api';
+import { blockUser, undoBlock } from '@/features/safety/api';
 import { feedRow, usuallyLiveRow } from '@/test/fixtures';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
@@ -90,4 +90,8 @@ it('takes a blocked streamer out of "Usually live" (P3-APP-11)', async () => {
     await blockUser('me', 'nova-id');
   });
   expect(screen.getByTestId('rows')).toHaveTextContent('kq-id');
+  await act(async () => {
+    await undoBlock('me', 'nova-id');
+  });
+  await waitFor(() => expect(screen.getByTestId('rows')).toHaveTextContent('nova-id,kq-id'));
 });

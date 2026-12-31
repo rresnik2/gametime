@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
-import { onBlockChange } from '@/features/safety/api';
+import { onBlockChange, onBlockUndone } from '@/features/safety/api';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
@@ -68,6 +68,9 @@ export function useChat(streamId: string, active: boolean) {
       }),
     [],
   );
+
+  // Undone at once: read the history again for the messages the block just hid.
+  useEffect(() => onBlockUndone(() => setReloadKey((k) => k + 1)), []);
 
   useEffect(() => {
     if (!active || !isSupabaseConfigured) return;

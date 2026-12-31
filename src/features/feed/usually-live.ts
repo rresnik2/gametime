@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import type { Database } from '@/lib/database.types';
-import { onBlockChange } from '@/features/safety/api';
+import { onBlockChange, onBlockUndone } from '@/features/safety/api';
 import { getSupabase } from '@/lib/supabase';
 
 import { onFollowSaved } from './api';
@@ -19,6 +19,7 @@ export function useUsuallyLive(enabled: boolean, gameId?: string) {
   const { session } = useAuth();
   const signedIn = !!session;
   const [rows, setRows] = useState<UsuallyLiveRow[]>([]);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (!enabled) return;
@@ -35,7 +36,7 @@ export function useUsuallyLive(enabled: boolean, gameId?: string) {
     return () => {
       current = false;
     };
-  }, [enabled, signedIn, gameId]);
+  }, [enabled, signedIn, gameId, reloadKey]);
 
   const setFollowed = useCallback((streamerId: string, followed: boolean) => {
     setRows((r) => r.map((row) => (row.streamer_id === streamerId ? { ...row, is_followed: followed } : row)));
@@ -51,6 +52,8 @@ export function useUsuallyLive(enabled: boolean, gameId?: string) {
       }),
     [],
   );
+
+  useEffect(() => onBlockUndone(() => setReloadKey((k) => k + 1)), []);
 
   return { rows, setFollowed };
 }
