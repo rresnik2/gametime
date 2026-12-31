@@ -92,6 +92,23 @@ describe('the sheet (W2d)', () => {
     expect(run).toHaveBeenCalledTimes(1);
   });
 
+  it('counts only the first tap, since the sheet takes taps while it slides away', async () => {
+    const run = jest.fn();
+    await renderWithApp(<></>);
+    await act(async () => askToSignUp({ title: 'Sign up to follow nova', run }));
+    const logIn = button('Log in');
+    const notNow = button('Not now');
+    // Both in one go, before the sheet has closed.
+    await act(async () => {
+      logIn.props.onClick();
+      logIn.props.onClick();
+      notNow.props.onClick();
+    });
+    expect(mockRouter.push.mock.calls).toEqual([['/auth/log-in']]);
+    await signIn();
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
   it.each([
     ['Not now', () => press('Not now')],
     ['a tap on the dim area', async () => fireEvent.press(screen.getByLabelText('Close', { includeHiddenElements: true }))],

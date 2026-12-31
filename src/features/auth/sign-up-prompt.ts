@@ -43,9 +43,19 @@ export function forgetPendingAction(): void {
   set(null);
 }
 
-/** The viewer chose Sign up or Log in on the sheet. */
-export function startSigningIn(): void {
-  if (pending?.stage === 'asking') set({ ...pending, stage: 'signing-in' });
+/**
+ * The viewer chose Sign up or Log in on the sheet. False when they already had: the sheet can still
+ * be tapped while it slides away.
+ */
+export function startSigningIn(): boolean {
+  if (pending?.stage !== 'asking') return false;
+  set({ ...pending, stage: 'signing-in' });
+  return true;
+}
+
+/** The viewer closed the sheet, unless they'd already gone on to sign up or log in. */
+export function declineSignUp(): void {
+  if (pending?.stage === 'asking') set(null);
 }
 
 /** The viewer signed in and is leaving the auth screens. */

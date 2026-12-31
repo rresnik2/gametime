@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { colors, radius, spacing } from '@/theme/tokens';
 
 import { useAuth } from './session';
-import { forgetPendingAction, startSigningIn, takeRun, usePendingAction } from './sign-up-prompt';
+import { declineSignUp, startSigningIn, takeRun, usePendingAction } from './sign-up-prompt';
 
 /**
  * The one sign-up sheet for everything a signed-out viewer can tap (hi-fi W2d, wireframe A1): only
@@ -27,14 +27,13 @@ export function SignUpSheet() {
   }, [viewerId, canRun]);
 
   const go = (href: '/auth/sign-up' | '/auth/log-in') => {
-    startSigningIn();
-    router.push(href);
+    if (startSigningIn()) router.push(href);
   };
 
   const asking = pending?.stage === 'asking' ? pending : null;
   return (
-    <Modal visible={!!asking} transparent animationType="slide" onRequestClose={forgetPendingAction} statusBarTranslucent>
-      <Pressable style={styles.backdrop} onPress={forgetPendingAction} accessibilityLabel="Close" accessibilityRole="button" />
+    <Modal visible={!!asking} transparent animationType="slide" onRequestClose={declineSignUp} statusBarTranslucent>
+      <Pressable style={styles.backdrop} onPress={declineSignUp} accessibilityLabel="Close" accessibilityRole="button" />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]} accessibilityViewIsModal aria-label={asking?.title}>
         <AppText variant="title" accessibilityRole="header">
           {asking?.title}
@@ -44,7 +43,7 @@ export function SignUpSheet() {
         </AppText>
         <Button label="Sign up" onPress={() => go('/auth/sign-up')} />
         <Button label="Log in" variant="secondary" onPress={() => go('/auth/log-in')} />
-        <Pressable accessibilityRole="button" onPress={forgetPendingAction} style={styles.notNow}>
+        <Pressable accessibilityRole="button" onPress={declineSignUp} style={styles.notNow}>
           <AppText variant="bodyStrong" color="textSecondary">
             Not now
           </AppText>
