@@ -178,14 +178,14 @@ Update this list in the same PR as the work.
   deployed is in PHASE_3_PLAN.md
 
 **In progress**
-- [ ] **P2-GAME-06 Ringward host sign-in (#103)**, in review (#143): host panel (H) signs in with the
+- [x] **P2-GAME-06 Ringward host sign-in (#103)**, merged Dec 22, 2026 (#143): host panel (H) signs in with the
   GameTime account, finds the streamer's Ringward stream (live first, else the newest pending),
   creates its `game_sessions` row and joins `ringward:<stream_id>`; reconnects with backoff without
   touching the round. Dec 9, 2026: Reece's Dec 3 review fixed (a revoked or expired session goes
   back to sign-in, the stream is re-checked every 30 s while connected). Production needs the
   `ringward` games row, which #140 added and was pushed Dec 8, 2026. Unit tested with a fake
-  backend; **left:** one end-to-end run against local or hosted Supabase before merge
-- [ ] **P2-GAME-07 Ringward viewer raids (#104)**, in review (#145, on top of #143): launches on
+  backend, and run end to end against local Supabase Dec 20, 2026
+- [x] **P2-GAME-07 Ringward viewer raids (#104)**, merged Dec 23, 2026 (#145): launches on
   `ringward:<stream_id>` go through `launch()`; the host broadcasts results, round start/end, final
   bonk and top raiders; raids switch on the host panel saved to `game_sessions.raids_enabled`;
   `npm run raid:dev` sends fake launches against local Supabase. Dec 9, 2026: Reece's Dec 3 review
@@ -194,7 +194,7 @@ Update this list in the same PR as the work.
   Dec 21, 2026: Reece's second review fixed (`shots.ts` uses the `Map`; the raids checkbox leaves the
   game its keys). Unit tested, and run end to end against local Supabase that day: names on the
   cannonballs, `queued`, `cooldown` and `raids-off` results, `raids` and `round` messages seen by a
-  second signed-in viewer, and the switch saved to the row. **Left:** merge after #143
+  second signed-in viewer, and the switch saved to the row
 - [ ] **P3-GAME-06 The Biosphere Realm public build (#130)**, merged Dec 11, 2026 (#139):
   `build-web.mjs` bundles the engine next to the game, `vercel.json` for its own Vercel project, CI
   builds it and runs `npm run test:games` on every PR (the "Engine" job has no path filter). The
@@ -227,9 +227,8 @@ Update this list in the same PR as the work.
   ms, p90 1.35 s → 347 ms, PSS about 470 → 430 MB. The emulator has 1 vCPU, which inflates its
   tail. **Left:** the same run on a real mid-range Android and an iPhone. Landscape joining moved
   to Phase 3 with #93
-- [ ] **Sudip's PRs still open** (Dec 11, 2026): #143 and #145 (approved Dec 11, 2026; each needs
-  one end-to-end run against a real Supabase stack before merging; when #143 lands, its `isTyping`
-  guard goes before the sound keys in `main.ts`), #146 (online duo: Phase 3, decision 021)
+- [ ] **Sudip's PR still open**: #146 (online duo: Phase 3, decision 021), a draft. #143 and #145 merged
+  Dec 22 and 23, 2026
 
 - [ ] **P2-GAME-04 stream readability pass (#30)**, in #188 (merged Dec 11, 2026): portrait is declared;
   checked in the browser at phone size (a 1080×1920 capture in a 390 px feed card, a 1920×1080 one

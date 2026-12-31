@@ -140,8 +140,8 @@ one's base is `main` before merging, see AGENTS.md)
   **Left:** it stops nothing until `stop-streams` is deployed and its secrets and the two Vault secrets are
   set (#180's runbook); `stop-streams` refuses more than 20 channels in one request,
   so migration `20261230000200` sends them 20 at a time (not on the hosted project yet)
-- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
-  draft). #143 and #145 need one local end-to-end run before merging
+- [ ] Phase 2's #143 host sign-in (#103, merged Dec 22, 2026) → #145 raids (#104, merged Dec 23, 2026) → #146
+  online duo (#105, Phase 3), still a draft
 - [x] **P3-APP-09 game page and filtered feed (#47)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 23, 2026
   (#220): `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
   "Add to my games", and "Go live with <game>". A stream opens the feed filtered to the game, starting there.
