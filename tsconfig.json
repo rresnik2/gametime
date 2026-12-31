@@ -23,6 +23,7 @@
   "exclude": [
     "node_modules",
     "games",
+    "e2e",
     "supabase/functions"
   ]
 }

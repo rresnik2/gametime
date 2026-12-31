@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 28, 2026)
+## Status (updated Dec 30, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -113,6 +113,8 @@ one's base is `main` before merging, see AGENTS.md)
   `src/features/raids/` (hi-fi RD1 to RD6). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
 - [x] **P3-APP-16 Omen button and sheet (#127)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 24, 2026 (#225):
   `src/features/omens/` (hi-fi OM1 to OM4). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
+- [x] **P3-OPS-03 web smoke test (#72)**, Reece's ticket taken by Sudip Dec 30, 2026: `e2e/smoke.e2e.ts` in CI
+  (onboarding, a seeded stream, sign-up, a chat message a second viewer sees). Not a required check yet
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202, merged Dec 24, 2026; #49 stays open for what's left):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
   details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
