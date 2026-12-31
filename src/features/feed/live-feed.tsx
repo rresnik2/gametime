@@ -88,6 +88,8 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   // The streamer whose mini-profile (W4) is open over the feed.
   const [sheetFor, setSheetFor] = useState<string | null>(null);
   const [height, setHeight] = useState(0);
+  // Web only: another page or tab is over the feed, which hides it (`display: none`).
+  const [covered, setCovered] = useState(false);
   // The card on screen, remembered with the load it belongs to: after a full reload (log in or
   // out, retry) the new list starts at the top, so an older choice no longer applies.
   const [selected, setSelected] = useState<{ id: string; listKey: number } | undefined>(undefined);
@@ -266,12 +268,34 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     [height, pruneEnded],
   );
 
+  // A hidden feed measures 0. Its last real height is kept, or the list would unmount and come back
+  // at the first stream while chat and the viewer count stayed on the one being watched.
   function onLayout(e: LayoutChangeEvent) {
-    setHeight(Math.round(e.nativeEvent.layout.height));
+    const next = Math.round(e.nativeEvent.layout.height);
+    setCovered(next === 0);
+    if (next > 0) setHeight(next);
   }
 
+  // A hidden list can't be scrolled, and its streams can change meanwhile (one ends, or its streamer
+  // is blocked from their profile), so once it's back, line it up with the active card. FlatList may
+  // also have taken a hidden list's position (0) for its own and would draw no card here; a scroll
+  // event makes it read the real one, which the browser doesn't send if the position didn't change.
+  const wasCovered = useRef(false);
+  useEffect(() => {
+    if (covered) {
+      wasCovered.current = true;
+      return;
+    }
+    if (!wasCovered.current) return;
+    wasCovered.current = false;
+    listRef.current?.scrollToOffset({ offset: (onEndCard ? items.length : activeIndex) * height, animated: false });
+    if (Platform.OS === 'web') listRef.current?.getScrollableNode().dispatchEvent(new Event('scroll'));
+  }, [covered, onEndCard, items.length, activeIndex, height]);
+
   function onScroll(e: NativeSyntheticEvent<NativeScrollEvent>) {
-    if (!height) return;
+    // react-native-web reports a scroll's end 100 ms late, and a list hidden by then reads as size 0
+    // and at the top. That can come before `covered` is set.
+    if (!height || !e.nativeEvent.layoutMeasurement.height) return;
     const raw = Math.max(0, Math.round(e.nativeEvent.contentOffset.y / height));
     setOnEndCard((coldStart || gameEnd) && raw >= items.length);
     const index = Math.min(items.length - 1, raw);
