@@ -1,7 +1,7 @@
 -- apply_stream_event (P3-VID-02, #60): the stream lifecycle the video webhook drives.
 -- Run with `npm run db:test` (needs the local stack). Uses scroller (...b006, adult, not live).
 begin;
-select plan(27);
+select plan(36);
 
 -- scroller's ingest, as create-live-stream stores it.
 insert into public.stream_keys (user_id, provider, provider_stream_id, stream_key, ingest_url, playback_url)
@@ -123,6 +123,36 @@ select results_eq(
 select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-B', now()), 'duplicate',
   'a late repeat of an earlier recorded broadcast is still a duplicate, not unclaimed');
 
+-- ---------------------------------------------------------------------------
+-- OBS started before Go Live: the unclaimed broadcast's end comes after Go Live
+-- ---------------------------------------------------------------------------
+select is(public.apply_stream_event('arn:test:channel/scroller', 'end', 'st-D', now() + interval '1 minute'), 'ended', 'the live stream ends');
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-F', now()), 'unclaimed_broadcast',
+  'OBS starts with no Go Live, and the webhook stops it');
+reset role;
+with s as (
+  insert into public.streams (user_id, title, game_id)
+  values ('00000000-0000-4000-b000-000000000006', 'Webhook test 4', '00000000-0000-4000-a000-000000000001')
+  returning id
+)
+update current_stream set id = (select id from s);
+set local role service_role;
+select is(public.apply_stream_event('arn:test:channel/scroller', 'end', 'st-F', now() + interval '5 seconds'), 'no_matching_stream',
+  'the stopped broadcast''s end does not match the stream made since');
+select is((select status::text from public.streams where id = (select id from current_stream)), 'pending', 'which still waits for OBS');
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-G', now() + interval '10 seconds'), 'live',
+  'and OBS reconnecting makes it live');
+
+-- A repeated start whose stop failed can still go live, and then its end counts.
+select is(public.apply_stream_event('arn:test:channel/scroller', 'end', 'st-G', now() + interval '1 minute'), 'ended', 'that stream ends too');
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-H', now()), 'unclaimed_broadcast', 'another unclaimed start');
+reset role;
+insert into public.streams (user_id, title, game_id)
+values ('00000000-0000-4000-b000-000000000006', 'Webhook test 5', '00000000-0000-4000-a000-000000000001');
+set local role service_role;
+select is(public.apply_stream_event('arn:test:channel/scroller', 'start', 'st-H', now()), 'live', 'its retry finds the new stream');
+select is(public.apply_stream_event('arn:test:channel/scroller', 'end', 'st-H', now() + interval '1 minute'), 'ended', 'and its end ends it');
+
 -- Other streamers' streams are untouched.
 select is(
   (select count(*)::int from public.streams where user_id = '00000000-0000-4000-b000-000000000001' and status = 'live'),
@@ -130,7 +160,7 @@ select is(
 );
 select is(
   (select count(*)::int from public.streams where user_id = '00000000-0000-4000-b000-000000000006' and status = 'ended'),
-  3, 'scroller has the seeded ended stream plus the two ended here'
+  6, 'scroller has the seeded ended stream plus the five ended here'
 );
 
 select * from finish();

@@ -6,7 +6,7 @@
 // (EventBridge can't HMAC-sign requests; a shared secret over HTTPS is what it offers). Anything
 // without the right secret is refused. The state rules themselves are in the database function
 // `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql, replaced by
-// 20261209000500_unclaimed_broadcasts.sql). When it reports an `unclaimed_broadcast` (OBS is
+// 20261209000500_unclaimed_broadcasts.sql and 20261230000300_unmatched_broadcast_ends.sql). When it reports an `unclaimed_broadcast` (OBS is
 // live on the channel but the streamer has no pending or live stream), this function stops the
 // broadcast at IVS so it isn't billed for video nobody can watch (decision 028).
 // Dependencies are injected so this runs under `node --test`; `index.ts` wires the real ones.

@@ -111,7 +111,9 @@ with no stream in the app, which is a broadcast we want stopped anyway.
   reconnect then starts a new session; once the streamer has tapped Go Live, that start finds
   the pending stream and goes live. If OBS gives up retrying first, the streamer clicks Start
   Streaming again. So tapping Go Live first is still the smooth path, and nothing stays stuck
-  in pending (housekeeping ends it after 30 minutes anyway).
+  in pending (housekeeping ends it after 30 minutes anyway). The cut-off broadcast's end event
+  must not end that pending stream: since migration `20261230000300`, a start that no stream took
+  is kept in `private.unmatched_broadcasts` and its end is ignored.
 - `video-webhook` now needs the IVS secrets (`IVS_AWS_ACCESS_KEY_ID`, `IVS_AWS_SECRET_ACCESS_KEY`,
   optional `IVS_AWS_REGION`) as well as `VIDEO_WEBHOOK_SECRET`. Set them before deploying it
   (`npx supabase secrets set …` applies to every function in the project), and redeploy it with

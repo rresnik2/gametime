@@ -7,7 +7,7 @@
 --   combo_king ...b005 live,   412 viewers, Fighting                      Racing, Puzzle
 --   minor13    ...b008 14 years old
 begin;
-select plan(29);
+select plan(30);
 
 -- ---------------------------------------------------------------------------
 -- Signed out
@@ -83,6 +83,18 @@ select is(
     array['00000000-0000-4000-a000-000000000006'::uuid])),
   array['squadseeker', 'scroller'],
   'a device favorite game moves its streamer up'
+);
+
+-- Go Lives that never got video: ended, with no started_at (cancelled, or timed out).
+reset role;
+insert into public.streams (user_id, title, game_id, status, ended_at) values
+  ('00000000-0000-4000-b000-000000000008', 'Cancelled first Go Live', '00000000-0000-4000-a000-000000000001', 'ended', now()),
+  ('00000000-0000-4000-b000-000000000007', 'Cancelled Go Live',       '00000000-0000-4000-a000-000000000001', 'ended', now());
+set local role anon;
+select results_eq(
+  $$ select streamer_username, game_name from public.get_usually_live() $$,
+  $$ values ('scroller', 'Puzzle'), ('squadseeker', 'MOBA') $$,
+  'a stream that never went live doesn''t count'
 );
 
 -- ---------------------------------------------------------------------------
