@@ -56,6 +56,44 @@ jobs:
           npx supabase gen types typescript --local > src/lib/database.types.ts
           git diff --exit-code src/lib/database.types.ts
 
+  # The web export in a real browser against local Supabase (P3-OPS-03): onboarding, the feed, sign-up
+  # and chat between two viewers. Not a required check.
+  smoke:
+    name: Web smoke test (browser, local Supabase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            e2e/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: e2e
+      - name: Start Supabase (applies migrations and seed)
+        run: npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit
+      # The app keeps the URL and public key it was built with, so build it for this local stack.
+      - name: Build web
+        run: |
+          eval "$(npx supabase status -o env 2>/dev/null | grep '^PUBLISHABLE_KEY=')"
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="${PUBLISHABLE_KEY:?not in supabase status}" npm run build:web
+      - name: Smoke test
+        run: npm test
+        working-directory: e2e
+      - name: Upload the trace and screenshot
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: smoke-test-results
+          path: e2e/test-results/
+          if-no-files-found: ignore
+
   # Edge Functions run on Supabase's Deno runtime (P3-OPS-01). Their logic is tested under Node in
   # the App job (`npm run test:functions`); this job lints and type-checks them as Deno code,
   # including the `jsr:` imports the app's tsc can't resolve. Not a required check.

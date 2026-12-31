@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 28, 2026)
+## Status (updated Dec 30, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -155,6 +155,8 @@ one's base is `main` before merging, see AGENTS.md)
   "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
   pgTAP tests in `supabase/tests/discover.test.sql`. The Discover tab (#46) and the game
   page (#47) use them
+- [x] **P3-OPS-03 web smoke test (#72)**, Reece's ticket taken by Sudip Dec 30, 2026: `e2e/smoke.e2e.ts` in CI
+  (onboarding, a seeded stream, sign-up, a chat message a second viewer sees). Not a required check yet
 - [x] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
   shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
   counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared

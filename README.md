@@ -40,6 +40,7 @@ date picker). Use a development build instead:
 | `node scripts/fallback-loop/run.mjs` | Demo-hours replay loop to a house account's IVS ingest (P4-VID-01); setup and variables in [its README](scripts/fallback-loop/README.md). `--dry-run` only prints decisions |
 | `npm run test:functions` | Node tests for the Edge Functions in `supabase/functions/` (no Deno needed) |
 | `npm run build:web` | Static web export to `dist/` |
+| `npm --prefix e2e test` | Web smoke test in Chrome against local Supabase; see [Web smoke test](#web-smoke-test) |
 | `npm run icons` | Regenerate the app icons, splash and favicon from `assets/brand/mark.svg` |
 | `npm run legal:docs` | Rewrite `docs/legal/*.md` from `src/features/legal/documents.ts` (Jest fails if they differ) |
 | `scripts/cost-check/aws-usage.sh`, `supabase-usage.sh` | Read-only IVS and Supabase usage for the cost check (P4-OPS-04); steps in [docs/cost-usage-check.md](docs/cost-usage-check.md) |
@@ -78,6 +79,22 @@ project.
 `<username>@gametime.test` and the password in `supabase/seed.sql`.
 
 In the app, use `getSupabase()` from `src/lib/supabase.ts`.
+
+### Web smoke test
+
+`e2e/smoke.e2e.ts` (Playwright) opens the web export in Chrome and goes through onboarding, the feed,
+sign-up and a chat message that a second viewer sees. CI runs it on every pull request; when it
+fails, the run's `smoke-test-results` artifact has a screenshot and a trace
+(`npx playwright show-trace trace.zip`). To run it yourself, with Chrome installed:
+
+```
+npm run db:start && npm run db:reset   # the seeded streams end after 4 hours
+npm run build:web                      # with the local URL and key in .env
+npm --prefix e2e ci                    # once
+npm --prefix e2e test
+```
+
+It serves `dist/` on port 8081, so stop `npm start` first.
 
 ### Hosted project
 

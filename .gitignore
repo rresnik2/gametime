@@ -7,6 +7,12 @@ node_modules/
 .expo/
 dist/
 web-build/
+
+# Playwright (e2e/)
+test-results/
+playwright-report/
+
+# Expo, generated
 expo-env.d.ts
 
 # Native
