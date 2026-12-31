@@ -4,11 +4,11 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/session';
-import { pressOnSpace } from '@/lib/press-on-space';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import {

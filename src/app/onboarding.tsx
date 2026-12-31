@@ -81,7 +81,7 @@ export default function OnboardingScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <View style={[styles.column, { width: Math.min(width, MAX_WIDTH) }]}>
+      <View style={styles.column}>
         <View style={styles.top}>
           <Pressable
             accessibilityRole="link"
@@ -151,7 +151,8 @@ export default function OnboardingScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background, alignItems: 'center' },
-  column: { flex: 1, paddingHorizontal: spacing.xl, gap: spacing.md },
+  // Not the window's width: the web page is made ahead of time, where that's 0, and keeps that size.
+  column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, paddingHorizontal: spacing.xl, gap: spacing.md },
   flex: { flex: 1 },
   top: { flexDirection: 'row', justifyContent: 'flex-end', minHeight: minTouchTarget },
   login: { minWidth: minTouchTarget, minHeight: minTouchTarget, justifyContent: 'center' },

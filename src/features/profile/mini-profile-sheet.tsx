@@ -3,9 +3,9 @@ import { useMemo } from 'react';
 import { ActivityIndicator, Modal, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, radius, spacing } from '@/theme/tokens';
 
 import { ProfileGames, ProfileHeader } from './profile-parts';
@@ -25,7 +25,6 @@ type Props = {
  */
 export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props) {
   const insets = useSafeAreaInsets();
-  const reducedMotion = useReducedMotion();
   // Follow changes made here (and a rollback after a failed write) reach the feed card too.
   const { state, reload, toggleFollow, viewerId, isOwn } = useProfile(streamerId ? { id: streamerId } : null, {
     onFollowChange,
@@ -46,11 +45,18 @@ export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props)
     [onClose],
   );
 
+  const reducedMotion = useReducedMotion();
   const profile = state.status === 'ready' ? state.profile : null;
   const hidden = profile && (profile.blockedByViewer || profile.blockedViewer);
 
   return (
-    <Modal aria-label="Profile" visible={!!streamerId} transparent animationType={reducedMotion ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent>
+    <Modal
+      aria-label="Profile"
+      visible={!!streamerId}
+      transparent
+      animationType={reducedMotion ? 'none' : 'slide'}
+      onRequestClose={onClose}
+      statusBarTranslucent>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close profile" accessibilityRole="button" />
       <View
         style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}
