@@ -20,6 +20,13 @@ const MAX_WIDTH = 560;
 
 type StreamUpdate = { id: string; status?: string; started_at?: string | null; viewer_count?: number };
 
+const ORDER = { pending: 0, live: 1, ended: 2 };
+
+/** A stream only moves forward, so an answer that says otherwise was read before the change. */
+function forward(current: ActiveStream, status: ActiveStream['status'], changes: Partial<ActiveStream>): ActiveStream {
+  return ORDER[status] < ORDER[current.status] ? current : { ...current, ...changes, status };
+}
+
 /**
  * The stream as it changes: the video webhook turns it `live` (P3-VID-02), the viewer-count job
  * updates `viewer_count`, and housekeeping or OBS stopping can end it. Realtime on this one row.
@@ -37,8 +44,7 @@ export function useStreamRow(initial: ActiveStream): [ActiveStream, (s: ActiveSt
     const refetch = () => {
       fetchStream(initial.id).then(
         (row) => {
-          // An ended stream never comes back, whatever a slower read says.
-          if (current && row) setStream((s) => (s.status === 'ended' ? s : { ...s, status: row.status, startedAt: row.startedAt, viewerCount: row.viewerCount }));
+          if (current && row) setStream((s) => forward(s, row.status, { startedAt: row.startedAt, viewerCount: row.viewerCount }));
         },
         (error) => console.warn('Refreshing the stream failed', error),
       );

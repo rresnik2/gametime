@@ -6,7 +6,7 @@ import { formatDuration } from '@/features/go-live/format-duration';
 import { StreamDashboard } from '@/features/go-live/live-dashboard';
 import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
-import { fakeSession, fakeSupabase } from '@/test/supabase';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
 
 jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
 jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
@@ -229,6 +229,23 @@ describe('live dashboard (G3–G4, P3-APP-03)', () => {
       fakeSupabase.channelStatus('SUBSCRIBED');
     });
     expect(screen.getByRole('header', { name: 'Stream ended' })).toBeOnTheScreen();
+  });
+
+  it('never goes back to waiting when a read from before go-live answers last', async () => {
+    setUp();
+    let answer!: (r: FakeResult) => void;
+    fakeSupabase.onTable('streams', () => new Promise<FakeResult>((resolve) => (answer = resolve)));
+    await renderDashboard();
+    await screen.findByText('Waiting for OBS…');
+    await act(async () => {
+      fakeSupabase.channelStatus('SUBSCRIBED');
+    });
+    await act(async () => {
+      fakeSupabase.realtime('streams', 'UPDATE', { id: 's-1', status: 'live', started_at: new Date().toISOString(), viewer_count: 3 });
+    });
+    await act(async () => answer({ data: row('pending') }));
+    expect(screen.getByRole('header', { name: "You're live" })).toBeOnTheScreen();
+    expect(screen.queryByText('Waiting for OBS…')).toBeNull();
   });
 
   it('shows the stream\'s numbers, read with their labels (G5, P3-APP-04)', async () => {
