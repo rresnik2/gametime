@@ -4,7 +4,7 @@ import { Text } from 'react-native';
 
 import { clearAuthorCache } from '@/features/chat/api';
 import { useChat, type SendResult } from '@/features/chat/use-chat';
-import { blockUser, unblockUser } from '@/features/safety/api';
+import { blockUser, unblockUser, undoBlock } from '@/features/safety/api';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
 
@@ -279,6 +279,19 @@ it('hides someone blocked while the chat is open, now and from then on (P3-APP-1
     fakeSupabase.realtime('chat_messages', 'INSERT', { id: 5, stream_id: 's1', user_id: 'u1', text: 'still here', created_at: '2026-12-12T20:00:05Z' });
   });
   expect(screen.getByTestId('messages')).not.toHaveTextContent('still here', { exact: false });
+});
+
+it('brings the hidden messages back when a block is undone (P3-APP-11)', async () => {
+  fakeSupabase.onTable('chat_messages', { data: historyRows });
+  fakeSupabase.onTable('blocks', (q: TableQuery) => (q.action === 'select' ? { data: [] } : { error: null }));
+  answerProfiles();
+  await renderWithApp(<Harness streamId="s1" active />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi', { exact: false }));
+  await act(async () => blockUser('me', 'u1'));
+  expect(screen.getByTestId('messages')).not.toHaveTextContent('nightowl', { exact: false });
+
+  await act(async () => undoBlock('me', 'u1'));
+  await waitFor(() => expect(screen.getByTestId('messages')).toHaveTextContent('nightowl: hi', { exact: false }));
 });
 
 it("doesn't carry one account's blocks and unblocks over to the next account (P3-APP-11)", async () => {

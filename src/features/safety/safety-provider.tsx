@@ -19,6 +19,7 @@ import {
   type ReportTarget,
   type SafetyUser,
 } from './api';
+import { BlockedToast } from './blocked-toast';
 
 type ActionsOptions = { onViewProfile?: () => void };
 
@@ -55,6 +56,15 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
   const viewerId = session?.user.id ?? null;
   const [open, setOpen] = useState<Open>(null);
+  // Who was just blocked, for "Blocked nova · Undo". A new object each time, so a second block starts its own.
+  const [blocked, setBlocked] = useState<{ user: SafetyUser; by: string; key: number } | null>(null);
+  const onBlocked = useCallback(
+    (user: SafetyUser) => {
+      if (viewerId) setBlocked((last) => ({ user, by: viewerId, key: (last?.key ?? 0) + 1 }));
+    },
+    [viewerId],
+  );
+  const closeBlocked = useCallback(() => setBlocked(null), []);
   const close = useCallback(() => setOpen(null), []);
   // Runs once the modal has gone ("View profile" may open a modal of its own).
   const afterClose = useRef<(() => void) | null>(null);
@@ -120,9 +130,13 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
             onClose={close}
           />
         ) : null}
-        {shown?.kind === 'report' && viewerId ? <ReportFlow target={shown.target} viewerId={viewerId} onClose={close} /> : null}
-        {shown?.kind === 'block' && viewerId ? <BlockDialog user={shown.user} viewerId={viewerId} onClose={close} /> : null}
+        {shown?.kind === 'report' && viewerId ? <ReportFlow target={shown.target} viewerId={viewerId} onBlocked={onBlocked} onClose={close} /> : null}
+        {shown?.kind === 'block' && viewerId ? <BlockDialog user={shown.user} viewerId={viewerId} onBlocked={onBlocked} onClose={close} /> : null}
       </Modal>
+      {/* Once the menu, the report's thank-you or the dialog has closed: it would sit under them. */}
+      {blocked && !shown && blocked.by === viewerId ? (
+        <BlockedToast key={blocked.key} user={blocked.user} viewerId={blocked.by} onClose={closeBlocked} />
+      ) : null}
     </SafetyContext.Provider>
   );
 }
@@ -194,7 +208,9 @@ function ActionsSheet({
 
 type ReportStep = { step: 1 } | { step: 2; reason: ReportReason } | { step: 3; blocked: boolean };
 
-function ReportFlow({ target, viewerId, onClose }: { target: ReportTarget; viewerId: string; onClose: () => void }) {
+type FlowProps = { viewerId: string; onBlocked: (user: SafetyUser) => void; onClose: () => void };
+
+function ReportFlow({ target, viewerId, onBlocked, onClose }: FlowProps & { target: ReportTarget }) {
   const [state, setState] = useState<ReportStep>({ step: 1 });
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [details, setDetails] = useState('');
@@ -221,7 +237,10 @@ function ReportFlow({ target, viewerId, onClose }: { target: ReportTarget; viewe
       return;
     }
     try {
-      if (alsoBlock) await blockUser(viewerId, target.user.id);
+      if (alsoBlock) {
+        await blockUser(viewerId, target.user.id);
+        onBlocked(target.user);
+      }
     } catch (e) {
       console.warn('Blocking after a report failed', e);
       setError(`Your report was sent, but blocking ${name} didn't work. Try again.`);
@@ -335,7 +354,7 @@ function ReportFlow({ target, viewerId, onClose }: { target: ReportTarget; viewe
   );
 }
 
-function BlockDialog({ user, viewerId, onClose }: { user: SafetyUser; viewerId: string; onClose: () => void }) {
+function BlockDialog({ user, viewerId, onBlocked, onClose }: FlowProps & { user: SafetyUser }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -344,6 +363,7 @@ function BlockDialog({ user, viewerId, onClose }: { user: SafetyUser; viewerId: 
     setError(null);
     try {
       await blockUser(viewerId, user.id);
+      onBlocked(user);
       onClose();
     } catch (e) {
       console.warn('Blocking failed', e);

@@ -115,9 +115,9 @@ one's base is `main` before merging, see AGENTS.md)
   `src/features/omens/` (hi-fi OM1 to OM4). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
 - [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202, merged Dec 24, 2026; #49 stays open for what's left):** report a
   stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
-  details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
+  details and "Also block"; block with B1's confirm and "Blocked nova · Undo" after it; blocked streamers leave the feed and their chat goes at once;
   Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
-  row is #203 (#51). **Left:** the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  row is #203 (#51). **Left:** the contact row (#185), a run against a real Supabase, and a
   check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
 - [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
   (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on

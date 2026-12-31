@@ -27,7 +27,7 @@ import { ChatPanel } from '@/features/chat/chat-panel';
 import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import type { ChatMessage } from '@/features/chat/chat-list';
-import { onBlockChange } from '@/features/safety/api';
+import { onBlockChange, onBlockUndone } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
 import { useReactions } from '@/features/reactions/use-reactions';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
@@ -219,6 +219,8 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     itemsRef.current = items;
   }, [items]);
 
+  // The stream that was on screen when its streamer was blocked, for Undo.
+  const blockedAway = useRef<{ streamerId: string; streamId: string } | null>(null);
   // Blocking a streamer takes their cards out of the list (useFeed). If theirs was on screen, the
   // next card that's left takes its place; either way the list moves so the card that's active is
   // the one in view, or chat and the viewer count would follow a card nobody sees.
@@ -226,7 +228,10 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     () =>
       onBlockChange((userId, blocked) => {
         const before = itemsRef.current;
-        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;
+        if (!blocked) return;
+        const onScreen = onEndCard ? undefined : before[activeIndex];
+        blockedAway.current = onScreen?.streamer_id === userId ? { streamerId: userId, streamId: onScreen.stream_id } : null;
+        if (!before.some((i) => i.streamer_id === userId)) return;
         const left = before.filter((i) => i.streamer_id !== userId);
         const next = before.slice(activeIndex).find((i) => i.streamer_id !== userId) ?? left.at(-1);
         if (!next) {
@@ -238,6 +243,31 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
         requestAnimationFrame(() => listRef.current?.scrollToOffset({ offset: index * height, animated: false }));
       }),
     [activeIndex, onEndCard, height, setActiveId],
+  );
+
+  // "Undo" right after a block goes back to that stream, read again in case it has ended since.
+  // One that wasn't on screen comes back with the next load.
+  useEffect(
+    () =>
+      onBlockUndone((userId) => {
+        const away = blockedAway.current;
+        blockedAway.current = null;
+        if (away?.streamerId !== userId) return;
+        fetchFeedRow(away.streamId, viewerId)
+          .then((row) => {
+            if (!row) return;
+            // A refresh meanwhile can have brought it back already.
+            const loaded = itemsRef.current.findIndex((i) => i.stream_id === row.stream_id);
+            if (loaded !== -1) {
+              jumpToStream(row.stream_id, loaded);
+              return;
+            }
+            pendingJump.current = row.stream_id;
+            showStream(row);
+          })
+          .catch((error) => console.warn('Going back to the stream failed', error));
+      }),
+    [viewerId, showStream, jumpToStream],
   );
 
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

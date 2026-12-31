@@ -1,9 +1,10 @@
-import { fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { Platform, Pressable, Text } from 'react-native';
+import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { AccessibilityInfo, Platform, Pressable, Text } from 'react-native';
 
 import { ChatPanel } from '@/features/chat/chat-panel';
 import type { ChatMessage } from '@/features/chat/chat-list';
-import { onBlockChange, reportReasonText, reportTitle, type ReportTarget } from '@/features/safety/api';
+import { onBlockChange, onBlockUndone, reportReasonText, reportTitle, type ReportTarget } from '@/features/safety/api';
+import { BLOCKED_TOAST_MS } from '@/features/safety/blocked-toast';
 import { useSafety } from '@/features/safety/safety-provider';
 import { BlockedAccountsScreen, ChatFiltersScreen, SettingsScreen } from '@/features/safety/settings-screens';
 import { mockRouter } from '@/test/expo-router';
@@ -134,6 +135,89 @@ describe('menu and block (W4, R0, B1)', () => {
     await waitFor(() => expect(heard).toHaveBeenCalledWith(TROLL.id, true));
     expect(screen.queryByText('Block troll_42?')).toBeNull();
     off();
+  });
+
+  describe('"Blocked troll_42 · Undo"', () => {
+    const block = async () => {
+      const user = userEvent.setup();
+      await renderWithApp(<Opener action="block" />, { session: fakeSession(VIEWER) });
+      await user.press(screen.getByRole('button', { name: 'Open' }));
+      await user.press(screen.getByRole('button', { name: 'Block' }));
+      expect(await screen.findByText('Blocked troll_42')).toBeOnTheScreen();
+      return user;
+    };
+    const undoButton = () => screen.getByRole('button', { name: 'Undo, unblock troll_42' });
+    const deletes = () => fakeSupabase.calls.from.filter((q) => q.table === 'blocks' && q.action === 'delete');
+
+    beforeEach(() => fakeSupabase.onTable('blocks', { error: null }));
+    afterEach(() => jest.useRealTimers());
+
+    it('takes the block back and tells the screens', async () => {
+      const undone = jest.fn();
+      const off = onBlockUndone(undone);
+      const user = await block();
+      await user.press(undoButton());
+      await waitFor(() => expect(screen.queryByText('Blocked troll_42')).toBeNull());
+      expect(deletes()[0].filters).toEqual([
+        { op: 'eq', column: 'blocker_id', value: VIEWER },
+        { op: 'eq', column: 'blocked_id', value: TROLL.id },
+      ]);
+      expect(undone.mock.calls).toEqual([[TROLL.id]]);
+      off();
+    });
+
+    it('goes after 5 s, and the block stays', async () => {
+      jest.useFakeTimers();
+      await block();
+      expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
+      await act(async () => jest.advanceTimersByTime(BLOCKED_TOAST_MS));
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+      expect(deletes()).toHaveLength(0);
+    });
+
+    it.each(['isReduceMotionEnabled', 'isScreenReaderEnabled'] as const)('waits to be dismissed when %s', async (setting) => {
+      // Set back below by hand: restoring would leave React Native's own mock answering nothing.
+      jest.mocked(AccessibilityInfo[setting]).mockResolvedValue(true);
+      jest.useFakeTimers();
+      const user = await block();
+      await act(async () => jest.advanceTimersByTime(BLOCKED_TOAST_MS * 10));
+      expect(screen.getByText('Blocked troll_42')).toBeOnTheScreen();
+      await user.press(screen.getByRole('button', { name: 'Dismiss' }));
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+      jest.mocked(AccessibilityInfo[setting]).mockResolvedValue(false);
+    });
+
+    it('says so when Undo fails, and tries again', async () => {
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const undone = jest.fn();
+      const off = onBlockUndone(undone);
+      const user = await block();
+      fakeSupabase.onTable('blocks', { error: { message: 'offline' } });
+      await user.press(undoButton());
+      expect(await screen.findByText("Couldn't unblock troll_42.")).toBeOnTheScreen();
+      expect(undone).not.toHaveBeenCalled();
+      fakeSupabase.onTable('blocks', { error: null });
+      await user.press(screen.getByRole('button', { name: 'Try again' }));
+      await waitFor(() => expect(undone).toHaveBeenCalledWith(TROLL.id));
+      expect(screen.queryByText("Couldn't unblock troll_42.")).toBeNull();
+      off();
+      warn.mockRestore();
+    });
+
+    it('comes after the thank-you when a report also blocks', async () => {
+      fakeSupabase.onTable('reports', { error: null });
+      const user = userEvent.setup();
+      await renderWithApp(<Opener action="report" />, { session: fakeSession(VIEWER) });
+      await user.press(screen.getByRole('button', { name: 'Open' }));
+      await user.press(screen.getByRole('radio', { name: 'Spam or scam' }));
+      await user.press(screen.getByRole('button', { name: 'Next' }));
+      await user.press(screen.getByRole('checkbox', { name: 'Also block troll_42' }));
+      await user.press(screen.getByRole('button', { name: 'Submit report' }));
+      expect(await screen.findByText('Thanks for telling us')).toBeOnTheScreen();
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+      await user.press(screen.getByRole('button', { name: 'Done' }));
+      expect(screen.getByText('Blocked troll_42')).toBeOnTheScreen();
+    });
   });
 
   it('swaps the contents of one Modal, so iOS never presents one while another closes', async () => {
