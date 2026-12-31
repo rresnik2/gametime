@@ -1,7 +1,7 @@
 -- Row-level security and age-gate tests. Run with `npm run db:test` (needs the local stack).
 -- Uses the users and streams from supabase/seed.sql.
 begin;
-select plan(22);
+select plan(28);
 
 -- Seed user ids
 --   pixelpilot  ...b001 (adult, has a live stream)
@@ -116,6 +116,26 @@ set local role authenticated;
 -- config.toml's api.schemas doesn't expose; only policies and functions call it.
 select hasnt_function('public', 'is_blocked_by', array['uuid', 'uuid'], 'is_blocked_by is not in the API-exposed public schema');
 select is_definer('private', 'is_blocked_by', array['uuid', 'uuid'], 'private.is_blocked_by reads blocks with elevated rights');
+
+-- can_stream answers from private birth dates, so clients can't ask it about anyone. The streams
+-- policy uses `private.can_stream`; only the service role (create-live-stream) runs the public one.
+select throws_ok(
+  $$ select public.can_stream('00000000-0000-4000-b000-000000000008') $$,
+  '42501', null, 'signed-in users cannot ask whether someone is 16+'
+);
+set local role anon;
+set local request.jwt.claims = '{"role": "anon"}';
+select throws_ok(
+  $$ select public.can_stream('00000000-0000-4000-b000-000000000008') $$,
+  '42501', null, 'anon cannot ask whether someone is 16+'
+);
+set local role service_role;
+set local request.jwt.claims = '{"role": "service_role"}';
+select ok(public.can_stream('00000000-0000-4000-b000-000000000006'), 'the service role sees an adult can stream');
+select ok(not public.can_stream('00000000-0000-4000-b000-000000000008'), 'the service role sees a 14-year-old cannot stream');
+set local role authenticated;
+select isnt_definer('public', 'can_stream', array['uuid'], 'public.can_stream has no elevated rights of its own');
+select is_definer('private', 'can_stream', array['uuid'], 'private.can_stream reads birth dates with elevated rights');
 
 -- ---------------------------------------------------------------------------
 -- Sign-up age gate (runs as the database owner, like the auth service)
