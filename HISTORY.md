@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `4ba6ddb HISTORY.md: 16+ leak closed in production (2026-12-30)`
-- **Last updated:** 2026-12-30, 17 Claude Code session(s) in this file
-- **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); found but not fixed: on the web, going back to the feed lands on the first stream; AWS sign-in expired, so IVS not rechecked; only #196, #228 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Branch when this file was last updated:** `sudip/history`, latest commit `c746d95 HISTORY.md: PR #228, sign-up sheet (2026-12-30) (2026-12-30)`
+- **Last updated:** 2026-12-30, 18 Claude Code session(s) in this file
+- **Most recently active session:** "Fix: web feed loses your place on Back (#230)" (last active 2026-12-31)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); AWS sign-in expired, so IVS not rechecked; #196, #228, #230 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -41,6 +41,7 @@ The full step-by-step record follows, oldest session first.
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 | 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 3 |
+| 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
 
 ## Where each session ended
 
@@ -325,6 +326,21 @@ The full step-by-step record follows, oldest session first.
 > **Keep your stream when going back to the feed**
 > 
 > I'm proposing the back-to-first-stream bug as its own task, since it already exists on `main`. In the same step I'll finish HISTORY.md while CI runs.
+
+### 18. Fix: web feed loses your place on Back (#230)
+
+**First prompt:**
+
+> Background (from the session that started this one):
+> GameTime is an Expo Router / React Native app with a TikTok-style live feed. The bug was found on Dec 30, 2026 while testing the signed-out sign-up sheet (PR #228), which does not cause it: the same height code is on `main`. Commits and PRs carry only Sudip's name, with no AI co-author or footer lines, and no emails or IDs in public files. Reece merges and deploys. After the work, update `logs/artifact-5-gametime.md` in `C:\Users\sncha\Sudip-Portfolio` and GameTime's `HISTORY.md` as the user's CLAUDE.md describes.
+> 
+> Task:
+> On GameTime's web bu
+> … [1,786 more characters cut]
+
+**Claude's last message:**
+
+> 323 of 325 pass (the two failures are the known Windows-only legal ones), all CI is green, and the lock is released. Updating the PR text, the log and the history.
 
 ---
 
@@ -124836,5 +124852,4504 @@ Proposed "GameTime: keep your stream when going back to the feed" (task_id: task
 ```
 
 </details>
+
+---
+
+## Session: Fix: web feed loses your place on Back (#230)
+
+- Transcript id: `22659403-46ca-42e2-a0e3-5cd790b392a9`
+- Dates (UTC): 2026-12-31 06:09 → 2026-12-31 06:45
+- Git branches seen: `artifact-logs`
+
+### 🧑 Me (2026-12-31 06:09)
+
+Background (from the session that started this one):
+GameTime is an Expo Router / React Native app with a TikTok-style live feed. The bug was found on Dec 30, 2026 while testing the signed-out sign-up sheet (PR #228), which does not cause it: the same height code is on `main`. Commits and PRs carry only Sudip's name, with no AI co-author or footer lines, and no emails or IDs in public files. Reece merges and deploys. After the work, update `logs/artifact-5-gametime.md` in `C:\Users\sncha\Sudip-Portfolio` and GameTime's `HISTORY.md` as the user's CLAUDE.md describes.
+
+Task:
+On GameTime's web build, swipe to the second stream, open a page from the feed (for example a streamer's `/u/...` profile), then press the app's Back button: the feed shows the first stream instead of the second. Reproduce, fix, test, and open a PR against `main` in `rresnik2/gametime` for Reece (`rresnik2`) to review.
+
+Likely cause, not proven: in `src/features/feed/live-feed.tsx`, `onLayout` calls `setHeight(Math.round(e.nativeEvent.layout.height))`, and the render shows the loading view when `height === 0`. When another page covers the feed on web, its height probably becomes 0, so the FlatList unmounts and comes back at the top. Ignoring a zero height may be enough; check whether the scroll position also needs restoring, and that the active stream, player and chat still match what is shown.
+
+Work in a new worktree of `C:\Users\sncha\gametime` (sibling folders are named `gametime-wt-*`), branched from up-to-date `origin/main`. PR https://github.com/rresnik2/gametime/pull/228 edits the same file: if it isn't merged yet, keep the change small and mention the overlap in the PR. Read the repo's `AGENTS.md` first and update its notes in the same PR when they apply.
+
+Done means: a regression test, lint, typecheck and the app test suite pass (two legal-document tests fail only on this Windows PC), the fix is seen working in the web build, and the PR is open with required CI green (ignore Vercel checks). The PC is short of memory, so run heavy jobs one at a time and Jest with `-i`.
+
+Shared notes folder for this group of sessions (outside the repo; read siblings' notes there, leave hand-over notes or large findings there instead of pasting them into messages): C:\Users\sncha\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_d9e0bd34-f2d4-4fa5-8bb2-a7ef41ca8212
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **scope**: `first_task`
+- **items**:
+
+```
+[
+ {
+  "content": "Read notes, AGENTS.md and feed code",
+  "status": "in_progress"
+ },
+ {
+  "content": "Create worktree and reproduce in web build",
+  "status": "pending"
+ },
+ {
+  "content": "Fix with a regression test",
+  "status": "pending"
+ },
+ {
+  "content": "Run lint, typecheck and app tests",
+  "status": "pending"
+ },
+ {
+  "content": "Verify fix in web build",
+  "status": "pending"
+ },
+ {
+  "content": "Open PR and check CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (7 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+N="/c/Users/sncha/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/side-session-notes/local_d9e0bd34-f2d4-4fa5-8bb2-a7ef41ca8212"; ls -la "$N"; cat "$N"/* 2>/dev/null; cd /c/Users/sncha/gametime && git fetch -q origin; git worktree list; git status -sb | head; gh pr view 228 --json state,headRefName,files --jq '.state,.headRefName,(.files[].path)'; wc AGENTS.md; git show origin/main:AGENTS.md | head -c 28000
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin; git show origin/main:src/features/feed/live-feed.tsx; git ls-tree -r --name-only origin/main | grep -iE 'features/feed|launch.json|src/app/|app/_layout|jest|package.json|\.env'
+```
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (34KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\bmfryy4tl.txt
+
+Preview (first 2KB):
+total 4
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 22:09 .
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 22:09 ..
+C:/Users/sncha/gametime                                           5a764e4 [feat/game-sessions-realtime]
+C:/Users/sncha/gametime/.claude/worktrees/agent-a1b85ef7731bf679c d9825f1 [docs/obs-guide-content]
+C:/Users/sncha/gametime-wt-103                                    2d73c8d [feat/ringward-host-signin]
+C:/Users/sncha/gametime-wt-104                                    6159637 [feat/ringward-viewer-raids]
+C:/Users/sncha/gametime-wt-105                                    2e90a57 [feat/ringward-online-duo]
+C:/Users/sncha/gametime-wt-106                                    3f1a692 [feat/raid-sheet]
+C:/Users/sncha/gametime-wt-107                                    8b701e3 [feat/ringward-launch]
+C:/Users/sncha/gametime-wt-127                                    9f2f9b3 [feat/omen-sheet]
+C:/Users/sncha/gametime-wt-128                                    69f8ed8 [feat/biosphere-realtime-policies]
+C:/Users/sncha/gametime-wt-129                                    00c3ab4 [feat/biosphere-omen]
+C:/Users/sncha/gametime-wt-130                                    2495612 [feat/biosphere-deploy]
+C:/Users/sncha/gametime-wt-131                                    af53219 [feat/biosphere-stream-panel]
+C:/Users/sncha/gametime-wt-132                                    7134b7f [feat/biosphere-host-omens]
+C:/Users/sncha/gametime-wt-15                                     6b5a8cc [feat/edit-profile]
+C:/Users/sncha/gametime-wt-20                                     b47c974 [feat/avatars-bucket]
+C:/Users/sncha/gametime-wt-27                                     1aff63b [docs/close-27-ringward-setup]
+C:/Users/sncha/gametime-wt-28                                     1696900 [docs/close-28-core-loop]
+C:/Users/sncha/gametime-wt-29                                     2daf2c7 [feat/ringward-round-flow]
+C:/Users/sncha/gametime-wt-30                                     78ce078 [docs/ringward-obs-phone-check]
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Haptics from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { LivePill } from '@/components/ui/live-pill';
+import { useAuth } from '@/features/auth/session';
+import { ChatPanel } from '@/features/chat/chat-panel';
+import { useChat } from '@/features/chat/use-chat';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { onBlockChange } from '@/features/safety/api';
+import { useSafety } from '@/features/safety/safety-provider';
+import { useReactions } from '@/features/reactions/use-reactions';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { fetchFeedRow } from './api';
+import { EndCard, NobodyLive } from './cold-start';
+import type { FeedItem, FeedMode } from './feed-list';
+import { toggleFollow } from './follow';
+import { createFirstFrameTimer, summarize } from './first-frame-timer';
+import { StreamCard } from './stream-card';
+import { useFeed } from './use-feed';
+import { usePlaybackAllowed } from './use-playback-allowed';
+import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+import { useViewerHeartbeat } from './viewer-heartbeat';
+
+// Dev only (P2-VID-02, #25): time from a swipe settling to the new card's video playing. Logged as
+// "[feed] first frame N ms" and readable as `globalThis.__feedFirstFrame.summary()`. One timer for
+// every feed: only one card plays at a time.
+const firstFrame = __DEV__ ? createFirstFrameTimer(() => performance.now()) : undefined;
+if (firstFrame) {
+  (globalThis as { __feedFirstFrame?: unknown }).__feedFirstFrame = {
+    samples: firstFrame.samples,
+    reset: firstFrame.reset,
+    summary: () => summarize(firstFrame.samples()),
+  };
+}
+
+const HINT_KEY = 'gametime.swipeHintSeen';
+
+/**
+… [24,766 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; F="/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/22659403-46ca-42e2-a0e3-5cd790b392a9/tool-results/bmfryy4tl.txt"; grep -v 'gametime-wt-[0-9]' "$F" | head -c 29000
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; for f in .claude/launch.json package.json jest.config.js src/features/feed/use-playback-allowed.ts src/features/feed/__tests__/feed-states.test.tsx .github/pull_request_template.md; do echo "=== $f"; git show origin/main:$f; done; git show origin/main:AGENTS.md | tail -c +27000; git worktree list | tail -12; gh pr diff 228 -- | grep -A60 'live-feed.tsx' | head -120
+```
+
+<details><summary>Result</summary>
+
+```
+total 4
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 22:09 .
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 22:09 ..
+C:/Users/sncha/gametime                                           5a764e4 [feat/game-sessions-realtime]
+C:/Users/sncha/gametime/.claude/worktrees/agent-a1b85ef7731bf679c d9825f1 [docs/obs-guide-content]
+C:/Users/sncha/gametime-wt-demo                                   9abb528 (detached HEAD)
+C:/Users/sncha/gametime-wt-endstop                                3c28e4d [fix/end-stream-stops-broadcast]
+C:/Users/sncha/gametime-wt-history                                4ba6ddb [sudip/history]
+C:/Users/sncha/gametime-wt-links                                  37ab723 [fix/web-deep-links]
+C:/Users/sncha/gametime-wt-modfix                                 d4f0e60 [fix/moderation-followups]
+C:/Users/sncha/gametime-wt-round                                  5d12741 [feat/ringward-repeat-round]
+C:/Users/sncha/gametime-wt-sessionload                            fe91c55 [fix/biosphere-session-before-load]
+## feat/game-sessions-realtime
+?? .claude/worktrees/
+OPEN
+feat/signed-out-prompts
+AGENTS.md
+PHASE_3_PLAN.md
+src/app/_layout.tsx
+src/app/auth/_layout.tsx
+src/features/auth/__tests__/sign-up-prompt.test.tsx
+src/features/auth/finish.ts
+src/features/auth/sign-up-prompt.ts
+src/features/auth/sign-up-sheet.tsx
+src/features/chat/__tests__/chat-ui.test.tsx
+src/features/chat/chat-panel.tsx
+src/features/feed/api.ts
+src/features/feed/follow.ts
+src/features/feed/live-feed.tsx
+src/features/feed/stream-card.tsx
+src/features/feed/use-feed.ts
+src/features/feed/usually-live.ts
+src/features/omens/__tests__/omens.test.tsx
+src/features/profile/full-profile.tsx
+src/features/profile/mini-profile-sheet.tsx
+src/features/profile/use-profile.ts
+src/features/raids/__tests__/raid.test.tsx
+src/features/reactions/__tests__/reactions.test.tsx
+src/features/reactions/hearts.tsx
+src/features/reactions/use-reactions.ts
+src/features/safety/__tests__/safety.test.tsx
+src/features/safety/safety-provider.tsx
+src/features/viewer-actions/game-actions.tsx
+src/hooks/use-after-dismiss.ts
+src/test/render.tsx
+src/test/setup.ts
+  260  3001 21195 AGENTS.md
+# GameTime — notes for agents and teammates
+
+GameTime is a vertical, swipe-to-discover feed of live gaming streams (iOS, Android and web from
+one Expo codebase). Read these first:
+
+- `GameTime — Product Plan.pdf`: the product plan (vision, MVP scope, roadmap)
+- [PHASE_2_PLAN.md](PHASE_2_PLAN.md): the current phase (Nov 30 – Dec 18, 2026): order of work, **status** and risks
+- [P
+… [26,471 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (64.4KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\b7mijkrrb.txt
+
+Preview (first 2KB):
+=== .claude/launch.json
+fatal: ambiguous argument 'origin\main;.claude\launch.json': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+=== package.json
+{
+  "name": "gametime",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/space-grotesk": "^0.4.1",
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/datetimepicker": "9.2.1",
+    "@supabase/supabase-js": "^2.119.0",
+    "expo": "~58.0.25",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.20",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-image": "~58.0.18",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.31",
+    "expo-splash-screen": "~58.0.14",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "expo-video": "~58.0.14",
+    "hls.js": "^1.7.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@testing-library/react-native": "^14.1.0",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^58.0.4",
+    "jest": "^30.5.2",
+    "jest-expo": "^58.0.14",
+    "opentype.js": "^2.0.0",
+    "supabase": "^3.1.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/"{gametime-local-supabase,gametime-pr-handoff-to-reece,no-personal-info-in-public-repos}.md
+cd /c/Users/sncha/gametime; git worktree add -b fix/feed-keeps-place-on-back ../gametime-wt-feedback origin/main 2>&1 | tail -2
+for d in ../gametime ../gametime-wt-*; do [ -e $d/node_modules ] && echo "$d nm $(readlink $d/node_modules) $(cd $d; git branch --show-current) $(ls $d/.env* | xargs -n1 basename | tr '\n' ' ')"; done
+git worktree list | grep signed-out
+cd ../gametime-wt-feedback; git log --oneline -1; git config user.email | sed 's/@.*noreply.*/@noreply/'; cat .claude/launch.json src/features/feed/use-playback-allowed.ts src/features/feed/use-feed.ts src/features/feed/__tests__/feed-states.test.tsx 
+grep -n 'pitfall' -A75 AGENTS.md | grep -iE '^[0-9]+-' | tail -75 | cut -c1-700
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker ps --format '{{.Names}} {{.Status}}' 2>&1 | head -20; netstat -ano | grep LISTEN | grep -E ':(8081|808[0-9]|5432[0-9]|3000) '; powershell -c "Get-CimInstance Win32_OperatingSystem | select FreePhysicalMemory,TotalVisibleMemorySize | fl"
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime; gh pr diff 228 > /tmp/228.diff; awk '/^diff --git/{p=/live-feed.tsx|AGENTS.md|test\/setup/}p' /tmp/228.diff`
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (37.3KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\bnguix10g.txt
+
+Preview (first 2KB):
+---
+name: gametime-local-supabase
+description: "Docker + local Supabase work on Sudip's PC since 2026-12-20; run from gametime-wt-demo; WinNAT port-reservation fix"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 30307383-6e39-442d-9baf-5e661cf0cd71
+  modified: 2026-12-21T04:25:11.430Z
+---
+
+Since 2026-12-20, Docker Desktop (per-user install, `C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe`, not on the bash PATH) runs on WSL 2 on Sudip's Windows Home PC, and local Supabase for GameTime starts from `C:\Users\sncha\gametime-wt-demo` with CI's command (`npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit`). `supabase db lint` and `supabase test db` pass there (210 tests).
+
+Pitfall: Windows' WinNAT reserved ports 53847–54346, covering Supabase's 54321–54324 ("bind: An attempt was made to access a socket in a way forbidden"). Fix: quit Docker Desktop, then as admin `net stop winnat` and `net start winnat`, then reopen Docker. Check with `netsh interface ipv4 show excludedportrange protocol=tcp`.
+
+**Why:** #143 → #145 and #181 were waiting on end-to-end runs against local Supabase; DB tests used to run only in CI.
+**How to apply:** prepend the Docker bin dir to PATH before `npx supabase`. If ports are reserved again after a reboot, ask Sudip to do the WinNAT restart (admin). See [[gametime-teammate-reece]].
+---
+name: gametime-pr-handoff-to-reece
+description: "GameTime workflow - ignore Vercel checks, finish issues and open PRs; Reece merges and deploys, results checked next session"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: fc12d09e-026c-4856-9c86-e915991f6aa1
+  modified: 2026-12-11T06:20:31.003Z
+---
+
+On GameTime (rresnik2/gametime), ignore the "Vercel – gametime" / "Vercel – ringward" preview checks: only Reece has Vercel, and they often sit pending for 15–30 min. A PR is ready when the required jobs (App, Database, Engine, Game) pass.
+
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+
+
+FreePhysicalMemory     : 792304
+TotalVisibleMemorySize : 6237760
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+diff --git a/AGENTS.md b/AGENTS.md
+index 0acbff8..db5f333 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -129,6 +129,7 @@ the notes: open a small `docs/…` PR for them.
+ | Stream housekeeping | Decision 028: pg_cron job `stream-housekeeping` runs `private.run_stream_housekeeping()` every minute: ends `pending` streams after 30 min and live streams with a provider session after the 4-hour cap (`private.max_stream_duration()`, migration `20261209000100`), then posts over-cap channel ARNs to `stop-streams` through `pg_net`. `end_my_stream` posts there too when a streamer ends a live stream, and the job repeats it for 10 minutes (`private.stream_stop_requests`, migration `20261221000300`). Needs Vault secrets `project_url` and `stream_housekeeping_secret` (not set yet; until then it ends rows and sends nothing). Tests in `supabase/tests/stream_housekeeping.test.sql` |
+ | Supabase client | `getSupabase()` in `src/lib/supabase.ts` |
+ | Live feed | `src/features/feed/`: `live-feed.tsx` (the Live tab), `use-feed.ts` (pages of `get_feed` plus Realtime on `streams`), `stream-card.tsx`, `cold-start.tsx` (C0–C2), pure list logic in `feed-list.ts`. AsyncStorage key `gametime.swipeHintSeen` (O3 hint) |
++| Signed-out taps (sign-up sheet) | P3-APP-14 (#52). Call `askToSignUp({ title, streamId, resume, run })` (`src/features/auth/sign-up-prompt.ts`) instead of pushing `/auth/sign-up`; `SignUpSheet` (in `src/app/_layout.tsx` and `renderWithApp`) shows it. After sign-up or log-in, `run` is called once with the viewer's id; the asking screen has reloaded by then, so don't use its state. `streamId` brings the feed back to that stream, because signing in reloads it from the top, and `resume` (heart, chat, raid, omen) is finished there. Kept in memory only, and forgotten when the viewer declines or leaves the auth screens. Opening it from another modal: `useAfterDismiss()` (`src/hooks/`) |
+ | Reactions | `src/features/reactions/` (P3-APP-06, #44): `use-reactions.ts` (the on-screen card's heart count, sending with a 300 ms throttle, others' hearts over Realtime), `hearts.tsx` (double-tap area over the video, the rail's heart with hold to repeat, the floating hearts). Reduced motion: only the count changes |
+ | Viewer actions (Raid, Omen) | `src/features/viewer-actions/`: what both games' rail buttons share. `game-actions.tsx` picks the button from the stream's `game_sessions` row, `use-host-request.ts` sends through the Edge Function and matches the host's answer by request id, `api.ts
+… [14,528 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:10)
+
+Understood. I'll run light commands together, but heavy jobs (Jest, typecheck, web build) stay one at a time: this PC has under 1 GB of memory free, and the task asks for that.
+
+**Tool call — `Bash`**
+
+- **command**: `F="/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/22659403-46ca-42e2-a0e3-5cd790b392a9/tool-results/bnguix10g.txt"; tail -n +38 "$F" | head -c 28000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+F="/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/22659403-46ca-42e2-a0e3-5cd790b392a9/tool-results/bnguix10g.txt"; tail -c 9500 "$F"; ls "/c/Users/sncha/AppData/Local/Temp/claude/s/"* -d; ls -la /c/Users/sncha/gametime-wt-feedback | head -40
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime; grep -n 'Tooling pitfalls' AGENTS.md; git show origin/main:AGENTS.md | sed -n '/^## Tooling pitfalls/,$p' | cut -c1-600 | head -c 28000`
+
+<details><summary>Result</summary>
+
+```
+type: feedback
+  originSessionId: f9a02837-9301-48cd-bf8f-1cf97065d817
+  modified: 2026-12-13T07:44:42.046Z
+---
+
+Since Dec 12, 2026, Sudip's git email is `73497429+SudipKing@users.noreply.github.com` (set globally and in the Genome-git checkout). His repos are public and "should be just about the project itself": no personal email, account IDs or other personal details in commits or files.
+
+**Why:** Sudip asked for it after his sign-in email turned up in a pushed HISTORY.md.
+**How to apply:** Check `git config user.email` before committing. Scan HISTORY.md and other generated files for emails, AWS or org IDs before pushing. The history tool's REDACT list is in `~/.claude/tools/history/tohistory.py`. Decided Dec 12: keep the Gmail mailto links on the portfolio's index.html and resume.html, the old commit author emails (no history rewrite) and the `C:\Users\sncha` paths in HISTORY files. See [[sole-authorship]].
+Updating files:  68% (353/517)Updating files:  69% (357/517)Updating files:  70% (362/517)Updating files:  71% (368/517)Updating files:  72% (373/517)Updating files:  73% (378/517)Updating files:  74% (383/517)Updating files:  75% (388/517)Updating files:  76% (393/517)Updating files:  77% (399/517)Updating files:  78% (404/517)Updating files:  79% (409/517)Updating files:  80% (414/517)Updating files:  81% (419/517)Updating files:  82% (424/517)Updating files:  83% (430/517)Updating files:  84% (435/517)Updating files:  85% (440/517)Updating files:  86% (445/517)Updating files:  87% (450/517)Updating files:  88% (455/517)Updating files:  89% (461/517)Updating files:  90% (466/517)Updating files:  91% (471/517)Updating files:  92% (476/517)Updating files:  93% (481/517)Updating files:  94% (486/517)Updating files:  95% (492/517)Updating files:  96% (497/517)Updating files:  97% (502/517)Updating files:  98% (507/517)Updating files:  99% (512/517)Updating files: 100% (517/517)Updating files: 100% (517/517), done.
+HEAD is now at d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+../gametime nm  feat/game-sessions-realtime .env.example 
+../gametime-wt-106 nm /c/Users/sncha/gametime-wt-49/node_modules feat/raid-sheet .env.example 
+../gametime-wt-127 nm /c/Users/sncha/gametime-wt-49/node_modules feat/omen-sheet .env.example 
+../gametime-wt-128 nm  feat/biosphere-realtime-policies .env.example 
+../gametime-wt-15 nm  feat/edit-profile .env.example .env.local 
+../gametime-wt-39 nm  feat/go-live
+… [25,489 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+layback_url: 'https://example.test/stream-2.m3u8' })],
+      });
+      fakeSupabase.onRpc('get_usually_live', { data: [] });
+      const user = userEvent.setup();
+      await renderFeed();
+      await screen.findByText('Kart practice');
+
+      await swipeTo(1);
+      expect(playing(2)).toBeOnTheScreen();
+      fakeSupabase.onRpc('get_feed', {
+        data: [
+          feedRow({ stream_id: 'stream-3', title: 'Biosphere omens', playback_url: 'https://example.test/stream-3.m3u8' }),
+          feedRow({ stream_id: 'stream-4', title: 'Duo night', playback_url: 'https://example.test/stream-4.m3u8' }),
+        ],
+      });
+      scrollToOffset.mockClear();
+      await ended('stream-2');
+      await user.press(screen.getByRole('button', { name: 'Next stream' }));
+
+      expect(await screen.findByText('Biosphere omens')).toBeOnTheScreen();
+      expect(playing(3)).toBeOnTheScreen();
+      // The list is back at the top, where that card is, not still at the second card.
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false });
+      scrollToOffset.mockRestore();
+    });
+
+    it('stays on "Stream ended" when the feed can\'t reload', async () => {
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      fakeSupabase.onRpc('get_feed', { data: [feedRow()] });
+      fakeSupabase.onRpc('get_usually_live', { data: [] });
+      const user = userEvent.setup();
+      await renderFeed();
+      await screen.findByText('Ringward speedruns');
+
+      fakeSupabase.onRpc('get_feed', { error: { message: 'offline' } });
+      await ended('stream-1');
+      await user.press(screen.getByRole('button', { name: 'Next stream' }));
+      // Realtime keeps re-rendering the feed; nothing may retry on its own.
+      for (let n = 0; n < 5; n++) {
+        await act(async () => fakeSupabase.realtime('streams', 'UPDATE', { id: 'stream-1', status: 'ended', viewer_count: n }));
+      }
+
+      expect(fakeSupabase.calls.rpc.filter((c) => c.name === 'get_feed')).toHaveLength(2);
+      expect(screen.getByText('Stream ended')).toBeOnTheScreen();
+      warn.mockRestore();
+    });
+  });
+});
+192-
+193-- **Never key a plain object by a username or other user input.** `obj['__proto__']` is
+194-  `Object.prototype`, so a Ringward viewer named `__proto__` skipped the raid cooldown and filled
+195-  the queue (#145 review, Dec 3, 2026). Use a `Map` (or `Object.create(null)`) for per-user state
+196-- **`npm
+… [13,226 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+40:   caught a real bug)? Add one bullet to "Tooling pitfalls" below: the symptom, the cause, and
+122:## Tooling pitfalls (each of these has cost time)
+## Tooling pitfalls (each of these has cost time)
+
+- **Never key a plain object by a username or other user input.** `obj['__proto__']` is
+  `Object.prototype`, so a Ringward viewer named `__proto__` skipped the raid cooldown and filled
+  the queue (#145 review, Dec 3, 2026). Use a `Map` (or `Object.create(null)`) for per-user state
+- **`npm install` on Windows can drop Linux-only optional packages from a lockfile** (Ringward's
+  `@emnapi/*` and rolldown/lightningcss Linux bindings, npm 11, Dec 2, 2026). CI's `npm ci` then
+  fails with "Missing: … from lock file". Add packages on macOS or Linux, or merge only the new
+  entries into the existing lockfile and check that nothing was removed (`git diff --stat` shows
+  insertions only)
+- **`supabase db query --remote` refuses to run in an agent's shell** ("HostedMutationConsentRequiredError"),
+  even for a `select`: pass `--read-only` for reads, and `--yes` for writes only after a person has
+  approved them. Its JSON (`--output-format json`) goes to stdout, the update notice to stderr (Dec 12, 2026).
+- **`db query --remote --read-only` can't call functions that use `private.is_blocked_by`** (`get_discover_games()`,
+  `get_live_streams()`): "permission denied for function is_blocked_by", because it runs as
+  `supabase_read_only_user`, which has no grant. The app's roles do. To check such a function in production, call
+  `/rest/v1/rpc/<name>` with the publishable key (Dec 24, 2026).
+- **A new worktree isn't linked to the hosted Supabase project** ("Cannot find project ref"). Copy
+  `supabase/.temp/` from the main checkout or run `npx supabase link --project-ref [project-ref]`.
+- **Supabase CLI 3 targets the local stack by default.** Pass `--remote` for the hosted project
+  (`db push --remote`, `db lint --remote`, `migration list --remote`). It also refuses
+  confirmations in agent runs: re-run with `--yes` only after a person has approved.
+  A read-only check (`db query --remote "select …"`) needs `--read-only` instead, and no approval.
+- **`supabase config push` sends every setting in `config.toml`,** including local-dev values.
+  Production overrides live under `[remotes.production]`. Always run `npx supabase config diff`
+  first and check that only intended changes appear.
+- **RLS policies that check another user's private rows** (for example "has the streamer
+
+… [22,690 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha; for w in 49 52 15; do echo "$w $(git -C gametime-wt-$w hash-object package-lock.json)"; done; git -C gametime-wt-feedback hash-object package-lock.json
+ls -la gametime-wt-52 | grep -iE 'env|dist|expo|node_modules'
+ls -d AppData/Local/Temp/claude/s/*/scratchpad/* 2>/dev/null | grep -iE 'mock|fake|serve|supa|gametime|dist|\.mjs|\.js$' | head -40
+ls -t .claude/projects/C--Users-sncha-Sudip-Portfolio/*.jsonl | head -5
+git -C gametime-wt-history log --oneline -3; grep -n '^## \|^### ' gametime-wt-history/HISTORY.md | tail -15
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; cat jest.config.js .env.example src/lib/supabase.ts metro.config.js 2>/dev/null; sed -n '/"scripts"/,/}/p' package.json; cat 'src/app/(tabs)/_layout.tsx' src/components/navigation/app-tabs.tsx src/app/_layout.tsx; sed -n '/^## /p' PHASE_3_PLAN.md; grep -n '228\|feed' PHASE_3_PLAN.md | cut -c1-250 | head -20
+```
+
+<details><summary>Result</summary>
+
+```
+49 b41ae80beae15874248bba3e516dae0396947bea
+52 b41ae80beae15874248bba3e516dae0396947bea
+15 b41ae80beae15874248bba3e516dae0396947bea
+b41ae80beae15874248bba3e516dae0396947bea
+-rw-r--r-- 1 Sudip 197121    404 Dec 30 21:44 .env.example
+drwxr-xr-x 1 Sudip 197121      0 Dec 30 21:59 .expo
+lrwxrwxrwx 1 Sudip 197121     42 Dec 30 21:49 node_modules -> /c/Users/sncha/gametime-wt-49/node_modules
+AppData/Local/Temp/claude/s/173852359914/scratchpad/a1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/a3.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/a4.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/a5.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/a6.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/a7.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/b1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/b2.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/b3.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/chk.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/flake.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/hand.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/m1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/m2.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/m3.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/n1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/n2.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/n3.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/o1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/o2.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/o3.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/p1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/p2.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/ped.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/q1n.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/q2n.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/q3n.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/q4n.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/r1.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/r2.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/r3.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratchpad/s2.py.all.js
+AppData/Local/Temp/claude/s/173852359914/scratch
+… [1,807 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+/** @type {import('jest').Config} */
+module.exports = {
+  preset: 'jest-expo',
+  // Shared mocks and per-test resets (AsyncStorage, the fake Supabase client, expo-router).
+  setupFilesAfterEnv: ['<rootDir>/src/test/setup.ts'],
+  // Screen tests type through whole forms and wait for debounces; with parallel workers on a busy
+  // machine they can pass 5 s.
+  testTimeout: 15000,
+  // Standalone games in games/ have their own test runners; scripts/ uses node --test
+  // (npm run test:scripts), and so does supabase/functions/ (npm run test:functions). .claude/ holds
+  // Claude Code worktrees, which are full repo copies.
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/games/', '<rootDir>/scripts/', '<rootDir>/supabase/', '<rootDir>/.claude/'],
+  moduleNameMapper: {
+    '^@/assets/(.*)$': '<rootDir>/assets/$1',
+    '^@/(.*)$': '<rootDir>/src/$1',
+  },
+};
+# Copy to .env and fill in. Never commit .env.
+# EXPO_PUBLIC_ values are bundled into the app, so only put public keys here.
+#
+# Local development: run `npm run db:start`, then copy API_URL and PUBLISHABLE_KEY from
+# `npx supabase status`. Hosted project: Project Settings > API keys in the Supabase dashboard.
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { AppState, Platform } from 'react-native';
+
+import type { Database } from './database.types';
+
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+// The publishable key (or legacy anon key) is safe to ship in the app; RLS protects the data.
+const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+// During the static web export there is no `window`, so there is nowhere to keep a session.
+const isServer = Platform.OS === 'web' && typeof window === 'undefined';
+
+/** False when the EXPO_PUBLIC_SUPABASE_* variables are missing. */
+export const isSupabaseConfigured = !!url && !!key;
+
+let client: SupabaseClient<Database> | null = null;
+
+/** The shared Supabase client. Throws if the environment isn't configured (see .env.example). */
+export function getSupabase(): SupabaseClient<Database> {
+  if (client) return client;
+  if (!url || !key) {
+    throw new Error(
+      'Supabase is not configured. Copy .env.example to .env and fill in ' +
+        'EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY.',
+    
+… [12,908 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:11)
+
+Finding how the previous session served the web app, so I can reuse the approach.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; sed -n '124065,124135p' HISTORY.md | cut -c1-1500; grep -nE 'expo (start|export)|bin/cli|stub|fake (backend|supabase server)|EXPO_PUBLIC_SUPABASE_URL=' HISTORY.md | tail -25 | cut -c1-400
+ls -d /c/Users/sncha/AppData/Local/Temp/claude/s/*/scratchpad 2>/dev/null | while read d; do find "$d" -maxdepth 2 -newermt '2026-12-30' -type f 2>/dev/null; done | head -40
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; ls /c/Program\ Files/Google/Chrome/Application/chrome.exe; node --version; cat src/features/feed/api.ts src/test/fixtures.ts; cat src/features/onboarding/use-onboarding.ts* | head -40; grep -n "KEY\b.*=" src/features/favorites/store.ts; grep -n 'rpc(\|from(' -r src/features --include=*.ts --include=*.tsx | grep -v __tests__ | cut -c1-170; ls node_modules 2>&1 | head -1
+```
+
+<details><summary>Result</summary>
+
+```
+## 1. Primary Request and Intent
+Session on GameTime (repo `rresnik2/gametime`, teammate Reece = `rresnik2`), run from `C:\Users\sncha\Sudip-Portfolio`. Three user requests so far:
+1. (DONE) Review the chunk of Sudip's PRs Reece merged, say what it accomplished/unblocks; review Reece's 2 open PRs and merge if good.
+2. (DONE) "Push the migration": push only `20261230000100` to production, confirm signed-out calls refused.
+3. **(IN PROGRESS) "Build #52": "Build the signed-out prompts and open a PR for Reece"**. Issue #52 (P3-APP-14) checklist: chat, follow, react, report and block open a short sign-up sheet instead of failing; after signing up the user returns to the same stream and the action completes; favorites picked during onboarding carry over (decision 004, already implemented).
+
+## 2. Standing instructions / constraints (still apply)
+- **Sole authorship:** never add Claude co-author trailers or "Generated with Claude Code" footers to commits or PR bodies, any repo. Commit as the GitHub noreply address (already configured). No emails, account IDs, secrets or personal info in public repos/logs/HISTORY.
+- **Close issues via PR** with `Closes #N` (never by hand); update plan notes in the same PR (repo rule: AGENTS.md list line ~31: update PHASE_3_PLAN.md status, AGENTS.md rows, etc.).
+- **PR hand-off:** open PR, get required CI (App, Database, Engine, Game) green, ignore Vercel checks; Reece merges & deploys. Opening the PR is authorized; requesting Reece's review has been the usual next step the user approves separately ("open a PR for Reece" – requesting review on it is reasonable).
+- **After any artifact change** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Timeline phase 21 entry with quote + Added/Changed/Fixed/Analysis tags, Features/Bug tables, section 8, Last updated line, Update history row; first person, plain voice) and commit there; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Review Reece's merges; merge #226 and #227"` from Sudip-Portfolio, refresh the `- **Note:**` line (line ~14, first occurrence only), scan diff for secrets, commit on `sudip/history`. **Don't push the logs/HISTORY unless asked** (not asked this session; currently committed locally only: Sudip-Portfolio `artifact-logs` branch 5cfd04d, 8ac78d2; history 4a1eb8c, 4ba6ddb).
+- System notes repeated by the harness: make slow commands finish sooner; still run every test/c
+… [15,624 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+/c/Program Files/Google/Chrome/Application/chrome.exe
+v24.13.0
+import { getSupabase } from '@/lib/supabase';
+
+import type { FeedMode, FeedRow } from './feed-list';
+
+export const FEED_PAGE_SIZE = 10;
+
+/** One page of the ranked feed (`get_feed`, P2-DATA-02). */
+export async function fetchFeedPage(options: {
+  mode: FeedMode;
+  cursor: string | null;
+  favoriteGameIds: string[];
+}): Promise<FeedRow[]> {
+  const { data, error } = await getSupabase().rpc('get_feed', {
+    mode: options.mode,
+    cursor: options.cursor ?? undefined,
+    page_size: FEED_PAGE_SIZE,
+    favorite_game_ids: options.favoriteGameIds.length ? options.favoriteGameIds : undefined,
+  });
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** One page of a game's live streams, most viewers first, as feed rows (P3-APP-09's filtered feed). */
+export async function fetchGameFeedPage(gameId: string, cursor: string | null): Promise<FeedRow[]> {
+  const { data, error } = await getSupabase().rpc('get_live_streams', {
+    game: gameId,
+    cursor: cursor || undefined,
+    page_size: FEED_PAGE_SIZE,
+  });
+  if (error) throw error;
+  return (data ?? []).map((row) => ({ ...row, score: 0 }));
+}
+
+/**
+ * One live stream as a feed row, for opening the feed at a stream that isn't in the loaded pages
+ * (a profile's LIVE badge, P2-APP-06). Null if it isn't live any more.
+ */
+export async function fetchFeedRow(streamId: string, viewerId: string | undefined): Promise<FeedRow | null> {
+  const supabase = getSupabase();
+  const { data: s, error } = await supabase
+    .from('streams')
+    .select(
+      'id, user_id, title, status, playback_id, playback_url, viewer_count, started_at, orientation, game_id, games(name, color), profiles(username, avatar_url)',
+    )
+    .eq('id', streamId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!s || s.status !== 'live' || !s.playback_url) return null;
+  let isFollowed = false;
+  if (viewerId && viewerId !== s.user_id) {
+    const { count, error: followError } = await supabase
+      .from('follows')
+      .select('followee_id', { count: 'exact', head: true })
+      .eq('follower_id', viewerId)
+      .eq('followee_id', s.user_id);
+    if (followError) throw followError;
+    isFollowed = (count ?? 0) > 0;
+  }
+  return {
+    stream_id: s.id,
+    streamer_id: s.user_id,
+    streamer_username: s.profiles?.username ?? '',
+    streamer_avatar_url: s.profiles?.avatar_url ?? '',
+    title: s.title,
+    game_id: s.
+… [9,471 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:11)
+
+I'll link `node_modules` and start the baseline web build from unmodified `main` in the background, and read the earlier stand-in API while it runs.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+New-Item -ItemType Junction -Path C:\Users\sncha\gametime-wt-feedback\node_modules -Target C:\Users\sncha\gametime-wt-49\node_modules | Select-Object FullName, Target; Get-PSDrive C | Select-Object Free; Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Select-Object ProcessId, @{n='MB';e={[int]($_.WorkingSetSize/1MB)}}, @{n='Cmd';e={$_.CommandLine.Substring(0,[Math]::Min(160,$_.CommandLine.Length))}} | Format-List
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+W=/c/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52; ls -la $W; cat $W/api.mjs; grep -nE "web52|api\.mjs" /c/Users/sncha/gametime-wt-history/HISTORY.md | cut -c1-300 | tail -20; cat /c/Users/sncha/Sudip-Portfolio/.claude/launch.json
+```
+
+<details><summary>Result</summary>
+
+```
+FullName                                         Target                                      
+--------                                         ------                                      
+C:\Users\sncha\gametime-wt-feedback\node_modules {C:\Users\sncha\gametime-wt-49\node_modules}
+                                                                                             
+
+
+
+
+ProcessId : 2132
+MB        : 9
+Cmd       : "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe 
+            Creative Cloud Experience\js\main.js"
+
+ProcessId : 13120
+MB        : 1
+Cmd       : "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\de
+            pendencies\node\bin\node.exe" "C:\Program Files\Windo
+
+ProcessId : 14004
+MB        : 33
+Cmd       : "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" playwright 
+            test
+
+ProcessId : 20216
+MB        : 56
+Cmd       : "node"   "C:\Users\sncha\OneDrive - UW\Computer Science\Fun 
+            Projects\student-helper-extension\node_modules\.bin\\..\@playwright\test\cli.js" test
+
+ProcessId : 12424
+MB        : 36
+Cmd       : "C:\Program Files\nodejs\\node.exe"  "C:\Program Files\nodejs\\node_modules\npm\bin\npx-cli.js" vite 
+            --port 5181 --strictPort
+
+ProcessId : 9752
+MB        : 74
+Cmd       : "node"   "C:\Users\sncha\OneDrive - UW\Computer Science\Fun 
+            Projects\student-helper-extension\node_modules\.bin\\..\vite\bin\vite.js" --port 5181 --strictPort
+
+ProcessId : 11944
+MB        : 37
+Cmd       : "C:\Program Files\nodejs\\node.exe"  "C:\Program Files\nodejs\\node_modules\npm\bin\npx-cli.js" vite 
+            preview --port 5182 --strictPort
+
+ProcessId : 3464
+MB        : 48
+Cmd       : "node"   "C:\Users\sncha\OneDrive - UW\Computer Science\Fun 
+            Projects\student-helper-extension\node_modules\.bin\\..\vite\bin\vite.js" preview --port 5182 --stri
+
+ProcessId : 19120
+MB        : 69
+Cmd       : "C:\Program Files\nodejs\node.exe" "C:\Users\sncha\OneDrive - UW\Computer Science\Fun 
+            Projects\student-helper-extension\node_modules\playwright\lib\worker\worke
+
+ProcessId : 3036
+MB        : 67
+Cmd       : "C:\Program Files\nodejs\node.exe" "C:\Users\sncha\OneDrive - UW\Computer Science\Fun 
+            Projects\student-helper-extension\node_modules\playwright\lib\worker\worke
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+total 20
+drwxr-xr-x 1 Sudip 197121    0 Dec 30 21:59 .
+drwxr-xr-x 1 Sudip 197121    0 Dec 30 22:07 ..
+-rw-r--r-- 1 Sudip 197121 5137 Dec 30 21:57 api.mjs
+drwxr-xr-x 1 Sudip 197121    0 Dec 30 22:02 dist
+drwxr-xr-x 1 Sudip 197121    0 Dec 30 22:02 tmp
+// Stand-in for Supabase + static host for the web build. Usage: node api.mjs <dist>
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const dist = process.argv[2]; const log = [];
+const db = { follows: [], reactions: [], chat: [] }; let confirm = false;
+const row = (n, name, game, slug) => ({ stream_id: `00000000-0000-4000-c000-00000000000${n}`, streamer_id: `00000000-0000-4000-b000-00000000000${n}`, streamer_username: name, streamer_avatar_url: '', title: `${name}'s stream`, game_id: `00000000-0000-4000-a000-00000000000${n}`, game_name: game, slug, game_color: '#7C5CFF', orientation: 'portrait', playback_id: 'p', playback_url: 'http://localhost:4599/none.m3u8', viewer_count: 10 - n, started_at: new Date(Date.now() - 6e5).toISOString(), is_followed: false, score: 1, next_cursor: `c${n}` });
+const rows = [row(1, 'nova', 'Kart Racing', 'kart-racing'), row(2, 'pixelpilot', 'Ringward', 'ringward'), row(3, 'sylvan', 'Puzzle', 'puzzle')];
+const ME = '00000000-0000-4000-b000-0000000000aa';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const session = () => { const exp = Math.floor(Date.now() / 1000) + 3600; const user = { id: ME, aud: 'authenticated', role: 'authenticated', email: 'v@gametime.test', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() }; return { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: ME, exp, role: 'authenticated' })}.x`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user }; };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
+http.createServer((q, s) => {
+  const u = new URL(q.url, 'http://x'); let body = '';
+  q.on('data', (d) => (body += d)); q.on('end', () => {
+    s.setHeader('access-control-allow-origin', '*'); s.setHeader('access-control-allow-headers', '*'); s.setHeader('access-control-allow-methods', '*'); s.setHeader('access-control-expose-headers', '*');
+    if (q.method === 'OPTIONS') return s.writeHead(204).end();
+    const p = u.pathname; const j = body && body[0] === '{' ? JSON.parse(body) : {};
+    const send = (data, code = 200, h = {}) => { s.writeHe
+… [5,912 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:11)
+
+The previous session left a web build with the same height code, so I can diagnose on that while the `main` baseline builds.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; mkdir -p $S/base/tmp $S/fix/tmp; cd /c/Users/sncha/gametime-wt-feedback; git status --short; time EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=$S/base/tmp TMP=$S/base/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir $S/base/dist --max-workers 2 2>&1 | tail -5
+```
+- **description**: `Build the web app from unmodified main`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; python -I - "$S" <<'EOF'
+import sys
+S=sys.argv[1]
+t=open('C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs',encoding='utf-8').read()
+t=t.replace("if (p.endsWith('/rpc/get_usually_live'))","if (p.endsWith('/rpc/get_live_streams')) return send(withF().map((r) => ({ ...r, game_id: j.game ?? r.game_id })));\n      if (p.endsWith('/rpc/get_usually_live'))",1)
+t=t.replace("if (t === 'profiles')","if (t === 'chat_messages') { const n = rows.findIndex((x) => u.search.includes(x.stream_id)); return send(n < 0 ? [] : [{ id: `m${n}`, stream_id: rows[n].stream_id, user_id: rows[n].streamer_id, body: `chat of ${rows[n].streamer_username}`, created_at: new Date().toISOString(), profiles: { username: rows[n].streamer_username, avatar_url: null } }]); }\n      if (t === 'games') { const d = { id: rows[0].game_id, name: 'Kart Racing', slug: 'kart-racing', color: '#7C5CFF', cover_art_url: null, play_url: null, is_original: false }; return send(one ? d : [d]); }\n      if (t === 'profiles')",1)
+t=t.replace("p.startsWith('/u/') ? 'u/[username].html' : '+not-found.html'","p.startsWith('/u/') ? 'u/[username].html' : /^\\/game\\/[^/]+\\/watch/.test(p) ? 'game/[slug]/watch.html' : p.startsWith('/game/') ? 'game/[slug]/index.html' : '+not-found.html'",1)
+open(S+'/api.mjs','w',encoding='utf-8').write(t)
+EOF
+node --check $S/api.mjs && sed -n 20,60p /c/Users/sncha/gametime-wt-feedback/src/features/chat/api.ts
+```
+
+**Tool call — `Bash`**
+
+- **command**: `node C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist`
+- **description**: `Serve the earlier web build with a stand-in API`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bo8a2lqcd. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bo8a2lqcd.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+id: row.id,
+    stream_id: row.stream_id,
+    user_id: row.user_id,
+    text: row.text,
+    created_at: row.created_at,
+    username: row.profiles?.username ?? '',
+    avatar_url: row.profiles?.avatar_url ?? '',
+  };
+}
+
+/** The stream's newest CHAT_HISTORY messages, oldest first. Chat is public to read. */
+export async function fetchRecentMessages(streamId: string): Promise<ChatMessage[]> {
+  const { data, error } = await getSupabase()
+    .from('chat_messages')
+    .select(MESSAGE_COLUMNS)
+    .eq('stream_id', streamId)
+    .order('created_at', { ascending: false })
+    .limit(CHAT_HISTORY);
+  if (error) throw error;
+  return ((data ?? []) as MessageRow[]).map(toMessage).reverse();
+}
+
+/** Usernames for messages that arrive over Realtime (its rows carry only `user_id`). */
+const authors = new Map<string, Promise<Author>>();
+
+export function fetchAuthor(userId: string): Promise<Author> {
+  let author = authors.get(userId);
+  if (!author) {
+    author = (async () => {
+      const { data, error } = await getSupabase()
+        .from('profiles')
+        .select('username, avatar_url')
+        .eq('id', userId)
+        .maybeSingle();
+      if (error) throw error;
+      return { username: data?.username ?? '', avatar_url: data?.avatar_url ?? '' };
+    })();
+    // A failed lookup is retried next time rather than remembered.
+    author.catch(() => authors.delete(userId));
+    authors.set(userId, author);
+  }
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b9d3apli9. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\b9d3apli9.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 7 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: sed -i 's/body: `chat of/text: `chat of/' C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs; curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4599/
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/legal/terms"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "localStorage.setItem('gametime.onboarded','1'); localStorage.setItem('gametime.swipeHintSeen','1'); 1"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.L=()=>[...document.querySelectorAll('div')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+300); window.ST=()=>({path:location.pathname,lists:L().map(e=>[e.scrollTop,e.clientHeight,e.scrollHeight]),counter:document.body.innerText.match(/\\d+ of \\d+ live/)?.[0]}); const l=L()[0]; window.el=l; window.ev=[]; l&&l.addEventListener('scroll',()=>ev.push([Math.round(performance.now()),l.scrollTop])); l&&(l.scrollTop=l.clientHeight); await new Promise(r=>setTimeout(r,1200)); JSON.stringify([document.visibilityState,ST()])"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+200
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] {
+  "serverId": "preview-local_d315ce73-7a75-4d43-ab56-efd2b5b3c16f",
+  "tabId": "seed",
+  "paneGeneration": "c6531c65",
+  "reused": false,
+  "type": "browser",
+  "navOk": true
+}
+Browser pane opened. This call started no server, so there is nothing for preview_stop to stop. Use tabId "seed" with read_page / computer / navigate.
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/legal/terms" ("http://localhost:4599/legal/terms")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/legal/terms" ("http://localhost:4599/legal/terms")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "[\"visible\",{\"path\":\"/\",\"lists\":[]}]"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app als
+… [719 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:12)
+
+Loaded late (the PC is busy). Now the repro: swipe to stream 2, open the profile, go back, logging the feed's height and scroll throughout.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.L=()=>[...document.querySelectorAll('div')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+300); window.ST=()=>({path:location.pathname,lists:L().map(e=>[e.scrollTop,e.clientHeight,e.scrollHeight])}); window.el=L()[0]; window.root=el.parentElement; window.ev=[]; new ResizeObserver(()=>ev.push(['h',root.isConnected?root.getBoundingClientRect().height:'gone'])).observe(root); el.addEventListener('scroll',()=>ev.push(['s',el.scrollTop])); el.scrollTop=el.clientHeight; await new Promise(r=>setTimeout(r,1500)); JSON.stringify([ST(),ev.splice(0)])"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "pixelpilot"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] "[{\"path\":\"/\",\"lists\":[[751.2000122070312,751,2253]]},[[\"s\",751.2000122070312],[\"h\",750.7999877929688]]]"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798697547492-zvuudq.jpg]
+[find] Found 5 match(es) for "pixelpilot":
+- button "pixelpilot's profile" [ref_571] type="button"
+- generic "pixelpilot's avatar" [ref_572]
+- generic "pixelpilot" [ref_573]
+- generic "pixelpilot's stream" [ref_574]
+- button "Follow pixelpilot" [ref_579] type="button"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_571",
+   "action_summary": "Opens the streamer's mini-profile"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "profile"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "button"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; ls node_modules/react-native-web/dist/modules/useElementLayout/ && sed -n 1,140p node_modules/react-native-web/dist/modules/useElementLayout/index.js; grep -rn "display.*none" node_modules/expo-router/build/react-navigation/native-stack/*.js node_modules/expo-router/build/react-navigation/elements/Screen*.js node_modules/react-native-screens/lib/module/components/*.web.js 2>/dev/null | head; grep -n "router.push\|onViewFull\|View full\|full profile" -ri src/features/profile/mini-profile-sheet.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (152, 654) [ref_571]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798697554894-dupptr.jpg]
+[find] Found 8 match(es) for "profile":
+- button "nova's profile" [ref_557] type="button"
+- button "pixelpilot's profile" [ref_571] type="button"
+- button "sylvan's profile" [ref_590] type="button"
+- tab "Profile" [ref_614] href="/profile"
+- generic "Profile" [ref_615]
+- button "Close profile" [ref_618] type="button"
+- button "View profile" [ref_625] type="button"
+- generic "View profile" [ref_626]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[find] Found 18 match(es) for "button":
+- button "nova's profile" [ref_557] type="button"
+- button "Follow nova" [ref_563] type="button"
+- button "Turn sound on" [ref_565] type="button"
+- button "More" [ref_567] type="button"
+- button "pixelpilot's profile" [ref_571] type="button"
+- button "Raid Ringward" [ref_577] type="button"
+- button "Follow pixelpilot" [ref_579] type="button"
+- button "Send a heart, 5 so far" [ref_581] type="button"
+- button "Chat
+… [743 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+index.js
+index.js.flow
+/**
+ * Copyright (c) Nicolas Gallagher.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ * 
+ */
+
+import useLayoutEffect from '../useLayoutEffect';
+import UIManager from '../../exports/UIManager';
+import canUseDOM from '../canUseDom';
+var DOM_LAYOUT_HANDLER_NAME = '__reactLayoutHandler';
+var didWarn = !canUseDOM;
+var resizeObserver = null;
+function getResizeObserver() {
+  if (canUseDOM && typeof window.ResizeObserver !== 'undefined') {
+    if (resizeObserver == null) {
+      resizeObserver = new window.ResizeObserver(function (entries) {
+        entries.forEach(entry => {
+          var node = entry.target;
+          var onLayout = node[DOM_LAYOUT_HANDLER_NAME];
+          if (typeof onLayout === 'function') {
+            // We still need to measure the view because browsers don't yet provide
+            // border-box dimensions in the entry
+            UIManager.measure(node, (x, y, width, height, left, top) => {
+              var event = {
+                // $FlowFixMe
+                nativeEvent: {
+                  layout: {
+                    x,
+                    y,
+                    width,
+                    height,
+                    left,
+                    top
+                  }
+                },
+                timeStamp: Date.now()
+              };
+              Object.defineProperty(event.nativeEvent, 'target', {
+                enumerable: true,
+                get: () => entry.target
+              });
+              onLayout(event);
+            });
+          }
+        });
+      });
+    }
+  } else if (!didWarn) {
+    if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test') {
+      console.warn('onLayout relies on ResizeObserver which is not supported by your browser. ' + 'Please include a polyfill, e.g., https://github.com/que-etc/resize-observer-polyfill.');
+      didWarn = true;
+    }
+  }
+  return resizeObserver;
+}
+export default function useElementLayout(ref, onLayout) {
+  var observer = getResizeObserver();
+  useLayoutEffect(() => {
+    var node = ref.current;
+    if (node != null) {
+      node[DOM_LAYOUT_HANDLER_NAME] = onLayout;
+    }
+  }, [ref, onLayout]);
+
+  // Observing is done in a separate effect to avoid this effect running
+  // when 'onLayout' changes.
+  useLayoutEffect(() => {
+    var node = ref.current;
+    if (node != null && observer != null) {
+      if (typeof node[DOM_LAYOUT_HANDLER_NAME] === 
+… [609 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_625",
+   "action_summary": "Opens the streamer's profile page"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "JSON.stringify([ST(), ev.splice(0), {listStillInDom: el.isConnected, rootConnected: root.isConnected, hiddenBy: (()=>{let n=root;while(n){if(getComputedStyle(n).display==='none')return n.className||n.tagName;n=n.parentElement}return null})()}])"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "back"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:left_click] left_click at (272, 602) [ref_625]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/u/pixelpilot" ("http://localhost:4599/u/pixelpilot")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "[{\"path\":\"/u/pixelpilot\",\"lists\":[]},[[\"h\",0]],{\"listStillInDom\":false,\"rootConnected\":false,\"hiddenBy\":null}]"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/u/pixelpilot" ("http://localhost:4599/u/pixelpilot")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/u/pixelpilot" ("http://localhost:4599/u/pixelpilot")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798697565481-4dvt24.jpg]
+[find] Found 1 match(es) for "back":
+- button "Back" [ref_630] type="button"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/u/pixelpilot" ("http://localhost:4599/u/pixelpilot")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:12)
+
+The height does drop to 0, but the feed's whole root element also leaves the DOM. That's more than the suspected cause. I'll go back and check whether the feed is remounted and refetched.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const l=await fetch('/_log').then(r=>r.json()); window.feeds=l.log.filter(x=>/get_feed/.test(x)).length; feeds"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "left_click",
+   "ref": "ref_630",
+   "action_summary": "Goes back to the feed"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 4
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const l2=await fetch('/_log').then(r=>r.json()); JSON.stringify([ST(), {feedsBefore:feeds, feedsAfter:l2.log.filter(x=>/get_feed/.test(x)).length, oldRootConnected:root.isConnected, sameList:L()[0]===el, beats:l2.log.filter(x=>/heartbeat/.test(x)).map(x=>x.match(/c00000000000(\\d)|0000(\\d)\"/)?.[0]).slice(-4)}])"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; ls node_modules/expo-router/build/react-navigation/ node_modules/expo-router/build/react-navigation/native-stack/views 2>/dev/null; cat node_modules/expo-router/build/react-navigation/native-stack/views/NativeStackView.js 2>/dev/null | head -120; grep -rln "Activity\b" node_modules/expo-router/build --include=*.js | head; grep -n "unstable_settings" -r src/app
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] 1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/u/pixelpilot" ("http://localhost:4599/u/pixelpilot")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:left_click] left_click at (34, 22) [ref_630]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/u/pixelpilot" ("http://localhost:4599/u/pixelpilot")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 4s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "[{\"path\":\"/\",\"lists\":[[0,751,2253]]},{\"feedsBefore\":1,\"feedsAfter\":1,\"oldRootConnected\":false,\"sameList\":false,\"beats\":[\"00001\\\"\",\"00002\\\"\",\"00002\\\"\"]}]"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798697578513-jeogm2.jpg]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+node_modules/expo-router/build/react-navigation/:
+bottom-tabs
+core
+drawer
+elements
+index.d.ts
+index.js
+index.js.map
+material-top-tabs
+native
+native-stack
+routers
+stack
+
+node_modules/expo-router/build/react-navigation/native-stack/views:
+FontProcessor.d.ts
+FontProcessor.js
+FontProcessor.js.map
+FontProcessor.native.d.ts
+FontProcessor.native.js
+FontProcessor.native.js.map
+FooterComponent.d.ts
+FooterComponent.js
+FooterComponent.js.map
+NativeStackView.d.ts
+NativeStackView.js
+NativeStackView.js.map
+NativeStackView.native.d.ts
+NativeStackView.native.js
+NativeStackView.native.js.map
+headerAppearance.d.ts
+headerAppearance.js
+headerAppearance.js.map
+useHeaderConfigProps.d.ts
+useHeaderConfigProps.js
+useHeaderConfigProps.js.map
+'use client';
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "NativeStackView", {
+    enumerable: true,
+    get: function() {
+        return NativeStackView;
+    }
+});
+function _jsxruntime() {
+    const data = require("react/jsx-runtime");
+    _jsxruntime = function() {
+        return data;
+    };
+    return data;
+}
+function _react() {
+    const data = /*#__PURE__*/ _interop_require_wildcard(require("react"));
+    _react = function() {
+        return data;
+    };
+    return data;
+}
+function _reactnative() {
+    const data = require("react-native");
+    _reactnative = function() {
+        return data;
+    };
+    return data;
+}
+const _elements = require("../../elements");
+const _native = require("../../native");
+const _useAnimatedHeaderHeight = require("../utils/useAnimatedHeaderHeight");
+const _headerAppearance = require("./headerAppearance");
+function _getRequireWildcardCache(nodeInterop) {
+    if (typeof WeakMap !== "function") return null;
+    var cacheBabelInterop = new WeakMap();
+    var cacheNodeInterop = new WeakMap();
+    return (_getRequireWildcardCache = function(nodeInterop) {
+        return nodeInterop ? cacheNodeInterop : cacheBabelInterop;
+    })(nodeInterop);
+}
+function _interop_require_wildcard(obj, nodeInterop) {
+    if (!nodeInterop && obj && obj.__esModule) {
+        return obj;
+    }
+    if (obj === null || typeof obj !== "object" && typeof obj !== "function") {
+        return {
+            default: obj
+        };
+    }
+    var cache = _getRequireWildcardCache(nodeInterop);
+    if (cache && cache.has(obj)) {
+        return cache.get(obj);
+    }
+    var newObj = {
+        __proto__: null
+    };
+    var hasPropertyDescriptor = Object.defineProperty && Object.getOw
+… [3,819 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; sed -n 15,140p node_modules/react-native-web/dist/exports/ScrollView/ScrollViewBase.js; ls src/features/player; cat src/features/player/stream-player.web.tsx 2>/dev/null | head -220; grep -n "mounted\|playbackAllowed" src/features/feed/stream-card.tsx
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/bo8a2lqcd.output"; cd /c/Users/sncha/gametime-wt-feedback; git status --short; sed -n '/_onLayout = \|_onContentSizeChange = \|_maybeCallOnEdgeReached()/,/^    }/p' node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/index.js | head -190
+```
+
+<details><summary>Result</summary>
+
+```
+import View from '../View';
+import useMergeRefs from '../../modules/useMergeRefs';
+function normalizeScrollEvent(e) {
+  return {
+    nativeEvent: {
+      contentOffset: {
+        get x() {
+          return e.target.scrollLeft;
+        },
+        get y() {
+          return e.target.scrollTop;
+        }
+      },
+      contentSize: {
+        get height() {
+          return e.target.scrollHeight;
+        },
+        get width() {
+          return e.target.scrollWidth;
+        }
+      },
+      layoutMeasurement: {
+        get height() {
+          return e.target.offsetHeight;
+        },
+        get width() {
+          return e.target.offsetWidth;
+        }
+      }
+    },
+    timeStamp: Date.now()
+  };
+}
+function shouldEmitScrollEvent(lastTick, eventThrottle) {
+  var timeSinceLastTick = Date.now() - lastTick;
+  return eventThrottle > 0 && timeSinceLastTick >= eventThrottle;
+}
+
+/**
+ * Encapsulates the Web-specific scroll throttling and disabling logic
+ */
+var ScrollViewBase = /*#__PURE__*/React.forwardRef((props, forwardedRef) => {
+  var onScroll = props.onScroll,
+    onTouchMove = props.onTouchMove,
+    onWheel = props.onWheel,
+    _props$scrollEnabled = props.scrollEnabled,
+    scrollEnabled = _props$scrollEnabled === void 0 ? true : _props$scrollEnabled,
+    _props$scrollEventThr = props.scrollEventThrottle,
+    scrollEventThrottle = _props$scrollEventThr === void 0 ? 0 : _props$scrollEventThr,
+    showsHorizontalScrollIndicator = props.showsHorizontalScrollIndicator,
+    showsVerticalScrollIndicator = props.showsVerticalScrollIndicator,
+    style = props.style,
+    rest = _objectWithoutPropertiesLoose(props, _excluded);
+  var scrollState = React.useRef({
+    isScrolling: false,
+    scrollLastTick: 0
+  });
+  var scrollTimeout = React.useRef(null);
+  var scrollRef = React.useRef(null);
+  function createPreventableScrollHandler(handler) {
+    return e => {
+      if (scrollEnabled) {
+        if (handler) {
+          handler(e);
+        }
+      }
+    };
+  }
+  function handleScroll(e) {
+    e.stopPropagation();
+    if (e.target === scrollRef.current) {
+      e.persist();
+      // A scroll happened, so the scroll resets the scrollend timeout.
+      if (scrollTimeout.current != null) {
+        clearTimeout(scrollTimeout.current);
+      }
+      scrollTimeout.current = setTimeout(() => {
+        handleScrollEnd(e);
+      }, 100);
+      if (scrollState.current.isScrolling) {
+        // Scroll last tick may have changed, check if we need to notify
+        if (shouldEmitSc
+… [1,817 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+this._onLayout = e => {
+      if (this._isNestedWithSameOrientation()) {
+        // Need to adjust our scroll metrics to be relative to our containing
+        // VirtualizedList before we can make claims about list item viewability
+        this.measureLayoutRelativeToContainingList();
+      } else {
+        this._scrollMetrics.visibleLength = this._selectLength(e.nativeEvent.layout);
+      }
+      this.props.onLayout && this.props.onLayout(e);
+      this._scheduleCellsToRenderUpdate();
+      this._maybeCallOnEdgeReached();
+    };
+    this._onContentSizeChange = (width, height) => {
+      if (width > 0 && height > 0 && this.props.initialScrollIndex != null && this.props.initialScrollIndex > 0 && !this._hasTriggeredInitialScrollToIndex) {
+        if (this.props.contentOffset == null) {
+          if (this.props.initialScrollIndex < this.props.getItemCount(this.props.data)) {
+            this.scrollToIndex({
+              animated: false,
+              index: nullthrows(this.props.initialScrollIndex)
+            });
+          } else {
+            this.scrollToEnd({
+              animated: false
+            });
+          }
+        }
+        this._hasTriggeredInitialScrollToIndex = true;
+      }
+      if (this.props.onContentSizeChange) {
+        this.props.onContentSizeChange(width, height);
+      }
+      this._scrollMetrics.contentLength = this._selectLength({
+        height,
+        width
+      });
+      this._scheduleCellsToRenderUpdate();
+      this._maybeCallOnEdgeReached();
+    };
+      this._maybeCallOnEdgeReached();
+      if (velocity !== 0) {
+        this._fillRateHelper.activate();
+      }
+      this._computeBlankness();
+      this._scheduleCellsToRenderUpdate();
+    };
+  _maybeCallOnEdgeReached() {
+    var _this$props8 = this.props,
+      data = _this$props8.data,
+      getItemCount = _this$props8.getItemCount,
+      onStartReached = _this$props8.onStartReached,
+      onStartReachedThreshold = _this$props8.onStartReachedThreshold,
+      onEndReached = _this$props8.onEndReached,
+      onEndReachedThreshold = _this$props8.onEndReachedThreshold,
+      initialScrollIndex = _this$props8.initialScrollIndex;
+    var _this$_scrollMetrics2 = this._scrollMetrics,
+      contentLength = _this$_scrollMetrics2.contentLength,
+      visibleLength = _this$_scrollMetrics2.visibleLength,
+      offset = _this$_scrollMetrics2.offset;
+    var distanceFromStart = offset;
+    var distanceFromEnd = contentLength - visibleLength - offset;
+
+    // Especially when oERT is zero 
+… [396 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; python -I - <<'EOF'
+p='src/features/feed/live-feed.tsx'
+t=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in t; t=t.replace('\r\n','\n')
+def r(a,b):
+    global t
+    assert t.count(a)==1,a; t=t.replace(a,b)
+r("""  const [height, setHeight] = useState(0);
+""","""  const [height, setHeight] = useState(0);
+  // Web only: another page or tab is over the feed, which hides it (`display: none`).
+  const [covered, setCovered] = useState(false);
+""")
+r("""  function onLayout(e: LayoutChangeEvent) {
+    setHeight(Math.round(e.nativeEvent.layout.height));
+  }
+""","""  // A hidden feed measures 0. Its last real height is kept, or the list would unmount and come back
+  // at the first stream while chat and the viewer count stayed on the one being watched.
+  function onLayout(e: LayoutChangeEvent) {
+    const next = Math.round(e.nativeEvent.layout.height);
+    setCovered(next === 0);
+    if (next > 0) setHeight(next);
+  }
+
+  // A hidden list can't be scrolled, and its streams can change meanwhile (one ends, or its streamer
+  // is blocked from their profile), so once it's back, line it up with the active card.
+  const wasCovered = useRef(false);
+  useEffect(() => {
+    if (covered) {
+      wasCovered.current = true;
+      return;
+    }
+    if (!wasCovered.current) return;
+    wasCovered.current = false;
+    listRef.current?.scrollToOffset({ offset: (onEndCard ? items.length : activeIndex) * height, animated: false });
+  }, [covered, onEndCard, items.length, activeIndex, height]);
+""")
+r("""    if (!height) return;
+    const raw""","""    // react-native-web reports a scroll's end 100 ms late; from a hidden list that reads as the top.
+    if (!height || covered) return;
+    const raw""")
+if crlf: t=t.replace('\n','\r\n')
+open(p,'w',encoding='utf-8',newline='').write(t)
+
+p='src/features/feed/__tests__/feed-states.test.tsx'
+t=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in t; t=t.replace('\r\n','\n')
+r("""  // The 5 s countdown itself, and""","""  describe('another page over the feed on web, which hides it (its height becomes 0)', () => {
+    const list = () => screen.root!.queryAll((n) => n.type === 'RCTScrollView')[0];
+    // The view that measures the feed is the one around the list, its header and its sheets.
+    const measure = (height: number) =>
+      fireEvent(screen.getByRole('tablist'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height } } });
+    const scrollTo = (y: number) =>
+      fireEvent.scroll(list(), {
+        nativeEvent: {
+          contentOffset: { x: 0, y },
+          contentSize: { width: 390, height: 844 * 4 },
+          layoutMeasurement: { width: 390, height: 844 },
+        },
+      });
+    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+    const watching = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream').at(-1)?.args?.target_stream;
+
+    async function openAtStream3() {
+      fakeSupabase.onRpc('get_feed', {
+        data: [1, 2, 3, 4].map((n) =>
+          feedRow({ stream_id: `stream-${n}`, streamer_id: `streamer-${n}`, title: `Title ${n}`, playback_url: `https://example.test/stream-${n}.m3u8` }),
+        ),
+      });
+      fakeSupabase.onRpc('get_usually_live', { data: [] });
+      fakeSupabase.onRpc('heartbeat_stream', { data: null });
+      fakeSupabase.onTable('blocks', { data: [], error: null });
+      fakeSupabase.onTable('chat_messages', { data: [] });
+      await renderFeed(true);
+      await screen.findByText('Title 1');
+      await scrollTo(844 * 2);
+      await waitFor(() => expect(watching()).toBe('stream-3'));
+    }
+
+    it('comes back to the stream that was on screen', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      await openAtStream3();
+      const before = list();
+
+      await measure(0);
+      expect(screen.queryByLabelText('Loading streams')).not.toBeOnTheScreen();
+      // The late "scroll ended" event of the swipe, read from a list that's hidden by now.
+      await scrollTo(0);
+      expect(playing(3)).toBeOnTheScreen();
+      expect(scrollToOffset).not.toHaveBeenCalled();
+
+      await measure(844);
+      expect(list()).toBe(before);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844 * 2, animated: false });
+      expect(playing(3)).toBeOnTheScreen();
+      expect(watching()).toBe('stream-3');
+      // Swiping works again.
+      await scrollTo(844);
+      expect(playing(2)).toBeOnTheScreen();
+      scrollToOffset.mockRestore();
+    });
+
+    it('lines up with the stream on screen when the list changed meanwhile', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      await openAtStream3();
+
+      await measure(0);
+      await act(async () => blockUser('user-1', 'streamer-1'));
+      // That block moves the list on the next frame, which does nothing while it's hidden.
+      await waitFor(() => expect(scrollToOffset).toHaveBeenCalled());
+      scrollToOffset.mockClear();
+      await measure(844);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844, animated: false });
+      expect(playing(3)).toBeOnTheScreen();
+      scrollToOffset.mockRestore();
+    });
+  });
+
+  // The 5 s countdown itself, and""")
+if crlf: t=t.replace('\n','\r\n')
+open(p,'w',encoding='utf-8',newline='').write(t)
+EOF
+git diff --stat; time npx jest -i src/features/feed/__tests__/feed-states.test.tsx 2>&1 | tail -90
+```
+- **timeout**: `400000`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+src/features/feed/__tests__/feed-states.test.tsx | 71 ++++++++++++++++++++++++
+ src/features/feed/live-feed.tsx                  | 24 +++++++-
+ 2 files changed, 93 insertions(+), 2 deletions(-)
+                        [36m<Text>[39m
+                          [0m[0m
+                        [36m</Text>[39m
+                        [36m<Text>[39m
+                          [0mMore[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View />[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+          [36m<View[39m
+            [33mpointerEvents[39m=[32m"box-none"[39m
+          [36m>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Live, 1.2K watching"[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<View />[39m
+                    [36m<Text>[39m
+                      [0mLIVE[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m1.2K[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+            [36m<View[39m
+              [33maccessibilityRole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<View[39m
+                [33maccessibilityRole[39m=[32m"tab"[39m
+                [33maccessibilityState[39m=[32m{
+                  {
+                    "selected": false,
+                  }
+                }[39m
+                [33maccessible[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<Text>[39m
+                  [0mFollowing[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33maccessibilityRole[39m=[32m"tab"[39m
+                [33maccessibilityState[39m=[32m{
+                  {
+                    "selected": true,
+                  }
+                }[39m
+                [33maccessible[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<Text>[39m
+… [1,768 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 7 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; sed -i "s/fireEvent(screen.getByRole('tablist'), 'layout'/fireEvent(screen.getByRole('tab', { name: 'For You' }), 'layout'/" src/features/feed/__tests__/feed-states.test.tsx; npx jest -i src/features/feed/__tests__/feed-states.test.tsx > /tmp/fs.log 2>&1; grep -E '✓|✕|^Tests:|^Time:|●' /tmp/fs.log; grep -A14 '●' /tmp/fs.log | head -80
+```
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+Tests:       1 failed, 14 passed, 15 total
+Time:        55.027 s, estimated 147 s
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+
+    expect(received).toBeOnTheScreen()
+
+    received value must be a host instance.
+    Received has value: null
+
+    [0m [90m 239 |[39m       [90m// The late "scroll ended" event of the swipe, read from a list that's hidden by now.[39m
+     [90m 240 |[39m       [36mawait[39m scrollTo([35m0[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 241 |[39m       expect(playing([35m3[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m     |[39m                          [31m[1m^[22m[39m
+     [90m 242 |[39m       expect(scrollToOffset)[33m.[39mnot[33m.[39mtoHaveBeenCalled()[33m;[39m
+     [90m 243 |[39m
+     [90m 244 |[39m       [36mawait[39m measure([35m844[39m)[33m;[39m[0m
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; cd /c/Users/sncha/gametime-wt-feedback; time EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=$S/fix/tmp TMP=$S/fix/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir $S/fix/dist --max-workers 2 2>&1 | tail -3
+```
+- **description**: `Build the web app with the fix`
+- **run_in_background**: `true`
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:TaskStop,mcp__ccd_pr__get_status,mcp__ccd_pr__bind_pr`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; python -I - $S <<'EOF'
+import sys
+p=sys.argv[1]+'/api.mjs'; t=open(p,encoding='utf-8').read()
+t=t.replace("row(3, 'sylvan', 'Puzzle', 'puzzle')]","row(3, 'sylvan', 'Puzzle', 'puzzle'), row(4, 'delta', 'Puzzle', 'puzzle'), row(5, 'echo', 'Puzzle', 'puzzle')]")
+t=t.replace("}).listen(4599,","}).listen(Number(process.argv[3] ?? 4599),")
+open(p,'w',encoding='utf-8').write(t)
+EOF
+node --check $S/api.mjs && ls $S/base/dist | head -30
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b0xpqr7v7. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\b0xpqr7v7.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "TaskStop"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+(tabs)
++not-found.html
+_expo
+_sitemap.html
+assets
+auth
+dev
+discover.html
+favicon.ico
+game
+go-live.html
+index.html
+legal
+onboarding.html
+profile
+profile.html
+settings
+spike.html
+u
+```
+
+</details>
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `b9d3apli9`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: b9d3apli9 (node C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist)","task_id":"b9d3apli9","task_type":"local_bash","command":"node C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/base/dist`
+- **description**: `Serve the main-branch web build with the stand-in API`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/drive.js <<'EOF'
+// go(n, wait): swipe to stream n, wait ms, open its profile, press Back, report what is shown.
+window.sl=ms=>new Promise(r=>setTimeout(r,ms));
+window.until=async(f,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){const v=f();if(v)return v;await sl(50)}return null};
+window.L=()=>[...document.querySelectorAll('div')].find(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+300);
+window.btn=l=>[...document.querySelectorAll('[role=button],button')].find(e=>(e.getAttribute('aria-label')===l||e.innerText===l)&&e.getClientRects().length);
+window.shown=()=>{const l=L();if(!l)return null;const b=l.getBoundingClientRect();const c=[...l.querySelectorAll('[aria-label$="\'s profile"]')].find(e=>{const r=e.getBoundingClientRect();return r.top>b.top&&r.bottom<=b.bottom+1});
+ return {card:c?c.getAttribute('aria-label').replace("'s profile",''):'BLANK',index:Math.round(l.scrollTop/l.clientHeight)+1,pillViewers:document.querySelector('[aria-label$=" watching"]')?.getAttribute('aria-label')}};
+window.beat=async()=>{const l=(await(await fetch('/_log')).json()).log;return {watching:l.filter(x=>/heartbeat/.test(x)).at(-1)?.match(/c0+(\d)"/)?.[1],feedLoads:l.filter(x=>/get_feed/.test(x)).length}};
+window.go=async(n,wait,names=['nova','pixelpilot','sylvan','delta','echo'])=>{await until(L);const l=L();for(let i=Math.round(l.scrollTop/l.clientHeight);i<n-1;i++){l.scrollTop=(i+1)*l.clientHeight;if(i<n-2)await sl(700)}
+ await sl(wait);const before=shown();
+ history.pushState; return {before,sameListRef:(window.keep=l)&&true}};
+EOF
+echo
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bcx3b0cfl. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bcx3b0cfl.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - <<'EOF'
+p='C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/drive.js'
+t=open(p,encoding='utf-8').read(); i=t.index('window.go=')
+t=t[:i]+r'''window.tab=l=>document.querySelector(`[role=tab][aria-label="${l}"]`);
+// Swipe to card n, wait, cover the feed (via profile or Discover tab), return, and say what is on screen.
+window.trip=async(n,wait,via)=>{const l=await until(L);await until(()=>shown().card!=='BLANK');
+ for(let i=Math.round(l.scrollTop/l.clientHeight);i<n-1;i++){l.scrollTop=(i+1)*l.clientHeight;if(i<n-2)await sl(700)}
+ await new Promise(r=>l.addEventListener('scroll',r,{once:true}));await sl(wait);
+ let before=null;
+ if(via==='profile'){before=shown();btn(before.card+"'s profile")?.click();(await until(()=>btn('View profile'))).click();await until(()=>location.pathname.startsWith('/u/'));await sl(1200);(await until(()=>btn('Back'))).click();await until(()=>location.pathname==='/')}
+ else{tab('Discover').click();await until(()=>location.pathname==='/discover');await sl(1200);tab('Live').click();await until(()=>location.pathname==='/')}
+ await sl(1500);return JSON.stringify({before,after:shown(),sameList:L()===l,...await beat()})};
+'''
+open(p,'w',encoding='utf-8').write(t)
+a=open('C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs',encoding='utf-8').read()
+a=a.replace("if (p === '/_log')","if (p === '/_drive.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end(fs.readFileSync(path.join(import.meta.dirname, 'drive.js'))); }\n    if (p === '/_log')")
+open('C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs','w',encoding='utf-8').write(a)
+EOF
+node --check C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/api.mjs; node --check C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/drive.js; echo ok
+```
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bcx3b0cfl`
+
+<details><summary>Result</summary>
+
+```
+ok
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bcx3b0cfl (S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/base/dist)","task_id":"bcx3b0cfl","task_type":"local_bash","command":"S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/base/dist"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/base/dist`
+- **description**: `Serve the main-branch web build with the stand-in API`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); await trip(2,1000,'profile')"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b6c867i0f. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\b6c867i0f.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "{\"before\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"after\":{\"card\":\"nova\",\"index\":1,\"pillViewers\":\"Live, 8 watching\"},\"sameList\":false,\"feedLoads\":1}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 187x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Use
+… [156 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/b0xpqr7v7.output"; cd /c/Users/sncha/gametime-wt-feedback; F=node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/index.js; grep -n "_scrollMetrics.offset\|offset: \|scrollMetrics = " $F; sed -n '/^  scrollToOffset/,/^  }/p;/_onScroll = e/,/^    };/p' $F
+```
+
+<details><summary>Result</summary>
+
+```
+336:    this._scrollMetrics = {
+340:      offset: 0,
+390:        offset: this._selectOffset(layout),
+475:      var dOffset = offset - this._scrollMetrics.offset;
+495:      var dOffset = offset - this._scrollMetrics.offset;
+524:      this._scrollMetrics = {
+633:          offset: this._averageCellLength * index
+818:    var _this$_scrollMetrics = this._scrollMetrics,
+820:      offset = _this$_scrollMetrics.offset,
+847:      if (props.initialScrollIndex && !this._scrollMetrics.offset && Math.abs(distanceFromEnd) >= Number.EPSILON) {
+1247:        var scrollMetrics = this._convertParentScrollMetrics(this.context.getScrollMetrics());
+1248:        var metricsChanged = this._scrollMetrics.visibleLength !== scrollMetrics.visibleLength || this._scrollMetrics.offset !== scrollMetrics.offset;
+1251:          this._scrollMetrics.offset = scrollMetrics.offset;
+1286:    var visTop = this._scrollMetrics.offset;
+1427:      tuple.viewabilityHelper.onUpdate(props, this._scrollMetrics.offset, this._scrollMetrics.visibleLength, this._getFrameMetrics, this._createViewToken, tuple.onViewableItemsChanged, cellsAroundViewport);
+  scrollToOffset(params) {
+    var animated = params.animated,
+      offset = params.offset;
+    if (this._scrollRef == null) {
+      return;
+    }
+    if (this._scrollRef.scrollTo == null) {
+      console.warn('No scrollTo method provided. This may be because you have two nested ' + 'VirtualizedLists with the same orientation, or because you are ' + 'using a custom component that does not implement scrollTo.');
+      return;
+    }
+    this._scrollRef.scrollTo(horizontalOrDefault(this.props.horizontal) ? {
+      x: offset,
+      animated
+    } : {
+      y: offset,
+      animated
+    });
+  }
+    this._onScroll = e => {
+      this._nestedChildLists.forEach(childList => {
+        childList._onScroll(e);
+      });
+      if (this.props.onScroll) {
+        this.props.onScroll(e);
+      }
+      var timestamp = e.timeStamp;
+      var visibleLength = this._selectLength(e.nativeEvent.layoutMeasurement);
+      var contentLength = this._selectLength(e.nativeEvent.contentSize);
+      var offset = this._selectOffset(e.nativeEvent.contentOffset);
+      var dOffset = offset - this._scrollMetrics.offset;
+      if (this._isNestedWithSameOrientation()) {
+        if (this._scrollMetrics.contentLength === 0) {
+          // Ignore scroll events until onLayout has been called and we
+          // know our offset from our offset from our parent
+          return;
+        }
+        var
+… [1,682 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:20)
+
+That confirms the risk in theory: FlatList stores offset 0, and a restore to the same `scrollTop` fires no browser event to correct it. Waiting on the build to test it for real.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for i in $(seq 1 55); do [ -s "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/b0xpqr7v7.output" ] && break; sleep 5; done; cat "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/b0xpqr7v7.output"
+```
+- **timeout**: `300000`
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `b6c867i0f`
+
+<details><summary>Result</summary>
+
+```
+Command did not complete within its 300s timeout and was moved to the background (ID: bea71nf91). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bea71nf91.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: b6c867i0f (S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/base/dist)","task_id":"b6c867i0f","task_type":"local_bash","command":"S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/base/dist"}
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:25)
+
+I shouldn't block on a foreground wait like that; the build notifies me when it's done. I'll check that it's alive.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match 'expo|metro|jest' } | Select-Object ProcessId, CreationDate, @{n='MB';e={[int]($_.WorkingSetSize/1MB)}}, @{n='CPUs';e={[int](($_.UserModeTime)/1e7)}}, @{n='Cmd';e={$_.CommandLine.Substring(0,[Math]::Min(170,$_.CommandLine.Length))}} | Format-List; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory; Get-Date; Get-ChildItem C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix -Depth 1 | Select-Object FullName, LastWriteTime
+```
+
+<details><summary>Result</summary>
+
+```
+ProcessId    : 5948
+CreationDate : 12/30/2026 10:25:07 PM
+MB           : 67
+CPUs         : 2
+Cmd          : "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" jest -i 
+               src/features/go-live/__tests__/live-dashboard src/features/go-live/__
+
+ProcessId    : 10236
+CreationDate : 12/30/2026 10:25:21 PM
+MB           : 109
+CPUs         : 2
+Cmd          : "node"   "C:\Users\sncha\gametime-wt-bugs\node_modules\.bin\\..\jest\bin\jest.js" -i 
+               src/features/go-live/__tests__/live-dashboard src/features/go-live/__tests__/use-own-
+
+
+
+1114696
+
+Wednesday, December 30, 2026 10:25:40 PM
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist
+LastWriteTime : 12/30/2026 10:25:13 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\tmp
+LastWriteTime : 12/30/2026 10:19:32 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\(tabs)
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\assets
+LastWriteTime : 12/30/2026 10:25:13 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\auth
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\dev
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\game
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\legal
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\profile
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\settings
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\u
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\_expo
+LastWriteTime : 12/30/2026 10:25:12 PM
+
+
+FullName      : C:\Users\sncha\AppData\Local\Temp\claude\s\839675242388\scratchpad\fix\dist\+not-found.html
+LastWriteTime : 12/30/
+… [2,099 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:25)
+
+The build is done. First the normal trip, then the fast ones: leaving right after the swipe, from card 4.
+
+**Tool call — `Bash`**
+
+- **command**: `S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/fix/dist`
+- **description**: `Serve the fixed web build with the stand-in API`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 2
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); await trip(2,1000,'profile')"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await trip(4,0,'discover')"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bkzd9zqd9. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bkzd9zqd9.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 2s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "{\"before\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"after\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"sameList\":true,\"feedLoads\":1}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798698363244-xurmwj.jpg]
+[javascript_tool:javascript_exec] "{\"before\":null,\"after\":{\"card\":\"nova\",\"index\":1,\"pillViewers\":\"Live, 9 watching\"},\"sameList\":true,\"feedLoads\":1}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabI
+… [500 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; F=$(grep -rl "swipeHintSeen" fix/dist/_expo --include=*.js | head -1); echo $F; grep -oE '.{160}Math\.round\([a-z]\.nativeEvent\.contentOffset\.y.{60}' $F; grep -oE '.{250}scrollToOffset\(\{offset:\([^}]{1,60}\}\)[^;]{0,60}' $F; grep -oE 'function [A-Za-z]+\([a-z]\)\{if\(!?[^{]{0,60}nativeEvent\.contentOffset.{0,40}' $F | head
+```
+
+<details><summary>Result</summary>
+
+```
+fix/dist/_expo/static/js/web/__common-736b9316dd1df672d538cc0314ada432.js
+.stream_id||l[74]!==et||l[75]!==ve||l[76]!==nt||l[77]!==xe||l[78]!==Me||l[79]!==de||l[80]!==Ie||l[81]!==Pt?($t=function(e){if(!xe||ve)return;const t=Math.max(0,Math.round(e.nativeEvent.contentOffset.y/xe));Fe((et||nt)&&t>=de.length);const n=Math.min(de.length-
+;(0,i.useEffect)(At,Mt),l[62]!==xe||l[63]!==ue?(Et=e=>{const t=St.current,n=t.findIndex(t=>t.stream_id===e);if(-1===n||!t.some(t=>t.ended&&t.stream_id!==e))return;const o=t.slice(0,n).filter(G).length;ue(e),o>0&&requestAnimationFrame(()=>Oe.current?.scrollToOffset({offset:(n-o)*xe,animated:!1}))},l[62]=xe,l[63]=ue,l[64]=Et):Et=l[64]
+und(e.nativeEvent.layout.height);we(0===t),t>0&&be(t)},l[65]=Ft):Ft=l[65];const Ot=Ft,Lt=(0,i.useRef)(!1);let Bt,Ht,$t;l[66]!==He||l[67]!==ve||l[68]!==xe||l[69]!==de.length||l[70]!==Pe?(Bt=()=>{ve?Lt.current=!0:Lt.current&&(Lt.current=!1,Oe.current?.scrollToOffset({offset:(Pe?de.length:He)*xe,animated:!1}))},Ht=[ve,Pe,de.length,He,xe],l[66]=He,l[67]=ve,l[68]=xe,l[6
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; F=$(grep -rl "swipeHintSeen" fix/dist/_expo --include=*.js | head -1); cp "$F" bundle.orig.js; sed -i 's/if(!xe||ve)return;const t=Math.max/if(!xe||!e.nativeEvent.layoutMeasurement.height)return;const t=Math.max/' "$F"; grep -c 'if(!xe||!e.nativeEvent.layoutMeasurement.height)return' "$F"
+```
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); await trip(4,0,'discover')"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "{\"before\":null,\"after\":{\"card\":\"BLANK\",\"index\":4,\"pillViewers\":\"Live, 6 watching\"},\"sameList\":true,\"feedLoads\":2}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798698435382-ozd2zx.jpg]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; F=$(grep -rl "swipeHintSeen" fix/dist/_expo --include=*.js | head -1); sed -i 's/Oe\.current?\.scrollToOffset({offset:(Pe?de\.length:He)\*xe,animated:!1}))/Oe.current?.scrollToOffset({offset:(Pe?de.length:He)*xe,animated:!1}),Oe.current?.getScrollableNode().dispatchEvent(new Event("scroll")))/' "$F"; grep -c 'dispatchEvent(new Event("scroll"))' "$F"; node --check "$F" && echo ok
+```
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); await trip(4,0,'discover')"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await trip(5,600,'profile')"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+1
+ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "{\"before\":null,\"after\":{\"card\":\"delta\",\"index\":4,\"pillViewers\":\"Live, 6 watching\"},\"sameList\":true,\"feedLoads\":3}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798698478671-qbk6ig.jpg]
+[javascript_tool:javascript_exec] "{\"before\":{\"card\":\"echo\",\"index\":5,\"pillViewers\":\"Live, 5 watching\"},\"after\":{\"card\":\"echo\",\"index\":5,\"pillViewers\":\"Live, 5 watching\"},\"sameList\":true,\"feedLoads\":3}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:28)
+
+All correct now, including on the last card. Putting both changes in the source, strengthening the test to match, and adding the notes.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; python -I - <<'EOF'
+def edit(p,rs):
+    t=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in t; t=t.replace('\r\n','\n')
+    for a,b in rs:
+        assert t.count(a)==1,(p,a,t.count(a)); t=t.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(t.replace('\n','\r\n') if crlf else t)
+edit('src/features/feed/live-feed.tsx',[
+("""  // A hidden list can't be scrolled, and its streams can change meanwhile (one ends, or its streamer
+  // is blocked from their profile), so once it's back, line it up with the active card.
+""","""  // A hidden list can't be scrolled, and its streams can change meanwhile (one ends, or its streamer
+  // is blocked from their profile), so once it's back, line it up with the active card. FlatList may
+  // also have taken a hidden list's position (0) for its own and would draw no card here; a scroll
+  // event makes it read the real one, which the browser doesn't send if the position didn't change.
+"""),
+("""activeIndex) * height, animated: false });
+  }, [covered,""","""activeIndex) * height, animated: false });
+    if (Platform.OS === 'web') listRef.current?.getScrollableNode().dispatchEvent(new Event('scroll'));
+  }, [covered,"""),
+("""    // react-native-web reports a scroll's end 100 ms late; from a hidden list that reads as the top.
+    if (!height || covered) return;
+""","""    // react-native-web reports a scroll's end 100 ms late, and a list hidden by then reads as size 0
+    // and at the top. That can come before `covered` is set.
+    if (!height || !e.nativeEvent.layoutMeasurement.height) return;
+"""),
+])
+edit('src/features/feed/__tests__/feed-states.test.tsx',[
+("import { FlatList } from 'react-native';","import { FlatList, Platform } from 'react-native';"),
+("""    const scrollTo = (y: number) =>
+""","""    const scrollTo = (y: number, height = 844) =>
+"""),
+("""          contentSize: { width: 390, height: 844 * 4 },
+          layoutMeasurement: { width: 390, height: 844 },
+        },
+      });
+    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+    const watching""","""          contentSize: { width: 390, height: height * 4 },
+          layoutMeasurement: { width: 390, height },
+        },
+      });
+    const playing = (n: number) => screen.queryByTestId(`player:https://example.test/stream-${n}.m3u8:playing`);
+    const watching"""),
+("""      await measure(0);
+      expect(screen.queryByLabelText('Loading streams')).not.toBeOnTheScreen();
+      // The late "scroll ended" event of the swipe, read from a list that's hidden by now.
+      await scrollTo(0);
+      expect(playing(3)).toBeOnTheScreen();
+      expect(scrollToOffset).not.toHaveBeenCalled();
+
+      await measure(844);
+      expect(list()).toBe(before);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844 * 2, animated: false });
+      expect(playing(3)).toBeOnTheScreen();
+""","""      // The late "scroll ended" event of the swipe, read from a list that's hidden by now. It can
+      // come before or after the feed is measured.
+      await scrollTo(0, 0);
+      await measure(0);
+      await scrollTo(0, 0);
+      expect(screen.queryByLabelText('Loading streams')).not.toBeOnTheScreen();
+      expect(playing(1)).not.toBeOnTheScreen();
+      expect(scrollToOffset).not.toHaveBeenCalled();
+
+      const dispatchEvent = jest.fn();
+      const node = jest.spyOn(FlatList.prototype, 'getScrollableNode').mockReturnValue({ dispatchEvent });
+      const os = jest.replaceProperty(Platform, 'OS', 'web');
+      await measure(844);
+      os.restore();
+      node.mockRestore();
+      expect(list()).toBe(before);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844 * 2, animated: false });
+      // FlatList is told to read its position again, or it would draw the cards around the top.
+      expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: 'scroll' }));
+      await scrollTo(844 * 2);
+      expect(playing(3)).toBeOnTheScreen();
+"""),
+])
+edit('AGENTS.md',[("""  prints a command tag (`UPDATE 0`), not JSON, for writes.
+""","""  prints a command tag (`UPDATE 0`), not JSON, for writes.
+- **On web, a screen under another page or tab is hidden with `display: none`, not unmounted,** so
+  `onLayout` reports a height of 0, scrolling it does nothing, and react-native-web's scroll-end event
+  (100 ms late) reads as the top. The Live tab came back on the first stream because it treated 0 as
+  "not laid out yet" (Dec 30, 2026). Keep the last real size, ignore scroll events whose
+  `layoutMeasurement` is 0, and set the scroll position again when the size returns, as `live-feed.tsx` does.
+""")])
+EOF
+(npx jest -i src/features/feed/__tests__/feed-states.test.tsx > /tmp/fs.log 2>&1; grep -E '^Tests:|^Time:|●' /tmp/fs.log; grep -A14 '●' /tmp/fs.log | head -50); grep -n '^- \[' PHASE_3_PLAN.md | tail -12 | cut -c1-200; gh pr list --state open --json number,title,headRefName --jq '.[]|"\(.number) \(.headRefName) \(.title)"'
+```
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+Tests:       1 failed, 14 passed, 15 total
+Time:        52.749 s, estimated 53 s
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+
+    expect(received).toBeOnTheScreen()
+
+    received value must be a host instance.
+    Received has value: null
+
+    [0m [90m 255 |[39m       expect(dispatchEvent)[33m.[39mtoHaveBeenCalledWith(expect[33m.[39mobjectContaining({ type[33m:[39m [32m'scroll'[39m }))[33m;[39m
+     [90m 256 |[39m       [36mawait[39m scrollTo([35m844[39m [33m*[39m [35m2[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 257 |[39m       expect(playing([35m3[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m     |[39m                          [31m[1m^[22m[39m
+     [90m 258 |[39m       expect(watching())[33m.[39mtoBe([32m'stream-3'[39m)[33m;[39m
+     [90m 259 |[39m       [90m// Swiping works again.[39m
+     [90m 260 |[39m       [36mawait[39m scrollTo([35m844[39m)[33m;[39m[0m
+
+137:- [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
+138:- [x] #215 End stream also stops the broadcast at IVS (follow-up to #193's review; decision
+142:- [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
+144:- [x] **P3-APP-09 game page and filtered feed (#47)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 23, 2026
+148:- [x] **P3-APP-08 Discover tab (#46)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 23, 2026 (#219):
+153:- [x] **P3-DATA-03 Discover RPCs (#55)**, merged Dec 24, 2026 (#211), Reece's ticket taken by Sudip Dec 20, 2026:
+158:- [x] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
+164:- [x] **P2-DATA-03 avatars bucket (#20)**, merged Dec 21, 2026 (#212). Reece's ticket (moved to
+169:- [x] **P2-APP-07 edit profile (#15)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+177:- [x] #177 fallback loop (#79, Phase 4 ticket started early):
+188:- [x] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
+198:- [x] #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety and raids (Sudip, Dec 13, 2026):
+229 test/web-smoke Web smoke test in CI: feed, sign-up and chat (
+… [314 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:30)
+
+FlatList renders new cells in a short delayed batch, so the test has to wait for the card. I'll fix that, and also run the two new tests against the old code to prove they catch the bug.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; python -I - <<'EOF'
+p='src/features/feed/__tests__/feed-states.test.tsx'
+t=open(p,encoding='utf-8',newline='').read()
+nl='\r\n' if '\r\n' in t else '\n'
+a="      await scrollTo(844 * 2);"+nl+"      expect(playing(3)).toBeOnTheScreen();"
+assert t.count(a)==1
+t=t.replace(a,"      await scrollTo(844 * 2);"+nl+"      await waitFor(() => expect(playing(3)).toBeOnTheScreen());")
+a="      await scrollTo(844);"+nl+"      expect(playing(2)).toBeOnTheScreen();"
+assert t.count(a)==1
+t=t.replace(a,"      await scrollTo(844);"+nl+"      await waitFor(() => expect(playing(2)).toBeOnTheScreen());")
+open(p,'w',encoding='utf-8',newline='').write(t)
+EOF
+F=src/features/feed/live-feed.tsx; T="npx jest -i src/features/feed/__tests__/feed-states.test.tsx -t hides"
+$T > /tmp/new.log 2>&1; echo NEW; grep -E '^Tests:|●.*›|^    expect' /tmp/new.log
+cp $F /tmp/lf.fixed; git show HEAD:$F > $F; $T > /tmp/old.log 2>&1; cp /tmp/lf.fixed $F; echo OLD; grep -E '^Tests:|●.*›|^    expect' /tmp/old.log; git diff --stat
+```
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+NEW
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+    expect(received).toBeOnTheScreen()
+Tests:       1 failed, 13 skipped, 1 passed, 15 total
+OLD
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › lines up with the stream on screen when the list changed meanwhile
+    expect(jest.fn()).toHaveBeenCalled()
+Tests:       2 failed, 13 skipped, 15 total
+warning: in the working copy of 'src/features/feed/__tests__/feed-states.test.tsx', LF will be replaced by CRLF the next time Git touches it
+ AGENTS.md                                        |  5 ++
+ src/features/feed/__tests__/feed-states.test.tsx | 83 +++++++++++++++++++++++-
+ src/features/feed/live-feed.tsx                  | 28 +++++++-
+ 3 files changed, 113 insertions(+), 3 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+grep -nE '✕|›|^\s+>|\[31m\[1m>' /tmp/new.log | head; grep -n 'testID\|Title' /tmp/new.log | head -20; cd /c/Users/sncha/gametime-wt-feedback; sed -n 228,275p src/features/feed/__tests__/feed-states.test.tsx; F=node_modules/react-native/node_modules/@react-native/virtualized-lists; [ -d $F ] || F=node_modules/@react-native/virtualized-lists; grep -n "visibleLength <= 0\|contentLength <= 0\|_hasDoneInitialScroll\|_onScroll = \|offset < 0" -r $F/Lists/VirtualizedList.js; sed -n '/_adjustCellsAroundViewport(/,/^  }/p' $F/Lists/VirtualizedList.js
+```
+
+<details><summary>Result</summary>
+
+```
+117:  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+      await scrollTo(844 * 2);
+      await waitFor(() => expect(watching()).toBe('stream-3'));
+    }
+
+    it('comes back to the stream that was on screen', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      await openAtStream3();
+      const before = list();
+
+      // The late "scroll ended" event of the swipe, read from a list that's hidden by now. It can
+      // come before or after the feed is measured.
+      await scrollTo(0, 0);
+      await measure(0);
+      await scrollTo(0, 0);
+      expect(screen.queryByLabelText('Loading streams')).not.toBeOnTheScreen();
+      expect(playing(1)).not.toBeOnTheScreen();
+      expect(scrollToOffset).not.toHaveBeenCalled();
+
+      const dispatchEvent = jest.fn();
+      const node = jest.spyOn(FlatList.prototype, 'getScrollableNode').mockReturnValue({ dispatchEvent });
+      const os = jest.replaceProperty(Platform, 'OS', 'web');
+      await measure(844);
+      os.restore();
+      node.mockRestore();
+      expect(list()).toBe(before);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844 * 2, animated: false });
+      // FlatList is told to read its position again, or it would draw the cards around the top.
+      expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: 'scroll' }));
+      await scrollTo(844 * 2);
+      await waitFor(() => expect(playing(3)).toBeOnTheScreen());
+      expect(watching()).toBe('stream-3');
+      // Swiping works again.
+      await scrollTo(844);
+      await waitFor(() => expect(playing(2)).toBeOnTheScreen());
+      scrollToOffset.mockRestore();
+    });
+
+    it('lines up with the stream on screen when the list changed meanwhile', async () => {
+      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+      await openAtStream3();
+
+      await measure(0);
+      await act(async () => blockUser('user-1', 'streamer-1'));
+      // That block moves the list on the next frame, which does nothing while it's hidden.
+      await waitFor(() => expect(scrollToOffset).toHaveBeenCalled());
+      scrollToOffset.mockClear();
+      await measure(844);
+      expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844, animated: false });
+621:    if (visibleLength <= 0 || contentLength <= 0) {
+1725:  _onScroll = (e: Object) => {
+  _
+… [3,494 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `sed 's/\x1b\[[0-9;]*m//g' /tmp/new.log | grep -nE '^\s*>? ?[0-9]+ \||feed-states.test.tsx:|player:' | head -30`
+
+<details><summary>Result</summary>
+
+```
+4:      75 |           update((s) => ({ ...s, count }));
+5:      76 |         })
+6:    > 77 |         .catch((error) => console.warn('Loading the heart count failed', error));
+8:      78 |
+9:      79 |     const supabase = getSupabase();
+10:      80 |     const channel = supabase
+21:      15 |       fetchGameSession(streamId)
+22:      16 |         .then((loaded) => current && setSession(loaded))
+23:    > 17 |         .catch((error) => console.warn('Loading the game session failed', error));
+25:      18 |     load();
+26:      19 |     const timer = setInterval(load, SESSION_POLL_MS);
+27:      20 |     return () => {
+34:      75 |           update((s) => ({ ...s, count }));
+35:      76 |         })
+36:    > 77 |         .catch((error) => console.warn('Loading the heart count failed', error));
+38:      78 |
+39:      79 |     const supabase = getSupabase();
+40:      80 |     const channel = supabase
+55:      75 |           update((s) => ({ ...s, count }));
+56:      76 |         })
+57:    > 77 |         .catch((error) => console.warn('Loading the heart count failed', error));
+59:      78 |
+60:      79 |     const supabase = getSupabase();
+61:      80 |     const channel = supabase
+72:      15 |       fetchGameSession(streamId)
+73:      16 |         .then((loaded) => current && setSession(loaded))
+74:    > 17 |         .catch((error) => console.warn('Loading the game session failed', error));
+76:      18 |     load();
+77:      19 |     const timer = setInterval(load, SESSION_POLL_MS);
+78:      20 |     return () => {
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sed 's/\x1b\[[0-9;]*m//g' /tmp/new.log | grep -nE 'await waitFor|expect\(playing|test.tsx:[0-9]+' ; sed 's/\x1b\[[0-9;]*m//g' /tmp/new.log | sed -n '115,135p'; cd /c/Users/sncha/gametime-wt-feedback; F=node_modules/@react-native/virtualized-lists/Lists; sed -n '/export function computeWindowedRenderLimits/,/^}/p' $F/VirtualizeUtils.js | head -90
+```
+
+<details><summary>Result</summary>
+
+```
+126:    > 257 |       await waitFor(() => expect(playing(3)).toBeOnTheScreen());
+132:      at Object.<anonymous> (src/features/feed/__tests__/feed-states.test.tsx:257:20)
+
+FAIL src/features/feed/__tests__/feed-states.test.tsx (50.354 s)
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+
+    expect(received).toBeOnTheScreen()
+
+    received value must be a host instance.
+    Received has value: null
+
+      255 |       expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: 'scroll' }));
+      256 |       await scrollTo(844 * 2);
+    > 257 |       await waitFor(() => expect(playing(3)).toBeOnTheScreen());
+          |                    ^
+      258 |       expect(watching()).toBe('stream-3');
+      259 |       // Swiping works again.
+      260 |       await scrollTo(844);
+
+      at Object.<anonymous> (src/features/feed/__tests__/feed-states.test.tsx:257:20)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+export function computeWindowedRenderLimits(
+  props: CellMetricProps,
+  maxToRenderPerBatch: number,
+  windowSize: number,
+  prev: {
+    first: number,
+    last: number,
+  },
+  listMetrics: ListMetricsAggregator,
+  scrollMetrics: {
+    dt: number,
+    offset: number,
+    velocity: number,
+    visibleLength: number,
+    zoomScale: number,
+    ...
+  },
+): {
+  first: number,
+  last: number,
+} {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; T=src/features/feed/__tests__/feed-states.test.tsx; cp $T /tmp/t.bak; python -I - <<'EOF'
+p='src/features/feed/__tests__/feed-states.test.tsx'
+t=open(p,encoding='utf-8',newline='').read()
+d="process.stderr.write('DBG %s '+JSON.stringify(screen.queryAllByTestId(/^player:/).map((n)=>n.props.testID.slice(28)))+' '+watching()+' '+screen.queryAllByText(/^Title/).map((n)=>n.props.children)+'\\n');"
+L=t.split('\n'); out=[]; on=False; k=0
+for l in L:
+    if "comes back to the stream that was on screen" in l: on=True
+    if "lines up with the stream" in l: on=False
+    if on and 'waitFor(() => expect(playing(3))' in l:
+        out.append("      await act(async () => new Promise((r) => setTimeout(r, 800)));"); out.append(d.replace('%s','late'))
+    out.append(l)
+    if on and ('await scrollTo' in l or 'await measure' in l or 'const before' in l): k+=1; out.append(d.replace('%s',str(k)))
+open(p,'w',encoding='utf-8',newline='').write('\n'.join(out))
+EOF
+npx jest -i $T -t 'comes back to the stream that was' > /tmp/d.log 2>&1; grep -E 'DBG|^Tests' /tmp/d.log; cp /tmp/t.bak $T
+```
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+DBG 1 ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+DBG 2 ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+DBG 3 ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+DBG 4 ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+DBG 5 ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+DBG 6 ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+DBG late ["stream-2.m3u8:paused"] stream-3 Title 1,Title 2
+     [90m 264 |[39m process[33m.[39mstderr[33m.[39mwrite([32m'DBG late '[39m[33m+[39m[33mJSON[39m[33m.[39mstringify(screen[33m.[39mqueryAllByTestId([35m/^player:/[39m)[33m.[39mmap((n)[33m=>[39mn[33m.[39mprops[33m.[39mtestID[33m.[39mslice([35m28[39m)))[33m+[39m[32m' '[39m[33m+[39mwatching()[33m+[39m[32m' '[39m[33m+[39mscreen[33m.[39mqueryAllByText([35m/^Title/[39m)[33m.[39mmap((n)[33m=>[39mn[33m.[39mprops[33m.[39mchildren)[33m+[39m[32m'\n'[39m)[33m;[39m
+Tests:       1 failed, 14 skipped, 15 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; python -I - <<'EOF'
+p='src/features/feed/__tests__/feed-states.test.tsx'
+t=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in t; t=t.replace('\r\n','\n')
+a=t.index("  describe('another page over the feed"); b=t.index("    it('lines up with the stream on screen"); s=t[a:b]; rest=t[b:]
+for x,y in [("openAtStream3() {","openAt(n: number) {"),("await scrollTo(844 * 2);\n      await waitFor(() => expect(watching()).toBe('stream-3'))","await scrollTo(844 * (n - 1));\n      await waitFor(() => expect(watching()).toBe(`stream-${n}`))"),
+ ("await openAtStream3();\n      const before","await openAt(2);\n      const before"),
+ ("{ offset: 844 * 2, animated","{ offset: 844, animated"),
+ ("      await scrollTo(844 * 2);\n      await waitFor(() => expect(playing(3)).toBeOnTheScreen());\n      expect(watching()).toBe('stream-3');","      await scrollTo(844);\n      expect(playing(2)).toBeOnTheScreen();\n      expect(watching()).toBe('stream-2');"),
+ ("      await scrollTo(844);\n      await waitFor(() => expect(playing(2)).toBeOnTheScreen());\n      scrollToOffset","      await scrollTo(0);\n      expect(playing(1)).toBeOnTheScreen();\n      scrollToOffset"),
+ ("      expect(playing(1)).not.toBeOnTheScreen();\n","      expect(playing(2)).toBeOnTheScreen();\n")]:
+    assert s.count(x)==1,x; s=s.replace(x,y)
+assert rest.count("openAtStream3()")==1; rest=rest.replace("openAtStream3()","openAt(3)")
+t=t[:a]+s+rest
+open(p,'w',encoding='utf-8',newline='').write(t.replace('\n','\r\n') if crlf else t)
+EOF
+npx jest -i src/features/feed/__tests__/feed-states.test.tsx -t hides > /tmp/new.log 2>&1; grep -E '^Tests:|●.*›|test.tsx:' /tmp/new.log
+```
+- **timeout**: `200000`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+          at it (src/features/feed/__tests__/feed-states.test.tsx:232:5)
+          at describe (src/features/feed/__tests__/feed-states.test.tsx:200:3)
+          at Object.describe (src/features/feed/__tests__/feed-states.test.tsx:72:1)
+Tests:       1 failed, 13 skipped, 1 passed, 15 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 7 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `sed 's/\x1b\[[0-9;]*m//g' /tmp/new.log | sed -n '/●.*comes back/,$p' | head -40; free -m 2>/dev/null | head -2; tasklist | grep -i node | awk '{print $2,$5}' | head -20`
+
+<details><summary>Result</summary>
+
+```
+● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › another page over the feed on web, which hides it (its height becomes 0) › comes back to the stream that was on screen
+
+    thrown: "Exceeded timeout of 15000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../gametime-wt-49/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 15000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          230 |     }
+          231 |
+        > 232 |     it('comes back to the stream that was on screen', async () => {
+              |     ^
+          233 |       const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+          234 |       await openAt(2);
+          235 |       const before = list();
+
+          at it (src/features/feed/__tests__/feed-states.test.tsx:232:5)
+          at describe (src/features/feed/__tests__/feed-states.test.tsx:200:3)
+          at Object.describe (src/features/feed/__tests__/feed-states.test.tsx:72:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 skipped, 1 passed, 15 total
+Snapshots:   0 total
+Time:        40.957 s
+Ran all test suites matching src/features/feed/__tests__/feed-states.test.tsx with tests matching "hides".
+2132 13,156
+13120 72
+16964 3,052
+13200 31,432
+18868 9,172
+8292 8,592
+10404 17,448
+1232 32,840
+12804 39,716
+2476 221,040
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; npx tsc --noEmit; echo "tsc $?"; npx eslint src/features/feed; echo "eslint(feed) $?"; npx jest -i --verbose src/features/feed/__tests__/feed-states.test.tsx > /tmp/new.log 2>&1; sed 's/\x1b\[[0-9;]*m//g' /tmp/new.log | grep -E '^Tests:|^Time|^\s+(√|×|✓|✕) |test.tsx:|thrown'
+```
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+eslint(feed) 0
+Tests:       15 passed, 15 total
+Time:        62.877 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:37)
+
+All 15 pass; typecheck and feed lint are clean. Next, one background chain: rebuild from the final source, then the full lint, then the full suite with `-i`, never two heavy jobs at once.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; cd /c/Users/sncha/gametime-wt-feedback; EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=$S/fix/tmp TMP=$S/fix/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir $S/final --max-workers 2 2>&1 | tail -2; grep -rlE 'dispatchEvent\(new Event\("scroll"\)\)' $S/final/_expo | wc -l
+```
+- **description**: `Rebuild the web app from the final source`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; git diff src/features/feed/live-feed.tsx AGENTS.md; sed -n 125,143p PHASE_3_PLAN.md | cut -c1-300; git -C ../gametime-wt-52 log --oneline -2; git log --format='%an %s' -3; gh pr view 228 --json title,body --jq .body | head -40; cd ../Sudip-Portfolio; grep -n '^## \|^### ' logs/artifact-5-gametime.md | tail -20; grep -n '228' logs/artifact-5-gametime.md | cut -c1-700; head -8 logs/artifact-5-gametime.md | cut -c1-400; tail -4 logs/artifact-5-gametime.md | cut -c1-400
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: be1szd6ub. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\be1szd6ub.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+diff --git a/AGENTS.md b/AGENTS.md
+index 0acbff8..be0f2ab 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -437,6 +437,11 @@ Ringward reads the same public values as `VITE_SUPABASE_URL` and `VITE_SUPABASE_
+   half a card snap back to the same card. Scroll one card's height at once (the list is the screen
+   less the tab bar, 783 px in a 390x844 window). `npx supabase db query --output-format json`
+   prints a command tag (`UPDATE 0`), not JSON, for writes.
++- **On web, a screen under another page or tab is hidden with `display: none`, not unmounted,** so
++  `onLayout` reports a height of 0, scrolling it does nothing, and react-native-web's scroll-end event
++  (100 ms late) reads as the top. The Live tab came back on the first stream because it treated 0 as
++  "not laid out yet" (Dec 30, 2026). Keep the last real size, ignore scroll events whose
++  `layoutMeasurement` is 0, and set the scroll position again when the size returns, as `live-feed.tsx` does.
+ 
+ ---
+ 
+diff --git a/src/features/feed/live-feed.tsx b/src/features/feed/live-feed.tsx
+index 18f720c..45c44cd 100644
+--- a/src/features/feed/live-feed.tsx
++++ b/src/features/feed/live-feed.tsx
+@@ -88,6 +88,8 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
+   // The streamer whose mini-profile (W4) is open over the feed.
+   const [sheetFor, setSheetFor] = useState<string | null>(null);
+   const [height, setHeight] = useState(0);
++  // Web only: another page or tab is over the feed, which hides it (`display: none`).
++  const [covered, setCovered] = useState(false);
+   // The card on screen, remembered with the load it belongs to: after a full reload (log in or
+   // out, retry) the new list starts at the top, so an older choice no longer applies.
+   const [selected, setSelected] = useState<{ id: string; listKey: number } | undefined>(undefined);
+@@ -266,12 +268,34 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
+     [height, pruneEnded],
+   );
+ 
++  // A hidden feed measures 0. Its last real height is kept, or the list would unmount and come back
++  // at the first stream while chat and the viewer count stayed on the one being watched.
+   function onLayout(e: LayoutChangeEvent) {
+-    setHeight(Math.round(e.nativeEvent.layout.height));
++    const next = Math.round(e.nativeEvent.layout.height);
++    setCovered(next === 0);
++    if (next > 0) setHeight(next);
+   }
+ 
++  // A hidden list can't be scrolled, and its streams can change meanwhile (one ends, or its streamer
++  // is blocke
+… [9,371 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:38)
+
+The diff reads as intended. While it builds, I'll commit and check how it merges with #228, since that branch edits the same file.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; git add AGENTS.md src/features/feed/live-feed.tsx src/features/feed/__tests__/feed-states.test.tsx 2>/dev/null; git commit -qm "Feed keeps your stream when you come back to it on web"; git log -1 --format='%h %an %s%n%b'; git show --stat --format= HEAD; git status --short; git fetch -q origin; git merge-tree --write-tree HEAD origin/feat/signed-out-prompts >/tmp/mt; echo "merge with 228: $?"; tail -5 /tmp/mt; git log --oneline HEAD..origin/main
+```
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **start**: `5`
+
+<details><summary>Result</summary>
+
+```
+422f73d sudip Feed keeps your stream when you come back to it on web
+
+ AGENTS.md                                        |  5 ++
+ src/features/feed/__tests__/feed-states.test.tsx | 83 +++++++++++++++++++++++-
+ src/features/feed/live-feed.tsx                  | 28 +++++++-
+ 3 files changed, 113 insertions(+), 3 deletions(-)
+merge-tree: origin/feat/signed-out-prompts - not something we can merge
+merge with 228: 1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: steps 4, 5 of 7 are in progress; keep one and send {"done": [n]} for any you finished.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; git merge-tree --write-tree --name-only HEAD feat/signed-out-prompts > /tmp/mt; echo "merge with 228: $?"; cat /tmp/mt | head; git rev-parse feat/signed-out-prompts; gh pr view 228 --json headRefOid,headRefName,state -q '.headRefOid+" "+.state'; cat "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/be1szd6ub.output"
+```
+
+<details><summary>Result</summary>
+
+```
+merge with 228: 0
+063f52f7441c924fd2fa98727b697201d160f9d8
+73f374a689d2de875ec7c6ca2d72c7e062f9106e
+73f374a689d2de875ec7c6ca2d72c7e062f9106e OPEN
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:38)
+
+It merges cleanly with #228. While the build runs I'll write the PR text.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sed -n 365,381p /c/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md | cut -c1-900; sed -n 450,459p /c/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md | cut -c1-400; sed -n 500p /c/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md; for i in $(seq 1 20); do [ -s "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/be1szd6ub.output" ] && break; sleep 5; done; cat "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/be1szd6ub.output"
+```
+
+<details><summary>Result</summary>
+
+```
+### Phase 21: Reece merges the whole stack, and I merge his two (Dec 30)
+
+- *"Reece merged a huge chunk of my PR's, review it and see what it accomplished and what it allows us to do next. He also opened 2 prs, review it and merge it if its good."*
+- **Analysis (what he merged):** twelve of mine, in two sittings. Dec 24: [#211](https://github.com/rresnik2/gametime/pull/211) (`771669c`), [#202](https://github.com/rresnik2/gametime/pull/202) (`211e2a6`), [#221](https://github.com/rresnik2/gametime/pull/221) (`f5d1a33`), [#224](https://github.com/rresnik2/gametime/pull/224) (`3c2ef3a`) and [#217](https://github.com/rresnik2/gametime/pull/217) (`5e199c4`). Dec 28: [#215](https://github.com/rresnik2/gametime/pull/215) (`805057f`), [#219](https://github.com/rresnik2/gametime/pull/219) (`8244c0e`), [#220](https://github.com/rresnik2/gametime/pull/220) (`11e1fd2`), [#203](https://github.com/rresnik2/gametime/pull/203) (`953b961`), [#222](https://github.com/rresnik2/gametime/pull/222) (`ef84690`), [#223](https://github.com/rresnik2/gametime/pull/223) (`0c2c96e`) and [#225](https://github.com/rresnik2/gametime/pull/225) (`3569726`). He also 
+- **Analysis (checked on the live site):** Discover lists all 11 games from the real database, Ringward's game page opens from a direct link, and `/u/<name>` links no longer give a 404. Both viewer functions are up and refuse signed-out callers. The other three functions aren't deployed; they wait for the IVS secrets. The bug the automated review found in #222 (a failed heart wiping the next stream's count) was fixed before it merged. Nobody was live, so no real heart, raid, omen or filtered chat message has been tried in production.
+- **Fixed (Reece's [#227](https://github.com/rresnik2/gametime/pull/227), approved and merged by me, `0615f1e`):** anyone, signed out included, could ask the API whether a given user is 16 or older. The check now lives in the private schema. I confirmed the hole was open in production with a made-up id. Merging alone didn't close it; the migration had to be pushed (below).
+- **Changed (Reece's [#226](https://github.com/rresnik2/gametime/pull/226), approved and merged by me, `d0bd456`):** the plans and README now match what's in production. Two stale lines about #143 and #145 are left in the plans.
+- **Analysis (checked):** CI passed on both PRs. I didn't run the database tests on my PC.
+- **Analysis (what's next):** #52, signed-out prompts, was waiting on #202 and is free now. Today every signed-out
+… [5,021 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:38)
+
+Final build is ready. Verifying all scenarios on it, including the desktop layout with docked chat, the per-game feed, and Discover's "open at this stream" jump.
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bkzd9zqd9`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bkzd9zqd9 (S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/fix/dist)","task_id":"bkzd9zqd9","task_type":"local_bash","command":"S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; node $S/api.mjs $S/fix/dist"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sleep 1; node $S/api.mjs $S/final`
+- **description**: `Serve the final web build with the stand-in API`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); [document.querySelector('script[src*=common]')?.src.slice(-20), await trip(2,1000,'profile')].join(' ')"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await trip(4,0,'discover')"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "tab('Discover').click(); await until(()=>location.pathname==='/discover'); await sl(1500); const c=[...document.querySelectorAll('[role=button],a,button')].filter(e=>e.getClientRects().length&&/pixelpilot/.test((e.getAttribute('aria-label')||'')+e.innerText)); const lab=c[0]?.getAttribute('aria-label'); c[0]?.click(); await sl(2500); JSON.stringify({lab,url:location.href,shown:shown()})"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "width": 1280,
+   "height": 800
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); const r=await trip(3,800,'profile'); r+' chat:'+(document.body.innerText.match(/chat of \\w+/g)||[]).join()"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bsehxh67p. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bsehxh67p.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "f95d63e10b8514d8a.js {\"before\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"after\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"sameList\":true,\"feedLoads\":1}"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 188x406 0.4-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[ima
+… [3,443 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:39)
+
+All match: card, position, viewer count and docked chat ("chat of sylvan"). Starting the full lint and suite now. The browser check of the per-game feed is light enough to run alongside.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; npm run lint 2>&1 | tail -5; echo "lint done"; npx jest -i > /tmp/full.log 2>&1; sed 's/\x1b\[[0-9;]*m//g' /tmp/full.log | grep -E '^(Tests|Test Suites|Time):|^FAIL|^  ●' | sort | uniq
+```
+- **description**: `Run lint, then the full app test suite`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/game/kart-racing/watch"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); await until(L); const r=await trip(2,800,'profile'); r+' '+location.pathname"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; git push -q -u origin fix/feed-keeps-place-on-back 2>&1 | tail -3; cat > C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/pr.md <<'EOF'
+On the web build, swiping to the second stream, opening a page from the feed (a profile, say) and pressing Back showed the first stream. Chat, hearts and the viewer count stayed on the second one, so they belonged to a stream that wasn't on screen. Switching to Discover and back did the same.
+
+**Cause:** on web, a screen under another page or tab is hidden with `display: none`, so the feed measured a height of 0. The feed treats 0 as "not laid out yet" and shows the loading view, which unmounted the list. It came back at the top, while the active stream was remembered.
+
+**Fix, all in `live-feed.tsx`:**
+- Keep the last real height while the feed is hidden, so the list stays mounted.
+- Ignore scroll events from a hidden list. react-native-web sends one 100 ms after a swipe ends, and by then a hidden list reads as "at the top", so leaving right after a swipe still went back to the first stream.
+- When the feed is shown again, scroll to the active card and make FlatList read its position again. Without this, leaving right after a swipe came back to a blank card, and blocking someone from their profile could leave the list one card off.
+
+iOS and Android shouldn't change: covered screens keep their size there.
+
+**Checked**
+- Two new tests in `feed-states.test.tsx`; both fail on the old code.
+- Typecheck and lint pass. Full app suite: @@SUITE@@
+- Exported web build against a stand-in API, `main` and this branch side by side. On `main`: stream 2 → profile → Back shows stream 1. Here, the card, the viewer count and (desktop) the docked chat all match after coming back from a profile, from Discover, and from Discover right after a swipe. Opening a stream from Discover still jumps to it, and the per-game feed keeps its place too.
+
+**Not checked:** playing video (the stand-in has none), Safari or Firefox, or a phone.
+
+**Overlap with #228:** it edits `live-feed.tsx` too, in other places. The two branches merge without conflicts, in either order. I haven't run them together.
+
+Also adds a tooling pitfall to `AGENTS.md`.
+EOF
+git log origin/fix/feed-keeps-place-on-back --oneline -1
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bhhae07jz. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bhhae07jz.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+[navigate] navigated to http://localhost:4599/game/kart-racing/watch
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+
+actions[1] (javascript_tool:javascript_exec) failed: javascript_tool failed: TypeError: Cannot read properties of null (reading 'card')
+    at http://localhost:4599/_drive.js:11:79
+    at window.until (http://localhost:4599/_drive.js:3:83)
+    at window.trip (http://localhost:4599/_drive.js:11:62)
+    at async <anonymous>:1:54 (1 completed, 1 remaining)
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 128
+remote: Create a pull request for 'fix/feed-keeps-place-on-back' on GitHub by visiting:        
+remote:      https://github.com/rresnik2/gametime/pull/new/fix/feed-keeps-place-on-back        
+remote: 
+fatal: ambiguous argument 'origin/fix/feed-keeps-place-on-back': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:39)
+
+Pushed. The per-game check failed in my script because the list hadn't loaded yet; retrying with a wait.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const l=await until(L); await sl(1500); l? (await trip(2,800,'profile'))+' '+location.pathname : 'no list'"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[computer:screenshot] Screenshot size: 640x400 0.5-scale view; coordinate frame: 1280x800.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\22659403-46ca-42e2-a0e3-5cd790b392a9\tool-results\mcp-Claude_Browser-blob-1798699207161-mcwgty.jpg]
+[javascript_tool:javascript_exec] "no list"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[resize_window] Viewport emulation cleared; the tab is back to the pane's responsive size (desktop).
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:40)
+
+My stand-in API doesn't know `get_discover_games`. Adding it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; grep -n "fetch\|find\|slug" src/features/games/game-watch.tsx | head; sed -n '/get_discover_games: {/,/^      }/p' src/lib/database.types.ts; S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; python -I - $S <<'EOF'
+import sys
+p=sys.argv[1]+'/api.mjs'; t=open(p,encoding='utf-8').read()
+a="      if (p.endsWith('/rpc/get_live_streams'))"
+assert t.count(a)==1
+t=t.replace(a,"      if (p.endsWith('/rpc/get_discover_games')) return send([{ game_id: rows[0].game_id, name: 'Kart Racing', slug: 'kart-racing', color: '#7C5CFF', cover_art_url: null, play_url: null, is_original: false, live_count: 5, stream_count: 5, live_stream_count: 5, viewer_count: 35, total_viewers: 35 }]);\n"+a)
+open(p,'w',encoding='utf-8').write(t)
+EOF
+node --check $S/api.mjs
+```
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bsehxh67p`
+
+**Tool call — `Bash`**
+
+- **command**: `S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sleep 1; node $S/api.mjs $S/final`
+- **description**: `Serve the final web build with the stand-in API`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "width": 1280,
+   "height": 800
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/game/kart-racing/watch"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await import('/_drive.js'); const l=await until(L,15000); await sl(1500); l? (await trip(2,800,'profile'))+' '+location.pathname : 'no list: '+document.body.innerText.slice(0,200)"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.4
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+10:import { fetchGameBySlug } from './game-page-api';
+13:export function GameWatch({ slug }: { slug: string }) {
+14:  const [found, setFound] = useState<{ slug: string; game: FeedGame | null | 'error' }>();
+19:    fetchGameBySlug(slug)
+20:      .then((g) => current && setFound({ slug, game: g && { id: g.game_id, name: g.name, slug } }))
+23:        if (current) setFound({ slug, game: 'error' });
+28:  }, [slug, attempt]);
+30:  const game = found?.slug === slug ? found.game : undefined;
+39:            {game === 'error' ? "Couldn't load this game" : "We can't find that game"}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bsehxh67p (S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sleep 1; node $S/api.mjs $S/final)","task_id":"bsehxh67p","task_type":"local_bash","command":"S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sleep 1; node $S/api.mjs $S/final"}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b1jopvgzp. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\b1jopvgzp.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+[resize_window] Viewport set to 1280x800 on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/game/kart-racing/watch
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "{\"before\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"after\":{\"card\":\"pixelpilot\",\"index\":2,\"pillViewers\":\"Live, 8 watching\"},\"sameList\":true,\"feedLoads\":0} /game/kart-racing/watch"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 512x320 0.4-scale view; coordinate frame: 1280x800.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/game/kart-racing/watch" ("http://localhost:4599/game/kart-racing/watch")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[image]
+[Image: s
+… [441 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:40)
+
+The per-game feed keeps its place too. Stopping my server and preparing the log entry while the suite runs.
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `b1jopvgzp`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: b1jopvgzp (S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sleep 1; node $S/api.mjs $S/final)","task_id":"b1jopvgzp","task_type":"local_bash","command":"S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sleep 1; node $S/api.mjs $S/final"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat > C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad/log.py <<'EOF'
+import sys
+pr,suite,h=sys.argv[1:4]
+p='C:/Users/sncha/Sudip-Portfolio/logs/artifact-5-gametime.md'
+t=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in t; t=t.replace('\r\n','\n')
+L=f'[#{pr}](https://github.com/rresnik2/gametime/pull/{pr})'
+def after(start,new):
+    global t
+    i=t.index(start); assert t.count(start)==1,start; j=t.index('\n',i)+1; t=t[:j]+new+t[j:]
+def rep(a,b):
+    global t
+    assert t.count(a)==1,(a,t.count(a)); t=t.replace(a,b)
+after("  - **Analysis (found, not fixed):** on the web, opening a page from the feed and going back puts you at the first stream.",
+f"""- **Fixing that bug the same day** (a separate session, started from the one above)
+  - **Fixed:** {L} (`{h}`, waiting on Reece): on the web, going back to the feed keeps your stream. A covered page is hidden, so the feed measured a height of 0, took that as "not loaded yet" and dropped its list. The list came back at the first stream while chat and the viewer count stayed on the second. Now the feed keeps its last height and lines up with your stream when it's shown again.
+  - **Fixed (found while testing it):** keeping the height wasn't enough. If you left right after a swipe, a late scroll event still sent you to the first stream, and with that ignored the card came back blank. Both are handled in the same PR.
+  - **Analysis (checked):** I saw the bug in a build of `main` and saw it gone in the fixed build, with a stand-in API: from a profile, from Discover, on a game's own feed, and at desktop size with chat open. {suite} Not tried with playing video, in Safari or Firefox, or on a phone.
+""")
+after("| Anyone could ask the API whether a user is 16 or older (Reece's fix)",
+f"| On the web, going back to the feed showed the first stream, with another stream's chat and viewer count | The hidden feed measured 0 high and dropped its list | It keeps its last height, ignores scroll events while hidden, and returns to the active stream | Dec 30, `{h}` ({L}, open) |\n")
+rep("Small follow-ups: on the web, going back to the feed should keep your stream; and `stop-streams`",f"The web feed losing your place when you go back is fixed in {L}, also waiting on Reece. Small follow-up: `stop-streams`")
+rep("the sign-up sheet for #52 is in review as #228;",f"the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #{pr};")
+after("| 2026-12-30 | Phase 21: #228, the sign-up sheet",f"| 2026-12-30 | Phase 21: #{pr}, the web feed keeps your stream when you go back |\n") if t.endswith('\n') else None
+if not f"| 2026-12-30 | Phase 21: #{pr}," in t: t+=f"\n| 2026-12-30 | Phase 21: #{pr}, the web feed keeps your stream when you go back |\n"
+open(p,'w',encoding='utf-8',newline='').write(t.replace('\n','\r\n') if crlf else t)
+EOF
+git -C /c/Users/sncha/Sudip-Portfolio status --short; git -C /c/Users/sncha/gametime-wt-history status --short; sed -n 1,30p /c/Users/sncha/gametime-wt-history/HISTORY.md | cut -c1-900; for i in $(seq 1 14); do grep -q '^Time:' /tmp/full.log && break; sleep 5; done; grep -cE '^(PASS|.*PASS)' /tmp/full.log
+```
+
+<details><summary>Result</summary>
+
+```
+?? .claude/
+# History — GameTime (my sessions)
+
+A full record of my Claude Code sessions for this project: every prompt I gave, every reply,
+and every tool call Claude made (commands, file edits, searches) with its result.
+Long tool output and file contents are shortened (the real code is in this repo's git history),
+images are left out, and emails or token-like strings are redacted.
+
+## How to pick this up again
+
+- **Repo:** https://github.com/rresnik2/gametime
+- **Branch when this file was last updated:** `sudip/history`, latest commit `4ba6ddb HISTORY.md: 16+ leak closed in production (2026-12-30)`
+- **Last updated:** 2026-12-30, 17 Claude Code session(s) in this file
+- **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 
+
+To continue with a new Claude account, open this repo folder in Claude Code and start with:
+
+> Read HISTORY.md, especially "Where each session ended" and the last session in full, then check the
+> repo's current state (git status, open branches and PRs) and continue from where it left off.
+
+The full step-by-step record follows, oldest session first.
+
+## Sessions in this file
+
+| # | Session | Dates (UTC) | My prompts |
+|---|---|---|---|
+| 1 | Gametime repository analysis | 2026-11-16 → 2026-11-16 | 14 |
+| 2 | Game framework and engine | 2026-11-23 → 2026-11-23 | 5 |
+| 3 | Assigned issues priority list | 2026-11-29 → 2026-12-01 | 15 |
+| 4 | Open PRs merge order | 2026-12-01 → 2026-12-01 | 12 |
+grep: /tmp/full.log: No such file or directory
+grep: /tmp/full.log: No such file or directory
+grep: /tmp/full.l
+… [31 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:42)
+
+Lint is still going. CI can run in parallel on GitHub's machines, so I'll open the PR now and fill in the local suite result when it lands.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-feedback; S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sed 's/^- Typecheck and lint pass. Full app suite: @@SUITE@@/- Typecheck passes. Lint and the full app suite are still running on my PC; I'"'"'ll add the result here./' $S/pr.md > $S/pr1.md; gh pr create --repo rresnik2/gametime --base main --head fix/feed-keeps-place-on-back --title "Feed keeps your stream when you come back to it on web" --body-file $S/pr1.md --reviewer rresnik2
+```
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 4,
+ 5
+]
+```
+- **start**: `6`
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/pull/230
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 7 is in progress.
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__bind_pr`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/230`
+
+<details><summary>Result</summary>
+
+```
+rresnik2/gametime#230 is already bound to this session.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for i in $(seq 1 22); do [ -f /tmp/full.log ] && break; sleep 5; done; cat "/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/22659403-46ca-42e2-a0e3-5cd790b392a9/tasks/bhhae07jz.output"; tasklist | grep -i node.exe | sort -k5 -r | head -5; gh pr checks 230 --repo rresnik2/gametime
+```
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 8
+
+> gametime@1.0.0 lint
+> expo lint
+
+lint done
+node.exe                     16104 Console                   11    499,736 K
+node.exe                     20608 Console                   11    461,708 K
+node.exe                     13896 Console                   11     93,880 K
+node.exe                      2700 Console                   11     39,748 K
+node.exe                      3208 Console                   11     38,500 K
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52917781257/job/163830374678	
+Vercel Preview Comments	pass	0	https://vercel.com/github	
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52917781257/job/163830374417	
+Edge Functions (Deno lint, check)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52917781257/job/163830374693	
+Engine (session rules, Biosphere end to end)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52917781257/job/163830374672	
+Game (Ringward typecheck, test, build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52917781257/job/163830374642	
+Vercel – gametime	pending	0	https://vercel.com/reeces-projects-2fd1a8e7/gametime/Fac5hNK6PVNX9c9SC293Xrq2GffG	Vercel is deploying your app
+Vercel – ringward	pending	0	https://vercel.com/reeces-projects-2fd1a8e7/ringward/EdxPedqeerqeJ2zSrBpQYbxp7uFD	Vercel is deploying your app
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:42)
+
+[PR #230](https://github.com/rresnik2/gametime/pull/230) is open for Reece, but this isn't finished yet. The full app suite is running on this PC and CI is running on GitHub. I'll continue when the suite reports back: add its result to the PR, confirm CI, then update the log and `HISTORY.md`.
+
+So far, the bug is reproduced on `main` and gone in the fixed web build. The two new tests, typecheck and lint pass.
+
+### 🤖 Claude (2026-12-31 06:42)
+
+Reasonable request. My suite started before the lock existed, so I'll try to take the lock for the rest of that run.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks; ls -la --time-sync $D 2>/dev/null || ls -la $D; if grep -q '^Time:' /tmp/full.log; then echo "suite finished"; elif mkdir $D/heavy 2>/dev/null; then echo "lock taken for the suite"; else echo "lock held by another job"; fi; sed 's/\x1b\[[0-9;]*m//g' /tmp/full.log | grep -cE '^PASS|^FAIL'; ls /c/Users/sncha/gametime-wt-feedback/src/**/__tests__/*.test.* 2>/dev/null | wc -l; git -C /c/Users/sncha/gametime-wt-feedback ls-files 'src/*.test.ts*' | wc -l; gh pr checks 230 --repo rresnik2/gametime | cut -f1,2
+```
+
+<details><summary>Result</summary>
+
+```
+total 4
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 22:42 .
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 22:37 ..
+lock taken for the suite
+0
+0
+37
+Edge Functions (Deno lint, check)	pass
+Game (Ringward typecheck, test, build)	pass
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Engine (session rules, Biosphere end to end)	pending
+Vercel Preview Comments	pass
+Vercel – gametime	pending
+Vercel – ringward	pending
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:42)
+
+The lock is mine. I'll set it to release as soon as the suite ends, including if it crashes, and check the suite is progressing.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks/heavy
+alive() { powershell -NoProfile -c "@(Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object { \$_.CommandLine -match 'gametime-wt-feedback|jest(\.js)?\"? +-i *$' }).Count" | tr -d '\r'; }
+trap 'rmdir "$D"' EXIT
+until grep -q 'Ran all test suites' /tmp/full.log || [ "$(alive)" = 0 ]; do sleep 10; done
+sed 's/\x1b\[[0-9;]*m//g' /tmp/full.log | grep -E '^(Tests|Test Suites|Time):|^FAIL|^  ●' | sort -u
+```
+- **description**: `Release the shared lock when the suite ends`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+ls -la /tmp/full.log; sed 's/\x1b\[[0-9;]*m//g' /tmp/full.log | grep -E '^ ?(PASS|FAIL)|●' | head -40; powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object { \$_.CommandLine -match 'jest' } | ForEach-Object { \"\$(\$_.ProcessId) \$([int](\$_.WorkingSetSize/1MB))MB \$(\$_.CreationDate) \$(\$_.CommandLine)\" }"
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bomeve0bk. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bomeve0bk.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 0 Dec 30 22:41 /tmp/full.log
+6336 20MB 12/30/2026 22:41:20 "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" jest -i
+20608 368MB 12/30/2026 22:41:27 "node"   "C:\Users\sncha\gametime-wt-feedback\node_modules\.bin\\..\jest\bin\jest.js" -i
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:43)
+
+The full suite is still running, and it now holds the shared lock, which releases by itself when the run ends. On [PR #230](https://github.com/rresnik2/gametime/pull/230), the Game and Edge Functions checks have passed; App, Database and Engine are pending.
+
+Still to do once the suite finishes: add its result to the PR, confirm CI, and update the log and `HISTORY.md`.
+
+### 🧑 Me (2026-12-31 06:45)
+
+<task-notification>
+<task-id>bhhae07jz</task-id>
+<tool-use-id>toolu_01U5JnwX8NX1mFsrwRcDhif3</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\22659403-46ca-42e2-a0e3-5cd790b392a9\tasks\bhhae07jz.output</output-file>
+<status>completed</status>
+<summary>Background command "Run lint, then the full app test suite" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sed 's/\x1b\[[0-9;]*m//g' /tmp/full.log | grep -E '^(Tests|Test Suites|Time):|^FAIL|^  ●' | sort -u; ls C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks; gh pr checks 230 --repo rresnik2/gametime | cut -f1,2; gh pr view 230 --repo rresnik2/gametime --json reviewRequests,mergeable --jq '[.reviewRequests[].login],.mergeable'
+```
+
+<details><summary>Result</summary>
+
+```
+● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+Test Suites: 1 failed, 36 passed, 37 total
+Tests:       2 failed, 323 passed, 325 total
+Time:        230.336 s
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel Preview Comments	pass
+Vercel – gametime	pass
+Vercel – ringward	pass
+["rresnik2"]
+MERGEABLE
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:45)
+
+323 of 325 pass (the two failures are the known Windows-only legal ones), all CI is green, and the lock is released. Updating the PR text, the log and the history.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+set -e; S=C:/Users/sncha/AppData/Local/Temp/claude/s/839675242388/scratchpad; sed 's/@@SUITE@@/323 of 325; the two failures are the legal-document comparisons that fail on my Windows PC and pass in CI./' $S/pr.md > $S/pr2.md; ! grep -q '@@' $S/pr2.md; gh pr edit 230 --repo rresnik2/gametime --body-file $S/pr2.md >/dev/null; gh pr view 230 --repo rresnik2/gametime --json body --jq .body | grep 'Full app suite'
+cd /c/Users/sncha/Sudip-Portfolio; python -I $S/log.py 230 "323 of 325 app tests pass on my PC (the other two only fail on Windows) and CI is green." 422f73d; git diff --stat; git diff -U0 | grep '^[+-]' | cut -c1-330; git add logs/artifact-5-gametime.md; git commit -qm "Artifact 5 log: PR #230, feed keeps your stream"; git log -1 --format='%h %an %s'
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/22659403-46ca-42e2-a0e3-5cd790b392a9.jsonl" --title "Fix: web feed loses your place on Back (#230)"; cd /c/Users/sncha/gametime-wt-history; git status -sb | head; grep -n -m1 '^- \*\*Note' HISTORY.md | grep -o '.\{500\}$'
+```
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
 
 ---
