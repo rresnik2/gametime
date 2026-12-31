@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `03378c3 HISTORY.md: browser test #229, bug fixes #231 and #232 (2026-12-30) (2026-12-30)`
-- **Last updated:** 2026-12-30, 18 Claude Code session(s) in this file
+- **Branch when this file was last updated:** `sudip/history`, latest commit `ce461b0 History: accessibility pass #233 (#74) (2026-12-30)`
+- **Last updated:** 2026-12-31, 18 Claude Code session(s) in this file
 - **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #196, #228 to #234 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -40,7 +40,7 @@ The full step-by-step record follows, oldest session first.
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
-| 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 17 |
+| 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 20 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
 
 ## Where each session ended
@@ -323,7 +323,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The shared packages are intact and the throwaway copy is gone. Only the App check is still running.
+> The mini-profile has no block button of its own, so nothing covers the message. Opening the PR.
 
 ### 18. Fix: web feed loses your place on Back (#230)
 
@@ -118904,7 +118904,7 @@ git diff 2>/dev/null | grep '^+' | grep -oiE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.
 ## Session: Review Reece's merges; merge #226 and #227
 
 - Transcript id: `72c5562c-51cd-44a7-8e09-65ff0e6838ad`
-- Dates (UTC): 2026-12-31 05:07 → 2026-12-31 07:48
+- Dates (UTC): 2026-12-31 05:07 → 2026-12-31 08:15
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-31 05:07)
@@ -126414,7 +126414,7 @@ sleep 25; R=$(gh run list --repo rresnik2/gametime --branch test/web-smoke --jso
 
 ```
 ✓ Pull request rresnik2/gametime#229 is marked as "ready for review"
-vercel[bot]: [vc]: (removed)
+vercel[bot]: [vc]: #6DbJBIcQ9GeW1QcvuHNSEKewv9v8igYzBtWZFKelyPY=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
 Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 ```
 
@@ -128235,7 +128235,7 @@ C:/Users/sncha/gametime-wt-history\HISTORY.md: 18 session(s), 5.85 MB; updated '
  ime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #196, #228, #230 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
       4 v@gametime.test
       1 nova.fan@example.com
-      1 (removed)
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
       1 arn:aws[^
       1 N+rresnik2@users.noreply.github.com
       1 N+SudipKing@users.noreply.github.com
@@ -128991,7 +128991,7 @@ Session on GameTime (repo `rresnik2/gametime`, teammate Reece = `rresnik2`, he/h
 - **Sole authorship:** never add Claude co-author trailers or "Generated with Claude Code" footers to commits or PR bodies, any repo. Commits use the already configured GitHub noreply identity. No emails, account IDs, secrets or personal info in public repos/logs/HISTORY.
 - **Close issues via PR** with `Closes #N`, never by hand (if #74 isn't fully done because phone checks are left out, say "Part of #74" and list what's left instead of closing). Update repo notes in the same PR (PHASE_3_PLAN.md/plan status, AGENTS.md rows/pitfalls; new `docs/decisions/NNN` if a decision is made).
 - **PR hand-off:** open PR, required CI green (App, Database; also Engine, Game, Edge Functions), ignore Vercel checks; request Reece's review; Reece merges and deploys. Never enable auto-merge. Don't push to main; no deploys/hosted DB changes without the user asking.
-- **After artifact changes** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Phase 21 timeline entry with user quote + Added/Changed/Fixed/Analysis tags; Features and Bug fixes tables; section 8 "Update (Dec 30)"; Last updated line 14; Update history row; first person, plain voice), commit there on branch `artifact-logs`; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227"`, refresh the first `- **Note:**` line, scan the diff for emails/tokens (strip Vercel bot's `[vc]: (removed) string), commit on `sudip/history` in `C:\Users\sncha\gametime-wt-history`. **Don't push logs/HISTORY unless asked** (user has not picked "Push the logs"; all committed locally only).
+- **After artifact changes** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Phase 21 timeline entry with user quote + Added/Changed/Fixed/Analysis tags; Features and Bug fixes tables; section 8 "Update (Dec 30)"; Last updated line 14; Update history row; first person, plain voice), commit there on branch `artifact-logs`; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227"`, refresh the first `- **Note:**` line, scan the diff for emails/tokens (strip Vercel bot's `[vc]: #…eyJpc01…` string), commit on `sudip/history` in `C:\Users\sncha\gametime-wt-history`. **Don't push logs/HISTORY unless asked** (user has not picked "Push the logs"; all committed locally only).
 - Harness notes repeated: make slow commands finish sooner; still run every test/check as normal; split slow suites into independent parts at once where possible; measuring scripts ~1 minute; don't overload the computer (PC has ~0.3–1.2 GB free RAM → heavy jobs one at a time, Jest `-i`), don't damage the project; look before deleting anything I didn't create and ask if it holds something unmentioned; still ask authorization when normally needed. Stop only programs I started, by id.
 - **Heavy-job lock** shared with other sessions: `L=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT; <command>` (currently free).
 - `node_modules` in worktrees is a junction to `C:\Users\sncha\gametime-wt-49\node_modules`: never `npm install/ci` in them or delete recursively (remove junction with `cmd /c rmdir`).
@@ -132399,6 +132399,2194 @@ s,n=re.subn(r'\[vc\]: #[^\s]*','[vc]: (removed)',s); print('vc',n)
 open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
 EOF
 git diff -U0 | grep '^+' | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|eyJ[A-Za-z0-9_-]{15,}|sb_secret_[A-Za-z0-9]+|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{12,}|\b[0-9]{12}\b" | sort | uniq -c | sort -rn | head -20; git diff --stat
+```
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel Preview Comments	pass
+Vercel – gametime	pass
+Vercel – ringward	pass
+MERGEABLE
+rresnik2
+Auto-merging src/features/safety/safety-provider.tsx
+Automatic merge failed; fix conflicts and then commit the result.
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 18 session(s), 6.06 MB; updated 'Review Reece's merges; merge #226 and #227' from 72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+vc 4
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+     53 515037132956
+      4 v@gametime.test
+      1 you@example.com
+      1 nova.fan@example.com
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
+      1 N+rresnik2@users.noreply.github.com
+      1 N+SudipKing@users.noreply.github.com
+      1 73497429+SudipKing@users.noreply.github.com
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+ HISTORY.md | 4192 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 4184 insertions(+), 8 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; sed -i -E 's/eyJpc01vbm9yZXBvIjp0cnVlLCJ0[A-Za-z0-9_=-]*/(removed)/g' HISTORY.md; git diff -U0 | grep '^+' | grep -c "eyJ[A-Za-z0-9_-]\{25,\}\|sudipc@"; git add HISTORY.md; git commit -qm "History: accessibility pass #233 (#74)" 2>/dev/null; git log --format='%h %s%n%b' -1; git status --short; git -C ../gametime-wt-74 status -sb | head -2
+```
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **ask**: `What should I do next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Fix billing gap",
+  "line": "I draft a decision and fix for unwatched broadcasts; Reece still approves it."
+ },
+ {
+  "label": "Add Blocked Undo",
+  "line": "I build the missing \"Blocked · Undo\" message only, in its own PR."
+ },
+ {
+  "label": "Push the logs",
+  "line": "I push the artifact log and HISTORY.md branches, with no new code."
+ }
+]
+```
+- **recap**:
+
+```
+The accessibility pass for #74 is in PR #233, with CI green and Reece's review requested. It hasn't been tested on a phone, so #74 stays open for VoiceOver and TalkBack. The log and HISTORY.md are committed but not pushed.
+```
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+0
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+ce461b0 History: accessibility pass #233 (#74)
+
+## feat/accessibility-pass
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:48)
+
+The accessibility pass is up as [PR #233](https://github.com/rresnik2/gametime/pull/233). CI is green and Reece's review is requested. Nothing was tested on a phone, so #74 stays open for VoiceOver, TalkBack and listening to a web screen reader.
+
+I checked 25 screens at phone and desktop size with an automated accessibility checker, before and after the fixes.
+
+**What I fixed**
+- **Contrast:** white text on the main buttons and the LIVE pill was too faint, and so were the violet links. Over a bright stream, the feed's buttons and title were close to unreadable. All of these now meet the AA standard, and a new test keeps them there.
+- **Web screen readers and keyboard:**
+  - Screen readers never heard what was checked or selected.
+  - Space did nothing on radios, checkboxes, switches or tabs.
+  - Pages had no titles, and pop-ups had no names.
+- **Touch targets:** the small controls I found are now at least 44 px. The one exception is the ⋯ button in web chat, which is 44 × 24 px because a taller one would double the height of every message.
+- **Reduced motion:** sheets and chat no longer slide. Hearts, pulses and auto-advance already stopped.
+- **A bug that was already there:** opening or reloading `/onboarding` directly on the web squashed it into a thin column, so nobody could pick games.
+
+**What looks different:** buttons are slightly darker, and the feed's buttons and stream details now sit on dark panels.
+
+**For Reece**
+- **Colors:** merging accepts decision 036, which adds separate contrast colors and leaves the brand violet and red alone.
+- **Conflict with #228:** there's one small conflict, and the PR explains how to resolve it. I merged the two in a throwaway copy, and all 233 tests for the affected features passed.
+- **Sign-up sheet:** #228's new sheet still needs a screen reader name and the reduced-motion check. Whichever PR merges second should add them.
+
+Locally, 354 of 356 tests pass; the other two are the legal-document tests that only fail on Windows. Your artifact log and `HISTORY.md` are updated and committed, but not pushed.
+
+### 🧑 Me (2026-12-31 07:49)
+
+Add Blocked Undo
+I build the missing "Blocked · Undo" message only, in its own PR
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll build the "Blocked · Undo" message on its own branch and open a PR for Reece.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Read the design and the block code",
+  "status": "in_progress"
+ },
+ {
+  "content": "Build the message with Undo",
+  "status": "pending"
+ },
+ {
+  "content": "Test it, including in the web build",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR and get CI green",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; git fetch -q origin; git log --oneline -3 origin/main; grep -rn -i "undo" docs PHASE_*.md AGENTS.md src --include=*.md --include=*.ts --include=*.tsx | cut -c1-260; python -I -X utf8 - <<'EOF'
+import re
+s=open('docs/hifi/index.html',encoding='utf-8').read()
+for m in re.finditer('Undo',s): print('...',s[max(0,m.start()-700):m.start()+400].replace('\n',' '),'\n')
+EOF
+git show origin/main:src/features/safety/safety-provider.tsx; git show origin/main:src/features/safety/api.ts; git show origin/main:src/features/safety/__tests__/safety.test.tsx | head -150; ls src/features/safety; grep -rn "onBlock\|blockEvents\|subscribeBlock\|emitBlock" src --include=*.ts --include=*.tsx | cut -c1-170; gh pr list -R rresnik2/gametime --json number,headRefName,state
+```
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (36KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\b5uenj1yu.txt
+
+Preview (first 2KB):
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+0615f1e Age check: clients can no longer ask whether a user is 16+ (#227)
+3569726 Omen button and sheet for The Biosphere Realm (P3-APP-16, #127) (#225)
+docs/decisions/034-built-in-chat-filter.md:19:- **Matching** is on whole words, ignoring case, after undoing common swaps (0→o, 1→i, 3→e, 4→a,
+docs/decisions/README.md:40:| [034](034-built-in-chat-filter.md) | How the built-in chat filter matches: whole words, swaps undone, private list | Decided |
+docs/hifi/REVIEW.md:31:| Report sheet, block confirmation, block list, chat filter settings | R0 to R3 (report from a message; stream and profile reports use the same sheets), B1 (block confirm), P4 (settings), P5 (block list with Undo), P6 (chat filters; link
+docs/streaming-setup.md:199:## Undo
+PHASE_3_PLAN.md:119:  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
+PHASE_3_PLAN.md:120:  row is #203 (#51). **Left:** the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+src/features/raids/use-raid.ts:117:  const roundOver = round.state === 'over';
+src/features/raids/use-raid.ts:120:      if (!roundOver) submit(slot, { stream_id: streamId, slot });
+src/features/raids/use-raid.ts:122:    [streamId, roundOver, submit],
+src/features/safety/settings-screens.tsx:121: * row offers Undo until the screen is left. Blocking happens elsewhere (the ⋯ menu, a chat
+src/features/safety/settings-screens.tsx:128:  // Unblocked on this visit: the row stays with Undo.
+src/features/safety/settings-screens.tsx:152:    const undo = unblocked.has(account.id);
+src/features/safety/settings-screens.tsx:156:      if (undo) await blockUser(viewerId, account.id);
+src/features/safety/settings-screens.tsx:160:        if (undo) next.delete(account.id);
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `sed -n '17,$p' "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tool-results/b5uenj1yu.txt" | cut -c1-1300 | head -330`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sed -n '17,$p' "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tool-results/b5uenj1yu.txt" | cut -c1-400 | sed -n '331,$p'; cd /c/Users/sncha/gametime-wt-74; git show origin/main:PHASE_3_PLAN.md | sed -n 112,124p; git show origin/main:src/features/safety/block-events.ts 2>/dev/null; grep -rn "subscribe\|useBlock\|listen" src/features/safety src/features/feed/live-feed.tsx src/features/chat/*.ts src/features/profile/*.ts* | cut -c1-170
+```
+
+<details><summary>Result</summary>
+
+```
+src/features/safety/settings-screens.tsx:160:        if (undo) next.delete(account.id);
+src/features/safety/settings-screens.tsx:166:      setError(undo ? `Couldn't block ${account.username} again. Try again.` : `Couldn't unblock ${account.username}. Try again.`);
+src/features/safety/settings-screens.tsx:205:                label={isUnblocked ? 'Undo' : 'Unblock'}
+src/features/safety/__tests__/safety.test.tsx:236:  it('lists blocked accounts, unblocks with Undo, and blocks again', async () => {
+... ground:color-mix(in srgb,#B388FF 15%,var(--bg))"><div class="vid fit" data-v="kart"></div></div>         <div class="dim"></div>         <div class="dlg">           <h3 class="t-title">Block nova?</h3>           <div class="mut">They can't chat in your streams, and you won't see their streams, chat or profile. They aren't told.</div>           <div class="btn live">Block</div>           <div class="btn b2">Cancel</div>         </div>       </div></div>       <ul class="an">         <li>Same dialog from the ⋯ menu, a profile, the mini-profile and a chat message. Cancel has default focus.</li>         <li>After blocking a streamer the feed skips to the next stream with a toast "Blocked nova · Undo".</li>       </ul>     </figure>      <figure class="fr" id="P4">       <figcaption class="fh"><span class="id">P4</span>Settings<span class="st new">New · P3-APP-11</span></figcaption>       <div class="frm"><div class="ph" data-tab="profile">         <div class="scr" style="gap:4px;padding-top:8px">           <div class="hdr"><span class="ib"><i class="ic" data-i="back"></i></span><b>Settin 
+
+... yle="margin-bottom:8px">Blocked people can't chat in your streams, and you won't see their streams, chat or profile. They aren't told.</div>           <div class="item"><span class="av" style="background:#5E5E6E">T</span><div class="grow"><div class="t-strong">troll_42</div><div class="t-cap mut">Blocked Dec 10</div></div><div class="btn b2 sm">Unblock</div></div>           <div class="item"><span class="av" style="background:#5E5E6E">S</span><div class="grow"><div class="t-strong">spambot9000</div><div class="t-cap mut">Blocked Dec 3</div></div><div class="btn b2 sm">Unblock</div></div>         </div>         <div class="toast"><span class="grow">Unblocked rude_dude</span><span class="lnk">Undo</span></div>       </div></div>       <ul class="an">         <li>Unblock is immediate with a 5 s Undo toast (stays until dismissed with reduced motion). Empty: "You haven't blocked an
+… [14,734 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<AppText variant="caption" color="textSecondary">
+                    They won&apos;t be able to chat in your streams or see you in chat.
+                  </AppText>
+                </View>
+              </Pressable>
+              {error ? (
+                <AppText style={styles.danger} accessibilityLiveRegion="polite">
+                  {error}
+                </AppText>
+              ) : null}
+              <Button label={sending ? 'Sending…' : 'Submit report'} disabled={sending} onPress={() => submit(state.reason)} />
+            </ScrollView>
+          )}
+        </>
+      )}
+    </Sheet>
+  );
+}
+
+function BlockDialog({ user, viewerId, onClose }: { user: SafetyUser; viewerId: string; onClose: () => void }) {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const confirm = async () => {
+    setSending(true);
+    setError(null);
+    try {
+      await blockUser(viewerId, user.id);
+      onClose();
+    } catch (e) {
+      console.warn('Blocking failed', e);
+      setError("Couldn't block. Try again.");
+      setSending(false);
+    }
+  };
+
+  return (
+    <View style={styles.dialogBackdrop}>
+      <View style={styles.dialog} accessibilityViewIsModal>
+        <AppText variant="title" accessibilityRole="header">
+          Block {user.username}?
+        </AppText>
+        <AppText color="textSecondary">
+          They can&apos;t chat in your streams, and you won&apos;t see their streams, chat or profile. They aren&apos;t told.
+        </AppText>
+        {error ? (
+          <AppText style={styles.danger} accessibilityLiveRegion="polite">
+            {error}
+          </AppText>
+        ) : null}
+        <Button label="Cancel" variant="secondary" onPress={onClose} />
+        <Button label={sending ? 'Blocking…' : 'Block'} variant="live" disabled={sending} onPress={confirm} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  backdrop: { flex: 1, backgroundColor: colors.scrim },
+  sheet: {
+    maxHeight: '85%',
+    flexShrink: 1,
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.sm,
+    gap: spacing.sm,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+  },
+  handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, marginBottom: spacing.sm },
+  sheetTitle: { paddingVertical: spacing.sm 
+… [17,995 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; grep -rn -i "blocks" supabase/migrations/*.sql | grep -i "trigger\|function\|delete from\|on public.blocks" | cut -c1-220; grep -rln "delete from public.follows" supabase/migrations; sh(){ git show origin/main:$1 | sed -n "$2"; }; sh src/features/feed/live-feed.tsx 205,262p; echo ----; sh src/features/feed/use-feed.ts 135,175p; echo ----; sh src/features/chat/use-chat.ts 45,85p; echo ---; sh src/features/feed/usually-live.ts 40,65p; echo ---; sh src/features/profile/full-profile.tsx 35,100p; sh src/features/feed/live-feed.tsx 395,440p; grep -n "toast" -r src --include=*.tsx | cut -c1-170; for n in 228 230 233; do gh pr diff $n -R rresnik2/gametime | grep -n "onBlockChange" ; done; sed -n 1,60p src/test/render.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+supabase/migrations/20261115000000_initial_schema.sql:339:create policy "Users see their own blocks" on public.blocks
+supabase/migrations/20261115000000_initial_schema.sql:341:create policy "Users block as themselves" on public.blocks
+supabase/migrations/20261115000000_initial_schema.sql:343:create policy "Users unblock as themselves" on public.blocks
+    [safety, openProfile],
+  );
+  const openMessageActions = useCallback(
+    (m: ChatMessage) =>
+      safety.openActions(
+        { type: 'chat_message', messageId: m.id, user: { id: m.user_id, username: m.username } },
+        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },
+      ),
+    [safety],
+  );
+
+  // The list as last rendered, for work that runs after a delay (settle).
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  // Blocking a streamer takes their cards out of the list (useFeed). If theirs was on screen, the
+  // next card that's left takes its place; either way the list moves so the card that's active is
+  // the one in view, or chat and the viewer count would follow a card nobody sees.
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        const before = itemsRef.current;
+        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;
+        const left = before.filter((i) => i.streamer_id !== userId);
+        const next = before.slice(activeIndex).find((i) => i.streamer_id !== userId) ?? left.at(-1);
+        if (!next) {
+          setOnEndCard(false);
+          return;
+        }
+        setActiveId(next.stream_id);
+        const index = onEndCard ? left.length : left.indexOf(next);
+        requestAnimationFrame(() => listRef.current?.scrollToOffset({ offset: index * height, animated: false }));
+      }),
+    [activeIndex, onEndCard, height, setActiveId],
+  );
+
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+  }, []);
+
+  /**
+   * Once scrolling stops, ended streams that scrolled away drop out of the list (P2-VID-03),
+   * and the list is moved so the visible card stays put. Never mid-swipe.
+   */
+  const settle = useCallback(
+    (onScreenId: string | undefined) => {
+      // Read the list now, not as it was when scrolling stopped: Realtime may have changed it.
+      const items = itemsRef.current;
+      const index = items.findIndex((i) =>
+… [12,730 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha; git -C gametime worktree add -q --no-track -b feat/blocked-undo gametime-wt-undo origin/main && cmd //c "mklink /J C:\\Users\\sncha\\gametime-wt-undo\\node_modules C:\\Users\\sncha\\gametime-wt-49\\node_modules" | tail -1; cd gametime-wt-undo; ls ../gametime-wt-74/*.d.ts; cp -n ../gametime-wt-74/expo-env.d.ts . 2>/dev/null; git status --short; sed -n 1,135p src/features/feed/use-feed.ts; echo ------CHAT; sed -n 85,240p src/features/chat/use-chat.ts; echo ---; grep -n "\.toast" docs/hifi/index.html | cut -c1-300; sed -n 75,130p src/features/feed/live-feed.tsx; grep -n "block" src/features/feed/__tests__/*.tsx src/features/chat/__tests__/*.tsx | cut -c1-170
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime; for n in 228 230 232; do echo "== $n"; gh pr diff $n -R rresnik2/gametime | awk '/^diff/{p=0} /^diff.*(live-feed.tsx|use-feed.ts|use-chat.ts) /{p=1} p' | cut -c1-200; done`
+
+<details><summary>Result</summary>
+
+```
+The system cannot find the path specified.
+/usr/bin/bash: line 1: cd: gametime-wt-undo: No such file or directory
+ls: cannot access '../gametime-wt-74/*.d.ts': No such file or directory
+fatal: not a git repository (or any of the parent directories): .git
+sed: can't read src/features/feed/use-feed.ts: No such file or directory
+------CHAT
+sed: can't read src/features/chat/use-chat.ts: No such file or directory
+---
+grep: docs/hifi/index.html: No such file or directory
+sed: can't read src/features/feed/live-feed.tsx: No such file or directory
+grep: src/features/feed/__tests__/*.tsx: No such file or directory
+grep: src/features/chat/__tests__/*.tsx: No such file or directory
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+== 228
+diff --git a/src/features/feed/live-feed.tsx b/src/features/feed/live-feed.tsx
+index 18f720c..935c533 100644
+--- a/src/features/feed/live-feed.tsx
++++ b/src/features/feed/live-feed.tsx
+@@ -23,6 +23,7 @@ import { AppText } from '@/components/ui/app-text';
+ import { Button } from '@/components/ui/button';
+ import { LivePill } from '@/components/ui/live-pill';
+ import { useAuth } from '@/features/auth/session';
++import { askToSignUp, forgetPendingAction, usePendingAction, type StreamAction } from '@/features/auth/sign-up-prompt';
+ import { ChatPanel } from '@/features/chat/chat-panel';
+ import { useChat } from '@/features/chat/use-chat';
+ import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+@@ -36,7 +37,7 @@ import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+ import { fetchFeedRow } from './api';
+ import { EndCard, NobodyLive } from './cold-start';
+ import type { FeedItem, FeedMode } from './feed-list';
+-import { toggleFollow } from './follow';
++import { followAfterSignUp, toggleFollow } from './follow';
+ import { createFirstFrameTimer, summarize } from './first-frame-timer';
+ import { StreamCard } from './stream-card';
+ import { useFeed } from './use-feed';
+@@ -63,6 +64,9 @@ export const CHAT_DOCK_MIN_WIDTH = 1024;
+ /** The docked chat column's width. */
+ const CHAT_DOCK_WIDTH = 360;
+ 
++/** An action asked for before signing up that can't be finished in this long is dropped (a game that went away). */
++const RESUME_TIMEOUT_MS = 10_000;
++
+ /** The one game a feed is filtered to. */
+ export type FeedGame = { id: string; name: string; slug: string };
+ 
+@@ -163,23 +167,61 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
+     },
+     [height, setActiveId],
+   );
++  const viewerId = session?.user.id;
++  const openStream = useCallback(
++    (streamId: string) => {
++      const loaded = items.findIndex((i) => i.stream_id === streamId);
++      if (loaded !== -1) {
++        jumpToStream(streamId, loaded);
++        return;
++      }
++      pendingJump.current = streamId;
++      fetchFeedRow(streamId, viewerId)
++        .then((row) => {
++          // A filtered feed never shows another game's stream, whatever the link says.
++          if (row && (!gameId || row.game_id === gameId)) showStream(row);
++          else pendingJump.current = undefined;
++        })
++        .catch((error) => console.warn('Opening the stream failed', error));
++    },
++    [items, viewerId, showStream, jumpToStream, gameId],
++  )
+… [15,123 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:50)
+
+The worktree landed inside the main repo folder because my path was relative. I'll move it next to the others.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git worktree move gametime-wt-undo C:/Users/sncha/gametime-wt-undo; git worktree list | grep undo; ls -d gametime-wt-undo 2>&1; cd ../gametime-wt-undo; cmd //c "mklink /J C:\\Users\\sncha\\gametime-wt-undo\\node_modules C:\\Users\\sncha\\gametime-wt-49\\node_modules" | tail -1; git status --short; sed -n 1,135p src/features/feed/use-feed.ts; cat src/features/feed/feed-list.ts | head -90; echo ------CHAT; sed -n 85,235p src/features/chat/use-chat.ts; echo ---; grep -n "toast" docs/hifi/index.html | cut -c1-260 | head; grep -rn "block" src/features/feed/__tests__/*.tsx src/features/chat/__tests__/*.tsx | cut -c1-170; grep -n "isScreenReaderEnabled" -A4 node_modules/react-native-web/dist/exports/AccessibilityInfo/index.js; sed -n 25,75p src/features/feed/live-feed.tsx | head -5; sed -n 118,165p src/features/feed/live-feed.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+C:/Users/sncha/gametime-wt-undo                                   d0bd456 [feat/blocked-undo]
+ls: cannot access 'gametime-wt-undo': No such file or directory
+Junction created for C:\Users\sncha\gametime-wt-undo\node_modules <<===>> C:\Users\sncha\gametime-wt-49\node_modules
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getLocalFavorites } from '@/features/favorites/store';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+import { onBlockChange } from '@/features/safety/api';
+
+import { fetchFeedPage, fetchGameFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
+import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
+
+export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
+
+/** A page without the streamers whose last change since it was requested was a block. */
+function withoutBlockedSince(page: FeedRow[], changes: { userId: string; blocked: boolean }[]): FeedRow[] {
+  if (!changes.length) return page;
+  const last = new Map(changes.map((c) => [c.userId, c.blocked]));
+  return page.filter((row) => !last.get(row.streamer_id));
+}
+
+/**
+ * The Live tab's list (P2-APP-04): pages of `get_feed` for the mode, kept up to date by Realtime
+ * (`streams` is in the publication): viewer counts change and ended streams are marked
+ * (P2-VID-03). Signed-out viewers send their device's favorite games (decision 004).
+ * With a `gameId` it's that game's live streams instead, and the mode doesn't matter (P3-APP-09).
+ * `live` is false while the Live tab is out of view; the Realtime channel is closed then.
+ * The returned object and its functions keep their identity between renders.
+ */
+export function useFeed(mode: FeedMode, live = true, gameId?: string) {
+  const { session, loading: authLoading } = useAuth();
+  const signedIn = !!session;
+  const [items, setItems] = useState<FeedItem[]>([]);
+  const [status, setStatus] = useState<FeedStatus>('loading');
+  const [refreshing, setRefreshing] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+  const loadingMore = useRef(false);
+  const generation = useRef(0);
+  // Streamers blocked (true) or unblocked here, in order. A page requested before a block can be
+  // answered after it, so each request leaves out whoever was blocked while it was on its way.
+  const blockLog = useRef<{ userId: string; blocked: boolean }[]>([]);
+ 
+… [21,345 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:51)
+
+The feed already has a way to fetch one stream fresh and jump to it. So Undo can reuse that instead of putting back a stale card, and it won't restore a stream that has since ended. Building it now.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; sed -n 1,40p src/features/feed/usually-live.ts; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+cat > src/features/safety/blocked-toast.tsx <<'EOF'
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { undoBlock, type SafetyUser } from './api';
+
+export const BLOCKED_TOAST_MS = 5000;
+
+/** Phones only: react-native-web always answers yes. */
+function useScreenReader(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    let mounted = true;
+    AccessibilityInfo.isScreenReaderEnabled().then((value) => {
+      if (mounted) setOn(value);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+  return on;
+}
+
+/**
+ * "Blocked nova · Undo" (hi-fi B1). It goes after 5 s, or waits to be dismissed with reduced motion
+ * or a screen reader on, when 5 s can be too short to reach Undo.
+ */
+export function BlockedToast({ user, viewerId, onClose }: { user: SafetyUser; viewerId: string; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
+  const screenReader = useScreenReader();
+  const waits = reducedMotion || screenReader;
+  const [undoing, setUndoing] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const text = failed ? `Couldn't unblock ${user.username}.` : `Blocked ${user.username}`;
+
+  // Not while Undo is on its way: a slow request that fails must still be able to say so.
+  useEffect(() => {
+    if (waits || undoing) return;
+    const timer = setTimeout(onClose, BLOCKED_TOAST_MS);
+    return () => clearTimeout(timer);
+  }, [waits, undoing, onClose]);
+
+  // iOS has no live regions.
+  useEffect(() => {
+    if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(text);
+  }, [text]);
+
+  const undo = async () => {
+    setUndoing(true);
+    try {
+      await undoBlock(viewerId, user.id);
+      onClose();
+    } catch (e) {
+      console.warn('Undoing a block failed', e);
+      setFailed(true);
+      setUndoing(false);
+    }
+  };
+
+  return (
+    <View pointerEvents="box-none" style={[styles.place, { bottom: insets.bottom + ABOVE_TABS }]}>
+      <View style={styles.toast}>
+        <AppText style={styles.text} numberOfLines={2} accessibilityRole="alert" accessibilityLiveRegion="polite">
+          {text}
+        </AppText>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={failed ? 'Try again' : `Undo, unblock ${user.username}`}
+          aria-disabled={undoing}
+          disabled={undoing}
+          onPress={undo}
+          style={[styles.button, undoing && styles.undoing]}>
+          <AppText variant="bodyStrong" color="primaryText">
+            {failed ? 'Try again' : 'Undo'}
+          </AppText>
+        </Pressable>
+        {waits ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" onPress={onClose} style={styles.button}>
+            <Ionicons name="close" size={20} color={colors.text} />
+          </Pressable>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+/** Clear of the bottom tab bar. */
+const ABOVE_TABS = 72;
+
+const styles = StyleSheet.create({
+  place: { position: 'absolute', left: spacing.lg, right: spacing.lg, alignItems: 'center' },
+  toast: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    width: '100%',
+    maxWidth: 420,
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceRaised,
+  },
+  text: { flex: 1 },
+  button: { minWidth: minTouchTarget, minHeight: minTouchTarget, paddingHorizontal: spacing.sm, alignItems: 'center', justifyContent: 'center' },
+  undoing: { opacity: 0.4 },
+});
+EOF
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+F='src/features/'
+ed(F+'safety/api.ts',("export type BlockedAccount =","""type UndoListener = (userId: string) => void;
+const undoListeners = new Set<UndoListener>();
+
+/**
+ * Tells screens that a block was taken straight back ("Blocked nova · Undo"), after `onBlockChange`
+ * has said it's gone. A screen that hid something for the block brings it back. An unblock from
+ * Settings, maybe weeks later, only counts from the next load. Returns the unsubscribe.
+ */
+export function onBlockUndone(listener: UndoListener): () => void {
+  undoListeners.add(listener);
+  return () => {
+    undoListeners.delete(listener);
+  };
+}
+
+export async function undoBlock(viewerId: string, userId: string): Promise<void> {
+  await unblockUser(viewerId, userId);
+  for (const listener of undoListeners) listener(userId);
+}
+
+export type BlockedAccount ="""))
+ed(F+'safety/safety-provider.tsx',
+("} from './api';\n","} from './api';\nimport { BlockedToast } from './blocked-toast';\n"),
+("  const [open, setOpen] = useState<Open>(null);\n","""  const [open, setOpen] = useState<Open>(null);
+  // Who was just blocked, for "Blocked nova · Undo". A new object each time, so a second block starts its own.
+  const [blocked, setBlocked] = useState<{ user: SafetyUser; by: string; key: number } | null>(null);
+  const onBlocked = useCallback(
+    (user: SafetyUser) => {
+      if (viewerId) setBlocked((last) => ({ user, by: viewerId, key: (last?.key ?? 0) + 1 }));
+    },
+    [viewerId],
+  );
+  const closeBlocked = useCallback(() => setBlocked(null), []);
+"""),
+("viewerId={viewerId} onClose={close} /> : null}\n        {shown?.kind === 'block'","viewerId={viewerId} onBlocked={onBlocked} onClose={close} /> : nul
+… [3,679 more characters cut]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; sed -n 1,100p src/features/feed/__tests__/use-feed-block.test.tsx; sed -n 20,60p src/features/feed/__tests__/feed-states.test.tsx; sed -n 155,215p src/features/feed/__tests__/feed-states.test.tsx; sed -n 262,284p src/features/chat/__tests__/use-chat.test.tsx; sed -n 225,275p src/features/safety/__tests__/safety.test.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+import { useCallback, useEffect, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { getLocalFavorites } from '@/features/favorites/store';
+import type { Database } from '@/lib/database.types';
+import { onBlockChange } from '@/features/safety/api';
+import { getSupabase } from '@/lib/supabase';
+
+import { onFollowSaved } from './api';
+
+export type UsuallyLiveRow = Database['public']['Functions']['get_usually_live']['Returns'][number];
+
+/**
+ * "Usually live" streamers for the cold-start screens (P2-DATA-05, decision 023). With a `gameId`,
+ * only those who last streamed that game (its page, P3-APP-09): the query has no game filter, so
+ * this asks for the most it gives and keeps the matching ones.
+ */
+export function useUsuallyLive(enabled: boolean, gameId?: string) {
+  const { session } = useAuth();
+  const signedIn = !!session;
+  const [rows, setRows] = useState<UsuallyLiveRow[]>([]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let current = true;
+    (async () => {
+      const favorites = signedIn ? [] : await getLocalFavorites();
+      const { data, error } = await getSupabase().rpc('get_usually_live', {
+        max_rows: gameId ? 20 : 5,
+        favorite_game_ids: favorites.length ? favorites : undefined,
+      });
+      if (error) throw error;
+      if (current) setRows((data ?? []).filter((row) => !gameId || row.game_id === gameId).slice(0, 5));
+    })().catch((error) => console.warn('Loading "Usually live" failed', error));
+    return () => {
+      current = false;
+    };
+  }, [enabled, signedIn, gameId]);
+
+  const setFollowed = useCallback((streamerId: string, followed: boolean) => {
+diff --git a/src/features/feed/live-feed.tsx b/src/features/feed/live-feed.tsx
+index 18f720c..6a03587 100644
+--- a/src/features/feed/live-feed.tsx
++++ b/src/features/feed/live-feed.tsx
+@@ -27,7 +27,7 @@ import { ChatPanel } from '@/features/chat/chat-panel';
+ import { useChat } from '@/features/chat/use-chat';
+ import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+ import type { ChatMessage } from '@/features/chat/chat-list';
+-import { onBlockChange } from '@/features/safety/api';
++import { onBlockChange, onBlockUndone } from '@/features/safety/api';
+ import { useSafety } from '@/features/safety/safety-provider';
+ import { useReactions } from '@/features/reactions/use-reactions';
+ import { useReducedMotion } from '@/hooks/use-reduced-motion';
+@@ -219,6 +219,8 @@ export function LiveFeed({ game }: { game?: FeedG
+… [4,024 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
+import { Text } from 'react-native';
+
+import { FEED_PAGE_SIZE } from '@/features/feed/api';
+import { useFeed } from '@/features/feed/use-feed';
+import { useUsuallyLive } from '@/features/feed/usually-live';
+import { blockUser } from '@/features/safety/api';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+
+let feed: ReturnType<typeof useFeed>;
+
+function Harness({ gameId }: { gameId?: string }) {
+  const value = useFeed('for_you', true, gameId);
+  useEffect(() => {
+    feed = value;
+  });
+  return <Text testID="items">{value.items.map((i) => i.streamer_username).join(',')}</Text>;
+}
+
+function UsuallyLiveHarness() {
+  const { rows } = useUsuallyLive(true);
+  return <Text testID="rows">{rows.map((r) => r.streamer_id).join(',')}</Text>;
+}
+
+it("takes a blocked streamer's streams out of the feed at once (P3-APP-11)", async () => {
+  fakeSupabase.onRpc('get_feed', {
+    data: [
+      feedRow({ stream_id: 's1', streamer_id: 'nova-id', streamer_username: 'nova' }),
+      feedRow({ stream_id: 's2', streamer_id: 'kq-id', streamer_username: 'kartqueen' }),
+    ],
+  });
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWithApp(<Harness />, { session: fakeSession('me') });
+  await waitFor(() => expect(screen.getByTestId('items')).toHaveTextContent('nova,kartqueen'));
+
+  await act(async () => {
+    await blockUser('me', 'nova-id');
+  });
+  expect(screen.getByTestId('items')).toHaveTextContent('kartqueen');
+});
+
+it.each([
+  ['the main feed', 'get_feed', undefined],
+  ["a game's feed (P3-APP-09)", 'get_live_streams', 'game-1'],
+])("doesn't bring a streamer back from a page that was requested before the block (P3-APP-11): %s", async (_, rpc, gameId) => {
+  const first = Array.from({ length: FEED_PAGE_SIZE }, (_, i) =>
+    feedRow({ stream_id: `s${i}`, streamer_id: `id-${i}`, streamer_username: `user${i}`, next_cursor: `c${i}` }),
+  );
+  let answer!: (r: FakeResult) => void;
+  fakeSupabase.onRpc(rpc, () =>
+    fakeSupabase.calls.rpc.filter((c) => c.name === rpc).length === 1
+      ? { data: first }
+      : new Promise<FakeResult>((resolve) => (answer = resolve)),
+  );
+  fakeSupabase.onTable('blocks', { error: null });
+  await renderWith
+… [10,531 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+F='src/features/'
+ed(F+'feed/live-feed.tsx',("""        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;
+        const onScreen = onEndCard ? undefined : before[activeIndex];
+        blockedAway.current = onScreen?.streamer_id === userId ? { streamerId: userId, streamId: onScreen.stream_id } : null;
+""","""        if (!blocked) return;
+        const onScreen = onEndCard ? undefined : before[activeIndex];
+        blockedAway.current = onScreen?.streamer_id === userId ? { streamerId: userId, streamId: onScreen.stream_id } : null;
+        if (!before.some((i) => i.streamer_id === userId)) return;
+"""),
+("""        pendingJump.current = away.streamId;
+        fetchFeedRow(away.streamId, viewerId)
+          .then((row) => {
+            if (row) showStream(row);
+            else pendingJump.current = undefined;
+          })
+          .catch((error) => {
+            pendingJump.current = undefined;
+            console.warn('Going back to the stream failed', error);
+          });
+      }),
+    [viewerId, showStream],
+""","""        fetchFeedRow(away.streamId, viewerId)
+          .then((row) => {
+            if (!row) return;
+            // A refresh meanwhile can have brought it back already.
+            const loaded = itemsRef.current.findIndex((i) => i.stream_id === row.stream_id);
+            if (loaded !== -1) {
+              jumpToStream(row.stream_id, loaded);
+              return;
+            }
+            pendingJump.current = row.stream_id;
+            showStream(row);
+          })
+          .catch((error) => console.warn('Going back to the stream failed', error));
+      }),
+    [viewerId, showStream, jumpToStream],
+"""))
+ed(F+'feed/usually-live.ts',("import { onBlockChange } from","import { onBlockChange, onBlockUndone } from"),
+("  const [rows, setRows] = useState<UsuallyLiveRow[]>([]);\n","  const [rows, setRows] = useState<UsuallyLiveRow[]>([]);\n  const [reloadKey, setReloadKey] = useState(0);\n"),
+("[enabled, signedIn, gameId]);","[enabled, signedIn, gameId, reloadKey]);"),
+("  return { rows, setFollowed };","  useEffect(() => onBlockUndone(() => setReloadKey((k) => k + 1)), []);\n\n  return { rows, setFollowed };"))
+T=F+'safety/__tests__/safety.test.tsx'
+ed(T,("import { fireEvent, render, screen, userEvent, waitFor }","import { act, fireEvent, render, screen, userEvent, waitFor }"),
+("import { Platform, Pressable, Text }","import { AccessibilityInfo, Platform, Pressable, Text }"),
+("import { onBlockChange, reportReasonText,","import { onBlockChange, onBlockUndone, reportReasonText,"),
+("import { useSafety } from","import { BLOCKED_TOAST_MS } from '@/features/safety/blocked-toast';\nimport { useSafety } from"),
+("  it('swaps the contents of one Modal, so iOS","""  describe('"Blocked troll_42 · Undo"', () => {
+    const block = async () => {
+      const user = userEvent.setup();
+      await renderWithApp(<Opener action="block" />, { session: fakeSession(VIEWER) });
+      await user.press(screen.getByRole('button', { name: 'Open' }));
+      await user.press(screen.getByRole('button', { name: 'Block' }));
+      expect(await screen.findByText('Blocked troll_42')).toBeOnTheScreen();
+      return user;
+    };
+    const undoButton = () => screen.getByRole('button', { name: 'Undo, unblock troll_42' });
+    const deletes = () => fakeSupabase.calls.from.filter((q) => q.table === 'blocks' && q.action === 'delete');
+
+    beforeEach(() => fakeSupabase.onTable('blocks', { error: null }));
+    afterEach(() => {
+      jest.useRealTimers();
+      jest.restoreAllMocks();
+    });
+
+    it('takes the block back and tells the screens', async () => {
+      const undone = jest.fn();
+      const off = onBlockUndone(undone);
+      const user = await block();
+      await user.press(undoButton());
+      await waitFor(() => expect(screen.queryByText('Blocked troll_42')).toBeNull());
+      expect(deletes()[0].filters).toEqual([
+        { op: 'eq', column: 'blocker_id', value: VIEWER },
+        { op: 'eq', column: 'blocked_id', value: TROLL.id },
+      ]);
+      expect(undone.mock.calls).toEqual([[TROLL.id]]);
+      off();
+    });
+
+    it('goes after 5 s, and the block stays', async () => {
+      jest.useFakeTimers();
+      await block();
+      expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
+      await act(async () => jest.advanceTimersByTime(BLOCKED_TOAST_MS));
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+      expect(deletes()).toHaveLength(0);
+    });
+
+    it.each(['isReduceMotionEnabled', 'isScreenReaderEnabled'] as const)('waits to be dismissed when %s', async (setting) => {
+      jest.spyOn(AccessibilityInfo, setting).mockResolvedValue(true);
+      jest.useFakeTimers();
+      const user = await block();
+      await act(async () => jest.advanceTimersByTime(BLOCKED_TOAST_MS * 10));
+      expect(screen.getByText('Blocked troll_42')).toBeOnTheScreen();
+      await user.press(screen.getByRole('button', { name: 'Dismiss' }));
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+    });
+
+    it('says so when Undo fails, and tries again', async () => {
+      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const undone = jest.fn();
+      const off = onBlockUndone(undone);
+      const user = await block();
+      fakeSupabase.onTable('blocks', { error: { message: 'offline' } });
+      await user.press(undoButton());
+      expect(await screen.findByText("Couldn't unblock troll_42.")).toBeOnTheScreen();
+      expect(undone).not.toHaveBeenCalled();
+      fakeSupabase.onTable('blocks', { error: null });
+      await user.press(screen.getByRole('button', { name: 'Try again' }));
+      await waitFor(() => expect(undone).toHaveBeenCalledWith(TROLL.id));
+      expect(screen.queryByText("Couldn't unblock troll_42.")).toBeNull();
+
+… [4,603 more characters cut]
+```
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Command did not complete within its 300s timeout and was moved to the background (ID: bk5boo7pp). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bk5boo7pp.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:57)
+
+Something is taking far longer than it should. I'll check whether it's waiting for the shared lock or a test is stuck.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; ls -la --time-style=full-iso $S/locks/; date; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bk5boo7pp.output | tail -5; powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | ForEach-Object { '{0} {1} {2} {3}' -f \$_.ProcessId, [int](\$_.WorkingSetSize/1MB), \$_.CreationDate, \$_.CommandLine.Substring(0,[Math]::Min(170,\$_.CommandLine.Length)) }; [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,2)"
+```
+
+<details><summary>Result</summary>
+
+```
+total 4
+drwxr-xr-x 1 Sudip 197121 0 2026-12-30 23:52:19.634313900 -0800 .
+drwxr-xr-x 1 Sudip 197121 0 2026-12-30 23:11:00.667144900 -0800 ..
+drwxr-xr-x 1 Sudip 197121 0 2026-12-30 23:52:19.634313900 -0800 heavy
+Wed Dec 30 23:57:34 PST 2026
+2132 32 12/30/2026 7:42:40 PM "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe Creative Cloud Experience\js\main.js"
+13120 5 12/30/2026 7:43:13 PM "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\node\bin\node.exe" "C:\Program Files\WindowsApps\Ope
+14160 62 12/30/2026 11:57:15 PM "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" jest -i src/features/safety src/features/chat/__tests__/use-chat src/features
+20292 77 12/30/2026 11:57:26 PM "node"   "C:\Users\sncha\gametime-wt-undo\node_modules\.bin\\..\jest\bin\jest.js" -i src/features/safety src/features/chat/__tests__/use-chat src/features/feed/__tests__/
+1.26
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+ed('PHASE_3_PLAN.md',('the contact row (#185), the "Blocked nova · Undo" toast, a run against','the contact row (#185), a run against'),
+("details and \"Also block\"; block with B1's confirm;","details and \"Also block\"; block with B1's confirm and \"Blocked nova · Undo\" after it;"))
+s=load('AGENTS.md'); a="and profiles (refresh) listen to."; assert s.count(a)==1
+ed('AGENTS.md',(a,a+" `BlockedToast` (\"Blocked nova · Undo\") calls `undoBlock`, which also emits `onBlockUndone`: the feed goes back to that stream if it's still live, and chat and \"Usually live\" load again."))
+EOF
+git diff --stat; for n in 228 229 230 232 233; do H=$(gh pr view $n -R rresnik2/gametime --json headRefOid -q .headRefOid); git fetch -q origin $H; echo "$n $H"; done
+for i in $(seq 20); do [ -s C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bk5boo7pp.output ] && ! ls -d $S/locks/heavy >/dev/null 2>&1 && break; sleep 4; done; grep -E "✓|✕|●|Tests:|error|warning" C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bk5boo7pp.output | head -40
+```
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md                                          |  2 +-
+ PHASE_3_PLAN.md                                    |  4 +-
+ src/features/chat/__tests__/use-chat.test.tsx      | 15 +++-
+ src/features/chat/use-chat.ts                      |  5 +-
+ src/features/feed/__tests__/feed-states.test.tsx   | 29 ++++++-
+ .../feed/__tests__/use-feed-block.test.tsx         |  6 +-
+ src/features/feed/live-feed.tsx                    | 34 +++++++-
+ src/features/feed/usually-live.ts                  |  7 +-
+ src/features/safety/__tests__/safety.test.tsx      | 90 +++++++++++++++++++++-
+ src/features/safety/api.ts                         | 20 +++++
+ src/features/safety/safety-provider.tsx            | 30 ++++++--
+ 11 files changed, 223 insertions(+), 19 deletions(-)
+228 8bafe037001ac06c948342beb6f73b2bed579be1
+229 57d593f6dfd8216b3188b80dd2e2f7f61d216add
+230 422f73d822488cd2f2f32f5f7a48b75de7e8ee6b
+232 69fd92e88661c73cd38430a1c07fd1544dd9dea4
+233 112de2d3c25cf5874bcc464ea66cff0e4a4fc66e
+Command did not complete within its 120s timeout and was moved to the background (ID: bwqtter7t). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bwqtter7t.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:59)
+
+The code and notes are written. The new tests are running, and I'll pick up from their result.
+
+### 🧑 Me (2026-12-31 07:59)
+
+<task-notification>
+<task-id>bwqtter7t</task-id>
+<tool-use-id>toolu_01JP9kzPfYW3k1g8jK2d9DXp</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bwqtter7t.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /c/Users/sncha/gametime-wt-undo; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" &lt;&lt;'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+ed('PHASE_3_PLAN.md',('the contact row (#185), the "Blocked nova · Undo" toast, a run against','the contact row (#185), a run against'),
+("details and \"Also block\"; block with B1's confirm;","details and \"Also block\"; block with B1's confirm and \"Blocked nova · Undo\" afte
+
+... [581 characters truncated] ...
+
+8e09-65ff0e6838ad/tasks/bk5boo7pp.output ] &amp;&amp; ! ls -d $S/locks/heavy &gt;/dev/null 2&gt;&amp;1 &amp;&amp; break; sleep 4; done; grep -E "✓|✕|●|Tests:|error|warning" C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bk5boo7pp.output | head -40" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D=C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks; ls -la $D/bk5boo7pp.output; cat $D/bk5boo7pp.output | head -110; ls C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks
+```
+
+<details><summary>Result</summary>
+
+```
+-rw-r--r-- 1 Sudip 197121 0 Dec 30 23:52 C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bk5boo7pp.output
+heavy
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+date; powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Where-Object { \$_.CommandLine -match 'jest' } | ForEach-Object { '{0} {1}MB cpu {2}s started {3}' -f \$_.ProcessId, [int](\$_.WorkingSetSize/1MB), [int]((\$_.UserModeTime+\$_.KernelModeTime)/1e7), \$_.CreationDate }; [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,2); Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,Id,CPU,@{n='MB';e={[int](\$_.WorkingSet64/1MB)}} | Format-Table | Out-String"
+```
+
+<details><summary>Result</summary>
+
+```
+Thu Dec 31 00:00:17 PST 2026
+14160 32MB cpu 7s started 12/30/2026 11:57:15 PM
+20292 417MB cpu 156s started 12/30/2026 11:57:26 PM
+1.05
+
+Name      Id        CPU  MB
+----      --        ---  --
+claude  9024 1578.28125 503
+claude 16588   1506.625  25
+claude 14584 1033.59375 153
+chrome 10028  920.40625  82
+chrome 15988 876.328125  35
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:00)
+
+It's using CPU steadily, most likely compiling React Native for this new folder for the first time. I'll give it another minute and a half before assuming a loop.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+D=C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks; for i in $(seq 45); do [ -s $D/bk5boo7pp.output ] && break; sleep 2; done; date; grep -vE "^\s+at " $D/bk5boo7pp.output | head -120
+```
+
+<details><summary>Result</summary>
+
+```
+Thu Dec 31 00:02:23 PST 2026
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:02)
+
+Five minutes for four test files means a loop, not slow compiling. I'll stop my run and try the files one at a time, with a time limit and visible output.
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bk5boo7pp`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bk5boo7pp (cd /c/Users/sncha/gametime-wt-undo; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad\npython -I - \"$S/a11y/lib.txt\" <<'EOF'\nimport sys\nexec(open(sys.argv[1],encoding='utf-8').read())\nF='src/features/'\ned(F+'feed/live-feed.tsx',(\"\"\"        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;\n        const onScreen = onEndCard ? undefined : before[activeIndex];\n        blockedAway.current = onScreen?.streamer_id === userId \n\n... [9842 characters truncated] ...\n\n/null; do sleep 2; done; trap \"rmdir $L\" EXIT\nnpx tsc --noEmit | head -20; npx eslint src/features | tail -12; npx jest -i src/features/safety src/features/chat/__tests__/use-chat src/features/feed/__tests__/feed-states src/features/feed/__tests__/use-feed-block 2>&1 | grep -vE \"^\\s+at \" | tail -90)","task_id":"bk5boo7pp","task_type":"local_bash","command":"cd /c/Users/sncha/gametime-wt-undo; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad\npython -I - \"$S/a11y/lib.txt\" <<'EOF'\nimport sys\nexec(open(sys.argv[1],encoding='utf-8').read())\nF='src/features/'\ned(F+'feed/live-feed.tsx',(\"\"\"        if (!blocked || !before.some((i) => i.streamer_id === userId)) return;\n        const onScreen = onEndCard ? undefined : before[activeIndex];\n        blockedAway.current = onScreen?.streamer_id === userId ? { streamerId: userId, streamId: onSc\n\n... [9803 characters truncated] ...\n\nv/null; do sleep 2; done; trap \"rmdir $L\" EXIT\nnpx tsc --noEmit | head -20; npx eslint src/features | tail -12; npx jest -i src/features/safety src/features/chat/__tests__/use-chat src/features/feed/__tests__/feed-states src/features/feed/__tests__/use-feed-block 2>&1 | grep -vE \"^\\s+at \" | tail -90"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-undo; sleep 2; powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Where-Object { \$_.CommandLine -match 'gametime-wt-undo' } | ForEach-Object { \$_.ProcessId; Stop-Process -Id \$_.ProcessId -Force -Confirm:\$false }"; ls $S/locks; rmdir $S/locks/heavy 2>/dev/null
+L=$S/locks/heavy; mkdir $L || exit 1; trap "rmdir $L" EXIT
+for t in src/features/chat/__tests__/use-chat src/features/feed/__tests__/use-feed-block; do date +%T; timeout 80 npx jest -i $t > $S/j.txt 2>&1; echo "$t exit $?"; grep -E "✓|✕|Tests:|●" $S/j.txt | tail -25; done
+```
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+20292
+heavy
+00:02:55
+src/features/chat/__tests__/use-chat exit 0
+Tests:       17 passed, 17 total
+00:03:49
+src/features/feed/__tests__/use-feed-block exit 0
+Tests:       4 passed, 4 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+## 1. Primary Request and Intent
+Session on GameTime (repo `rresnik2/gametime`, teammate Reece = `rresnik2`, he/him), run from `C:\Users\sncha\Sudip-Portfolio`. User requests so far:
+1. (DONE) Review Reece's merges; review/merge his #226, #227.
+2. (DONE) Push migration `20261230000100` to production.
+3. (DONE) #52 signed-out prompts → PR #228.
+4. (DONE) Bug agent + open issues → PRs #229, #230, #231, #232.
+5. (DONE) Accessibility pass for #74 → PR #233 (CI all green, mergeable, Reece's review requested; log + HISTORY committed locally).
+6. **(IN PROGRESS, just started)** User picked: **"Add Blocked Undo / I build the missing "Blocked · Undo" message only, in its own PR"**. Scope: only that message, its own branch and PR.
+
+## 2. Standing instructions / constraints (still apply)
+- **Sole authorship:** never add Claude co-author trailers or "Generated with Claude Code" footers to commits/PR bodies, any repo. Commits use the configured GitHub noreply identity. No emails, account IDs, secrets or personal info in public repos/logs/HISTORY.
+- **Close issues via PR** with `Closes #N`, never by hand; #49 stays open for other leftovers, so say "Part of #49". Update repo notes in the same PR (PHASE_3_PLAN.md, AGENTS.md rows/pitfalls; `docs/decisions/NNN` only if a decision is made; 036 is taken by #233).
+- **PR hand-off:** open PR, required CI green (App, Database, Engine, Game, Edge Functions), ignore Vercel; assign SudipKing, request rresnik2's review; Reece merges and deploys. Never enable auto-merge. Don't push to main; no deploys/hosted DB changes unless asked.
+- **After artifact changes** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Phase 21 timeline entry with user quote + Added/Changed/Fixed/Analysis tags after the accessibility-pass bullet; Features and/or Bug fixes tables; section 8 "Update (Dec 30)" — it currently says `Small follow-up: the "Blocked · Undo" message.` and line ~391 says it "is still missing"; Last updated line 14; Update history row at end; first person, plain voice), commit there on branch `artifact-logs`; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227"`, refresh the first `- **Note:**` line (currently contains "#233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open"), scan the diff for emails/tokens (strip `[vc]: #…` strings and `eyJpc01vbm9yZXBvIjp0cnVlLCJ0…` tokens with sed), commit on `sudip/history` in `C:\Users\sncha\gametime-wt-history`. **Don't push logs/HISTORY unless asked** (user hasn't picked "Push the logs").
+- Harness notes repeated: make slow commands finish sooner; still run every test/check as normal; split slow suites into independent parts at once where possible; measuring scripts ~1 minute; don't overload the computer (~1.1 GB free RAM → heavy jobs one at a time, Jest `-i`); don't damage the project; look before deleting anything I didn't create and ask if it holds something unmentioned; still ask authorization when normally needed. Stop only programs I started, by id. Don't claim done what isn't verified.
+- **Heavy-job lock:** `L=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT; <command>` (currently free).
+- `node_modules` in worktrees is a junction to `C:\Users\sncha\gametime-wt-49\node_modules`: never `npm install/ci` in them or delete recursively (remove junction with `cmd //c rmdir` before `git worktree remove`).
+- App conventions: keep `mcp__ccd_turn__update_plan` going (`{"advance": true}` with each step's first call); finish with `mcp__ccd_turn__wrap_up`, then the full closing message. Full PR links; plain short wording. Don't merge other sessions' branches into real branches unless told. No real credentials; test accounts only on localhost.
+- When auto mode asks for approval, put the question in its own last paragraph.
+
+## 3. Key Technical Concepts
+Expo Router + React Native (web/iOS/Android), react-native-web 0.21.4, Supabase, Jest (`jest-expo`, RNTL async `render`/`fireEvent`), fakes in `src/test/` (`fakeSupabase.onTable`, `fakeSession`, `renderWithApp`, `mockRouter`), dark-only tokens. RNW facts learned: `accessibilityState`, `accessibilityHint`, `hitSlop`, `accessibilityElementsHidden` are dropped on web (use `aria-*` and real 44 px sizes); Space only presses buttons; `accessibilityLiveRegion` and `aria-live` work; modals need `aria-label`. The local clone only fetches `main` (refspec), so fetch PR branches by name (`git fetch origin <branch>` → `FETCH_HEAD`, or use head SHA from `gh pr view`).
+
+## 4. State of open PRs (all awaiting Reece)
+#228 `feat/signed-out-prompts` (wt-52), #229 `test/web-smoke` (wt-72), #230 `fix/feed-keeps-place-on-back` (wt-feedback), #231 `fix/stream-database-bugs` (3 migrations to push after merge), #232 `fix/app-bug-sweep` (wt-bugs), **#233 `feat/accessibility-pass` (wt-74, commits `9c64adc`, `112de2d`, clean)**, #196 history, draft #146. origin/main is still `d0bd456`.
+- #233 vs #228: one small conflict in `mini-profile-sheet.tsx` (keep #233's `<Modal>`, add `onDismiss={onDismiss}`); combined copy: tsc 0, 233/233 tests in auth/profile/safety/feed/chat/raids/omens/reactions passed; copy removed. #228's sign-up sheet still needs `aria-label` + reduced-motion check.
+- #233 checks: tsc/eslint clean; 354 of 356 Jest tests pass (2 legal-document tests fail only on Windows line endings); web build browser checks passed; axe on 50 screen runs has only best-practice notes left. No phone test.
+- Both #228 and #233 edit `src/features/safety/safety-provider.tsx` (#228: guard/askToSignUp/useAfterDismiss replacing the local dismiss code; #233: imports `useReducedMotion`, `pressOnSpace`, `MODAL_LABELS`, `aria-*`, `animationType`), and #228/#230/#233 edit `live-feed.tsx` → keep edits there tiny, put the message in its own new file.
+- Also found, not fixed: unwatched-broadcast billing gap (needs decision under 028); live dashboard still says "Chat is coming soon".
+
+## 5. Current Work: "Blocked · Undo"
+Plan shown (5 steps): 1 "Read the design and the block code" (in_progress, essentially done) / 2 "Build the message with Undo" / 3 "Test it, including in the web build" / 4 "Open the PR and get CI green" / 5 "Update the log and HISTORY.md". No branch, worktree or code created yet.
+
+Findings:
+- **Design:** hi-fi B1: 'After blocking a streamer the feed skips to the next stream with a toast "Blocked nova · Undo".' Same dialog is used from the ⋯ menu, profile, mini-profile and chat message. P5: 5 s Undo toast, "stays until dismissed with reduced motion"; "the Undo toast waits for a tap". `.toast` = text on the left ("grow") and link-styled "Undo". `PHASE_3_PLAN.md` ~line 119–121 (#49 entry) lists `the "Blocked nova · Undo" toast` under **Left** → remove it there; AGENTS.md "Report and block (app)" row (~line 143, also changed by #228) describes the feature.
+- **Code (origin/main):** `src/features/safety/safety-provider.tsx`: `SafetyProvider` holds one `Modal` (menu/report/block); `BlockDialog.confirm` calls `blockUser(viewerId, user.id)` then `onClose()`; `ReportFlow` with "Also block" calls `blockUser` then shows "Thanks for telling us… You've blocked X." with Done. `src/features/safety/api.ts`: `blockUser`, `unblockUser` (delete from blocks), `onBlockChange(listener(userId, blocked))`. Provider wraps the whole app inside AuthProvider in `src/app/_layout.tsx` and `src/test/render.tsx`. SafeAreaProvider available; colors `surfaceRaised`, `primaryText`, etc.; `useReducedMotion` in `src/hooks/use-reduced-motion.ts`.
+- **What Undo must restore (listeners):** database: no trigger/delete of follows on block, so follows survive. Chat (`use-chat.ts`): unblock removes the id from the blocked set, but old messages only "come back with the next history load". Feed (`use-feed.ts` ~l.150): block filters out the streamer's items, unblock does nothing → their cards don't return until next load; `usually-live.ts` l.49 same; `live-feed.tsx` l.228 moves to next card on block, ignores unblock. Profile (`full-profile.tsx`) refreshes on either. Settings' blocked list already has its own per-row Undo. Existing in-dashboard toast style: `live-dashboard.tsx` l.205/356 (`accessibilityRole="alert"`, live region).
+- Need to decide how far Undo restores the feed/chat (e.g., have `useFeed` remember removed rows and put them back at their place on unblock, similarly usually-live and chat messages), keeping changes small given conflicts with #228/#230/#232 (#232 edits `chat/use-chat.ts`, `chat/api.ts`, `chat/chat-list.ts`; #228 edits `feed/use-feed.ts`, `feed/usually-live.ts`), or state the limitation plainly in the PR.
+
+Suggested design: new `src/features/safety/blocked-toast.tsx` (message "Blocked nova", Undo button and dismiss, ≥44 px targets, polite live region, above bottom tab bar/insets, `pointerEvents="box-none"`, 5 s timer, no auto-hide with reduced motion; replaced by a newer block; cleared on sign-out; Undo calls `unblockUser`, shows "Couldn't undo. Try again." on failure and keeps it; also hides if they're unblocked elsewhere), rendered by `SafetyProvider` after a successful block from the dialog (and after closing a report that also blocked), outside the Modal. Tests in `src/features/safety/__tests__/safety.test.tsx` style (or a new test file to avoid conflicts).
+
+Setup commands: worktree e.g. `git -C /c/Users/sncha/gametime-wt-74 worktree add -b feat/blocked-undo C:/Users/sncha/gametime-wt-undo origin/main --no-track`; junction `cmd //c "mklink /J C:\\Users\\sncha\\gametime-wt-undo\\node_modules C:\\Users\\sncha\\gametime-wt-49\\node_modules"`; copy `expo-env.d.ts` from wt-74.
+
+Browser check tools (scratchpad `S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad`): `$S/a11y/api.mjs <dist>` stand-in API/static server on port 4599 (games, chat, streams, own stream via `/_own?s=pending|live`, `/_log`; blocks GET returns a list only when query includes `profile`; POST to `follows`/`reactions`/others returns 201), `$S/a11y/keys.cjs`, `sw.cjs`, `audit.cjs`, `run.sh <dist> <out>` using `@playwright/test` with `chromium.launch({channel:'chrome'})`; login on the stand-in via Email `v@gametime.test` / any password, localStorage `gametime.onboarded=true`. `$S/a11y/check.sh` runs tsc, eslint, full Jest `-i`, then the web build into `$S/a11y/dist` (path hardcoded to gametime-wt-74 — copy and change to the new worktree); run in background. Edit helper `$S/a11y/lib.txt` (`load/ed/new` functions, preserves CRLF/LF).
+
+## 6. Errors and fixes this stretch
+- Stand-in server treated `/auth/...` pages as API → regex now requires `/v1/`.
+- Playwright's bundled browser version missing → use installed Chrome via `channel:'chrome'`.
+- Forgot `pressOnSpace` in `switch-row.web.tsx` → caught by browser check, fixed with test.
+- Selected-tab underline clipped by the pill → moved onto the text.
+- `/onboarding` opened directly on web was a 48 px column (prerendered width 0) → `width:'100%', maxWidth`.
+- `FETCH_HEAD` is per worktree → merge by SHA instead.
+- Parallel jest/tsc/eslint exhausts RAM → run one at a time.
+
+## 7. All user messages
+- "Reece merged a huge chunk of my PR's, review it and see what it accomplished and what it allows us to do next. He also opened 2 prs, review it and merge it if its good."
+- "Push the migration / Push only 20261230000100 to production, then confirm signed-out calls are refused"
+- "Build #52 / Build the signed-out prompts and open a PR for Reece"
+- "Tool loaded." (several times)
+- "assign a agent to continue working on fixing bugs and errors. Then look at the other open issues and start working on it f nothing is blocking it"
+- "Accessibility pass / I start #74: contrast, labels and touch targets, leaving out phone checks"
+- "Add Blocked Undo / I build the missing "Blocked · Undo" message only, in its own PR"
+
+## 8. Pending Tasks
+All for the Blocked · Undo message: create branch/worktree from origin/main; build it with tests; tsc, eslint, full Jest (2 legal-doc failures expected on Windows), web build + browser check (block from feed ⋯, Undo, timeout, reduced motion, failure); check merge conflicts with #228, #230, #232, #233 via `git merge-tree`; update PHASE_3_PLAN.md/AGENTS.md; commit (no AI trailers), push, open PR "Part of #49", assign SudipKing, request rresnik2; watch CI; update log + HISTORY.md (commit locally only); `wrap_up`; closing message.
+
+## 9. Next Step
+Advance the plan to step 2, create the `feat/blocked-undo` worktree from origin/main and build the message, in line with the user's words: "Add Blocked Undo — I build the missing "Blocked · Undo" message only, in its own PR".
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:04)
+
+Chat and feed-block tests pass, so the loop is in the safety or feed-screen tests.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-undo
+L=$S/locks/heavy; mkdir $L || exit 1; trap "rmdir $L" EXIT
+run(){ timeout 50 npx jest -i --verbose "$@" > $S/j.txt 2>&1; echo "$* exit $?"; grep -E "✓|✕|Tests:|●" $S/j.txt | tail -40; }
+run src/features/safety -t "Blocked troll_42"; run src/features/feed/__tests__/feed-states -t "undoing the block"
+powershell -NoProfile -c "Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Where-Object { \$_.CommandLine -match 'gametime-wt-undo' } | ForEach-Object { 'left: ' + \$_.ProcessId; Stop-Process -Id \$_.ProcessId -Force -Confirm:\$false }"
+```
+- **timeout**: `118000`
+
+<details><summary>Result</summary>
+
+```
+src/features/safety -t Blocked troll_42 exit 124
+src/features/feed/__tests__/feed-states -t undoing the block exit 1
+  ● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › undoing the block of the streamer on screen goes back to their stream if it is still live: live
+Tests:       1 failed, 13 skipped, 1 passed, 15 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-undo
+grep -A25 "●" $S/j.txt | head -50; cat src/hooks/use-reduced-motion.ts; sed -n 60,140p src/test/supabase.ts; sed -n 1,75p src/features/safety/__tests__/safety.test.tsx
+L=$S/locks/heavy; mkdir $L || exit 1; trap "rmdir $L" EXIT
+for t in "takes the block back" "goes after 5 s"; do timeout 25 npx jest -i --verbose src/features/safety -t "$t" > $S/k.txt 2>&1; echo "$t exit $?"; grep -vE "^\s+at .*node_modules" $S/k.txt | head -30; done
+```
+- **timeout**: `90000`
+
+<details><summary>Result</summary>
+
+```
+● Live tab states (P2-APP-04, P2-APP-05, P2-APP-08) › undoing the block of the streamer on screen goes back to their stream if it is still live: live
+
+    thrown: "Exceeded timeout of 15000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../gametime-wt-49/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 15000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+        [0m [90m 201 |[39m     [[32m'live'[39m[33m,[39m [32m'stream-1'[39m][33m,[39m
+         [90m 202 |[39m     [[32m'ended'[39m[33m,[39m [32m'stream-2'[39m][33m,[39m
+        [31m[1m>[22m[39m[90m 203 |[39m   ])([32m'undoing the block of the streamer on screen goes back to their stream if it is still live: %s'[39m[33m,[39m [36masync[39m (status[33m,[39m expected) [33m=>[39m {
+         [90m     |[39m     [31m[1m^[22m[39m
+         [90m 204 |[39m     [36mconst[39m row [33m=[39m (n[33m:[39m number) [33m=>[39m
+         [90m 205 |[39m       feedRow({ stream_id[33m:[39m [32m`stream-${n}`[39m[33m,[39m streamer_id[33m:[39m [32m`streamer-${n}`[39m[33m,[39m title[33m:[39m [32m`Title ${n}`[39m[33m,[39m playback_url[33m:[39m [32m`https://example.test/stream-${n}.m3u8`[39m })[33m;[39m
+         [90m 206 |[39m     fakeSupabase[33m.[39monRpc([32m'get_feed'[39m[33m,[39m { data[33m:[39m [[35m1[39m[33m,[39m [35m2[39m[33m,[39m [35m3[39m][33m.[39mmap(row) })[33m;[39m[0m
+
+          at eachBind (../gametime-wt-49/node_modules/jest-each/build/index.js:54:13)
+          at src/features/feed/__tests__/feed-states.test.tsx:203:5
+          at Object.describe (src/features/feed/__tests__/feed-states.test.tsx:72:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 skipped, 1 passed, 15 total
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
+
+/** True when the OS "reduce motion" setting is on. Animations should skip or simplify. */
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((value) => 
+… [7,090 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-undo
+sed -n 180,196p src/features/feed/live-feed.tsx; grep -n "showStream = " -A8 src/features/feed/use-feed.ts
+L=$S/locks/heavy; mkdir $L || exit 1; trap "rmdir $L" EXIT
+timeout 40 npx jest -i --verbose src/features/feed/__tests__/feed-states -t "still live: live" > $S/k.txt 2>&1; echo "live exit $?"; grep -vE "^\s+at .*node_modules" $S/k.txt | head -30
+for t in "waits to be dismissed when isReduceMotionEnabled" "waits to be dismissed when isScreenReaderEnabled"; do timeout 22 npx jest -i --verbose src/features/safety -t "$t" > $S/k.txt 2>&1; echo "$t exit $?"; grep -vE "^\s+at .*node_modules" $S/k.txt | head -14; done
+```
+- **timeout**: `100000`
+
+<details><summary>Result</summary>
+
+```
+})
+      .catch((error) => console.warn('Opening the stream failed', error));
+  }, [streamParam, feed.status, height, items, session, showStream, jumpToStream, gameId]);
+
+  useEffect(() => {
+    const target = pendingJump.current;
+    if (!target || !height) return;
+    const index = items.findIndex((i) => i.stream_id === target);
+    if (index === -1) return;
+    pendingJump.current = undefined;
+    jumpToStream(target, index);
+  }, [items, height, jumpToStream]);
+
+  const closeSheet = useCallback(() => setSheetFor(null), []);
+  const openProfile = useCallback((item: FeedItem) => setSheetFor(item.streamer_id), []);
+
+  // Report and block (P3-APP-11): the rail's ⋯ (W4) and a long-press on a chat message (R0).
+139:  const showStream = useCallback((row: FeedRow) => {
+140-    setItems((current) => (current.some((i) => i.stream_id === row.stream_id) ? current : [row, ...current]));
+141-  }, []);
+142-
+143-  // A follow saved anywhere else (a profile page) shows on this feed's cards too.
+144-  useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
+145-
+146-  // Blocking a streamer takes their streams out of the feed at once (`get_feed` leaves them out
+147-  // from the next load); the card on screen gives way to the next one (P3-APP-11).
+live exit 0
+  console.warn
+    Loading the heart count failed { message: "No fake answer for from('reactions').select" }
+
+    [0m [90m 75 |[39m           update((s) [33m=>[39m ({ [33m...[39ms[33m,[39m count }))[33m;[39m
+     [90m 76 |[39m         })
+    [31m[1m>[22m[39m[90m 77 |[39m         [33m.[39m[36mcatch[39m((error) [33m=>[39m console[33m.[39mwarn([32m'Loading the heart count failed'[39m[33m,[39m error))[33m;[39m
+     [90m    |[39m                                   [31m[1m^[22m[39m
+     [90m 78 |[39m
+     [90m 79 |[39m     [36mconst[39m supabase [33m=[39m getSupabase()[33m;[39m
+     [90m 80 |[39m     [36mconst[39m channel [33m=[39m supabase[0m
+
+      at warn (src/features/reactions/use-reactions.ts:77:35)
+
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+  console.warn
+    Loading the game session failed { message: "No fake answer for from('game_sessions').select" }
+
+    [0m [90m 15 |[39m       fetchGameSession(streamId)
+     [90m 16 |[39m         [33m.[39mthen((loaded) [33m=>[39m current [33m&&[39m setSession(loaded))
+    [31m[1m>[22m
+… [1,194 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-undo
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+T='src/features/safety/__tests__/safety.test.tsx'
+ed(T,("""    afterEach(() => {
+      jest.useRealTimers();
+      jest.restoreAllMocks();
+    });
+""","""    afterEach(() => jest.useRealTimers());
+"""),
+("      jest.spyOn(AccessibilityInfo, setting).mockResolvedValue(true);\n","      // Once: restoring the spy would leave React Native's own mock answering nothing.\n      jest.mocked(AccessibilityInfo[setting]).mockResolvedValue(true);\n"),
+("""      await user.press(screen.getByRole('button', { name: 'Dismiss' }));
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+""","""      await user.press(screen.getByRole('button', { name: 'Dismiss' }));
+      expect(screen.queryByText('Blocked troll_42')).toBeNull();
+      jest.mocked(AccessibilityInfo[setting]).mockResolvedValue(false);
+"""),
+("      jest.spyOn(console, 'warn').mockImplementation(() => undefined);\n      const undone = jest.fn();","      const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);\n      const undone = jest.fn();"),
+("      expect(screen.queryByText(\"Couldn't unblock troll_42.\")).toBeNull();\n      off();","      expect(screen.queryByText(\"Couldn't unblock troll_42.\")).toBeNull();\n      off();\n      warn.mockRestore();"),
+("      // Once: restoring the spy would leave React Native's own mock answering nothing.\n","      // Set back below by hand: restoring would leave React Native's own mock answering nothing.\n"))
+EOF
+L=$S/locks/heavy; mkdir $L || exit 1; trap "rmdir $L" EXIT
+for t in src/features/safety src/features/feed/__tests__/feed-states; do timeout 55 node node_modules/jest/bin/jest.js -i --verbose $t > $S/k.txt 2>&1; echo "$t exit $?"; grep -E "√|×|✓|✕|Tests:|●" $S/k.txt | tail -34; done
+```
+- **timeout**: `118000`
+
+<details><summary>Result</summary>
+
+```
+src/features/safety exit 0
+Tests:       27 passed, 27 total
+src/features/feed/__tests__/feed-states exit 0
+Tests:       15 passed, 15 total
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:07)
+
+All pass, and the loop was only in my tests. Next is the full set of checks and the web build in the background, and the merge check against the open PRs meanwhile.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cat $S/a11y/check.sh; sed "s/gametime-wt-74/gametime-wt-undo/g; s#a11y/dist#undo/dist#g" $S/a11y/check.sh > $S/undo-check.sh; mkdir -p $S/undo; grep -n "wt-\|dist" $S/undo-check.sh; ls $S/a11y; sed -n 1,60p $S/a11y/keys.cjs; cat $S/a11y/run.sh
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; git add -A src AGENTS.md PHASE_3_PLAN.md; git status --short; git commit -qm "feat(safety): \"Blocked nova · Undo\" after a block (P3-APP-11)" && for x in 228:8bafe037 229:57d593f6 230:422f73d8 232:69fd92e8 233:112de2d3; do echo "== ${x%%:*}"; git merge-tree --write-tree --name-only HEAD $(git rev-parse ${x##*:}) | tail -n +2 | grep -E "CONFLICT" ; done
+```
+
+<details><summary>Result</summary>
+
+```
+L=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT
+cd C:/Users/sncha/gametime-wt-74
+npx tsc --noEmit > C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/tsc.txt 2>&1; echo "tsc $?"
+npx eslint src > C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/eslint.txt 2>&1; echo "eslint $?"
+npx jest -i --silent > C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/jest.txt 2>&1; echo "jest $?"
+grep -E "^(FAIL|Tests:|Test Suites:)|●" C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/jest.txt | sort | uniq -c | head -40
+EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/tmp TMP=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/dist --clear --max-workers 2 > C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/build.txt 2>&1; echo "build $?"
+2:cd C:/Users/sncha/gametime-wt-undo
+7:EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/tmp TMP=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/undo/dist --clear --max-workers 2 > C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/build.txt 2>&1; echo "build $?"
+after.txt
+api.log
+api.mjs
+audit.cjs
+axe.min.js
+base.txt
+build.txt
+check.sh
+dist
+edit.py
+edit2.py
+edit3.py
+edit4.py
+eslint.txt
+h1280-discover.png
+h1280-onboarding.png
+h390-discover.png
+h390-onboarding.png
+hyd.cjs
+jest.txt
+keys.cjs
+lib.txt
+node_modules
+ob.cjs
+ob2.cjs
+one.cjs
+package-lock.json
+package.json
+pr.md
+run.sh
+s-feed.png
+s-golive.png
+s-onboarding.png
+s-profile.png
+s-signup.png
+s-switch.png
+sw.cjs
+try.sh
+tsc.txt
+const {chromium}=require('@playwright/test');const B='http://localhost:4599';
+(async()=>{const b=await chromium.launch({channel:'chrome'});const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();p.setDefaultTimeout(6000)
+… [4,096 more characters cut]
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+warning: in the working copy of 'src/features/safety/blocked-toast.tsx', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+M  src/features/chat/__tests__/use-chat.test.tsx
+M  src/features/chat/use-chat.ts
+M  src/features/feed/__tests__/feed-states.test.tsx
+M  src/features/feed/__tests__/use-feed-block.test.tsx
+M  src/features/feed/live-feed.tsx
+M  src/features/feed/usually-live.ts
+M  src/features/safety/__tests__/safety.test.tsx
+M  src/features/safety/api.ts
+A  src/features/safety/blocked-toast.tsx
+M  src/features/safety/safety-provider.tsx
+== 228
+CONFLICT (content): Merge conflict in AGENTS.md
+== 229
+== 230
+CONFLICT (content): Merge conflict in src/features/feed/__tests__/feed-states.test.tsx
+== 232
+CONFLICT (content): Merge conflict in src/features/chat/__tests__/use-chat.test.tsx
+== 233
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:08)
+
+No source-code conflicts, only three small text overlaps in tests and notes. I can avoid some by placing the tests elsewhere, before starting the full run.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-undo
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+def move(path,start,end,before):
+    s=load(path); a=s.index(start); b=s.index(end,a); blk=s[a:b]; rest=s[:a]+s[b:]
+    i=rest.index(before); new=rest[:i]+blk+rest[i:]
+    ed(path,(s,new))
+move('src/features/feed/__tests__/feed-states.test.tsx',"  it.each([\n    ['live', 'stream-1']","  // The 5 s countdown itself, and","  it('moves to the next stream, in view, when")
+move('src/features/chat/__tests__/use-chat.test.tsx',"it('brings the hidden messages back","it(\"doesn't carry one account's","it('hides someone blocked while the chat is open")
+EOF
+git commit -qa --amend --no-edit
+for x in 228:8bafe037 230:422f73d8 232:69fd92e8; do echo "== ${x%%:*}"; T=$(git merge-tree --write-tree --name-only HEAD $(git rev-parse ${x##*:})); echo "$T" | grep CONFLICT; for f in $(echo "$T" | sed -n '2,/^$/p'); do git show $(echo "$T"|head -1):$f | grep -A14 -m1 "^<<<<<<<" | cut -c1-140; done; done
+grep -n "streams\|blocks\|chat_messages\|get_feed\|_own\|_log" $S/a11y/api.mjs | cut -c1-330
+```
+
+**Tool call — `Bash`**
+
+- **command**: `bash C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/undo-check.sh`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "<stdin>", line 4, in move
+ValueError: substring not found
+== 228
+CONFLICT (content): Merge conflict in AGENTS.md
+<<<<<<< HEAD
+| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp
+=======
+| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp
+>>>>>>> 8bafe037001ac06c948342beb6f73b2bed579be1
+| Discover RPCs | `get_discover_games()` (every game with its live stream count and total viewers, busiest first, then by name) and `get_liv
+| Chat filters | P3-DATA-02 (#54, migration `20261221000100`, [decision 034](docs/decisions/034-built-in-chat-filter.md)): `chat_filters` (o
+| Avatars | Storage bucket `avatars` (P2-DATA-03, migration `20261220000200`): public, at most 2 MB, JPEG, PNG or WebP. Files go under `<use
+| Edit profile | `src/app/profile/edit.tsx` → `src/features/profile/edit-profile.tsx` (P2-APP-07, wireframe P3); saving and avatar uploads
+| Device favorites and onboarding flag | `src/features/favorites/store.ts` (AsyncStorage keys `gametime.favoriteGames`, `gametime.onboarded`
+| Terms and Community Guidelines | `src/features/legal/documents.ts` is the only source; the app shows it at `/legal/terms` and `/legal/comm
+| Edge Functions | `supabase/functions/<name>/`: `index.ts` (Deno entry, wires Supabase and providers) and `handler.ts` (logic with injected
+| Function secrets and the IVS webhook | Runbook `docs/streaming-setup.md` and scripts in `scripts/streaming-setup/` (P3-OPS-02, #71; a pers
+| Cost and usage check | `docs/cost-usage-check.md` (P4-OPS-04, #88): decision 001's budget, read-only scripts `scripts/cost-check/aws-usage
+| Backlog | `docs/backlog.md`; issue filer `scripts/create-backlog-issues.sh` (dry run unless `--apply`) |
+== 230
+CONFLICT (content): Merge conflict in src/features/feed/__tests__/feed-states.test.tsx
+<<<<<<< HEAD
+  it.each([
+    ['live', 'stream-1'],
+    ['ended', 'stream-2'],
+  ])('undoing the block of the streamer on screen goes back to their stream if it is still live: %s', async (status, expected) => {
+    const row = (n: number) =>
+      feedRow({ stream_id: `stream-${n}`, streamer_id: `streamer-${n}`, title: `Title ${n}`, playback_url: `https://example.test/stream-${n}
+    fakeSupabase.onRpc('get_feed', { data: [1, 2, 3].map(row) });
+    fakeSupabase.onRpc('get_usuall
+… [2,840 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: btajn6rxq. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\btajn6rxq.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:08)
+
+Those overlaps are all "keep both sides" or one table row, so I'll leave them and note them in the PR. While the checks run, I'll write the browser script.
+
+**Tool call — `Bash`**
+
+- **command**: `S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cut -c1-900 $S/a11y/api.mjs | sed -n 1,60p; cd /c/Users/sncha/gametime-wt-undo; git status --short; git log --oneline -2`
+
+<details><summary>Result</summary>
+
+```
+// Stand-in for Supabase + static host for the web build. Usage: node api.mjs <dist>
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const dist = process.argv[2]; const log = [];
+const db = { follows: [], reactions: [], chat: [] }; let confirm = false;
+const row = (n, name, game, slug) => ({ stream_id: `00000000-0000-4000-c000-00000000000${n}`, streamer_id: `00000000-0000-4000-b000-00000000000${n}`, streamer_username: name, streamer_avatar_url: '', title: `${name}'s stream`, game_id: `00000000-0000-4000-a000-00000000000${n}`, game_name: game, slug, game_color: '#7C5CFF', orientation: 'portrait', playback_id: 'p', playback_url: 'http://localhost:4599/none.m3u8', viewer_count: 10 - n, started_at: new Date(Date.now() - 6e5).toISOString(), is_followed: false, score: 1, next_cursor: `c${n}` });
+const rows = [row(1, 'nova', 'Kart Racing', 'kart-racing'), row(2, 'pixelpilot', 'Ringward', 'ringward'), row(3, 'sylvan', 'Puzzle', 'puzzle')];
+const COLORS=['#7C5CFF','#2EF2C3','#FFD166','#FF3B5C','#F5F5F5','#1B1B3A','#3FA7FF','#FF8A3D'];
+const NAMES=['Kart Racing','Ringward','Puzzle','The Biosphere Realm','Snow Day','Night Watch','Sky Port','Lava Run'];
+const GAMES=NAMES.map((name,i)=>({id:`00000000-0000-4000-a000-00000000000${i+1}`,slug:name.toLowerCase().replace(/ /g,'-'),name,color:COLORS[i],cover_art_url:null,is_original:i===1||i===3}));
+rows.forEach((x,i)=>{x.game_color=COLORS[i]});
+let own=null;
+const ME = '00000000-0000-4000-b000-0000000000aa';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const session = () => { const exp = Math.floor(Date.now() / 1000) + 3600; const user = { id: ME, aud: 'authenticated', role: 'authenticated', email: 'v@gametime.test', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() }; return { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: ME, exp, role: 'authenticated' })}.x`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user }; };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
+http.createServer((q, s) => {
+  const u = new URL(q.url, 'http://x'); let body = '';
+  q.on('data', (d) => (body += d)); q.on('end', () => {
+    s.setHeader('access-control-allow-origin', '*'); s.setHeader('access-control-allow-headers', '*'); s.setHeader('access-control-allow-methods', '*'); s.setHeader('access-control-expose-header
+… [6,015 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y
+python -I - <<'EOF'
+s=open('api.mjs',encoding='utf-8').read()
+a="const rr=rows.filter(x=>u.search.includes(x.streamer_id));"
+assert s.count(a)==1
+s=s.replace(a,"const one1=rows.find(x=>u.search.includes('eq.'+x.stream_id)); if(one1) return list([{id:one1.stream_id,user_id:one1.streamer_id,title:one1.title,status:'live',playback_id:'p',playback_url:one1.playback_url,viewer_count:9,started_at:one1.started_at,orientation:'portrait',game_id:one1.game_id,games:{name:one1.game_name,color:one1.game_color},profiles:{username:one1.streamer_username,avatar_url:null}}]); "+a)
+open('api-undo.mjs','w',encoding='utf-8').write(s)
+EOF
+cat > undo.cjs <<'EOF'
+const {chromium}=require('@playwright/test');const B='http://localhost:4599';
+const t=async(n,f)=>{try{console.log(n,JSON.stringify(await f()))}catch(e){console.log(n,'FAILED',e.message.split('\n')[0])}};
+async function open(b,o={}){const c=await b.newContext({viewport:{width:390,height:844},...o});const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>console.log('PAGEERR',e.message));
+ await p.goto(B+'/auth/log-in');await p.evaluate(()=>localStorage.setItem('gametime.onboarded','true'));await p.getByLabel('Email').fill('v@gametime.test');await p.getByLabel('Password',{exact:true}).fill('test-only-pass1');await p.getByRole('button',{name:'Log in'}).last().click();await p.waitForTimeout(1200);await p.goto(B+'/');await p.getByRole('button',{name:'More'}).first().waitFor();await p.waitForTimeout(600);return p}
+const block=async(p)=>{await p.getByRole('button',{name:'More'}).first().click();await p.getByRole('button',{name:/^Block/}).last().click();await p.waitForTimeout(300);await p.getByRole('button',{name:'Block',exact:true}).last().click();await p.getByText(/^Blocked /).waitFor()};
+// the title of the card in the middle of the screen
+const seen=(p)=>p.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/'s stream$/.test(e.textContent)).filter(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.height}).map(e=>e.textContent));
+(async()=>{const b=await chromium.launch({channel:'chrome'});
+let p=await open(b);
+await t('block, then undo',async()=>{const a=await seen(p);await block(p);await p.waitForTimeout(500);const m=await seen(p);await p.screenshot({path:'u-toast.png'});const u=p.getByRole('button',{name:/^Undo/});const r=await u.boundingBox();const al=await p.getByText(/^Blocked /).getAttribute('aria-live');
+ const hit=await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.textContent,[r.x+r.width/2,r.y+r.height/2]);await u.focus();await p.keyboard.press('Enter');await p.waitForTimeout(900);return{before:a,blocked:m,button:r.width+'x'+r.height,live:al,hit,after:await seen(p),toast:await p.getByText(/^Blocked /).count()}});
+await t('goes by itself',async()=>{await block(p);const s=Date.now();await p.getByText(/^Blocked /).waitFor({state:'detached',timeout:8000});return Date.now()-s});
+await t('undo fails, then works',async()=>{await block(p);await p.route('**/rest/v1/blocks*',r=>r.request().method()==='DELETE'?r.fulfill({status:500,json:{message:'x'}}):r.continue());await p.getByRole('button',{name:/^Undo/}).click();await p.getByText(/^Couldn't unblock/).waitFor();await p.screenshot({path:'u-fail.png'});await p.unroute('**/rest/v1/blocks*');await p.getByRole('button',{name:'Try again'}).click();await p.waitForTimeout(900);return[await p.getByText(/^Couldn't/).count(),await seen(p)]});
+p=await open(b,{reducedMotion:'reduce'});
+await t('reduced motion waits',async()=>{await block(p);await p.waitForTimeout(6500);const n=await p.getByText(/^Blocked /).count();await p.screenshot({path:'u-reduced.png'});await p.getByRole('button',{name:'Dismiss'}).click();return[n,await p.getByText(/^Blocked /).count()]});
+p=await open(b,{viewport:{width:1280,height:800}});await t('wide',async()=>{await block(p);await p.waitForTimeout(300);await p.screenshot({path:'u-wide.png'});return 'ok'});
+await b.close()})();
+EOF
+node --check undo.cjs && echo ok; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/btajn6rxq.output
+```
+
+<details><summary>Result</summary>
+
+```
+ok
+tsc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:08)
+
+The type check is clean, and lint, the full tests and the web build are still running in the background. When they finish, I'll run the browser check, then open the PR.
+
+### 🧑 Me (2026-12-31 08:14)
+
+<task-notification>
+<task-id>btajn6rxq</task-id>
+<tool-use-id>toolu_01CPQVKYusqWhNc4o7S4n9XZ</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\btajn6rxq.output</output-file>
+<status>completed</status>
+<summary>Background command "bash C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/undo-check.sh" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/btajn6rxq.output; cd $S/a11y; node api-undo.mjs $S/undo/dist > api.log 2>&1 & A=$!; cd $S/a11y; sleep 1; timeout 90 node undo.cjs; kill $A
+```
+- **timeout**: `110000`
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+eslint 0
+jest 1
+      2   ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+      2   ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+      2 FAIL src/features/legal/__tests__/documents.test.ts
+      1 Test Suites: 1 failed, 36 passed, 37 total
+      1 Tests:       2 failed, 330 passed, 332 total
+build 0
+
+[exited with code 0]
+block, then undo {"before":["nova's stream"],"blocked":["pixelpilot's stream"],"button":"54.71875x44","live":"polite","hit":"Undo","after":["nova's stream"],"toast":0}
+goes by itself 5252
+undo fails, then works [0,["pixelpilot's stream"]]
+reduced motion waits [1,0]
+wide "ok"
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:14)
+
+Everything works in the browser, and the only test failures are the two known Windows line-ending ones. Now how it looks.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; python -I -c "
+from PIL import Image
+a=[Image.open(f'u-{n}.png') for n in ('toast','fail','reduced','wide')]
+a[3]=a[3].resize((900,562))
+w=Image.new('RGB',(sum(i.width for i in a)+30,844));x=0
+for i in a: w.paste(i,(x,0));x+=i.width+10
+w.save('u-all.png')"
+```
+
+**Tool call — `Read`**
+
+- **file_path**: `C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/u-all.png`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+File does not exist. Note: your current working directory is C:\Users\sncha\Sudip-Portfolio.
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/u-toast.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/u-reduced.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/u-wide.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:14)
+
+It looks right. One last check: blocking from the mini-profile, since its sheet could cover the message.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; grep -n "safety\.\|onClose\|onBlockChange\|<Modal\|dismissed" src/features/profile/mini-profile-sheet.tsx; grep -rn "safety\.\(block\|report\|openActions\)" src --include=*.tsx | grep -v __tests__ | cut -c1-170
+cat > C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/undo/pr.md <<'EOF'
+Part of #49: the "Blocked nova · Undo" message (hi-fi B1) that was still missing after blocking someone.
+
+**What it does**
+- After a block, "Blocked nova" shows above the tab bar with **Undo**. It works from every place that opens the block dialog, and after a report that also blocks (once "Thanks for telling us" is closed).
+- It goes after 5 s. With reduced motion, or a phone screen reader on, it waits and has a dismiss button.
+- If Undo fails it says so and offers "Try again".
+- Undo brings back what the block hid: the feed returns to the stream you were watching if it's still live (it's read again, so an ended one stays gone), and chat and "Usually live" load again.
+
+**Limits**
+- If you weren't watching the blocked streamer (say you blocked them from chat), their card comes back with the feed's next load, not right away.
+- Unblocking from Settings is unchanged.
+
+**How it works:** `BlockedToast` is in its own file and drawn by `SafetyProvider`. Undo calls the new `undoBlock`, which tells screens through `onBlockUndone`, separate from an ordinary unblock. No database change.
+
+**Checked**
+- Type check and lint are clean. 330 of 332 tests pass on my machine; the other two compare the legal documents and fail only on Windows line endings.
+- In Chrome against a stand-in server: block then Undo with the keyboard, the 5 s timeout, a failed Undo, reduced motion, and phone and desktop widths.
+- Not tried on a real phone.
+
+**Merging with the other open PRs:** no app code conflicts with #228, #229, #230, #232 or #233. Three small text overlaps:
+- #228: the "Report and block" row in `AGENTS.md`; keep both additions.
+- #230: neighbouring tests in `feed-states.test.tsx`; keep both.
+- #232: the imports in `use-chat.test.tsx`; keep both.
+EOF
+```
+
+<details><summary>Result</summary>
+
+```
+16:  onClose: () => void;
+25:export function MiniProfileSheet({ streamerId, onClose, onFollowChange }: Props) {
+32:  // Swipe down on the sheet to close it. `onClose` should be stable (useCallback). The capture
+41:          if (g.dy > 60 || g.vy > 0.8) onClose();
+44:    [onClose],
+51:    <Modal visible={!!streamerId} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+52:      <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close profile" accessibilityRole="button" />
+81:                    onClose();
+91:                  onClose();
+src/features/feed/live-feed.tsx:201:      safety.openActions(
+src/features/feed/live-feed.tsx:209:      safety.openActions(
+src/features/profile/full-profile.tsx:107:            onPress={() => safety.openActions({ type: 'user', user })}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 08:15)
+
+The mini-profile has no block button of its own, so nothing covers the message. Opening the PR.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-undo; git log -1 --format='%an%n%B'; git fetch -q origin main; git rev-parse --short origin/main; git push -q -u origin feat/blocked-undo && gh pr create -R rresnik2/gametime --base main --head feat/blocked-undo --title "\"Blocked nova · Undo\" after a block (P3-APP-11)" --body-file C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/undo/pr.md --assignee SudipKing --reviewer rresnik2
+```
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:Monitor,mcp__ccd_pr__get_status,mcp__ccd_pr__bind_pr`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; F=logs/artifact-5-gametime.md; git status -sb | head -3; sed -n 14p $F; grep -n "Blocked\|#233" $F | cut -c1-700; tail -4 $F; grep -n "Note:" /c/Users/sncha/gametime-wt-history/HISTORY.md | head -1
+```
+
+<details><summary>Result</summary>
+
+```
+sudip
+feat(safety): "Blocked nova · Undo" after a block (P3-APP-11)
+
+d0bd456
+remote: 
+remote: Create a pull request for 'feat/blocked-undo' on GitHub by visiting:        
+remote:      https://github.com/rresnik2/gametime/pull/new/feat/blocked-undo        
+remote: 
+https://github.com/rresnik2/gametime/pull/234
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "Monitor"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+## artifact-logs...origin/artifact-logs [ahead 6]
+?? .claude/
+**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 and the accessibility pass #233 are in review; IVS not rechecked)
+14:**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 and the accessibility pass #233 are in review; IVS not rechecked)
+205:- *"start on the next issue"*. **Added:** [#202](https://github.com/rresnik2/gametime/pull/202) (`7f07aec`, part of #49), report and block. It's stacked on #198 because a long-press on a chat message builds on that branch. One shared safety provider owns the ⋯ menu, the two-step report flow (the seven reasons, optional details, "Also block") and the block confirm, so the feed's new More button, a profile's ⋯ and a chat message all behave the same, and signed-out viewers go to sign up. Blocking tells the feed to drop that streamer's cards, the chat to hide their messages, and an open profile to refresh. Settings (a gear on your own profile) has Blocked accounts with Unblock and Undo, 
+206:- Left for later: the chat filters row in Settings (#51), the "Blocked · Undo" toast, Copy on your own messages (no clipboard module yet), and a run against a real Supabase.
+392:  - **Analysis (found, not fixed):** if OBS reconnects before the old broadcast's end event arrives, the new broadcast can run, and cost money, with no stream attached. That needs a decision from us both (decision 028). The "Blocked · Undo" message is still missing.
+393:- **Accessibility pass on #74 (Dec 30, [#233](https://github.com/rresnik2/gametime/pull/233), waiting on Reece).** I picked "Accessibility pass": "I start #74: contrast, labels and touch targets, leaving out phone checks."
+399:  - **Not done:** VoiceOver, TalkBack and listening to a web screen reader, so #74 stays open. #233 has one small conflict with #228.
+414:| Report and block (Reece's #49, merged Dec 24) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.c
+… [6,749 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/234`
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 234,
+    "url": "https://github.com/rresnik2/gametime/pull/234",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "\"Blocked nova · Undo\" after a block (P3-APP-11)",
+    "state": "open",
+    "draft": false,
+    "base": "main",
+    "head": "feat/blocked-undo",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 1,
+    "failing": 0,
+    "pending": 2,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "reviewDecision": "REVIEW_REQUIRED",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "BLOCKED",
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "The repository doesn't allow auto-merge; an admin can turn on \"Allow auto-merge\" in its settings on GitHub.",
+    "auto_archive_on_close": false
+  },
+  "otherBoundPrs": [
+    {
+      "number": 228,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/228",
+      "title": "Sign-up sheet that finishes what you tapped (P3-APP-14, #52)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 229,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/229",
+      "title": "Web smoke test in CI: feed, sign-up and chat (P3-OPS-03, #72)",
+      "checks": "passed",
+      "auto_fix": false
+    },
+    {
+      "number": 232,
+      "repo": "rresnik2/gametime",
+      "state": "open",
+      "linkedByClaude": true,
+      "url": "https://github.com/rresnik2/gametime/pull/232",
+      "title": "Fix five app bugs: profile stream count, live dashboard, Go Live ring, chat",
+      "checks": "passed",
+      "auto_fix": false
+    }
+  ]
+}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; C=$(git -C /c/Users/sncha/gametime-wt-undo rev-parse --short HEAD); export C; sed -n 393,400p logs/artifact-5-gametime.md | cut -c1-200; sed -n 530p logs/artifact-5-gametime.md | cut -c690-2000
+python -I - <<'EOF'
+import os
+c=os.environ['C']; P='[#234](https://github.com/rresnik2/gametime/pull/234)'
+F='logs/artifact-5-gametime.md'
+s=open(F,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b.replace('\n',nl))
+r('**Last updated:** 2026-12-30 (','**Last updated:** 2026-12-31 (')
+r('and the accessibility pass #233 are in review; IVS','the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; IVS')
+r('The "Blocked · Undo" message is still missing.','The "Blocked · Undo" message was still missing then; it came next, in #234.')
+a='so #74 stays open. #233 has one small conflict with #228.'
+r(a,a+f'''
+- **"Blocked · Undo" (Dec 30 and 31, {P}, waiting on Reece).** I picked "Add Blocked Undo": "I build the missing "Blocked · Undo" message only, in its own PR." It was the last piece of the block design still missing from #49.
+  - **Added:** (`{c}`) after you block someone, "Blocked nova" shows above the tab bar with Undo. It goes after 5 seconds, or waits for a dismiss button with reduced motion or a phone screen reader on. If Undo fails it says so and offers to try again.
+  - **How:** the shared safety provider draws it, so it works wherever you can block. Undo sends its own signal, separate from a normal unblock: the feed goes back to the stream you were watching if it's still live, and chat and "Usually live" load again.
+  - **Left as is:** if you weren't watching the person you blocked, their card comes back with the feed's next load, not right away.
+  - **Checked:** 330 of 332 tests pass on my machine (the other two only fail on Windows line endings), and blocking, Undo, the timeout, a failed Undo and reduced motion all worked in Chrome against a stand-in server. Not tried on a phone.''')
+i=s.index('| Accessibility pass (Reece'); j=s.index(nl,i)
+s=s[:j]+nl+f'| "Blocked · Undo" (part of Reece\'s #49, in review) | A message with Undo after every block; Undo goes back to the stream | Dec 31, `{c}` ({P}) |'+s[j:]
+r('Small follow-up: the "Blocked · Undo" message.',f'The "Blocked · Undo" message is waiting on Reece too, as {P}.')
+s=s.rstrip('\r\n')+nl+'| 2026-12-31 | Phase 21: #234, the "Blocked · Undo" message (#49) |'+nl
+open(F,'w',encoding='utf-8',newline='').write(s)
+EOF
+git diff --stat; git add logs/artifact-5-gametime.md; git commit -qm 'Artifact 5 log: PR #234, "Blocked · Undo"'; git log --oneline -1
+```
+
+<details><summary>Result</summary>
+
+```
+- **Accessibility pass on #74 (Dec 30, [#233](https://github.com/rresnik2/gametime/pull/233), waiting on Reece).** I picked "Accessibility pass": "I start #74: contrast, labels and touch targets, leav
+  - **Analysis:** 25 screens checked at phone and desktop size with axe, an accessibility checker, against a stand-in server. It found button and link text under the AA contrast limit, feed text that 
+  - **Changed (`9c64adc`):** new color tokens for text, buttons and video (decision 036, proposed, for Reece to confirm); dark panels behind the feed's buttons and stream details; bigger touch targets
+  - **Fixed (`9c64adc`):** on the web, Space did nothing on radios, checkboxes, switches and tabs, pages had no titles, and dialogs had no names.
+  - **Fixed (`112de2d`):** opening `/onboarding` directly on the web squashed it into a thin column, so nobody could pick games. It was there before this work.
+  - **Added:** tests that measure the contrast of the color pairs.
+  - **Not done:** VoiceOver, TalkBack and listening to a web screen reader, so #74 stays open. #233 has one small conflict with #228.
+
+rges, push its three migrations. Next: a real run of hearts, raids, omens, chat filters, report and block on a phone, and the check on a real iPhone. The web feed losing your place when you go back is fixed in [#230](https://github.com/rresnik2/gametime/pull/230), also waiting on Reece. The accessibility pass (#74) is [#233](https://github.com/rresnik2/gametime/pull/233); its phone checks with VoiceOver and TalkBack are left. Small follow-up: the "Blocked · Undo" message. Still waiting on others: IVS (sign in to AWS again and recheck), which holds up #59 to #62, #67, #71 and #79; and Biosphere's Vercel project (#130), which its "Play it" link and cover need. The updates below are older.
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+eee7325 Artifact 5 log: PR #234, "Blocked · Undo"
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; git status -sb | head -3
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227" | tail -3
+python -I - <<'EOF'
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+a="in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open"
+assert s.count(a)>=1
+s=s.replace(a,"in `gametime-wt-74`; Dec 31: #234 \"Blocked · Undo\" message (part of #49) in `gametime-wt-undo`; #196, #228 to #234 and draft #146 are open",1)
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+EOF
+git diff -U0 | grep '^+' | sed -E 's/[vc]: #[^ ]*//g; s/eyJpc01vbm9yZXBv[A-Za-z0-9_=.-]*//g' | grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|eyJ[A-Za-z0-9_-]{15,}|gh[pousr]_[A-Za-z0-9]{10,}|sb_(secret|publishable)_[A-Za-z0-9]+|AKIA[A-Z0-9]{12,}|\b[0-9]{12}\b|sk-[A-Za-z0-9-]{12,}" | sed 's/^[0-9]*://' | sort | uniq -c; gh pr checks 234 -R rresnik2/gametime | cut -f1,2
 ```
 
 ---
