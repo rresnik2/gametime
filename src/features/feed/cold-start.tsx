@@ -56,7 +56,7 @@ export function UsuallyLive({
 export function GoLiveCard({ title, body }: { title: string; body: string }) {
   return (
     <View style={styles.goLive}>
-      <AppText variant="heading">{title}</AppText>
+      <AppText variant="heading" accessibilityRole="header">{title}</AppText>
       <AppText color="textSecondary">{body}</AppText>
       <Button label="Go live" variant="live" onPress={() => router.navigate('/go-live')} />
     </View>
@@ -129,7 +129,7 @@ export function EndCard({
       <UsuallyLive rows={rows} onFollow={onFollow} />
       <GoLiveCard title="Go live and fill the feed" body="Your stream goes to the top of everyone's feed." />
       <Pressable accessibilityRole="button" onPress={() => onJump(0)} style={styles.back}>
-        <AppText variant="bodyStrong" color="primary">
+        <AppText variant="bodyStrong" color="primaryText">
           ↑ Back to the first stream
         </AppText>
       </Pressable>
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     minHeight: minTouchTarget,
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryFill,
     justifyContent: 'center',
   },
   followingPill: { backgroundColor: colors.surfaceRaised },
@@ -169,6 +169,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.surface,
   },
-  liveTag: { backgroundColor: colors.live, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radius.sm },
+  liveTag: { backgroundColor: colors.liveFill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radius.sm },
   back: { minHeight: minTouchTarget, justifyContent: 'center', alignSelf: 'center' },
 });

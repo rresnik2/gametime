@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import { Animated, Platform, StyleSheet, View } from 'react-native';
 
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, radius, spacing } from '@/theme/tokens';
@@ -40,7 +40,8 @@ export function LivePill({ viewerCount }: LivePillProps) {
     viewerCount === undefined ? 'Live' : `Live, ${formatViewerCount(viewerCount)} watching`;
 
   return (
-    <View style={styles.row} accessible accessibilityLabel={label}>
+    // The web only reads a label on something with a role; phones would add "image" to it.
+    <View style={styles.row} accessible role={Platform.OS === 'web' ? 'img' : undefined} accessibilityLabel={label}>
       <View style={styles.live}>
         <Animated.View style={[styles.dot, { opacity: pulse }]} />
         <AppText variant="stat">LIVE</AppText>
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    backgroundColor: colors.live,
+    backgroundColor: colors.liveFill,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xxs,
     borderRadius: radius.sm,

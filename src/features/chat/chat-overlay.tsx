@@ -80,5 +80,5 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
   },
   name: { color: colors.mint },
-  streamer: { color: colors.primaryText },
+  streamer: { color: colors.primaryOnVideo },
 });

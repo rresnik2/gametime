@@ -31,6 +31,7 @@ import { onBlockChange } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
 import { useReactions } from '@/features/reactions/use-reactions';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import { fetchFeedRow } from './api';
@@ -335,6 +336,12 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     [reducedMotion],
   );
 
+  const switchMode = (next: FeedMode) => {
+    setActiveId(undefined);
+    setOnEndCard(false);
+    setMode(next);
+  };
+
   return (
     <View style={styles.row}>
       <View style={styles.root} onLayout={onLayout}>
@@ -470,15 +477,15 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
               {(['following', 'for_you'] as const).map((m) => (
                 <Pressable
                   key={m}
-                  onPress={() => {
-                    setActiveId(undefined);
-                    setOnEndCard(false);
-                    setMode(m);
-                  }}
+                  onPress={() => switchMode(m)}
+                  {...pressOnSpace(() => switchMode(m))}
                   accessibilityRole="tab"
-                  accessibilityState={{ selected: mode === m }}
+                  aria-selected={mode === m}
                   style={styles.toggleItem}>
-                  <AppText variant="bodyStrong" color={mode === m ? 'text' : 'textSecondary'}>
+                  <AppText
+                    variant="bodyStrong"
+                    color={mode === m ? 'text' : 'textSecondaryOnVideo'}
+                    style={[styles.toggleText, mode === m && styles.toggleSelected]}>
                     {m === 'following' ? 'Following' : 'For You'}
                   </AppText>
                 </Pressable>
@@ -578,7 +585,10 @@ const styles = StyleSheet.create({
   toggle: { flexDirection: 'row', backgroundColor: colors.scrim, borderRadius: radius.pill, paddingHorizontal: spacing.xs },
   gameChip: { alignItems: 'center', gap: spacing.xs, minHeight: minTouchTarget, paddingRight: spacing.md, flexShrink: 1, marginLeft: spacing.sm },
   gameName: { flexShrink: 1 },
+  // The line keeps the two apart: over video their text colors are close.
   toggleItem: { minHeight: minTouchTarget, paddingHorizontal: spacing.md, justifyContent: 'center' },
+  toggleText: { borderBottomWidth: 2, borderColor: 'transparent' },
+  toggleSelected: { borderColor: colors.text },
   skeleton: { flex: 1, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   skeletonMeta: { position: 'absolute', left: spacing.lg, bottom: spacing.xl, gap: spacing.sm },
   bar: { height: 14, borderRadius: radius.sm, backgroundColor: colors.surfaceRaised },

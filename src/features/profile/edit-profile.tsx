@@ -225,7 +225,7 @@ export function EditProfile({ userId }: { userId: string }) {
             disabled={uploading || saving}
             hitSlop={spacing.sm}
             style={styles.linkButton}>
-            <AppText variant="bodyStrong" color="primary">
+            <AppText variant="bodyStrong" color="primaryText">
               {uploading ? 'Uploading…' : 'Change photo'}
             </AppText>
           </Pressable>
@@ -271,7 +271,7 @@ export function EditProfile({ userId }: { userId: string }) {
             ))}
             <Pressable
               accessibilityRole="button"
-              accessibilityState={{ expanded: adding }}
+              aria-expanded={adding}
               onPress={() => setAdding((a) => !a)}
               style={[styles.chip, styles.addChip]}>
               <AppText variant="caption">{adding ? 'Done' : '＋ Add'}</AppText>
@@ -312,7 +312,7 @@ export function EditProfile({ userId }: { userId: string }) {
       <View style={styles.bar}>
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ disabled: saving }}
+          aria-disabled={saving}
           disabled={saving}
           onPress={back}
           hitSlop={spacing.sm}
@@ -325,7 +325,7 @@ export function EditProfile({ userId }: { userId: string }) {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={saving ? 'Saving' : 'Save'}
-          accessibilityState={{ disabled: !dirty || saving || uploading }}
+          aria-disabled={!dirty || saving || uploading}
           disabled={!dirty || saving || uploading}
           onPress={save}
           hitSlop={spacing.sm}

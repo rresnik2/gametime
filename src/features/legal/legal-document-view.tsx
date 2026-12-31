@@ -28,7 +28,7 @@ export function LegalDocumentView({ doc, other }: Props) {
         }}
       />
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.notice} accessibilityRole="summary">
+        <View style={styles.notice} role="note">
           <AppText variant="caption" color="mint">
             {DRAFT_NOTICE}
           </AppText>
@@ -50,7 +50,7 @@ export function LegalDocumentView({ doc, other }: Props) {
                 <View key={i} style={styles.list}>
                   {block.items.map((item) => (
                     <View key={item} style={styles.item}>
-                      <AppText color="textSecondary" accessibilityElementsHidden importantForAccessibility="no">
+                      <AppText color="textSecondary" aria-hidden>
                         •
                       </AppText>
                       <AppText color="textSecondary" style={styles.itemText}>
@@ -65,7 +65,7 @@ export function LegalDocumentView({ doc, other }: Props) {
         ))}
         <Link href={other.href} asChild>
           <Pressable accessibilityRole="link" accessibilityLabel={`Read the ${other.label}`} style={styles.otherLink}>
-            <AppText color="primary">Read the {other.label}</AppText>
+            <AppText color="primaryText">Read the {other.label}</AppText>
           </Pressable>
         </Link>
       </ScrollView>

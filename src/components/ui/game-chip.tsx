@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { radius, spacing } from '@/theme/tokens';
 
@@ -8,22 +8,19 @@ export type GameChipProps = {
   name: string;
   /** The game's color from the `games` table. */
   color: string;
-  onPress?: () => void;
 };
 
 /** Rounded chip tinted with the game's color. */
-export function GameChip({ name, color, onPress }: GameChipProps) {
+export function GameChip({ name, color }: GameChipProps) {
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={!onPress}
-      accessibilityRole={onPress ? 'button' : 'text'}
+    <View
+      accessible
       accessibilityLabel={`Game: ${name}`}
       style={[styles.chip, { borderColor: color, backgroundColor: `${color}33` }]}>
       <AppText variant="caption" color="text">
         {name}
       </AppText>
-    </Pressable>
+    </View>
   );
 }
 

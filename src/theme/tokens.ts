@@ -11,11 +11,19 @@ export const colors = {
   primary: '#7C5CFF',
   /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.0:1 (hi-fi #35's proposal). */
   primaryText: '#9B82FF',
+  /** Behind white text: white is 4.35:1 on `primary`, 5.4:1 on this. */
+  primaryFill: '#6A48F5',
   live: '#FF3B5C',
+  /** Behind white text: white is 3.5:1 on `live`, 4.7:1 on this. */
+  liveFill: '#E0204A',
   mint: '#2EF2C3',
   text: '#FFFFFF',
   textSecondary: '#A1A1B5',
   scrim: 'rgba(11, 11, 18, 0.72)',
+  /** On `scrim` over video, which can be white: `textSecondary`, `primaryText` and `live` don't show there. */
+  textSecondaryOnVideo: '#D0D0DC',
+  primaryOnVideo: '#D3C8FF',
+  liveOnVideo: '#FF8094',
 } as const;
 
 export type ColorToken = keyof typeof colors;

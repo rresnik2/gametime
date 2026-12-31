@@ -80,7 +80,7 @@ export default function LogInScreen() {
           <AppText color="textSecondary">New here?</AppText>
           <Link href="/auth/sign-up" replace asChild>
             <Pressable accessibilityRole="link" hitSlop={spacing.md} style={styles.link}>
-              <AppText color="primary">Sign up</AppText>
+              <AppText color="primaryText">Sign up</AppText>
             </Pressable>
           </Link>
         </View>
@@ -93,5 +93,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   form: { padding: spacing.xl, gap: spacing.lg, width: '100%', maxWidth: 480, alignSelf: 'center' },
   switchRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.xs },
-  link: { minHeight: minTouchTarget, justifyContent: 'center' },
+  link: { minWidth: minTouchTarget, minHeight: minTouchTarget, justifyContent: 'center' },
 });

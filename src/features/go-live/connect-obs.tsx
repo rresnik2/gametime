@@ -143,7 +143,7 @@ function KeyCard({ ingest, onReset }: { ingest: Ingest; onReset: (ingest: Ingest
             accessibilityLabel={shown ? 'Hide stream key' : 'Show stream key'}
             onPress={() => setShown((s) => !s)}
             style={styles.link}>
-            <AppText variant="bodyStrong" color="primary">
+            <AppText variant="bodyStrong" color="primaryText">
               {shown ? 'Hide' : 'Show'}
             </AppText>
           </Pressable>
@@ -200,7 +200,7 @@ function Field({
             accessibilityLabel={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
             onPress={onCopy}
             style={styles.link}>
-            <AppText variant="bodyStrong" color="primary">
+            <AppText variant="bodyStrong" color="primaryText">
               {copied ? 'Copied' : 'Copy'}
             </AppText>
           </Pressable>

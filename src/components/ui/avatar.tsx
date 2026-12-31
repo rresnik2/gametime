@@ -22,6 +22,7 @@ export function Avatar({ username, uri, size = 40 }: AvatarProps) {
         source={{ uri }}
         onError={() => setFailedUri(uri)}
         style={[styles.base, shape]}
+        accessibilityRole="image"
         accessibilityLabel={`${username}'s avatar`}
       />
     );
@@ -30,6 +31,7 @@ export function Avatar({ username, uri, size = 40 }: AvatarProps) {
     <View
       style={[styles.base, styles.fallback, shape]}
       accessible
+      accessibilityRole="image"
       accessibilityLabel={`${username}'s avatar`}>
       <AppText variant="bodyStrong" style={{ fontSize: size * 0.4, lineHeight: size * 0.5 }}>
         {username.charAt(0).toUpperCase()}
@@ -41,7 +43,7 @@ export function Avatar({ username, uri, size = 40 }: AvatarProps) {
 const styles = StyleSheet.create({
   base: { borderWidth: 2, borderColor: colors.text },
   fallback: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
 import type { Game } from '@/features/games/api';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { colors, radius, spacing } from '@/theme/tokens';
 
 type Props = { game: Game; selected: boolean; size: number; onPress: () => void };
@@ -13,9 +14,10 @@ export function GameTile({ game, selected, size, onPress }: Props) {
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       accessibilityLabel={game.is_original ? `${game.name}, made for GameTime` : game.name}
       onPress={onPress}
+      {...pressOnSpace(onPress)}
       style={({ pressed }) => [
         styles.tile,
         { width: size, height: size, backgroundColor: `${game.color}33`, borderColor: selected ? colors.primary : `${game.color}66` },
@@ -26,13 +28,13 @@ export function GameTile({ game, selected, size, onPress }: Props) {
         <Image source={{ uri: game.cover_art_url }} style={StyleSheet.absoluteFill} contentFit="cover" />
       ) : null}
       {game.is_original ? (
-        <View style={styles.tag}>
+        <View style={[styles.tag, !!game.cover_art_url && styles.onArt]}>
           <AppText variant="caption" color="mint">
             Made for GameTime
           </AppText>
         </View>
       ) : null}
-      <AppText variant="bodyStrong" numberOfLines={2} style={styles.name}>
+      <AppText variant="bodyStrong" numberOfLines={2} style={[styles.name, !!game.cover_art_url && styles.onArt]}>
         {game.name}
       </AppText>
       {selected ? (
@@ -57,6 +59,8 @@ const styles = StyleSheet.create({
   name: { textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 4 },
   // Leaves room for the check badge on the right.
   tag: { position: 'absolute', top: spacing.sm, left: spacing.sm, right: spacing.sm + 24 },
+  // Cover art can be any color, so the text brings its own background.
+  onArt: { alignSelf: 'flex-start', paddingHorizontal: spacing.xs, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.scrim },
   check: {
     position: 'absolute',
     top: spacing.xs,
@@ -64,7 +68,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

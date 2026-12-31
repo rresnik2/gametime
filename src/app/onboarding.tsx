@@ -88,7 +88,7 @@ export default function OnboardingScreen() {
             onPress={() => router.push('/auth/log-in')}
             hitSlop={spacing.sm}
             style={styles.login}>
-            <AppText variant="bodyStrong" color="primary">
+            <AppText variant="bodyStrong" color="primaryText">
               Log in
             </AppText>
           </Pressable>
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   column: { flex: 1, paddingHorizontal: spacing.xl, gap: spacing.md },
   flex: { flex: 1 },
   top: { flexDirection: 'row', justifyContent: 'flex-end', minHeight: minTouchTarget },
-  login: { minHeight: minTouchTarget, justifyContent: 'center' },
+  login: { minWidth: minTouchTarget, minHeight: minTouchTarget, justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   skeleton: { borderRadius: 12, backgroundColor: colors.surfaceRaised },
   row: { gap: spacing.sm },

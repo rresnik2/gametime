@@ -17,6 +17,7 @@ import {
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import { CHAT_MAX_CHARS, charCount, countNewer, draftProblem, type ChatMessage } from './chat-list';
@@ -59,6 +60,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   const { messages, status, signedIn } = chat;
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const focused = useIsFocused();
+  const reducedMotion = useReducedMotion();
   // Scrolled up: the newest message there was at that moment. Null while following the newest.
   const [seen, setSeen] = useState<ChatMessage | null>(null);
   const atEnd = !seen;
@@ -74,8 +76,8 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   // counts them.
   useEffect(() => {
     if (newestId === undefined || !atEnd) return;
-    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
-  }, [newestId, atEnd]);
+    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: !reducedMotion }));
+  }, [newestId, atEnd, reducedMotion]);
 
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
@@ -84,9 +86,9 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   }, [newest]);
 
   const jumpToNewest = useCallback(() => {
-    listRef.current?.scrollToEnd({ animated: true });
+    listRef.current?.scrollToEnd({ animated: !reducedMotion });
     setSeen(null);
-  }, []);
+  }, [reducedMotion]);
 
   // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
   // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
@@ -225,7 +227,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Send"
-              accessibilityState={{ disabled: !!problem || sending }}
+              aria-disabled={!!problem || sending}
               disabled={!!problem || sending}
               onPress={submit}
               style={[styles.send, (problem || sending) && styles.sendDisabled]}>
@@ -288,7 +290,6 @@ function Line({ message, streamer, onActions }: { message: ChatMessage; streamer
           accessibilityRole="button"
           accessibilityLabel={`Report or block ${message.username}`}
           onPress={onActions}
-          hitSlop={spacing.sm}
           style={styles.lineMenu}>
           <Ionicons name="ellipsis-horizontal" size={16} color={colors.textSecondary} />
         </Pressable>
@@ -349,7 +350,8 @@ const styles = StyleSheet.create({
   },
   line: { flexShrink: 1 },
   webLine: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  lineMenu: { minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center' },
+  // 44 px wide, but only a line high: taller would double the height of every message.
+  lineMenu: { minWidth: minTouchTarget, minHeight: 24, alignItems: 'center', justifyContent: 'center' },
   name: { color: colors.mint },
   streamerName: { color: colors.primaryText },
   newPill: {
@@ -360,7 +362,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryFill,
   },
   closed: { textAlign: 'center', paddingVertical: spacing.sm },
   signedOut: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
@@ -383,7 +385,7 @@ const styles = StyleSheet.create({
     width: minTouchTarget,
     height: minTouchTarget,
     borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

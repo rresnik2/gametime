@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { ActionSheet, Countdown, SheetHeader, StatusCard, StoppedContents, useNow } from '@/features/viewer-actions/action-sheet';
+import { pressOnSpace } from '@/lib/press-on-space';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import { OMEN_COOLDOWN_SECONDS, OMENS, type OmenKind } from './api';
@@ -101,8 +102,9 @@ function Contents({ omens, omensEnabled, chaosEnabled, streamerName, reducedMoti
             key={k.name}
             accessibilityRole="radio"
             accessibilityLabel={k.people ? `${k.name}, ${k.people}` : k.name}
-            accessibilityState={{ checked: kingdom === k.name }}
+            aria-checked={kingdom === k.name}
             onPress={() => setKingdom(k.name)}
+            {...pressOnSpace(() => setKingdom(k.name))}
             style={[styles.kingdom, kingdom === k.name && styles.picked]}>
             <AppText numberOfLines={1}>{k.name}</AppText>
           </Pressable>
@@ -117,9 +119,11 @@ function Contents({ omens, omensEnabled, chaosEnabled, streamerName, reducedMoti
               key={o.kind}
               accessibilityRole="radio"
               accessibilityLabel={`${o.name}, ${o.effect}`}
-              accessibilityState={{ checked: omen === o, disabled: locked }}
+              aria-checked={omen === o}
+              aria-disabled={locked}
               disabled={locked}
               onPress={() => setKind(o.kind)}
+              {...pressOnSpace(() => !locked && setKind(o.kind))}
               style={[styles.omen, omen === o && styles.picked, locked && styles.locked]}>
               <Ionicons name={o.icon} size={28} color={colors.text} />
               <View style={styles.omenName}>
@@ -201,6 +205,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceRaised,
   },
   omenName: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  picked: { backgroundColor: colors.primary, borderColor: colors.primary },
+  picked: { backgroundColor: colors.primaryFill, borderColor: colors.primaryFill },
   locked: { opacity: 0.4 },
 });

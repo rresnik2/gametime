@@ -76,7 +76,7 @@ describe('feed card (W1, P2-APP-04)', () => {
   it('turns the sound on from the rail', async () => {
     const { props, result } = renderCard();
     await result;
-    await userEvent.setup().press(screen.getByRole('button', { name: 'Turn sound on' }));
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Sound off. Turn sound on' }));
     expect(props.onMutedChange).toHaveBeenCalledWith(false);
   });
 
@@ -184,7 +184,7 @@ describe('feed card (W1, P2-APP-04)', () => {
       // Only the overlay's Follow: the rail's is covered, so screen readers skip it too.
       await user.press(screen.getByRole('button', { name: 'Follow pixelpilot' }));
       expect(props.onFollow).toHaveBeenCalledWith(item);
-      expect(screen.queryByRole('button', { name: 'Turn sound on' })).not.toBeOnTheScreen();
+      expect(screen.queryByRole('button', { name: 'Sound off. Turn sound on' })).not.toBeOnTheScreen();
     });
   });
 });

@@ -12,8 +12,8 @@ export type ButtonProps = Omit<PressableProps, 'children'> & {
 };
 
 const backgrounds: Record<ButtonVariant, string> = {
-  primary: colors.primary,
-  live: colors.live,
+  primary: colors.primaryFill,
+  live: colors.liveFill,
   secondary: colors.surfaceRaised,
 };
 
@@ -22,7 +22,7 @@ export function Button({ label, variant = 'primary', disabled, style, ...props }
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
+      aria-disabled={!!disabled}
       disabled={disabled}
       style={(state) => [
         styles.base,

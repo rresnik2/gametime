@@ -7,6 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/session';
+import { pressOnSpace } from '@/lib/press-on-space';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import {
@@ -98,6 +100,7 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
     [guard],
   );
 
+  const reducedMotion = useReducedMotion();
   const shown = viewerId ? open : null;
   const onViewProfile = shown?.kind === 'actions' ? shown.options.onViewProfile : undefined;
   return (
@@ -107,7 +110,8 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
         testID="safety-modal"
         visible={!!shown}
         transparent
-        animationType={shown?.kind === 'block' ? 'fade' : 'slide'}
+        aria-label={shown ? MODAL_LABELS[shown.kind] : undefined}
+        animationType={reducedMotion ? 'none' : shown?.kind === 'block' ? 'fade' : 'slide'}
         onRequestClose={close}
         onDismiss={runAfterClose}
         statusBarTranslucent>
@@ -126,6 +130,8 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
     </SafetyContext.Provider>
   );
 }
+
+const MODAL_LABELS = { actions: 'More', report: 'Report', block: 'Block' } as const;
 
 export function useSafety(): Safety {
   const safety = useContext(SafetyContext);
@@ -269,14 +275,15 @@ function ReportFlow({ target, viewerId, onClose }: { target: ReportTarget; viewe
           {state.step === 1 ? (
             <ScrollView contentContainerStyle={styles.body}>
               <AppText variant="bodyStrong">Why are you reporting this?</AppText>
-              <View accessibilityRole="radiogroup">
+              <View accessibilityRole="radiogroup" accessibilityLabel="Why are you reporting this?">
                 {REPORT_REASONS.map((r) => (
                   <Pressable
                     key={r}
                     accessibilityRole="radio"
-                    accessibilityState={{ checked: reason === r }}
+                    aria-checked={reason === r}
                     accessibilityLabel={r}
                     onPress={() => setReason(r)}
+                    {...pressOnSpace(() => setReason(r))}
                     style={styles.reason}>
                     <Ionicons name={reason === r ? 'radio-button-on' : 'radio-button-off'} size={22} color={reason === r ? colors.primaryText : colors.textSecondary} />
                     <AppText>{r}</AppText>
@@ -309,9 +316,10 @@ function ReportFlow({ target, viewerId, onClose }: { target: ReportTarget; viewe
               </AppText>
               <Pressable
                 accessibilityRole="checkbox"
-                accessibilityState={{ checked: alsoBlock }}
+                aria-checked={alsoBlock}
                 accessibilityLabel={`Also block ${name}`}
                 onPress={() => setAlsoBlock((b) => !b)}
+                {...pressOnSpace(() => setAlsoBlock((b) => !b))}
                 style={styles.reason}>
                 <Ionicons name={alsoBlock ? 'checkbox' : 'square-outline'} size={22} color={alsoBlock ? colors.primaryText : colors.textSecondary} />
                 <View style={styles.flex}>

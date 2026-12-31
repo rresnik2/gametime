@@ -62,7 +62,7 @@ export function BirthDateInput({ label = 'Birth date', value, onChange, onBlur, 
         <AppText color={shown ? 'text' : 'textSecondary'} style={styles.flex}>
           {shown ?? 'Select your birth date'}
         </AppText>
-        <AppText variant="caption" color="primary">
+        <AppText variant="caption" color="primaryText">
           {open ? 'Done' : shown ? 'Change' : 'Select'}
         </AppText>
       </Pressable>

@@ -10,17 +10,17 @@ export function LegalLinks({ style }: { style?: ViewStyle }) {
     <View style={[styles.row, style]}>
       <Link href="/legal/terms" asChild>
         <Pressable accessibilityRole="link" accessibilityLabel="Terms of Service" hitSlop={spacing.xs} style={styles.link}>
-          <AppText variant="caption" color="primary">
+          <AppText variant="caption" color="primaryText">
             Terms of Service
           </AppText>
         </Pressable>
       </Link>
-      <AppText variant="caption" color="textSecondary" importantForAccessibility="no" accessibilityElementsHidden>
+      <AppText variant="caption" color="textSecondary" aria-hidden>
         ·
       </AppText>
       <Link href="/legal/community-guidelines" asChild>
         <Pressable accessibilityRole="link" accessibilityLabel="Community Guidelines" hitSlop={spacing.xs} style={styles.link}>
-          <AppText variant="caption" color="primary">
+          <AppText variant="caption" color="primaryText">
             Community Guidelines
           </AppText>
         </Pressable>
