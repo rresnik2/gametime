@@ -158,7 +158,7 @@ test('a viewer launch takes the next spawn, from the chosen slot, with their nam
   assert.equal(game.shards.length, 1);
   assert.equal(game.shards[0].by, 'nova');
   assert.ok(Math.abs(wrapAngle(game.shards[0].angle - slotAngle(3))) < 1e-9);
-  assert.equal(game.raiders.nova.launched, 1);
+  assert.equal(game.raiders.get('nova')?.launched, 1);
   assert.equal(game.raidQueue.length, 0);
 });
 
@@ -174,6 +174,18 @@ test('each viewer waits out a cooldown; other viewers are not affected', () => {
   assert.equal(launch(game, { slot: 1, by: 'kartqueen' }), 'queued');
   run(game, VIEWER_COOLDOWN_SECONDS + 0.05);
   assert.equal(launch(game, { slot: 2, by: 'nova' }), 'queued');
+});
+
+test('viewer names that are Object.prototype keys are ordinary viewers', () => {
+  const game = quietGame();
+  assert.equal(launch(game, { slot: 0, by: '__proto__' }), 'queued');
+  assert.equal(launch(game, { slot: 1, by: '__proto__' }), 'cooldown');
+  assert.equal(launch(game, { slot: 2, by: 'constructor' }), 'queued');
+  assert.equal(launch(game, { slot: 3, by: 'constructor' }), 'cooldown');
+  game.untilSpawn = 0;
+  run(game, STEP);
+  assert.equal(game.raiders.get('__proto__')?.launched, 1);
+  assert.equal(({} as Record<string, unknown>).launched, undefined, 'Object.prototype is untouched');
 });
 
 test('launches are refused when the queue is full, the slot is invalid or no round is on', () => {
@@ -195,7 +207,7 @@ test('cracks are credited to the viewer, and the last one names the core breaker
   run(game, 0.5);
   assert.equal(game.phase, 'lost');
   assert.equal(game.coreBreaker, 'blockhead');
-  assert.equal(game.raiders.blockhead.cracks, 1);
+  assert.equal(game.raiders.get('blockhead')?.cracks, 1);
   assert.deepEqual(topRaiders(game)[0], { by: 'blockhead', launched: 0, cracks: 1 });
 });
 
@@ -211,7 +223,7 @@ test('viewers launching constantly cannot make a round unwinnable', () => {
       launch(g, { slot: Math.floor(pick() * RAID_SLOTS), by: `viewer${n++ % 50}` });
     });
     assert.equal(game.phase, 'won', `seed ${seed} lost at ${game.elapsed.toFixed(1)} s`);
-    assert.ok(Object.keys(game.raiders).length > 10);
+    assert.ok(game.raiders.size > 10);
   }
 });
 

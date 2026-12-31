@@ -4,6 +4,7 @@ import { FlatList } from 'react-native';
 import { setLocalFavorites } from '@/features/favorites/store';
 import { EndCard, NobodyLive } from '@/features/feed/cold-start';
 import { LiveFeed } from '@/features/feed/live-feed';
+import { blockUser } from '@/features/safety/api';
 import { mockRouter } from '@/test/expo-router';
 import { feedRow, usuallyLiveRow } from '@/test/fixtures';
 import { renderWithApp } from '@/test/render';
@@ -155,6 +156,45 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
     await user.press(screen.getByRole('button', { name: 'Watch For You' }));
     expect(await screen.findByText('Ringward speedruns')).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'For You' })).toBeSelected();
+  });
+
+  it('moves to the next stream, in view, when the streamer on screen is blocked (P3-APP-11)', async () => {
+    const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+    fakeSupabase.onRpc('get_feed', {
+      data: [1, 2, 3, 4].map((n) =>
+        feedRow({ stream_id: `stream-${n}`, streamer_id: `streamer-${n}`, title: `Title ${n}`, playback_url: `https://example.test/stream-${n}.m3u8` }),
+      ),
+    });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+    fakeSupabase.onRpc('heartbeat_stream', { data: null });
+    fakeSupabase.onTable('blocks', { data: [], error: null });
+    fakeSupabase.onTable('chat_messages', { data: [] });
+    await renderFeed(true);
+    await screen.findByText('Title 1');
+    // The stream this viewer is counted on (and whose chat is open).
+    const watching = () => fakeSupabase.calls.rpc.filter((c) => c.name === 'heartbeat_stream').at(-1)?.args?.target_stream;
+    await fireEvent.scroll(screen.root!.queryAll((n) => n.type === 'RCTScrollView')[0], {
+      nativeEvent: {
+        contentOffset: { x: 0, y: 844 * 2 },
+        contentSize: { width: 390, height: 844 * 4 },
+        layoutMeasurement: { width: 390, height: 844 },
+      },
+    });
+    await waitFor(() => expect(watching()).toBe('stream-3'));
+
+    // The card on screen goes: the next one takes its place, at the same offset.
+    await act(async () => blockUser('user-1', 'streamer-3'));
+    await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844 * 2, animated: false }));
+    await waitFor(() => expect(watching()).toBe('stream-4'));
+    // A card above goes: the one on screen stays, one place up.
+    await act(async () => blockUser('user-1', 'streamer-1'));
+    await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 844, animated: false }));
+    expect(watching()).toBe('stream-4');
+    // The last card goes: the one before it.
+    await act(async () => blockUser('user-1', 'streamer-4'));
+    await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false }));
+    await waitFor(() => expect(watching()).toBe('stream-2'));
+    scrollToOffset.mockRestore();
   });
 
   // The 5 s countdown itself, and that it moves on only once, are in stream-card.test.tsx; here

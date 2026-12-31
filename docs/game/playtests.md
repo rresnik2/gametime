@@ -41,17 +41,26 @@ helps.
 - **Real raids from phones:** viewer raids need Ringward host sign-in (#103) and raids on the
   host (#104), which aren't merged yet. Round 4 uses Ringward's simulated viewers (`?viewers=20`)
   instead.
-- **Watching in the GameTime app:** going live needs the streaming provider (IVS, waiting on AWS).
-  The phone viewer watches a **video call screen share** instead (Google Meet, Discord, FaceTime
-  or similar), which is close enough to test readability and joining partway. Playtest #2 does
-  both for real.
+- **The real Go Live path:** going live from the app needs the streaming provider (IVS, waiting on
+  AWS). Since Dec 12, 2026, the phone viewer can still watch **in the GameTime app**: the demo
+  setup in [`scripts/demo-live/`](../../scripts/demo-live/README.md)
+  ([decision 033](../decisions/033-demo-streams-without-ivs.md)) streams OBS from the presenter's
+  Mac into the production feed. That's the better test of readability and joining partway, because
+  the viewer sees the feed card, its caption and the action rail over the game. If the Mac setup
+  isn't available, a **video call screen share** (Google Meet, Discord, FaceTime or similar) is the
+  fallback. Playtest #2 does it through the app's own Go Live.
 
 ### Before the day (checklist)
 - [ ] Laptop with Chrome, a mouse and a keyboard; sound on, volume checked
 - [ ] Ringward open at https://ringward-umber.vercel.app (production, from `main`), full screen
       (F11 or ⌃⌘F). Open it once beforehand and check it loads
 - [ ] Tabs ready for the other modes: `?duo`, `?viewers=20`, and `?fps` to check the frame rate
-- [ ] A video call the laptop can share its screen to, and a phone signed into it, held in portrait
+- [ ] **In the app (preferred):** on the Mac, `scripts/demo-live/` set up as its README says, OBS
+      capturing the Ringward window at a 1080×1920 canvas (portrait, decision 011) with
+      `run.mjs --streamer <your username> --game ringward --no-replays` (portrait is the default), and a phone with
+      https://gametime-gold.vercel.app open, held in portrait. Do a 1-minute dry run the day before
+      and run `--clean` afterwards. **Fallback:** a video call the laptop can share its screen to,
+      and a phone signed into it
 - [ ] This page open or printed: one observer sheet per player (below), and the question list
 - [ ] A timer (phone) for the 5-second check
 - [ ] A spot where the phone viewer can't see the laptop until it's their turn
@@ -73,7 +82,7 @@ starting, say only: "Click or press Space to start."
 | 1 | 3 min | Intro (script above). Phone viewer leaves the room or looks away | |
 | 2 | 2 min 30 s each | **Solo, round 1, cold.** Each player plays one round alone at the default URL | Controls found? Time and cause of the first bonk; result; score |
 | 3 | 2 min 30 s each | **Solo, round 2.** Same player, straight away | Better than round 1? Playing for perfect blocks? |
-| 4 | during a round 2 | **Joining partway.** Start the screen share 30–60 s into someone's round 2. The phone viewer looks at the phone for 5 seconds, then answers the 5-second questions below | Their exact words |
+| 4 | during a round 2 | **Joining partway.** Start Streaming in OBS (or the screen share) 30–60 s into someone's round 2; the card shows up in the feed about 10 s later. The phone viewer looks at the phone for 5 seconds, then answers the 5-second questions below | Their exact words |
 | 5 | 2 min 30 s per pair | **Duo** (`?duo`): two players on one keyboard (P1 A/D, P2 ←/→) | Do they split the barrel? Arguments, laughs, blame? |
 | 6 | 2 min 30 s | **Simulated raid** (`?viewers=20`): one player, with simulated viewers throwing | Do they notice the usernames on the balls and the "throwing" count? Does the result card's "Final bonk by" make sense? |
 | 7 | 5–10 min | **Questions** (below), as a group or one at a time | |
@@ -147,7 +156,8 @@ Ask these the same way each time. For the 1–5 scales, say "1 is not at all, 5 
 - **Date:** Dec __, 2026 · **Where:** ________ · **Run by:** ________
 - **Players:** __ (P1–P_), __ played games like this before · **Phone viewers:** __
 - **Build:** https://ringward-umber.vercel.app at commit `_______`
-- **Not tested:** real raids (#103, #104 not merged), watching in the app (IVS); see the kit
+- **Watched via:** GameTime app (demo-live, decision 033) / video call · **Not tested:** real raids
+  (#103, #104 not merged), the app's own Go Live (IVS); see the kit
 
 ### Numbers
 

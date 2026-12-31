@@ -421,7 +421,7 @@ function drawHud(ctx: CanvasRenderingContext2D, l: Layout, game: Game, o: Render
   const bottom = cy + r + r * RIM;
   const unit = column / 100;
   const raiders = topRaiders(game, 1);
-  const raiderCount = Object.keys(game.raiders).length;
+  const raiderCount = game.raiders.size;
   const rowY = top - Math.max(12, unit * 4);
   const playing = game.phase === 'playing';
   ctx.textAlign = 'center';

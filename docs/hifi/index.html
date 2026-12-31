@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameTime High-fidelity: Go Live, chat, Discover, safety, raids</title>
+<!--
+  GameTime: high-fidelity mockups for P2-DES-04 (#35). Self-contained: no external fonts, images
+  or scripts. Icons, stream "video" and the raid ring are inline SVG drawn by the script at the
+  bottom. Phone frames are 375×812 pt shown at 72% (?real = 100%); desktop frames 1280×800.
+  Colours, type, spacing and radii come from src/theme/tokens.ts and the components in
+  src/components/ui. Three colours differ from the tokens for contrast (see #a11y); ?asbuilt
+  shows the current token values instead. ?only=G1 shows one frame on its own.
+-->
+<style>
+:root{
+  /* src/theme/tokens.ts */
+  --bg:#0B0B12;--surface:#16161F;--raised:#20202C;--border:#2A2A38;
+  --primary:#7C5CFF;--live:#FF3B5C;--mint:#2EF2C3;--text:#FFFFFF;--muted:#A1A1B5;--scrim:rgba(11,11,18,.72);
+  /* proposed contrast fixes (section #a11y); ?asbuilt resets them to the tokens */
+  --primaryFill:#6A48F5;--primaryText:#9B82FF;--liveFill:#E0204A;
+  /* page chrome, same as docs/wireframes */
+  --anno:#F5B700;--paper:#ECECF1;--card:#F7F7FA;--ink:#1C1C26;--inkm:#5A5A6B;--rule:#D3D3DC;
+  --display:"Space Grotesk",ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+.asbuilt{--primaryFill:#7C5CFF;--primaryText:#7C5CFF;--liveFill:#FF3B5C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui)}
+a{color:inherit}
+code{font-size:.92em}
+.wrap{max-width:1500px;margin:0 auto;padding:0 32px 80px}
+@media (max-width:600px){.wrap{padding:0 16px 60px}}
+
+/* ---------- page chrome (as in docs/wireframes) ---------- */
+.top{background:var(--ink);color:#fff;padding:40px 0 32px}
+.top h1{font:700 34px/1.15 var(--display);margin:0 0 8px}
+.top p{max-width:960px;margin:6px 0;color:#C9C9D6}
+.top code{color:#fff}
+.badge{display:inline-block;background:var(--anno);color:#111;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-right:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.toc a{color:#fff;text-decoration:none;border:1px solid #44445a;border-radius:999px;padding:6px 12px;font-size:13px}
+.toc a:hover,.toc a:focus-visible{background:#2a2a3a}
+section{padding-top:36px;margin-top:20px;border-top:1px solid var(--rule)}
+section>h2{font:700 26px/1.2 var(--display);margin:0 0 4px}
+section>.lede{color:var(--inkm);max-width:1000px;margin:0 0 16px}
+h3.sub{font:700 15px/1.3 var(--ui);margin:28px 0 12px;color:var(--inkm);text-transform:uppercase;letter-spacing:.06em}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}
+.lg{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px}
+.lg .sw{width:36px;height:36px;border-radius:8px;flex-shrink:0;border:1px solid rgba(0,0,0,.15)}
+
+/* rows of frames */
+.row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 20px;margin-bottom:12px}
+.fr{width:296px;flex-shrink:0;margin:0}
+.fr.wide{width:auto;max-width:100%}
+.fr.wide>.frm{overflow-x:auto;max-width:100%}
+.fh{font-weight:700;font-size:14px;line-height:1.3;margin-bottom:2px;min-height:36px}
+.fh .id{display:inline-block;background:var(--ink);color:#fff;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.st{display:inline-block;font:700 10.5px/1 var(--ui);letter-spacing:.03em;text-transform:uppercase;padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:2px;border:1px solid}
+.st.built{background:#DDF7EF;color:#0B5A47;border-color:#9FDCCB}
+.st.pr{background:#E7E2FF;color:#3D2A9A;border-color:#C2B6FF}
+.st.new{background:#FFF1C9;color:#6B4D00;border-color:#F0D27A}
+.st.v2{background:#ECECF1;color:#5A5A6B;border-color:#C9C9D3}
+.an{list-style:none;padding:0;margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink)}
+.an li{position:relative;padding-left:12px;margin-bottom:5px}
+.an li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--inkm)}
+.tk{display:inline-block;font:700 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:1px 4px;white-space:nowrap}
+.diff{background:#FFF8E1;border:1px solid #F0D27A;border-radius:6px;padding:4px 8px;margin-top:6px;font-size:12px}
+.diff b{color:#6B4D00}
+
+/* ---------- device frames ---------- */
+.ph,.dk{position:relative;background:var(--bg);color:var(--text);overflow:hidden;font:400 15px/21px var(--ui);margin:12px}
+.ph{width:375px;height:812px;zoom:.72;border-radius:48px;box-shadow:0 0 0 10px #101016,0 0 0 12px #3a3a46}
+.ph.land{width:812px;height:375px}
+.dk{width:1280px;height:800px;zoom:.56;border-radius:14px;box-shadow:0 0 0 12px #101016,0 0 0 14px #3a3a46}
+@media (min-width:1300px){.dk{zoom:.7}}
+.real .ph{zoom:1}
+.real .fr{width:400px}
+.real .fr.wide{width:auto}
+.real .fr.landf{width:auto}
+.real .dk{zoom:.8}
+.fr.landf{width:auto}
+.only header.top,.only section>h2,.only section>.lede,.only h3.sub,.only .toc{display:none}
+.only section{border:0;margin:0;padding:0}
+.only .fr.hide,.only section.hide,.only .row.hide,.only .board.hide,.only .tbl.hide,.only .plain.hide{display:none}
+
+.sb{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 36px;font:600 15px/1 var(--ui);z-index:60;pointer-events:none}
+.sb .bt{display:flex;gap:6px;align-items:center}
+.sb .bt i{display:block;background:#fff;border-radius:2px}
+.land .sb{display:none}
+.hi{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.6);z-index:90}
+.land .hi{bottom:6px}
+/* tab bar, app-tabs.tsx: paddingTop 8, 44 pt items, safe-area bottom 34 */
+.tb{position:absolute;left:0;right:0;bottom:0;height:86px;padding:8px 0 34px;background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:50}
+.tb .t{min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12px/16px var(--ui);color:var(--muted)}
+.tb .t.on{color:var(--primary)}
+.tb .gl{width:48px;height:36px;border-radius:12px;background:var(--live);border:2px solid var(--primary);display:grid;place-items:center}
+.tb .t.on .gl{border-color:#fff}
+.tb .gl.pulse{box-shadow:0 0 0 4px rgba(255,59,92,.35),0 0 0 8px rgba(124,92,255,.18)}
+.scr{position:absolute;top:47px;left:0;right:0;bottom:86px;padding:24px 24px 16px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.ph[data-tab="none"] .scr{bottom:34px}
+.scr.c{justify-content:center}
+.scr.np{padding:0}
+
+/* icons */
+.ic{display:inline-block;width:24px;height:24px;flex-shrink:0;vertical-align:middle}
+.ic svg{width:100%;height:100%;display:block}
+.ic.s16{width:16px;height:16px}.ic.s20{width:20px;height:20px}.ic.s28{width:28px;height:28px}.ic.s40{width:40px;height:40px}
+
+/* type: tokens.typography */
+.t-display{font:700 32px/38px var(--display);margin:0}
+.t-title{font:700 22px/28px var(--display);margin:0}
+.t-heading{font:500 18px/24px var(--display);margin:0}
+.t-body{font:400 15px/21px var(--ui)}
+.t-strong{font:600 15px/21px var(--ui)}
+.t-cap{font:500 12px/16px var(--ui)}
+.t-stat{font:700 13px/16px var(--ui)}
+.mut{color:var(--muted)}
+.ptx{color:var(--primaryText)}
+.ltx{color:var(--live)}
+.mtx{color:var(--mint)}
+.row-f{display:flex;align-items:center;gap:8px}
+.col-f{display:flex;flex-direction:column;gap:8px}
+.grow{flex:1;min-width:0}
+.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* components */
+.btn{min-height:44px;border-radius:999px;padding:0 24px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px/21px var(--ui);background:var(--primaryFill);color:#fff;flex-shrink:0;text-align:center}
+.btn.b2{background:var(--raised)}
+.btn.live{background:var(--liveFill)}
+.btn.dis{opacity:.4}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.btn.ghost{background:none;color:var(--primaryText)}
+.lnk{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font:600 15px/21px var(--ui);color:var(--primaryText)}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld .bx{min-height:48px;display:flex;align-items:center;gap:4px;padding:0 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:16px}
+.fld .bx.on{border-color:var(--primary)}
+.fld .bx.err{border-color:var(--live)}
+.fld .ph-t{color:var(--muted)}
+.caret{display:inline-block;width:2px;height:20px;background:var(--primary);margin-left:1px;vertical-align:-4px}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;border:1px solid var(--c,#A1A1B5);background:color-mix(in srgb,var(--c,#A1A1B5) 20%,transparent);border-radius:999px;padding:4px 12px;font:500 12px/16px var(--ui);color:#fff;white-space:nowrap}
+.gpick{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:2px solid color-mix(in srgb,var(--c) 53%,transparent);background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:999px;font:600 15px/21px var(--ui);white-space:nowrap}
+.gpick.sel{border-color:var(--primary);background:color-mix(in srgb,var(--c) 33%,transparent)}
+.lp{display:inline-flex;align-items:center;gap:4px}
+.lp .l{display:inline-flex;align-items:center;gap:4px;background:var(--liveFill);padding:2px 8px;border-radius:6px;font:700 13px/16px var(--ui)}
+.lp .l::before{content:"";width:6px;height:6px;border-radius:3px;background:#fff}
+.lp .n{background:var(--scrim);padding:2px 8px;border-radius:6px;font:700 13px/16px var(--ui)}
+.av{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:var(--primary);display:grid;place-items:center;font:600 14px/1 var(--ui);flex-shrink:0;color:#fff}
+.av.s{width:28px;height:28px;font-size:11px;border-width:1.5px}
+.av.l{width:56px;height:56px;font-size:22px}
+.card{background:var(--surface);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.card.line{background:none;border:1px solid var(--primary)}
+.card.warn{background:rgba(255,59,92,.12);border:1px solid rgba(255,59,92,.5)}
+.dot{width:8px;height:8px;border-radius:4px;background:var(--muted);flex-shrink:0}
+.dot.live{background:var(--live)}
+.num{width:28px;height:28px;border-radius:14px;background:var(--raised);display:grid;place-items:center;font:700 13px/16px var(--ui);flex-shrink:0}
+.step{display:flex;gap:12px}
+.sw2{width:51px;height:31px;border-radius:16px;background:var(--border);position:relative;flex-shrink:0}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#6E6E80}
+.sw2.on{background:var(--primaryFill)}
+.sw2.on::after{left:23px;background:#fff}
+.chk{width:24px;height:24px;border-radius:6px;border:2px solid #6E6E80;flex-shrink:0}
+.chk.on{background:var(--primaryFill);border-color:var(--primaryFill);display:grid;place-items:center}
+.rad{width:22px;height:22px;border-radius:50%;border:2px solid #6E6E80;flex-shrink:0}
+.rad.on{border:7px solid var(--primaryFill)}
+.item{min-height:52px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);flex-shrink:0}
+.item:last-child{border-bottom:0}
+.item .r{margin-left:auto;color:var(--muted);display:flex;align-items:center;gap:4px}
+.item.red{color:var(--live)}
+.hdr{display:flex;align-items:center;gap:4px;min-height:44px;margin:0 -12px;flex-shrink:0}
+.hdr .ib{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0}
+.hdr b{font:700 18px/24px var(--display)}
+.sec{font:600 12px/16px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--border);border-top-color:#fff;align-self:center}
+.skel{background:var(--raised);border-radius:6px}
+.toast{position:absolute;left:16px;right:16px;bottom:102px;background:var(--raised);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:70;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.kbd{position:absolute;left:0;right:0;bottom:0;height:300px;background:#1c1c25;border-top:1px solid var(--border);z-index:65;display:grid;grid-template-rows:repeat(4,1fr);padding:8px 4px 40px;gap:8px}
+.kbd div{display:flex;gap:6px;justify-content:center}
+.kbd span{flex:0 0 31px;height:42px;border-radius:6px;background:#3a3a46}
+.kbd .wide{flex:0 0 190px}
+
+/* stream card (src/features/feed/stream-card.tsx) */
+.card-s{position:absolute;top:0;left:0;right:0;bottom:86px;overflow:hidden;background:var(--surface)}
+.ph[data-tab="none"] .card-s{bottom:0}
+.vid{position:absolute;left:0;right:0;overflow:hidden}
+.vid svg{width:100%;height:100%;display:block}
+.vid.full{top:0;bottom:0}
+.vid.fit{top:50%;height:211px;margin-top:-125px}
+.bscrim{position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(rgba(11,11,18,0),rgba(11,11,18,.38) 35%,rgba(11,11,18,.82));pointer-events:none}
+.fhead{position:absolute;top:55px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;z-index:20}
+.tog{display:flex;background:var(--scrim);border-radius:999px;padding:0 4px}
+.tog span{min-height:44px;padding:0 12px;display:flex;align-items:center;font:600 15px/21px var(--ui);color:var(--muted)}
+.tog span.on{color:#fff}
+.bot{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:flex-end;gap:16px;z-index:20}
+.meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.meta .who{display:flex;align-items:center;gap:8px;font:600 15px/21px var(--ui)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:16px}
+.rb{min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12px/16px var(--ui);text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.rb .ic{filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.rb.hot .bub{background:var(--primaryFill)}
+.rb .bub{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(11,11,18,.55)}
+.rb.dis{opacity:.45}
+.fsbtn{position:absolute;right:12px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:var(--scrim);font:600 13px/16px var(--ui);z-index:21}
+/* collapsed chat over the lower third */
+.cov{position:absolute;left:16px;width:252px;display:flex;flex-direction:column;gap:4px;z-index:19}
+.cm{align-self:flex-start;max-width:100%;font:400 14px/19px var(--ui);background:var(--scrim);border-radius:12px;padding:4px 10px}
+.cm b{font-weight:600;color:#D0D0DC;margin-right:4px}
+.cm b.me{color:var(--primaryText)}
+.cm.f1{opacity:.55}.cm.f2{opacity:.8}
+.cin{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:22px;background:rgba(32,32,44,.9);padding:0 6px 0 16px;color:var(--muted);font-size:15px}
+/* chat panel */
+.cpanel{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;display:flex;flex-direction:column;z-index:30}
+.cpanel .ph-h{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--border);min-height:56px}
+.cpanel .ms{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:12px 16px;overflow:hidden;font:400 15px/21px var(--ui)}
+.cpanel .ms b{font-weight:600;color:var(--muted);margin-right:6px}
+.cpanel .ms b.me{color:var(--primaryText)}
+.cpanel .ms .sys{font:500 12px/16px var(--ui);color:var(--muted);text-align:center}
+.cpanel .send{display:flex;align-items:flex-end;gap:8px;padding:8px 12px 12px;border-top:1px solid var(--border)}
+.sendbx{flex:1;min-height:44px;border-radius:22px;background:var(--raised);display:flex;align-items:center;padding:10px 16px;font-size:15px;line-height:21px}
+.sendbtn{width:44px;height:44px;border-radius:22px;background:var(--primaryFill);display:grid;place-items:center;flex-shrink:0}
+.sendbtn.dis{opacity:.4}
+.badge-s{display:inline-block;font:700 10px/1 var(--ui);letter-spacing:.04em;text-transform:uppercase;background:var(--primaryFill);color:#fff;border-radius:4px;padding:2px 4px;margin-right:4px;vertical-align:2px}
+.newpill{align-self:center;display:flex;align-items:center;gap:4px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--primaryFill);font:600 13px/16px var(--ui)}
+/* sheets (mini-profile-sheet.tsx) */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:52}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;padding:8px 24px 50px;display:flex;flex-direction:column;gap:16px;z-index:55}
+.sheet::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--border);align-self:center;margin-bottom:0}
+.sheet .card{background:var(--raised)}
+.fr.landf .an{max-width:640px}
+.fr.landf>.frm{overflow-x:auto;max-width:100%}
+.land>.vid.full{left:72px;right:73px}
+.sheet.side{left:auto;top:0;width:360px;border-radius:20px 0 0 20px;padding:20px 24px 20px}
+.sheet.side::before{display:none}
+.dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;z-index:56;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+/* hearts */
+.hrt{position:absolute;z-index:25;color:var(--live)}
+/* discover */
+.hscroll{display:flex;gap:12px;margin-right:-24px;overflow:hidden;flex-shrink:0}
+.lcard{width:200px;flex-shrink:0;display:flex;flex-direction:column;gap:6px}
+.lcard .th{position:relative;height:112px;border-radius:12px;overflow:hidden}
+.lcard .th .lp{position:absolute;top:8px;left:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;min-height:44px;position:relative}
+.tile .art{height:84px;position:relative;overflow:hidden}
+.tile .art svg{width:100%;height:100%;display:block}
+.tile .nm{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.tile .pin{position:absolute;top:8px;left:8px;font:700 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;background:var(--scrim);padding:4px 6px;border-radius:4px}
+.srow{display:flex;gap:12px;align-items:center;min-height:72px;flex-shrink:0}
+.srow .th{width:112px;height:63px;border-radius:8px;overflow:hidden;position:relative;flex-shrink:0}
+.srow .th .lp{position:absolute;top:4px;left:4px;transform:scale(.85);transform-origin:top left}
+.ghead{margin:-24px -24px 0;padding:56px 24px 16px;display:flex;flex-direction:column;gap:8px}
+/* raids */
+.ringw{position:relative;align-self:center}
+.ringw svg{display:block}
+.stat3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sbox{background:var(--surface);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.sbox b{font:700 22px/28px var(--display)}
+.omg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.om{min-height:76px;border-radius:12px;background:var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 12px/16px var(--ui);border:2px solid transparent;text-align:center}
+.om.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 22%,var(--raised))}
+.om.off{opacity:.45}
+.kgs{display:flex;flex-wrap:wrap;gap:8px}
+
+/* desktop (web) layout, app-tabs.tsx sidebar >= 768 */
+.side{position:absolute;top:0;bottom:0;left:0;width:220px;padding:24px 12px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.side .wm{font:700 22px/28px var(--display);padding:0 12px;margin-bottom:16px}
+.side .nv{min-height:44px;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 12px;font:500 12px/16px var(--ui);font-size:14px;color:var(--muted)}
+.side .nv.on{background:var(--surface);color:var(--primary)}
+.side .nv .gl{width:48px;height:36px;border-radius:12px;background:var(--live);border:2px solid var(--primary);display:grid;place-items:center;margin-left:-4px}
+.side .nv .gl.pulse{box-shadow:0 0 0 4px rgba(255,59,92,.35)}
+.dmain{position:absolute;top:0;bottom:0;left:220px;right:0;overflow:hidden}
+.dchat{position:absolute;top:0;right:0;bottom:0;width:340px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column}
+
+/* design-system board */
+.board{background:var(--bg);color:#fff;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-start}
+.board h4{font:600 12px/16px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.board .grp{display:flex;flex-direction:column;gap:10px;min-width:200px}
+.swt{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3}
+.swt i{width:40px;height:40px;border-radius:8px;border:1px solid #33334a;flex-shrink:0}
+.swt small{color:var(--muted);display:block}
+.tbl{border-collapse:collapse;background:var(--card);border:1px solid var(--rule);font-size:13.5px;margin:8px 0 12px}
+.tbl th,.tbl td{border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--inkm);background:#fff}
+.pass{color:#0B6B52;font-weight:700}.fail{color:#B00030;font-weight:700}
+.plain{max-width:1000px}
+.plain li{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap" style="padding-bottom:0">
+    <h1>GameTime: high-fidelity mockups</h1>
+    <p><span class="badge">P2-DES-04 · #35 · draft for review</span>Go Live, chat, reactions and the action rail, Discover and the game page, report and block, chat filters, and the raid and omen sheets for the two original games. Dec 13, 2026.</p>
+    <p>High fidelity: the app's real tokens (<code>src/theme/tokens.ts</code>), type scale, spacing, radii and components (<code>src/components/ui</code>, the feed card, the Go Live screens). Flows follow <code>docs/wireframes/index.html</code>. The app is dark only for the MVP, so there is no light theme here. Screens already built keep their built copy and layout; differences I recommend are marked in yellow under the frame.</p>
+    <p>Phones are 375 × 812 pt shown at 72%: add <code>?real</code> to see them at 100%, <code>?asbuilt</code> to see today's token colours instead of the contrast fixes (see <a href="#a11y">Accessibility</a>), <code>?only=G1</code> for one frame. Review notes and open questions: <code>docs/hifi/REVIEW.md</code>.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#system">Design system</a><a href="#golive">3 · Go Live</a><a href="#watch">2 · Chat, reactions, rail</a><a href="#discover">4 · Discover</a><a href="#safety">Report, block, filters</a><a href="#raids">Raids and omens</a><a href="#web">Web &amp; landscape</a><a href="#a11y">Accessibility &amp; motion</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================================================================== SYSTEM -->
+<section id="system" style="border-top:0">
+  <h2>Design system</h2>
+  <p class="lede">What every frame below is built from. Values are the tokens; components are drawn the way <code>src/components/ui</code> renders them. Frame tags: <span class="st built">Built</span> on <code>main</code>, <span class="st pr">PR</span> open, <span class="st new">New</span> designed here, <span class="st v2">v2</span> cut by a decision.</p>
+  <div class="board" id="SYS">
+    <div class="grp">
+      <h4>Colour (tokens.ts)</h4>
+      <div class="swt"><i style="background:#0B0B12"></i><div><b>background</b> #0B0B12<small>screens, tab bar</small></div></div>
+      <div class="swt"><i style="background:#16161F"></i><div><b>surface</b> #16161F<small>cards, sheets, chat panel</small></div></div>
+      <div class="swt"><i style="background:#20202C"></i><div><b>surfaceRaised</b> #20202C<small>secondary buttons, inputs in sheets</small></div></div>
+      <div class="swt"><i style="background:#2A2A38"></i><div><b>border</b> #2A2A38<small>hairlines, field borders</small></div></div>
+    </div>
+    <div class="grp">
+      <h4>Accents</h4>
+      <div class="swt"><i style="background:#7C5CFF"></i><div><b>primary</b> #7C5CFF<small>focus, selection, active tab</small></div></div>
+      <div class="swt"><i style="background:#FF3B5C"></i><div><b>live</b> #FF3B5C<small>LIVE, Go Live, errors</small></div></div>
+      <div class="swt"><i style="background:#2EF2C3"></i><div><b>mint</b> #2EF2C3<small>success, "sent"</small></div></div>
+      <div class="swt"><i style="background:#A1A1B5"></i><div><b>textSecondary</b> #A1A1B5<small>7.7:1 on background</small></div></div>
+    </div>
+    <div class="grp">
+      <h4>Proposed for contrast</h4>
+      <div class="swt"><i style="background:#6A48F5"></i><div><b>primaryFill</b> #6A48F5<small>buttons with white text, 5.4:1</small></div></div>
+      <div class="swt"><i style="background:#9B82FF"></i><div><b>primaryText</b> #9B82FF<small>violet text on surface, 6.0:1</small></div></div>
+      <div class="swt"><i style="background:#E0204A"></i><div><b>liveFill</b> #E0204A<small>LIVE pill, End stream, 4.7:1</small></div></div>
+    </div>
+    <div class="grp" style="min-width:300px">
+      <h4>Type (Space Grotesk / Inter)</h4>
+      <div class="t-display">display 32/38</div>
+      <div class="t-title">title 22/28</div>
+      <div class="t-heading">heading 18/24</div>
+      <div class="t-body">body 15/21 · <span class="t-strong">bodyStrong</span></div>
+      <div class="t-cap mut">caption 12/16 · <span class="t-stat" style="color:#fff">stat 13/16</span></div>
+    </div>
+    <div class="grp">
+      <h4>Spacing and radius</h4>
+      <div class="t-cap mut">xxs 2 · xs 4 · sm 8 · md 12 · lg 16 · xl 24 · xxl 32 · xxxl 48</div>
+      <div class="row-f" style="align-items:flex-end">
+        <div style="width:40px;height:40px;background:var(--raised);border-radius:6px"></div>
+        <div style="width:40px;height:40px;background:var(--raised);border-radius:12px"></div>
+        <div style="width:40px;height:40px;background:var(--raised);border-radius:20px 20px 0 0"></div>
+        <div style="width:64px;height:40px;background:var(--raised);border-radius:999px"></div>
+      </div>
+      <div class="t-cap mut">sm 6 · md 12 · lg 20 (sheets) · pill</div>
+      <div class="t-cap mut">Touch targets ≥ 44 pt (minTouchTarget)</div>
+    </div>
+    <div class="grp" style="min-width:330px">
+      <h4>Buttons (button.tsx)</h4>
+      <div class="btn">Next: connect OBS</div>
+      <div class="btn b2">Reset stream key</div>
+      <div class="btn live">End stream</div>
+      <div class="btn dis">Next: connect OBS</div>
+    </div>
+    <div class="grp" style="min-width:330px">
+      <h4>Field, chips, pills, avatar</h4>
+      <div class="fld"><span class="t-cap mut">Stream title</span><div class="bx on">Fish vs. chat<span class="caret"></span></div><span class="t-cap mut">12 / 140</span></div>
+      <div class="fld"><span class="t-cap mut">Stream title</span><div class="bx err"><span class="ph-t">Ranked grind to diamond</span></div><span class="t-cap ltx">Add a title.</span></div>
+      <div class="row-f"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="chip" style="--c:#E98A3C">Ringward</span><span class="chip" style="--c:#2EF2C3">The Biosphere Realm</span></div>
+      <div class="row-f"><span class="av">N</span><span class="av s">K</span><span class="av l">P</span></div>
+    </div>
+    <div class="grp">
+      <h4>Action rail (stream-card.tsx)</h4>
+      <div class="row-f" style="gap:14px;align-items:flex-start">
+        <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+        <div class="rb"><i class="ic s28" data-i="heart"></i>3.4K</div>
+        <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+        <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+        <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+      </div>
+      <div class="row-f" style="gap:14px;align-items:flex-start">
+        <div class="rb hot"><span class="bub"><i class="ic s28" data-i="target"></i></span>Raid</div>
+        <div class="rb hot"><span class="bub"><i class="ic s28" data-i="omen"></i></span>Omen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== GO LIVE -->
+<section id="golive">
+  <h2>Flow 3 · Go Live</h2>
+  <p class="lede">Tap Go Live → name the stream, pick a game and orientation → connect OBS with the server and key → the dashboard while live → end → summary. G0–G2 are built on <code>main</code> (#191, #192) and drawn as built; the dashboard is PR #193 (changes requested) and gains chat and filters here; the summary (P3-APP-04) is new. Error copy is from <code>docs/obs-setup.md</code> → "Error copy".</p>
+
+  <div class="row">
+    <figure class="fr" id="G0">
+      <figcaption class="fh"><span class="id">G0</span>16+ gate<span class="st built">Built</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr c" style="gap:16px">
+          <div style="width:88px;height:88px;border-radius:999px;border:2px solid var(--border);display:grid;place-items:center" class="t-title">16+</div>
+          <h3 class="t-title">Streaming is for 16+</h3>
+          <div class="mut">You can watch, chat and follow now. Going live unlocks when you turn 16.</div>
+          <div class="btn">Back to watching</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li><code>go-live-gate.tsx</code>: signed out shows "Sign up to go live" with Sign up / Log in; no birth date asks for it first.</li>
+        <li>Load failure: "Couldn't load Go Live" + Try again (same layout).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G1">
+      <figcaption class="fh"><span class="id">G1</span>Stream setup, empty<span class="st built">Built #191</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">Go live</h3>
+          <div class="mut">You'll stream from OBS on a computer. You can set up here or at gametime-gold.vercel.app/go-live.</div>
+          <div class="fld"><span class="t-cap mut">Stream title</span><div class="bx"><span class="ph-t">Ranked grind to diamond</span></div><span class="t-cap mut">0 / 140</span></div>
+          <div class="col-f">
+            <div class="t-heading">Game</div>
+            <div class="fld"><span class="t-cap mut">Search games</span><div class="bx"><span class="ph-t">Search games</span></div></div>
+            <div class="row-f" style="flex-wrap:wrap">
+              <span class="gpick" style="--c:#E98A3C">Ringward</span>
+              <span class="gpick" style="--c:#B388FF">Kart Racing</span>
+              <span class="gpick" style="--c:#2EF2C3">The Biosphere Realm</span>
+              <span class="gpick" style="--c:#FF3B5C">Arena Shooter</span>
+              <span class="gpick" style="--c:#FF9F1C">Battle Royale</span>
+              <span class="gpick" style="--c:#4CAF50">Block Builder</span>
+              <span class="gpick" style="--c:#3D8BFF">MOBA</span>
+              <span class="gpick" style="--c:#E040FB">Fighting</span>
+              <span class="gpick" style="--c:#FFD60A">Puzzle</span>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Favorite games first (account and device picks), then the list order. Search filters as you type; "No games match "…"." when empty.</li>
+        <li>Title 1–140 characters; the error shows after the field loses focus.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G1b">
+      <figcaption class="fh"><span class="id">G1b</span>Setup, ready (scrolled)<span class="st built">Built #191</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr" style="justify-content:flex-end">
+          <div class="fld"><span class="t-cap mut">Stream title</span><div class="bx">Fish vs. chat, round two</div><span class="t-cap mut">24 / 140</span></div>
+          <div class="col-f">
+            <div class="t-heading">Game</div>
+            <div class="row-f" style="flex-wrap:wrap">
+              <span class="gpick sel" style="--c:#E98A3C"><i class="ic s16" data-i="check"></i>Ringward</span>
+              <span class="gpick" style="--c:#B388FF">Kart Racing</span>
+              <span class="gpick" style="--c:#2EF2C3">The Biosphere Realm</span>
+              <span class="gpick" style="--c:#FF3B5C">Arena Shooter</span>
+              <span class="gpick" style="--c:#FF9F1C">Battle Royale</span>
+              <span class="gpick" style="--c:#4CAF50">Block Builder</span>
+              <span class="gpick" style="--c:#3D8BFF">MOBA</span>
+              <span class="gpick" style="--c:#E040FB">Fighting</span>
+              <span class="gpick" style="--c:#FFD60A">Puzzle</span>
+              <span class="gpick" style="--c:#00BCD4">Mobile Strategy</span>
+              <span class="gpick" style="--c:#A1A1B5">Just Chatting</span>
+            </div>
+          </div>
+          <div class="col-f">
+            <div class="t-heading">Orientation</div>
+            <div class="row-f" style="align-items:stretch">
+              <div class="card grow" style="border:2px solid var(--border);gap:4px;padding:12px"><i class="ic mut" data-i="desktop"></i><span class="t-strong">Landscape</span><span class="t-cap mut">PC, console, browser</span></div>
+              <div class="card grow" style="border:2px solid var(--primary);background:var(--raised);gap:4px;padding:12px"><i class="ic" data-i="phone"></i><span class="t-strong">Portrait</span><span class="t-cap mut">Phone</span></div>
+            </div>
+            <div class="t-cap mut">Ringward streams in portrait, so we picked it for you.</div>
+          </div>
+          <div class="btn">Next: connect OBS</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Next is disabled (40% opacity) until there's a title and a game; it reads "Setting up…" while saving. Save failure: red "Couldn't create your stream. Check your connection and try again."</li>
+        <li class="diff"><b>Recommend:</b> picking an original game pre-selects its orientation (Ringward portrait, The Biosphere Realm landscape) with the caption line. Built: always defaults to Landscape.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G2">
+      <figcaption class="fh"><span class="id">G2</span>Connect OBS, waiting<span class="st built">Built #192</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">Stream created</h3>
+          <div class="mut">It goes live in the feed as soon as OBS connects.</div>
+          <div class="card">
+            <div class="row-f" style="gap:4px"><span class="dot"></span><span class="t-cap mut">Waiting for OBS…</span></div>
+            <div class="t-heading">Fish vs. chat, round two</div>
+            <span class="chip" style="--c:#E98A3C">Ringward</span>
+            <span class="t-cap mut">Portrait: Phone</span>
+          </div>
+          <h3 class="t-title">Connect OBS</h3>
+          <div class="mut">You stream from a computer with OBS. Set it up once, then every stream is one click.</div>
+          <div class="card line" style="padding:12px"><span class="t-strong">Go Live here first, then OBS. Keep this screen open and click Start Streaming in OBS only after you've tapped Go Live.</span></div>
+          <div class="card" style="gap:12px">
+            <div class="fld"><span class="t-cap mut">Server</span><div class="row-f"><span class="grow clip" style="font-weight:500">rtmps://a1b2c3.global-contribute.live-video.net:443/app/</span><span class="lnk">Copy</span></div></div>
+            <div class="fld"><span class="t-cap mut">Stream key</span><div class="row-f"><span class="grow clip" style="font-weight:500;letter-spacing:2px">••••••••••••••••</span><span class="lnk">Show</span><span class="lnk">Copy</span></div></div>
+            <span class="t-cap mut">This key lets anyone stream as you. Don't share it or show it on stream. If it leaks, reset it.</span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Server and key load from <code>create-live-stream</code>; spinner "Loading your stream key"; failure: "Couldn't load your server and stream key. Check your connection and try again." + Try again.</li>
+        <li>The webhook flips the stream to <code>live</code> and this screen becomes the dashboard (G3) by itself.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G2b">
+      <figcaption class="fh"><span class="id">G2b</span>Key shown, reset asks first<span class="st built">Built #192</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr" style="justify-content:flex-end">
+          <div class="card" style="gap:12px">
+            <div class="fld"><span class="t-cap mut">Server</span><div class="row-f"><span class="grow clip" style="font-weight:500">rtmps://a1b2c3.global-contribute.live-video.net:443/app/</span><span class="lnk">Copy</span></div></div>
+            <div class="fld"><span class="t-cap mut">Stream key</span><div class="row-f"><span class="grow clip" style="font-weight:500">sk_us-west-2_Xq81…f3Lk</span><span class="lnk">Hide</span><span class="lnk">Copied</span></div></div>
+            <span class="t-cap mut">This key lets anyone stream as you. Don't share it or show it on stream. If it leaks, reset it.</span>
+            <div class="col-f">
+              <div>Reset your stream key? Your old key stops working. You'll need to paste the new one into OBS.</div>
+              <div class="btn live">Reset key</div>
+              <div class="btn b2">Cancel</div>
+            </div>
+          </div>
+          <div class="step"><span class="num">1</span><div class="grow"><b>Get OBS.</b> Download OBS Studio from obsproject.com and install it. Skip the setup wizard.</div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Hidden as 16 dots until Show; never logged. Copy buttons are web only (native shows selectable text), "Copied" for 2 s.</li>
+        <li>Reset failure: red "Couldn't reset your key. Try again." in the same card.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G2c">
+      <figcaption class="fh"><span class="id">G2c</span>OBS steps, cancel<span class="st pr">Built #192 + PR #193</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr" style="justify-content:flex-end;gap:12px">
+          <div class="btn b2">Reset stream key</div>
+          <div class="step"><span class="num">1</span><div class="grow"><b>Get OBS.</b> Download OBS Studio from obsproject.com and install it. Skip the setup wizard.</div></div>
+          <div class="step"><span class="num">2</span><div class="grow"><b>Set the size.</b> In OBS, open Settings → Video. Set Base (Canvas) to 1080x1920 and Output (Scaled) to 720x1280. Set FPS to 30.</div></div>
+          <div class="step"><span class="num">3</span><div class="grow"><b>Set the quality.</b> Settings → Output → Output Mode: Advanced. Set Rate Control to CBR, Bitrate to 2500 Kbps and Keyframe Interval to 2.</div></div>
+          <div class="step"><span class="num">4</span><div class="grow"><b>Paste your server and key.</b> Settings → Stream. Choose Service: Custom. Paste the Server and Stream Key from this screen. Click OK.</div></div>
+          <div class="step"><span class="num">5</span><div class="grow"><b>Add your game.</b> In Sources, click + and choose Window Capture. Pick the window your game is in.<div class="t-cap mut" style="margin-top:4px">Playing Ringward? Use a tall browser window. Press G to see what fits on a phone.</div></div></div>
+          <div class="step"><span class="num">6</span><div class="grow"><b>Go live.</b> With this screen open, click Start Streaming in OBS. This screen turns into your dashboard in a few seconds.</div></div>
+          <div class="t-cap mut">Streams are sent at up to 720p.</div>
+          <div class="btn b2">Cancel this stream</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Steps come from <code>obs-guide.ts</code> (= <code>docs/obs-setup.md</code>); canvas follows the orientation: 1920x1080 landscape, 1080x1920 portrait.</li>
+        <li>"Cancel this stream" (#193) asks "Cancel this stream? You can set up a new one right away." · Keep it / Cancel stream.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G2d">
+      <figcaption class="fh"><span class="id">G2d</span>Still waiting after 60 s<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">Stream created</h3>
+          <div class="card">
+            <div class="row-f" style="gap:4px"><span class="dot"></span><span class="t-cap mut">Waiting for OBS…</span></div>
+            <div class="t-heading">Fish vs. chat, round two</div>
+            <span class="chip" style="--c:#E98A3C">Ringward</span>
+          </div>
+          <div class="card" style="gap:12px;border:1px solid var(--border)">
+            <div class="row-f"><i class="ic ltx" data-i="warn"></i><span class="t-heading">OBS can't connect</span></div>
+            <div class="mut">OBS couldn't sign in with this server and stream key. Copy both from this screen and paste them into OBS's Settings → Stream again.</div>
+            <div class="btn">Copy key</div>
+            <div class="btn b2">Copy server</div>
+            <div class="t-cap mut">Reset your key recently? Paste the new one: the old key no longer works.</div>
+          </div>
+          <div class="card" style="padding:12px 16px"><span class="t-cap mut">Started OBS before you tapped Go Live? Click Stop Streaming in OBS, wait 10 seconds, then Start Streaming again.</span></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Copy from <code>docs/obs-setup.md</code> → "Wrong stream key or server" and "OBS not connected". Shown under the status card after 60 s still <code>pending</code> (the doc's open question 1).</li>
+        <li>Native (no clipboard yet): the buttons become "Show key" and scroll to the key card.</li>
+      </ul>
+    </figure>
+  </div>
+
+  <div class="row">
+    <figure class="fr" id="G3">
+      <figcaption class="fh"><span class="id">G3</span>Live dashboard<span class="st pr">PR #193 + new chat</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go" data-pulse="1">
+        <div class="scr" style="gap:14px">
+          <div class="row-f" style="gap:12px"><span class="lp"><span class="l">LIVE</span></span><span class="t-heading">42:13</span><span class="grow"></span><span class="t-cap mut">● 720p</span></div>
+          <h3 class="t-display">You're live</h3>
+          <div class="row-f" style="gap:24px">
+            <div><div class="t-title">23</div><div class="t-cap mut">watching</div></div>
+            <div><div class="t-title">31</div><div class="t-cap mut">peak</div></div>
+            <div><div class="t-title">210</div><div class="t-cap mut">hearts</div></div>
+          </div>
+          <div class="card" style="padding:12px 16px"><div class="t-heading">Fish vs. chat, round two</div><span class="chip" style="--c:#E98A3C">Ringward</span></div>
+          <div class="card" style="padding:0;gap:0;flex:1;min-height:0">
+            <div class="row-f" style="padding:8px 8px 8px 16px;border-bottom:1px solid var(--border)"><span class="t-heading grow">Chat</span><span class="lnk" style="font-size:13px">Filters: on</span></div>
+            <div class="col-f" style="flex:1;justify-content:flex-end;padding:10px 16px;gap:8px;overflow:hidden;font-size:14px;line-height:19px">
+              <div><b class="mut">kartqueen</b> that bonk was huge</div>
+              <div><b class="mut">scroller</b> first time here 👋</div>
+              <div><b class="mut">combo_king</b> slot 3 every time lol</div>
+              <div><b class="ptx"><span class="badge-s">You</span>nova</b> chat you're relentless</div>
+            </div>
+            <div class="row-f" style="padding:0 8px 8px 8px"><div class="sendbx" style="color:var(--muted)">Chat as nova…</div><span class="sendbtn dis"><i class="ic s20" data-i="send"></i></span></div>
+          </div>
+          <div class="btn b2">End stream</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Duration and viewer count tick live (Realtime on the stream row); the Go Live tab pulses (static ring with reduced motion).</li>
+        <li class="diff"><b>Recommend:</b> fill #193's "Chat is coming soon" card with the real chat and send box (P3-APP-05 #43), add peak and hearts next to watching, and a "Filters" link to P6 (P3-APP-13 asks for it on the dashboard).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G3b">
+      <figcaption class="fh"><span class="id">G3b</span>10 minutes left<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go" data-pulse="1">
+        <div class="scr" style="gap:14px">
+          <div class="row-f" style="gap:12px"><span class="lp"><span class="l">LIVE</span></span><span class="t-heading">3:50:02</span></div>
+          <div class="card warn" style="flex-direction:row;gap:10px;padding:12px"><i class="ic ltx" data-i="time"></i><div>10 minutes left. Streams end at 4 hours; start a new one from Go Live to keep going.</div></div>
+          <h3 class="t-display">You're live</h3>
+          <div class="row-f" style="gap:24px">
+            <div><div class="t-title">9</div><div class="t-cap mut">watching</div></div>
+            <div><div class="t-title">31</div><div class="t-cap mut">peak</div></div>
+            <div><div class="t-title">512</div><div class="t-cap mut">hearts</div></div>
+          </div>
+          <div class="card" style="padding:12px 16px"><div class="t-heading">Fish vs. chat, round two</div><span class="chip" style="--c:#E98A3C">Ringward</span></div>
+          <div class="card" style="flex:1;justify-content:center;align-items:center;text-align:center">
+            <i class="ic s28 mut" data-i="chat"></i><div class="t-strong">No messages yet</div><div class="t-cap mut">Say hi to get chat going.</div>
+          </div>
+          <div class="btn b2">End stream</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Banner from <code>docs/obs-setup.md</code> (optional, its open question 2) at 3 h 50 m of the 4-hour cap (decision 028); announced once to screen readers.</li>
+        <li>Empty chat state, also what viewers see in the panel.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G4">
+      <figcaption class="fh"><span class="id">G4</span>End stream, confirm<span class="st pr">PR #193</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go" data-pulse="1">
+        <div class="scr" style="gap:14px;justify-content:flex-end">
+          <div class="card" style="padding:12px 16px"><div class="t-heading">Fish vs. chat, round two</div><span class="chip" style="--c:#E98A3C">Ringward</span></div>
+          <div class="card" style="flex:1;padding:12px 16px;justify-content:flex-end;font-size:14px;line-height:19px;gap:8px;min-height:0;overflow:hidden">
+            <div><b class="mut">kartqueen</b> gg that was close</div>
+            <div><b class="mut">combo_king</b> one more round??</div>
+          </div>
+          <div class="card" style="gap:12px">
+            <h3 class="t-heading">End your stream?</h3>
+            <div class="mut">Your 23 viewers move on to the next stream. Stop OBS too, or it keeps sending video.</div>
+            <div class="btn b2">Keep streaming</div>
+            <div class="btn live">End stream</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>As built in #193: an inline card, Keep streaming first so a stray tap doesn't end it. "Ending…" while it runs; failure: "Couldn't end the stream. Try again."</li>
+        <li>Stopping in OBS also ends it (webhook) and goes straight to G5.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G5">
+      <figcaption class="fh"><span class="id">G5</span>End-of-stream summary<span class="st new">New · P3-APP-04</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">Nice stream!</h3>
+          <div class="mut">Click Stop Streaming in OBS too, or it keeps sending video.</div>
+          <div class="card" style="padding:12px 16px"><div class="t-heading">Fish vs. chat, round two</div><span class="chip" style="--c:#E98A3C">Ringward</span></div>
+          <div class="stat3">
+            <div class="sbox"><b>1:12:40</b><span class="t-cap mut">streamed</span></div>
+            <div class="sbox"><b>31</b><span class="t-cap mut">peak viewers</span></div>
+            <div class="sbox"><b>+4</b><span class="t-cap mut">new followers</span></div>
+            <div class="sbox"><b>186</b><span class="t-cap mut">chat messages</span></div>
+            <div class="sbox"><b>210</b><span class="t-cap mut">reactions</span></div>
+          </div>
+          <div class="grow"></div>
+          <div class="btn">Go live again</div>
+          <div class="btn b2">Done</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>From <code>get_stream_summary</code> (P3-DATA-05). Loading: the boxes show "–"; error: "Couldn't load your stats." + Try again, buttons still work.</li>
+        <li>Done → own profile, where the stream is under Recent streams. Go live again → G1 with the same game.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="G5b">
+      <figcaption class="fh"><span class="id">G5b</span>Ended: OBS disconnected / time limit<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="go">
+        <div class="scr">
+          <h3 class="t-display">OBS disconnected</h3>
+          <div class="mut">We lost your video, so the stream ended. Check your connection, then start a new stream from Go Live.</div>
+          <div class="stat3">
+            <div class="sbox"><b>38:05</b><span class="t-cap mut">streamed</span></div>
+            <div class="sbox"><b>12</b><span class="t-cap mut">peak viewers</span></div>
+          </div>
+          <div class="btn">Go Live again</div>
+          <div class="btn b2">Done</div>
+          <div class="hr" style="height:1px;background:var(--border);margin:8px 0"></div>
+          <h3 class="t-title">Stream ended: time limit</h3>
+          <div class="mut">Streams can last up to 4 hours, so we ended this one. Click Stop Streaming in OBS, then start a new stream from Go Live to keep going.</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Two variants of G5's header, copy from <code>docs/obs-setup.md</code>: ended without End stream (before the cap) or at the cap (<code>ended_at − started_at</code> ≥ 4 h). Same stats and buttons as G5.</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== WATCH -->
+<section id="watch">
+  <h2>Flow 2 · Chat, reactions and the action rail</h2>
+  <p class="lede">The feed card as built (<code>stream-card.tsx</code>: caption with avatar, name, title and game chip over the bottom ~17%, the rail on the right edge) plus what Phase 3 adds: chat collapsed over the lower third, expanded to a panel, hearts, and the ⋯ menu. Landscape streams stay fitted to width in the vertical feed with a Full screen button (decision 011). Chat is P3-APP-05 #43, reactions P3-APP-06 #44, follow P3-APP-07 #45, signed-out prompts P3-APP-14 #52.</p>
+
+  <div class="row">
+    <figure class="fr" id="W1">
+      <figcaption class="fh"><span class="id">W1</span>Feed card, chat collapsed<span class="st new">Built card + new chat, rail</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#B388FF 15%,var(--bg))">
+          <div class="vid fit" data-v="kart"></div>
+          <div class="fsbtn" style="top:248px"><i class="ic s20" data-i="expand"></i>Full screen</div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="tog"><span>Following</span><span class="on">For You</span></span></div>
+          <div class="cov" style="bottom:148px">
+            <div class="cm f1"><b>blockhead</b>what seed is this?</div>
+            <div class="cm f2"><b>scroller</b>first time here 👋</div>
+            <div class="cm"><b>kartqueen</b>gg that was close</div>
+            <div class="cm"><b class="me"><span class="badge-s">Streamer</span>nova</b>one more cup</div>
+          </div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av">N</span>nova</div>
+              <div>Ranked grind to diamond, then viewer races</div>
+              <span class="chip" style="--c:#B388FF">Kart Racing</span>
+            </div>
+            <div class="rail">
+              <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+              <div class="rb"><i class="ic s28" data-i="heart"></i>3.4K</div>
+              <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+              <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+              <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Last 4 messages on 72% scrim chips over the lower third, above the caption; each fades after ~6 s (reduced motion: no fade, they just drop off). Tap a message or Chat → W2.</li>
+        <li class="diff"><b>Recommend:</b> rail order Follow · Heart · Chat · Sound · More (built: Follow, Sound). Share is cut (decision 032). The Raid or Omen button joins above Follow on original-game streams (RD1, OM1).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W2">
+      <figcaption class="fh"><span class="id">W2</span>Chat expanded<span class="st new">New · P3-APP-05</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="row-f t-strong"><span class="av s">N</span>nova</span></div>
+          <div class="cpanel" style="top:322px">
+            <div class="ph-h"><span class="t-heading grow">Chat</span><span class="t-cap mut">Filters on · Be kind</span><span class="lnk" style="color:#fff"><i class="ic" data-i="down"></i></span></div>
+            <div class="ms">
+              <div><b>kartqueen</b>gg that was close</div>
+              <div><b>blockhead</b>what seed is this?</div>
+              <div><b>scroller</b>first time here 👋</div>
+              <div><b>pixelpilot</b>how do you drift like that</div>
+              <div><b class="me"><span class="badge-s">Streamer</span>nova</b>hold drift, tap boost twice</div>
+              <div class="newpill"><i class="ic s16" data-i="down"></i>12 new messages</div>
+            </div>
+            <div class="send"><div class="sendbx" style="color:var(--muted)">Say something…</div><span class="lnk" style="color:var(--muted)"><i class="ic" data-i="happy"></i></span><span class="sendbtn dis"><i class="ic s20" data-i="send"></i></span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The landscape video moves up so it stays visible; feed swiping pauses while open. Collapse with ⌄, a swipe down or back.</li>
+        <li>Loads recent history, then live messages (Realtime); unsubscribes when the card leaves the screen. Scrolled up → "12 new messages" pill. Blocked users' messages never show.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W2b">
+      <figcaption class="fh"><span class="id">W2b</span>Typing, 300-character limit<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg);bottom:0">
+          <div class="vid" data-v="kart" style="top:56px;height:150px"></div>
+          <div class="cpanel" style="top:214px;bottom:300px;border-radius:20px 20px 0 0">
+            <div class="ph-h"><span class="t-heading grow">Chat</span><span class="lnk" style="color:#fff"><i class="ic" data-i="down"></i></span></div>
+            <div class="ms" style="font-size:14px;line-height:19px;gap:6px">
+              <div><b>pixelpilot</b>how do you drift like that</div>
+              <div><b class="me"><span class="badge-s">Streamer</span>nova</b>hold drift, tap boost twice</div>
+            </div>
+            <div class="send" style="flex-direction:column;align-items:stretch;gap:4px">
+              <div class="row-f" style="align-items:flex-end"><div class="sendbx" style="font-size:14px;line-height:19px">ok so the trick on the last corner is to start drifting before the boost pad, release on the pad, then chain into the shortcut by the waterfall, it took me like a week to get it right and honestly I still miss it half the time lol good luck on the climb tonight<span class="caret"></span></div><span class="sendbtn"><i class="ic s20" data-i="send"></i></span></div>
+              <div class="t-cap ltx" style="text-align:right;padding-right:56px">296 / 300</div>
+            </div>
+          </div>
+          <div class="kbd"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><span></span><span class="wide"></span><span></span></div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>System keyboard (emoji included); the box grows to 4 lines. The counter appears from 250 and turns red near 300; typing stops at 300 (schema limit).</li>
+        <li>Send is disabled for an empty or blank message.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W2c">
+      <figcaption class="fh"><span class="id">W2c</span>Blocked by chat filters<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="row-f t-strong"><span class="av s">N</span>nova</span></div>
+          <div class="cpanel" style="top:322px">
+            <div class="ph-h"><span class="t-heading grow">Chat</span><span class="t-cap mut">Filters on · Be kind</span><span class="lnk" style="color:#fff"><i class="ic" data-i="down"></i></span></div>
+            <div class="ms">
+              <div><b>scroller</b>first time here 👋</div>
+              <div><b>pixelpilot</b>how do you drift like that</div>
+              <div style="opacity:.6"><b class="me">you</b>free skins at kart-skins dot example</div>
+              <div class="row-f" style="gap:6px;margin-top:-6px"><i class="ic s16 ltx" data-i="warn"></i><span class="t-cap ltx grow">Not sent: blocked by the streamer's chat filters</span><span class="lnk" style="font-size:13px">Edit</span></div>
+            </div>
+            <div class="send"><div class="sendbx" style="color:var(--muted)">Say something…</div><span class="lnk" style="color:var(--muted)"><i class="ic" data-i="happy"></i></span><span class="sendbtn dis"><i class="ic s20" data-i="send"></i></span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The trigger from P3-DATA-02 #54 rejects the insert; only the sender sees the line, with the server's message. Edit puts the text back in the box.</li>
+        <li>Other failures: "Not sent. Check your connection." + Retry on the same line.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W2d">
+      <figcaption class="fh"><span class="id">W2d</span>Signed out: sign-up prompt<span class="st new">New · P3-APP-14</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+          <div class="cpanel" style="top:322px">
+            <div class="ph-h"><span class="t-heading grow">Chat</span></div>
+            <div class="ms"><div><b>kartqueen</b>gg that was close</div></div>
+          </div>
+          <div class="dim"></div>
+          <div class="sheet">
+            <h3 class="t-title">Sign up to chat</h3>
+            <div class="mut">Chat, follow and react with a free account. We'll bring you back to this stream.</div>
+            <div class="btn">Sign up</div>
+            <div class="btn b2">Log in</div>
+            <div class="btn ghost">Not now</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>One sheet for chat, follow, heart, report, block, raid and omen; only the title changes ("Sign up to follow nova", "Sign up to raid"…).</li>
+        <li>After sign-up the app returns to the same stream and finishes the action (sends the heart, opens the box).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W2e">
+      <figcaption class="fh"><span class="id">W2e</span>Chat can't load<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="row-f t-strong"><span class="av s">N</span>nova</span></div>
+          <div class="cpanel" style="top:322px">
+            <div class="ph-h"><span class="t-heading grow">Chat</span><span class="lnk" style="color:#fff"><i class="ic" data-i="down"></i></span></div>
+            <div class="ms" style="justify-content:center;align-items:center;text-align:center;gap:12px">
+              <i class="ic s28 mut" data-i="chat"></i>
+              <div class="t-strong">Couldn't load chat</div>
+              <div class="t-cap mut">Check your connection and try again.</div>
+              <div class="btn b2 sm">Try again</div>
+            </div>
+            <div class="send"><div class="sendbx" style="color:var(--muted)">Say something…</div><span class="sendbtn dis"><i class="ic s20" data-i="send"></i></span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Loading: three grey skeleton lines (no shimmer with reduced motion). Empty: "No messages yet · Say hi to get chat going." (as in G3b).</li>
+        <li>Stream ended: the box is replaced by "Chat is closed" and the messages stay.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W3">
+      <figcaption class="fh"><span class="id">W3</span>Double-tap to react<span class="st new">New · P3-APP-06</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#B388FF 15%,var(--bg))">
+          <div class="vid fit" data-v="kart"></div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="tog"><span>Following</span><span class="on">For You</span></span></div>
+          <i class="hrt ic s40" data-i="heartf" style="left:150px;top:330px"></i>
+          <i class="hrt ic s28" data-i="heartf" style="left:170px;top:270px;opacity:.75"></i>
+          <i class="hrt ic s20" data-i="heartf" style="left:140px;top:220px;opacity:.45"></i>
+          <i class="hrt ic s20" data-i="heartf" style="left:318px;top:380px;opacity:.7"></i>
+          <i class="hrt ic s16" data-i="heartf" style="left:330px;top:340px;opacity:.4"></i>
+          <div class="cov" style="bottom:148px">
+            <div class="cm"><b>kartqueen</b>gg that was close</div>
+            <div class="cm"><b>combo_king</b>CLUTCH</div>
+          </div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av">N</span>nova</div>
+              <div>Ranked grind to diamond, then viewer races</div>
+              <span class="chip" style="--c:#B388FF">Kart Racing</span>
+            </div>
+            <div class="rail">
+              <div class="rb"><i class="ic s28" data-i="personcheck"></i>Following</div>
+              <div class="rb"><i class="ic s28 ltx" data-i="heartf"></i>3.4K</div>
+              <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+              <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+              <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Double-tap the video or tap ♥: a heart rises from the tap point (yours larger), others' hearts rise along the rail; haptic tick on native. Client throttle: at most 1 send per 300 ms while held.</li>
+        <li>Reduced motion: no floating hearts; the count under ♥ ticks up and the icon fills.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W4">
+      <figcaption class="fh"><span class="id">W4</span>More (⋯) menu<span class="st new">New · P3-APP-11</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#B388FF 15%,var(--bg))">
+          <div class="vid fit" data-v="kart"></div>
+          <div class="dim"></div>
+          <div class="sheet" style="gap:0;padding-bottom:40px">
+            <div class="t-cap mut" style="margin:8px 0">nova · Ranked grind to diamond</div>
+            <div class="item"><i class="ic mut" data-i="flag"></i>Report stream</div>
+            <div class="item red"><i class="ic" data-i="ban"></i>Block nova</div>
+            <div class="item"><i class="ic mut" data-i="person"></i>View profile</div>
+            <div class="btn b2" style="margin-top:12px">Cancel</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Report stream → R1; Block nova → B1. Signed out → W2d. Esc or a tap on the dim area closes.</li>
+        <li>"Share stream" from the wireframes is gone: share is v2 (decision 032).</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== DISCOVER -->
+<section id="discover">
+  <h2>Flow 4 · Discover and the game page</h2>
+  <p class="lede">Discover → a game tile → the game page → a stream opens the feed filtered to that game. Decision 032 cut the search bar and search results (#48) to v2, so Discover is game tiles plus a "Live now" row. Search results are still drawn once at the end, marked v2, so the layout is ready when it comes back. Discover is P3-APP-08 #46, the game page P3-APP-09 #47, data from P3-DATA-03 #55.</p>
+
+  <div class="row">
+    <figure class="fr" id="D1">
+      <figcaption class="fh"><span class="id">D1</span>Discover<span class="st new">New · P3-APP-08</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="discover">
+        <div class="scr">
+          <h3 class="t-display">Discover</h3>
+          <div class="col-f">
+            <div class="t-heading">Live now</div>
+            <div class="hscroll">
+              <div class="lcard"><div class="th"><div class="vid full" data-v="kart"></div><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span></div><div class="t-strong clip">Ranked grind to diamond</div><div class="t-cap mut clip">nova · Kart Racing</div></div>
+              <div class="lcard"><div class="th"><div class="vid full" data-v="ring"></div><span class="lp"><span class="l">LIVE</span><span class="n">240</span></span></div><div class="t-strong clip">Fish vs. chat, round two</div><div class="t-cap mut clip">pixelpilot · Ringward</div></div>
+            </div>
+          </div>
+          <div class="col-f">
+            <div class="t-heading">Games</div>
+            <div class="tiles">
+              <div class="tile"><div class="art" data-v="ringtile"></div><span class="pin">Original</span><div class="nm"><span class="t-strong">Ringward</span><span class="t-cap"><span class="ltx">●</span> 1 live</span></div></div>
+              <div class="tile"><div class="art" data-v="biotile"></div><span class="pin">Original</span><div class="nm"><span class="t-strong clip">The Biosphere Realm</span><span class="t-cap"><span class="ltx">●</span> 1 live</span></div></div>
+              <div class="tile"><div class="art" data-v="tile" style="--c:#B388FF"></div><div class="nm"><span class="t-strong">Kart Racing</span><span class="t-cap"><span class="ltx">●</span> 4 live</span></div></div>
+              <div class="tile"><div class="art" data-v="tile" style="--c:#FF3B5C"></div><div class="nm"><span class="t-strong">Arena Shooter</span><span class="t-cap"><span class="ltx">●</span> 2 live</span></div></div>
+              <div class="tile"><div class="art" data-v="tile" style="--c:#FFD60A"></div><div class="nm"><span class="t-strong">Puzzle</span><span class="t-cap mut">No one live</span></div></div>
+              <div class="tile"><div class="art" data-v="tile" style="--c:#4CAF50"></div><div class="nm"><span class="t-strong">Block Builder</span><span class="t-cap mut">No one live</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Live now: most viewers first, scrolls sideways; tap → the feed at that stream. Hidden when nobody is live.</li>
+        <li>Tiles: the two originals pinned first, then your favorite games, then by live count; counts refresh every ~30 s. Cover art from <code>games.cover_art_url</code>, else the game's colour.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="D1b">
+      <figcaption class="fh"><span class="id">D1b</span>Discover loading / error<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="discover">
+        <div class="scr">
+          <h3 class="t-display">Discover</h3>
+          <div class="t-heading">Live now</div>
+          <div class="row-f" style="gap:12px;margin-right:-24px;overflow:hidden"><div class="skel" style="width:200px;height:112px;flex-shrink:0;border-radius:12px"></div><div class="skel" style="width:200px;height:112px;flex-shrink:0;border-radius:12px"></div></div>
+          <div class="skel" style="width:160px;height:14px"></div>
+          <div class="card" style="align-items:center;text-align:center;gap:12px;margin-top:24px">
+            <div class="t-heading">Couldn't load Discover</div>
+            <div class="mut">Check your connection and try again.</div>
+            <div class="btn b2 sm">Try again</div>
+          </div>
+          <div class="tiles"><div class="skel" style="height:134px;border-radius:12px"></div><div class="skel" style="height:134px;border-radius:12px"></div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Loading: grey blocks in the shape of the row and tiles (no shimmer with reduced motion). Error replaces whatever failed, inline, with Try again.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="D3">
+      <figcaption class="fh"><span class="id">D3</span>Game page, original game<span class="st new">New · P3-APP-09</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="discover">
+        <div class="scr" style="top:0;padding-top:24px">
+          <div class="ghead" style="background:linear-gradient(color-mix(in srgb,#E98A3C 45%,var(--bg)),var(--bg))">
+            <div class="hdr" style="margin:0 -12px"><span class="ib"><i class="ic" data-i="back"></i></span></div>
+            <h3 class="t-display">Ringward</h3>
+            <div class="t-cap"><span class="ltx">●</span> 2 live · 1.2K watching</div>
+            <div class="mut" style="font-size:14px;line-height:19px">A goldfish in a barrel bats away cannonballs. On a stream, you throw them.</div>
+            <div class="row-f"><div class="btn sm"><i class="ic s20" data-i="open"></i>Play it</div><div class="btn b2 sm grow"><i class="ic s20" data-i="star"></i>Add to my games</div></div>
+          </div>
+          <div class="t-heading">Live now</div>
+          <div class="srow"><div class="th"><div class="vid full" data-v="ring"></div><span class="lp"><span class="l">LIVE</span><span class="n">1.1K</span></span></div><div class="grow"><div class="t-strong clip">Fish vs. chat, round two</div><div class="t-cap mut">pixelpilot · raids on</div></div></div>
+          <div class="srow"><div class="th"><div class="vid full" data-v="ring"></div><span class="lp"><span class="l">LIVE</span><span class="n">94</span></span></div><div class="grow"><div class="t-strong clip">First 2-minute run</div><div class="t-cap mut">scroller · new</div></div></div>
+          <div class="btn b2">Go live with Ringward</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Header in the game's colour mixed into the background so white text keeps ≥ 4.5:1. "Play it" opens <code>games.play_url</code> in the browser (originals only).</li>
+        <li>Rows → the feed filtered to Ringward at that stream (D4). Live streams only (decision 023). Go live with… → G1 with <code>?game=</code>.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="D3b">
+      <figcaption class="fh"><span class="id">D3b</span>Game page, nobody live<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="discover">
+        <div class="scr" style="top:0;padding-top:24px">
+          <div class="ghead" style="background:linear-gradient(color-mix(in srgb,#B388FF 40%,var(--bg)),var(--bg))">
+            <div class="hdr" style="margin:0 -12px"><span class="ib"><i class="ic" data-i="back"></i></span></div>
+            <h3 class="t-display">Kart Racing</h3>
+            <div class="t-cap mut">No one live</div>
+            <div class="row-f"><div class="btn b2 sm"><i class="ic s20" data-i="starf"></i>In my games</div></div>
+          </div>
+          <div class="card" style="align-items:center;text-align:center;gap:12px;padding:24px 16px">
+            <i class="ic s40 mut" data-i="radio"></i>
+            <div class="t-heading">Nobody's playing Kart Racing right now</div>
+            <div class="mut">Check back soon, or be the first.</div>
+            <div class="btn" style="align-self:stretch">Go live with Kart Racing</div>
+          </div>
+          <div class="sec">Usually live</div>
+          <div class="item"><span class="av">K</span><div class="grow"><div class="t-strong">kartqueen</div><div class="t-cap mut">Live 2 h ago</div></div><span class="r"><i class="ic" data-i="fwd"></i></span></div>
+          <div class="item"><span class="av" style="background:#3D8BFF">N</span><div class="grow"><div class="t-strong">nova</div><div class="t-cap mut">Live yesterday</div></div><span class="r"><i class="ic" data-i="fwd"></i></span></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>"In my games" toggles a favorite (signed out: kept on the device, decision 004). Usually-live rows reuse <code>get_usually_live</code> (C0) filtered to the game.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="D4">
+      <figcaption class="fh"><span class="id">D4</span>Feed filtered to a game<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="discover">
+        <div class="card-s" style="background:color-mix(in srgb,#B388FF 15%,var(--bg))">
+          <div class="vid fit" data-v="kart"></div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">302</span></span><span class="tog" style="padding:0 12px 0 0"><span style="color:#fff;padding:0 4px 0 8px"><i class="ic" data-i="back"></i></span><span class="on" style="padding:0">Kart Racing · 2 of 4</span></span></div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av" style="background:#E040FB">K</span>kartqueen</div>
+              <div>Chill races, come say hi</div>
+              <span class="chip" style="--c:#B388FF">Kart Racing</span>
+            </div>
+            <div class="rail">
+              <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+              <div class="rb"><i class="ic s28" data-i="heart"></i>88</div>
+              <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+              <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+              <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Same card as W1; the Following / For You toggle becomes "‹ Kart Racing · 2 of 4" (back → D3). Discover stays the selected tab so the Live tab keeps its place.</li>
+        <li>Past the last stream: "That's everyone playing Kart Racing" + Back to Kart Racing · Watch For You.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="D2">
+      <figcaption class="fh"><span class="id">D2</span>Search results<span class="st v2">v2 · decision 032</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="discover" style="opacity:.85">
+        <div class="scr">
+          <div class="row-f"><div class="fld grow"><div class="bx on"><i class="ic s20 mut" data-i="search"></i>kart<span class="caret"></span></div></div><span class="lnk">Cancel</span></div>
+          <div class="sec">Games</div>
+          <div class="item"><span style="width:36px;height:36px;border-radius:8px;background:#B388FF"></span><div class="grow t-strong">Kart Racing</div><span class="r t-cap"><span class="ltx">●</span>&nbsp;4 live</span></div>
+          <div class="sec">Live streams</div>
+          <div class="srow"><div class="th"><div class="vid full" data-v="kart"></div><span class="lp"><span class="l">LIVE</span></span></div><div class="grow"><div class="t-strong clip">Kart time trials</div><div class="t-cap mut">blockhead · Kart Racing</div></div></div>
+          <div class="sec">Streamers</div>
+          <div class="item"><span class="av" style="background:#E040FB">K</span><div class="grow"><div class="t-strong">kartqueen</div><div class="t-cap mut">302 followers · live</div></div><div class="btn sm">Follow</div></div>
+          <div class="item"><span class="av" style="background:#4CAF50">K</span><div class="grow"><div class="t-strong">kart_kid</div><div class="t-cap mut">12 followers</div></div><div class="btn sm">Follow</div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li><b>Not in the MVP:</b> #48 is cut to v2 and Discover has no search bar. Kept so the layout exists when it returns.</li>
+        <li>Debounced from 2 characters; no results: "Nothing for 'kartt'. Check the spelling or browse games."</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== SAFETY -->
+<section id="safety">
+  <h2>Report, block and chat filters</h2>
+  <p class="lede">One report flow for three targets (stream, user, chat message), blocking from a stream, profile or message, the block list in Settings, and the streamer's chat filters. Report and block are P3-APP-11 #49, filters P3-APP-13 #51 on P3-DATA-02 #54. Signed-out viewers get the sign-up sheet (W2d). Reason list and "Also block" unticked by default are from decision 023.</p>
+
+  <div class="row">
+    <figure class="fr" id="R0">
+      <figcaption class="fh"><span class="id">R0</span>Long-press a chat message<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+          <div class="cpanel" style="top:322px">
+            <div class="ph-h"><span class="t-heading grow">Chat</span></div>
+            <div class="ms"><div><b>kartqueen</b>gg that was close</div><div style="background:var(--raised);border-radius:8px;padding:4px 8px;margin:0 -8px"><b>troll_42</b>[rude message]</div></div>
+          </div>
+          <div class="dim"></div>
+          <div class="sheet" style="gap:0">
+            <div class="t-cap mut" style="margin:8px 0">Message from troll_42</div>
+            <div class="item"><i class="ic mut" data-i="flag"></i>Report message</div>
+            <div class="item red"><i class="ic" data-i="ban"></i>Block troll_42</div>
+            <div class="item"><i class="ic mut" data-i="person"></i>View profile</div>
+            <div class="btn b2" style="margin-top:12px">Cancel</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Screen readers get these as actions on each message (no long-press). On web: right-click or the ⋯ that appears on hover.</li>
+        <li>Your own message: Copy only (no delete in the MVP).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="R1">
+      <figcaption class="fh"><span class="id">R1</span>Report: pick a reason<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="none">
+        <div class="card-s" style="background:var(--bg)"><div class="vid" data-v="kart" style="top:60px;height:211px"></div></div>
+        <div class="dim"></div>
+        <div class="sheet" style="top:150px;gap:0;padding-bottom:42px">
+          <div class="hdr" style="margin:0 -12px 4px"><span class="ib"><i class="ic" data-i="close"></i></span><b class="grow">Report message</b><span class="t-cap mut" style="padding-right:12px">1 of 2</span></div>
+          <div class="mut" style="margin-bottom:4px">Why are you reporting this?</div>
+          <div class="item"><span class="rad"></span>Spam or scam</div>
+          <div class="item"><span class="rad on"></span>Harassment or hate</div>
+          <div class="item"><span class="rad"></span>Sexual content</div>
+          <div class="item"><span class="rad"></span>Violence or threats</div>
+          <div class="item"><span class="rad"></span>Self-harm</div>
+          <div class="item"><span class="rad"></span>Someone under 13</div>
+          <div class="item"><span class="rad"></span>Something else</div>
+          <div class="btn" style="margin-top:12px">Next</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The title names the target: "Report stream", "Report @nova", "Report message". Next is disabled until a reason is picked.</li>
+        <li>Self-harm adds: "If someone is in danger, contact local emergency services." above Next.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="R2">
+      <figcaption class="fh"><span class="id">R2</span>Report: details, also block<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="none">
+        <div class="card-s" style="background:var(--bg)"><div class="vid" data-v="kart" style="top:60px;height:211px"></div></div>
+        <div class="dim"></div>
+        <div class="sheet" style="top:150px;padding-bottom:42px">
+          <div class="hdr" style="margin:0 -12px"><span class="ib"><i class="ic" data-i="back"></i></span><b class="grow">Report message</b><span class="t-cap mut" style="padding-right:12px">2 of 2</span></div>
+          <span class="chip" style="--c:#7C5CFF">Harassment or hate</span>
+          <div class="fld"><span class="t-cap mut">Anything else we should know? (optional)</span><div class="bx" style="min-height:120px;align-items:flex-start;padding-top:12px"><span class="ph-t">Add details</span></div><span class="t-cap mut">0 / 450</span></div>
+          <div class="row-f" style="align-items:flex-start;gap:12px;min-height:44px"><span class="chk"></span><div><div class="t-strong">Also block troll_42</div><div class="t-cap mut">They won't be able to chat in your streams or see you in chat.</div></div></div>
+          <div class="grow"></div>
+          <div class="t-cap ltx">Couldn't send. Try again.</div>
+          <div class="btn">Submit report</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>450 here plus the category stays inside the schema's 500-character <code>reason</code>. On failure the red line shows and the text is kept; "Sending…" while it runs.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="R3">
+      <figcaption class="fh"><span class="id">R3</span>Report sent<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="none">
+        <div class="card-s" style="background:var(--bg)"><div class="vid" data-v="kart" style="top:60px;height:211px"></div></div>
+        <div class="dim"></div>
+        <div class="sheet" style="top:330px;align-items:center;text-align:center;padding-top:16px">
+          <div style="width:64px;height:64px;border-radius:32px;background:rgba(46,242,195,.15);display:grid;place-items:center;margin-top:12px"><i class="ic s28 mtx" data-i="check"></i></div>
+          <h3 class="t-title">Thanks for telling us</h3>
+          <div class="mut">We'll review it. troll_42 won't know who reported them.</div>
+          <div class="grow"></div>
+          <div class="btn" style="align-self:stretch">Done</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Returns to where the report started. If the streamer was blocked, the feed moves to the next stream.</li>
+        <li>Reports are reviewed in the Supabase dashboard within 24 hours (decision 023).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="B1">
+      <figcaption class="fh"><span class="id">B1</span>Block, confirm<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#B388FF 15%,var(--bg))"><div class="vid fit" data-v="kart"></div></div>
+        <div class="dim"></div>
+        <div class="dlg">
+          <h3 class="t-title">Block nova?</h3>
+          <div class="mut">They can't chat in your streams, and you won't see their streams, chat or profile. They aren't told.</div>
+          <div class="btn live">Block</div>
+          <div class="btn b2">Cancel</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Same dialog from the ⋯ menu, a profile, the mini-profile and a chat message. Cancel has default focus.</li>
+        <li>After blocking a streamer the feed skips to the next stream with a toast "Blocked nova · Undo".</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="P4">
+      <figcaption class="fh"><span class="id">P4</span>Settings<span class="st new">New · P3-APP-11</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="profile">
+        <div class="scr" style="gap:4px;padding-top:8px">
+          <div class="hdr"><span class="ib"><i class="ic" data-i="back"></i></span><b>Settings</b></div>
+          <div class="sec">Safety</div>
+          <div class="item"><div class="grow">Blocked accounts</div><span class="r">3<i class="ic s20" data-i="fwd"></i></span></div>
+          <div class="item"><div class="grow">Chat filters for my streams</div><span class="r">On<i class="ic s20" data-i="fwd"></i></span></div>
+          <div class="sec" style="margin-top:12px">App</div>
+          <div class="item"><div class="grow">Reduce motion</div><span class="r">Use system<i class="ic s20" data-i="fwd"></i></span></div>
+          <div class="item"><div class="grow">Rotate landscape streams when I join</div><span class="sw2 on"></span></div>
+          <div class="sec" style="margin-top:12px">About</div>
+          <div class="item"><div class="grow">Terms</div><span class="r"><i class="ic s20" data-i="fwd"></i></span></div>
+          <div class="item"><div class="grow">Community Guidelines</div><span class="r"><i class="ic s20" data-i="fwd"></i></span></div>
+          <div class="item"><div class="grow">Contact the GameTime team</div><span class="r"><i class="ic s20" data-i="fwd"></i></span></div>
+          <div class="item red" style="margin-top:8px"><i class="ic" data-i="logout"></i>Log out</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>A stack screen over Profile (⚙). Chat filters only for 16+ accounts that can stream. Signed out: only App and About.</li>
+        <li>Rotate setting is decision 011's auto-rotate (on by default); contact row is P3-APP-17 #185.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="P5">
+      <figcaption class="fh"><span class="id">P5</span>Blocked accounts<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="profile">
+        <div class="scr" style="gap:8px;padding-top:8px">
+          <div class="hdr"><span class="ib"><i class="ic" data-i="back"></i></span><b>Blocked accounts</b></div>
+          <div class="mut" style="margin-bottom:8px">Blocked people can't chat in your streams, and you won't see their streams, chat or profile. They aren't told.</div>
+          <div class="item"><span class="av" style="background:#5E5E6E">T</span><div class="grow"><div class="t-strong">troll_42</div><div class="t-cap mut">Blocked Dec 10</div></div><div class="btn b2 sm">Unblock</div></div>
+          <div class="item"><span class="av" style="background:#5E5E6E">S</span><div class="grow"><div class="t-strong">spambot9000</div><div class="t-cap mut">Blocked Dec 3</div></div><div class="btn b2 sm">Unblock</div></div>
+        </div>
+        <div class="toast"><span class="grow">Unblocked rude_dude</span><span class="lnk">Undo</span></div>
+      </div></div>
+      <ul class="an">
+        <li>Unblock is immediate with a 5 s Undo toast (stays until dismissed with reduced motion). Empty: "You haven't blocked anyone."</li>
+        <li>Blocking happens elsewhere (W4, R0, R2, profiles); this list is for undoing.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="P6">
+      <figcaption class="fh"><span class="id">P6</span>Chat filters (streamer)<span class="st new">New · P3-APP-13</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="profile">
+        <div class="scr" style="gap:8px;padding-top:8px">
+          <div class="hdr"><span class="ib"><i class="ic" data-i="back"></i></span><b>Chat filters</b></div>
+          <div class="mut" style="margin-bottom:8px">These apply to chat on your streams.</div>
+          <div class="item" style="min-height:64px"><div class="grow"><div class="t-strong">Hide slurs and insults</div><div class="t-cap mut">Our built-in word list</div></div><span class="sw2 on"></span></div>
+          <div class="item" style="min-height:64px"><div class="grow"><div class="t-strong">Hide messages with links</div></div><span class="sw2"></span></div>
+          <div class="t-cap mut" style="margin-top:8px">Filtered messages aren't shown to anyone. The sender sees "Not sent". Changes apply to the next message, even while you're live.</div>
+          <div class="card" style="margin-top:16px;padding:12px 16px"><span class="t-cap mut">Your own blocked words and followers-only chat are coming later.</span></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Also opened from the live dashboard's "Filters" link (G3). A switch saves at once; on failure it flips back with "Couldn't save. Try again."</li>
+        <li>Enforced by the insert trigger (P3-DATA-02), so a modified client can't skip it.</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== RAIDS -->
+<section id="raids">
+  <h2>Raids (Ringward) and omens (The Biosphere Realm)</h2>
+  <p class="lede">Viewers act on an original game from the stream (decision 010, decision 017). The app answers at once; the stream shows the result a few seconds later with the viewer's name on it. Raid sheet P3-APP-15 #106 calls <code>ringward-launch</code>: 12 slots in the same layout as the barrel's rim (slot 0 at the top, clockwise), 4 s cooldown per viewer (decision 030), the host queues at most 8. Omen sheet P3-APP-16 #127 reuses its pieces and calls <code>biosphere-omen</code>: five omen kinds, lightning only with chaos on, 5 s cooldown (<code>docs/game/hosting-and-interaction.md</code>; host side in decision 031, PR #181).</p>
+
+  <div class="row">
+    <figure class="fr" id="RD1">
+      <figcaption class="fh"><span class="id">RD1</span>Ringward stream, Raid on the rail<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s">
+          <div class="vid full" data-v="ring"></div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">1.1K</span></span><span class="tog"><span>Following</span><span class="on">For You</span></span></div>
+          <div class="cov" style="bottom:148px">
+            <div class="cm"><b>combo_king</b>slot 3 every time lol</div>
+            <div class="cm"><b>kartqueen</b>BONK</div>
+          </div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av" style="background:#E98A3C">P</span>pixelpilot</div>
+              <div>Fish vs. chat, round two</div>
+              <span class="chip" style="--c:#E98A3C">Ringward</span>
+            </div>
+            <div class="rail" style="gap:12px">
+              <div class="rb hot"><span class="bub"><i class="ic s28" data-i="target"></i></span>Raid</div>
+              <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+              <div class="rb"><i class="ic s28" data-i="heart"></i>812</div>
+              <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+              <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+              <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Portrait stream, full bleed. Raid sits at the top of the rail in a filled violet circle, label "Raid Ringward, round on". Only on Ringward streams with <code>raids_enabled</code>.</li>
+        <li>Between rounds the button stays but reads "Raid, next round soon" and opens RD5.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="RD2">
+      <figcaption class="fh"><span class="id">RD2</span>Raid sheet, pick a slot<span class="st new">New · P3-APP-15</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s"><div class="vid full" data-v="ring"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="row-f"><div class="grow"><div class="t-title">Raid</div><div class="t-cap mut">Round 2 · 1:12 left</div></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div class="mut">Pick a spot on the barrel. Your cannonball flies in from there with your name on it.</div>
+          <div class="ringw" data-ring='{"sel":-1}'></div>
+          <div class="row-f card" style="flex-direction:row;padding:12px 16px"><i class="ic ptx" data-i="target"></i><span class="grow">Tap a slot to throw.</span></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Slots are 44 pt circles labelled like a clock ("Throw from 3 o'clock"). Taps count only while a round runs.</li>
+        <li>Tap → instant feedback (slot fills, haptic), then the function's answer replaces the status line (RD3/RD4).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="RD3">
+      <figcaption class="fh"><span class="id">RD3</span>Queued, cooldown<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s"><div class="vid full" data-v="ring"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="row-f"><div class="grow"><div class="t-title">Raid</div><div class="t-cap mut">Round 2 · 1:09 left</div></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div class="mut">Pick a spot on the barrel. Your cannonball flies in from there with your name on it.</div>
+          <div class="ringw" data-ring='{"sel":3,"cool":0.3}'></div>
+          <div class="row-f card" style="flex-direction:row;padding:12px 16px"><span data-cd='{"f":0.7,"t":"3"}'></span><div class="grow"><div class="t-strong">Your cannonball is 3rd in line</div><div class="t-cap mut">Watch the stream: it lands in a few seconds.</div></div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The ring around the countdown empties over 4 s (decision 030's cooldown); slots are dimmed until then. Reduced motion: the number counts down, no sweep.</li>
+        <li>Place in line comes from the host's <code>launch_result</code>; until it arrives: "Sent…".</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="RD4">
+      <figcaption class="fh"><span class="id">RD4</span>Raid full<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s"><div class="vid full" data-v="ring"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="row-f"><div class="grow"><div class="t-title">Raid</div><div class="t-cap mut">Round 2 · 0:41 left</div></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div class="mut">Pick a spot on the barrel. Your cannonball flies in from there with your name on it.</div>
+          <div class="ringw" data-ring='{"sel":-1}'></div>
+          <div class="row-f card" style="flex-direction:row;padding:12px 16px"><i class="ic" data-i="warn" style="color:#FFD60A"></i><div class="grow"><div class="t-strong">Raid full</div><div class="t-cap mut">8 cannonballs are already waiting. Try again in a moment.</div></div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The host's queue holds 8 (<code>RAID_QUEUE_MAX</code>). Slots stay tappable; the turn isn't used up.</li>
+        <li>Cooldown refused by the server (429): "Next throw in 2 s" with the same countdown ring.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="RD5">
+      <figcaption class="fh"><span class="id">RD5</span>Between rounds<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s"><div class="vid full" data-v="ring"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="row-f"><div class="grow"><div class="t-title">Raid</div><div class="t-cap mut">Round 2 over</div></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div class="mut">Pick a spot on the barrel. Your cannonball flies in from there with your name on it.</div>
+          <div class="ringw" data-ring='{"sel":-1,"off":true}'></div>
+          <div class="row-f card" style="flex-direction:row;padding:12px 16px"><i class="ic mut" data-i="time"></i><div class="grow"><div class="t-strong">Waiting for the next round</div><div class="t-cap mut">Raids open when pixelpilot starts it.</div></div></div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Slots greyed and not focusable; the sheet stays open and wakes up when the host's round-start event arrives.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="RD6">
+      <figcaption class="fh"><span class="id">RD6</span>Raids off / can't raid<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s"><div class="vid full" data-v="ring"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px;align-items:center;text-align:center">
+          <div class="row-f" style="align-self:stretch"><div class="grow"></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div style="width:64px;height:64px;border-radius:32px;background:var(--raised);display:grid;place-items:center"><i class="ic s28 mut" data-i="target"></i></div>
+          <h3 class="t-title">Raids are off</h3>
+          <div class="mut">pixelpilot turned raids off for now. You can still watch and chat.</div>
+          <div class="btn b2" style="align-self:stretch">OK</div>
+          <div class="t-cap mut" style="margin-top:8px">Blocked by the streamer: "You can't raid this stream" (same layout, no reason given).</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>From <code>raids-off</code> (409) or a host event while open; the rail button disappears afterwards. <code>blocked</code> (403) shows the neutral line instead.</li>
+        <li>Signed out or anonymous: the sign-up sheet (W2d) titled "Sign up to raid". No username yet (<code>no-profile</code>): "Pick a username to raid" → profile.</li>
+      </ul>
+    </figure>
+  </div>
+
+  <div class="row">
+    <figure class="fr" id="OM1">
+      <figcaption class="fh"><span class="id">OM1</span>Biosphere stream, Omen on the rail<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#2EF2C3 12%,var(--bg))">
+          <div class="vid fit" data-v="bio"></div>
+          <div class="fsbtn" style="top:248px"><i class="ic s20" data-i="expand"></i>Full screen</div>
+          <div class="bscrim"></div>
+          <div class="fhead"><span class="lp"><span class="l">LIVE</span><span class="n">86</span></span><span class="tog"><span>Following</span><span class="on">For You</span></span></div>
+          <div class="cov" style="bottom:148px">
+            <div class="cm"><b>blockhead</b>rain on Aldra pls</div>
+            <div class="cm"><b>scroller</b>the herd!!</div>
+          </div>
+          <div class="bot">
+            <div class="meta">
+              <div class="who"><span class="av" style="background:#0E8C6E">S</span>sylvan</div>
+              <div>Gods of the valley, year 214</div>
+              <span class="chip" style="--c:#2EF2C3">The Biosphere Realm</span>
+            </div>
+            <div class="rail" style="gap:12px">
+              <div class="rb hot"><span class="bub"><i class="ic s28" data-i="omen"></i></span>Omen</div>
+              <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+              <div class="rb"><i class="ic s28" data-i="heart"></i>54</div>
+              <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+              <div class="rb"><i class="ic s28" data-i="volume"></i>Sound on</div>
+              <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>The Biosphere Realm streams landscape, so it's fitted to width in the feed; Full screen joins it (L2).</li>
+        <li>Omen shows only with <code>omens_enabled</code> (on by default).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="OM2">
+      <figcaption class="fh"><span class="id">OM2</span>Omen sheet<span class="st new">New · P3-APP-16</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#2EF2C3 12%,var(--bg))"><div class="vid fit" data-v="bio"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="row-f"><div class="grow"><div class="t-title">Send an omen</div><div class="t-cap mut">Year 214 · 4 kingdoms</div></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div class="sec">Kingdom</div>
+          <div class="kgs">
+            <span class="gpick sel" style="--c:#E0B04A">Kingdom of Aldra</span>
+            <span class="gpick" style="--c:#6AA0D8">Realm of Sylve</span>
+            <span class="gpick" style="--c:#C0504D">Hold of Brask</span>
+            <span class="gpick" style="--c:#8E7CC3">Den of Kor</span>
+          </div>
+          <div class="sec">Omen</div>
+          <div class="omg">
+            <div class="om sel"><i class="ic s28" data-i="rain"></i>Rain</div>
+            <div class="om"><i class="ic s28" data-i="harvest"></i>Harvest</div>
+            <div class="om"><i class="ic s28" data-i="festival"></i>Festival</div>
+            <div class="om"><i class="ic s28" data-i="herd"></i>Herd</div>
+            <div class="om off"><i class="ic s28" data-i="bolt"></i>Lightning<i class="ic s16" data-i="lock"></i></div>
+          </div>
+          <div class="t-cap mut">Rain falls on the kingdom: more food. · Lightning needs chaos, which sylvan has off.</div>
+          <div class="btn">Send rain to Kingdom of Aldra</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Kingdoms and allowed omens come from the host's latest <code>state</code> message (every 15 s or on change). Descriptions are the adapter's. Nothing the viewer types reaches the stream.</li>
+        <li>Fallen kingdoms drop out of the list; if the picked one falls, Send is disabled with "That kingdom has fallen. Pick another."</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="OM3">
+      <figcaption class="fh"><span class="id">OM3</span>Omen sent, 5 s cooldown<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#2EF2C3 12%,var(--bg))"><div class="vid fit" data-v="bio"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="row-f"><div class="grow"><div class="t-title">Send an omen</div><div class="t-cap mut">Year 214 · 4 kingdoms</div></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div class="sec">Kingdom</div>
+          <div class="kgs">
+            <span class="gpick sel" style="--c:#E0B04A">Kingdom of Aldra</span>
+            <span class="gpick" style="--c:#6AA0D8">Realm of Sylve</span>
+            <span class="gpick" style="--c:#C0504D">Hold of Brask</span>
+            <span class="gpick" style="--c:#8E7CC3">Den of Kor</span>
+          </div>
+          <div class="sec">Omen</div>
+          <div class="omg" style="opacity:.45">
+            <div class="om sel"><i class="ic s28" data-i="rain"></i>Rain</div>
+            <div class="om"><i class="ic s28" data-i="harvest"></i>Harvest</div>
+            <div class="om"><i class="ic s28" data-i="festival"></i>Festival</div>
+            <div class="om"><i class="ic s28" data-i="herd"></i>Herd</div>
+            <div class="om off"><i class="ic s28" data-i="bolt"></i>Lightning</div>
+          </div>
+          <div class="row-f card" style="flex-direction:row;padding:12px 16px"><span data-cd='{"f":0.8,"t":"4"}'></span><div class="grow"><div class="t-strong"><span class="mtx">✓</span> Rain sent to Kingdom of Aldra</div><div class="t-cap mut">Watch the stream: it arrives in a few seconds.</div></div></div>
+          <div class="btn dis">Next omen in 4 s</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Same status card and countdown ring as RD3, 5 s (<code>viewerCooldownMs</code>). The host may still refuse (its own budget); its <code>omen_result</code> then shows "The gods are busy. Try again soon."</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="OM4">
+      <figcaption class="fh"><span class="id">OM4</span>Omens off / can't send<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:color-mix(in srgb,#2EF2C3 12%,var(--bg))"><div class="vid fit" data-v="bio"></div></div>
+        <div class="dim" style="background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="gap:12px;align-items:center;text-align:center">
+          <div class="row-f" style="align-self:stretch"><div class="grow"></div><span class="lnk" style="color:#fff"><i class="ic" data-i="close"></i></span></div>
+          <div style="width:64px;height:64px;border-radius:32px;background:var(--raised);display:grid;place-items:center"><i class="ic s28 mut" data-i="omen"></i></div>
+          <h3 class="t-title">Omens are off</h3>
+          <div class="mut">sylvan turned omens off for now. You can still watch and chat.</div>
+          <div class="btn b2" style="align-self:stretch">OK</div>
+          <div class="t-cap mut" style="margin-top:8px">Blocked by the streamer: "You can't send omens on this stream".</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Same pattern as RD6: <code>omens-off</code> (409) or the host's state; <code>chaos-off</code> only locks Lightning (OM2). Signed out → "Sign up to send omens".</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== WEB -->
+<section id="web">
+  <h2>Joined landscape, web and tablet</h2>
+  <p class="lede">Decision 011: joining a landscape stream rotates to landscape full screen, with the rail on the right edge and chat over the lower-left; the top bar shrinks to the LIVE pill, viewer count and close. At 768 pt and wider the tabs are a left sidebar (<code>app-tabs.tsx</code>) and chat docks to the right of the stream (P3-APP-05 fills P2-APP-09 #17's column).</p>
+
+  <div class="row">
+    <figure class="fr landf" id="L1">
+      <figcaption class="fh"><span class="id">L1</span>Joined landscape, chat lower-left<span class="st new">New · P2-APP-10 #93</span></figcaption>
+      <div class="frm"><div class="ph land" data-tab="none">
+        <div class="vid full" data-v="kart"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(11,11,18,0),rgba(11,11,18,.7))"></div>
+        <div class="row-f" style="position:absolute;top:16px;left:56px;right:56px;z-index:20"><span class="lp"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="t-strong" style="text-shadow:0 1px 2px #000">nova</span><span class="grow"></span><span class="lnk" style="color:#fff;background:var(--scrim);border-radius:22px"><i class="ic" data-i="close"></i></span></div>
+        <div class="cov" style="left:56px;bottom:20px;width:300px">
+          <div class="cm f2"><b>scroller</b>first time here 👋</div>
+          <div class="cm"><b>kartqueen</b>gg that was close</div>
+          <div class="cm"><b class="me"><span class="badge-s">Streamer</span>nova</b>one more cup</div>
+          <div class="cin" style="width:240px">Say something…</div>
+        </div>
+        <div class="rail" style="position:absolute;right:56px;bottom:16px;gap:10px;z-index:20">
+          <div class="rb"><i class="ic s28" data-i="personadd"></i>Follow</div>
+          <div class="rb"><i class="ic s28" data-i="heart"></i>3.4K</div>
+          <div class="rb"><i class="ic s28" data-i="chat"></i>Chat</div>
+          <div class="rb"><i class="ic s28" data-i="volume"></i>Sound</div>
+          <div class="rb"><i class="ic s28" data-i="more"></i>More</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>Insets keep controls clear of the notch (left) and home indicator. Chat expanded becomes a right-side panel (like L2) instead of a bottom sheet. Close, back or turning upright → the same card in the feed.</li>
+        <li>Reduced motion: the rotation has no transition.</li>
+      </ul>
+    </figure>
+
+    <figure class="fr landf" id="L2">
+      <figcaption class="fh"><span class="id">L2</span>Joined landscape, omen sheet<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph land" data-tab="none">
+        <div class="vid full" data-v="bio"></div>
+        <div class="row-f" style="position:absolute;top:16px;left:56px;z-index:20"><span class="lp"><span class="l">LIVE</span><span class="n">86</span></span><span class="lnk" style="color:#fff;background:var(--scrim);border-radius:22px;margin-left:8px"><i class="ic" data-i="close"></i></span></div>
+        <div class="sheet side" style="gap:10px;padding-right:56px;width:420px">
+          <div class="row-f"><div class="t-title grow">Send an omen</div></div>
+          <div class="kgs">
+            <span class="gpick sel" style="--c:#E0B04A">Kingdom of Aldra</span>
+            <span class="gpick" style="--c:#6AA0D8">Realm of Sylve</span>
+            <span class="gpick" style="--c:#C0504D">Hold of Brask</span>
+          </div>
+          <div class="omg" style="gap:6px">
+            <div class="om sel" style="min-height:64px"><i class="ic" data-i="rain"></i>Rain</div>
+            <div class="om" style="min-height:64px"><i class="ic" data-i="harvest"></i>Harvest</div>
+            <div class="om" style="min-height:64px"><i class="ic" data-i="festival"></i>Festival</div>
+            <div class="om" style="min-height:64px"><i class="ic" data-i="herd"></i>Herd</div>
+            <div class="om off" style="min-height:64px"><i class="ic" data-i="bolt"></i>Lightning</div>
+          </div>
+          <div class="btn">Send rain to Kingdom of Aldra</div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>In landscape the sheets (raid, omen, chat, report) open from the right edge, so the game stays visible on the left.</li>
+      </ul>
+    </figure>
+  </div>
+
+  <div class="row">
+    <figure class="fr wide" id="X1">
+      <figcaption class="fh"><span class="id">X1</span>Desktop web: watching, chat docked right<span class="st new">New · P3-APP-05, P2-APP-09</span></figcaption>
+      <div class="frm"><div class="dk">
+        <div class="side"><div class="wm">GameTime</div>
+          <div class="nv on"><i class="ic" data-i="playf"></i>Live</div>
+          <div class="nv"><i class="ic" data-i="search"></i>Discover</div>
+          <div class="nv" style="color:#fff"><span class="gl"><i class="ic" data-i="add"></i></span>Go Live</div>
+          <div class="nv"><i class="ic" data-i="person"></i>Profile</div>
+        </div>
+        <div class="dmain" style="right:340px;padding:24px 32px;display:flex;flex-direction:column;gap:16px">
+          <div class="row-f"><span class="tog" style="background:var(--surface)"><span>Following</span><span class="on">For You</span></span><span class="grow"></span><span class="btn b2 sm"><i class="ic s20" data-i="up"></i></span><span class="btn b2 sm"><i class="ic s20" data-i="down"></i></span></div>
+          <div style="position:relative;height:369px;border-radius:12px;overflow:hidden"><div class="vid full" data-v="kart"></div><span class="lp" style="position:absolute;top:12px;left:12px"><span class="l">LIVE</span><span class="n">1.2K</span></span><span class="fsbtn" style="top:auto;bottom:12px;right:12px"><i class="ic s20" data-i="mute"></i>Click for sound</span></div>
+          <div class="row-f" style="gap:12px;align-items:flex-start">
+            <span class="av l">N</span>
+            <div class="grow col-f" style="gap:6px"><div class="t-heading">nova</div><div>Ranked grind to diamond, then viewer races</div><span class="chip" style="--c:#B388FF">Kart Racing</span></div>
+            <div class="btn">Follow</div><div class="btn b2"><i class="ic s20" data-i="heart"></i>3.4K</div><div class="btn b2"><i class="ic s20" data-i="more"></i></div>
+          </div>
+        </div>
+        <div class="dchat">
+          <div class="row-f" style="padding:12px 8px 12px 16px;border-bottom:1px solid var(--border)"><span class="t-heading grow">Chat</span><span class="t-cap mut">Filters on · Be kind</span><span class="lnk" style="color:#fff"><i class="ic" data-i="collapse"></i></span></div>
+          <div class="col-f" style="flex:1;justify-content:flex-end;padding:16px;gap:10px">
+            <div><b class="mut">kartqueen</b> gg that was close</div>
+            <div><b class="mut">blockhead</b> what seed is this?</div>
+            <div><b class="mut">scroller</b> first time here 👋</div>
+            <div><b class="mut">pixelpilot</b> how do you drift like that</div>
+            <div><b class="ptx"><span class="badge-s">Streamer</span>nova</b> hold drift, tap boost twice</div>
+          </div>
+          <div class="row-f" style="padding:12px 16px 16px"><div class="sendbx" style="color:var(--muted)">Say something…</div><span class="sendbtn dis"><i class="ic s20" data-i="send"></i></span></div>
+        </div>
+      </div></div>
+      <ul class="an" style="max-width:900px">
+        <li>The phone rail becomes a row under the video; ▲ ▼, the arrow keys or one wheel flick move between streams. Starts muted (autoplay rules); M toggles sound, C focuses chat, Esc closes sheets.</li>
+        <li>Chat docks at 340 pt and ⇥ collapses it. Portrait streams take a 9:16 frame in the same column. Tablet portrait (768–1023) puts chat under the video instead (wireframe X5).</li>
+      </ul>
+    </figure>
+  </div>
+
+  <div class="row">
+    <figure class="fr wide" id="X4">
+      <figcaption class="fh"><span class="id">X4</span>Desktop web: live dashboard<span class="st new">PR #193 layout + new chat</span></figcaption>
+      <div class="frm"><div class="dk">
+        <div class="side"><div class="wm">GameTime</div>
+          <div class="nv"><i class="ic" data-i="play"></i>Live</div>
+          <div class="nv"><i class="ic" data-i="search"></i>Discover</div>
+          <div class="nv on" style="color:#fff"><span class="gl pulse" style="border-color:#fff"><i class="ic" data-i="add"></i></span>Go Live</div>
+          <div class="nv"><i class="ic" data-i="person"></i>Profile</div>
+        </div>
+        <div class="dmain" style="right:340px;display:flex;justify-content:center;padding:32px">
+          <div class="col-f" style="width:560px;gap:16px;padding:0 24px">
+            <div class="row-f" style="gap:12px"><span class="lp"><span class="l">LIVE</span></span><span class="t-heading">42:13</span></div>
+            <h3 class="t-display">You're live</h3>
+            <div class="row-f" style="gap:32px">
+              <div><div class="t-title">23</div><div class="t-cap mut">watching</div></div>
+              <div><div class="t-title">31</div><div class="t-cap mut">peak</div></div>
+              <div><div class="t-title">210</div><div class="t-cap mut">hearts</div></div>
+            </div>
+            <div class="card"><div class="t-heading">Ranked grind to diamond</div><span class="chip" style="--c:#B388FF">Kart Racing</span><span class="t-cap mut">Landscape: PC, console, browser</span></div>
+            <div class="card" style="flex-direction:row;align-items:center"><div class="grow"><div class="t-strong">Chat filters</div><div class="t-cap mut">Slurs and insults hidden · links allowed</div></div><span class="lnk">Change</span></div>
+            <div class="btn b2" style="align-self:flex-start">End stream</div>
+          </div>
+        </div>
+        <div class="dchat">
+          <div class="row-f" style="padding:12px 16px;border-bottom:1px solid var(--border)"><span class="t-heading grow">Your chat</span><span class="t-cap mut">23 here</span></div>
+          <div class="col-f" style="flex:1;justify-content:flex-end;padding:16px;gap:10px">
+            <div><b class="mut">kartqueen</b> gg that was close</div>
+            <div><b class="mut">scroller</b> first time here 👋</div>
+            <div><b class="mut">combo_king</b> CLUTCH</div>
+            <div><b class="ptx"><span class="badge-s">You</span>nova</b> thanks for coming!</div>
+          </div>
+          <div class="row-f" style="padding:12px 16px 16px"><div class="sendbx" style="color:var(--muted)">Chat as nova…</div><span class="sendbtn dis"><i class="ic s20" data-i="send"></i></span></div>
+        </div>
+      </div></div>
+      <ul class="an" style="max-width:900px">
+        <li>Same content as G3 in #193's 560 pt column, with chat docked right like viewers see it. The browser tab title reads "● LIVE · GameTime" so it's easy to find next to OBS.</li>
+        <li class="diff"><b>Recommend:</b> a muted preview of the stream above the stats, as in the wireframe (X4); #193 has none. Pop-out chat stays v2.</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== A11Y -->
+<section id="a11y">
+  <h2>Accessibility and motion</h2>
+  <p class="lede">WCAG AA: 4.5:1 for normal text, 3:1 for large text (≥ 24 px, or ≥ 18.7 px bold) and icons. Measured on the tokens. Three pairs the app uses today fail for small text; the frames above use the proposed values, and <a href="?asbuilt">?asbuilt</a> shows today's.</p>
+  <table class="tbl" id="CT">
+    <tr><th>Text on background</th><th>Used for</th><th>Ratio</th><th>Result</th><th>Proposal</th></tr>
+    <tr><td>#FFFFFF on #0B0B12</td><td>body text</td><td>19.6</td><td class="pass">Pass</td><td></td></tr>
+    <tr><td>#A1A1B5 on #0B0B12 / #16161F / #20202C</td><td>secondary text</td><td>7.7 / 7.1 / 6.4</td><td class="pass">Pass</td><td></td></tr>
+    <tr><td>#FFFFFF on #7C5CFF (primary)</td><td>button labels, 15 px semibold</td><td>4.35</td><td class="fail">Fail</td><td><code>primaryFill</code> #6A48F5: 5.4</td></tr>
+    <tr><td>#7C5CFF on #16161F</td><td>Show / Copy / links on cards</td><td>4.13</td><td class="fail">Fail</td><td><code>primaryText</code> #9B82FF: 6.0 (6.6 on background)</td></tr>
+    <tr><td>#7C5CFF on #0B0B12</td><td>active tab label, 12 px</td><td>4.51</td><td class="pass">Pass (just)</td><td>keep; or #9B82FF</td></tr>
+    <tr><td>#FFFFFF on #FF3B5C (live)</td><td>LIVE pill 13 px bold, End stream, Reset key</td><td>3.48</td><td class="fail">Fail</td><td><code>liveFill</code> #E0204A: 4.7</td></tr>
+    <tr><td>#FF3B5C on #0B0B12 / #16161F</td><td>error text</td><td>5.6 / 5.2</td><td class="pass">Pass</td><td></td></tr>
+    <tr><td>#2EF2C3 on #0B0B12</td><td>success text</td><td>13.6</td><td class="pass">Pass</td><td></td></tr>
+    <tr><td>#FFFFFF on game colour (e.g. Ringward #E98A3C)</td><td>game headers</td><td>2.6</td><td class="fail">Fail</td><td>mix the colour 45% into background (D3) or 20% tint (chips)</td></tr>
+  </table>
+  <ul class="plain">
+    <li><b>Text over video</b> always sits on the bottom scrim or a 72% scrim chip (<code>colors.scrim</code>). Over a white frame that chip is about #4F4F53, where #A1A1B5 drops to 3.2:1, so names in collapsed chat use #D0D0DC (4.8:1) instead; rail icons get a drop shadow, and Raid/Omen a filled circle.</li>
+    <li><b>Targets ≥ 44 pt</b>: rail buttons, raid slots (44 pt circles), omen tiles (76 pt), Copy/Show links, sheet rows (52 pt), switches. Game chips in pickers are 44 pt tall (<code>gpick</code>).</li>
+    <li><b>Screen readers</b>: Raid "Raid Ringward, round on"; slots "Throw from 3 o'clock"; omen tiles "Rain, more food for the kingdom"; status changes (place in line, Raid full, Not sent) are live regions. Chat messages carry Report and Block as actions; long-press is never the only way.</li>
+    <li><b>Reduced motion</b> (system or Settings): no LIVE pulse or Go Live tab pulse (static ring), no floating hearts (count ticks), chat lines drop off instead of fading, cooldown rings show a number without the sweep, no skeleton shimmer, no rotation transition, the Undo toast waits for a tap, no ended-stream countdown.</li>
+    <li><b>Keyboard (web)</b>: ↑ ↓ streams, M mute, C chat, Esc closes sheets, Enter sends; visible focus ring in primary.</li>
+    <li><b>Text size</b>: titles truncate, chat and sheet copy wrap; the raid ring scales with the sheet width, never below 44 pt slots.</li>
+  </ul>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement, q = location.search;
+  if (/[?&]real\b/.test(q)) root.classList.add('real');
+  if (/[?&]asbuilt\b/.test(q)) root.classList.add('asbuilt');
+
+  // ------------------------------------------------------------ icons (24 pt grid, Ionicons-like)
+  var S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var F = 'fill="currentColor"';
+  var I = {
+    play: '<path ' + S + ' d="M7 4.5v15l12-7.5z"/>',
+    playf: '<path ' + F + ' d="M7 4.5v15l12-7.5z"/>',
+    search: '<g ' + S + '><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></g>',
+    add: '<path ' + S + ' stroke-width="2.4" d="M12 5v14M5 12h14"/>',
+    person: '<g ' + S + '><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></g>',
+    personadd: '<g ' + S + '><circle cx="10" cy="8" r="4"/><path d="M2.5 20.5c0-4.2 3.4-6.5 7.5-6.5 1.7 0 3.2.4 4.5 1.1M19 13v6M16 16h6"/></g>',
+    personcheck: '<g ' + S + '><circle cx="10" cy="8" r="4" fill="currentColor"/><path d="M2.5 20.5c0-4.2 3.4-6.5 7.5-6.5 1.7 0 3.2.4 4.5 1.1M15.5 17l2 2 4-4.5"/></g>',
+    heart: '<path ' + S + ' d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+    heartf: '<path ' + F + ' d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+    chat: '<path ' + S + ' d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z"/>',
+    volume: '<g ' + S + '><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g>',
+    mute: '<g ' + S + '><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>',
+    more: '<g ' + F + '><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></g>',
+    flag: '<path ' + S + ' d="M5.5 21V4M5.5 4.5h11l-2.2 4 2.2 4h-11"/>',
+    ban: '<g ' + S + '><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></g>',
+    close: '<path ' + S + ' d="M6 6l12 12M18 6L6 18"/>',
+    back: '<path ' + S + ' d="M15 4.5L7.5 12l7.5 7.5"/>',
+    down: '<path ' + S + ' d="M5.5 9l6.5 6.5L18.5 9"/>',
+    up: '<path ' + S + ' d="M5.5 15l6.5-6.5 6.5 6.5"/>',
+    fwd: '<path ' + S + ' d="M9 4.5l7.5 7.5L9 19.5"/>',
+    check: '<path ' + S + ' stroke-width="2.6" d="M5 12.5l4.5 4.5L19 7.5"/>',
+    desktop: '<g ' + S + '><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/></g>',
+    phone: '<g ' + S + '><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g>',
+    expand: '<path ' + S + ' d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    collapse: '<path ' + S + ' d="M4 5v14M20 12H9M13 8l-4 4 4 4"/>',
+    send: '<path ' + F + ' d="M3.5 11.2L20 4l-5.6 16.5-3-6.6z"/>',
+    happy: '<g ' + S + '><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0"/><path d="M9.2 9.6h.01M14.8 9.6h.01" stroke-width="2.8"/></g>',
+    radio: '<g ' + S + '><circle cx="12" cy="12" r="2"/><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></g>',
+    target: '<g ' + S + '><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g>',
+    omen: '<g ' + F + '><path d="M11 3l1.9 5.3L18 10l-5.1 1.8L11 17l-1.9-5.2L4 10l5.1-1.7z"/><path d="M18.5 14l.9 2.3 2.1.8-2.1.8-.9 2.3-.8-2.3-2.2-.8 2.2-.8z"/></g>',
+    warn: '<g ' + S + '><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><path d="M12 17.2h.01" stroke-width="2.8"/></g>',
+    time: '<g ' + S + '><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></g>',
+    lock: '<g ' + S + '><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.8a3.5 3.5 0 0 1 7 0V11"/></g>',
+    open: '<path ' + S + ' d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
+    star: '<path ' + S + ' d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6-5.1-2.8-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/>',
+    starf: '<path ' + F + ' d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6-5.1-2.8-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/>',
+    logout: '<path ' + S + ' d="M14.5 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4M10 8l-4 4 4 4M6 12h10"/>',
+    rain: '<g ' + S + '><path d="M7 14.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.4A3.3 3.3 0 0 1 17 14.5z"/><path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/></g>',
+    harvest: '<g ' + S + '><path d="M12 21V8"/><path d="M12 8c-2.5 0-4-1.7-4-4 2.5 0 4 1.7 4 4zM12 8c2.5 0 4-1.7 4-4-2.5 0-4 1.7-4 4zM12 13c-2.5 0-4-1.7-4-4 2.5 0 4 1.7 4 4zM12 13c2.5 0 4-1.7 4-4-2.5 0-4 1.7-4 4zM12 18c-2.5 0-4-1.7-4-4 2.5 0 4 1.7 4 4zM12 18c2.5 0 4-1.7 4-4-2.5 0-4 1.7-4 4z"/></g>',
+    festival: '<g ' + S + '><path d="M3 5c6 4 12 4 18 0"/><path d="M6 6.8l1 4.2 2.2-3.3M11 8.2l1 4.3 1.2-4.3M15.2 7.7l1.6 3.4.9-4.3"/><path d="M8 20l1.2-4M12 20v-4M16 20l-1.2-4" opacity=".7"/></g>',
+    herd: '<g ' + F + '><ellipse cx="12" cy="15.5" rx="4.6" ry="4"/><ellipse cx="6" cy="10" rx="1.9" ry="2.4"/><ellipse cx="18" cy="10" rx="1.9" ry="2.4"/><ellipse cx="9.3" cy="6" rx="1.8" ry="2.3"/><ellipse cx="14.7" cy="6" rx="1.8" ry="2.3"/></g>',
+    bolt: '<path ' + F + ' d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z"/>'
+  };
+  document.querySelectorAll('i.ic[data-i]').forEach(function (el) {
+    var p = I[el.getAttribute('data-i')];
+    if (p) el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  });
+
+  // ------------------------------------------------------------ stream "video" (drawn, not real footage)
+  function kart() {
+    return '<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B2DB3"/><stop offset="1" stop-color="#F08AC0"/></linearGradient></defs>' +
+      '<rect width="160" height="48" fill="url(#ks)"/><circle cx="122" cy="20" r="8" fill="#FFE29A" opacity=".9"/>' +
+      '<path d="M0 48L22 30 40 44 62 26 86 46 110 30 134 44 160 32V48z" fill="#3B2A7A"/>' +
+      '<rect y="47" width="160" height="43" fill="#2E7D4A"/><path d="M38 90L74 47h12l36 43z" fill="#3A3A48"/>' +
+      '<path d="M80 50v4M80 58v6M80 69v8M80 82v8" stroke="#fff" stroke-width="1.3"/>' +
+      '<path d="M38 90L74 47M122 90L86 47" stroke="#FF3B5C" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<rect x="70" y="70" width="18" height="10" rx="3" fill="#FF3B5C"/><circle cx="72" cy="80" r="2.4" fill="#111"/><circle cx="86" cy="80" r="2.4" fill="#111"/><circle cx="79" cy="70" r="3" fill="#FFD60A"/>' +
+      '<rect x="84" y="54" width="9" height="5" rx="1.5" fill="#3D8BFF"/><rect x="72" y="50" width="6" height="3.5" rx="1" fill="#4CAF50"/>' +
+      '</svg>';
+  }
+  function ring(hud) {
+    var cx = 45, cy = 82, s = '';
+    for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6 - Math.PI / 2; s += '<line x1="' + (cx + 30 * Math.cos(a)).toFixed(1) + '" y1="' + (cy + 30 * Math.sin(a)).toFixed(1) + '" x2="' + (cx + 34 * Math.cos(a)).toFixed(1) + '" y2="' + (cy + 34 * Math.sin(a)).toFixed(1) + '" stroke="#F3E3C3" stroke-width="1.2"/>'; }
+    return '<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="rs" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1F6E7E"/><stop offset="1" stop-color="#0B2D38"/></radialGradient></defs>' +
+      '<rect width="90" height="160" fill="url(#rs)"/>' +
+      (hud === false ? '' : '<text x="45" y="34" font-size="6" font-weight="800" fill="#F3E3C3" text-anchor="middle" font-family="Georgia,serif" letter-spacing=".6">ROUND 2 · 1:12</text>') +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="32" fill="#46B3D6" stroke="#8A5A2B" stroke-width="7"/>' + s +
+      '<path d="M' + (cx - 26) + ' ' + (cy - 14) + 'A30 30 0 0 1 ' + (cx - 6) + ' ' + (cy - 29) + '" stroke="#F3E3C3" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="9" ry="6" fill="#F28A2E"/><path d="M' + (cx + 8) + ' ' + cy + 'l6 -5v10z" fill="#E06C1A"/><circle cx="' + (cx - 4) + '" cy="' + (cy - 1.5) + '" r="1.4" fill="#111"/>' +
+      '<circle cx="18" cy="52" r="3" fill="#222" stroke="#F3E3C3" stroke-width=".6"/><text x="18" y="46" font-size="3.6" fill="#F3E3C3" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="700">combo_king</text>' +
+      '<circle cx="16" cy="112" r="3" fill="#222" stroke="#F3E3C3" stroke-width=".6"/><text x="17" y="121" font-size="3.6" fill="#F3E3C3" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="700">kartqueen</text>' +
+      '</svg>';
+  }
+  function bio() {
+    return '<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#1F4F7A"/>' +
+      '<path d="M10 20C30 6 70 8 96 12s52 2 58 22-6 40-30 46-64 8-90-2S-6 34 10 20z" fill="#5C8A3E"/>' +
+      '<path d="M60 20l8-10 8 10zM70 22l7-9 7 9z" fill="#8C8C96"/><circle cx="40" cy="52" r="9" fill="#2F5E2C"/><circle cx="118" cy="64" r="8" fill="#2F5E2C"/>' +
+      '<circle cx="46" cy="34" r="16" fill="#E0B04A" opacity=".38"/><circle cx="100" cy="30" r="15" fill="#6AA0D8" opacity=".4"/><circle cx="82" cy="64" r="15" fill="#C0504D" opacity=".38"/><circle cx="130" cy="44" r="11" fill="#8E7CC3" opacity=".4"/>' +
+      '<rect x="44" y="31" width="5" height="5" fill="#F3E3C3"/><rect x="98" y="27" width="5" height="5" fill="#F3E3C3"/><rect x="80" y="61" width="5" height="5" fill="#F3E3C3"/><rect x="128" y="41" width="4" height="4" fill="#F3E3C3"/>' +
+      '<text x="6" y="9" font-size="5.5" font-weight="700" fill="#F3E3C3" font-family="Georgia,serif">Year 214</text></svg>';
+  }
+  var V = { kart: kart, ring: ring, bio: bio };
+  document.querySelectorAll('[data-v]').forEach(function (el) {
+    var v = el.getAttribute('data-v');
+    if (V[v]) el.innerHTML = V[v]();
+    else if (v === 'ringtile') el.innerHTML = ring(false);
+    else if (v === 'biotile') el.innerHTML = bio();
+    else if (v === 'tile') el.style.background = 'linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 35%, #0B0B12))';
+  });
+
+  // ------------------------------------------------------------ raid ring: 12 slots around the barrel, slot 0 at the top
+  document.querySelectorAll('[data-ring]').forEach(function (el) {
+    var o = JSON.parse(el.getAttribute('data-ring')), W = 280, c = W / 2, R = 112, out = '';
+    out += '<circle cx="' + c + '" cy="' + c + '" r="62" fill="#46B3D6" stroke="#8A5A2B" stroke-width="12"' + (o.off ? ' opacity=".45"' : '') + '/>';
+    out += '<ellipse cx="' + c + '" cy="' + c + '" rx="16" ry="11" fill="#F28A2E"' + (o.off ? ' opacity=".45"' : '') + '/><path d="M' + (c + 14) + ' ' + c + 'l11 -9v18z" fill="#E06C1A"' + (o.off ? ' opacity=".45"' : '') + '/><circle cx="' + (c - 7) + '" cy="' + (c - 3) + '" r="2.4" fill="#111"/>';
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6 - Math.PI / 2, x = c + R * Math.cos(a), y = c + R * Math.sin(a), sel = i === o.sel;
+      var dim = o.off || (o.cool && !sel);
+      out += '<line x1="' + (c + 69 * Math.cos(a)).toFixed(1) + '" y1="' + (c + 69 * Math.sin(a)).toFixed(1) + '" x2="' + (c + 88 * Math.cos(a)).toFixed(1) + '" y2="' + (c + 88 * Math.sin(a)).toFixed(1) + '" stroke="' + (sel ? '#9B82FF' : '#3A3A4A') + '" stroke-width="2"/>';
+      out += '<g opacity="' + (dim ? .4 : 1) + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="22" fill="' + (sel ? 'var(--primaryFill)' : '#20202C') + '" stroke="' + (sel ? '#fff' : '#3A3A4A') + '" stroke-width="2"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif">' + (i === 0 ? 12 : i) + '</text></g>';
+    }
+    el.innerHTML = '<svg width="' + W + '" height="' + W + '" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="12 raid slots around the barrel">' + out + '</svg>';
+  });
+  // cooldown ring: f = fraction left
+  document.querySelectorAll('[data-cd]').forEach(function (el) {
+    var o = JSON.parse(el.getAttribute('data-cd')), r = 18, L = 2 * Math.PI * r;
+    el.innerHTML = '<svg width="44" height="44" viewBox="0 0 44 44" style="display:block"><circle cx="22" cy="22" r="' + r + '" fill="none" stroke="#2A2A38" stroke-width="4"/>' +
+      '<circle cx="22" cy="22" r="' + r + '" fill="none" stroke="#9B82FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (L * o.f).toFixed(1) + ' ' + L.toFixed(1) + '" transform="rotate(-90 22 22)"/>' +
+      '<text x="22" y="27" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif">' + o.t + '</text></svg>';
+    el.style.flexShrink = '0';
+  });
+
+  // ------------------------------------------------------------ device chrome: status bar, tab bar, home indicator
+  var TABS = [['live', 'play', 'Live'], ['discover', 'search', 'Discover'], ['go', '', 'Go Live'], ['profile', 'person', 'Profile']];
+  document.querySelectorAll('.ph').forEach(function (ph) {
+    var tab = ph.getAttribute('data-tab');
+    ph.insertAdjacentHTML('afterbegin', '<div class="sb"><span>9:41</span><span class="bt"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px;opacity:.9"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>');
+    if (tab && tab !== 'none') {
+      var h = '<nav class="tb" aria-label="Tabs">';
+      TABS.forEach(function (t) {
+        var on = t[0] === tab;
+        if (t[0] === 'go') h += '<span class="t' + (on ? ' on' : '') + '"><span class="gl' + (ph.getAttribute('data-pulse') ? ' pulse' : '') + '">' + '<svg viewBox="0 0 24 24" width="28" height="28" style="color:#fff">' + I.add + '</svg></span></span>';
+        else h += '<span class="t' + (on ? ' on' : '') + '"><svg viewBox="0 0 24 24" width="24" height="24">' + I[on ? (t[1] === 'play' ? 'playf' : t[1]) : t[1]] + '</svg>' + t[2] + '</span>';
+      });
+      ph.insertAdjacentHTML('beforeend', h + '</nav>');
+    }
+    ph.insertAdjacentHTML('beforeend', '<div class="hi"></div>');
+  });
+
+  // ------------------------------------------------------------ ?only=ID: one frame on its own (screenshots)
+  var m = /[?&]only=([A-Za-z0-9]+)/.exec(q);
+  if (m) {
+    var keep = document.getElementById(m[1]);
+    if (keep) {
+      root.classList.add('only');
+      document.querySelectorAll('.fr,.board,.tbl,.plain').forEach(function (f) { if (f !== keep) f.classList.add('hide'); });
+      document.querySelectorAll('section').forEach(function (s) { if (!s.contains(keep)) s.classList.add('hide'); });
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,11 @@
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
 
 import ProfileScreen from '@/app/(tabs)/profile';
-import { onFollowSaved } from '@/features/feed/api';
+import { onFollowSaved, setFollowing } from '@/features/feed/api';
+import { showProfileEdit } from '@/features/profile/edit-api';
 import { FullProfile } from '@/features/profile/full-profile';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult, type TableQuery } from '@/test/supabase';
 
@@ -64,6 +66,24 @@ describe('Profile tab (P1, P2-APP-06)', () => {
     expect(await screen.findByText('12 followers')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Log out' })).toBeOnTheScreen();
   });
+
+  it('opens edit profile, and shows an edit at once (P2-APP-07)', async () => {
+    answerProfiles();
+    const user = userEvent.setup();
+    await renderWithApp(<ProfileScreen />, { session: fakeSession(VIEWER) });
+
+    await user.press(await screen.findByRole('button', { name: 'Edit profile' }));
+    expect(mockRouter.push).toHaveBeenCalledWith('/profile/edit');
+
+    await act(async () =>
+      showProfileEdit(VIEWER, { username: 'new_me', bio: 'Fresh bio', avatarUrl: null, games: [] }),
+    );
+    expect(screen.getByText('new_me')).toBeOnTheScreen();
+    expect(screen.getByText('Fresh bio')).toBeOnTheScreen();
+    // Someone else's edit changes nothing here.
+    await act(async () => showProfileEdit(ALICE.id, { username: 'alice2', bio: null, avatarUrl: null, games: [] }));
+    expect(screen.getByText('new_me')).toBeOnTheScreen();
+  });
 });
 
 describe('mini-profile sheet (W4)', () => {
@@ -119,5 +139,26 @@ describe('another user’s profile (P2)', () => {
     await waitFor(() => expect(saved).toHaveBeenCalledWith(ALICE.id, true));
     expect(screen.getByText('13 followers')).toBeOnTheScreen();
     stop();
+  });
+
+  it('shows a follow saved somewhere else, such as a feed card (P3-APP-07)', async () => {
+    answerProfiles();
+    await renderWithApp(<FullProfile who={{ username: 'alice' }} showBack />, { session: fakeSession(VIEWER) });
+    expect(await screen.findByRole('button', { name: 'Follow' })).toBeOnTheScreen();
+    expect(screen.getByText('12 followers')).toBeOnTheScreen();
+
+    // A feed card follows Alice: this page's button and count follow along, once.
+    await act(() => setFollowing(VIEWER, ALICE.id, true));
+    await act(() => setFollowing(VIEWER, ALICE.id, true));
+    expect(screen.getByRole('button', { name: 'Following' })).toBeOnTheScreen();
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+
+    // Someone else's follow leaves Alice's page alone.
+    await act(() => setFollowing(VIEWER, BOB.id, true));
+    expect(screen.getByText('13 followers')).toBeOnTheScreen();
+
+    await act(() => setFollowing(VIEWER, ALICE.id, false));
+    expect(screen.getByRole('button', { name: 'Follow' })).toBeOnTheScreen();
+    expect(screen.getByText('12 followers')).toBeOnTheScreen();
   });
 });
