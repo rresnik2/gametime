@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `4a1eb8c HISTORY.md: Reece's merges, #226 and #227 (2026-12-30)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `4ba6ddb HISTORY.md: 16+ leak closed in production (2026-12-30)`
 - **Last updated:** 2026-12-30, 17 Claude Code session(s) in this file
 - **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 signed-out prompts is next; AWS sign-in expired, so IVS not rechecked; only #196 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); found but not fixed: on the web, going back to the feed lands on the first stream; AWS sign-in expired, so IVS not rechecked; only #196, #228 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -40,7 +40,7 @@ The full step-by-step record follows, oldest session first.
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
-| 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 2 |
+| 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 3 |
 
 ## Where each session ended
 
@@ -322,7 +322,9 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The leak is closed. I'll update the records.
+> **Keep your stream when going back to the feed**
+> 
+> I'm proposing the back-to-first-stream bug as its own task, since it already exists on `main`. In the same step I'll finish HISTORY.md while CI runs.
 
 ---
 
@@ -118888,7 +118890,7 @@ git diff 2>/dev/null | grep '^+' | grep -oiE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.
 ## Session: Review Reece's merges; merge #226 and #227
 
 - Transcript id: `72c5562c-51cd-44a7-8e09-65ff0e6838ad`
-- Dates (UTC): 2026-12-31 05:07 → 2026-12-31 05:40
+- Dates (UTC): 2026-12-31 05:07 → 2026-12-31 06:08
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-31 05:07)
@@ -120575,5 +120577,4264 @@ The age-check leak is closed in production: migration 20261230000100 is pushed, 
  }
 ]
 ```
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+8ac78d2 Artifact 5 log: 16+ leak closed in production
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 17 session(s), 5.31 MB; updated 'Review Reece's merges; merge #226 and #227' from 72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+scan
+000000000001
+000000000002
+000000000003
+000000000004
+000000000005
+000000000006
+000000000007
+000000000008
+000000000009
+162268223720
+warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
+4ba6ddb HISTORY.md: 16+ leak closed in production
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:40)
+
+The leak is closed in production. I pushed `20261230000100`, the only migration waiting, and it's now the latest one on the hosted project.
+
+- **Signed-out calls are refused:** the call that returned an answer earlier today now gets a 401, "permission denied for function can_stream".
+- **Signed-in users are refused too:** I confirmed this from production's permissions, not by logging in and trying it. The `create-live-stream` function will still have access once it's deployed.
+- **Creating streams:** the rule now uses the private version of the age check. I didn't create a real stream in production to test it, but CI's database tests passed on this change.
+- **Rest of the API:** the live streams list still loads for signed-out visitors.
+
+The GameTime log and `HISTORY.md` are updated and committed locally, not pushed.
+
+### 🧑 Me (2026-12-31 05:44)
+
+Build #52
+Build the signed-out prompts and open a PR for Reece
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll read how sign-up and the signed-out taps work now, then build the sheet with return-and-finish, test it, and open the PR.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Read auth flow, mockups and signed-out taps",
+  "status": "in_progress"
+ },
+ {
+  "content": "Build sign-up sheet and action hand-off",
+  "status": "pending"
+ },
+ {
+  "content": "Add tests; run lint, typecheck, suite",
+  "status": "pending"
+ },
+ {
+  "content": "Try it in the web build",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR and watch CI",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git fetch -q origin main; git worktree add -q -b feat/signed-out-prompts ../gametime-wt-52 origin/main 2>&1|tail -1; gh issue edit 52 -R rresnik2/gametime --add-assignee SudipKing; cd ../gametime-wt-52; git log --oneline -1; ls -la ../gametime-wt-127/node_modules 2>/dev/null | head -4; ls -ld ../gametime-wt-127/node_modules ../gametime/node_modules; diff -q package-lock.json ../gametime-wt-127/package-lock.json; ls src src/features/* src/app src/app/* | head -190; grep -n '"scripts"' -A28 package.json
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; g(){ git show origin/main:"$1"; }; g src/app/auth/sign-up.tsx; echo =====LOGIN; g src/app/auth/log-in.tsx; echo =====LAYOUT; g src/app/_layout.tsx; git ls-tree -r --name-only origin/main src/features/auth src/features/onboarding src/features/viewer-actions src/features/safety src/components
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git grep -niE 'sign.?up sheet|signed.out|A5|auth hand|completes' origin/main -- docs/hifi docs/wireframes docs/backlog.md docs/decisions AGENTS.md PHASE_3_PLAN.md | cut -c13-420 | head -60; git ls-tree -r --name-only origin/main docs/hifi docs/wireframes | head -40
+```
+
+<details><summary>Result</summary>
+
+```
+https://github.com/rresnik2/gametime/issues/52
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+lrwxrwxrwx 1 Sudip 197121 42 Dec 23 23:57 ../gametime-wt-127/node_modules -> /c/Users/sncha/gametime-wt-49/node_modules
+lrwxrwxrwx 1 Sudip 197121 42 Dec 23 23:57 ../gametime-wt-127/node_modules -> /c/Users/sncha/gametime-wt-49/node_modules
+drwxr-xr-x 1 Sudip 197121  0 Nov 29 21:06 ../gametime/node_modules
+src/app/_layout.tsx
+src/app/onboarding.tsx
+src/app/spike.tsx
+
+src:
+app
+components
+features
+hooks
+lib
+test
+theme
+
+src/app:
+(tabs)
+_layout.tsx
+auth
+dev
+game
+legal
+onboarding.tsx
+profile
+settings
+spike.tsx
+u
+
+src/app/(tabs):
+_layout.tsx
+discover.tsx
+go-live.tsx
+index.tsx
+profile.tsx
+
+src/app/auth:
+_layout.tsx
+log-in.tsx
+sign-up.tsx
+too-young.tsx
+
+src/app/dev:
+player.tsx
+
+src/app/game:
+[slug]
+
+src/app/legal:
+community-guidelines.tsx
+terms.tsx
+
+src/app/profile:
+edit.tsx
+
+src/app/settings:
+blocked.tsx
+chat-filters.tsx
+index.tsx
+
+src/app/u:
+[username].tsx
+
+src/features/auth:
+__tests__
+age-check.ts
+api.ts
+errors.ts
+finish.ts
+session.tsx
+validation.ts
+
+src/features/chat:
+__tests__
+api.ts
+chat-list.ts
+chat-overlay.tsx
+chat-panel.tsx
+use-chat.ts
+
+src/features/discover:
+__tests__
+api.ts
+discover-screen.tsx
+use-discover.ts
+
+src/features/favorites:
+__tests__
+store.ts
+use-favorite-game.ts
+
+src/features/feed:
+__tests__
+api.ts
+cold-start.tsx
+feed-list.ts
+first-frame-timer.ts
+follow.ts
+live-feed.tsx
+stream-card.tsx
+use-feed.ts
+use-playback-allowed.ts
+usually-live.ts
+viewer-heartbeat.ts
+
+src/features/games:
+__tests__
+api.ts
+game-page-api.ts
+game-page.tsx
+game-watch.tsx
+
+src/features/go-live:
+__tests__
+api.ts
+birth-date.ts
+connect-obs.tsx
+eligibility.ts
+format-duration.ts
+go-live-gate.tsx
+ingest.ts
+live-dashboard.tsx
+obs-guide.ts
+stream-setup.tsx
+stream-summary.tsx
+use-own-live.ts
+
+src/features/legal:
+__tests__
+documents.ts
+legal-document-view.tsx
+legal-links.tsx
+
+src/features/omens:
+__tests__
+api.ts
+omen-control.tsx
+omen-sheet.tsx
+use-omens.ts
+
+src/features/onboarding:
+game-tile.tsx
+use-onboarding.ts
+
+src/features/player:
+__tests__
+player-state.ts
+stream-player.tsx
+types.ts
+use-latest.ts
+video-surface.tsx
+video-surface.web.tsx
+
+src/features/profile:
+__tests__
+api.ts
+edit-api.ts
+edit-profile.tsx
+format.ts
+full-profile.tsx
+mini-profile-sheet.tsx
+pick-avatar.ts
+profile-parts.tsx
+use-profile.ts
+
+src/features/raids:
+__tests__
+api.ts
+raid-control.tsx
+raid-sheet.tsx
+use-raid.ts
+
+src/features/reactions:
+__tests__
+hearts.tsx
+use-reactions.ts
+
+src/features
+… [1,808 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { Link, router } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { BirthDateInput } from '@/components/ui/birth-date-input';
+import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/ui/text-field';
+import { hasFailedAgeCheck, rememberFailedAgeCheck } from '@/features/auth/age-check';
+import { isUsernameAvailable } from '@/features/auth/api';
+import { signUpProblem, type AuthProblem } from '@/features/auth/errors';
+import { leaveAuth } from '@/features/auth/finish';
+import {
+  emailError,
+  isUnderMinimumAge,
+  normalizeUsername,
+  passwordError,
+  pickedBirthDateError,
+  usernameError,
+} from '@/features/auth/validation';
+import { migrateToProfile, setPendingMigration } from '@/features/favorites/store';
+import { LegalLinks } from '@/features/legal/legal-links';
+import { getSupabase } from '@/lib/supabase';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+type Availability = 'idle' | 'checking' | 'available' | 'taken' | 'unknown';
+
+/** A2 in the wireframes: email, password, username, birth date and the terms. */
+export default function SignUpScreen() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [usernameInput, setUsernameInput] = useState('');
+  const [birthDate, setBirthDate] = useState<string | null>(null);
+  const [agreed, setAgreed] = useState(false);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [problem, setProblem] = useState<AuthProblem | null>(null);
+  const [checked, setChecked] = useState<{ username: string; result: Availability } | null>(null);
+  const [confirmEmailSent, setConfirmEmailSent] = useState(false);
+
+  const passwordRef = useRef<TextInputInstance>(null);
+  const usernameRef = useRef<TextInputInstance>(null);
+
+  const username = normalizeUsername(usernameInput);
+  const availability: Availability = usernameError(username)
+    ? 'idle'
+    : checked?.username === username
+      ? checked.result
+      : 'checking';
+  const errors = {
+    email: emailError(email),
+    password: [redacted]
+    username: usernameError(username),
+    birthDate: pickedBirthDateError(birthDate, new Date()),
+  };
+
+  // Check the username after a s
+… [16,372 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md:146:| Report and block (app) | P3-APP-11 (#49): `src/features/safety/`. `SafetyProvider` (in `src/app/_layout.tsx` and the tests' `renderWithApp`) owns the ⋯ menu, the report flow and the block dialog, all in one `Modal` whose contents change (iOS can refuse to present a modal while another closes); screens call `useSafety().openActions/report/block`, and signed-out viewers go to `/auth/sign-u
+PHASE_3_PLAN.md:50:signed-out callers, and no real launch or omen has been sent in production yet. `create-live-stream`,
+PHASE_3_PLAN.md:163:  Signed out, follow still opens sign-up; the sign-up sheet is #52
+PHASE_3_PLAN.md:190:  limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
+PHASE_3_PLAN.md:221:| 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-11 report and block · #51 P3-APP-13 filter settings · #56 P3-DATA-04 moderation runbook · #52 P3-APP-14 signed-out prompts · #45 P3-APP-07 follow (partly built in #154/#156: check what's le
+docs/backlog.md:154:- [ ] Signed-out users see the toggle; Following prompts them to sign in
+docs/backlog.md:165:- [ ] Signed-out users on the Profile tab see a sign-up / log-in prompt
+docs/backlog.md:238:- [ ] Works for signed-out callers: no follows; favorite games come from the device (decision 004, local storage) as an optional `favorite_game_ids` parameter, plus viewer count and the small-streamer boost
+docs/backlog.md:239:- [ ] pgTAP tests cover ordering, both modes, blocks and the signed-out case
+docs/backlog.md:389:- [ ] A dropped connection reconnects without ending the round; signed out or offline, solo and local duo are unaffected
+docs/backlog.md:539:- [ ] Send box with the system emoji keyboard; 300-char limit; signed-out users are prompted to sign in
+docs/backlog.md:557:- [ ] Signed-out users get the sign-in prompt
+docs/backlog.md:589:- [ ] Signed-out users are prompted to sign in
+docs/backlog.md:606:#### P3-APP-14 · Signed-out prompts and auth hand-off
+docs/backlog.md:611:- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+docs/backlog.md:612:- [ ] After signing up, the user returns to the same stream and the action completes
+docs/backlog.md:623:- [ ] Signed-out and anonymous viewers get the sign-in prompt (P3-APP-14); a viewer the streamer blocked sees a neutral "You can't raid this stream"
+do
+… [8,280 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; ln -s /c/Users/sncha/gametime-wt-49/node_modules node_modules; diff -q package-lock.json ../gametime-wt-49/package-lock.json && echo lock-same; sed -n 440,480p docs/wireframes/index.html; sed -n 815,850p docs/hifi/index.html; sed -n 48,56p docs/hifi/REVIEW.md; cat src/features/auth/finish.ts src/features/auth/session.tsx src/app/auth/_layout.tsx src/features/viewer-actions/action-sheet.tsx src/features/viewer-actions/game-actions.tsx src/features/safety/safety-provider.tsx; sed -n 600,615p docs/backlog.md
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime/; cd ../gametime-wt-52; cat src/features/feed/live-feed.tsx src/features/feed/follow.ts src/features/chat/chat-panel.tsx`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; cat src/features/reactions/use-reactions.ts | head -56; cat src/features/profile/full-profile.tsx src/features/profile/mini-profile-sheet.tsx src/features/raids/raid-control.tsx src/features/raids/use-raid.ts src/features/viewer-actions/use-host-request.ts
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; ls src/test; cat src/test/*.tsx | head -150; grep -rn "auth/sign-up" src --include=*.test.* ; cat src/features/favorites/store.ts; cat src/features/feed/stream-card.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+Command did not complete within its 120s timeout and was moved to the background (ID: b1dwrhtho). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\b1dwrhtho.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (41.2KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\bsf7s9e52.txt
+
+Preview (first 2KB):
+import Ionicons from '@expo/vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Haptics from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { LivePill } from '@/components/ui/live-pill';
+import { useAuth } from '@/features/auth/session';
+import { ChatPanel } from '@/features/chat/chat-panel';
+import { useChat } from '@/features/chat/use-chat';
+import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { onBlockChange } from '@/features/safety/api';
+import { useSafety } from '@/features/safety/safety-provider';
+import { useReactions } from '@/features/reactions/use-reactions';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { fetchFeedRow } from './api';
+import { EndCard, NobodyLive } from './cold-start';
+import type { FeedItem, FeedMode } from './feed-list';
+import { toggleFollow } from './follow';
+import { createFirstFrameTimer, summarize } from './first-frame-timer';
+import { StreamCard } from './stream-card';
+import { useFeed } from './use-feed';
+import { usePlaybackAllowed } from './use-playback-allowed';
+import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+import { useViewerHeartbeat } from './viewer-heartbeat';
+
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+
+import { useAuth } from '@/features/auth/session';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+/** At most one heart per this many ms, however fast the viewer taps (hi-fi W3). */
+export const REACTION_THROTTLE_MS = 300;
+/** Other viewers' hearts are added to the count this often, so a busy stream doesn't re-render the feed for each. */
+export const COUNT_FLUSH_MS = 500;
+
+export type Reactions = {
+  /** Hearts on this stream so far; undefined until it's known. Approximate while hearts are arriving. */
+  count: number | undefined;
+  /** The viewer has sent a heart since opening this stream. */
+  sent: boolean;
+  signedIn: boolean;
+  /** Sends a heart. False when it didn't: too soon after the last one, or signed out (opens sign-up). */
+  react: () => boolean;
+  /** Calls back for each heart another viewer sends. Returns the function that stops it. */
+  onHeart: (listener: () => void) => () => void;
+};
+
+async function fetchCount(streamId: string): Promise<number> {
+  const { count, error } = await getSupabase()
+    .from('reactions')
+    .select('id', { count: 'exact', head: true })
+    .eq('stream_id', streamId);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+type State = { streamId: string; count: number | undefined; sent: boolean };
+
+/**
+ * One stream's hearts (P3-APP-06): the count, the viewer's own, and everyone else's over Realtime
+ * (`reactions` is in the publication). Only while `active` (the card on screen), like chat. Your
+ * own heart counts at once and is taken back if saving it fails.
+ */
+export function useReactions(streamId: string, active: boolean): Reactions {
+  const { session } = useAuth();
+  const viewerId = session?.user.id;
+  const [state, setState] = useState<State>({ streamId, count: undefined, sent: false });
+  const listeners = useRef(new Set<() => void>());
+  const lastSent = useRef(0);
+  const viewerRef = useRef(viewerId);
+  useEffect(() => {
+    viewerRef.current = viewerId;
+  }, [viewerId]);
+  const instance = useId();
+
+  /** Changes this stream's state, starting it if the last one was for another stream. */
+  const update = useCallback(
+    (change: (s: State) => State) =>
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, useIs
+… [24,960 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+birth-date-input.tsx
+expo-router.tsx
+fixtures.ts
+render.tsx
+setup.ts
+supabase.ts
+import { Text, TextInput } from 'react-native';
+
+import type { BirthDateInputProps } from '@/components/ui/birth-date-input.types';
+
+/**
+ * `BirthDateInput` without the native date wheel: a text field labelled "Birth date" that takes
+ * `YYYY-MM-DD`. Screens under test get a date the same way as from the wheel (`onChange`).
+ *
+ *   jest.mock('@/components/ui/birth-date-input', () => jest.requireActual('@/test/birth-date-input'));
+ */
+export function BirthDateInput({ label = 'Birth date', value, onChange, onBlur, error }: BirthDateInputProps) {
+  return (
+    <>
+      <TextInput
+        accessibilityLabel={label}
+        value={value ?? ''}
+        onChangeText={(text) => onChange(text || null)}
+        onBlur={onBlur}
+      />
+      {error ? <Text>{error}</Text> : null}
+    </>
+  );
+}
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+
+/**
+ * A stand-in for `expo-router` in component tests (P2-OPS-03): no navigator, just `router` methods
+ * to assert on. Swap it in per test file:
+ *
+ *   jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
+ *
+ * `mockRouter`'s functions are cleared before every test (see `src/test/setup.ts`). Set the route's
+ * params with `setSearchParams()`.
+ */
+
+let searchParams: Record<string, string | undefined> = {};
+
+export const mockRouter = {
+  push: jest.fn(),
+  replace: jest.fn(),
+  navigate: jest.fn(),
+  dismissTo: jest.fn(),
+  back: jest.fn(),
+  canGoBack: jest.fn(() => false),
+  setParams: jest.fn(),
+};
+
+export function setSearchParams(params: Record<string, string | undefined>) {
+  searchParams = params;
+}
+
+type PreventRemoveCallback = (options: { data: { action: unknown }; repeat: () => void }) => void;
+let preventRemove: { prevent: boolean; callback?: PreventRemoveCallback } = { prevent: false };
+
+/** What `usePreventRemove` last asked for: whether leaving is blocked now. */
+export function isLeavingPrevented() {
+  return preventRemove.prevent;
+}
+
+/**
+ * Tries to leave the screen (a back gesture, or `router.back()`), as the navigator would: if the
+ * screen prevents it, its callback runs, and `repeat` is the returned mock. Otherwise the screen
+ * just goes back.
+ */
+export function leaveScreen(): jest.Mock {
+  const repeat = jest.fn();
+  if (preventRemove.prevent && preventRemove.callback) preventRemove.
+… [19,943 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:46)
+
+`ln -s` is copying `node_modules` instead of linking it, so that command is stuck on a huge copy. I'll stop it and use a directory junction.
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:TaskStop`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "TaskStop"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; sed -n 440,480p docs/wireframes/index.html; sed -n 815,850p docs/hifi/index.html; sed -n 48,56p docs/hifi/REVIEW.md; cat src/features/auth/finish.ts src/features/auth/session.tsx src/app/auth/_layout.tsx src/features/viewer-actions/action-sheet.tsx src/features/viewer-actions/game-actions.tsx src/features/safety/safety-provider.tsx; sed -n 604,616p docs/backlog.md
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-52; sed -n 44,420p src/features/feed/live-feed.tsx; cat src/features/feed/follow.ts`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-52; sed -n 420,760p src/features/feed/live-feed.tsx; sed -n 1,260p src/features/chat/chat-panel.tsx`
+
+<details><summary>Result</summary>
+
+```
+snapToAlignment="start"
+            decelerationRate="fast"
+            disableIntervalMomentum
+            showsVerticalScrollIndicator={false}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            onEndReached={feed.loadMore}
+            onEndReachedThreshold={2}
+            windowSize={3}
+            initialNumToRender={2}
+            maxToRenderPerBatch={2}
+            removeClippedSubviews={Platform.OS === 'android'}
+            refreshControl={
+              <RefreshControl refreshing={feed.refreshing} onRefresh={refresh} tintColor={colors.text} />
+            }
+          />
+        )}
+
+        <View pointerEvents="box-none" style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
+          <View style={styles.pill}>
+            {active && !active.ended ? (
+              <View style={styles.pillRow}>
+                <LivePill viewerCount={active.viewer_count} />
+                {coldStart ? (
+                  <AppText variant="caption" style={styles.counter}>
+                    {activeIndex + 1} of {items.length} live
+                  </AppText>
+                ) : null}
+              </View>
+            ) : null}
+          </View>
+          {game ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Back to ${game.name}`}
+              onPress={() => backToGame(game)}
+              style={[styles.toggle, styles.gameChip]}>
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
+              <AppText variant="bodyStrong" numberOfLines={1} style={styles.gameName}>
+                {game.name}
+              </AppText>
+              {active ? (
+                <AppText variant="bodyStrong">
+                  {/* The total is only known once every page has loaded. */}
+                  {feed.hasMore ? `· ${activeIndex + 1}` : `· ${activeIndex + 1} of ${items.length}`}
+                </AppText>
+              ) : null}
+            </Pressable>
+          ) : (
+            <View style={styles.toggle} accessibilityRole="tablist">
+              {(['following', 'for_you'] as const).map((m) => (
+                <Pressable
+                  key={m}
+                  onPress={() => {
+                    setActiveId(undefined);
+                    setOnEndCard(false);
+                    setMode(m);
+                  }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: mode === m }}
+                  style={styles.t
+… [14,646 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { useUsuallyLive, type UsuallyLiveRow } from './usually-live';
+import { useViewerHeartbeat } from './viewer-heartbeat';
+
+// Dev only (P2-VID-02, #25): time from a swipe settling to the new card's video playing. Logged as
+// "[feed] first frame N ms" and readable as `globalThis.__feedFirstFrame.summary()`. One timer for
+// every feed: only one card plays at a time.
+const firstFrame = __DEV__ ? createFirstFrameTimer(() => performance.now()) : undefined;
+if (firstFrame) {
+  (globalThis as { __feedFirstFrame?: unknown }).__feedFirstFrame = {
+    samples: firstFrame.samples,
+    reset: firstFrame.reset,
+    summary: () => summarize(firstFrame.samples()),
+  };
+}
+
+const HINT_KEY = 'gametime.swipeHintSeen';
+
+/** From this window width chat is a column beside the stream instead of an overlay (web, tablets). */
+export const CHAT_DOCK_MIN_WIDTH = 1024;
+/** The docked chat column's width. */
+const CHAT_DOCK_WIDTH = 360;
+
+/** The one game a feed is filtered to. */
+export type FeedGame = { id: string; name: string; slug: string };
+
+/**
+ * The Live tab (P2-APP-04): a full-screen, vertically paging feed of live streams. Only the
+ * visible card plays; its neighbours mount their players paused so the next swipe starts fast,
+ * and everything further away has no player at all (P2-VID-02).
+ *
+ * With a `game`, the same feed over that game's page (P3-APP-09, D4): only its streams, a way back
+ * in place of the Following / For You toggle, and an end card after the last one.
+ */
+export function LiveFeed({ game }: { game?: FeedGame } = {}) {
+  const { session } = useAuth();
+  const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
+  const playbackAllowed = usePlaybackAllowed();
+  const [mode, setMode] = useState<FeedMode>('for_you');
+  const gameId = game?.id;
+  const feed = useFeed(mode, playbackAllowed, gameId);
+  const { items, pruneEnded, setFollowed, markEnded, showStream } = feed;
+  // `/?stream=<id>` (a profile's LIVE badge or "Watch live") opens the feed at that stream.
+  const { stream: streamParam } = useLocalSearchParams<{ stream?: string }>();
+  // The streamer whose mini-profile (W4) is open over the feed.
+  const [sheetFor, setSheetFor] = useState<string | null>(null);
+  const [height, setHeight] = useState(0);
+  // The card on screen, remembered with the load it belongs to: after a full reload (log in or
+  // out, retry) the new list starts at the top, so an older choice no longer applies.
+  const [selected, setSelected] = useState<{
+… [15,731 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (36.8KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\bee9ww4bk.txt
+
+Preview (first 2KB):
+  <div class="row">
+
+    <div class="frame" id="A1">
+      <div class="fh"><span class="id">A1</span>Sign-up prompt (sheet)<span class="route">modal over any screen</span></div>
+      <div class="from">From <a href="#W1">W1</a>/<a href="#W2">W2</a>: chat, follow, heart, report · <a href="#G1">Go Live</a> tab</div>
+      <div class="phone" data-tab="live">
+        <div class="backdrop"></div>
+        <div class="video" style="top:140px;height:211px"><span>stream keeps playing</span></div>
+        <div class="dim"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="h2" style="margin-top:6px">Sign up to chat <span class="m in">1</span></div>
+          <div class="muted sm">Chat, follow and send hearts with a free account. You can keep watching without one.</div>
+          <div class="btn" style="margin-top:6px">Sign up</div>
+          <div class="btn alt">Log in</div>
+          <div class="btn textonly">Not now</div>
+          <span class="m" style="right:20px;bottom:160px">2</span>
+        </div>
+      </div>
+      <ol class="notes">
+        <li>The title names what was tapped: "Sign up to chat", "…to follow @nova", "…to send hearts", "…to report", "…to go live".</li>
+        <li>After sign-up or log-in the user returns to the same stream and the action completes (the follow happens, the keyboard opens for chat).</li>
+        <li class="g">Swipe down or "Not now" closes it; the stream keeps playing.</li>
+      </ol>
+    </div>
+
+    <div class="arrow"><span>Sign up</span><i></i></div>
+
+    <div class="frame" id="A2">
+      <div class="fh"><span class="id">A2</span>Sign up, with birth date<span class="route">/auth/sign-up</span></div>
+      <div class="phone" data-tab="none">
+        <div class="scr" style="gap:13px">
+          <div class="hdr"><span class="ib">‹</span><b>Create account</b><span class="ib"></span></div>
+          <div class="lab">Email</div><div class="field on">nova.fan@example.com</div>
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `b1dwrhtho`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: b1dwrhtho (cd /c/Users/sncha/gametime-wt-52; ln -s /c/Users/sncha/gametime-wt-49/node_modules node_modules; diff -q package-lock.json ../gametime-wt-49/package-lock.json && echo lock-same; sed -n 440,480p docs/wireframes/index.html; sed -n 815,850p docs/hifi/index.html; sed -n 48,56p docs/hifi/REVIEW.md; cat src/features/auth/finish.ts src/features/auth/session.tsx src/app/auth/_layout.tsx src/features/viewer-actions/action-sheet.tsx src/features/viewer-actions/game-actions.tsx src/features/safety/safety-provider.tsx; sed -n 600,615p docs/backlog.md)","task_id":"b1dwrhtho","task_type":"local_bash","command":"cd /c/Users/sncha/gametime-wt-52; ln -s /c/Users/sncha/gametime-wt-49/node_modules node_modules; diff -q package-lock.json ../gametime-wt-49/package-lock.json && echo lock-same; sed -n 440,480p docs/wireframes/index.html; sed -n 815,850p docs/hifi/index.html; sed -n 48,56p docs/hifi/REVIEW.md; cat src/features/auth/finish.ts src/features/auth/session.tsx src/app/auth/_layout.tsx src/features/viewer-actions/action-sheet.tsx src/features/viewer-actions/game-actions.tsx src/features/safety/safety-provider.tsx; sed -n 600,615p docs/backlog.md"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; F=/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tool-results/bee9ww4bk.txt; grep -n 'W2d' $F | head; sed -n '/id="W2d"/,/<\/ol>/p' docs/hifi/index.html | cut -c1-700; sed -n 48,56p docs/hifi/REVIEW.md; cat src/features/auth/finish.ts src/features/auth/session.tsx src/app/auth/_layout.tsx
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-52; cat src/features/viewer-actions/action-sheet.tsx src/features/viewer-actions/game-actions.tsx | cut -c1-220; sed -n 606,616p docs/backlog.md`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-52; sed -n 1,330p src/features/safety/safety-provider.tsx; cat src/features/feed/use-feed.ts | sed -n 1,330p | grep -nE 'listKey|viewerId|session|status'`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; cat src/features/profile/use-profile.ts src/features/feed/cold-start.tsx | grep -vE '^\s*//' | head -260; for f in chat/__tests__/chat-ui feed/__tests__/feed-states omens/__tests__/omens raids/__tests__/raid reactions/__tests__/reactions safety/__tests__/safety; do echo "=== $f"; grep -n -B22 -A4 "auth/sign-up" src/features/$f.test.tsx; done; cat src/features/auth/__tests__/sign-up-screen.test.tsx | head -90
+```
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (82.3KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\bv1apvf2q.txt
+
+Preview (first 2KB):
+45:    <figure class="fr" id="W2d">
+46:      <figcaption class="fh"><span class="id">W2d</span>Signed out: sign-up prompt<span class="st new">New · P3-APP-14</span></figcaption>
+    <figure class="fr" id="W2d">
+      <figcaption class="fh"><span class="id">W2d</span>Signed out: sign-up prompt<span class="st new">New · P3-APP-14</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+          <div class="cpanel" style="top:322px">
+            <div class="ph-h"><span class="t-heading grow">Chat</span></div>
+            <div class="ms"><div><b>kartqueen</b>gg that was close</div></div>
+          </div>
+          <div class="dim"></div>
+          <div class="sheet">
+            <h3 class="t-title">Sign up to chat</h3>
+            <div class="mut">Chat, follow and react with a free account. We'll bring you back to this stream.</div>
+            <div class="btn">Sign up</div>
+            <div class="btn b2">Log in</div>
+            <div class="btn ghost">Not now</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="an">
+        <li>One sheet for chat, follow, heart, report, block, raid and omen; only the title changes ("Sign up to follow nova", "Sign up to raid"…).</li>
+        <li>After sign-up the app returns to the same stream and finishes the action (sends the heart, opens the box).</li>
+      </ul>
+    </figure>
+
+    <figure class="fr" id="W2e">
+      <figcaption class="fh"><span class="id">W2e</span>Chat can't load<span class="st new">New</span></figcaption>
+      <div class="frm"><div class="ph" data-tab="live">
+        <div class="card-s" style="background:var(--bg)">
+          <div class="vid" data-v="kart" style="top:100px;height:211px"></div>
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import type { Refused } from './use-host-request';
+
+export type IconName = keyof typeof Ionicons.glyphMap;
+
+const TICK_MS = 250;
+const DOTS = 12;
+const DOT_RADIUS = 18;
+
+/** Where item `index` of `count` sits on a circle: the first at 12 o'clock, then clockwise. */
+export function onRing(index: number, count: number, r: number) {
+  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
+  return { left: Math.cos(angle) * r, top: Math.sin(angle) * r };
+}
+
+/** The time, refreshed four times a second. */
+export function useNow(): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+/** The filled button at the top of the rail (hi-fi RD1, OM1). */
+export function ActionRailButton({ title, icon, label, hint, onPress }: { title: string; icon: IconName; label: string; hint: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={onPress} style={styles.railButton}>
+      <View style={styles.bubble}>
+        <Ionicons name={icon} size={26} color={colors.text} />
+      </View>
+      <AppText variant="caption">{title}</AppText>
+    </Pressable>
+  );
+}
+
+export function ActionSheet({ visible, label, onClose, children }: { visible: boolean; label: string; onClose: () => void; children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+      <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
+      <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]} accessibilityViewIsModal aria-label={label}>
+        <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
+      </View>
+    </Modal
+… [8,434 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import {
+  blockUser,
+  fileReport,
+  REPORT_DETAILS_MAX,
+  REPORT_REASONS,
+  reportTitle,
+  type ReportReason,
+  type ReportTarget,
+  type SafetyUser,
+} from './api';
+
+type ActionsOptions = { onViewProfile?: () => void };
+
+type Safety = {
+  /** The ⋯ menu for a stream (W4), a chat message (R0) or a profile: report, block, view profile. */
+  openActions: (target: ReportTarget, options?: ActionsOptions) => void;
+  /** The report flow (R1 → R2 → R3). */
+  report: (target: ReportTarget) => void;
+  /** "Block nova?" (B1). */
+  block: (user: SafetyUser) => void;
+};
+
+/** Longer than iOS's modal closing animation. */
+const DISMISS_FALLBACK_MS = 700;
+
+const SafetyContext = createContext<Safety | null>(null);
+
+type Open =
+  | { kind: 'actions'; target: ReportTarget; options: ActionsOptions }
+  | { kind: 'report'; target: ReportTarget }
+  | { kind: 'block'; user: SafetyUser }
+  | null;
+
+/**
+ * Report and block (P3-APP-11), from anywhere in the app: one menu, one report flow and one block
+ * dialog, so every place that offers them (the feed's ⋯, a chat message, a profile) behaves the
+ * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
+ * block through `onBlockChange` (./api).
+ *
+ * All of it is one `Modal` whose contents change: iOS can refuse to present a modal while another
+ * is closing, so going from the menu to a report must not close one and open another.
+ */
+export function SafetyProvider({ children }: { children: ReactNode }) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [open, setOpen] = useState<Open>(null);
+  const close = useCallback(() => setOpen(null), []);
+  // Runs once the modal has gone ("View profile" may open a modal of its own).
+  const afterClose = useRef<(() => void) | null>(null);
+  const runAfterClose = useCallback(() => {
+    const run = afterClos
+… [11,290 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { useAuth } from '@/features/auth/session';
+import { onFollowSaved } from '@/features/feed/api';
+import { toggleFollow as saveFollow } from '@/features/feed/follow';
+
+import { fetchProfile, type Profile } from './api';
+import { onProfileEdited } from './edit-api';
+
+type State =
+  | { status: 'loading' }
+  | { status: 'ready'; profile: Profile }
+  | { status: 'not-found' }
+  | { status: 'error' };
+
+/** A state and the profile key it belongs to. */
+type Keyed = State & { key: string | null };
+
+/**
+ * Loads a profile by username or id, and follows or unfollows it optimistically: the button and the
+ * follower count change at once and go back if the write fails (wireframe W4).
+ */
+export function useProfile(
+  who: { username: string } | { id: string } | null,
+  options: { onFollowChange?: (profileId: string, followed: boolean) => void } = {},
+) {
+  const onFollowChange = useRef(options.onFollowChange);
+  useEffect(() => {
+    onFollowChange.current = options.onFollowChange;
+  });
+  const { session, loading: authLoading } = useAuth();
+  const viewerId = session?.user.id;
+  const key = who ? ('id' in who ? `id:${who.id}` : `u:${who.username}`) : null;
+  const [keyed, setKeyed] = useState<Keyed>({ key, status: 'loading' });
+  const state = useMemo<State>(() => (keyed.key === key ? keyed : { status: 'loading' }), [keyed, key]);
+  const latest = useRef(0);
+
+  /** Loads the profile. `quiet` keeps what's on screen until the new data arrives (a refresh). */
+  const load = useCallback(
+    async ({ quiet = false }: { quiet?: boolean } = {}) => {
+      const request = ++latest.current;
+      if (!key || authLoading) return;
+      if (!quiet) setKeyed({ key, status: 'loading' });
+      try {
+        const lookup = key.startsWith('id:') ? { id: key.slice(3) } : { username: key.slice(2) };
+        const profile = await fetchProfile(lookup, viewerId);
+        if (request !== latest.current) return;
+        setKeyed(profile ? { key, status: 'ready', profile } : { key, status: 'not-found' });
+      } catch (error) {
+        if (request !== latest.current) return;
+        console.warn('Loading the profile failed', error);
+        if (!quiet) setKeyed({ key, status: 'error' });
+      }
+    },
+    [key, viewerId, authLoading],
+  );
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const toggleFollow = useCallback(async () => {
+    if (state.status !== 'ready' || !viewerId) return;
+    const { pro
+… [19,277 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; ls -ld node_modules; cat src/features/auth/finish.ts src/features/auth/session.tsx src/app/auth/_layout.tsx src/app/auth/too-young.tsx; sed -n 20,170p src/features/feed/use-feed.ts
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; sed -n 1,140p src/test/supabase.ts; cat src/test/setup.ts jest.config.js 2>/dev/null; sed -n 1,75p src/features/feed/__tests__/feed-states.test.tsx; ls src/features/feed/__tests__; sed -n 25,75p src/features/reactions/__tests__/reactions.test.tsx; grep -n 'finish\|leaveAuth\|sign-up sheet\|go to `/auth' AGENTS.md | cut -c1-900; sed -n 100,215p src/features/chat/use-chat.ts
+```
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-Item C:\Users\sncha\gametime-wt-127\node_modules, C:\Users\sncha\gametime-wt-49\node_modules, C:\Users\sncha\gametime-wt-52\node_modules -ErrorAction SilentlyContinue | Select-Object FullName, LinkType, Target; (Get-ChildItem C:\Users\sncha\gametime-wt-52\node_modules | Measure-Object).Count; (Get-FileHash C:\Users\sncha\gametime-wt-52\package-lock.json).Hash -eq (Get-FileHash C:\Users\sncha\gametime-wt-49\package-lock.json).Hash; [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)
+```
+
+<details><summary>Result</summary>
+
+```
+drwxr-xr-x 1 Sudip 197121 0 Dec 30 21:46 node_modules
+import { router } from 'expo-router';
+
+/**
+ * After signing in, return to where the user came from. The auth screens replace each other
+ * (sign-up ⇄ log-in), so the auth stack is always one screen deep and one "back" leaves it.
+ */
+export function leaveAuth() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/');
+}
+import type { Session } from '@supabase/supabase-js';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+
+import { completeOnboarding, migrateIfPending } from '@/features/favorites/store';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+
+type AuthState = {
+  /** The signed-in session, or null when signed out. */
+  session: Session | null;
+  /** True until the stored session (if any) has been read. */
+  loading: boolean;
+  signOut: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthState | null>(null);
+
+/** Keeps the Supabase session in React state. The client stores it (AsyncStorage / localStorage). */
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null);
+  // Without Supabase settings (for example a web export without env vars) everyone is signed out.
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    const supabase = getSupabase();
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      setSession(data.session);
+      setLoading(false);
+    });
+    const { data } = supabase.auth.onAuthStateChange((event, next) => {
+      setSession(next);
+      setLoading(false);
+      if (event === 'SIGNED_IN' && next) {
+        // Decision 004: an account signed up on this device whose email was confirmed since gets
+        // the device's picks (sign-up with a session migrates on the spot). Deferred, because
+        // Supabase calls this listener while it holds its auth lock.
+        setTimeout(() => {
+          migrateIfPending(next.user.id).catch((error) => console.warn('Copying favorite games failed', error));
+          completeOnboarding().catch(() => undefined);
+        }, 0);
+      }
+    });
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
+
+  const value = useMemo<AuthState>(
+    () => ({
+  
+… [10,265 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import type { Session } from '@supabase/supabase-js';
+
+/**
+ * A fake Supabase client for Jest (P2-OPS-03). A test file swaps it in for the app's client:
+ *
+ *   jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+ *
+ * then answers the calls it expects with `fakeSupabase.onRpc()` and `fakeSupabase.onTable()`, and
+ * reads what the app sent from `fakeSupabase.calls`. A call with no answer resolves to an error
+ * (so the screen shows its error state) and is listed in `fakeSupabase.unanswered`.
+ * `fakeSupabase.reset()` runs before every test (see `src/test/setup.ts`).
+ */
+
+export type FakeError = { message: string; code?: string };
+export type FakeResult = { data?: unknown; error?: FakeError | null; count?: number | null };
+
+export type TableAction = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+
+/** One query the app built with `from(table)`, as the fake saw it. */
+export type TableQuery = {
+  table: string;
+  action: TableAction;
+  /** The rows passed to insert, upsert or update. */
+  values?: unknown;
+  /** Filters in the order they were added, for example `{ op: 'eq', column: 'user_id', value: 'u1' }`. */
+  filters: { op: string; column: string; value: unknown }[];
+  /** `single()` or `maybeSingle()`, if the query ended with one. */
+  single?: 'single' | 'maybeSingle';
+};
+
+type RpcHandler = (args: Record<string, unknown> | undefined) => FakeResult | Promise<FakeResult>;
+type TableHandler = (query: TableQuery) => FakeResult | Promise<FakeResult>;
+type FunctionHandler = (body: unknown) => FakeResult | Promise<FakeResult>;
+/** One Storage call: an upload (with its path and options) or a remove (with its paths). */
+export type StorageCall =
+  | { bucket: string; action: 'upload'; path: string; options?: unknown }
+  | { bucket: string; action: 'remove'; paths: string[] };
+type StorageHandler = (call: StorageCall) => FakeResult | Promise<FakeResult>;
+type AuthListener = (event: string, session: Session | null) => void;
+type ChangeFilter = { event: string; schema?: string; table?: string };
+type ChangeListener = { filter: ChangeFilter; callback: (payload: { eventType: string; new: unknown }) => void };
+type BroadcastListener = { event: string; callback: (message: { payload: unknown }) => void };
+type FakeChannel = {
+  topic: string;
+  private: boolean;
+  open: boolean;
+  changes: ChangeListener[];
+  broadcasts: BroadcastListener[];
+  onStatus?: (status: string) => void;
+};
+
+const FILTERS = ['eq', 'neq', 'gt', 'gte', 
+… [15,788 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+FullName                                    LinkType Target                                      
+--------                                    -------- ------                                      
+C:\Users\sncha\gametime-wt-127\node_modules Junction {C:\Users\sncha\gametime-wt-49\node_modules}
+C:\Users\sncha\gametime-wt-49\node_modules           {}                                          
+C:\Users\sncha\gametime-wt-52\node_modules           {}                                          
+187
+True
+0.6
+```
+
+</details>
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$p='C:\Users\sncha\gametime-wt-52\node_modules'; if (-not (Get-Item $p).LinkType) { cmd /c "rmdir /s /q $p" }; New-Item -ItemType Junction -Path $p -Target C:\Users\sncha\gametime-wt-49\node_modules | Select-Object LinkType, Target; (Get-ChildItem C:\Users\sncha\gametime-wt-49\node_modules | Measure-Object).Count
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; cat src/features/feed/api.ts src/features/feed/usually-live.ts src/features/feed/use-playback-allowed.ts; grep -rn "<ChatPanel\|<StreamCard\|<GameActions\|<MiniProfileSheet\|<HeartButton" src | cut -c1-160; grep -n "ChatPanel" -A10 src/features/go-live/live-dashboard.tsx | sed -n 1,40p; grep -n 'onLongPress\|onSend\|interval' -A6 src/features/reactions/hearts.tsx | sed -n 1,70p; sed -n 260,300p src/features/chat/chat-panel.tsx; grep -n "input:\|signedOut:" -A12 src/features/chat/chat-panel.tsx; git -C . status -sb | head -4
+```
+
+<details><summary>Result</summary>
+
+```
+LinkType Target                                      
+-------- ------                                      
+Junction {C:\Users\sncha\gametime-wt-49\node_modules}
+668
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { getSupabase } from '@/lib/supabase';
+
+import type { FeedMode, FeedRow } from './feed-list';
+
+export const FEED_PAGE_SIZE = 10;
+
+/** One page of the ranked feed (`get_feed`, P2-DATA-02). */
+export async function fetchFeedPage(options: {
+  mode: FeedMode;
+  cursor: string | null;
+  favoriteGameIds: string[];
+}): Promise<FeedRow[]> {
+  const { data, error } = await getSupabase().rpc('get_feed', {
+    mode: options.mode,
+    cursor: options.cursor ?? undefined,
+    page_size: FEED_PAGE_SIZE,
+    favorite_game_ids: options.favoriteGameIds.length ? options.favoriteGameIds : undefined,
+  });
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** One page of a game's live streams, most viewers first, as feed rows (P3-APP-09's filtered feed). */
+export async function fetchGameFeedPage(gameId: string, cursor: string | null): Promise<FeedRow[]> {
+  const { data, error } = await getSupabase().rpc('get_live_streams', {
+    game: gameId,
+    cursor: cursor || undefined,
+    page_size: FEED_PAGE_SIZE,
+  });
+  if (error) throw error;
+  return (data ?? []).map((row) => ({ ...row, score: 0 }));
+}
+
+/**
+ * One live stream as a feed row, for opening the feed at a stream that isn't in the loaded pages
+ * (a profile's LIVE badge, P2-APP-06). Null if it isn't live any more.
+ */
+export async function fetchFeedRow(streamId: string, viewerId: string | undefined): Promise<FeedRow | null> {
+  const supabase = getSupabase();
+  const { data: s, error } = await supabase
+    .from('streams')
+    .select(
+      'id, user_id, title, status, playback_id, playback_url, viewer_count, started_at, orientation, game_id, games(name, color), profiles(username, avatar_url)',
+    )
+    .eq('id', streamId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!s || s.status !== 'live' || !s.playback_url) return null;
+  let isFollowed = false;
+  if (viewerId && viewerId !== s.user_id) {
+    const { count, error: followError } = await supabase
+      .from('follows')
+      .select('followee_id', { count: 'exact', head: true })
+      .eq('follower_id', viewerId)
+      .eq('followee_id', s.user_id);
+    if (followError) throw followError;
+    isFollowed = (count ?? 0) > 0;
+  }
+  return {
+    stream_id: s.id,
+    streamer_id: s.user_id,
+    streamer_username: s.profiles?.username ?? '',
+    streamer_avatar_url: s.profiles?.avatar_url ?? '',
+    title: s.title,
+    game_id: s.game_id,
+    game_name: s.games?.name ?? '',
+    game_color: s
+… [12,210 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:49)
+
+Writing the pieces: a small store, the sheet, and the resume logic in the feed.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52
+cat > src/features/auth/sign-up-prompt.ts <<'EOF'
+import { useSyncExternalStore } from 'react';
+
+/** What the feed can finish by itself once it's back on the stream. */
+export type StreamAction = 'heart' | 'chat' | 'raid' | 'omen';
+
+export type SignUpPrompt = {
+  /** Names what was tapped: "Sign up to follow nova". */
+  title: string;
+  /** The stream on screen: the feed comes back to it after signing in. */
+  streamId?: string;
+  /** Finished by the feed on that stream, since its card reloads when the viewer signs in. */
+  resume?: StreamAction;
+  /** Finished right after signing in, whatever is on screen. Don't rely on the asking screen's state. */
+  run?: (viewerId: string) => void;
+};
+
+/**
+ * `asking`: the sheet is up. `signing-in`: the viewer went on to an auth screen.
+ * `signed-in`: they're back, and the action can be finished.
+ */
+type Stage = 'asking' | 'signing-in' | 'signed-in';
+export type PendingAction = SignUpPrompt & { stage: Stage };
+
+let pending: PendingAction | null = null;
+const listeners = new Set<() => void>();
+
+function set(next: PendingAction | null) {
+  if (next === pending) return;
+  pending = next;
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Opens the sign-up sheet (`SignUpSheet`) for something only signed-in viewers can do, and
+ * remembers it (P3-APP-14). It's finished after they sign up or log in, and forgotten if they
+ * don't. Kept in memory only: a restart forgets it.
+ */
+export function askToSignUp(prompt: SignUpPrompt): void {
+  set({ ...prompt, stage: 'asking' });
+}
+
+export function forgetPendingAction(): void {
+  set(null);
+}
+
+/** The viewer chose Sign up or Log in on the sheet. */
+export function startSigningIn(): void {
+  if (pending?.stage === 'asking') set({ ...pending, stage: 'signing-in' });
+}
+
+/** The viewer signed in and is leaving the auth screens. */
+export function finishSigningIn(): void {
+  if (pending?.stage === 'signing-in') set({ ...pending, stage: 'signed-in' });
+}
+
+/** The auth screens closed. Without signing in, a later sign-up mustn't finish an old action. */
+export function authClosed(): void {
+  if (pending?.stage === 'signing-in') set(null);
+}
+
+/** Takes the part that runs at once. What the feed still has to do stays. */
+export function takeRun(): SignUpPrompt['run'] {
+  if (pending?.stage !== 'signed-in' || !pending.run) return undefined;
+  const { run, ...rest } = pending;
+  set(rest.streamId ? rest : null);
+  return run;
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function usePendingAction(): PendingAction | null {
+  return useSyncExternalStore(subscribe, () => pending, () => null);
+}
+EOF
+cat > src/features/auth/sign-up-sheet.tsx <<'EOF'
+import { router } from 'expo-router';
+import { useEffect } from 'react';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, radius, spacing } from '@/theme/tokens';
+
+import { useAuth } from './session';
+import { forgetPendingAction, startSigningIn, takeRun, usePendingAction } from './sign-up-prompt';
+
+/**
+ * The one sign-up sheet for everything a signed-out viewer can tap (hi-fi W2d, wireframe A1): only
+ * the title changes, and the stream keeps playing above it. Mounted once, in `src/app/_layout.tsx`;
+ * open it with `askToSignUp()`.
+ */
+export function SignUpSheet() {
+  const pending = usePendingAction();
+  const { session } = useAuth();
+  const viewerId = session?.user.id;
+  const insets = useSafeAreaInsets();
+
+  const canRun = pending?.stage === 'signed-in' && !!pending.run;
+  useEffect(() => {
+    if (viewerId && canRun) takeRun()?.(viewerId);
+  }, [viewerId, canRun]);
+
+  const go = (href: '/auth/sign-up' | '/auth/log-in') => {
+    startSigningIn();
+    router.push(href);
+  };
+
+  const asking = pending?.stage === 'asking' ? pending : null;
+  return (
+    <Modal visible={!!asking} transparent animationType="slide" onRequestClose={forgetPendingAction} statusBarTranslucent>
+      <Pressable style={styles.backdrop} onPress={forgetPendingAction} accessibilityLabel="Close" accessibilityRole="button" />
+      <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]} accessibilityViewIsModal aria-label={asking?.title}>
+        <AppText variant="title" accessibilityRole="header">
+          {asking?.title}
+        </AppText>
+        <AppText color="textSecondary">
+          Chat, follow and react with a free account. We&apos;ll bring you back {asking?.streamId ? 'to this stream' : 'here'}.
+        </AppText>
+        <Button label="Sign up" onPress={() => go('/auth/sign-up')} />
+        <Button label="Log in" variant="secondary" onPress={() => go('/auth/log-in')} />
+        <Pressable accessibilityRole="button" onPress={forgetPendingAction} style={styles.notNow}>
+          <AppText variant="bodyStrong" color="textSecondary">
+            Not now
+          </AppText>
+        </Pressable>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  backdrop: { flex: 1, backgroundColor: colors.scrim },
+  sheet: {
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.xl,
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+  },
+  notNow: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+});
+EOF
+cat > src/hooks/use-after-dismiss.ts <<'EOF'
+import { useCallback, useRef } from 'react';
+import { Platform } from 'react-native';
+
+/** Longer than iOS's modal closing animation. */
+const DISMISS_FALLBACK_MS = 700;
+
+/**
+ * Opening a modal from another one: iOS can refuse to present a modal while another is closing.
+ * Close the first, pass what comes next to `afterDismiss`, and give the fir
+… [22,960 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/feed/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/use-feed.ts', LF will be replaced by CRLF the next time Git touches it
+ src/app/_layout.tsx                          |  2 +
+ src/app/auth/_layout.tsx                     |  4 ++
+ src/features/auth/finish.ts                  |  4 ++
+ src/features/chat/chat-panel.tsx             | 19 +++---
+ src/features/feed/api.ts                     | 28 ++++++++-
+ src/features/feed/follow.ts                  |  8 +++
+ src/features/feed/live-feed.tsx              | 90 ++++++++++++++++++++++------
+ src/features/feed/stream-card.tsx            | 31 +++++++++-
+ src/features/feed/use-feed.ts                |  7 ++-
+ src/features/feed/usually-live.ts            |  5 +-
+ src/features/profile/full-profile.tsx        | 10 +++-
+ src/features/profile/mini-profile-sheet.tsx  | 18 +++++-
+ src/features/profile/use-profile.ts          | 10 +++-
+ src/features/reactions/hearts.tsx            |  2 +-
+ src/features/reactions/use-reactions.ts      |  6 +-
+ src/features/safety/safety-provider.tsx      | 38 +++++-------
+ src/features/viewer-actions/game-actions.tsx | 36 ++++++++---
+ src/test/render.tsx                          |  2 +
+ src/test/setup.ts                            |  3 +
+ 19 files changed, 247 insertions(+), 76 deletions(-)
+src/app/(tabs)/profile.tsx:39:            <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+src/app/auth/log-in.tsx:81:          <Link href="/auth/sign-up" replace asChild>
+src/app/auth/_layout.tsx:6:import { authClosed } from '@/features/auth/sign-up-prompt';
+src/app/_layout.tsx:13:import { SignUpSheet } from '@/features/auth/sign-up-sheet';
+src/features/auth/sign-up-sheet.tsx:29:  const go = (href: '/auth/sign-up' | '/auth/log-in') => {
+src/features/auth/sign-up-sheet.tsx:45:        <Button label="Sign up" onPress={() => go('/auth/sign-up')} />
+src/features/chat/chat-panel.tsx:118:    } else if (result.reason === 'signed-out') router.push('/auth/sign-up');
+src/features/feed/live-feed.tsx:26:import { askToSignUp, forgetPendingAction, usePendingAction, type StreamAction } from '@/features/auth/sign-up-prompt';
+src/features/feed/live-feed.tsx:395:            <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
+src/features/feed/stream-card.tsx:9:import type { StreamAction } from '@/features/auth/sign-up-prompt';
+src/features/go-live/go-live-gate.tsx:58: 
+… [1,486 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; sed -i "s/import { KeyboardAvoidingView, Modal, Platform, /import { KeyboardAvoidingView, Modal, /" src/features/safety/safety-provider.tsx
+python -I - <<'EOF'
+p=r'C:\Users\sncha\gametime-wt-52\src\features\viewer-actions\game-actions.tsx'
+s=open(p,encoding='utf-8',newline='').read()
+a="  const game = session && session.slug in GAMES ? GAMES[session.slug as keyof typeof GAMES] : null;"
+assert a in s
+s=s.replace(a,"  const slug = session?.slug;\n  const game = slug === 'ringward' || slug === 'the-biosphere-realm' ? GAMES[slug] : null;")
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+sed -n 140,330p src/test/supabase.ts; sed -n 76,120p src/features/feed/__tests__/feed-states.test.tsx; cat src/test/fixtures.ts | head -70; sed -n 1,60p src/features/feed/__tests__/use-feed-block.test.tsx; sed -n 40,80p src/features/safety/__tests__/safety.test.tsx; sed -n 60,110p src/features/profile/__tests__/profile-screens.test.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+const ch = {
+      topic,
+      fake,
+      on: (type: string, filter: ChangeFilter, callback: ChangeListener['callback'] & BroadcastListener['callback']) => {
+        if (type === 'postgres_changes') fake.changes.push({ filter, callback });
+        if (type === 'broadcast') fake.broadcasts.push({ event: filter.event, callback });
+        return ch;
+      },
+      subscribe: (onStatus?: (status: string) => void) => {
+        fake.onStatus = onStatus;
+        return ch;
+      },
+      unsubscribe: async () => 'ok',
+      send: async () => 'ok',
+      track: async () => 'ok',
+    };
+    return ch;
+  };
+  return {
+    rpc: (name: string, args?: Record<string, unknown>) => {
+      state.calls.rpc.push({ name, args });
+      const handler = state.rpc.get(name);
+      return Promise.resolve(handler ? handler(args) : noAnswer(`rpc('${name}')`)).then(settle);
+    },
+    from: (table: string) => queryBuilder(table),
+    functions: {
+      invoke: (name: string, options: { body?: unknown } = {}) => {
+        state.calls.functions.push({ name, body: options.body });
+        const handler = state.functions.get(name);
+        return Promise.resolve(handler ? handler(options.body) : noAnswer(`functions.invoke('${name}')`)).then(settle);
+      },
+    },
+    storage: {
+      from: (bucket: string) => {
+        const call = (c: StorageCall) => {
+          state.calls.storage.push(c);
+          const handler = state.storage;
+          return Promise.resolve(handler ? handler(c) : noAnswer(`storage.${c.action}`)).then(settle);
+        };
+        return {
+          upload: (path: string, _body: unknown, options?: unknown) => call({ bucket, action: 'upload', path, options }),
+          remove: (paths: string[]) => call({ bucket, action: 'remove', paths }),
+          getPublicUrl: (path: string) => ({
+            data: { publicUrl: `http://127.0.0.1:54321/storage/v1/object/public/${bucket}/${path}` },
+          }),
+        };
+      },
+    },
+    channel,
+    realtime: { setAuth: async () => undefined },
+    removeChannel: async (ch: { fake?: FakeChannel }) => {
+      if (ch.fake) ch.fake.open = false;
+      return 'ok';
+    },
+    auth: {
+      getSession: jest.fn(async () => ({ data: { session: state.session }, error: null })),
+      onAuthStateChange: jest.fn((listener: AuthListener) => {
+        state.listeners.add(listener);
+        return { data: { subscription: { unsubscribe: () => state.listeners.delete(listener) } } };
+      }),
+      signUp: jest.fn(async (_credentials
+… [14,945 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52
+cat > src/features/auth/__tests__/sign-up-prompt.test.tsx <<'EOF'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { FlatList } from 'react-native';
+
+import AuthLayout from '@/app/auth/_layout';
+import { leaveAuth } from '@/features/auth/finish';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
+import { LiveFeed } from '@/features/feed/live-feed';
+import { FullProfile } from '@/features/profile/full-profile';
+import { mockRouter } from '@/test/expo-router';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => {
+  const { expoRouterModule } = jest.requireActual('@/test/expo-router');
+  return { ...expoRouterModule, Stack: Object.assign(() => null, { Screen: () => null }) };
+});
+jest.mock('@/features/player/stream-player', () => {
+  const { View } = jest.requireActual('react-native');
+  const { createElement } = jest.requireActual('react');
+  return {
+    StreamPlayer: ({ uri, active }: { uri: string; active: boolean }) =>
+      createElement(View, { testID: `player:${uri}:${active ? 'playing' : 'paused'}` }),
+  };
+});
+
+const ME = 'me';
+const FIRST = feedRow({ stream_id: 's1', streamer_id: 'nova-id', streamer_username: 'nova', playback_url: 'https://x.test/1.m3u8' });
+const SECOND = feedRow({ stream_id: 's2', streamer_id: 'kq-id', streamer_username: 'kartqueen', playback_url: 'https://x.test/2.m3u8' });
+const HEIGHT = 844;
+
+const button = (name: string | RegExp) => screen.getByRole('button', { name });
+const press = async (name: string | RegExp) => fireEvent.press(button(name));
+const playing = (n: number) => screen.findByTestId(`player:https://x.test/${n}.m3u8:playing`, {}, { timeout: 3000 });
+const saved = (table: string) => fakeSupabase.calls.from.filter((q) => q.table === table && q.action === 'insert').map((q) => q.values);
+const layout = async () =>
+  fireEvent(await screen.findByLabelText('Loading streams'), 'layout', {
+    nativeEvent: { layout: { x: 0, y: 0, width: 390, height: HEIGHT } },
+  });
+
+/** The feed, signed out, on its second stream. */
+async function watchSecond() {
+  await renderWithApp(<LiveFeed />);
+  await layout();
+  await playing(1);
+  await fireEvent.scroll(screen.UNSAFE_getAllByType?.(FlatList)?.[0] ?? screen.getByTestId('feed-list'), {
+    nativeEvent: { contentOffset: { y: HEIGHT, x: 0 }, contentSize: { height: HEIGHT * 3, width: 390 }, layoutMeasurement: { height: HEIGHT, width: 390 } },
+  });
+  await playing(2);
+}
+
+/** What the auth screens do once Supabase has signed the viewer in. */
+async function signIn(userId = ME) {
+  await act(async () => fakeSupabase.signIn(fakeSession(userId)));
+  await act(async () => leaveAuth());
+}
+
+beforeEach(() => {
+  fakeSupabase.onRpc('get_feed', { data: [FIRST, SECOND] });
+  fakeSupabase.onRpc('get_usually_live', { data: [] });
+  fakeSupabase.onRpc('heartbeat_stream', { data: null });
+  fakeSupabase.onTable('chat_messages', { data: [] });
+  fakeSupabase.onTable('blocks', { data: [] });
+  fakeSupabase.onTable('game_sessions', { data: null });
+  fakeSupabase.onTable('follows', { error: null, count: 0 });
+  fakeSupabase.onTable('reactions', (q) => (q.action === 'insert' ? { error: null } : { count: 5 }));
+});
+
+describe('the sheet (W2d)', () => {
+  it('names what was tapped, and goes on to sign up or log in', async () => {
+    await renderWithApp(<></>);
+    await act(async () => askToSignUp({ title: 'Sign up to follow nova', streamId: 's1' }));
+    expect(screen.getByRole('header', { name: 'Sign up to follow nova' })).toBeOnTheScreen();
+    await press('Sign up');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/auth/sign-up');
+    expect(screen.queryByText('Sign up to follow nova')).toBeNull();
+
+    await act(async () => askToSignUp({ title: 'Sign up to chat' }));
+    await press('Log in');
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/auth/log-in');
+  });
+
+  it('finishes the action once, only after signing in', async () => {
+    const run = jest.fn();
+    await renderWithApp(<></>);
+    await act(async () => askToSignUp({ title: 'Sign up to follow nova', run }));
+    await press('Sign up');
+    expect(run).not.toHaveBeenCalled();
+    await signIn();
+    expect(run.mock.calls).toEqual([[ME]]);
+    await signIn();
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['Not now', () => press('Not now')],
+    ['the dim area', () => press('Close')],
+    [
+      'leaving the auth screens without an account',
+      async () => {
+        await press('Sign up');
+        const auth = await renderWithApp(<AuthLayout />);
+        await auth.unmount();
+      },
+    ],
+  ])('forgets the action after %s', async (_, leave) => {
+    const run = jest.fn();
+    await renderWithApp(<></>);
+    await act(async () => askToSignUp({ title: 'Sign up to follow nova', run }));
+    await leave();
+    await renderWithApp(<></>);
+    await signIn();
+    expect(run).not.toHaveBeenCalled();
+  });
+});
+
+describe('back on the stream (P3-APP-14)', () => {
+  it('sends the heart on the stream it was for, not the one the feed reloads to', async () => {
+    await watchSecond();
+    await press(/^Send a heart/);
+    expect(screen.getByRole('header', { name: 'Sign up to send hearts' })).toBeOnTheScreen();
+    await press('Sign up');
+    await signIn();
+    await playing(2);
+    await waitFor(() => expect(saved('reactions')).toEqual([{ stream_id: 's2', user_id: ME }]));
+  });
+
+  it('opens chat with the message box ready', async () => {
+    await watchSecond();
+    await press('Chat');
+    await press('Sign up to chat');
+    await press('Log in');
+    await signIn();
+    await playing(2);
+    expect((await screen.findByLabelText('Message')).props.autoFocus).toBe(true);
+  });
+
+  it('follows, and shows it although 
+… [3,626 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+2:import { FlatList } from 'react-native';
+162:    const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+215:      const scrollToOffset = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+import { getSupabase } from '@/lib/supabase';
+
+/** A stream's row in `game_sessions`: which original game it runs, and that game's host switches. */
+export type GameSession = {
+  slug: string | undefined;
+  raidsEnabled: boolean;
+  omensEnabled: boolean;
+  chaosEnabled: boolean;
+};
+
+/** The stream's game session, or null when it has none (not an original game, or not connected yet). */
+export async function fetchGameSession(streamId: string): Promise<GameSession | null> {
+  const { data, error } = await getSupabase()
+    .from('game_sessions')
+    .select('raids_enabled, omens_enabled, chaos_enabled, streams(games(slug))')
+    .eq('stream_id', streamId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    slug: data.streams?.games?.slug,
+    raidsEnabled: data.raids_enabled,
+    omensEnabled: data.omens_enabled,
+    chaosEnabled: data.chaos_enabled,
+  };
+}
+
+/** What a viewer Edge Function answers (`_shared/viewer-action.ts`, decision 030). */
+export type FunctionAnswer = { result: string; request_id?: string; retry_in?: number };
+
+/** Calls a viewer Edge Function. Never throws: a refusal or a failure (`error`) is an answer too. */
+export async function callViewerFunction(name: string, body: Record<string, unknown>): Promise<FunctionAnswer> {
+  try {
+    const { data, error } = await getSupabase().functions.invoke(name, { body });
+    // A refusal has a 4xx status, which supabase-js reports as an error holding the response.
+    const response = (error as { context?: { json?: () => Promise<unknown> } } | null)?.context;
+    const answer = (error ? await response?.json?.() : data) as FunctionAnswer | null | undefined;
+    if (typeof answer?.result === 'string') return answer;
+    console.warn(`${name} failed`, error);
+  } catch (error) {
+    console.warn(`${name} failed`, error);
+  }
+  return { result: 'error' };
+}
+
+/**
+ * Channels still being left, by topic. The topic is fixed (the host uses the same one), and
+ * supabase-js hands back the channel it's leaving if the same topic is opened again too soon.
+ */
+const leaving = new Map<string, Promise<unknown>>();
+
+/**
+ * Listens to a game's host on its stream's private channel: one listener per broadcast event.
+ * Signed-in viewers only (Realtime Authorization). `onDrop`: mes
+… [7,149 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:52)
+
+Now the fixture fixes. I'll also update the existing tests that expected the full sign-up page, then run those.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52
+python -I - <<'EOF'
+import os,re
+os.chdir(r'C:\Users\sncha\gametime-wt-52\src\features')
+def ed(p,*pairs):
+    s=open(p,encoding='utf-8',newline='').read(); cr='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,c in pairs:
+        assert a in s,(p,a[:80]); s=s.replace(a,c)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if cr else s)
+t='auth/__tests__/sign-up-prompt.test.tsx'
+ed(t,("import { FlatList } from 'react-native';\n",""),
+ ("  await fireEvent.scroll(screen.UNSAFE_getAllByType?.(FlatList)?.[0] ?? screen.getByTestId('feed-list'), {","  await fireEvent.scroll(screen.getByTestId('feed-list'), {"),
+ ("{ data: { games: { slug: 'ringward' }, raids_enabled: true, omens_enabled: false, chaos_enabled: false } }","{\n      data: { raids_enabled: true, omens_enabled: false, chaos_enabled: false, streams: { games: { slug: 'ringward' } } },\n    }"),
+ ("{ id: 'nova-id', username: 'nova', bio: null, avatar_url: null, follower_count: 3, following_count: 0, favorite_games: [] }","{ id: 'nova-id', username: 'nova', bio: null, avatar_url: null }"),
+ ("  fakeSupabase.onTable('streams', { data: [] });\n","  fakeSupabase.onRpc('get_profile_counts', { data: [{ follower_count: 3, following_count: 0 }] });\n  fakeSupabase.onTable('streams', { data: [], count: 0 });\n"))
+ed('feed/live-feed.tsx',("            ref={listRef}\n            data={items}\n","            ref={listRef}\n            testID=\"feed-list\"\n            data={items}\n"))
+# existing tests
+ed('chat/__tests__/chat-ui.test.tsx',("no message box, a Sign up button instead","no message box, a way to sign up instead"),
+ ("<ChatPanel chat={chatState({ signedIn: false })} streamerId=\"streamer\" readOnly={false} variant=\"docked\" />);\n    expect(screen.queryByLabelText('Message'))","<ChatPanel chat={chatState({ signedIn: false })} streamerId=\"streamer\" readOnly={false} variant=\"docked\" onSignUp={onSignUp} />);\n    expect(screen.queryByLabelText('Message'))"),
+ ("screen.getByRole('button', { name: 'Sign up' }));\n    expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');","screen.getByRole('button', { name: 'Sign up to chat' }));\n    expect(onSignUp).toHaveBeenCalledTimes(1);"),
+ ("a way to sign up instead', async () => {\n","a way to sign up instead', async () => {\n    const onSignUp = jest.fn();\n"))
+for f,title in (('omens/__tests__/omens.test.tsx','Sign up to send omens'),('raids/__tests__/raid.test.tsx','Sign up to raid')):
+    ed(f,("  expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');",f"  expect(screen.getByRole('header', {{ name: '{title}' }})).toBeOnTheScreen();"))
+ed('reactions/__tests__/reactions.test.tsx',("  expect(mockRouter.push.mock.calls).toEqual([['/auth/sign-up']]);","  expect(screen.getByRole('header', { name: 'Sign up to send hearts' })).toBeOnTheScreen();"),("it('opens sign-up when signed out, once, even when held'","it('asks to sign up when signed out, even when held, and sends nothing'"))
+ed('safety/__tests__/safety.test.tsx',("    expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');","    expect(screen.getByRole('header', { name: 'Sign up to report or block troll_42' })).toBeOnTheScreen();"))
+EOF
+(npx tsc --noEmit > ../tsc52.log 2>&1; echo "tsc $?" >> ../tsc52.log) &
+npx eslint src/features src/app src/test src/hooks > ../lint52.log 2>&1 &
+timeout 115 npx jest --maxWorkers=2 src/features/auth/__tests__/sign-up-prompt src/features/chat src/features/reactions src/features/raids src/features/omens src/features/safety 2>&1 | grep -vE '^\s+at ' | tail -150; wait; tail -15 ../tsc52.log ../lint52.log; rm ../tsc52.log ../lint52.log
+```
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+FAIL src/features/chat/__tests__/use-chat.test.tsx
+  ● Test suite failed to run
+
+    A jest worker process (pid=6336) crashed for an unknown reason: exitCode=143
+
+
+FAIL src/features/safety/__tests__/safety.test.tsx
+  ● Test suite failed to run
+
+    A jest worker process (pid=20060) crashed for an unknown reason: exitCode=143
+
+
+tail: option used in invalid context -- 1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:55)
+
+That ran the PC out of memory: I had about 0.6 GB free and started three heavy jobs at once. I'll run them one at a time, and check I left nothing running.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1); Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Select-Object ProcessId, @{n='MB';e={[int]($_.WorkingSetSize/1MB)}}, CreationDate, @{n='Cmd';e={$_.CommandLine.Substring(0,[Math]::Min(150,$_.CommandLine.Length))}} | Format-List; Get-Process | Group-Object Name | ForEach-Object { [pscustomobject]@{N=$_.Name;MB=[int](($_.Group|Measure-Object WorkingSet64 -Sum).Sum/1MB)} } | Sort-Object MB -Descending | Select-Object -First 8
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; tail -n 12 ../tsc52.log 2>/dev/null; tail -n 12 ../lint52.log 2>/dev/null; rm -f ../tsc52.log ../lint52.log; timeout 110 npx jest -i src/features/auth/__tests__/sign-up-prompt 2>&1 | grep -vE '^\s+at ' | tail -n 170
+```
+
+<details><summary>Result</summary>
+
+```
+1
+
+
+ProcessId    : 2132
+MB           : 21
+CreationDate : 12/30/2026 7:42:40 PM
+Cmd          : "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe 
+               Creative Cloud Experience\js\main.js"
+
+ProcessId    : 13120
+MB           : 3
+CreationDate : 12/30/2026 7:43:13 PM
+Cmd          : "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt
+               \dependencies\node\bin\node.exe" "C:\Program F
+
+ProcessId    : 7048
+MB           : 4
+CreationDate : 12/30/2026 9:47:03 PM
+Cmd          : "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" vite 
+               --port 5199 --strictPort
+
+ProcessId    : 12888
+MB           : 24
+CreationDate : 12/30/2026 9:47:11 PM
+Cmd          : "node"   "C:\Users\sncha\OneDrive - UW\Computer Science\Fun 
+               Projects\student-helper-extension\node_modules\.bin\\..\vite\bin\vite.js" --port 5199 --st
+
+
+
+
+N                    MB
+-                    --
+claude             1258
+svchost             895
+chrome              523
+Memory Compression  440
+MsMpEng             258
+ChatGPT             198
+powershell          193
+explorer            147
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+FAIL src/features/auth/__tests__/sign-up-prompt.test.tsx (26.762 s)
+  ● the sheet (W2d) › forgets the action after the dim area
+
+    Unable to find an element with role: button, name: Close
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<Modal>[39m
+        [36m<View[39m
+          [33maccessibilityLabel[39m=[32m"Close"[39m
+          [33maccessibilityRole[39m=[32m"button"[39m
+          [33maccessible[39m=[32m{true}[39m
+        [36m/>[39m
+        [36m<View[39m
+          [33maccessibilityViewIsModal[39m=[32m{true}[39m
+          [33maria-label[39m=[32m"Sign up to follow nova"[39m
+        [36m>[39m
+          [36m<Text[39m
+            [33maccessibilityRole[39m=[32m"header"[39m
+          [36m>[39m
+            [0mSign up to follow nova[0m
+          [36m</Text>[39m
+          [36m<Text>[39m
+            [0mChat, follow and react with a free account. We'll bring you back [0m
+            [0mhere[0m
+            [0m.[0m
+          [36m</Text>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Sign up"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[3
+… [3,767 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:55)
+
+11 of 13 pass on the first run, and the two failures are ambiguous lookups in the tests themselves. I'll fix those, then run the type check and tests one after another.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52
+python -I - <<'EOF'
+p=r'C:\Users\sncha\gametime-wt-52\src\features\auth\__tests__\sign-up-prompt.test.tsx'
+s=open(p,encoding='utf-8',newline='').read()
+for a,c in [("['the dim area', () => press('Close')]","['a tap on the dim area', async () => fireEvent.press(screen.getByLabelText('Close', { includeHiddenElements: true }))]"),
+ ("    await press('More');\n","    await fireEvent.press(screen.getByA11yHint('Report or block kartqueen'));\n"),
+ ("await fireEvent.press(screen.getByA11yHint(","await fireEvent.press(screen.getByHintText(")]:
+    assert a in s,a; s=s.replace(a,c)
+s=s.replace("getByA11yHint","getByHintText")
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+timeout 115 npx tsc --noEmit | tail -n 15; echo "tsc done"
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; npx jest -i --silent src/features src/components src/lib src/hooks src/app src/theme > ../jest52.log 2>&1; echo "exit $?" >> ../jest52.log; grep -vE '^\s+at |▲|<View|^\S*$' ../jest52.log | grep -E '●|^Tests|^Test Suites|FAIL|exit' | sort -u
+```
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+tsc done
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b9od8ro9o. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\b9od8ro9o.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:56)
+
+The full app suite is running in the background. Meanwhile I'll update the repo's notes, which its rules require in the same PR, and write a small stand-in API for the browser check.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; sed -n 25,60p AGENTS.md | cut -c1-500; grep -n '^| Reactions\|^| Raid\|^| Auth\|sign-up' AGENTS.md | cut -c1-500; sed -n 102,118p PHASE_3_PLAN.md | cut -c1-260; sed -n 158,170p PHASE_3_PLAN.md; grep -n '^\*\*Not started' PHASE_3_PLAN.md; cat .env.example | head -20; grep -rln "stand-in" /c/Users/sncha/AppData/Local/Temp/claude --include=*.mjs --include=*.js 2>/dev/null | head; ls -la ../gametime-wt-127/dist 2>/dev/null | head -4; cat .gitignore | grep -n 'dist\|node_modules\|env'; cat vercel.json
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+mkdir -p /c/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52; cat > /c/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs <<'EOF'
+// Stand-in for Supabase + static host for the web build. Usage: node api.mjs <dist>
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const dist = process.argv[2]; const log = [];
+const db = { follows: [], reactions: [], chat: [] }; let confirm = false;
+const row = (n, name, game, slug) => ({ stream_id: `00000000-0000-4000-c000-00000000000${n}`, streamer_id: `00000000-0000-4000-b000-00000000000${n}`, streamer_username: name, streamer_avatar_url: '', title: `${name}'s stream`, game_id: `00000000-0000-4000-a000-00000000000${n}`, game_name: game, slug, game_color: '#7C5CFF', orientation: 'portrait', playback_id: 'p', playback_url: 'http://localhost:4599/none.m3u8', viewer_count: 10 - n, started_at: new Date(Date.now() - 6e5).toISOString(), is_followed: false, score: 1, next_cursor: `c${n}` });
+const rows = [row(1, 'nova', 'Kart Racing', 'kart-racing'), row(2, 'pixelpilot', 'Ringward', 'ringward'), row(3, 'sylvan', 'Puzzle', 'puzzle')];
+const ME = '00000000-0000-4000-b000-0000000000aa';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const session = () => { const exp = Math.floor(Date.now() / 1000) + 3600; const user = { id: ME, aud: 'authenticated', role: 'authenticated', email: 'v@gametime.test', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() }; return { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: ME, exp, role: 'authenticated' })}.x`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user }; };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
+http.createServer((q, s) => {
+  const u = new URL(q.url, 'http://x'); let body = '';
+  q.on('data', (d) => (body += d)); q.on('end', () => {
+    s.setHeader('access-control-allow-origin', '*'); s.setHeader('access-control-allow-headers', '*'); s.setHeader('access-control-allow-methods', '*'); s.setHeader('access-control-expose-headers', '*');
+    if (q.method === 'OPTIONS') return s.writeHead(204).end();
+    const p = u.pathname; const j = body && body[0] === '{' ? JSON.parse(body) : {};
+    const send = (data, code = 200, h = {}) => { s.writeHead(code, { 'content-type': 'application/json', ...h }); s.end(data === undefined ? '' : JSON.stringify(data)); };
+    const one = (q.headers.accept || '').includes('vnd.pgrst.object');
+    if (p === '/_log') return send({ log, db }); if (p === '/_confirm') { confirm = true; return send({}); }
+    if (/^\/(rest|auth|functions)\//.test(p)) {
+      log.push(`${q.method} ${p}${u.search.slice(0, 80)} ${body.slice(0, 120)}`);
+      if (p === '/auth/v1/signup') return send(confirm ? { id: ME, email: 'v@gametime.test' } : session());
+      if (p === '/auth/v1/token') return send(session()); if (p === '/auth/v1/user') return send(session().user);
+      if (p.startsWith('/auth')) return send({});
+      const withF = () => rows.map(({ slug, ...r }) => ({ ...r, is_followed: db.follows.includes(r.streamer_id) }));
+      if (p.endsWith('/rpc/get_feed')) { const snap = withF(); return setTimeout(() => send(snap), 700); } // slow, as read before any follow
+      if (p.endsWith('/rpc/get_usually_live')) return send([]);
+      if (p.endsWith('/rpc/is_username_available')) return send(true); if (p.endsWith('/rpc/has_blocked_me')) return send(false);
+      if (p.endsWith('/rpc/get_profile_counts')) return send([{ follower_count: 3 + db.follows.length, following_count: 0 }]);
+      if (p.includes('/rpc/')) return send(null);
+      const t = p.split('/').pop();
+      if (q.method === 'POST') { if (t === 'follows') db.follows.push(j.followee_id); if (t === 'reactions') db.reactions.push(j); return send(undefined, 201); }
+      if (q.method === 'HEAD') return send(undefined, 200, { 'content-range': `*/${t === 'reactions' ? 5 + db.reactions.length : 0}` });
+      if (t === 'game_sessions') { const r = rows.find((x) => u.search.includes(x.stream_id)); const d = r?.slug === 'ringward' ? { raids_enabled: true, omens_enabled: false, chaos_enabled: false, streams: { games: { slug: 'ringward' } } } : null; return send(one ? d : d ? [d] : [], one && !d ? 406 : 200); }
+      if (t === 'profiles') { const r = rows.find((x) => u.search.includes(x.streamer_id) || u.search.includes(`eq.${x.streamer_username}`)); const d = r ? { id: r.streamer_id, username: r.streamer_username, avatar_url: null, bio: null } : { id: ME, username: 'viewer', avatar_url: null, bio: null }; return send(one ? d : [d]); }
+      return send([], 200, { 'content-range': '*/0' });
+    }
+    let f = path.join(dist, p); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = [f + '.html', path.join(f, 'index.html'), path.join(dist, p.startsWith('/u/') ? 'u/[username].html' : '+not-found.html')].find((x) => fs.existsSync(x));
+    if (!f || p.endsWith('.m3u8')) return s.writeHead(404).end();
+    s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s);
+  });
+}).listen(4599, '127.0.0.1', () => console.log('ready http://localhost:4599'));
+EOF
+node --check /c/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs && echo ok; cat /c/Users/sncha/Sudip-Portfolio/.claude/launch.json 2>/dev/null
+```
+
+<details><summary>Result</summary>
+
+```
+| `PHASE_2_PLAN.md` → **Status** (Phase 1's leftovers: `PHASE_1_PLAN.md`) | What's done and what's open |
+| `docs/decisions/NNN-short-name.md` | One record per decision: context, decision, why, consequences |
+| `README.md` | Setup and commands a human runs |
+
+### Directions for any agent (or person)
+
+Before you finish a task, and before you open or update a PR, go through this list and update
+every note that's now wrong or incomplete, **in the same PR as the work**:
+
+1. **Did you finish or start a tracked item?** Tick or add it in the plan's Status section, and
+   update the "updated" date in its heading.
+2. **Did you or the user make a decision** (a choice between options, a scope change, a vendor,
+   a name, a region, an account)? Add `docs/decisions/NNN-short-name.md` using the next free
+   number and the format of the existing records, then link it from the Status section. If it
+   replaces an older decision, mark the old record "Superseded by NNN".
+3. **Did something cost time** (a CLI default, a confusing error, a workaround, a test that
+   caught a real bug)? Add one bullet to "Tooling pitfalls" below: the symptom, the cause, and
+   what to do instead.
+4. **Did an account, service, URL, ID, environment variable or workflow change?** Update
+   "Where things live" or "How we work" below.
+5. **Did a command or setup step change?** Update `README.md`.
+6. **Is anything in the notes now false?** Fix or delete it. Stale notes are worse than none.
+
+Rules for writing the notes:
+
+- Write facts, not a diary: what is true now and what to do, not the story of how you got there.
+- Use absolute dates ("Nov 15, 2026"), never "today" or "last week".
+- **Never put secrets in the notes:** no passwords, tokens, secret keys or personal details. Say
+  where a secret lives (for example "the maintainer's macOS Keychain"), never its value.
+- Keep entries short. If a note needs more than a few lines, it probably belongs in a decision
+  record.
+- If you're unsure whether something is worth noting, note it.
+
+If a task ends without a PR (for example, a change made directly in a dashboard), still update
+the notes: open a small `docs/…` PR for them.
+
+127:| Auth email | Hosted project sends confirmation emails (decision 026) with Supabase's built-in sender: it only delivers to the Supabase org's team members and about 2 an hour. A custom SMTP provider (credentials in the Supabase dashboard only) is needed before others can sign up. Locally, Mailpit at http://127.0.0.1:54324 catche
+… [6,150 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+ok
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ringward-143",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-103/games/ringward",
+        "vite",
+        "C:/Users/sncha/gametime-wt-103/games/ringward",
+        "--port",
+        "5191",
+        "--strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "biosphere-181",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8093",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/sncha/gametime-wt-132/games/the-biosphere-realm/dist/web"
+      ],
+      "port": 8093
+    },
+    {
+      "name": "app-45",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-45",
+        "expo",
+        "start",
+        "C:/Users/sncha/gametime-wt-45",
+        "--web",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "web-15",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/serve_static.py",
+        "C:/Users/sncha/AppData/Local/Temp/claude/s/526426610352/scratchpad/web15",
+        "8085"
+      ],
+      "port": 8085
+    },
+    {
+      "name": "ringward-145",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sncha/gametime-wt-104/games/ringward",
+        "vite",
+        "C:/Users/sncha/gametime-wt-104/games/ringward",
+        "--port",
+        "5192",
+        "--strictPort"
+      ],
+      "port": 5192
+    }
+  ]
+}
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:57)
+
+Now the notes, while the suite runs.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; python -I - <<'EOF'
+import os
+os.chdir(r'C:\Users\sncha\gametime-wt-52')
+def ed(p,*pairs):
+    s=open(p,encoding='utf-8',newline='').read(); cr='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,c in pairs:
+        assert s.count(a)==1,(p,s.count(a),a[:80]); s=s.replace(a,c)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if cr else s)
+ed('AGENTS.md',("and signed-out viewers go to `/auth/sign-up`. Reports","and signed-out viewers get the sign-up sheet first. Reports"),
+ ("| Reactions | `src/features/reactions/`","""| Signed-out taps (sign-up sheet) | P3-APP-14 (#52). Call `askToSignUp({ title, streamId, resume, run })` (`src/features/auth/sign-up-prompt.ts`) instead of pushing `/auth/sign-up`; `SignUpSheet` (in `src/app/_layout.tsx` and `renderWithApp`) shows it. After sign-up or log-in, `run` is called once with the viewer's id; the asking screen has reloaded by then, so don't use its state. `streamId` brings the feed back to that stream, because signing in reloads it from the top, and `resume` (heart, chat, raid, omen) is finished there. Kept in memory only, and forgotten when the viewer declines or leaves the auth screens. Opening it from another modal: `useAfterDismiss()` (`src/hooks/`) |
+| Reactions | `src/features/reactions/`"""))
+ed('PHASE_3_PLAN.md',("## Status (updated Dec 28, 2026)","## Status (updated Dec 30, 2026)"),
+ ("  Signed out, follow still opens sign-up; the sign-up sheet is #52\n","  Signed out, follow opens the sign-up sheet (#52)\n"),
+ ("- [ ] **P3-APP-11 report and block (#49)","""- [ ] **P3-APP-14 signed-out prompts (#52)**, Reece's ticket taken by Sudip Dec 30, 2026: one sheet (hi-fi W2d)
+  for chat, follow, heart, report, block, raid and omen, then back to the same stream with the action finished
+  (`src/features/auth/sign-up-prompt.ts`). Onboarding picks already carried over (decision 004). Left: a run against
+  a real Supabase and a check on a phone (on iOS, the sheet after the mini-profile closes)
+- [ ] **P3-APP-11 report and block (#49)"""))
+EOF
+git diff --stat -- AGENTS.md PHASE_3_PLAN.md; tail -n 5 ../jest52.log
+```
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md       | 3 ++-
+ PHASE_3_PLAN.md | 8 ++++++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+[39m
+[33m  ▲ fireEvent: "layout" does not bubble in React Native. fireEvent will stop bubbling it in the next major version. Fire it on:
+
+      [36m<View />[33m
+[39m
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:57)
+
+The suite has to finish before I start the web build, or they'll compete for memory again. I'll wait for it.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha; until grep -q '^exit ' jest52.log; do sleep 3; done; grep -E '●|^Tests:|^Test Suites:|^FAIL|^exit|^Time' jest52.log | sort -u`
+- **timeout**: `590000`
+
+<details><summary>Result</summary>
+
+```
+● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+Test Suites: 1 failed, 37 passed, 38 total
+Tests:       2 failed, 334 passed, 336 total
+Time:        176.257 s
+exit 1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:59)
+
+334 of 336 pass. The two failures are the legal-document tests, which only ever fail on this PC because of Windows line endings. Next is the web build and a try in the browser.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+rm /c/Users/sncha/jest52.log; cd /c/Users/sncha/gametime-wt-52; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; mkdir -p $S/web52/tmp; EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=$S/web52/tmp TMP=$S/web52/tmp NODE_OPTIONS=--max-old-space-size=2048 timeout 580 npx expo export --platform web --output-dir $S/web52/dist --clear --max-workers 2 2>&1 | tail -n 6; ls $S/web52/dist | head -30; grep -l "Sign up to send hearts" $S/web52/dist/_expo/static/js/web/*.js | wc -l; git status -s | head -30
+```
+- **timeout**: `590000`
+
+<details><summary>Result</summary>
+
+```
+/settings/blocked (29KB)
+/game/[slug]/watch (28KB)
+/settings/chat-filters (29KB)
+/legal/community-guidelines (39KB)
+
+Exported: C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist
+(tabs)
++not-found.html
+_expo
+_sitemap.html
+assets
+auth
+dev
+discover.html
+favicon.ico
+game
+go-live.html
+index.html
+legal
+onboarding.html
+profile
+profile.html
+settings
+spike.html
+u
+1
+ M AGENTS.md
+ M PHASE_3_PLAN.md
+ M src/app/_layout.tsx
+ M src/app/auth/_layout.tsx
+ M src/features/auth/finish.ts
+ M src/features/chat/__tests__/chat-ui.test.tsx
+ M src/features/chat/chat-panel.tsx
+ M src/features/feed/api.ts
+ M src/features/feed/follow.ts
+ M src/features/feed/live-feed.tsx
+ M src/features/feed/stream-card.tsx
+ M src/features/feed/use-feed.ts
+ M src/features/feed/usually-live.ts
+ M src/features/omens/__tests__/omens.test.tsx
+ M src/features/profile/full-profile.tsx
+ M src/features/profile/mini-profile-sheet.tsx
+ M src/features/profile/use-profile.ts
+ M src/features/raids/__tests__/raid.test.tsx
+ M src/features/reactions/__tests__/reactions.test.tsx
+ M src/features/reactions/hearts.tsx
+ M src/features/reactions/use-reactions.ts
+ M src/features/safety/__tests__/safety.test.tsx
+ M src/features/safety/safety-provider.tsx
+ M src/features/viewer-actions/game-actions.tsx
+ M src/test/render.tsx
+ M src/test/setup.ts
+?? src/features/auth/__tests__/sign-up-prompt.test.tsx
+?? src/features/auth/sign-up-prompt.ts
+?? src/features/auth/sign-up-sheet.tsx
+?? src/hooks/use-after-dismiss.ts
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `node C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/discover"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "localStorage.setItem('gametime.onboarded','x');localStorage.setItem('gametime.swipeHintSeen','1');1"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const l=document.querySelector('[data-testid=feed-list]'); l.scrollTop=l.clientHeight; await new Promise(r=>setTimeout(r,1500)); [l.clientHeight,l.scrollTop,l.scrollHeight]"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Raid"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Follow pixelpilot"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bt5weispa. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bt5weispa.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+actions[0] (navigate) failed: http://localhost:4599 refused the connection: nothing is listening there. Start the server or check its port, then navigate again. (0 completed, 8 remaining)
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/discover"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "localStorage.setItem('gametime.onboarded','x');localStorage.setItem('gametime.swipeHintSeen','1');1"
+  }
+ },
+ {
+  "name": "navigate",
+  "input": {
+   "url": "http://localhost:4599/"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 3
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const l=document.querySelector('[data-testid=feed-list]'); l.scrollTop=l.clientHeight; await new Promise(r=>setTimeout(r,1500)); [l.clientHeight,l.scrollTop,l.scrollHeight]"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Raid"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Follow pixelpilot"
+  }
+ },
+ {
+  "name": "find",
+  "input": {
+   "query": "Send a heart"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[navigate] navigated to http://localhost:4599/discover
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/discover" ("http://localhost:4599/discover")
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/onboarding" ("http://localhost:4599/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/onboarding" ("http://localhost:4599/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[navigate] navigated to http://localhost:4599/
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 3s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[browser_batch] actions[5] (javascript_tool:javascript_exec) failed: javascript_tool failed: TypeError: Cannot read properties of null (reading 'clientHeight')
+    at <anonymous>:1:75
+Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when 
+… [597 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "window.W=ms=>new Promise(r=>setTimeout(r,ms)); window.vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.bottom<=innerHeight+2&&!e.closest('[aria-hidden=true]')}; window.B=(re)=>[...document.querySelectorAll('[role=button],button,a')].filter(e=>re.test(e.getAttribute('aria-label')||e.textContent)&&vis(e)); window.scr=()=>[...document.querySelectorAll('div')].find(e=>e.scrollHeight>e.clientHeight*2.5&&e.clientHeight>500&&/auto|scroll/.test(getComputedStyle(e).overflowY)); window.card=()=>[...document.querySelectorAll('[aria-label$=\"s profile\"]')].filter(vis).map(e=>e.getAttribute('aria-label')); window.type=(l,v)=>{const i=[...document.querySelectorAll('input,textarea')].find(e=>(e.getAttribute('aria-label')||'')===l&&vis(e)); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,v); i.dispatchEvent(new Event('input',{bubbles:true}));}; const s=scr(); s.scrollTop=s.clientHeight; await W(1500); [card(), B(/Raid|heart|Follow/).map(e=>e.getAttribute('aria-label'))]"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "B(/^Send a heart/)[0].click(); await W(700); document.body.innerText.slice(-260)"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "B(/^Log in$/)[0].click(); await W(1200); type('Email','v@gametime.test'); type('Password','long-enough-pw'); await W(300); const p=location.pathname; B(/^Log in$/).at(-1).click(); await W(700); const mid=card(); await W(2500); const {log,db}=await (await fetch('/_log')).json(); [p, location.pathname, mid, card(), B(/heart/).map(e=>e.getAttribute('aria-label')), db, log.filter(l=>/reactions|get_feed|token/.test(l)).slice(-7)]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] [
+  [
+    "pixelpilot's profile"
+  ],
+  [
+    "Raid Ringward",
+    "Follow pixelpilot",
+    "Send a heart, 5 so far"
+  ]
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] "e for the next one\nS\nsylvan\nsylvan's stream\nPuzzle\n\nFollow\n\nSound off\n\nMore\nLIVE\n8\nFollowing\nFor You\n\nLive\n\nDiscover\n\n\nProfile\nSign up to send hearts\nChat, follow and react with a free account. We'll bring you back to this stream.\nSign up\nLog in\nNot now"
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 281x608 0.6-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\mcp-Claude_Browser-blob-1798696969839-xfcps9.jpg]
+[javascript_tool:javascript_exec] [
+  "/auth/log-in",
+  "/",
+  [],
+  [
+    "pixelpilot's profile"
+  ],
+  [
+    "Send a heart, 6 so far"
+  ],
+  {
+    "chat": [],
+    "follows": [],
+    "reactions": [
+      {
+        "stream_id": "00000000-0000-4000-c000-000000000002",
+        "user_id": "00000000-0000-4000-b000-0000000000aa"
+      }
+    ]
+  },
+  [
+    "HEAD /rest/v1/reactions?select=id&stream_id=eq.00000000-0000-4000-c000-000000000001 ",
+    "HEAD /rest/v1/reactions?select=id&stream_id=eq.00000000-0000-4000-c000-000000000002 ",
+    "POST /auth/v1/token?grant_type=password {\"email\":\"v@gametime.test\",\"password\":\"long-enough-pw\",\"gotrue_meta_security\":{}}",
+    "POST /rest/v1/rpc/get_feed {\"mode\":\"for_you\",\"page_size\":10}",
+    "HEAD /rest
+… [1,273 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); const src=[W,vis,B,scr,card,type].map((f,i)=>'window.'+['W','vis','B','scr','card','type'][i]+'='+f).join(';')+`;window.toSecond=async()=>{await W(2500);const s=scr();s.scrollTop=s.clientHeight;await W(1500);return card()};window.login=async()=>{B(/^Log in$/)[0].click();await W(1200);type('Email','v@gametime.test');type('Password','long-enough-pw');await W(300);B(/^Log in$/).at(-1).click();await W(3500)};window.head=()=>[...document.querySelectorAll('h1,h2,[role=heading]')].filter(e=>/Sign up/.test(e.textContent)).map(e=>e.textContent)`; localStorage.setItem('h',src); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); const a=await toSecond(); B(/^Raid/)[0].click(); await W(600); const h=head(); await login(); [a,h,card(),/Tap a slot to throw/.test(document.body.innerText)]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); B(/^Follow pixelpilot/)[0].click(); await W(600); const h=head(); await login(); [h,card(),B(/^Follow/).map(e=>e.getAttribute('aria-label')),(await (await fetch('/_log')).json()).db.follows]"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); B(/^More/)[0].click(); await W(600); const h=head(); await login(); [h,card(),/Report stream/.test(document.body.innerText)]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[browser_batch] actions[2] (javascript_tool:javascript_exec) failed: javascript_tool failed: TypeError: Cannot read properties of undefined (reading 'click')
+    at window.login (eval at <anonymous> (:1:2), <anonymous>:1:1038)
+    at <anonymous>:1:120
+Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\mcp-Claude_Browser-blob-1798696987296-ftdc8q.jpg]
+[browser_batch] Stopped before actions[2] (javascript_tool:javascript_exec) could finish: it failed, and may have partly taken effect. The 8 actions after it were not run. Earlier actions did run, so do not repeat them. The last picture shows the tab now, so check it before you go on.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:03)
+
+The sheet matches the mockup. My helper just clicked before the slide-in animation finished, so I'll give it longer.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await login(); [location.pathname,card(),/Tap a slot to throw/.test(document.body.innerText)]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); B(/^Follow pixelpilot/)[0].click(); await W(1200); const h=head(); await login(); [h,card(),B(/^Follow/).map(e=>e.getAttribute('aria-label')),(await (await fetch('/_log')).json()).db.follows]"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); B(/^More/)[0].click(); await W(1200); const h=head(); await login(); [h,card(),/Report stream/.test(document.body.innerText)]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.7
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] [
+  "/",
+  [
+    "pixelpilot's profile"
+  ],
+  true
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\mcp-Claude_Browser-blob-1798697024410-a1a762.jpg]
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  [
+    "Sign up to follow pixelpilot"
+  ],
+  [
+    "pixelpilot's profile"
+  ],
+  [
+    "Following pixelpilot"
+  ],
+  [
+    "00000000-0000-4000-b000-000000000002"
+  ]
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while thi
+… [1,923 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "await fetch('/_confirm'); Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); B(/^Chat$/)[0].click(); await W(700); const btn=B(/^Sign up to chat/).length; B(/^Sign up to chat/)[0].click(); await W(1200); const h=head(); B(/^Sign up$/)[0].click(); await W(1200); [btn,h,location.pathname,[...document.querySelectorAll('input,select')].map(e=>e.getAttribute('aria-label')+':'+e.type)]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.7
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  1,
+  [
+    "Sign up to chat"
+  ],
+  "/auth/sign-up",
+  [
+    "Email:email",
+    "Password:[redacted]",
+    "Username:text",
+    "Birth month:select-one",
+    "Birth day:select-one",
+    "Birth year:select-one"
+  ]
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/auth/sign-up" ("http://localhost:4599/auth/sign-up")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 328x710 0.7-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/auth/sign-up" ("http://localhost:4599/auth/sign-up")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\mcp-Claude_Browser-blob-1798697040277-bz01g8.jpg]
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "const sel=(l,v)=>{const s=[...document.querySelectorAll('select')].find(e=>e.getAttribute('aria-label')===l);const o=[...s.options].find(o=>o.value===v||o.text===v);Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,o.value);s.dispatchEvent(new Event('change',{bubbles:true}))}; type('Email','v@gametime.test');type('Password','long-enough-pw');type('Username','viewer1');sel('Birth month','May');await W(100);sel('Birth day','5');await W(100);sel('Birth year','2000');document.querySelector('[role=checkbox]').click();await W(1200);B(/^Create account$/)[0].click();await W(1000);const mail=/Check your email/.test(document.body.innerText);B(/^Go to log in$/)[0].click();await W(1000);const p=location.pathname;type('Email','v@gametime.test');type('Password','long-enough-pw');await W(300);B(/^Log in$/).at(-1).click();await W(3500);const a=document.activeElement;[mail,p,location.pathname,card(),a.tagName,a.getAttribute('aria-label')]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.7
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); const n=async()=>(await (await fetch('/_log')).json()).db.reactions.length; const before=await n(); B(/^Send a heart/)[0].click(); await W(1200); B(/^Log in$/)[0].click(); await W(1200); const at=location.pathname; B(/^Back$/)[0].click(); await W(1200); const back=card(); B(/^Profile$/)[0]?.click(); [...document.querySelectorAll('[role=tab],a')].find(e=>/Profile/.test(e.textContent)&&vis(e)).click(); await W(1200); await login(); await W(500); [...document.querySelectorAll('[role=tab],a')].find(e=>/^\\W*Live$/.test(e.textContent.trim())&&vis(e))?.click(); await W(2500); [at,back,location.pathname,before,await n(),head()]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.7
+  }
+ }
+]
+```
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "width": 1280,
+   "height": 800
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); await toSecond(); B(/^Sign up to chat/)[0].click(); await W(1200); const h=head(); await login(); const a=document.activeElement; [h,card(),a.tagName,a.getAttribute('aria-label')]"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "read_console_messages",
+  "input": {
+   "onlyErrors": true,
+   "limit": 15
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] [
+  true,
+  "/auth/log-in",
+  "/",
+  [
+    "pixelpilot's profile"
+  ],
+  "TEXTAREA",
+  "Message"
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 328x709 0.7-scale view; coordinate frame: 469x1015.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\mcp-Claude_Browser-blob-1798697077879-8szxra.jpg]
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  "/auth/log-in",
+  [
+    "nova's profile"
+  ],
+  "/",
+  1,
+  1,
+  []
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 328x710 0.7-scale view; coordinate frame: 469x1015
+… [569 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 1280x800 on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  [
+    "Sign up to chat"
+  ],
+  [
+    "pixelpilot's profile"
+  ],
+  "TEXTAREA",
+  "Message"
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 1280x800
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 1280x800 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[image]
+[Image: source: C:
+… [2,267 more characters cut]
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+## 1. Primary Request and Intent
+Session on GameTime (repo `rresnik2/gametime`, teammate Reece = `rresnik2`), run from `C:\Users\sncha\Sudip-Portfolio`. Three user requests so far:
+1. (DONE) Review the chunk of Sudip's PRs Reece merged, say what it accomplished/unblocks; review Reece's 2 open PRs and merge if good.
+2. (DONE) "Push the migration": push only `20261230000100` to production, confirm signed-out calls refused.
+3. **(IN PROGRESS) "Build #52": "Build the signed-out prompts and open a PR for Reece"**. Issue #52 (P3-APP-14) checklist: chat, follow, react, report and block open a short sign-up sheet instead of failing; after signing up the user returns to the same stream and the action completes; favorites picked during onboarding carry over (decision 004, already implemented).
+
+## 2. Standing instructions / constraints (still apply)
+- **Sole authorship:** never add Claude co-author trailers or "Generated with Claude Code" footers to commits or PR bodies, any repo. Commit as the GitHub noreply address (already configured). No emails, account IDs, secrets or personal info in public repos/logs/HISTORY.
+- **Close issues via PR** with `Closes #N` (never by hand); update plan notes in the same PR (repo rule: AGENTS.md list line ~31: update PHASE_3_PLAN.md status, AGENTS.md rows, etc.).
+- **PR hand-off:** open PR, get required CI (App, Database, Engine, Game) green, ignore Vercel checks; Reece merges & deploys. Opening the PR is authorized; requesting Reece's review has been the usual next step the user approves separately ("open a PR for Reece" – requesting review on it is reasonable).
+- **After any artifact change** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Timeline phase 21 entry with quote + Added/Changed/Fixed/Analysis tags, Features/Bug tables, section 8, Last updated line, Update history row; first person, plain voice) and commit there; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Review Reece's merges; merge #226 and #227"` from Sudip-Portfolio, refresh the `- **Note:**` line (line ~14, first occurrence only), scan diff for secrets, commit on `sudip/history`. **Don't push the logs/HISTORY unless asked** (not asked this session; currently committed locally only: Sudip-Portfolio `artifact-logs` branch 5cfd04d, 8ac78d2; history 4a1eb8c, 4ba6ddb).
+- System notes repeated by the harness: make slow commands finish sooner; still run every test/check as normal; split slow suites into independent parts run at once in one tool call; measuring scripts ~1 minute; don't overload the computer (PC had ~0.5 GB free RAM, so limit Jest workers), don't damage the project; before deleting something I didn't create, look and ask if it holds anything unmentioned; still ask authorization when normally needed.
+- App conventions: keep `mcp__ccd_turn__update_plan` going (current plan of 6 steps, step 3 "Add tests; run lint, typecheck, suite" in progress; then "Try it in the web build", "Open the PR and watch CI", "Update the log and HISTORY.md"); finish with `mcp__ccd_turn__wrap_up`, then the full closing message. Use full PR links, no bare `#123`-only references for key links. After opening the PR use the ccd_pr tools (`get_status`, `bind_pr` if needed), don't enable auto-merge. Use they/them unless pronouns known (memory says Reece is he/him).
+- Don't enter credentials/passwords; test accounts allowed only on localhost/local stack.
+
+## 3. Key Technical Concepts
+Expo Router + React Native (web/iOS/Android), Supabase auth/Realtime/RLS, Jest (`jest-expo`) with fakes in `src/test/` (`fakeSupabase`, `mockRouter`, `renderWithApp`, `fakeSession`, `feedRow`, `usuallyLiveRow`), ESLint with `react-hooks/set-state-in-effect`. Production has email confirmation ON, so sign-up → "Check your email" → "Go to log in" → log in; the auth stack stays mounted throughout, so the pending action survives. Signing in reloads `useFeed` (depends on `signedIn`) and resets to the top, hence the resume logic. iOS can refuse to present a Modal while another closes (`useAfterDismiss`).
+
+## 4. Files (worktree `C:\Users\sncha\gametime-wt-52`, branch `feat/signed-out-prompts` from origin/main d0bd456; NOTHING COMMITTED YET)
+Branch tracks origin/main; push with `git push -u origin feat/signed-out-prompts`. `node_modules` is a junction to `C:\Users\sncha\gametime-wt-49\node_modules` (same package-lock). Issue #52 assigned to SudipKing.
+
+**New files**
+- `src/features/auth/sign-up-prompt.ts`: module-level store (useSyncExternalStore). Exports `StreamAction` ('heart'|'chat'|'raid'|'omen'), `SignUpPrompt {title, streamId?, resume?, run?(viewerId)}`, `PendingAction` (+stage 'asking'|'signing-in'|'signed-in'), `askToSignUp`, `forgetPendingAction`, `startSigningIn`, `finishSigningIn`, `authClosed`, `takeRun`, `usePendingAction`.
+- `src/features/auth/sign-up-sheet.tsx`: `<SignUpSheet/>` Modal (hi-fi W2d): title, "Chat, follow and react with a free account. We'll bring you back to this stream/here.", buttons Sign up / Log in / Not now, backdrop "Close"; effect runs `takeRun()?.(viewerId)` once signed in.
+- `src/hooks/use-after-dismiss.ts`: `useAfterDismiss()` → `{onDismiss, afterDismiss}` (extracted from SafetyProvider, 700 ms iOS fallback).
+
+**Edited**
+- `auth/finish.ts` (leaveAuth calls finishSigningIn first), `src/app/auth/_layout.tsx` (unmount → authClosed), `src/app/_layout.tsx` and `src/test/render.tsx` (mount SignUpSheet inside AuthProvider after SafetyProvider), `src/test/setup.ts` (forgetPendingAction per test).
+- `feed/follow.ts` (`followAfterSignUp(viewerId, streamerId)`, skips self), `feed/api.ts` (`savedFollows` log, `followMark()`, `withFollowsSince(rows, mark)`; fetchFeedPage/fetchGameFeedPage/fetchFeedRow apply it so a feed answer older than the follow doesn't undo it), `feed/usually-live.ts` and `profile/use-profile.ts` (same).
+- `feed/use-feed.ts` (`forViewer`: whether loaded list is the signed-in viewer's), `feed/live-feed.tsx` (`openStream` callback, `cameBack` effect: returns to pending stream, opens chat with `chatFocusFor`, or sets `resume` {streamId, action} cleared by `onResumed` or after `RESUME_TIMEOUT_MS` 10 s; `signUpToChat`; follow/followUsuallyLive use askToSignUp), `feed/stream-card.tsx` (props onChatSignUp, chatAutoFocus, resume, onResumed; resumes heart via sendHeart('rail')).
+- `chat/chat-panel.tsx` (props `onSignUp`, `autoFocus`; signed-out row is now a Pressable button "Sign up to chat"), `reactions/use-reactions.ts` ("Sign up to send hearts", resume 'heart'), `reactions/hearts.tsx` (comment), `safety/safety-provider.tsx` (title "Sign up to report or block <name>" / "report"/"block"; run reopens it unless it's yourself; streamId only for stream targets; uses useAfterDismiss; unused `Platform` import removed), `viewer-actions/game-actions.tsx` (GAMES map; "Sign up to raid"/"Sign up to send omens"; resume opens sheet; type fix with `slug` variable just applied), `profile/full-profile.tsx` and `profile/mini-profile-sheet.tsx` ("Sign up to follow <name>"; mini sheet has optional `streamId` prop and afterDismiss).
+- Left as direct pushes on purpose: Profile tab, Go Live gate, Following tab's Sign up/Log in, onboarding, chat send result 'signed-out' and server-said-signed-out in GameActions.
+
+**Tests that assert `mockRouter.push('/auth/sign-up')` and need updating**: `chat/__tests__/chat-ui.test.tsx:156-162` (button now "Sign up to chat", calls `onSignUp`), `omens/__tests__/omens.test.tsx:175-180`, `raids/__tests__/raid.test.tsx:174-180`, `reactions/__tests__/reactions.test.tsx:154-161`, `safety/__tests__/safety.test.tsx:113-119` (expect the sheet's title header instead). `feed-states.test.tsx:144` (Following tab) and `go-live-gate.test.tsx:52` should still pass unchanged.
+
+## 5. Errors and fixes
+- `ln -s` in Git Bash copied node_modules (timed out); stopped my task, deleted the partial copy I made, made a junction with PowerShell; wt-49's node_modules intact (668 entries).
+- First tsc run: one error, `game-actions.tsx(51)` `session.slug possibly undefined`; fixed (not re-run yet). ESLint: 0 errors, 1 warning (unused `Platform` in safety-provider), fixed (not re-run).
+- `feed/api.ts` and `feed/use-feed.ts` were rewritten with LF line endings (git warns only).
+
+## 6. Checks run and results
+- #227: CI all pass; signed-out prod `can_stream` with made-up id returned 200 before; merged as `0615f1e`. #226: updated branch, CI required checks pass, merged as `d0bd456`. Live site: Discover (11 games), `/game/ringward`, `/u/...` all load; ringward-launch and biosphere-omen return 401 signed-out; create-live-stream, video-webhook, stop-streams 404 (not deployed). AWS SSO token expired, IVS not rechecked.
+- Migration `20261230000100` pushed (exit 0, only that one); signed-out `can_stream` now 401/42501; grants: anon none, authenticated private only, service_role both; policy uses private.can_stream; get_live_streams still 200.
+- #52: tsc and eslint once (above). **Jest not run yet; web build not tried yet.**
+
+## 7. All user messages
+- "Reece merged a huge chunk of my PR's, review it and see what it accomplished and what it allows us to do next. He also opened 2 prs, review it and merge it if its good."
+- "Push the migration / Push only 20261230000100 to production, then confirm signed-out calls are refused"
+- "Build #52 / Build the signed-out prompts and open a PR for Reece"
+- "Tool loaded."
+
+## 8. Pending Tasks (all for #52)
+1. Re-run tsc and eslint.
+2. Update the five existing tests; add new ones: sheet (title, Sign up/Log in navigation, Not now and backing out of auth forget the action, `run` after sign-in, self-follow skipped); feed end to end (swipe to stream 2 via scroll event, tap heart/chat/follow/raid signed out → sheet → `act(fakeSupabase.signIn(...))` then `leaveAuth()` → feed reloads → back on stream 2 (`player:<url>:playing`) with the heart inserted / chat open / Following shown even if get_feed answers with is_followed false; stream gone → top of feed with no error); `withFollowsSince`.
+3. Run full app suite (split into parallel shards with few workers given low RAM; 2 legal-document tests are known to fail only on this Windows PC; baseline 281 of 283 passing); check failures.
+4. Try it in the web build against a stand-in API (earlier PRs did this because Docker is too heavy; Docker was not running). Use an empty Metro cache (a shared cache once mixed old/new code). Check return-to-stream and action completion.
+5. Update repo notes: `PHASE_3_PLAN.md` (P3-APP-14 entry; line ~163 "sign-up sheet is #52"), `AGENTS.md` (report/block row says signed-out go to `/auth/sign-up`; add sign-up sheet row). 
+6. Commit (no AI trailers), push, open PR titled like "Sign-up sheet that finishes what you tapped (P3-APP-14, #52)" with `Closes #52`, assign/request Reece's review, watch CI via ccd_pr tools.
+7. Update log + HISTORY.md, commit locally, wrap_up, closing message.
+
+## 9. Current Work / Next Step
+Was in step 3 of the plan: had just fixed the slug type error and unused import and read the test helpers, about to update the existing tests and write new ones. Next: re-run tsc/eslint, then tests as listed in section 8, directly for the user's "Build the signed-out prompts and open a PR for Reece".
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "Object.keys(localStorage).filter(k=>/auth|sb-/.test(k)).forEach(k=>localStorage.removeItem(k)); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); const a=await toSecond(); const top=()=>scr()?.scrollTop; const t0=top(); [...document.querySelectorAll('[role=tab],a')].find(e=>/Discover/.test(e.textContent)&&vis(e)).click(); await W(1500); const d=location.pathname; history.back(); await W(1500); const viaTab=[location.pathname,card(),top()]; const s=scr(); s.scrollTop=s.clientHeight; await W(1200); B(/^Ringward$/)[0]?.click(); await W(1500); const g=location.pathname; history.back(); await W(1500); [a,t0,d,viaTab,g,location.pathname,card(),top()]"
+  }
+ }
+]
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; timeout 115 npx eslint $(git diff --name-only --diff-filter=AM -- '*.ts' '*.tsx'; git ls-files -o --exclude-standard -- '*.ts' '*.tsx') && echo lint-ok; grep -n "scrollTo\|onLayout\|height" src/features/feed/live-feed.tsx | head -40
+```
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:TaskStop,mcp__ccd_pr__get_status,mcp__ccd_pr__bind_pr`
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] The page navigated while this script was running, so the script was cut off and any return value was lost. If the script itself navigated (clicked a link, submitted a form, changed location), do not re-run it — continue from the page the tab is on now. If it did not, something else navigated the page (a reload, a redirect, or the user); check the page and redo whatever is still missing.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/onboarding" ("http://localhost:4599/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/feed/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/use-feed.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/safety-provider.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/viewer-actions/game-actions.tsx', LF will be replaced by CRLF the next time Git touches it
+
+C:\Users\sncha\gametime-wt-52\src\features\chat\__tests__\chat-ui.test.tsx
+  9:28  warning  'mockRouter' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\sncha\gametime-wt-52\src\features\omens\__tests__\omens.test.tsx
+  6:10  warning  'mockRouter' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\sncha\gametime-wt-52\src\features\raids\__tests__\raid.test.tsx
+  6:10  warning  'mockRouter' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\sncha\gametime-wt-52\src\features\reactions\__tests__\reactions.test.tsx
+  6:10  warning  'mockRouter' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 4 problems (0 errors, 4 warnings)
+
+lint-ok
+94:  const [height, setHeight] = useState(0);
+165:        listRef.current?.scrollToOffset({ offset: index * height, animated: false });
+168:    [height, setActiveId],
+190:    if (!streamParam || feed.status === 'loading' || !height) return;
+193:  }, [streamParam, feed.status, height, openStream]);
+200:  const cameBack = pendingAction?.stage === 'signed-in' && feed.status === 'ready' && feed.forViewer && playbackAllowed && height > 0;
+228:    if (!target || !height) return;
+233:  }, [items, height, jumpToStream]);
+279:        requestAnimationFrame(() => listRef.current?.scrollToOffset({ offset: index * height, animated: false }));
+281:    [activeIndex, onEndCard, height, setActiveId],
+303:          listRef.current?.scrollToOffset({ offset: (index - removedBefore) * height, animated: false }),
+307:    [height, pruneEnded],
+310:  function onLayout(e: LayoutChangeEvent) {
+311:    setHeight(Math.round(e.nativeEvent.layout.height));
+315:    if (!height) return;
+316:    const raw = Math.max(0, Math.round(e.nativeEvent.contentOffset.y / height));
+339:    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+344:    if (next) listRef.current?.scrollToIndex({ index: activeIndex + 1, animated: !reducedMotion });
+345:    else if (gameEnd) listRef.current?
+… [658 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "TaskStop"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:05)
+
+The browser's own Back reloaded the page and cut my script off, so I'll redo the comparison with the app's Back button. I'll also clear the four unused-import warnings.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52/src/features; sed -n 9p chat/__tests__/chat-ui.test.tsx; for f in omens/__tests__/omens raids/__tests__/raid reactions/__tests__/reactions; do sed -n 6p $f.test.tsx; done
+sed -i -E '6{/^import \{ mockRouter \} from/d}' omens/__tests__/omens.test.tsx raids/__tests__/raid.test.tsx reactions/__tests__/reactions.test.tsx
+sed -i -E '9{s/, mockRouter//;s/mockRouter, //}' chat/__tests__/chat-ui.test.tsx; sed -n 9p chat/__tests__/chat-ui.test.tsx
+cd ../..; timeout 100 npx eslint src/features/{chat,omens,raids,reactions}/__tests__ && echo lint-ok
+```
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "localStorage.setItem('gametime.onboarded','x'); location.href='/'; 1"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "wait",
+   "duration": 1
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "eval(localStorage.getItem('h')); const a=await toSecond(); B(/^Ringward$/)[0].click(); await W(1500); [a,location.pathname,B(/./).map(e=>e.getAttribute('aria-label')||e.textContent).slice(0,8)]"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "B(/^(Go b|B)ack$/)[0].click(); await W(1500); [location.pathname,card(),scr()?.scrollTop]"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+import { expoRouterModule, mockRouter } from '@/test/expo-router';
+import { mockRouter } from '@/test/expo-router';
+import { mockRouter } from '@/test/expo-router';
+import { mockRouter } from '@/test/expo-router';
+import { expoRouterModule } from '@/test/expo-router';
+lint-ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] 1
+The tab began to load another page while this script ran, so this result is from the page that it is leaving. If the script started that load (clicked a link, submitted a form, changed location), do not re-run it: continue from the page that loads.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/onboarding" ("http://localhost:4599/onboarding")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:wait] waited 1s
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[browser_batch] actions[2] (javascript_tool:javascript_exec) failed: javascript_tool failed: TypeError: Cannot read properties of undefined (reading 'click')
+    at <anonymous>:1:79
+Screenshot size: 469x1015
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 469x1015, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\mcp-Claude_Browser-blob-1798697175634-bhu4i9.jpg]
+[browser_batch] Stopped before actions[2] (javascript_tool:javascript_exec) could finish: it failed, and may have partly taken effect. The 1 action after it was not run. Earlier actions did run, so do not repeat them. The last picture shows the tab now, so check it before you go on.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "document.querySelectorAll('[aria-label$=\"s profile\"]').forEach(e=>vis(e)&&e.click()); await W(1500); [B(/./).map(e=>e.getAttribute('aria-label')||e.textContent)]"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "B(/full profile|View profile/i)[0].click(); await W(1800); const p=location.pathname; B(/^(Go b|B)ack$/)[0].click(); await W(1500); [p,location.pathname,card(),scr()?.scrollTop]"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[javascript_tool:javascript_exec] [
+  [
+    "pixelpilot's profile",
+    "Raid Ringward",
+    "Following pixelpilot",
+    "Send a heart, 6 so far",
+    "Chat",
+    "Turn sound on",
+    "More",
+    "Live",
+    "Discover",
+    "Go live",
+    "Profile",
+    "Close profile",
+    "Follow",
+    "View profile"
+  ]
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[javascript_tool:javascript_exec] [
+  "/u/pixelpilot",
+  "/",
+  [
+    "nova's profile"
+  ],
+  0
+]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:06)
+
+It's not the sign-up change: opening any profile and going back does the same thing. I'll check that the cause is already on `main`, then run the final checks on the files I just touched.
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bt5weispa`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bt5weispa (node C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist)","task_id":"bt5weispa","task_type":"local_bash","command":"node C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist"}
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__resize_window`**
+
+- **preset**: `desktop`
+
+<details><summary>Result</summary>
+
+```
+Viewport emulation cleared; the tab is back to the pane's responsive size (desktop).
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "http://localhost:4599/" ("http://localhost:4599/")
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; git fetch -q; git log --oneline HEAD..origin/main; git show origin/main:src/features/feed/live-feed.tsx | grep -n "height === 0\|setHeight("; timeout 60 npx tsc --noEmit && echo tsc-ok; timeout 110 npx jest -i --silent src/features/{chat/__tests__/chat-ui,omens,raids,reactions,safety,auth} 2>&1 | grep -E '●|^Tests|^Test Suites|^FAIL'; git diff --stat | tail -1; git diff src/features/feed/live-feed.tsx | head -230
+```
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+270:    setHeight(Math.round(e.nativeEvent.layout.height));
+341:        {feed.status === 'loading' || height === 0 ? (
+tsc-ok
+Test Suites: 10 passed, 10 total
+Tests:       116 passed, 116 total
+warning: in the working copy of 'src/features/chat/__tests__/chat-ui.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/api.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/feed/use-feed.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/omens/__tests__/omens.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/raids/__tests__/raid.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/reactions/__tests__/reactions.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/safety-provider.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/viewer-actions/game-actions.tsx', LF will be replaced by CRLF the next time Git touches it
+ 26 files changed, 269 insertions(+), 93 deletions(-)
+diff --git a/src/features/feed/live-feed.tsx b/src/features/feed/live-feed.tsx
+index 18f720c..935c533 100644
+--- a/src/features/feed/live-feed.tsx
++++ b/src/features/feed/live-feed.tsx
+@@ -23,6 +23,7 @@ import { AppText } from '@/components/ui/app-text';
+ import { Button } from '@/components/ui/button';
+ import { LivePill } from '@/components/ui/live-pill';
+ import { useAuth } from '@/features/auth/session';
++import { askToSignUp, forgetPendingAction, usePendingAction, type StreamAction } from '@/features/auth/sign-up-prompt';
+ import { ChatPanel } from '@/features/chat/chat-panel';
+ import { useChat } from '@/features/chat/use-chat';
+ import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+@@ -36,7 +37,7 @@ import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+ import { fetchFeedRow } from './api';
+ import { EndCard, NobodyLive } from './cold-start';
+ import type { FeedItem, FeedMode } from './feed-list';
+-import { toggleFollow } from './follow';
++import { followAfterSignUp, toggleFollow } from './follow';
+ import { createFirstFrameTimer, summarize } from './first-frame-timer';
+ import { StreamCard } from './stream-card';
+ import { use
+… [7,497 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:07)
+
+Everything passes, and `main` has the same code behind the jump to the top, so it isn't from this work. Committing and opening the PR.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+git add -A 2>/dev/null; git status -s | grep -v '^[AM]  '; git diff --cached | grep -nE '@(gmail|uw|outlook)|sb_secret|eyJ' ; git log -4 --format='%an <%ae> %s' | sed -E 's/[0-9]+\+/N+/'
+git commit -qm "Sign-up sheet that finishes what you tapped (P3-APP-14, #52)
+
+Chat, follow, heart, report, block, raid and omen open a short sheet when signed
+out. After sign-up or log-in the feed returns to the same stream and the action
+is finished there. Declining or leaving the auth screens forgets it." && git log -1 --format='%h %an %ae' | sed -E 's/[0-9]+\+/N+/'
+cat > $S/pr52.md <<'EOF'
+Closes #52
+
+Signed-out viewers who tap chat, follow, heart, report, block, raid or omen now get a short sign-up sheet (hi-fi W2d) instead of being thrown onto the full sign-up page. After they sign up or log in, the feed goes back to the stream they were on and finishes what they tapped.
+
+**How it works**
+- `askToSignUp({ title, streamId, resume, run })` in `src/features/auth/sign-up-prompt.ts` remembers the action; `SignUpSheet` (mounted in the root layout) shows it.
+- Signing in reloads the feed from the top, so the feed jumps back to `streamId`. Then the heart is sent, chat opens with the message box focused, or the raid/omen sheet opens. Follow and the report/block menu run once, with the new viewer's id.
+- "Not now", tapping outside, or leaving the auth screens forgets the action. It's kept in memory only.
+- If the stream ended meanwhile, you land at the top of the feed and nothing is sent. Logging in as the streamer doesn't follow yourself.
+- A feed answer that was read before the follow was saved no longer turns "Following" back into "Follow".
+- Favorites picked in onboarding already carried over (decision 004), so nothing changed there.
+
+The Profile tab, Go Live and the Following tab's own Sign up / Log in buttons still go straight to those pages.
+
+**Checked**
+- Typecheck and lint pass. Full app suite: 334 of 336; the two failures are the legal-document comparisons that fail on my Windows PC and pass in CI. 13 new tests cover the sheet and the way back.
+- Tried in the exported web build against a stand-in API. At phone size: heart, raid, follow and the ⋯ menu through log-in, and chat through sign-up → "Check your email" → log in. At desktop size: chat through log-in. Also backed out of log-in and logged in later: no heart was sent.
+
+**Not checked:** a real Supabase project, or a phone. On iOS, look at the sheet opening after the mini-profile closes.
+
+**Noticed, not changed here:** on the web, opening a page from the feed and going back puts you at the first stream. It happens with profiles too, and the code behind it is already on `main`.
+EOF
+git push -q -u origin feat/signed-out-prompts 2>&1 | tail -3
+gh pr create --repo rresnik2/gametime --base main --head feat/signed-out-prompts --title "Sign-up sheet that finishes what you tapped (P3-APP-14, #52)" --body-file $S/pr52.md --assignee SudipKing --reviewer rresnik2
+```
+
+<details><summary>Result</summary>
+
+```
+rresnik2 <N+rresnik2@users.noreply.github.com> Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+rresnik2 <N+rresnik2@users.noreply.github.com> Age check: clients can no longer ask whether a user is 16+ (#227)
+Sudip Chaudhary <N+SudipKing@users.noreply.github.com> Omen button and sheet for The Biosphere Realm (P3-APP-16, #127) (#225)
+Sudip Chaudhary <N+SudipKing@users.noreply.github.com> Raid button and sheet for Ringward streams (P3-APP-15, #106) (#223)
+73f374a sudip N+SudipKing@users.noreply.github.com
+remote: Create a pull request for 'feat/signed-out-prompts' on GitHub by visiting:        
+remote:      https://github.com/rresnik2/gametime/pull/new/feat/signed-out-prompts        
+remote: 
+https://github.com/rresnik2/gametime/pull/228
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:07)
+
+The PR is open. While CI runs, I'll update the log.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": true,
+  "pr": {
+    "number": 228,
+    "url": "https://github.com/rresnik2/gametime/pull/228",
+    "repo": "rresnik2/gametime",
+    "host": "github.com",
+    "title": "Sign-up sheet that finishes what you tapped (P3-APP-14, #52)",
+    "state": "open",
+    "draft": false,
+    "base": "main",
+    "head": "feat/signed-out-prompts",
+    "linkedByClaude": "Not counted as this session's work yet: Auto-fix and auto-merge can't be enabled for it from here, and its merge or close doesn't archive the session."
+  },
+  "checks": {
+    "available": true,
+    "passing": 1,
+    "failing": 0,
+    "pending": 2,
+    "skipped": 0,
+    "cancelled": 0,
+    "failingChecks": []
+  },
+  "reviewDecision": "REVIEW_REQUIRED",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "BLOCKED",
+  "mergeQueue": {
+    "enabled": false,
+    "queued": false
+  },
+  "monitor": {
+    "auto_fix": false,
+    "address_comments": false,
+    "auto_merge": false,
+    "auto_merge_unavailable": "The repository doesn't allow auto-merge; an admin can turn on \"Allow auto-merge\" in its settings on GitHub.",
+    "auto_archive_on_close": false
+  }
+}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio/logs; F=artifact-5-gametime.md; grep -n '^## \|^### \|Last updated' $F | tail -22; grep -n '#52\|sign-up sheet' $F | cut -c1-300; awk '/^### .*21/{p=1} /^## 4/{p=0} p' $F | tail -c 3000; awk '/^## 4/{p=1} /^## 5/{p=0} p' $F | tail -n 4 | cut -c1-400; awk '/^## 5/{p=1} /^## 6/{p=0} p' $F | tail -n 3 | cut -c1-400; awk '/^## 8/{p=1} p' $F | cut -c1-900; sed -n 10,16p /c/Users/sncha/gametime-wt-history/HISTORY.md | cut -c1-1800
+```
+
+<details><summary>Result</summary>
+
+```
+83:### Phase 6: Closing issues properly and a batch of game PRs (Dec 2)
+101:### Phase 7: The D1 streaming spike (Dec 2–6)
+111:### Phase 8: Merging Reece's app PRs and a privacy fix (Dec 4–6)
+119:### Phase 9: The create-ingest function and the video webhook while IVS waits (Dec 7)
+130:### Phase 10: Looking for small issues, and share a stream (Dec 10)
+141:### Phase 11: Six agents on every open issue of mine (Dec 9–10)
+155:### Phase 12: Saving my session history (Dec 12)
+164:### Phase 13: D1 still waiting, so Reece's demo workaround goes in (Dec 12)
+172:### Phase 14: Starting on Reece's top three, #31, #35 and #43 (Dec 12–13)
+188:### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+197:### Phase 16: Chat filters while I wait on Supabase (Dec 13)
+210:### Phase 17: Supabase access and the clips arrive, AWS still pending (Dec 14)
+262:### Phase 18: Checking Reece's merges, merging his #200, D1 still pending (Dec 19)
+294:### Phase 19: Reece's review round, worst problem first (Dec 21)
+327:### Phase 20: What Reece's batch merge unblocked (Dec 23 to 24)
+365:### Phase 21: Reece merges the whole stack, and I merge his two (Dec 30)
+377:## 4. Features
+429:## 5. Bug fixes
+454:## 6. Removed and abandoned
+467:## 7. Decisions
+492:## 8. Where it stands / next
+524:## 9. Update history
+14:**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; #52 is next; IVS not rechecked)
+238:- **Analysis (what's next):** every issue of mine without a PR is waiting on something outside the code. #130 needs Biosphere's Vercel project created in Reece's Vercel team (steps in AGENTS.md); #58's last item, Biosphere's cover URL, follows from that. #65's tuning needs playtest #1's findings
+271:- *"is there anything we can work on then?"* **Analysis:** my own issues are all waiting on IVS, Reece's admin steps or playtests. Unblocked: getting Docker working (the end-to-end runs that #143 → #145 and #181 wait on), and Reece's unassigned issues without PRs: #45 follow and unfollow (unbl
+284:  - **Added:** [#210](https://github.com/rresnik2/gametime/pull/210) (closes #45, `f201fda`, `8fd7f2b`): one shared `toggleFollow` in `src/features/feed/follow.ts` used by every follow button, with a light haptic on iOS and Android and the double-tap guard; `useProfile` listens to `onFollowSaved
+373:- **Analysis (what's next):** #52, signed-out prompts, was waiting on #202 and is free now. Today every signed-out tap 
+… [19,345 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python -I - <<'EOF'
+p=r'C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); cr='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,c):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,c)
+P='[#228](https://github.com/rresnik2/gametime/pull/228)'
+r("the 16+ leak is closed in production; #52 is next; IVS not rechecked)","the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; IVS not rechecked)")
+r("I didn't create a real stream in production to try it.\n",f"""I didn't create a real stream in production to try it.
+- *"Build the signed-out prompts and open a PR for Reece"*
+  - **Added:** {P} (closes #52, `73f374a`, waiting on Reece): tapping chat, follow, heart, report, block, raid or omen while signed out opens a short sign-up sheet. After signing up or logging in, the feed goes back to the same stream and finishes the action. "Not now" or leaving the sign-up pages forgets it.
+  - **Fixed (in the same PR):** a feed that loaded just before a follow was saved no longer turns "Following" back into "Follow".
+  - **Analysis (checked):** 334 of 336 app tests pass on my PC; the other two only fail on Windows. I tried every action except omen and block in the web build against a stand-in API. Not tried on a phone or against real Supabase.
+  - **Analysis (found, not fixed):** on the web, opening a page from the feed and going back puts you at the first stream. The cause is already on `main`.
+""")
+r("([#217](https://github.com/rresnik2/gametime/pull/217), stacked on #193) |\n",f"([#217](https://github.com/rresnik2/gametime/pull/217), stacked on #193) |\n| Sign-up sheet for signed-out taps (Reece's #52, in review) | Says what you tapped, then brings you back to the stream and finishes it | Dec 30, `73f374a` ({P}) |\n")
+r("Next to build: #52, signed-out prompts. Then a real run",f"#52, the sign-up sheet, is waiting on Reece as {P}. Next: a real run")
+r("Small follow-up: `stop-streams`","Small follow-ups: on the web, going back to the feed should keep your stream; and `stop-streams`")
+s=s.rstrip('\n')+"\n| 2026-12-30 | Phase 21: #228, the sign-up sheet for signed-out taps (#52) |\n"
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if cr else s)
+h=r'C:\Users\sncha\gametime-wt-history\HISTORY.md'
+print([l[-700:] for l in open(h,encoding='utf-8') if l.startswith('- **Note:**')][0])
+EOF
+git diff --stat; git add logs/artifact-5-gametime.md; git commit -qm "Artifact 5 log: PR #228, sign-up sheet" && git log -1 --oneline; gh pr checks 228 --repo rresnik2/gametime
+```
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__ccd_session__start_session`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 8
+d against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 signed-out prompts is next; AWS sign-in expired, so IVS not rechecked; only #196 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+7377a6c Artifact 5 log: PR #228, sign-up sheet
+Vercel Preview Comments	pass	0	https://vercel.com/github	
+Database (migrations, seed, RLS tests)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52913458832/job/163816186092	
+Edge Functions (Deno lint, check)	pass	7s	https://github.com/rresnik2/gametime/actions/runs/52913458832/job/163816186080	
+App (lint, typecheck, test, web build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52913458832/job/163816185977	
+Engine (session rules, Biosphere end to end)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52913458832/job/163816185763	
+Game (Ringward typecheck, test, build)	pending	0	https://github.com/rresnik2/gametime/actions/runs/52913458832/job/163816185996	
+Vercel – gametime	pending	0	https://vercel.com/reeces-projects-2fd1a8e7/gametime/Fc4DKDKEeoHqKDkjcfbjR8xs2oxJ	Vercel is deploying your app
+Vercel – ringward	pass	0	https://vercel.com/reeces-projects-2fd1a8e7/ringward/Bz8dVaqcKxJ7Db3Y8peErMovxW4y	Deployment has completed
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__ccd_session__start_session"}
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 06:08)
+
+**Keep your stream when going back to the feed**
+
+I'm proposing the back-to-first-stream bug as its own task, since it already exists on `main`. In the same step I'll finish HISTORY.md while CI runs.
+
+**Tool call — `mcp__ccd_session__start_session`**
+
+- **initiation**: `own_initiative`
+- **title**: `GameTime: keep your stream when going back to the feed`
+- **context**: `fresh`
+- **prompt**:
+
+```
+On GameTime's web build, swipe to the second stream, open a page from the feed (for example a streamer's `/u/...` profile), then press the app's Back button: the feed shows the first stream instead of the second. Reproduce, fix, test, and open a PR against `main` in `rresnik2/gametime` for Reece (`rresnik2`) to review.
+
+Likely cause, not proven: in `src/features/feed/live-feed.tsx`, `onLayout` calls `setHeight(Math.round(e.nativeEvent.layout.height))`, and the render shows the loading view when `height === 0`. When another page covers the feed on web, its height probably becomes 0, so the FlatList unmounts and comes back at the top. Ignoring a zero height may be enough; check whether the scroll position also needs restoring, and that the active stream, player and chat still match what is shown.
+
+Work in a new worktree of `C:\Users\sncha\gametime` (sibling folders are named `gametime-wt-*`), branched from up-to-date `origin/main`. PR https://github.com/rresnik2/gametime/pull/228 edits the same file: if it isn't merged yet, keep the change small and mention the overlap in the PR. Read the repo's `AGENTS.md` first and update its notes in the same PR when they apply.
+
+Done means: a regression test, lint, typecheck and the app test suite pass (two legal-document tests fail only on this Windows PC), the fix is seen working in the web build, and the PR is open with required CI green (ignore Vercel checks). The PC is short of memory, so run heavy jobs one at a time and Jest with `-i`.
+```
+- **background**:
+
+```
+GameTime is an Expo Router / React Native app with a TikTok-style live feed. The bug was found on Dec 30, 2026 while testing the signed-out sign-up sheet (PR #228), which does not cause it: the same height code is on `main`. Commits and PRs carry only Sudip's name, with no AI co-author or footer lines, and no emails or IDs in public files. Reece merges and deploys. After the work, update `logs/artifact-5-gametime.md` in `C:\Users\sncha\Sudip-Portfolio` and GameTime's `HISTORY.md` as the user's CLAUDE.md describes.
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; gh pr checks 228 --repo rresnik2/gametime | cut -f1-3; H=/c/Users/sncha/gametime-wt-history
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --title "Review Reece's merges; merge #226 and #227" | tail -4
+python -I - <<'EOF'
+p=r'C:\Users\sncha\gametime-wt-history\HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+a="#52 signed-out prompts is next;"; print(s.count(a))
+i=s.index('- **Note:**'); j=s.index(a,i); assert j<s.index('\n',i)
+s=s[:j]+"#52 sign-up sheet is in review as #228 (`gametime-wt-52`); found but not fixed: on the web, going back to the feed lands on the first stream;"+s[j+len(a):]
+s=s[:i]+s[i:].replace("only #196 and draft #146 are open","only #196, #228 and draft #146 are open",1)
+open(p,'w',encoding='utf-8',newline='').write(s)
+EOF
+cd $H; git diff --stat; git diff -U0 | grep '^+' | grep -noE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|sb_secret_\w+|eyJ[A-Za-z0-9_-]{20,}|AKIA\w+|gh[pousr]_\w{20,}|sbp_\w+|\b[0-9]{12}\b' | sort -t: -k2 -u | head -30
+```
+
+<details><summary>Result</summary>
+
+```
+Proposed "GameTime: keep your stream when going back to the feed" (task_id: task_5e5717bf). The user sees a card and nothing runs until they start it — with a click, or by telling you (then call start_session with proposal_id task_5e5717bf and nothing else). It expires in 7 days unless started; dismiss_task withdraws it sooner if it goes stale. Don't wait for it and don't repeat the introduction; carry on with what you were doing.
+```
+
+</details>
 
 ---
