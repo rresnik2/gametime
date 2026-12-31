@@ -5,7 +5,7 @@ import { onBlockChange } from '@/features/safety/api';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { fetchAuthor, fetchBlockedIds, fetchRecentMessages, sendErrorText, sendMessage } from './api';
-import { draftProblem, mergeMessages, removeMessage, withoutBlocked, type ChatMessage } from './chat-list';
+import { draftProblem, mergeMessages, removeMessage, withoutBlocked, withoutDeleted, type ChatMessage } from './chat-list';
 
 export type ChatStatus = 'idle' | 'loading' | 'ready' | 'error';
 
@@ -22,7 +22,7 @@ type InsertRow = { id: number; stream_id: string; user_id: string; text: string;
  * than shown.
  *
  * Realtime only delivers while the channel is connected, so the history (and block list) is read
- * again each time the channel (re)subscribes, and merged by id.
+ * again each time the channel (re)subscribes, and merged by id; messages deleted in the meantime go.
  */
 export function useChat(streamId: string, active: boolean) {
   const { session } = useAuth();
@@ -74,6 +74,9 @@ export function useChat(streamId: string, active: boolean) {
     let live = true;
     // Live messages that arrived before the block list did; null once it has loaded.
     let held: ChatMessage[] | null = [];
+    // Deleted while a read was on its way: that read may still hold them.
+    const deleted = new Set<number>();
+    let latestLoad = 0;
     // Loading is the point of this effect; state updates arrive after the requests.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus('loading');
@@ -86,14 +89,16 @@ export function useChat(streamId: string, active: boolean) {
         held.push(message);
         return;
       }
-      if (blockedRef.current.has(message.user_id)) return;
+      if (blockedRef.current.has(message.user_id) || deleted.has(message.id)) return;
       if (!arrivedAt.has(message.id)) arrivedAt.set(message.id, Date.now());
       setMessages((current) => mergeMessages(current, [message]));
     };
 
     const load = async () => {
+      const request = ++latestLoad;
+      const askedAt = Date.now();
       try {
-        const [history, blockedIds] = await Promise.all([
+        const [read, blockedIds] = await Promise.all([
           fetchRecentMessages(streamId),
           viewerId ? fetchBlockedIds(viewerId) : Promise.resolve(new Set<string>()),
         ]);
@@ -104,7 +109,13 @@ export function useChat(streamId: string, active: boolean) {
         }
         blockedRef.current = blockedIds;
         setBlocked(blockedIds);
-        setMessages((current) => withoutBlocked(mergeMessages(history, current), blockedIds));
+        const history = read.filter((m) => !deleted.has(m.id));
+        // Only the newest read can say what's gone: an older one also lacks messages a later one found.
+        const newest = request === latestLoad;
+        const isNewer = (m: ChatMessage) => (arrivedAt.get(m.id) ?? 0) >= askedAt;
+        setMessages((current) =>
+          withoutBlocked(mergeMessages(history, newest ? withoutDeleted(current, read, isNewer) : current), blockedIds),
+        );
         setStatus('ready');
         const waiting = held ?? [];
         held = null;
@@ -136,7 +147,10 @@ export function useChat(streamId: string, active: boolean) {
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'chat_messages' }, (payload) => {
         // A DELETE carries only the key (`old`); a deleted message from another stream is ignored.
         const row = ((payload as { old?: { id?: number } }).old ?? payload.new) as { id?: number } | undefined;
-        if (live && row?.id !== undefined) setMessages((current) => removeMessage(current, row.id as number));
+        const id = row?.id;
+        if (!live || id === undefined) return;
+        deleted.add(id);
+        setMessages((current) => removeMessage(current, id));
       })
       .subscribe((channelStatus: string) => {
         // The first connect too: a message sent between the first read and the join would be missed.

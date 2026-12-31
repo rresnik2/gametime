@@ -1,4 +1,5 @@
 import {
+  CHAT_HISTORY,
   CHAT_KEEP,
   charCount,
   countNewer,
@@ -9,6 +10,7 @@ import {
   overlayMessages,
   removeMessage,
   withoutBlocked,
+  withoutDeleted,
   type ChatMessage,
 } from '../chat-list';
 
@@ -110,5 +112,18 @@ describe('overlayMessages (collapsed chat)', () => {
 
   it('is empty when nothing new arrived', () => {
     expect(overlayMessages([msg(1)], new Map(), 0)).toEqual([]);
+  });
+});
+
+describe('withoutDeleted', () => {
+  it('keeps messages older than a full history read, which it says nothing about', () => {
+    const history = Array.from({ length: CHAT_HISTORY }, (_, i) => msg(i + 5));
+    const current = [msg(1), ...history.slice(0, 2), msg(200)];
+    expect(withoutDeleted(current, history, () => false).map((m) => m.id)).toEqual([1, 5, 6]);
+  });
+
+  it('drops everything not in a short read, which is the whole chat, except newer messages', () => {
+    expect(withoutDeleted([msg(1), msg(2), msg(3)], [msg(2)], (m) => m.id === 3).map((m) => m.id)).toEqual([2, 3]);
+    expect(withoutDeleted([msg(1)], [], () => false)).toEqual([]);
   });
 });

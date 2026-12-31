@@ -62,6 +62,21 @@ export function removeMessage(current: ChatMessage[], id: number): ChatMessage[]
   return current.some((m) => m.id === id) ? current.filter((m) => m.id !== id) : current;
 }
 
+/**
+ * `current` without the messages that were deleted while Realtime was down: the ones `history` (a
+ * read of the newest CHAT_HISTORY) would hold and doesn't. `isNewer` says which messages came after
+ * the read was sent, so it can't know them.
+ */
+export function withoutDeleted(
+  current: ChatMessage[],
+  history: ChatMessage[],
+  isNewer: (message: ChatMessage) => boolean,
+): ChatMessage[] {
+  const known = new Set(history.map((m) => m.id));
+  const beforeHistory = (m: ChatMessage) => history.length >= CHAT_HISTORY && compare(m, history[0]) < 0;
+  return current.filter((m) => known.has(m.id) || isNewer(m) || beforeHistory(m));
+}
+
 /** Hides messages from people the viewer has blocked (P3-APP-11's blocks). */
 export function withoutBlocked(messages: ChatMessage[], blockedIds: ReadonlySet<string>): ChatMessage[] {
   if (!blockedIds.size) return messages;
