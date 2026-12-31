@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `2671414 HISTORY.md: PR #230, feed keeps your stream (2026-12-30) (2026-12-30)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `03378c3 HISTORY.md: browser test #229, bug fixes #231 and #232 (2026-12-30) (2026-12-30)`
 - **Last updated:** 2026-12-30, 18 Claude Code session(s) in this file
 - **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #196, #228 to #232 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -40,7 +40,7 @@ The full step-by-step record follows, oldest session first.
 | 14 | Check Reece's merges, merge his PRs, D1 status | 2026-12-20 → 2026-12-21 | 21 |
 | 15 | Open PRs review and fixes | 2026-12-22 → 2026-12-22 | 7 |
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
-| 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 11 |
+| 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 17 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
 
 ## Where each session ended
@@ -323,7 +323,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> All five PRs are green and merge cleanly. Last, the log and history.
+> The shared packages are intact and the throwaway copy is gone. Only the App check is still running.
 
 ### 18. Fix: web feed loses your place on Back (#230)
 
@@ -104818,7 +104818,7 @@ Closes #132, closes #35, closes #54, closes #45, closes #15
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-vercel: [vc]: #lHNQefmJnZnQq9FQj7SB0W/2xYYV7TYrJ2D4/dTKRNs=:[removed]
+vercel: [vc]: (removed)
 … [25,493 more characters cut]
 ```
 
@@ -106614,7 +106614,7 @@ for p in 203; do gh pr checks $p -R rresnik2/gametime 2>/dev/null | grep -v Verc
 ```
 warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
 0
-369:vercel: [vc]: #lHNQefmJnZnQq9FQj7SB0W/2xYYV7TYrJ2D4/dTKRNs=:[removed]
+369:vercel: [vc]: (removed)
 420
 warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the next time Git touches it
 0
@@ -118904,7 +118904,7 @@ git diff 2>/dev/null | grep '^+' | grep -oiE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.
 ## Session: Review Reece's merges; merge #226 and #227
 
 - Transcript id: `72c5562c-51cd-44a7-8e09-65ff0e6838ad`
-- Dates (UTC): 2026-12-31 05:07 → 2026-12-31 07:01
+- Dates (UTC): 2026-12-31 05:07 → 2026-12-31 07:48
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-31 05:07)
@@ -126414,7 +126414,7 @@ sleep 25; R=$(gh run list --repo rresnik2/gametime --branch test/web-smoke --jso
 
 ```
 ✓ Pull request rresnik2/gametime#229 is marked as "ready for review"
-vercel[bot]: [vc]: [redacted]
+vercel[bot]: [vc]: (removed)
 Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 ```
 
@@ -128223,6 +128223,4182 @@ n2=n2.replace(k,"#229 browser test (#72) in `gametime-wt-72`; #231 (three migrat
 s=s[:i]+n2+s[j:]; open(p,'w',encoding='utf-8',newline='').write(s); print('---\n',n2[-900:])
 EOF
 cd /c/Users/sncha/gametime-wt-history; git diff -U0 2>/dev/null | grep '^+' | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|sb_secret_\w+|eyJ[A-Za-z0-9_-]{20,}|AKIA\w+|gh[pousr]_\w{20,}|sbp_\w+|arn:aws[^ "]*' | sort | uniq -c | sort -rn | cut -c1-120 | head -20
+```
+
+<details><summary>Result</summary>
+
+```
+8186d49 Artifact 5 log: the five open PRs checked together
+C:/Users/sncha/gametime-wt-history\HISTORY.md: 18 session(s), 5.85 MB; updated 'Review Reece's merges; merge #226 and #227' from 72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); AWS sign-in expired, so IVS not rechecked; #196, #228, #230 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+---
+ ime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #196, #228, #230 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+      4 v@gametime.test
+      1 nova.fan@example.com
+      1 (removed)
+      1 arn:aws[^
+      1 N+rresnik2@users.noreply.github.com
+      1 N+SudipKing@users.noreply.github.com
+      1 73497429+SudipKing@users.noreply.github.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:01)
+
+Nothing secret in there. The one encoded string is Vercel's bot comment with a project ID in it, so I'll strip that before committing.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; sed -i -E 's/\[vc\]: #[A-Za-z0-9+\/=]+:eyJ[A-Za-z0-9_+\/=-]+/[vc]: [redacted]/g; s/eyJpc01vbm9yZXBv[A-Za-z0-9_+\/=-]+/[redacted]/g; s/#196, #228, #230 and draft #146 are open/#196, #228 to #232 and draft #146 are open/' HISTORY.md; grep -cE 'eyJpc01' HISTORY.md; git commit -qam "HISTORY.md: browser test #229, bug fixes #231 and #232 (2026-12-30)" 2>/dev/null; git log -1 --format='%h %an'; git status -sb | head -2
+```
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Five PRs (#228 to #232) are green and waiting for Reece: the sign-up sheet, a browser test that runs on every PR, the feed fix and eight more bug fixes. None has been tried on a phone or real IVS. The log and HISTORY.md are committed but not pushed.
+```
+- **ask**: `What should I work on while Reece reviews?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Accessibility pass",
+  "line": "I start #74: contrast, labels and touch targets, leaving out phone checks."
+ },
+ {
+  "label": "Fix unwatched broadcasts",
+  "line": "I write up the options for the billing gap for you and Reece, no code yet."
+ },
+ {
+  "label": "Push the logs",
+  "line": "I push the log and HISTORY.md commits, and start nothing new."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+4
+03378c3 sudip
+## sudip/history
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-history; grep -oE '.{0,30}eyJpc01.{0,50}' HISTORY.md | cut -c1-100`
+
+<details><summary>Result</summary>
+
+```
+grep -c 'eyJpc01vbm9' HISTORY.md; git commit -qam "HISTORY.md: Dec
+ removed]|[id removed]|[user]|eyJpc01'
+ed]|[id removed]|[id removed]|eyJpc01|[user]'
+grep '^+' | grep -o -E '.{25}(eyJpc01|[user]).{12}'
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:02)
+
+The bugs are being fixed, and I started and finished one unblocked issue. All of it is in five PRs waiting for Reece, with every required check passing:
+
+| PR | What it does |
+|---|---|
+| [#228](https://github.com/rresnik2/gametime/pull/228) | The sign-up sheet from earlier. I found and fixed one more bug: a double tap on "Log in" opened two log-in pages |
+| [#229](https://github.com/rresnik2/gametime/pull/229) | **New issue, #72:** a real browser tests onboarding, the feed, sign-up and chat on every PR |
+| [#230](https://github.com/rresnik2/gametime/pull/230) | Going back to the feed on the web keeps your stream (from the [session you started](#local_d315ce73-7a75-4d43-ab56-efd2b5b3c16f)) |
+| [#231](https://github.com/rresnik2/gametime/pull/231) | **Three database bugs from the agent:** stopping more than 20 streams at once stopped none, starting OBS before Go Live could end your stream, and "Usually live" listed people who had never streamed |
+| [#232](https://github.com/rresnik2/gametime/pull/232) | **Five app bugs from the agent:** in the profile's stream count, the live dashboard, the Go Live ring and chat |
+
+**Why #72:** nothing was blocking it, and it needed no phone. The test takes about 3½ minutes, and it failed as it should when I broke live chat on purpose.
+
+**Do they work together?** Yes. I merged all five in a throwaway copy, and hearts, chat and raids still bring you back to the right stream after logging in. The only failing tests were the two that always fail on Windows.
+
+**Not tested:** a real phone or real IVS streaming.
+
+**After #231 merges,** its three database migrations need pushing to production.
+
+**Found but not fixed**
+- **Unwatched broadcasts:** if OBS reconnects at the wrong moment, a broadcast can keep running, and costing money, with no stream attached. The fix could cut off a real stream, so you and Reece need to decide how to handle it.
+- **Missing "Blocked · Undo" message:** it's in the design but was never built. It touches files that are in review now, so it should wait.
+
+The other open issues mostly wait on IVS, playtests, phones or Reece. The clearest one left is #74, the accessibility pass; its screen-reader checks need a phone, but the rest doesn't.
+
+The GameTime log and `HISTORY.md` are updated and committed on your PC, but not pushed.
+
+### 🧑 Me (2026-12-31 07:08)
+
+Accessibility pass
+I start #74: contrast, labels and touch targets, leaving out phone checks
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll audit the app's contrast, labels, touch targets and reduced motion, then fix what fails and open a PR for #74.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Set up a branch and read the rules",
+  "status": "in_progress"
+ },
+ {
+  "content": "Audit contrast, labels, targets and motion",
+  "status": "pending"
+ },
+ {
+  "content": "Fix what fails, with tests",
+  "status": "pending"
+ },
+ {
+  "content": "Check in the web build",
+  "status": "pending"
+ },
+ {
+  "content": "Open the PR and get CI green",
+  "status": "pending"
+ },
+ {
+  "content": "Update the log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (6 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime && git fetch -q origin main && git log --oneline -3 origin/main && git worktree add -q ../gametime-wt-74 -b feat/accessibility-pass --no-track origin/main; gh issue edit 74 --repo rresnik2/gametime --add-assignee SudipKing; gh pr list --repo rresnik2/gametime --json number,reviewDecision --jq '.[]|"\(.number) \(.reviewDecision)"'; cd ../gametime-wt-74; cat src/theme/tokens.ts; grep -n -i "accessib\|contrast\|44 px\|reduced motion\|reduce motion" AGENTS.md docs/decisions/*.md docs/hifi/*.md docs/wireframes/*.md PHASE_3_PLAN.md 2>/dev/null | cut -c1-260 | head -40; ls docs/hifi docs/wireframes docs/brand; wc -l $(git ls-files 'src/**/*.tsx' | grep -v __tests__) | sort -rn | head -70
+```
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+if (-not (Test-Path C:\Users\sncha\gametime-wt-74\node_modules)) { New-Item -ItemType Junction -Path C:\Users\sncha\gametime-wt-74\node_modules -Target C:\Users\sncha\gametime-wt-49\node_modules | Out-Null }; [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)
+```
+
+<details><summary>Result</summary>
+
+```
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+0615f1e Age check: clients can no longer ask whether a user is 16+ (#227)
+3569726 Omen button and sheet for The Biosphere Realm (P3-APP-16, #127) (#225)
+https://github.com/rresnik2/gametime/issues/74
+232 REVIEW_REQUIRED
+231 REVIEW_REQUIRED
+230 REVIEW_REQUIRED
+229 REVIEW_REQUIRED
+228 REVIEW_REQUIRED
+196 REVIEW_REQUIRED
+146 REVIEW_REQUIRED
+/**
+ * GameTime design tokens, from the product plan's "Theming & UI design" section.
+ * The app is dark-only for the MVP; a light theme (#F7F7FB background) is a v2 item.
+ */
+
+export const colors = {
+  background: '#0B0B12',
+  surface: '#16161F',
+  surfaceRaised: '#20202C',
+  border: '#2A2A38',
+  primary: '#7C5CFF',
+  /** Violet for text on dark backgrounds: `primary` is 4.1:1 on `surface`, this is 6.0:1 (hi-fi #35's proposal). */
+  primaryText: '#9B82FF',
+  live: '#FF3B5C',
+  mint: '#2EF2C3',
+  text: '#FFFFFF',
+  textSecondary: '#A1A1B5',
+  scrim: 'rgba(11, 11, 18, 0.72)',
+} as const;
+
+export type ColorToken = keyof typeof colors;
+
+export const spacing = {
+  xxs: 2,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  xxxl: 48,
+} as const;
+
+export const radius = {
+  sm: 6,
+  md: 12,
+  lg: 20,
+  pill: 999,
+} as const;
+
+/** Font family names registered in src/app/_layout.tsx. */
+export const fonts = {
+  display: 'SpaceGrotesk_700Bold',
+  displayMedium: 'SpaceGrotesk_500Medium',
+  body: 'Inter_400Regular',
+  bodyMedium: 'Inter_500Medium',
+  bodySemiBold: 'Inter_600SemiBold',
+  bodyBold: 'Inter_700Bold',
+} as const;
+
+export const typography = {
+  display: { fontFamily: fonts.display, fontSize: 32, lineHeight: 38 },
+  title: { fontFamily: fonts.display, fontSize: 22, lineHeight: 28 },
+  heading: { fontFamily: fonts.displayMedium, fontSize: 18, lineHeight: 24 },
+  body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
+  bodyStrong: { fontFamily: fonts.bodySemiBold, fontSize: 15, lineHeight: 21 },
+  caption: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16 },
+  /** Large, heavy numerals for viewer counts. */
+  stat: { fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 16 },
+} as const;
+
+export type TypographyVariant = keyof typeof typography;
+
+/** Minimum touch target, per the plan's accessibility section. */
+export const minTouchTarget = 44;
+
+/** Width at which tabs become a left sidebar (web and tablet). */
+export const sidebarBreakpoint = 768;
+A
+… [5,301 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+1.2
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:09)
+
+The design doc already proposed exact contrast fixes. I'll read what was decided, then every place the colors are used.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; sed -n 38,100p docs/hifi/REVIEW.md; sed -n 194,206p PHASE_3_PLAN.md; grep -n -i "primaryFill\|liveFill\|primaryText" -r docs/decisions AGENTS.md PHASE_3_PLAN.md src | cut -c1-240; grep -oE '(--primary-fill|--live-fill|--primary-text|primaryFill|liveFill|primaryText)[^;<]{0,80}' docs/hifi/index.html | sort | uniq -c | sort -rn | head -20; echo; python -I - <<'EOF'
+import re
+s=open('docs/hifi/index.html',encoding='utf-8').read()
+i=s.lower().rfind('accessib'); 
+for m in re.finditer(r'<h[23][^>]*>[^<]*(ccessib|ontrast)[^<]*',s): print(m.start(), re.sub('<[^>]+>',' ',s[m.start():m.start()+6000])[:3500]); break
+EOF
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; cat src/components/ui/{button,app-text,live-pill,game-chip,text-field,avatar}.tsx; grep -rnE "colors\.(primary|live|mint|scrim|textSecondary|border)\b|color=\"(primary|live|mint)\"|rgba\(|#[0-9A-Fa-f]{6}|opacity:" src --include=*.tsx --include=*.ts | grep -v "__tests__\|src/test\|theme/tokens\|spike" | cut -c1-190
+```
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+
+- **Search results are drawn, marked v2.** Decision 032 cut #48, so Discover has no search bar;
+  D2 is kept, dimmed and tagged v2, so the layout exists when it returns.
+- **Three colours differ from `tokens.ts`, for contrast.** White on `primary` is 4.35:1 and white on
+  `live` 3.48:1 (button labels, the LIVE pill, End stream), and `primary` as text on `surface` is
+  4.13:1 (Show, Copy, links). The frames use `primaryFill` #6A48F5 (5.4:1), `primaryText` #9B82FF
+  (6.0:1) and `liveFill` #E0204A (4.7:1). `?asbuilt` shows today's colours. Nothing in `src/` changes
+  in this PR.
+- **Built screens are drawn as built** (G0 to G2 from #191 and #192, G3/G4 from PR #193), with the
+  changes I recommend shown in yellow under the frame rather than drawn in.
+- **Action rail:** Follow · Heart · Chat · Sound · More, with Raid or Omen added at the top in a
+  filled circle on original-game streams. Share is gone (decision 032).
+- **Expanded chat** moves a landscape video to the top of the card so it stays visible above the
+  panel; in joined landscape, chat and every sheet open from the right edge.
+- **One sign-up sheet** for every signed-out action (chat, follow, heart, report, block, raid, omen),
+  only the title changes (P3-APP-14).
+- **Raid slots are labelled like a clock** (12, 1 … 11; slot 0 is 12 o'clock), 44 pt circles
+  around the barrel, matching `RAID_SLOTS` and `slotAngle()` in `games/ringward/src/game.ts`.
+- **One status card** under the raid ring and the omen grid: place in line or "sent", with a
+  countdown ring (4 s raids, 5 s omens) that becomes a plain number with reduced motion.
+- **Collapsed chat names** use #D0D0DC instead of `textSecondary`, so they stay above 4.5:1 on a
+  72% scrim over a white video frame.
+
+## Differences from built screens I recommend
+
+1. **G1b:** picking an original game pre-selects its orientation (Ringward portrait, The Biosphere
+   Realm landscape) with a caption line. Built: always Landscape.
+2. **G3 (#193):** replace "Chat is coming soon" with the real chat and send box (#43), add peak and
+   hearts next to "watching", and a "Filters" link to P6 (P3-APP-13 asks for it on the dashboard).
+3. **G2d:** after 60 s still `pending`, show `docs/obs-setup.md`'s "OBS can't connect" card under
+   the status card.
+4. **X4:** a muted preview of the stream on the web dashboard, as the wireframe had; #193 has none.
+5. **G5:** "Go live again" (#193) vs "Go Live again" (`docs/obs-setup.md`): pick one spelling.
+
+## Open question
+… [4,783 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { AppText } from './app-text';
+
+type ButtonVariant = 'primary' | 'live' | 'secondary';
+
+export type ButtonProps = Omit<PressableProps, 'children'> & {
+  label: string;
+  variant?: ButtonVariant;
+};
+
+const backgrounds: Record<ButtonVariant, string> = {
+  primary: colors.primary,
+  live: colors.live,
+  secondary: colors.surfaceRaised,
+};
+
+export function Button({ label, variant = 'primary', disabled, style, ...props }: ButtonProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      style={(state) => [
+        styles.base,
+        { backgroundColor: backgrounds[variant] },
+        state.pressed && styles.pressed,
+        disabled && styles.disabled,
+        typeof style === 'function' ? style(state) : style,
+      ]}
+      {...props}>
+      <AppText variant="bodyStrong">{label}</AppText>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: {
+    minHeight: minTouchTarget,
+    paddingHorizontal: spacing.xl,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: { opacity: 0.8 },
+  disabled: { opacity: 0.4 },
+});
+import { Text, type TextProps } from 'react-native';
+
+import { colors, typography, type ColorToken, type TypographyVariant } from '@/theme/tokens';
+
+export type AppTextProps = TextProps & {
+  variant?: TypographyVariant;
+  color?: ColorToken;
+};
+
+export function AppText({ variant = 'body', color = 'text', style, ...props }: AppTextProps) {
+  return <Text style={[typography[variant], { color: colors[color] }, style]} {...props} />;
+}
+import { useEffect, useState } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
+
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, radius, spacing } from '@/theme/tokens';
+
+import { AppText } from './app-text';
+
+export function formatViewerCount(count: number): string {
+  if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (count >= 1_000) return `${(count / 1_000).toFixed(1).replace(/\.0$/, '')}K`;
+  return String(count);
+}
+
+export type LivePillProps = {
+  viewerCount?: number;
+};
+
+/** Pulsing LIVE badge with
+… [23,204 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-74; sed -n 60,320p src/features/feed/stream-card.tsx; sed -n 480,599p src/features/feed/live-feed.tsx; sed -n 25,84p src/features/chat/chat-overlay.tsx`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; sed -n 40,204p src/components/navigation/app-tabs.tsx; sed -n 60,175p src/features/reactions/hearts.tsx; cat src/hooks/use-reduced-motion*; grep -rn "useReducedMotion\|Animated\.\|withTiming\|LayoutAnimation\|animationType\|animated:" src --include=*.tsx --include=*.ts | grep -v "__tests__\|src/test" | cut -c1-170; sed -n 60,177p src/features/player/stream-player.tsx
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; python -I - <<'EOF'
+import re,subprocess
+fs=subprocess.run(['git','ls-files','src/**/*.tsx'],capture_output=True,text=True).stdout.split()
+for f in fs:
+    if any(x in f for x in('__tests__','src/test/','spike','dev/')): continue
+    s=open(f,encoding='utf-8').read()
+    st=dict(re.findall(r'^  (\w+): (\{(?:[^{}]|\{[^{}]*\})*\})',s,re.M))
+    for m in re.finditer(r'<(Pressable|Link|Ionicons|TextInput|Switch|Image)\b',s):
+        i=m.start(); d=0; j=i
+        while True:
+            c=s[j]
+            if c=='{':d+=1
+            elif c=='}':d-=1
+            elif c=='>' and d==0 and s[j-1]!='=': break
+            j+=1
+        t=s[i:j+1]
+        if m[1]=='Ionicons': continue
+        ln=s.count('\n',0,i)+1
+        names=re.findall(r'styles\.(\w+)',t)
+        size=' '.join(f"{n}={re.sub(r'\s+',' ',st.get(n,'?'))}" for n in names)
+        print(f"{f}:{ln} {m[1]} role={'Role' in t} label={'accessibilityLabel' in t or 'aria-label' in t} slop={re.findall(r'hitSlop=\{([^}]*)',t)} :: {size[:230]}")
+EOF
+```
+
+<details><summary>Result</summary>
+
+```
+* One full-screen stream in the feed (P2-APP-04, wireframe W1). Portrait streams fill the card;
+ * landscape ones play fitted to width over the game's color (decision 011: nothing is cropped,
+ * the feed stays portrait). Ended streams show "Stream ended" and move on (P2-VID-03).
+ */
+export function StreamCard({
+  item,
+  height,
+  active,
+  mounted,
+  playbackAllowed,
+  muted,
+  onMutedChange,
+  bottomInset,
+  reducedMotion,
+  onFollow,
+  onOpenProfile,
+  onEnded,
+  onPlaying,
+  onAdvance,
+  chat,
+  chatOpen = false,
+  chatDocked = false,
+  onChatOpenChange,
+  reactions,
+  gameActions = false,
+  onMore,
+  onMessageActions,
+}: Props) {
+  const [aspect, setAspect] = useState<number | undefined>(undefined);
+  const landscape = isLandscape(item.orientation, aspect);
+  const hearts = useRef<HeartLayerHandle>(null);
+  const sendHeart = (from: Parameters<HeartLayerHandle['float']>[0]) => {
+    if (reactions?.react()) hearts.current?.float(from);
+  };
+
+  return (
+    <View style={[styles.card, { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface }]}>
+      {mounted && item.playback_url && !item.ended ? (
+        <DoubleTapArea onDoubleTap={sendHeart}>
+          <StreamPlayer
+            uri={item.playback_url}
+            active={active && playbackAllowed}
+            muted={muted}
+            onMutedChange={onMutedChange}
+            contentFit={landscape ? 'contain' : 'cover'}
+            onAspectRatio={setAspect}
+            showMuteControl={false}
+            onPhaseChange={(phase: PlayerPhase) => {
+              if (phase === 'ended') onEnded(item.stream_id);
+              if (phase === 'playing' && active) onPlaying?.(item.stream_id);
+            }}
+            style={StyleSheet.absoluteFill}
+          />
+        </DoubleTapArea>
+      ) : null}
+
+      {/* Bottom scrim so the text reads over any video. */}
+      <View pointerEvents="none" style={[styles.scrim, { height: 220 + bottomInset }]}>
+        <View style={[styles.scrimBand, { opacity: 0.15 }]} />
+        <View style={[styles.scrimBand, { opacity: 0.35 }]} />
+        <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
+      </View>
+
+      {/* Under the "Stream ended" overlay these are covered, so screen readers skip them too
+          (the overlay has its own Follow button). */}
+      <View
+        pointerEvents="box-none"
+        aria-hidden={!!item.ended}
+        style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+        <Vi
+… [13,815 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+];
+
+/**
+ * Bottom tab bar on phones; left sidebar on web and tablet (>= 768px wide),
+ * as described in the plan's "App structure" section.
+ */
+export function AppTabs() {
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const sidebar = width >= sidebarBreakpoint;
+
+  return (
+    <Tabs style={[styles.root, sidebar && styles.rootSidebar]}>
+      <TabSlot style={styles.slot} />
+      <TabList
+        style={
+          sidebar
+            ? styles.sidebar
+            : [styles.bottomBar, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]
+        }>
+        {sidebar && (
+          <AppText variant="title" style={styles.wordmark}>
+            GameTime
+          </AppText>
+        )}
+        {TABS.map((tab) => (
+          <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
+            {tab.name === 'go-live' ? (
+              <GoLiveButton tab={tab} sidebar={sidebar} />
+            ) : (
+              <TabButton tab={tab} sidebar={sidebar} />
+            )}
+          </TabTrigger>
+        ))}
+      </TabList>
+    </Tabs>
+  );
+}
+
+// `ref` is dropped because expo-router's slot ref type doesn't match React Native 0.88's
+// View ref type yet; the trigger doesn't need the ref to work.
+type ButtonProps = Omit<TabTriggerSlotProps, 'ref'> & { tab: TabDef; sidebar: boolean };
+
+function TabButton({ tab, sidebar, isFocused, ...props }: ButtonProps) {
+  const tint = isFocused ? colors.primary : colors.textSecondary;
+  return (
+    <Pressable
+      {...props}
+      accessibilityRole="tab"
+      accessibilityLabel={tab.label}
+      accessibilityState={{ selected: isFocused }}
+      style={[styles.tab, sidebar && styles.tabSidebar, isFocused && sidebar && styles.tabActive]}>
+      <Ionicons name={isFocused ? tab.iconFocused : tab.icon} size={24} color={tint} />
+      <AppText variant="caption" style={{ color: tint }}>
+        {tab.label}
+      </AppText>
+    </Pressable>
+  );
+}
+
+/**
+ * Center "+" button. While the user is live it gets a pulsing red ring (P3-APP-03), static with
+ * reduced motion, and leads back to the dashboard.
+ */
+function GoLiveButton({ tab, sidebar, isFocused, ...props }: ButtonProps) {
+  const live = useOwnLive();
+  const reducedMotion = useReducedMotion();
+  const [pulse] = useState(() => new Animated.Value(1));
+
+  useEffect(() => {
+    if (!live || reducedMotion) {
+      pulse.setValue(1);
+      return;
+    }
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { 
+… [15,043 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+src/app/auth/_layout.tsx:13 Pressable role=True label=True slop=['8'] :: 
+src/app/auth/log-in.tsx:81 Link role=False label=False slop=[] :: 
+src/app/auth/log-in.tsx:82 Pressable role=True label=False slop=['spacing.md'] :: link={ minHeight: minTouchTarget, justifyContent: 'center' }
+src/app/auth/sign-up.tsx:239 Pressable role=True label=True slop=[] :: agreeRow={ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: minTouchTarget }
+src/app/auth/sign-up.tsx:270 Link role=False label=False slop=[] :: 
+src/app/auth/sign-up.tsx:271 Pressable role=True label=False slop=['spacing.md'] :: link={ minHeight: minTouchTarget, justifyContent: 'center' }
+src/app/onboarding.tsx:86 Pressable role=True label=False slop=['spacing.sm'] :: login={ minHeight: minTouchTarget, justifyContent: 'center' }
+src/components/navigation/app-tabs.tsx:86 Pressable role=True label=True slop=[] :: tab={ minWidth: minTouchTarget, minHeight: minTouchTarget, alignItems: 'center', justifyContent: 'center', gap: spacing.xxs, } tabSidebar={ flexDirection: 'row', justifyContent: 'flex-start', gap: spacing.md, paddingHorizontal: sp
+src/components/navigation/app-tabs.tsx:125 Pressable role=True label=True slop=[] :: tab={ minWidth: minTouchTarget, minHeight: minTouchTarget, alignItems: 'center', justifyContent: 'center', gap: spacing.xxs, } tabSidebar={ flexDirection: 'row', justifyContent: 'flex-start', gap: spacing.md, paddingHorizontal: sp
+src/components/ui/avatar.tsx:21 Image role=False label=True slop=[] :: base={ borderWidth: 2, borderColor: colors.text }
+src/components/ui/birth-date-input.tsx:56 Pressable role=True label=True slop=[] :: box={ minHeight: minTouchTarget + 4, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
+src/components/ui/button.tsx:22 Pressable role=True label=True slop=[] :: base={ minHeight: minTouchTarget, paddingHorizontal: spacing.xl, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', } pressed={ opacity: 0.8 } disabled={ opacity: 0.4 }
+src/components/ui/game-chip.tsx:17 Pressable role=True label=True slop=[] :: chip={ alignSelf: 'flex-start', borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, }
+src/components/ui/text-field.tsx:43 TextInput role=False label=True slop=[] :: input={ flex: 1, minHeight: minTouchTarget, colo
+… [14,724 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; mkdir -p $S/axe && cd $S/axe && npm pack axe-core --silent && tar xzf axe-core-*.tgz package/axe.min.js && cp package/axe.min.js $S/web52/dist/axe.min.js && head -c 200 $S/web52/dist/axe.min.js; python -I - <<'EOF'
+def L(h):
+    h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in(0,2,4)]
+    c=[x/12.92 if x<=.03928 else ((x+.055)/1.055)**2.4 for x in c]; return .2126*c[0]+.7152*c[1]+.0722*c[2]
+def cr(a,b):
+    a,b=sorted((L(a),L(b)),reverse=True); return round((a+.05)/(b+.05),2)
+def mix(a,b,t): # a over b
+    f=lambda h:[int(h[i:i+2],16) for i in(1,3,5)]
+    return '#%02X%02X%02X'%tuple(round(x*t+y*(1-t)) for x,y in zip(f(a),f(b)))
+bg,su,ra='#0B0B12','#16161F','#20202C'
+for n,c in dict(primary='#7C5CFF',primaryText='#9B82FF',live='#FF3B5C',mint='#2EF2C3',secondary='#A1A1B5').items(): print(n,'text on bg/surface/raised',cr(c,bg),cr(c,su),cr(c,ra))
+for c in('#7C5CFF','#6A48F5','#FF3B5C','#E0204A'): print('white on',c,cr('#FFFFFF',c),'fill vs bg/surface/raised',cr(c,bg),cr(c,su),cr(c,ra))
+w='#FFFFFF'
+for t in(.15,.35,.55,.6,.65,.72,.8):
+    s=mix(bg,w,t); print('scrim',t,'over white video:',{k:cr(v,s) for k,v in dict(white=w,sec='#A1A1B5',D0='#D0D0DC',mint='#2EF2C3',pt='#9B82FF',live='#FF3B5C').items()})
+EOF
+cd /c/Users/sncha/gametime-wt-74; grep -rn "Turn sound on\|'Mute'\|Sound off" src --include=*.tsx | cut -c1-150; sed -n 1,40p src/app/auth/_layout.tsx; sed -n 20,71p src/features/onboarding/game-tile.tsx; sed -n 30,60p src/features/profile/profile-parts.tsx; ls src/app/+html.tsx 2>&1; head -c 900 $S/web52/dist/index.html
+```
+
+**Tool call — `Bash`**
+
+- **command**: `node C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+axe-core-4.14.1.tgz
+/*! axe v4.14.1
+ * Copyright (c) 2015 - 2026 Deque Systems, Inc.
+ *
+ * Your use of this Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not primary text on bg/surface/raised 4.51 4.13 3.7
+primaryText text on bg/surface/raised 6.57 6.02 5.39
+live text on bg/surface/raised 5.63 5.16 4.62
+mint text on bg/surface/raised 13.64 12.5 11.2
+secondary text on bg/surface/raised 7.73 7.09 6.35
+white on #7C5CFF 4.35 fill vs bg/surface/raised 4.51 4.13 3.7
+white on #6A48F5 5.44 fill vs bg/surface/raised 3.6 3.3 2.96
+white on #FF3B5C 3.48 fill vs bg/surface/raised 5.63 5.16 4.62
+white on #E0204A 4.69 fill vs bg/surface/raised 4.18 3.83 3.43
+scrim 0.15 over white video: {'white': 1.4, 'sec': 1.82, 'D0': 1.09, 'mint': 1.03, 'pt': 2.14, 'live': 2.49}
+scrim 0.35 over white video: {'white': 2.32, 'sec': 1.09, 'D0': 1.52, 'mint': 1.61, 'pt': 1.29, 'live': 1.5}
+scrim 0.55 over white video: {'white': 4.34, 'sec': 1.71, 'D0': 2.84, 'mint': 3.02, 'pt': 1.45, 'live': 1.25}
+scrim 0.6 over white video: {'white': 5.15, 'sec': 2.03, 'D0': 3.37, 'mint': 3.58, 'pt': 1.72, 'live': 1.48}
+scrim 0.65 over white video: {'white': 6.25, 'sec': 2.47, 'D0': 4.09, 'mint': 4.35, 'pt': 2.09, 'live': 1.8}
+scrim 0.72 over white video: {'white': 8.14, 'sec': 3.21, 'D0': 5.33, 'mint': 5.66, 'pt': 2.73, 'live': 2.34}
+scrim 0.8 over white video: {'white': 10.97, 'sec': 4.32, 'D0': 7.17, 'mint': 7.63, 'pt': 3.67, 'live': 3.15}
+src/features/feed/stream-card.tsx:180:            accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
+src/features/feed/stream-card.tsx:184:            <AppText variant="caption">{muted ? 'Sound off' : 'Sound on'}</AppText>
+src/features/feed/__tests__/stream-card.test.tsx:79:    await userEvent.setup().press(screen.getByRole('button', { name: 'Turn sound on' }));
+src/features/feed/__tests__/stream-card.test.tsx:187:      expect(screen.queryByRole('button', { name: 'Turn sound on' })).not.toBeOnTheScreen();
+src/features/player/stream-player.tsx:129:          accessibilityLabel={muted ? 'Unmute' : 'Mute'}
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, Stack } from 'expo-router';
+import { Pressable } from 'react-native';
+
+import { colors, fonts, minTouchTarget } from '@/theme/tokens';
+
+/**
+ * The auth screens live in their own stack, which is one screen deep (they replace each other), so
+ * the native header has nothing of its own to go back to. This button leaves the 
+… [4,989 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bp3nhaax8. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bp3nhaax8.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+## 1. Primary Request and Intent
+Session on GameTime (repo `rresnik2/gametime`, teammate Reece = `rresnik2`, he/him), run from `C:\Users\sncha\Sudip-Portfolio`. User requests so far:
+1. (DONE) Review Reece's merges of Sudip's PRs; review/merge Reece's 2 PRs (#226, #227).
+2. (DONE) Push migration `20261230000100` to production.
+3. (DONE) Build #52 signed-out prompts → PR #228.
+4. (DONE) "assign a agent to continue working on fixing bugs and errors. Then look at the other open issues and start working on it f nothing is blocking it" → bug agent (PRs #231, #232), issue #72 smoke test (PR #229), linked session's feed fix (PR #230).
+5. **(IN PROGRESS, just started)** User picked the button: **"Accessibility pass / I start #74: contrast, labels and touch targets, leaving out phone checks"**. Issue #74 (P4-APP-01) checklist: WCAG AA contrast on all text including over video scrims; screen-reader pass (VoiceOver/TalkBack/web) on every MVP flow with all action-rail buttons labeled (phone parts left out); touch targets ≥ 44 px; reduced motion turns off floating hearts, pulses and auto-advance; findings and fixes listed in the PR.
+
+## 2. Standing instructions / constraints (still apply)
+- **Sole authorship:** never add Claude co-author trailers or "Generated with Claude Code" footers to commits or PR bodies, any repo. Commits use the already configured GitHub noreply identity. No emails, account IDs, secrets or personal info in public repos/logs/HISTORY.
+- **Close issues via PR** with `Closes #N`, never by hand (if #74 isn't fully done because phone checks are left out, say "Part of #74" and list what's left instead of closing). Update repo notes in the same PR (PHASE_3_PLAN.md/plan status, AGENTS.md rows/pitfalls; new `docs/decisions/NNN` if a decision is made).
+- **PR hand-off:** open PR, required CI green (App, Database; also Engine, Game, Edge Functions), ignore Vercel checks; request Reece's review; Reece merges and deploys. Never enable auto-merge. Don't push to main; no deploys/hosted DB changes without the user asking.
+- **After artifact changes** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Phase 21 timeline entry with user quote + Added/Changed/Fixed/Analysis tags; Features and Bug fixes tables; section 8 "Update (Dec 30)"; Last updated line 14; Update history row; first person, plain voice), commit there on branch `artifact-logs`; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227"`, refresh the first `- **Note:**` line, scan the diff for emails/tokens (strip Vercel bot's `[vc]: (removed) string), commit on `sudip/history` in `C:\Users\sncha\gametime-wt-history`. **Don't push logs/HISTORY unless asked** (user has not picked "Push the logs"; all committed locally only).
+- Harness notes repeated: make slow commands finish sooner; still run every test/check as normal; split slow suites into independent parts at once where possible; measuring scripts ~1 minute; don't overload the computer (PC has ~0.3–1.2 GB free RAM → heavy jobs one at a time, Jest `-i`), don't damage the project; look before deleting anything I didn't create and ask if it holds something unmentioned; still ask authorization when normally needed. Stop only programs I started, by id.
+- **Heavy-job lock** shared with other sessions: `L=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT; <command>` (currently free).
+- `node_modules` in worktrees is a junction to `C:\Users\sncha\gametime-wt-49\node_modules`: never `npm install/ci` in them or delete recursively (remove junction with `cmd /c rmdir`).
+- App conventions: keep `mcp__ccd_turn__update_plan` going; finish with `mcp__ccd_turn__wrap_up`, then the full closing message. Full PR links; plain, short wording. Don't merge other sessions' branches into real branches unless the user says so. Don't enter real credentials; test accounts only on localhost.
+
+## 3. Key Technical Concepts
+Expo Router + React Native (web/iOS/Android), react-native-web, Supabase, Jest (`jest-expo`) with fakes in `src/test/`, Playwright `e2e/`, dark-only theme tokens, WCAG AA (4.5:1 normal text, 3:1 large text/UI).
+
+## 4. State of the open PRs (all green on required CI, mergeable, Reece's review requested)
+- #228 `feat/signed-out-prompts` (wt-52, head `8bafe03`): sign-up sheet; added fix so only first tap on the sheet counts (`startSigningIn()` returns boolean, `declineSignUp()`), 14 tests.
+- #229 `test/web-smoke` (wt-72): `e2e/` Playwright smoke test + CI job "Web smoke test"; closes #72. It finds elements by accessible names (renaming labels on onboarding, feed, sign-up, chat can break it).
+- #230 `fix/feed-keeps-place-on-back` (wt-feedback, `422f73d`): feed keeps stream on web when going back (session local_d315ce73-7a75-4d43-ab56-efd2b5b3c16f, done).
+- #231 `fix/stream-database-bugs` (three migrations `20261230000200`–`000400`, need pushing to hosted after merge).
+- #232 `fix/app-bug-sweep` (wt-bugs): five app fixes (profile/api, live-dashboard, use-own-live, chat/api, chat use-chat/chat-list).
+- #196 history PR and draft #146 also open.
+All five merged together in a throwaway copy (since removed): 338 of 340 feature tests passed (2 legal-document tests fail only on Windows); web build: chat, raid, heart return to right stream. Not tested on phone or real IVS.
+Found, not fixed: unwatched-broadcast billing gap (needs a decision under 028); "Blocked · Undo" toast missing; live dashboard still says "Chat is coming soon".
+
+Files those PRs edit (avoid or keep changes small to limit conflicts; mention overlap in the PR): `src/features/auth/*` + `src/app/auth/_layout.tsx`, `src/app/_layout.tsx`, `chat/chat-panel.tsx`, `chat/use-chat.ts`, `chat/api.ts`, `chat/chat-list.ts`, `feed/{api,follow,live-feed,stream-card,use-feed,usually-live}`, `profile/{full-profile,mini-profile-sheet,use-profile,api}`, `reactions/{hearts,use-reactions}`, `safety/safety-provider.tsx`, `viewer-actions/game-actions.tsx`, `go-live/{live-dashboard,use-own-live}`, `src/test/{render,setup}`, `AGENTS.md`, `PHASE_3_PLAN.md`, `README.md`, eslint/jest/tsconfig/.gitignore, ci.yml.
+
+## 5. Current work on #74
+Done: worktree `C:\Users\sncha\gametime-wt-74`, branch `feat/accessibility-pass` from origin/main `d0bd456` (no tracking; push with `git push -u origin feat/accessibility-pass`), node_modules junction made, issue #74 assigned to SudipKing (Reece also assigned). Plan shown with 6 steps; step 1 "Set up a branch and read the rules" in progress (then: Audit contrast, labels, targets and motion / Fix what fails, with tests / Check in the web build / Open the PR and get CI green / Update the log and HISTORY.md).
+
+Read so far:
+- `src/theme/tokens.ts` colors: background `#0B0B12`, surface `#16161F`, surfaceRaised `#20202C`, border `#2A2A38`, primary `#7C5CFF`, primaryText `#9B82FF` (for violet text on dark; `primary` is only 4.1:1 on surface), live `#FF3B5C`, mint `#2EF2C3`, text `#FFFFFF`, textSecondary `#A1A1B5`, scrim `rgba(11,11,18,0.72)`; `minTouchTarget = 44`; caption 12 px, stat 13 px, body 15 px.
+- `docs/hifi/REVIEW.md` lines 9, 41, 74: hi-fi proposes contrast tokens `primaryFill`, `primaryText`, `liveFill` because white on `primary` is 4.35:1 and white on `live` also fails; "add as new tokens, or darken…" (read lines 35–80 for exact values). `PHASE_3_PLAN.md:200` mentions the same proposal; only `primaryText` exists so far. Known use of low-contrast `primary` as text: e.g. `color="primary"` on "Log in" links in `src/app/auth/sign-up.tsx` and `src/app/onboarding.tsx`.
+- Component sizes listed (largest: live-feed 599, safety-provider 415, chat-panel 393, settings-screens 387, edit-profile 376, live-dashboard 362, stream-card 320, stream-setup 312…). Shared UI: `src/components/ui/{button,app-text,text-field,live-pill,avatar,game-chip,birth-date-input*}`, `src/components/navigation/app-tabs.tsx`.
+
+Tools for the browser check (in scratchpad `C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/`): `api.mjs` stand-in API + static server (`node api.mjs <dist>` on port 4599, run in background, stop with TaskStop); build with `EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=$S/web52/tmp TMP=$S/web52/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir $S/web52/dist --clear --max-workers 2` (~2–3 min, under the lock). Set localStorage `gametime.onboarded` to skip onboarding; signup/login on the stand-in accept anything. Free memory was 1.2 GB.
+
+## 6. Errors and fixes this stretch
+- Starting tsc + eslint + jest at once ran the PC out of memory (jest workers killed) → heavy jobs one at a time.
+- Browser script pressed sheet's "Log in" twice → revealed real double-tap bug, fixed in #228.
+- #228/#229 conflicted in PHASE_3_PLAN.md → moved #229's line; now merge cleanly.
+- CI logs via `gh api …/logs` need `--allow-escape-sequences`; helper `scratchpad/wait-smoke.sh <run id>`.
+- `python` in Git Bash has no `yaml`; files have mixed CRLF/LF (preserve via `newline=''`).
+
+## 7. All user messages
+- "Reece merged a huge chunk of my PR's, review it and see what it accomplished and what it allows us to do next. He also opened 2 prs, review it and merge it if its good."
+- "Push the migration / Push only 20261230000100 to production, then confirm signed-out calls are refused"
+- "Build #52 / Build the signed-out prompts and open a PR for Reece"
+- "Tool loaded." (several times)
+- "assign a agent to continue working on fixing bugs and errors. Then look at the other open issues and start working on it f nothing is blocking it"
+- "Accessibility pass / I start #74: contrast, labels and touch targets, leaving out phone checks"
+
+## 8. Pending Tasks
+All for #74:
+1. Read `docs/hifi/REVIEW.md` (contrast proposal) and the accessibility section; compute contrast ratios for every text/background pair in use (including text over video scrims, white on `primary`/`live` buttons/pills, placeholder and disabled text, game-color chips/tiles).
+2. Audit labels/roles (web roles, headings, dialogs, live regions, icon-only buttons), touch targets ≥ 44 px (including hitSlop, which doesn't apply on web the same way), reduced motion (hearts, live pill pulse, Go Live ring, auto-advance countdown, animated sheets), keyboard/focus on web.
+3. Fix what fails with tests (e.g. a token contrast test), prefer shared tokens/components to avoid conflicts with the five open PRs.
+4. tsc, eslint, full Jest `-i` under the lock (2 legal-doc failures expected on Windows); web build check.
+5. Update AGENTS.md / PHASE_3_PLAN.md notes; commit (no AI trailers), push, open PR listing findings and fixes, what's left (VoiceOver/TalkBack phone checks), assign SudipKing, request rresnik2's review; watch CI.
+6. Update log + HISTORY.md, commit locally, `wrap_up`, closing message.
+
+## 9. Next Step
+Mark plan step 1 done and start the audit: read the hi-fi contrast proposal and grep all color/size/animation/label use in `C:\Users\sncha\gametime-wt-74\src`, in line with the user's choice "I start #74: contrast, labels and touch targets, leaving out phone checks."
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__preview_start`**
+
+- **url**: `http://localhost:4599/`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cat $S/web52/api.mjs | head -120; find src/app -name '*.tsx' | grep -v __tests__; cat src/theme/tokens.ts; ls src/theme src/theme/__tests__ src/components/ui/__tests__ 2>/dev/null; ls docs/decisions | tail -8
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; sed -n 60,125p src/features/player/stream-player.tsx >/dev/null; sed -n 120,310p src/features/chat/chat-panel.tsx; sed -n 440,480p src/features/feed/live-feed.tsx; sed -n 40,75p src/features/profile/mini-profile-sheet.tsx; sed -n 95,150p src/features/safety/safety-provider.tsx; sed -n 30,100p src/features/viewer-actions/action-sheet.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+{
+  "serverId": "preview-local_d9e0bd34-f2d4-4fa5-8bb2-a7ef41ca8212",
+  "tabId": "tab-1",
+  "paneGeneration": "3a6ddd75",
+  "reused": false,
+  "type": "browser",
+  "navOk": true
+}
+Browser pane opened. This call started no server, so there is nothing for preview_stop to stop. Use tabId "tab-1" with read_page / computer / navigate. The Browser pane is closed, minimized, behind another tab or covered just now, so the user may not see this page (if the user should look, show_pane brings it forward).
+
+On screen now:
+link [ref_10269]
+ generic "Log in" [ref_10270]
+heading "What do you play?" [ref_10271]
+generic "Pick 3 or more. We'll find live streams for them." [ref_10272]
+generic "Search games" [ref_10273]
+textbox "Search games" [ref_10274] placeholder="Search games"
+generic "No games match \"\"." [ref_10275]
+generic "0 picked" [ref_10276]
+button "Pick 3 more" [ref_10277] type="button"
+ generic "Pick 3 more" [ref_10278]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "http://localhost:4599/onboarding" ("http://localhost:4599/onboarding")
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+// Stand-in for Supabase + static host for the web build. Usage: node api.mjs <dist>
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const dist = process.argv[2]; const log = [];
+const db = { follows: [], reactions: [], chat: [] }; let confirm = false;
+const row = (n, name, game, slug) => ({ stream_id: `00000000-0000-4000-c000-00000000000${n}`, streamer_id: `00000000-0000-4000-b000-00000000000${n}`, streamer_username: name, streamer_avatar_url: '', title: `${name}'s stream`, game_id: `00000000-0000-4000-a000-00000000000${n}`, game_name: game, slug, game_color: '#7C5CFF', orientation: 'portrait', playback_id: 'p', playback_url: 'http://localhost:4599/none.m3u8', viewer_count: 10 - n, started_at: new Date(Date.now() - 6e5).toISOString(), is_followed: false, score: 1, next_cursor: `c${n}` });
+const rows = [row(1, 'nova', 'Kart Racing', 'kart-racing'), row(2, 'pixelpilot', 'Ringward', 'ringward'), row(3, 'sylvan', 'Puzzle', 'puzzle')];
+const ME = '00000000-0000-4000-b000-0000000000aa';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const session = () => { const exp = Math.floor(Date.now() / 1000) + 3600; const user = { id: ME, aud: 'authenticated', role: 'authenticated', email: 'v@gametime.test', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() }; return { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: ME, exp, role: 'authenticated' })}.x`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user }; };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
+http.createServer((q, s) => {
+  const u = new URL(q.url, 'http://x'); let body = '';
+  q.on('data', (d) => (body += d)); q.on('end', () => {
+    s.setHeader('access-control-allow-origin', '*'); s.setHeader('access-control-allow-headers', '*'); s.setHeader('access-control-allow-methods', '*'); s.setHeader('access-control-expose-headers', '*');
+    if (q.method === 'OPTIONS') return s.writeHead(204).end();
+    const p = u.pathname; const j = body && body[0] === '{' ? JSON.parse(body) : {};
+    const send = (data, code = 200, h = {}) => { s.writeHead(code, { 'content-type': 'application/json', ...h }); s.end(data === undefined ? '' : JSON.stringify(data)); };
+    const one = (q.headers.accept || '').includes('vnd.pgrst.object');
+    if (p === '/_log') return send({ log, db }); if (p === '/_conf
+… [5,642 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<View style={styles.header}>
+        <View style={styles.headerText}>
+          <AppText variant="heading" accessibilityRole="header">
+            Chat
+          </AppText>
+          <AppText variant="caption" color="textSecondary">
+            Be kind. Chat is public.
+          </AppText>
+        </View>
+        {onClose ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close chat"
+            onPress={onClose}
+            hitSlop={spacing.sm}
+            style={styles.iconButton}>
+            <Ionicons name="chevron-down" size={26} color={colors.text} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      <View style={styles.listWrap}>
+        {status === 'loading' || status === 'idle' ? (
+          <View style={styles.center} accessibilityLabel="Loading chat">
+            <ActivityIndicator color={colors.textSecondary} />
+          </View>
+        ) : status === 'error' ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">Chat didn&apos;t load.</AppText>
+            <Button label="Try again" variant="secondary" onPress={chat.retry} />
+          </View>
+        ) : messages.length === 0 ? (
+          <View style={styles.center}>
+            <AppText color="textSecondary">
+              {readOnly ? 'Nobody chatted in this stream.' : 'No messages yet. Say hi!'}
+            </AppText>
+          </View>
+        ) : (
+          <FlatList
+            ref={listRef}
+            data={messages}
+            keyExtractor={(m) => String(m.id)}
+            renderItem={({ item }) => (
+              <Line
+                message={item}
+                streamer={item.user_id === streamerId}
+                onActions={onMessageActions && item.user_id !== chat.viewerId ? () => onMessageActions(item) : undefined}
+              />
+            )}
+            onScroll={onScroll}
+            scrollEventThrottle={32}
+            onContentSizeChange={() => {
+              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
+            }}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+          />
+        )}
+        {unseen > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${unseen} new ${unseen === 1 ? 'message' : 'messages'}, show them`}
+            onPress={jumpToNewest}
+            style={styles.newPill}>
+            <AppText variant="caption">↓ {unseen} new</AppText>
+          </
+… [13,294 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:10)
+
+The stand-in server has no games or chat, so most screens come up empty. I'll add some data, then run a scripted baseline over every screen.
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:TaskStop`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "TaskStop"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; grep -rnE "\.from\('|\.rpc\('|\.select\(" src --include=*.ts --include=*.tsx | grep -v "__tests__\|src/test\|spike" | cut -c1-260; grep -n "interface\|type .*Row\|Row = " -A14 src/features/chat/api.ts | head -50; ls "/c/Program Files/Google/Chrome/Application/chrome.exe" ~/AppData/Local/ms-playwright 2>&1; ls /c/Users/sncha/gametime-wt-72/e2e/ /c/Users/sncha/gametime-wt-72/e2e/node_modules 2>&1 | head -20; ls C:/Users/sncha/gametime-wt-49/node_modules | grep -i playwright
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; git -C . fetch -q origin; for b in feat/signed-out-prompts test/web-smoke fix/feed-keeps-place-on-back fix/stream-database-bugs fix/app-bug-sweep; do echo "== $b"; git diff --stat origin/main...origin/$b -- src docs AGENTS.md PHASE_3_PLAN.md .github package.json e2e| cut -c1-90; done; cat src/features/reactions/__tests__/hearts.test.tsx | head -60; grep -n -i "reduc" -r src/**/__tests__ src/features/*/__tests__ | cut -c1-160
+```
+
+<details><summary>Result</summary>
+
+```
+src/app/dev/player.tsx:35:      .rpc('get_live_feed', { page_size: 50 })
+src/features/auth/api.ts:9:  const { data, error } = await getSupabase().rpc('is_username_available', { name: username });
+src/features/chat/api.ts:33:    .from('chat_messages')
+src/features/chat/api.ts:34:    .select(MESSAGE_COLUMNS)
+src/features/chat/api.ts:50:        .from('profiles')
+src/features/chat/api.ts:51:        .select('username, avatar_url')
+src/features/chat/api.ts:71:  const { data, error } = await getSupabase().from('blocks').select('blocked_id').eq('blocker_id', viewerId);
+src/features/chat/api.ts:84:    .from('chat_messages')
+src/features/chat/api.ts:86:    .select('id, stream_id, user_id, text, created_at')
+src/features/discover/api.ts:14:  const { data, error } = await getSupabase().rpc('get_discover_games');
+src/features/discover/api.ts:20:  const { data, error } = await getSupabase().rpc('get_live_streams', { page_size: LIVE_NOW_COUNT });
+src/features/favorites/store.ts:60:    .from('favorite_games')
+src/features/favorites/store.ts:61:    .select('game_id', { count: 'exact', head: true })
+src/features/favorites/store.ts:70:  const { data: games, error: gamesError } = await supabase.from('games').select('id').in('id', local);
+src/features/favorites/store.ts:76:      .from('favorite_games')
+src/features/favorites/use-favorite-game.ts:21:  const favorites = getSupabase().from('favorite_games');
+src/features/feed/api.ts:13:  const { data, error } = await getSupabase().rpc('get_feed', {
+src/features/feed/api.ts:25:  const { data, error } = await getSupabase().rpc('get_live_streams', {
+src/features/feed/api.ts:41:    .from('streams')
+src/features/feed/api.ts:42:    .select(
+src/features/feed/api.ts:52:      .from('follows')
+src/features/feed/api.ts:53:      .select('followee_id', { count: 'exact', head: true })
+src/features/feed/api.ts:94:  const follows = getSupabase().from('follows');
+src/features/feed/usually-live.ts:28:      const { data, error } = await getSupabase().rpc('get_usually_live', {
+src/features/feed/viewer-heartbeat.ts:47:      const { error } = await getSupabase().rpc('heartbeat_stream', { target_stream: streamId, anon_key: key });
+src/features/games/api.ts:15:    .from('games')
+src/features/games/api.ts:16:    .select('id, slug, name, color, cover_art_url, is_original')
+src/features/games/game-page-api.ts:18:  const { data, error } = await getSupabase().rpc('get_live_streams', { game: game.game_id, page_size: GAME_PAGE_STREAMS });
+src/features/go-live
+… [4,566 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+== feat/signed-out-prompts
+fatal: bad revision 'origin/main...origin/feat/signed-out-prompts'
+== test/web-smoke
+fatal: bad revision 'origin/main...origin/test/web-smoke'
+== fix/feed-keeps-place-on-back
+fatal: bad revision 'origin/main...origin/fix/feed-keeps-place-on-back'
+== fix/stream-database-bugs
+fatal: bad revision 'origin/main...origin/fix/stream-database-bugs'
+== fix/app-bug-sweep
+fatal: bad revision 'origin/main...origin/fix/app-bug-sweep'
+cat: src/features/reactions/__tests__/hearts.test.tsx: No such file or directory
+grep: src/**/__tests__: No such file or directory
+src/features/chat/__tests__/chat-ui.test.tsx:49:        reducedMotion={false}
+src/features/chat/__tests__/chat-ui.test.tsx:70:        reducedMotion
+src/features/feed/__tests__/stream-card.test.tsx:36:    reducedMotion: false,
+src/features/feed/__tests__/stream-card.test.tsx:151:      const calls = () => advances.reduce((n, fn) => n + fn.mock.calls.length, 0);
+src/features/feed/__tests__/stream-card.test.tsx:164:    it('waits for the viewer when reduced motion is on', async () => {
+src/features/feed/__tests__/stream-card.test.tsx:166:      const { props, result } = renderCard(feedRow({ ended: true }), { reducedMotion: true });
+src/features/omens/__tests__/omens.test.tsx:31:const ui = (props = {}) => <GameActions streamId={STREAM} streamerName="sylvan" reducedMotion={false} {...props} 
+src/features/omens/__tests__/omens.test.tsx:182:it('counts down without the ring of dots under reduced motion', async () => {
+src/features/omens/__tests__/omens.test.tsx:183:  await openSheet({ reducedMotion: true });
+src/features/player/__tests__/player-state.test.ts:1:import { aspectRatioOf, initialPlayerState, phaseMessage, playerReducer, type PlayerEvent } from '../player
+src/features/player/__tests__/player-state.test.ts:3:const run = (...events: PlayerEvent[]) => events.reduce(playerReducer, initialPlayerState);
+src/features/player/__tests__/player-state.test.ts:5:describe('playerReducer', () => {
+src/features/player/__tests__/player-state.test.ts:20:    expect(playerReducer(blocked, { type: 'playing' })).toMatchObject({ phase: 'playing', blocked: false }
+src/features/player/__tests__/player-state.test.ts:44:    expect(playerReducer(failed, { type: 'playing' }).phase).toBe('error');
+src/features/player/__tests__/player-state.test.ts:45:    expect(playerReducer(failed, { type: 'ended' }).phase).toBe('error');
+src/features/player/__tests__/player-state.test.ts:46:    expect(playerReducer(failed, { typ
+… [1,398 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:10)
+
+All five PR branches are missing from GitHub. They may have been merged, which would change my starting point, so I'll check that first.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; for n in 228 229 230 231 232 196 146; do gh pr view $n -R rresnik2/gametime --json number,state,mergedAt,headRefName,mergedBy -q '"\(.number) \(.state) \(.mergedAt) \(.headRefName) \(.mergedBy.login)"'; done; git log --oneline -8 origin/main; git branch -r; git config --get-all remote.origin.fetch
+```
+
+<details><summary>Result</summary>
+
+```
+228 OPEN null feat/signed-out-prompts null
+229 OPEN null test/web-smoke null
+230 OPEN null fix/feed-keeps-place-on-back null
+231 OPEN null fix/stream-database-bugs null
+232 OPEN null fix/app-bug-sweep null
+196 OPEN null sudip/history null
+146 OPEN null feat/ringward-online-duo null
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+0615f1e Age check: clients can no longer ask whether a user is 16+ (#227)
+3569726 Omen button and sheet for The Biosphere Realm (P3-APP-16, #127) (#225)
+0c2c96e Raid button and sheet for Ringward streams (P3-APP-15, #106) (#223)
+ef84690 Reactions: double-tap or tap to send a heart (P3-APP-06, #44) (#222)
+953b961 Chat filter settings: the streamer's two switches and the Settings row (P3-APP-13, #51) (#203)
+11e1fd2 Game page and feed filtered to a game (P3-APP-09, #47) (#220)
+8244c0e Discover tab: live row and game tiles with live counts (P3-APP-08, #46) (#219)
+  origin/HEAD -> origin/main
+  origin/design/hifi-phase3
+  origin/docs/daily-pr-check
+  origin/docs/obs-guide-screenshots
+  origin/docs/playtest-1-in-app
+  origin/docs/provider-secrets
+  origin/docs/ringward-obs-phone-check
+  origin/feat/biosphere-host-omens
+  origin/feat/biosphere-stream-panel
+  origin/feat/chat-filter-settings
+  origin/feat/chat-filters
+  origin/feat/chat-overlay
+  origin/feat/discover-rpcs
+  origin/feat/edit-profile
+  origin/feat/end-of-stream-summary
+  origin/feat/fallback-loop
+  origin/feat/follow-unfollow
+  origin/feat/live-dashboard
+  origin/feat/moderation-runbook
+  origin/feat/report-and-block
+  origin/feat/ringward-host-signin
+  origin/feat/ringward-online-duo
+  origin/feat/ringward-viewer-raids
+  origin/feat/share-stream
+  origin/fix/biosphere-session-before-load
+  origin/fix/end-stream-stops-broadcast
+  origin/fix/moderation-followups
+  origin/main
+  origin/pr226
+  origin/pr227
+  origin/sudip/history
++refs/heads/main:refs/remotes/origin/main
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:10)
+
+They're all still open. This checkout only tracks `main`, so nothing has moved. I'll set up a scripted audit with axe, target sizes and unnamed controls, and run it on the old build first.
+
+**Tool call — `TaskStop`**
+
+- **task_id**: `bp3nhaax8`
+
+<details><summary>Result</summary>
+
+```
+{"message":"Successfully stopped task: bp3nhaax8 (node C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist)","task_id":"bp3nhaax8","task_type":"local_bash","command":"node C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/api.mjs C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+for n in 228 229 230 231 232; do echo "$n: $(gh pr diff $n -R rresnik2/gametime --name-only | grep -v 'supabase/\|^e2e' | tr '\n' ' ')"; done
+grep playwright /c/Users/sncha/gametime-wt-72/e2e/package.json
+mkdir -p $S/a11y && cd $S/a11y && echo '{"private":true}' > package.json && V=$(python -I -c "import json;print(list(json.load(open('C:/Users/sncha/gametime-wt-72/e2e/package.json'))['devDependencies'].values())[0])") && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent @playwright/test@$V 2>&1 | tail -3; cp $S/axe/package/axe.min.js .
+cd /c/Users/sncha/gametime-wt-74; sed -n 10,50p src/features/go-live/api.ts; sed -n 1,30p src/features/discover/api.ts; sed -n 1,60p src/features/discover/types.ts 2>/dev/null; grep -n "get_discover_games\|get_live_streams" -A22 src/lib/database.types.ts 2>/dev/null | head -70; sed -n 125,160p src/features/go-live/api.ts; cat src/features/viewer-actions/api.ts | head -40; grep -n "OMENS\|KINGDOM" -r src/features/omens/*.ts* | head
+```
+
+<details><summary>Result</summary>
+
+```
+228: AGENTS.md PHASE_3_PLAN.md src/app/_layout.tsx src/app/auth/_layout.tsx src/features/auth/__tests__/sign-up-prompt.test.tsx src/features/auth/finish.ts src/features/auth/sign-up-prompt.ts src/features/auth/sign-up-sheet.tsx src/features/chat/__tests__/chat-ui.test.tsx src/features/chat/chat-panel.tsx src/features/feed/api.ts src/features/feed/follow.ts src/features/feed/live-feed.tsx src/features/feed/stream-card.tsx src/features/feed/use-feed.ts src/features/feed/usually-live.ts src/features/omens/__tests__/omens.test.tsx src/features/profile/full-profile.tsx src/features/profile/mini-profile-sheet.tsx src/features/profile/use-profile.ts src/features/raids/__tests__/raid.test.tsx src/features/reactions/__tests__/reactions.test.tsx src/features/reactions/hearts.tsx src/features/reactions/use-reactions.ts src/features/safety/__tests__/safety.test.tsx src/features/safety/safety-provider.tsx src/features/viewer-actions/game-actions.tsx src/hooks/use-after-dismiss.ts src/test/render.tsx src/test/setup.ts 
+229: .github/workflows/ci.yml .gitignore AGENTS.md PHASE_3_PLAN.md README.md eslint.config.js jest.config.js tsconfig.json 
+230: AGENTS.md src/features/feed/__tests__/feed-states.test.tsx src/features/feed/live-feed.tsx 
+231: PHASE_2_PLAN.md PHASE_3_PLAN.md docs/decisions/028-stream-caps-and-housekeeping.md 
+232: src/features/chat/__tests__/chat-list.test.ts src/features/chat/__tests__/use-chat.test.tsx src/features/chat/api.ts src/features/chat/chat-list.ts src/features/chat/use-chat.ts src/features/go-live/__tests__/live-dashboard.test.tsx src/features/go-live/__tests__/use-own-live.test.tsx src/features/go-live/live-dashboard.tsx src/features/go-live/use-own-live.ts src/features/profile/__tests__/profile-screens.test.tsx src/features/profile/api.ts 
+    "test": "playwright test"
+    "@playwright/test": "^1.66.1"
+  title: string;
+  status: 'pending' | 'live' | 'ended';
+  orientation: StreamOrientation;
+  gameId: string;
+  gameName: string;
+  gameColor: string;
+  /** One of GameTime's own games (decision 017): the OBS guide adds its capture tip. */
+  gameIsOriginal: boolean;
+  /** When the webhook saw the first video (live streams), for the dashboard's timer. */
+  startedAt: string | null;
+  viewerCount: number;
+};
+
+const ACTIVE_COLUMNS = 'id, title, status, orientation, game_id, started_at, viewer_count, games(name, color, is_original)';
+
+type ActiveRow = {
+  id: string;
+  title: string;
+  status: string;
+  orientation: StreamOrientation;
+  game_id: str
+… [8,346 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y
+python -I - <<'EOF'
+s=open('../web52/api.mjs',encoding='utf-8').read()
+def r(a,b):
+    global s
+    assert a in s,a; s=s.replace(a,b,1)
+r("const ME = '","""const COLORS=['#7C5CFF','#2EF2C3','#FFD166','#FF3B5C','#F5F5F5','#1B1B3A','#3FA7FF','#FF8A3D'];
+const NAMES=['Kart Racing','Ringward','Puzzle','The Biosphere Realm','Snow Day','Night Watch','Sky Port','Lava Run'];
+const GAMES=NAMES.map((name,i)=>({id:`00000000-0000-4000-a000-00000000000${i+1}`,slug:name.toLowerCase().replace(/ /g,'-'),name,color:COLORS[i],cover_art_url:null,is_original:i===1||i===3}));
+rows.forEach((x,i)=>{x.game_color=COLORS[i]});
+let own=null;
+const ME = '""")
+r("if (p === '/_log')","if (p === '/_own') { own = u.searchParams.get('s') || null; return send({}); } if (p === '/_log')")
+r("if (p.endsWith('/rpc/get_usually_live')) return send([]);","""if (p.endsWith('/rpc/get_discover_games')) return send(GAMES.map((g,i)=>({color:g.color,cover_art_url:null,game_id:g.id,is_original:g.is_original,live_count:i<3?1:0,name:g.name,play_url:g.is_original?'https://example.test/play':null,slug:g.slug,viewer_count:9-i})));
+      if (p.endsWith('/rpc/get_live_streams')) return send(withF().filter(x=>!j.game||x.game_id===j.game));
+      if (p.endsWith('/rpc/get_stream_summary')) return send([{chat_message_count:4,duration_seconds:900,ended_at:new Date().toISOString(),new_follower_count:2,peak_viewer_count:8,reaction_count:12,started_at:new Date(Date.now()-9e5).toISOString(),status:'ended'}]);
+      if (p.endsWith('/rpc/end_my_stream')) { own='ended'; return send(null); }
+      if (p.endsWith('/rpc/get_usually_live')) return send([4,5].map(n=>({game_color:COLORS[n],game_id:GAMES[n].id,game_name:NAMES[n],is_followed:false,last_live_at:new Date(Date.now()-864e5).toISOString(),streamer_avatar_url:null,streamer_id:`00000000-0000-4000-b000-00000000000${n}`,streamer_username:'streamer'+n})));""")
+r("if (t === 'game_sessions')","""const list=(a)=>send(one?(a[0]??null):a,one&&!a[0]?406:200,{'content-range':a.length?`0-${a.length-1}/${a.length}`:'*/0'});
+      if (t==='games') return list(GAMES.filter(g=>!u.searchParams.get('slug')||u.searchParams.get('slug')===`eq.${g.slug}`));
+      if (t==='favorite_games') return list([0,1,2].map(i=>({game_id:GAMES[i].id,games:GAMES[i]})));
+      if (t==='account_details') return list([{birth_date:'1990-01-01'}]);
+      if (t==='blocks'&&u.search.includes('profile')) return list([{blocked_id:rows[2].streamer_id,created_at:new Date().toISOString(),profile:{username:'sylvan',avatar_url:null}}]);
+      if (t==='chat_messages'&&q.method==='GET') {const sid=(u.searchParams.get('stream_id')||'').slice(3);const r0=rows.find(x=>x.stream_id===sid);return list(['hello there','nice run!','go go go'].map((text,i)=>({id:i+1,stream_id:sid,user_id:i===1&&r0?r0.streamer_id:`00000000-0000-4000-b000-0000000000b${i}`,text,created_at:new Date(Date.now()-i*1e3).toISOString(),profiles:{username:i===1&&r0?r0.streamer_username:'fan'+i,avatar_url:null}})));}
+      if (t==='streams') { const S={id:'00000000-0000-4000-c000-0000000000ff',title:'My stream',status:own,orientation:'landscape',game_id:GAMES[0].id,started_at:own==='pending'?null:new Date(Date.now()-6e5).toISOString(),ended_at:null,viewer_count:4,games:GAMES[0]}; const mine=u.search.includes(ME)||u.search.includes(S.id); if(mine) return list(own?[S]:[]); const rr=rows.filter(x=>u.search.includes(x.streamer_id)); return list(rr.map((x)=>({id:x.stream_id,title:x.title,status:'live',started_at:x.started_at,ended_at:null,games:GAMES.find(g=>g.id===x.game_id)}))); }
+      if (t === 'game_sessions')""")
+open('api.mjs','w',encoding='utf-8').write(s)
+EOF
+cat > audit.cjs <<'EOF'
+const {chromium}=require('@playwright/test');const fs=require('fs');
+const B='http://localhost:4599';const out={};const axe=fs.readFileSync(__dirname+'/axe.min.js','utf8');
+const scan=async(p,name)=>{await p.waitForTimeout(450);await p.evaluate(axe);
+ out[name]=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'],resultTypes:['violations','incomplete']});
+ const f=(v)=>v.flatMap(x=>x.nodes.map(n=>x.id+' | '+(n.any[0]?.data?.contrastRatio??'')+' '+(n.any[0]?.data?.fgColor??'')+' on '+(n.any[0]?.data?.bgColor??'')+' | '+n.html.replace(/class="[^"]*"/g,'').replace(/<path.*/,'').slice(0,150)));
+ const small=[...document.querySelectorAll('button,a,[role=button],[role=tab],[role=link],[role=radio],[role=checkbox],[role=switch],input,textarea')].filter(e=>e.type!=='hidden'&&!e.closest('[aria-hidden=true]')).map(e=>({e,b:e.getBoundingClientRect()})).filter(({b})=>b.width&&(b.width<43.5||b.height<43.5)).map(({e,b})=>Math.round(b.width)+'x'+Math.round(b.height)+' '+(e.getAttribute('aria-label')||e.innerText||e.tagName).slice(0,50));
+ return{v:f(r.violations),i:f(r.incomplete.filter(x=>x.id!=='color-contrast')),small,focusVisible:document.title}})};
+const rm=process.argv.includes('--rm');
+(async()=>{const b=await chromium.launch();const errs=[];
+ const run=async(label,size,signed)=>{const c=await b.newContext({viewport:size,reducedMotion:rm?'reduce':'no-preference'});const p=await c.newPage();p.setDefaultTimeout(6000);
+  const step=async(n,fn)=>{try{await fn();await scan(p,label+n)}catch(e){errs.push(label+n+': '+e.message.split('\n')[0])}};
+  const go=(u)=>p.goto(B+u,{waitUntil:'load'});const btn=(n)=>p.getByRole('button',{name:n}).filter({visible:true}).first();
+  if(!signed){
+   await step('onboarding',async()=>{await go('/onboarding');await p.getByRole('checkbox',{name:/Kart/}).or(btn(/Kart/)).first().click()});
+   await p.evaluate(()=>localStorage.setItem('gametime.onboarded','true'));
+   await step('sign-up',()=>go('/auth/sign-up'));await step('log-in',()=>go('/auth/log-in'));await step('too-young',()=>go('/auth/too-young'));
+   await step('feed-out',async()=>{await go('/');await btn('More').waitFor()});
+   await step('terms',()=>go('/legal/terms'));a
+… [2,320 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+real	0m0.943s
+user	0m0.015s
+sys	0m0.062s
+  20   63 1330 base.txt
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Executable doesn't exist at C:\Users\sncha\AppData\Local\ms-playwright\chromium_headless_shell-1260\chrome-headless-shell-win64\chrome-headless-shell.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\audit.cjs:9:35
+    at Object.<anonymous> (C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\audit.cjs:36:64) {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.13.0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:11)
+
+Playwright's bundled browser isn't the right version. The Chrome already installed will do, running headless with its own temporary profile, so there's nothing to download.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; sed -i "s/chromium.launch()/chromium.launch({channel:'chrome'})/" audit.cjs
+node api.mjs $S/web52/dist > api.log 2>&1 & A=$!; sleep 1; time timeout 115 node audit.cjs > base.txt 2>&1; kill $A; wc base.txt; cut -c1-290 base.txt | head -190
+```
+
+<details><summary>Result</summary>
+
+```
+real	0m27.322s
+user	0m0.015s
+sys	0m0.076s
+ 15  38 509 base.txt
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.fill: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Email')[22m
+
+    at run (C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\audit.cjs:22:57)
+    at async C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\audit.cjs:32:125 {
+  log: [ "  - waiting for getByLabel('Email')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.13.0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; sed -n 45,90p src/app/auth/log-in.tsx; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; ls $S/web52/dist | head -30; ls $S/web52/dist/auth; cat > one.cjs <<'EOF'
+const {chromium}=require('@playwright/test');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage();p.on('console',m=>console.log(m.type(),m.text().slice(0,200)));p.on('pageerror',e=>console.log('ERR',e.message.slice(0,300)));await p.goto('http://localhost:4599'+(process.argv[2]||'/auth/log-in'));await p.waitForTimeout(2000);console.log(p.url(),(await p.locator('body').ariaSnapshot()).slice(0,1500));await b.close()})()
+EOF
+node api.mjs $S/web52/dist > api.log 2>&1 & A=$!; sleep 1; timeout 40 node one.cjs; kill $A
+```
+
+<details><summary>Result</summary>
+
+```
+<AppText variant="title" accessibilityRole="header">
+          Welcome back
+        </AppText>
+        {message ? (
+          <AppText color="live" accessibilityLiveRegion="polite">
+            {message}
+          </AppText>
+        ) : null}
+        <TextField
+          label="Email"
+          value={email}
+          onChangeText={setEmail}
+          placeholder="you@example.com"
+          autoCapitalize="none"
+          autoComplete="email"
+          inputMode="email"
+          textContentType="emailAddress"
+          returnKeyType="next"
+          onSubmitEditing={() => passwordRef.current?.focus()}
+          submitBehavior="submit"
+        />
+        <TextField
+          ref={passwordRef}
+          label="Password"
+          password
+          value={password}
+          onChangeText={setPassword}
+          autoCapitalize="none"
+          autoComplete="current-password"
+          textContentType="password"
+          returnKeyType="go"
+          onSubmitEditing={submit}
+        />
+        <Button label={submitting ? 'Logging in…' : 'Log in'} onPress={submit} disabled={!canSubmit} />
+        <View style={styles.switchRow}>
+          <AppText color="textSecondary">New here?</AppText>
+          <Link href="/auth/sign-up" replace asChild>
+            <Pressable accessibilityRole="link" hitSlop={spacing.md} style={styles.link}>
+              <AppText color="primary">Sign up</AppText>
+            </Pressable>
+          </Link>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+(tabs)
++not-found.html
+_expo
+_sitemap.html
+assets
+auth
+axe.min.js
+dev
+discover.html
+favicon.ico
+game
+go-live.html
+index.html
+legal
+onboarding.html
+profile
+profile.html
+settings
+spike.html
+u
+log-in.html
+sign-up.html
+too-young.html
+http://localhost:4599/auth/log-in - text: "{}"
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:12)
+
+The stand-in server is answering the app's own `/auth/…` pages as if they were API calls. That's a one-word fix.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; sed -i 's#(rest|auth|functions)#(rest/v1|auth/v1|functions/v1)#; s#/^\\/(rest/v1|auth/v1|functions/v1)\\//#/^\\/(rest|auth|functions)\\/v1\\//#' api.mjs; grep -n 'functions' api.mjs | head -2 | cut -c1-90
+cat > run.sh <<'EOF'
+cd "$(dirname "$0")"; node api.mjs "$1" > api.log 2>&1 & A=$!; sleep 1; timeout 110 node audit.cjs $3 > $2 2>&1; kill $A; wc -l $2
+EOF
+time bash run.sh $S/web52/dist base.txt; cut -c1-280 base.txt | head -190
+```
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (30.9KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tool-results\b6ebp5baz.txt
+
+Preview (first 2KB):
+25:    if (/^\/(rest|auth|functions)\/v1\//.test(p)) {
+215 base.txt
+
+real	1m18.606s
+user	0m0.045s
+sys	0m0.152s
+i aria-prohibited-attr |   on  | <div aria-disabled="true" aria-label="Game: Kart Racing" tabindex="-1"  style="border-color: rgb(124, 92, 255); background-color: rgba(124, 92, 255, 0  @ m:feed-out,d:feed-out,m:feed-in,m:more,m:report +18
+i aria-prohibited-attr |   on  | <div aria-disabled="true" aria-label="Game: Puzzle" tabindex="-1"  style="border-color: rgb(255, 209, 102); background-color: rgba(255, 209, 102, 0.2)  @ m:mini-profile,m:block,m:/profile,m:/u/nova,d:mini-profile +2
+i aria-prohibited-attr |   on  | <div aria-disabled="true" aria-label="Game: Ringward" tabindex="-1"  style="border-color: rgb(46, 242, 195); background-color: rgba(46, 242, 195, 0.2)  @ m:feed-out,d:feed-out,d:watch,m:feed-in,m:more +15
+i aria-prohibited-attr |   on  | <div aria-label="Live" >  @ m:go-live-live,d:go-live-live 
+i aria-prohibited-attr |   on  | <div aria-label="Live, 8 watching" >  @ d:watch 
+i aria-prohibited-attr |   on  | <div aria-label="Live, 9 watching" >  @ m:feed-out,d:feed-out,m:feed-in,m:more,m:report +10
+i aria-prohibited-attr |   on  | <div aria-label="Report stream"  style="padding-bottom: 16px;">  @ m:report 
+i aria-prohibited-attr |   on  | <div aria-label="nova"  style="padding-bottom: 16px;">  @ m:more,d:more 
+i aria-prohibited-attr |   on  | <div aria-label="nova's avatar"  style="width: 56px; height: 56px; border-radius: 28px;">  @ m:mini-profile,d:mini-profile 
+i aria-prohibited-attr |   on  | <div aria-label="nova's avatar"  style="width: 72px; height: 72px; border-radius: 36px;">  @ m:/u/nova,d:/u/nova 
+i aria-prohibited-attr |   on  | <div aria-label="sylvan's avatar"  style="width: 36px; height: 36px; border-radius: 18px;">  @ m:/settings/blocked,d:/settings/blocked 
+i aria-prohibited-attr |   on  | <div aria-label="viewer's avatar"  style="width: 72px; height: 72px; border-radius: 36px;">  @ m:/profile,d:/profile 
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:14)
+
+The audit works, and it turned up real problems. Here are all the findings, grouped.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y
+# parallelise signed-in passes: own-stream state by viewport isn't separable, so run those two steps after; keep simple: shorter waits
+sed -i 's/ style="[^"]*"//g; s/ tabindex="[^"]*"//g' base.txt; grep '^v ' base.txt | cut -c1-235 | sort -u; echo ======; grep '^i ' base.txt | awk -F'|' '{print $1}' | sort | uniq -c; grep '^i ' base.txt | grep -v prohibited | cut -c1-220 | head -20; echo =====; grep '^small' base.txt | cut -c1-170; tail -2 base.txt | cut -c1-900
+```
+
+<details><summary>Result</summary>
+
+```
+v aria-allowed-role |   on  | <section role="region" >  @ m:terms,d:terms 
+v aria-dialog-name |   on  | <div aria-modal="true"  data-testid="safety-modal" role="dialog">  @ m:more,m:report,m:block,d:more,d:block 
+v aria-dialog-name |   on  | <div aria-modal="true"  role="dialog">  @ m:mini-profile,d:mini-profile 
+v aria-required-attr |   on  | <div aria-label="Harassment or hate" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div aria-label="I agree to the Terms and Community Guidelines" role="checkbox" >  @ m:sign-up,d:sign-up 
+v aria-required-attr |   on  | <div aria-label="Kart Racing" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Landscape: PC, console, browser" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Lava Run" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Night Watch" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Portrait: Phone" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Puzzle" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Ringward" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Self-harm" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div aria-label="Sexual content" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div aria-label="Sky Port" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Snow Day" role="radio" >  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Someone under 13" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div aria-label="Something else" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div aria-label="Spam or scam" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div aria-label="The Biosphere Realm" role="radio"  style="border-color: rgba(255, 59, 92, 0.53); background-color: rgba(255, 59, 92, 0.1  @ m:/go-live,d:/go-live 
+v aria-required-attr |   on  | <div aria-label="Violence or threats" role="radio" >  @ m:report 
+v aria-required-attr |   on  | <div role="switch"  data-testid="Hide messages with links">  @ m:/settings/chat-filters,d:/settings/chat-filters 
+v aria-required-attr |   on  | <div role="switch"  data-testid="Hide slurs and insults">  @ m:/settings/chat-filters,d:/settings/chat-f
+… [20,362 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; R=node_modules/react-native-web; grep '"version"' $R/package.json; grep -n "ccessibility[A-Z][A-Za-z]*" -o $R/dist/modules/forwardedProps/index.js $R/dist/exports/createElement/index.js $R/dist/modules/createDOMProps/index.js | sort | uniq -c | awk '{print $2}' | sed 's/.*://' | sort -u | tr '\n' ' '; sed -n 1,70p $R/dist/modules/AccessibilityUtil/propsToAriaRole.js; echo; grep -n "aria\|role\|input" $R/dist/exports/Switch/index.js | head -30; grep -n "aria\|role" $R/dist/exports/Modal/*.js | head
+grep -rnE "accessibilityState|accessibilityElementsHidden|importantForAcc|accessibilityViewIsModal|accessibilityValue|aria-" src --include=*.tsx | grep -v "__tests__\|src/test/" | cut -c1-200
+grep -rn "toBeSelected\|toBeChecked\|accessibilityState\|selected:\|checked:" src --include=*.test.tsx | cut -c1-170
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; sed -n 235,290p src/features/safety/settings-screens.tsx; sed -n 200,262p src/features/go-live/stream-setup.tsx; sed -n 105,185p src/features/games/game-page.tsx; cat src/app/_layout.tsx; sed -n 95,160p src/features/discover/discover-screen.tsx; sed -n 135,200p src/app/auth/sign-up.tsx; sed -n 234,262p src/app/auth/sign-up.tsx; cat src/features/legal/legal-document-view.tsx; cat 'src/app/(tabs)/index.tsx' 'src/app/game/[slug]/watch.tsx'; grep -n "output\|web" app.json app.config.* | head
+```
+
+<details><summary>Result</summary>
+
+```
+"version": "0.21.4",
+ccessibilityActiveDescendant ccessibilityAtomic ccessibilityAutoComplete ccessibilityBusy ccessibilityChecked ccessibilityColumnCount ccessibilityColumnIndex ccessibilityColumnSpan ccessibilityComponent ccessibilityControls ccessibilityCurrent ccessibilityDescribedBy ccessibilityDetails ccessibilityDisabled ccessibilityErrorMessage ccessibilityExpanded ccessibilityFlowTo ccessibilityHasPopup ccessibilityHidden ccessibilityInvalid ccessibilityKeyShortcuts ccessibilityLabel ccessibilityLabelledBy ccessibilityLevel ccessibilityLiveRegion ccessibilityModal ccessibilityMultiSelectable ccessibilityMultiline ccessibilityOrientation ccessibilityOwns ccessibilityPlaceholder ccessibilityPosInSet ccessibilityPressed ccessibilityProps ccessibilityReadOnly ccessibilityRequired ccessibilityRole ccessibilityRoleDescription ccessibilityRowCount ccessibilityRowIndex ccessibilityRowSpan ccessibilitySelected ccessibilitySetSize ccessibilitySort ccessibilityUtil ccessibilityValueMax ccessibilityValueMin ccessibilityValueNow ccessibilityValueText /**
+ * Copyright (c) Nicolas Gallagher.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ * 
+ */
+
+var accessibilityRoleToWebRole = {
+  adjustable: 'slider',
+  button: 'button',
+  header: 'heading',
+  image: 'img',
+  imagebutton: null,
+  keyboardkey: null,
+  label: null,
+  link: 'link',
+  none: 'presentation',
+  search: 'search',
+  summary: 'region',
+  text: null
+};
+var propsToAriaRole = _ref => {
+  var accessibilityRole = _ref.accessibilityRole,
+    role = _ref.role;
+  var _role = role || accessibilityRole;
+  if (_role) {
+    var inferredRole = accessibilityRoleToWebRole[_role];
+    if (inferredRole !== null) {
+      // ignore roles that don't map to web
+      return inferredRole || _role;
+    }
+  }
+};
+export default propsToAriaRole;
+15:var _excluded = ["aria-label", "accessibilityLabel", "activeThumbColor", "activeTrackColor", "disabled", "onValueChange", "style", "thumbColor", "trackColor", "value"];
+31:  var ariaLabel = props['aria-label'],
+127:  var nativeControl = createElement('input', {
+128:    'aria-label': ariaLabel || accessibilityLabel,
+137:    role: 'switch'
+node_modules/react-native-web/dist/exports/Modal/ModalContent.js:42:    "aria-modal": true,
+node_modules/react-native-web/dist/exports/Modal/ModalContent.js:44:    role: active ? 'dialog' : null,
+node_modules/react-native-web/dist/exports/Modal/ModalFocusTrap.js:28: 
+… [4,904 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+function SwitchRow({
+  label,
+  detail,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  detail?: string;
+  value: boolean;
+  disabled: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  return (
+    <View style={styles.row}>
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{label}</AppText>
+        {detail ? (
+          <AppText variant="caption" color="textSecondary">
+            {detail}
+          </AppText>
+        ) : null}
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        accessibilityLabel={label}
+        accessibilityRole="switch"
+        testID={label}
+        accessibilityState={{ checked: value, disabled }}
+        trackColor={{ false: colors.border, true: colors.primary }}
+        thumbColor={colors.text}
+      />
+    </View>
+  );
+}
+
+/**
+ * Chat filters (hi-fi P6, P3-APP-13): the streamer's two switches from decision 023. Each switch
+ * saves at once and flips back with "Couldn't save. Try again." if the save fails. The database
+ * applies them to the next message, even while live (P3-DATA-02).
+ */
+export function ChatFiltersScreen() {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [state, setState] = useState<FiltersState>({ status: 'loading' });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    if (!viewerId) return;
+    setState({ status: 'loading' });
+    try {
+      setState({ status: 'ready', filters: await fetchChatFilters(viewerId) });
+    } catch (e) {
+            label="Stream title"
+            value={title}
+            onChangeText={setTitle}
+            onBlur={() => setTitleTouched(true)}
+            placeholder="Ranked grind to diamond"
+            maxLength={TITLE_MAX}
+            error={titleTouched ? error : null}
+            hint={`${title.trim().length} / ${TITLE_MAX}`}
+          />
+
+          <View style={styles.section}>
+            <AppText variant="heading">Game</AppText>
+            <TextField label="Search games" value={query} onChangeText={setQuery} placeholder="Search games" autoCapitalize="none" />
+            <View style={styles.games} accessibilityRole="radiogroup" accessibilityLabel="Game">
+              {shown.map((g) => {
+                const selected = g.id === gameId;
+                return (
+                  <Pressable
+                    key={g.id}
+                  
+… [18,216 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:15)
+
+The accessibility gaps are clear now. A few details left to check before I start fixing.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; sed -n 60,130p src/features/raids/raid-sheet.tsx; sed -n 140,172p src/features/raids/raid-sheet.tsx; grep -rn "GameChip" src --include=*.tsx | grep -v import; sed -n 20,130p node_modules/react-native-web/dist/exports/Modal/index.js; cat node_modules/react-native-web/dist/exports/Modal/ModalContent.js | sed -n 20,70p; grep -n "aria-invalid\|aria-describedby\|ariaInvalid" node_modules/react-native-web/dist/modules/forwardedProps/index.js node_modules/react-native-web/dist/modules/createDOMProps/index.js | head; python -I - <<'EOF'
+import re,subprocess
+for f in subprocess.run(['git','ls-files','src/'],capture_output=True,text=True).stdout.split():
+    if not f.endswith('.tsx') or '__tests__' in f or 'spike' in f: continue
+    s=open(f,encoding='utf-8').read()
+    for m in re.finditer(r'<AppText[^>]*variant="(display|title|heading)"[^>]*>',s):
+        if 'header' not in m[0]: print(f,s.count('\n',0,m.start())+1,m[0][:80],s[m.end():m.end()+50].split('\n')[0:2])
+EOF
+grep -n "Turn sound\|Mute\|getBy\|name:" /c/Users/sncha/gametime-wt-72/e2e/smoke.e2e.ts; grep -rn "role.*button.*o'clock\|o'clock\|name: '12\|slot" src/features/raids/__tests__/raid.test.tsx | head; sed -n 60,110p src/features/chat/chat-panel.tsx; sed -n 200,232p src/app/auth/sign-up.tsx; sed -n 70,108p src/features/feed/cold-start.tsx; grep -n "accessibilityLabel=.*Live for" -B4 -A4 src/features/go-live/live-dashboard.tsx; grep -n "Row = \|useReducedMotion" -r src/test | head; cat node_modules/expo-router/head.js; ls node_modules/expo-router/build/head
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+python -I - <<'EOF'
+def L(h):
+    c=[int(h[i:i+2],16)/255 for i in(1,3,5)]; c=[x/12.92 if x<=.03928 else ((x+.055)/1.055)**2.4 for x in c]; return .2126*c[0]+.7152*c[1]+.0722*c[2]
+def cr(a,b):
+    a,b=sorted((L(a),L(b)),reverse=True); return round((a+.05)/(b+.05),2)
+def mix(a,b,t):
+    f=lambda h:[int(h[i:i+2],16) for i in(1,3,5)]
+    return '#%02X%02X%02X'%tuple(round(x*t+y*(1-t)) for x,y in zip(f(a),f(b)))
+s=mix('#0B0B12','#FFFFFF',.72); print(s)
+for c in ['#D0D0DC','#C4B5FF','#CDBFFF','#D3C8FF','#FF7A90','#FF8094','#FF6B83','#FF8FA1','#2EF2C3']: print(c,cr(c,s))
+print('chip on scrim',cr('#FFFFFF',mix('#FFFFFF',s,.2)), 'chip on surface',cr('#FFFFFF',mix('#FFFFFF','#16161F',.2)),'setup 55',cr('#FFFFFF',mix('#FFFFFF','#16161F',1/3)))
+print('secondary on 20202C',cr('#A1A1B5','#20202C'),'border alt',cr('#6F6F85','#16161F'),cr('#6F6F85','#0B0B12'))
+print('sec on primaryFill/slot', cr('#D0D0DC','#6A48F5'))
+EOF
+```
+
+<details><summary>Result</summary>
+
+```
+/>
+    );
+  }
+
+  // Never more than the whole cooldown: `now` can be up to a tick behind the throw.
+  const left = Math.min(RAID_COOLDOWN_SECONDS * 1000, Math.max(0, cooldownUntil - now));
+  const busy = status.kind === 'sending' || status.kind === 'sent';
+  const locked = round.state === 'over' || busy || left > 0;
+  const picked = 'target' in status ? status.target : undefined;
+  const subtitle =
+    round.state === 'playing'
+      ? `Round ${round.round} · ${clock(round.endsAt - now)} left`
+      : round.state === 'over' && round.round !== undefined
+        ? `Round ${round.round} over`
+        : undefined;
+
+  return (
+    <>
+      <SheetHeader title="Raid" subtitle={subtitle} closeLabel="Close raid" onClose={onClose} />
+      <AppText color="textSecondary">Pick a spot on the barrel. Your cannonball flies in from there with your name on it.</AppText>
+      <View style={styles.ring}>
+        <View style={styles.barrel}>
+          <Ionicons name="locate" size={40} color={colors.textSecondary} />
+        </View>
+        {Array.from({ length: RAID_SLOTS }, (_, slot) => {
+          const { left: x, top: y } = onRing(slot, RAID_SLOTS, RING_RADIUS);
+          return (
+            <Pressable
+              key={slot}
+              accessibilityRole="button"
+              accessibilityLabel={`Throw from ${clockHour(slot)} o'clock`}
+              accessibilityState={{ disabled: locked, selected: picked === slot }}
+              disabled={locked}
+              onPress={() => throwFrom(slot)}
+              style={({ pressed }) => [
+                styles.slot,
+                { left: RING_RADIUS + x, top: RING_RADIUS + y },
+                (pressed || picked === slot) && styles.slotPicked,
+                locked && picked !== slot && styles.slotLocked,
+              ]}>
+              <AppText variant="bodyStrong">{clockHour(slot)}</AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+      <StatusCard
+        icon={round.state === 'over' ? 'time-outline' : status.kind === 'full' || status.kind === 'failed' ? 'warning-outline' : 'locate'}
+        {...statusText(raid, streamerName)}
+        countdown={
+          left > 0 && round.state !== 'over' ? (
+            <Countdown ms={left} totalSeconds={RAID_COOLDOWN_SECONDS} label="Next throw" reducedMotion={reducedMotion} />
+          ) : undefined
+        }
+      />
+    </>
+  );
+}
+
+function statusText({ round, status }: Raid, streamerName: string): { title: string; detail?: string } {
+  if (round.state
+… [17,585 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+#4F4F54
+#D0D0DC 5.33
+#C4B5FF 4.42
+#CDBFFF 4.84
+#D3C8FF 5.23
+#FF7A90 3.27
+#FF8094 3.4
+#FF6B83 2.98
+#FF8FA1 3.76
+#2EF2C3 5.66
+chip on scrim 4.79 chip on surface 9.51 setup 55 5.88
+secondary on 20202C 6.35 border alt 3.67 4.0
+sec on primaryFill/slot 3.56
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:15)
+
+Checks done. Now the shared parts: tokens, components, page titles and a web switch.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+cat > $S/a11y/edit.py <<'EOF'
+import re,io
+def load(f): return open(f,encoding='utf-8',newline='').read()
+def ed(f,*prs):
+    s=load(f); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b,*n in prs:
+        c=s.count(a); want=n[0] if n else 1
+        assert c==want,(f,a[:70],c)
+        s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    open(f,'w',encoding='utf-8',newline='').write(s)
+def new(f,t): open(f,'w',encoding='utf-8',newline='\n').write(t)
+U='src/components/ui/'; F='src/features/'
+ed('src/theme/tokens.ts',("""  live: '#FF3B5C',
+""","""  /** Behind white text: white is 4.35:1 on `primary`, 5.4:1 on this. */
+  primaryFill: '#6A48F5',
+  live: '#FF3B5C',
+  /** Behind white text: white is 3.5:1 on `live`, 4.7:1 on this. */
+  liveFill: '#E0204A',
+"""),("""  scrim: 'rgba(11, 11, 18, 0.72)',
+""","""  scrim: 'rgba(11, 11, 18, 0.72)',
+  /** On `scrim` over video, which can be white: `textSecondary`, `primaryText` and `live` don't show there. */
+  textSecondaryOnVideo: '#D0D0DC',
+  primaryOnVideo: '#D3C8FF',
+  liveOnVideo: '#FF8094',
+"""))
+ed(U+'button.tsx',("primary: colors.primary,","primary: colors.primaryFill,"),("live: colors.live,","live: colors.liveFill,"),("accessibilityState={{ disabled: !!disabled }}","aria-disabled={!!disabled}"))
+ed(U+'avatar.tsx',("backgroundColor: colors.primary,","backgroundColor: colors.primaryFill,"),
+ ("        style={[styles.base, shape]}\n","        style={[styles.base, shape]}\n        accessibilityRole=\"image\"\n"),("      accessible\n","      accessible\n      accessibilityRole=\"image\"\n"))
+ed(U+'live-pill.tsx',("backgroundColor: colors.live,","backgroundColor: colors.liveFill,"),("import { Animated, StyleSheet, View }","import { Animated, Platform, StyleSheet, View }"),
+ ("<View style={styles.row} accessible accessibilityLabel={label}>","// The web only reads a label on something with a role; phones would add \"image\" to it.\n    <View style={styles.row} accessible role={Platform.OS === 'web' ? 'img' : undefined} accessibilityLabel={label}>"))
+ed(U+'text-field.tsx',('color="primary"','color="primaryText"'),
+ ("import { forwardRef, useState,","import { forwardRef, useId, useState,"),("import {\n  Pressable,","import {\n  Platform,\n  Pressable,"),
+ ("  const [hidden, setHidden] = useState(true);\n","""  const [hidden, setHidden] = useState(true);
+  const messageId = useId();
+  // The web has no accessibilityHint: the input points at the message under it instead.
+  const webProps = Platform.OS === 'web' && error ? { 'aria-invalid': true, 'aria-describedby': messageId } : null;
+"""),("          {...props}\n","          {...webProps}\n          {...props}\n"),
+ ('<AppText variant="caption" color="live" accessibilityLiveRegion="polite">','<AppText nativeID={messageId} variant="caption" color="live" accessibilityLiveRegion="polite">'),
+ ("toggle: { minHeight: minTouchTarget, justifyContent: 'center', paddingLeft: spacing.sm }","toggle: { minWidth: minTouchTarget, minHeight: minTouchTarget, alignItems: 'flex-end', justifyContent: 'center', paddingLeft: spacing.sm }"),
+ ("            hitSlop={spacing.sm}\n",""))
+ed(U+'birth-date-input.tsx',('color="primary"','color="primaryText"'))
+# Chip: only ever a label today
+ed(U+'game-chip.tsx',("import { Pressable, StyleSheet } from","import { StyleSheet, View } from"),("  color: string;\n  onPress?: () => void;\n","  color: string;\n"),
+ ("{ name, color, onPress }","{ name, color }"),("""    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? 'button' : 'text'}
+      accessibilityLabel={`Game: ${name}`}
+""","""    <View
+      accessible
+      accessibilityLabel={`Game: ${name}`}
+"""),("    </Pressable>","    </View>"))
+new(U+'switch-row.tsx',"""import type { ReactNode } from 'react';
+import { StyleSheet, Switch, View } from 'react-native';
+
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+export type SwitchRowProps = {
+  label: string;
+  value: boolean;
+  disabled: boolean;
+  onChange: (value: boolean) => void;
+  /** The row's text, beside the switch. */
+  children: ReactNode;
+};
+
+/** A setting with the platform's own switch. The web has its own version: switch-row.web.tsx. */
+export function SwitchRow({ label, value, disabled, onChange, children }: SwitchRowProps) {
+  return (
+    <View style={styles.row}>
+      <View style={styles.text}>{children}</View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        accessibilityLabel={label}
+        accessibilityRole="switch"
+        testID={label}
+        accessibilityState={{ checked: value, disabled }}
+        trackColor={{ false: colors.border, true: colors.primary }}
+        thumbColor={colors.text}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: minTouchTarget + 12 },
+  text: { flex: 1 },
+});
+""")
+new(U+'switch-row.web.tsx',"""import { Pressable, StyleSheet, View } from 'react-native';
+
+import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+
+import type { SwitchRowProps } from './switch-row';
+
+/**
+ * The whole row is the switch on the web: react-native-web's own is 40 × 20 px, too small to tap,
+ * and screen readers find a second switch inside it.
+ */
+export function SwitchRow({ label, value, disabled, onChange, children }: SwitchRowProps) {
+  return (
+    <Pressable
+      role="switch"
+      aria-checked={value}
+      aria-label={label}
+      disabled={disabled}
+      testID={label}
+      onPress={() => onChange(!value)}
+      style={[styles.row, disabled && styles.disabled]}>
+      <View style={styles.text}>{children}</View>
+      <View style={[styles.track, value && styles.trackOn]}>
+        <View style={styles.thumb} />
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignI
+… [1,230 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+return (
+    <View style={styles.row}>
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{label}</AppText>
+        {detail ? (
+          <AppText variant="caption" color="textSe
+4:import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+235:function SwitchRow({
+258:      <Switch
+336:          <SwitchRow
+343:          <SwitchRow
+ src/components/ui/avatar.tsx           |  4 +++-
+ src/components/ui/birth-date-input.tsx |  2 +-
+ src/components/ui/button.tsx           |  6 +++---
+ src/components/ui/game-chip.tsx        | 13 +++++--------
+ src/components/ui/live-pill.tsx        |  7 ++++---
+ src/components/ui/text-field.tsx       | 14 +++++++++-----
+ src/theme/tokens.ts                    |  8 ++++++++
+ 7 files changed, 33 insertions(+), 21 deletions(-)
+src/features/safety/__tests__/safety.test.tsx:8:import { BlockedAccountsScreen, ChatFiltersScreen, SettingsScreen } from '@/features/safety/settings-screens';
+grep: node_modules/react-native/Libraries/Modal/Modal.d.ts: No such file or directory
+Libraries
+index.d.ts
+grep: node_modules/react-native/Libraries/Components/View/ViewAccessibility.d.ts: No such file or directory
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; R=node_modules/react-native-web/dist; grep -n "isButtonRole\|isValidKeyPress\|isSpacebar\|' '" -A3 $R/modules/usePressEvents/PressResponder.js | head -50; grep -n "onKeyDown" $R/exports/Pressable/index.js; cat src/features/onboarding/game-tile.tsx | sed -n 1,20p; grep -n "GameTile" -A6 src/app/onboarding.tsx src/features -r --include=*.tsx | grep -v __tests__ | head -20; sed -n 240,256p src/features/safety/safety-provider.tsx; sed -n 262,325p src/features/safety/safety-provider.tsx; sed -n 350,360p src/features/safety/safety-provider.tsx; sed -n 95,135p src/features/omens/omen-sheet.tsx; grep -rn "from 'expo-router/head'" node_modules/expo-router/*.md docs 2>/dev/null | head -3; ls node_modules/expo-router | head -40; sed -n 1,40p node_modules/expo-router/build/head/ExpoHead.ios.js | head -60; grep -n '"exports"' -A40 node_modules/expo-router/package.json | grep -n head
+```
+
+<details><summary>Result</summary>
+
+```
+63:var isButtonRole = element => getElementRole(element) === 'button';
+64-var isPressStartSignal = signal => signal === RESPONDER_INACTIVE_PRESS_START || signal === RESPONDER_ACTIVE_PRESS_START || signal === RESPONDER_ACTIVE_LONG_PRESS_START;
+65-var isTerminalSignal = signal => signal === RESPONDER_TERMINATED || signal === RESPONDER_RELEASE;
+66:var isValidKeyPress = event => {
+67-  var key = event.key,
+68-    target = event.target;
+69:  var isSpacebar = key === ' ' || key === 'Spacebar';
+70:  var isButtonish = getElementType(target) === 'button' || isButtonRole(target);
+71:  return key === 'Enter' || isSpacebar && isButtonish;
+72-};
+73-var DEFAULT_LONG_PRESS_DELAY_MS = 450; // 500 - 50
+74-var DEFAULT_PRESS_DELAY_MS = 50;
+--
+212:      if (this._touchState !== NOT_RESPONDER && isValidKeyPress(event)) {
+213-        end(event);
+214-        document.removeEventListener('keyup', keyupHandler);
+215-        var role = target.getAttribute('role');
+--
+228:        if (disabled && isButtonRole(event.currentTarget)) {
+229-          event.stopPropagation();
+230-        }
+231-        if (disabled == null) {
+--
+240:        if (!disabled && isValidKeyPress(event)) {
+241-          if (this._touchState === NOT_RESPONDER) {
+242-            start(event, false);
+243-            this._responderElement = target;
+--
+248:          var isSpacebarKey = key === ' ' || key === 'Spacebar';
+249-          var role = getElementRole(target);
+250-          var isButtonLikeRole = role === 'button' || role === 'menuitem';
+251:          if (isSpacebarKey && isButtonLikeRole && getElementType(target) !== 'button') {
+252-            // Prevent spacebar scrolling the window if using non-native button
+253-            event.preventDefault();
+254-          }
+--
+317:          if (isButtonRole(event.currentTarget)) {
+318-            event.stopPropagation();
+319-          }
+320-        }
+--
+334:          if (isButtonRole(event.currentTarget)) {
+335-            event.stopPropagation();
+336-          }
+337-        }
+14:var _excluded = ["children", "delayLongPress", "delayPressIn", "delayPressOut", "disabled", "onBlur", "onContextMenu", "onFocus", "onHoverIn", "onHoverOut", "onKeyDown", "onLongPress", "onPress", "onPressMove", "onPressIn", "onPressOut", "style", "tabIndex", "testOnly_hovered", "testOnly_pressed"];
+37:    onKeyDown = props.onKeyDown,
+73:    onKeyDownPress = pressEventHandlers.onKeyDown;
+111:    if (onKeyDownPress != null) {
+112:      onKeyDownPress(e);
+114:    if (onKeyDown != null) {
+115: 
+… [9,817 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:16)
+
+Another real bug: on the web, **Space does nothing on radios, checkboxes, switches or tabs**, because react-native-web only handles it on buttons. I'll fix that along with the rest.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - <<EOF
+s=open('$S/a11y/edit.py',encoding='utf-8').read()
+open('$S/a11y/lib.txt','w',encoding='utf-8').write(s[:s.index("U='src/")])
+EOF
+cat > $S/a11y/edit2.py <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+U='src/components/ui/'; F='src/features/'
+SP="import { pressOnSpace } from '@/lib/press-on-space';\n"
+new('src/lib/press-on-space.ts',"""import { Platform } from 'react-native';
+
+/**
+ * Props that make Space press a radio, checkbox, switch or tab on the web. react-native-web only
+ * does that for buttons (Enter works everywhere), and Space is the key people use for these.
+ */
+export function pressOnSpace(onPress: () => void): object | null {
+  if (Platform.OS !== 'web') return null;
+  return {
+    onKeyDown: (e: { key: string; preventDefault: () => void }) => {
+      if (e.key !== ' ') return;
+      e.preventDefault(); // or the page scrolls
+      onPress();
+    },
+  };
+}
+""")
+new('src/lib/page-title.ts',"""const TITLES: Record<string, string> = {
+  '/': 'Live',
+  '/discover': 'Discover',
+  '/go-live': 'Go live',
+  '/profile': 'Profile',
+  '/profile/edit': 'Edit profile',
+  '/onboarding': 'Pick your games',
+  '/auth/sign-up': 'Create account',
+  '/auth/log-in': 'Log in',
+  '/auth/too-young': "You can't use GameTime yet",
+  '/settings': 'Settings',
+  '/settings/blocked': 'Blocked accounts',
+  '/settings/chat-filters': 'Chat filters',
+  '/legal/terms': 'Terms',
+  '/legal/community-guidelines': 'Community Guidelines',
+};
+
+/** The browser tab's title, which screen readers say first on a new page (WCAG 2.4.2). */
+export function pageTitle(pathname: string): string {
+  const [, area, name] = pathname.split('/');
+  const title = TITLES[pathname] ?? (area === 'u' && name ? \`@\${name}\` : area === 'game' ? 'Game' : undefined);
+  return title ? \`\${title} · GameTime\` : 'GameTime';
+}
+""".replace('\\`','`').replace('\\$','$'))
+ed('src/app/_layout.tsx',("import { DarkTheme, Stack, ThemeProvider } from","import { DarkTheme, Stack, ThemeProvider, usePathname } from"),
+ ("import { useEffect } from 'react';\n","import { useEffect } from 'react';\nimport { Platform } from 'react-native';\n"),
+ ("import { colors } from '@/theme/tokens';","import { pageTitle } from '@/lib/page-title';\nimport { colors } from '@/theme/tokens';"),
+ ("  if (!ready) return null;\n","""  const pathname = usePathname();
+  useEffect(() => {
+    if (Platform.OS === 'web') document.title = pageTitle(pathname);
+  }, [pathname]);
+
+  if (!ready) return null;
+"""))
+# switch row
+f=F+'safety/settings-screens.tsx'; s=load(f); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+a=s.index('function SwitchRow({'); b=s.index('/**\n * Chat filters (hi-fi P6'); s=s[:a]+s[b:]
+s=s.replace('StyleSheet, Switch, View','StyleSheet, View').replace("import { AppText } from '@/components/ui/app-text';","import { AppText } from '@/components/ui/app-text';",1)
+i=s.index('          <SwitchRow'); print(s[i-100:i+700]); print(s[:900])
+open(f,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+# tabs
+ed('src/components/navigation/app-tabs.tsx',("isFocused ? colors.primary : colors.textSecondary","isFocused ? colors.primaryText : colors.textSecondary"),
+ ("accessibilityState={{ selected: isFocused }}","aria-selected={!!isFocused}",2),
+ ("      <TabList\n","      <TabList\n        accessibilityRole=\"tablist\"\n"),
+ ("    <Pressable\n      {...props}\n","    <Pressable\n      {...props}\n      {...pressOnSpace(() => router.navigate(tab.href))}\n",2))
+# sign-up
+ed('src/app/auth/sign-up.tsx',("accessibilityState={{ checked: agreed }}","aria-checked={agreed}"),("            onPress={() => setAgreed((a) => !a)}\n","            onPress={() => setAgreed((a) => !a)}\n            {...pressOnSpace(() => setAgreed((a) => !a))}\n"),
+ ('color="primary"','color="primaryText"'),("backgroundColor: colors.primary, borderColor: colors.primary","backgroundColor: colors.primaryFill, borderColor: colors.primaryFill"),
+ ('autoComplete="username-new"',"autoComplete={Platform.OS === 'web' ? 'username' : 'username-new'}"),
+ ("link: { minHeight: minTouchTarget,","link: { minWidth: minTouchTarget, minHeight: minTouchTarget,"),("    borderColor: colors.border,\n","    borderColor: colors.textSecondary,\n"))
+ed('src/app/auth/log-in.tsx',('color="primary"','color="primaryText"'),("link: { minHeight: minTouchTarget,","link: { minWidth: minTouchTarget, minHeight: minTouchTarget,"))
+ed('src/app/onboarding.tsx',('color="primary"','color="primaryText"'),("login: { minHeight","login: { minWidth: minTouchTarget, minHeight"))
+for f,n in((F+'feed/cold-start.tsx',1),(F+'go-live/connect-obs.tsx',2),(F+'go-live/live-dashboard.tsx',1),(F+'legal/legal-document-view.tsx',1),(F+'legal/legal-links.tsx',2),(F+'profile/edit-profile.tsx',1)):
+    ed(f,('color="primary"','color="primaryText"',n))
+ed(F+'feed/cold-start.tsx',("backgroundColor: colors.primary,","backgroundColor: colors.primaryFill,"),("backgroundColor: colors.live,","backgroundColor: colors.liveFill,"),('<AppText variant="heading">{title}','<AppText variant="heading" accessibilityRole="header">{title}'))
+ed(F+'go-live/live-dashboard.tsx',("borderRadius: radius.md, backgroundColor: colors.live }","borderRadius: radius.md, backgroundColor: colors.liveFill }"),('<AppText variant="heading" accessibilityLabel={`Live for','<AppText variant="heading" role="timer" accessibilityLabel={`Live for'))
+ed(F+'legal/legal-document-view.tsx',('accessibilityRole="summary"','role="note"'),('<AppText color="textSecondary" accessibilityElementsHidden importantForAccessibility="no">','<AppText color="textSecondary" aria-hidden>'))
+ed(F+'legal/legal-links.tsx',('importantForAccessibility="no" accessibilityElementsHidden','aria-hidden'))
+ed(F+'profile/edit-profile.tsx',("accessibilityState={{ expanded: adding }}","aria-expanded={adding}"),("accessibilityState={{ disabled: saving }}","aria-disabled={saving}"),("accessi
+… [10,211 more characters cut]
+```
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\edit2.py:42: SyntaxWarning: invalid escape sequence '\`'
+  const title = TITLES[pathname] ?? (area === 'u' && name ? \`@\${name}\` : area === 'game' ? 'Game' : undefined);
+ } else {
+    const f = state.filters;
+    content = (
+      <>
+        <View style={styles.group}>
+          <SwitchRow
+            label="Hide slurs and insults"
+            detail="Our built-in word list"
+            value={f.useBuiltinList}
+            disabled={saving}
+            onChange={(v) => change({ ...f, useBuiltinList: v })}
+          />
+          <SwitchRow
+            label="Hide messages with links"
+            value={f.blockLinks}
+            disabled={saving}
+            onChange={(v) => change({ ...f, blockLinks: v })}
+          />
+        </View>
+        {error ? (
+          <AppText style={styles.danger} accessibilityLiveRegion="polite">
+            {error}
+          </AppText>
+        ) : null}
+        <AppText variant="caption" color="textSecondary">
+          Filte
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, type Href } from 'expo-router';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { useOwnBirthDate } from '@/features/go-live/birth-date';
+import { streamEligibility } from '@/features/go-live/eligibility';
+import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { blockUser, fetchBlockedAccounts, unblockUser, type BlockedAccount } from './api';
+import { fetchChatFilters, saveChatFilters, type ChatFilters } from '.
+ M src/app/_layout.tsx
+ M src/app/auth/log-in.tsx
+ M src/app/auth/sign-up.tsx
+ M src/app/onboarding.tsx
+ M src/components/navigation/app-tabs.tsx
+ M src/components/ui/avatar.tsx
+ M src/components/ui/birth-date-input.tsx
+ M src/components/ui/button.tsx
+ M src/components/ui/game-chip.tsx
+ M src/components/ui/live-pill.tsx
+ M src/components/ui/text-field.tsx
+ M src/features/chat/chat-overlay.tsx
+ M src/features/chat/chat-panel.tsx
+ M src/features/feed/cold-start.tsx
+ M src/features/feed/live-feed.tsx
+ M src/
+… [4,205 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:17)
+
+Now the loose ends and the tests: a contrast test that keeps these ratios from slipping back, plus Space key and page title tests.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+cat > $S/a11y/edit3.py <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+F='src/features/'
+ed(F+'profile/mini-profile-sheet.tsx',("  const insets = useSafeAreaInsets();\n","  const insets = useSafeAreaInsets();\n  const reducedMotion = useReducedMotion();\n"))
+ed(F+'profile/profile-parts.tsx',("is LIVE: watch","is live: watch"))
+ed('src/components/navigation/app-tabs.tsx',("import { TabList,","import { router } from 'expo-router';\nimport { TabList,"))
+ed(F+'safety/settings-screens.tsx',("import { Button } from '@/components/ui/button';","import { Button } from '@/components/ui/button';\nimport { SwitchRow } from '@/components/ui/switch-row';"),
+("""            label="Hide slurs and insults"
+            detail="Our built-in word list"
+""","""            label="Hide slurs and insults"
+"""),("""onChange={(v) => change({ ...f, useBuiltinList: v })}
+          />""","""onChange={(v) => change({ ...f, useBuiltinList: v })}>
+            <AppText variant="bodyStrong">Hide slurs and insults</AppText>
+            <AppText variant="caption" color="textSecondary">
+              Our built-in word list
+            </AppText>
+          </SwitchRow>"""),("""onChange={(v) => change({ ...f, blockLinks: v })}
+          />""","""onChange={(v) => change({ ...f, blockLinks: v })}>
+            <AppText variant="bodyStrong">Hide messages with links</AppText>
+          </SwitchRow>"""))
+import os; os.makedirs('src/theme/__tests__',exist_ok=True); os.makedirs('src/lib/__tests__',exist_ok=True)
+new('src/theme/__tests__/contrast.test.ts',"""import { colors } from '@/theme/tokens';
+
+type Rgb = [number, number, number];
+
+const hex = (color: string): Rgb => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) as Rgb;
+
+/** `top` at `alpha` over `under`. */
+const over = (top: Rgb, alpha: number, under: Rgb): Rgb => top.map((v, i) => v * alpha + under[i] * (1 - alpha)) as Rgb;
+
+const luminance = (rgb: Rgb): number => {
+  const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** WCAG 2.2's contrast ratio. AA asks 4.5 for text and 3 for icons. */
+const contrast = (a: Rgb, b: Rgb): number => {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+};
+
+const WHITE: Rgb = [255, 255, 255];
+const [r, g, b, scrimAlpha] = colors.scrim.match(/[\\d.]+/g)!.map(Number);
+/** `scrim` over the worst video there is: a white one. */
+const scrimOnWhite = over([r, g, b], scrimAlpha, WHITE);
+
+it('measures as WCAG does', () => {
+  expect(contrast(WHITE, [0, 0, 0])).toBeCloseTo(21);
+  expect(contrast(WHITE, hex('#777777'))).toBeCloseTo(4.48, 2);
+});
+
+describe.each(['background', 'surface', 'surfaceRaised'] as const)('text on %s', (background) => {
+  it.each(['text', 'textSecondary', 'primaryText', 'live', 'mint'] as const)('%s reads', (color) => {
+    expect(contrast(hex(colors[color]), hex(colors[background]))).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+it.each(['primaryFill', 'liveFill'] as const)('white text on %s reads', (fill) => {
+  expect(contrast(WHITE, hex(colors[fill]))).toBeGreaterThanOrEqual(4.5);
+});
+
+describe('on the scrim over a white video', () => {
+  it.each(['text', 'textSecondaryOnVideo', 'primaryOnVideo', 'mint'] as const)('%s reads', (color) => {
+    expect(contrast(hex(colors[color]), scrimOnWhite)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('shows the sent heart', () => {
+    expect(contrast(hex(colors.liveOnVideo), scrimOnWhite)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('keeps the game chip readable in any game color', () => {
+    // game-chip.tsx tints with the color at 33 (20%); white is the worst one.
+    expect(contrast(WHITE, over(WHITE, 0x33 / 255, scrimOnWhite))).toBeGreaterThanOrEqual(4.5);
+  });
+});
+""")
+new('src/lib/__tests__/web-a11y.test.ts',"""import { Platform } from 'react-native';
+
+import { pageTitle } from '@/lib/page-title';
+import { pressOnSpace } from '@/lib/press-on-space';
+
+type Keys = { onKeyDown: (e: { key: string; preventDefault: () => void }) => void };
+
+describe('pressOnSpace', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('presses on Space only, and keeps the page from scrolling', () => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+    const press = jest.fn();
+    const preventDefault = jest.fn();
+    const { onKeyDown } = pressOnSpace(press) as Keys;
+    onKeyDown({ key: 'Enter', preventDefault }); // react-native-web presses on Enter itself
+    onKeyDown({ key: 'Tab', preventDefault });
+    expect(press).not.toHaveBeenCalled();
+    onKeyDown({ key: ' ', preventDefault });
+    expect(press).toHaveBeenCalledTimes(1);
+    expect(preventDefault).toHaveBeenCalledTimes(1);
+  });
+
+  it('adds nothing on phones', () => {
+    expect(pressOnSpace(jest.fn())).toBeNull();
+  });
+});
+
+it.each([
+  ['/', 'Live · GameTime'],
+  ['/settings/blocked', 'Blocked accounts · GameTime'],
+  ['/u/nova', '@nova · GameTime'],
+  ['/game/ringward/watch', 'Game · GameTime'],
+  ['/nowhere', 'GameTime'],
+])('titles %s', (path, title) => {
+  expect(pageTitle(path)).toBe(title);
+});
+""")
+ed(F+'feed/__tests__/stream-card.test.tsx',("name: 'Turn sound on'","name: 'Sound off. Turn sound on'",2))
+EOF
+python -I $S/a11y/edit3.py $S/a11y/lib.txt; tail -8 src/lib/page-title.ts; git diff src/features/feed/stream-card.tsx | head -70
+L=$S/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT
+time npx tsc --noEmit | head -30; npx eslint $(git diff --name-only | grep tsx\\?$) src/lib src/theme src/components/ui 2>&1 | tail -30
+```
+
+<details><summary>Result</summary>
+
+```
+};
+
+/** The browser tab's title, which screen readers say first on a new page (WCAG 2.4.2). */
+export function pageTitle(pathname: string): string {
+  const [, area, name] = pathname.split('/');
+  const title = TITLES[pathname] ?? (area === 'u' && name ? `@${name}` : area === 'game' ? 'Game' : undefined);
+  return title ? `${title} · GameTime` : 'GameTime';
+}
+diff --git a/src/features/feed/stream-card.tsx b/src/features/feed/stream-card.tsx
+index 7a8a2f4..1460853 100644
+--- a/src/features/feed/stream-card.tsx
++++ b/src/features/feed/stream-card.tsx
+@@ -136,19 +136,20 @@ export function StreamCard({
+               onOpen={() => onChatOpenChange?.(true)}
+             />
+           ) : null}
+-          <Pressable
+-            accessibilityRole="button"
+-            accessibilityLabel={`${item.streamer_username}'s profile`}
+-            onPress={() => onOpenProfile(item)}
+-            hitSlop={spacing.xs}
+-            style={styles.streamer}>
+-            <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
+-            <AppText variant="bodyStrong" numberOfLines={1}>
+-              {item.streamer_username}
+-            </AppText>
+-          </Pressable>
+-          <AppText numberOfLines={2}>{item.title}</AppText>
+-          <GameChip name={item.game_name} color={item.game_color} />
++          <View style={styles.details}>
++            <Pressable
++              accessibilityRole="button"
++              accessibilityLabel={`${item.streamer_username}'s profile`}
++              onPress={() => onOpenProfile(item)}
++              style={styles.streamer}>
++              <Avatar username={item.streamer_username} uri={item.streamer_avatar_url} size={36} />
++              <AppText variant="bodyStrong" numberOfLines={1}>
++                {item.streamer_username}
++              </AppText>
++            </Pressable>
++            <AppText numberOfLines={2}>{item.title}</AppText>
++            <GameChip name={item.game_name} color={item.game_color} />
++          </View>
+         </View>
+         <View style={styles.rail}>
+           {gameActions && !item.ended ? (
+@@ -177,7 +178,7 @@ export function StreamCard({
+           ) : null}
+           <Pressable
+             accessibilityRole="button"
+-            accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
++            accessibilityLabel={muted ? 'Sound off. Turn sound on' : 'Sound on. Mute'}
+             onPress={() => onMutedChange(!muted)}
+             style={styles.railButton}>
+        
+… [1,929 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+cat > $S/a11y/edit4.py <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+F='src/features/'
+ed(F+'feed/live-feed.tsx',("""                  onPress={() => {
+                    setActiveId(undefined);
+                    setOnEndCard(false);
+                    setMode(m);
+                  }}
+""","""                  onPress={() => switchMode(m)}
+                  {...pressOnSpace(() => switchMode(m))}
+"""))
+s=load(F+'feed/stream-card.tsx'); import re; print(re.findall(r"import \{[^}]*\} from '@/theme/tokens';",s))
+ed(F+'feed/stream-card.tsx',("minTouchTarget, spacing } from '@/theme/tokens'","minTouchTarget, radius, spacing } from '@/theme/tokens'"),
+ ('<AppText variant="title" accessibilityRole="header">Stream ended</AppText>','<AppText variant="title" accessibilityRole="header">\n        Stream ended\n      </AppText>'))
+EOF
+python -I $S/a11y/edit4.py $S/a11y/lib.txt; grep -n "setMode\b\|setMode(" src/features/feed/live-feed.tsx; sed -n 326,345p src/features/feed/live-feed.tsx; powershell -NoProfile -c "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)"
+```
+
+<details><summary>Result</summary>
+
+```
+["import { colors, minTouchTarget, spacing } from '@/theme/tokens';"]
+83:  const [mode, setMode] = useState<FeedMode>('for_you');
+358:              <Button label="Watch For You" onPress={() => setMode('for_you')} />
+      }
+      toggleFollow(session.user.id, row.streamer_id, !row.is_followed, (followed) =>
+        usuallyLive.setFollowed(row.streamer_id, followed),
+      );
+    },
+    [session, usuallyLive],
+  );
+
+  const jumpTo = useCallback(
+    (index: number) => listRef.current?.scrollToIndex({ index, animated: !reducedMotion }),
+    [reducedMotion],
+  );
+
+  return (
+    <View style={styles.row}>
+      <View style={styles.root} onLayout={onLayout}>
+        {feed.status === 'loading' || height === 0 ? (
+          <SkeletonCard />
+        ) : feed.status === 'error' ? (
+          <Message title="Couldn't load the feed" body="Check your connection and try again.">
+1.1
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:18)
+
+Only 1.1 GB of memory is free, so running test shards side by side would crash them, as happened earlier. They'll run one at a time in the background, with the web build straight after.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+ed('src/features/feed/live-feed.tsx',("""    [reducedMotion],
+  );
+
+  return (
+    <View style={styles.row}>
+""","""    [reducedMotion],
+  );
+
+  const switchMode = (next: FeedMode) => {
+    setActiveId(undefined);
+    setOnEndCard(false);
+    setMode(next);
+  };
+
+  return (
+    <View style={styles.row}>
+"""))
+EOF
+cat > $S/a11y/check.sh <<EOF
+L=$S/locks/heavy; until mkdir \$L 2>/dev/null; do sleep 2; done; trap "rmdir \$L" EXIT
+cd C:/Users/sncha/gametime-wt-74
+npx tsc --noEmit > $S/a11y/tsc.txt 2>&1; echo "tsc \$?"
+npx eslint src > $S/a11y/eslint.txt 2>&1; echo "eslint \$?"
+npx jest -i --silent > $S/a11y/jest.txt 2>&1; echo "jest \$?"
+grep -E "^(FAIL|Tests:|Test Suites:)|●" $S/a11y/jest.txt | sort | uniq -c | head -40
+EXPO_PUBLIC_SUPABASE_URL=http://localhost:4599 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_test TEMP=$S/web52/tmp TMP=$S/web52/tmp NODE_OPTIONS=--max-old-space-size=2048 npx expo export --platform web --output-dir $S/a11y/dist --clear --max-workers 2 > $S/a11y/build.txt 2>&1; echo "build \$?"
+EOF
+bash $S/a11y/check.sh
+```
+- **description**: `Type check, lint, tests, then web build`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; cat docs/decisions/035-demo-video.md | head -40; tail -6 docs/decisions/README.md; grep -n -i "accessib\|contrast\|a11y\|APP-01" AGENTS.md PHASE_3_PLAN.md PHASE_4_PLAN.md README.md 2>/dev/null | cut -c1-220; grep -n -i "pitfall\|^## " AGENTS.md; gh issue view 74 -R rresnik2/gametime --json body -q .body; sed -n 1,40p src/features/legal/legal-links.tsx >/dev/null; grep -n "tokens\|theme" AGENTS.md | cut -c1-200
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bo9ba2mk2. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bo9ba2mk2.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+````
+# 035. The demo video is built by a script, from the local stack
+
+- **Status:** Decided
+- **Date:** Dec 16, 2026
+- **Decided by:** Reece (project lead)
+
+## Context
+The class needs a 60–120 second demo video of GameTime with captions, due Dec 16, 2026, linked
+from the Artifact 5 card on Reece's portfolio (rresnik2.github.io). The production feed is empty
+unless `scripts/demo-live/` runs (decision 033), and IVS still has no channel.
+
+## Decision
+`demo/build.mjs` builds `demo/moonshot-demo.mp4` (about 86 s) from `demo/script.json`: narration by macOS `say`
+with the Zoe (Premium) voice, captions drawn into each frame by headless Chrome, and app scenes recorded from this
+checkout's web build running against the **local** Supabase stack, with the two replay clips from
+`scripts/demo-live/clips/` added as local live streams. The portfolio serves its own copy of the
+MP4 (`public/GameTimeDemo.mp4`) and links it from the GameTime card.
+
+## Why
+- Real app, real feed and real game footage, with no writes to production.
+- Re-runnable: change a line in `script.json` and run the script again; scene lengths follow the
+  narration, so the captions and voice stay in sync. Free tools only (ffmpeg, `say`, Chrome).
+- Zoe (Premium), a free download from Apple, rather than a built-in voice: Samantha reads
+  "live" as "liv" in most of the narration's lines.
+- Captions are part of the frame because Homebrew's ffmpeg has no `drawtext` or `subtitles`
+  filter.
+- A copy on the portfolio plays in the browser as soon as the portfolio deploys, without waiting
+  for this repo's review; `raw.githubusercontent.com` serves MP4s as downloads, not video.
+- Rejected: screen-recording production during a `demo-live` run (writes demo rows to production
+  and can't be re-run unattended); a hand-edited video (not reproducible).
+
+## Consequences
+- Two copies of the MP4: this repo's is the source; copy it to the portfolio after a rebuild.
+- `npm --prefix demo install` adds `playwright-core` in `demo/` only, not in the app.
+- The script leaves the two house accounts (`ringward_replay`, `biosphere_replay`) in the local
+  database and ends their streams when it finishes.
+- The video says IVS is pending; rebuild it once real broadcasts work.
+## Why
+The reasons, and the options we rejected.
+
+## Consequences
+What this changes or constrains, and what to revisit later.
+```
+AGENTS.md:124:| High-fidelity mockups | `docs/hifi/index.html` (P2-DES-04, #35): one self-cont
+… [2,527 more characters cut]
+````
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:18)
+
+While that runs, I'll write the decision record and the notes.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+cat > docs/decisions/036-contrast-colors.md <<'EOF'
+# 036. Separate colors for text, fills and video, so everything meets AA contrast
+
+- **Status:** Proposed (merging PR for #74 decides it)
+- **Date:** Dec 30, 2026
+- **Decided by:** Sudip, for Reece to confirm in review
+
+## Context
+White on `primary` is 4.35:1 and on `live` 3.48:1, so every main button and the LIVE pill missed WCAG
+AA's 4.5:1. Violet `primary` text is 4.13:1 on `surface`. Over a white video, `scrim` leaves
+`textSecondary` at 3.21:1 and `primaryText` at 2.73:1, and the feed's rail and stream title had less
+scrim than that behind them. The hi-fi (#35) proposed three of these colors and asked whether to add
+tokens or darken `primary` and `live`.
+
+## Decision
+Add tokens, and leave `primary` and `live` as they are:
+
+| Token | Use |
+|---|---|
+| `primaryFill` #6A48F5, `liveFill` #E0204A | Behind white text or icons |
+| `primaryText` #9B82FF (already there) | Violet text on dark backgrounds |
+| `textSecondaryOnVideo`, `primaryOnVideo`, `liveOnVideo` | On `scrim` over video |
+
+Text over video always sits on `scrim`. In the feed, the streamer, title and game share one dark
+panel and the action rail has another.
+
+## Why
+- `primary` and `live` are still right for borders, rings, dots and spinners, which need 3:1. Darkened,
+  `primary` would fall under 3:1 on `surfaceRaised`, and red error text would get harder to read.
+- Rejected: a darker gradient behind the feed's text. The rail is about 350 px tall, so the gradient
+  would dim almost half the video.
+- Rejected: text shadows. WCAG's formula doesn't count them, and they fail on a busy frame.
+
+## Consequences
+- `src/theme/__tests__/contrast.test.ts` measures every pair, with a white video as the worst case. A
+  new text color or background goes in that test.
+- Don't use `primary` or `live` behind white text, or `primary` as a text color.
+EOF
+sed -n 119,120p AGENTS.md; sed -n 225,240p AGENTS.md; grep -n "react-native-web\|RNW\|On web" AGENTS.md | cut -c1-160; tail -5 AGENTS.md | cut -c1-200; for n in 228 229 230; do gh pr diff $n -R rresnik2/gametime | awk '/^diff.*(AGENTS|PHASE_3)/{p=1} /^diff/&&!/AGENTS|PHASE_3/{p=0} p&&/^@@/' ; done; sed -n 200,212p PHASE_3_PLAN.md; file AGENTS.md PHASE_3_PLAN.md docs/decisions/035-demo-video.md
+```
+
+<details><summary>Result</summary>
+
+```
+| Design tokens | `src/theme/tokens.ts` (from the product plan's Theming section): the app's palette, a work in progress and not strict. Games don't use it: each game has its own theme and palette |
+| Brand mark and logo | `assets/brand/mark.svg` (source of truth) and `logo.svg` (mark + wordmark, generated); previews in `docs/brand/` |
+  is 16+ the same way (migration `20261230000100`). `private` isn't in `config.toml`'s `api.schemas`; grant `anon`/`authenticated` execute on the helper so policies
+  and `security invoker` functions can still call it.
+- **Column-level privileges on `streams`:** clients may only insert `user_id, title, game_id` and
+  update `title, game_id`. Status, playback info and viewer counts are service-role only (the
+  video webhook).
+- **CLI logins from an agent's shell:** the user's own terminal login may not be visible to the
+  agent. Expo works with `npx eas-cli@latest login --device --non-interactive` (then `--resume`
+  with the number the user sees); Vercel's CLI runs its own device flow. Never ask for or paste
+  tokens.
+- **Vercel** promotes a new project's first deployment to production regardless of branch.
+  Preview URLs sit behind Vercel login (deployment protection, Hobby plan: owner only).
+- **iOS Simulator:** this machine also runs Apple Watch simulators; target an iPhone by UDID.
+  The dev-client launcher may hide the local dev server behind its discovery filters; open
+  `exp+gametime://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081` with
+  `xcrun simctl openurl`, or run `npx expo start` and press `i`.
+- **Expo Router tab triggers:** custom tab buttons omit `ref` because expo-router's slot ref type
+### Rules
+
+- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`
+- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+@@ -129,6 +129,7 @@ the notes: open a small `docs/…` PR for them.
+@@ -143,7 +144,7 @@ the notes: open a small `docs/…` PR for them.
+@@ -23,7 +23,7 @@ IVS channel.
+@@ -113,6 +113,10 @@ one's base is `main` before merging, see AGENTS.md)
+
+… [1,160 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+ed('AGENTS.md',("Games don't use it: each game has its own theme and palette |","Games don't use it: each game has its own theme and palette. White text goes on `primaryFill`/`liveFill`, violet text is `primaryText`, and text over video sits on `scrim` (decision 036); `src/theme/__tests__/contrast.test.ts` measures them |"),
+("- **Expo Router tab triggers:**","""- **Accessibility props that do nothing on the web (react-native-web 0.21):** `accessibilityState`,
+  `accessibilityHint`, `hitSlop` and `accessibilityElementsHidden` are dropped without a warning. Use
+  `aria-checked`, `aria-selected`, `aria-expanded`, `aria-disabled` and `aria-hidden`, which work
+  everywhere, and give small controls a real 44 px `minWidth`/`minHeight`. (`accessibilityState`'s
+  `selected` stays on Follow buttons: a web button can't be "selected", and its label says it.) Space
+  presses only buttons there: spread `pressOnSpace()` (`src/lib/press-on-space.ts`) on a radio, checkbox,
+  switch or tab. A new route needs a line in `src/lib/page-title.ts`, and a `Modal` an `aria-label`.
+- **Expo Router tab triggers:**"""))
+ed('PHASE_3_PLAN.md',("""  [docs/hifi/REVIEW.md](docs/hifi/REVIEW.md) decide what the app tickets build
+""","""  [docs/hifi/REVIEW.md](docs/hifi/REVIEW.md) decide what the app tickets build
+- [ ] #74 P4-APP-01 accessibility pass, started early (Sudip, Dec 30, 2026): contrast (decision 036),
+  labels, states and keyboard on the web, touch targets, reduced motion. **Left:** VoiceOver, TalkBack
+  and a spoken web screen reader, on real devices
+"""))
+EOF
+git diff --stat -- AGENTS.md PHASE_3_PLAN.md; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bo9ba2mk2.output; cat $S/a11y/tsc.txt $S/a11y/eslint.txt | head
+```
+
+<details><summary>Result</summary>
+
+```
+AGENTS.md       | 9 ++++++++-
+ PHASE_3_PLAN.md | 3 +++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+tsc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y
+cat > keys.cjs <<'EOF'
+const {chromium}=require('@playwright/test');const B='http://localhost:4599';
+(async()=>{const b=await chromium.launch({channel:'chrome'});const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>console.log('PAGEERR',e.message));
+const t=async(n,f)=>{try{console.log(n,await f())}catch(e){console.log(n,'FAILED',e.message.split('\n')[0])}};
+await t('tile space',async()=>{await p.goto(B+'/onboarding');const k=p.getByRole('checkbox',{name:/Kart/});await k.focus();const a=await k.getAttribute('aria-checked');await p.keyboard.press('Space');const s=await k.getAttribute('aria-checked');await p.keyboard.press('Enter');return[a,s,await k.getAttribute('aria-checked')]});
+await p.screenshot({path:'s-onboarding.png'});
+await p.evaluate(()=>localStorage.setItem('gametime.onboarded','true'));
+await t('signup error',async()=>{await p.goto(B+'/auth/sign-up');const e=p.getByLabel('Email');await e.fill('x');await e.blur();await p.waitForTimeout(200);const id=await e.getAttribute('aria-describedby');return[await e.getAttribute('aria-invalid'),await p.evaluate(i=>document.getElementById(i)?.textContent,id),await p.title()]});
+await p.screenshot({path:'s-signup.png'});
+await p.goto(B+'/auth/log-in');await p.getByLabel('Email').fill('v@gametime.test');await p.getByLabel('Password',{exact:true}).fill('test-only-pass1');await p.getByRole('button',{name:'Log in'}).last().click();await p.waitForTimeout(1200);
+const white=()=>p.evaluate(()=>{for(const v of document.querySelectorAll('video')){let q=v.parentElement;for(let i=0;i<3&&q;i++){for(const x of q.children)if(getComputedStyle(x).backgroundColor==='rgb(22, 22, 31)'&&!x.querySelector('button'))x.style.background='#fff';q=q.parentElement}v.style.background='#fff'}});
+await p.goto(B+'/');await p.getByRole('button',{name:'More'}).first().waitFor();await p.waitForTimeout(600);await white();await p.getByRole('button',{name:/^Send a heart/}).first().click();await p.waitForTimeout(1800);await p.screenshot({path:'s-feed.png'});
+await t('mode tab space',async()=>{const k=p.getByRole('tab',{name:'Following'});await k.focus();await p.keyboard.press('Space');await p.waitForTimeout(300);return k.getAttribute('aria-selected')});
+await t('nav tab space',async()=>{const k=p.getByRole('tab',{name:'Discover'});await k.focus();await p.keyboard.press('Space');await p.waitForTimeout(500);return[p.url(),await p.title(),await p.getByRole('tab',{name:'Discover'}).first().getAttribute('aria-selected')]});
+await t('switch',async()=>{await p.goto(B+'/settings/chat-filters');const k=p.getByRole('switch').first();await k.waitFor();const a=await k.getAttribute('aria-checked');await k.focus();await p.keyboard.press('Space');await p.waitForTimeout(300);const r=await k.boundingBox();return[a,await k.getAttribute('aria-checked'),r.width+'x'+r.height,await p.getByRole('switch').count()]});await p.screenshot({path:'s-switch.png'});
+await t('report radio + dialog name',async()=>{await p.goto(B+'/');await p.getByRole('button',{name:'More'}).first().click();await p.getByRole('dialog',{name:'More'}).waitFor();await p.getByRole('button',{name:/^Report/}).last().click();const k=p.getByRole('radio').first();await k.focus();await p.keyboard.press('Space');return k.getAttribute('aria-checked')});
+await t('go-live radio',async()=>{await p.goto(B+'/go-live');const k=p.getByRole('radio',{name:/Portrait/});await k.focus();await p.keyboard.press('Space');return k.getAttribute('aria-checked')});await p.screenshot({path:'s-golive.png'});
+await p.goto(B+'/u/nova');await p.waitForTimeout(700);await p.screenshot({path:'s-profile.png'});
+await c.close();
+const m=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});const q=await m.newPage();await q.goto(B+'/');await q.evaluate(()=>localStorage.setItem('gametime.onboarded','true'));await q.goto(B+'/');await q.waitForTimeout(1500);await q.getByRole('button',{name:/profile$/}).first().click();await q.waitForTimeout(700);
+console.log('running animations with reduced motion',await q.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').map(a=>a.animationName||a.transitionProperty)));
+await b.close()})();
+EOF
+sed -n 1,3p /dev/null; T=C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bo9ba2mk2.output; for i in $(seq 50); do grep -q "^jest" $T && break; sleep 2; done; cat $T
+```
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+eslint 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:21)
+
+The type check and lint are clean. Tests and the web build are still running in the background, and I'll pick this up when they finish.
+
+### 🧑 Me (2026-12-31 07:25)
+
+<task-notification>
+<task-id>bo9ba2mk2</task-id>
+<tool-use-id>toolu_014UBqP9vQLPC9rpUVH7EJtv</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bo9ba2mk2.output</output-file>
+<status>completed</status>
+<summary>Background command "Type check, lint, tests, then web build" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bo9ba2mk2.output; grep -n "●" -A22 $S/a11y/jest.txt | head -90; cd $S/a11y; node api.mjs $S/a11y/dist > api.log 2>&1 & A=$!; sleep 1; cd $S/a11y; timeout 80 node keys.cjs; kill $A
+```
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+eslint 0
+jest 1
+      2   ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+      2   ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+      2 FAIL src/features/legal/__tests__/documents.test.ts
+      1 Test Suites: 1 failed, 38 passed, 39 total
+      1 Tests:       2 failed, 352 passed, 354 total
+build 0
+
+[exited with code 0]
+42:  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+43-
+44-    expect(received).toBe(expected) // Object.is equality
+45-
+46-    - Expected  - 64
+47-    + Received  + 64
+48-
+49-    - <!-- Generated by `npm run legal:docs` from src/features/legal/documents.ts. Edit that file, not this one. -->
+50-    -
+51-    + <!-- Generated by `npm run legal:docs` from src/features/legal/documents.ts. Edit that file, not this one. -->
+52-    + 
+53-    - # GameTime Terms of Service
+54-    -
+55-    + # GameTime Terms of Service
+56-    + 
+57-    - > **Class-project draft. GameTime is a student project, and this text has not been reviewed by a lawyer.**
+58-    -
+59-    + > **Class-project draft. GameTime is a student project, and this text has not been reviewed by a lawyer.**
+60-    + 
+61-    - Last updated: Nov 30, 2026
+62-    -
+63-    + Last updated: Nov 30, 2026
+64-    + 
+--
+189:  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+190-
+191-    expect(received).toBe(expected) // Object.is equality
+192-
+193-    - Expected  - 41
+194-    + Received  + 41
+195-
+196-    - <!-- Generated by `npm run legal:docs` from src/features/legal/documents.ts. Edit that file, not this one. -->
+197-    -
+198-    + <!-- Generated by `npm run legal:docs` from src/features/legal/documents.ts. Edit that file, not this one. -->
+199-    + 
+200-    - # GameTime Community Guidelines
+201-    -
+202-    + # GameTime Community Guidelines
+203-    + 
+204-    - > **Class-project draft. GameTime is a student project, and this text has not been reviewed by a lawyer.**
+205-    -
+206-    + > **Class-project draft. GameTime is a student project, and this text has not been reviewed by a lawyer.**
+207-    + 
+208-    - Last updated: Nov 30, 2026
+209-    -
+210-    + Last updated: Nov 30, 2026
+211-    + 
+--
+293:  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+294-
+295-    expect(received).toBe(expected) // Object.is equality
+… [2,043 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; grep -n "export async function saveChatFilters" -A16 /c/Users/sncha/gametime-wt-74/src/features/safety/chat-filters.ts
+sed -i "s/waitForTimeout(700)});\n//; s/p.waitForTimeout(450)/p.waitForTimeout(250)/" audit.cjs
+timeout 118 bash run.sh $S/a11y/dist after.txt; sed -i 's/ style="[^"]*"//g; s/ tabindex="[^"]*"//g' after.txt; grep '^v ' after.txt | grep -v '^v region' | cut -c1-230; echo; grep '^i ' after.txt | awk -F'|' '{print $1}' | sort | uniq -c; grep '^i aria-pro' after.txt | cut -c1-150; grep ^small after.txt|cut -c1-140; tail -4 after.txt|cut -c1-400
+```
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\s-feed.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\s-switch.png`
+
+<details><summary>Result</summary>
+
+```
+25:export async function saveChatFilters(userId: string, filters: ChatFilters): Promise<void> {
+26-  const { error } = await getSupabase()
+27-    .from('chat_filters')
+28-    .upsert(
+29-      { user_id: userId, use_builtin_list: filters.useBuiltinList, block_links: filters.blockLinks },
+30-      { onConflict: 'user_id' },
+31-    );
+32-  if (error) throw new Error(error.message);
+33-}
+168 after.txt
+v label-content-name-mismatch |   on  | <button aria-label="Kart Racing, 1 live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Kart Racing, 1 live" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Lava Run, No one live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Night Watch, No one live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Night Watch, No one live" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Puzzle, 1 live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Puzzle, 1 live" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Ringward, made for GameTime, 1 live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Ringward, made for GameTime, 1 live" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Sky Port, No one live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Snow Day, No one live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Snow Day, No one live" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="The Biosphere Realm, made for GameTime, No one live" role="button"  type="button">  @ d:discover 
+v label-content-name-mismatch |   on  | <button aria-label="The Biosphere Realm, made for GameTime, No one live" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Watch nova, Kart Racing: nova's stream. 9 watching" role="button"  type="button">  @ m:discover 
+v label-content-name-mismatch |   on  | <button aria-label="Watch nova, K
+… [2,181 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:28)
+
+The feed now reads clearly even over pure white. Two things to fix: the underline under the selected tab gets clipped by the pill's rounded edge, and I still need to explain that switch.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys,os
+exec(open(sys.argv[1],encoding='utf-8').read())
+os.chdir('C:/Users/sncha/gametime-wt-74')
+ed('src/features/feed/live-feed.tsx',("style={[styles.toggleItem, mode === m && styles.toggleSelected]}>","style={styles.toggleItem}>"),
+("<AppText variant=\"bodyStrong\" color={mode === m ? 'text' : 'textSecondaryOnVideo'}>","<AppText\n                    variant=\"bodyStrong\"\n                    color={mode === m ? 'text' : 'textSecondaryOnVideo'}\n                    style={[styles.toggleText, mode === m && styles.toggleSelected]}>"),
+("justifyContent: 'center', borderBottomWidth: 2, borderColor: 'transparent' },\n","justifyContent: 'center' },\n  toggleText: { borderBottomWidth: 2, borderColor: 'transparent' },\n"))
+EOF
+sed -i "s#await p.getByRole('checkbox',{name:/Kart/}).or(btn(/Kart/)).first().click()#await p.getByRole('checkbox',{name:/Kart/}).click()#; s#btn(/^Report/).click()#p.getByRole('dialog').getByRole('button',{name:/^Report/}).click()#" audit.cjs
+cat > sw.cjs <<'EOF'
+const {chromium}=require('@playwright/test');const B='http://localhost:4599';(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage();
+await p.goto(B+'/auth/log-in');await p.getByLabel('Email').fill('v@gametime.test');await p.getByLabel('Password',{exact:true}).fill('test-only-pass1');await p.getByRole('button',{name:'Log in'}).last().click();await p.waitForTimeout(1200);
+await p.goto(B+'/settings/chat-filters');const k=p.getByRole('switch').first();await k.waitFor();const st=()=>k.getAttribute('aria-checked');
+for(const how of['Space','click','Enter']){const a=await st();const seen=[];if(how==='click')await k.click();else{await k.focus();await p.keyboard.press(how)}for(let i=0;i<8;i++){seen.push(await st());await p.waitForTimeout(60)}console.log(how,a,seen.join(' '))}
+console.log((await(await fetch(B+'/_log')).json()).log.filter(x=>x.includes('chat_filters')));await b.close()})()
+EOF
+node api.mjs $S/a11y/dist > api.log 2>&1 & A=$!; sleep 1; timeout 40 node sw.cjs; kill $A; grep -n "const change" -A18 /c/Users/sncha/gametime-wt-74/src/features/safety/settings-screens.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+Space true true true true true true true true true
+click true false false false false false false false false
+Enter false true true true true true true true true
+[
+  'GET /rest/v1/chat_filters?select=use_builtin_list%2Cblock_links&user_id=eq.00000000-0000-4000-b000-000000 ',
+  'POST /rest/v1/chat_filters?on_conflict=user_id {"user_id":"00000000-0000-4000-b000-0000000000aa","use_builtin_list":false,"block_links":false}',
+  'POST /rest/v1/chat_filters?on_conflict=user_id {"user_id":"00000000-0000-4000-b000-0000000000aa","use_builtin_list":true,"block_links":false}'
+]
+265:  const change = async (next: ChatFilters) => {
+266-    if (!viewerId || state.status !== 'ready') return;
+267-    const before = state.filters;
+268-    setState({ status: 'ready', filters: next });
+269-    setSaving(true);
+270-    setError(null);
+271-    try {
+272-      await saveChatFilters(viewerId, next);
+273-    } catch (e) {
+274-      console.warn('Saving chat filters failed', e);
+275-      setState({ status: 'ready', filters: before });
+276-      setError("Couldn't save. Try again.");
+277-    } finally {
+278-      setSaving(false);
+279-    }
+280-  };
+281-
+282-  let content: ReactNode;
+283-  if (!viewerId) {
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:28)
+
+That was my bug: I never added the Space handling to the new switch, and the browser check caught it. I'm fixing it with a test, then re-checking everything and rebuilding.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+ed('src/components/ui/switch-row.web.tsx',("      onPress={() => onChange(!value)}\n","      onPress={() => onChange(!value)}\n      {...pressOnSpace(() => !disabled && onChange(!value))}\n"),("import { colors, minT","import { pressOnSpace } from '@/lib/press-on-space';\nimport { colors, minT"))
+new('src/components/ui/__tests__/switch-row.web.test.tsx',"""import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Platform } from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { SwitchRow } from '@/components/ui/switch-row.web';
+
+const row = (disabled: boolean, onChange: (value: boolean) => void) => (
+  <SwitchRow label="Hide links" value={false} disabled={disabled} onChange={onChange}>
+    <AppText>Hide links</AppText>
+  </SwitchRow>
+);
+const space = { key: ' ', preventDefault: () => {} };
+
+beforeEach(() => jest.replaceProperty(Platform, 'OS', 'web'));
+afterEach(() => jest.restoreAllMocks());
+
+it('is one switch that a press or Space flips', async () => {
+  const onChange = jest.fn();
+  await render(row(false, onChange));
+  const control = screen.getByRole('switch', { name: 'Hide links' });
+  expect(control).not.toBeChecked();
+  await fireEvent.press(control);
+  await fireEvent(control, 'keyDown', space);
+  expect(onChange.mock.calls).toEqual([[true], [true]]);
+});
+
+it('stays put while saving', async () => {
+  const onChange = jest.fn();
+  await render(row(true, onChange));
+  await fireEvent(screen.getByRole('switch', { name: 'Hide links' }), 'keyDown', space);
+  expect(onChange).not.toHaveBeenCalled();
+});
+""")
+EOF
+grep -rn "accessibilityRole=\"\(radio\|checkbox\|switch\|tab\)\"\|role=\"\(radio\|checkbox\|switch\|tab\)\"" src --include=*.tsx -A6 | grep -c "pressOnSpace"; grep -rnE "ole=\"(radio|checkbox|switch|tab)\"" src --include=*.tsx | grep -v __tests__ | wc -l
+L=$S/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT; npx jest -i src/components/ui 2>&1 | tail -40
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-74; grep -rnE "ole=\"(radio|checkbox|switch|tab)\"" src --include=*.tsx | grep -v __tests__; grep -rn "pressOnSpace(" src --include=*.tsx`
+
+**Tool call — `Bash`**
+
+- **command**: `bash C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/check.sh`
+- **description**: `Full recheck, then web build`
+- **run_in_background**: `true`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\s-golive.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\s-profile.png`
+
+<details><summary>Result</summary>
+
+```
+9
+13
+
+Test Suites: 3 passed, 3 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        26.799 s
+Ran all test suites matching src/components/ui.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+src/app/auth/sign-up.tsx:241:            accessibilityRole="checkbox"
+src/components/navigation/app-tabs.tsx:92:      accessibilityRole="tab"
+src/components/navigation/app-tabs.tsx:132:      accessibilityRole="tab"
+src/components/ui/switch-row.tsx:25:        accessibilityRole="switch"
+src/components/ui/switch-row.web.tsx:15:      role="switch"
+src/features/feed/live-feed.tsx:482:                  accessibilityRole="tab"
+src/features/go-live/stream-setup.tsx:220:                    accessibilityRole="radio"
+src/features/go-live/stream-setup.tsx:246:                    accessibilityRole="radio"
+src/features/omens/omen-sheet.tsx:103:            accessibilityRole="radio"
+src/features/omens/omen-sheet.tsx:120:              accessibilityRole="radio"
+src/features/onboarding/game-tile.tsx:16:      accessibilityRole="checkbox"
+src/features/safety/safety-provider.tsx:282:                    accessibilityRole="radio"
+src/features/safety/safety-provider.tsx:318:                accessibilityRole="checkbox"
+src/app/auth/sign-up.tsx:245:            {...pressOnSpace(() => setAgreed((a) => !a))}
+src/components/navigation/app-tabs.tsx:91:      {...pressOnSpace(() => router.navigate(tab.href))}
+src/components/navigation/app-tabs.tsx:131:      {...pressOnSpace(() => router.navigate(tab.href))}
+src/components/ui/switch-row.web.tsx:21:      {...pressOnSpace(() => !disabled && onChange(!value))}
+src/features/feed/live-feed.tsx:481:                  {...pressOnSpace(() => switchMode(m))}
+src/features/go-live/stream-setup.tsx:224:                    {...pressOnSpace(() => setGameId(g.id))}
+src/features/go-live/stream-setup.tsx:250:                    {...pressOnSpace(() => setOrientation(o.value))}
+src/features/omens/omen-sheet.tsx:107:            {...pressOnSpace(() => setKingdom(k.name))}
+src/features/omens/omen-sheet.tsx:126:              {...pressOnSpace(() => !locked && setKind(o.kind))}
+src/features/onboarding/game-tile.tsx:20:      {...pressOnSpace(onPress)}
+src/features/safety/safety-provider.tsx:286:                    {...pressOnSpace(() => setReason(r))}
+src/features/safety/safety-provider.tsx:322:                {...pressOnSpace(() => setAlsoBlock((b) => !b))}
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b0lclm1tb. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\b0lclm1tb.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:29)
+
+Every radio, checkbox, switch and tab now handles Space, and the screens look right. The full re-check and a fresh build are running, and I'll repeat the browser audit on that build when they finish.
+
+### 🧑 Me (2026-12-31 07:33)
+
+<task-notification>
+<task-id>b0lclm1tb</task-id>
+<tool-use-id>toolu_01K6tsxjVQ9Tt5basLPAJEdS</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\b0lclm1tb.output</output-file>
+<status>completed</status>
+<summary>Background command "Full recheck, then web build" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/b0lclm1tb.output; cd $S/a11y
+node api.mjs $S/a11y/dist > api.log 2>&1 & A=$!; sleep 1; timeout 40 node sw.cjs | head -3; timeout 50 node keys.cjs; kill $A
+echo; timeout 115 bash run.sh $S/a11y/dist after.txt; sed -i 's/ style="[^"]*"//g; s/ tabindex="[^"]*"//g' after.txt; grep '^v ' after.txt | grep -v '^v region' | awk -F'|' '{print $1}' | sort | uniq -c; grep '^v ' after.txt | grep -v '^v region\|^v label-content' | cut -c1-200; grep ^small after.txt|cut -c1-120; grep -A8 ^screens after.txt
+```
+- **timeout**: `240000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; git add -A; git status --short | head -50; git commit -qm "Accessibility pass: contrast, web labels and keyboard, touch targets, reduced motion (#74)"; for b in feat/signed-out-prompts test/web-smoke fix/feed-keeps-place-on-back fix/stream-database-bugs fix/app-bug-sweep; do git fetch -q origin $b; echo "== $b"; git merge-tree --write-tree --name-only HEAD FETCH_HEAD | grep -i conflict; done
+```
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\s-feed.png`
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+eslint 0
+jest 1
+      2   ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+      2   ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+      2 FAIL src/features/legal/__tests__/documents.test.ts
+      1 Test Suites: 1 failed, 39 passed, 40 total
+      1 Tests:       2 failed, 354 passed, 356 total
+build 0
+
+[exited with code 0]
+Space true false false false false false false false false
+click false true true true true true true true true
+Enter true false false false false false false false false
+tile space [ 'false', 'true', 'false' ]
+signup error [ 'true', 'Enter a valid email address.', 'Create account · GameTime' ]
+mode tab space true
+nav tab space [ 'http://localhost:4599/discover', 'Discover · GameTime', 'true' ]
+switch [ 'true', 'false', '310x56', 2 ]
+report radio + dialog name true
+go-live radio true
+running animations with reduced motion []
+
+167 after.txt
+     22 v label-content-name-mismatch 
+small 44x24 Report or block fan0  @ d:feed-out,m:chat,m:block,d:feed-in,d:more +5
+small 44x24 Report or block fan2  @ d:feed-out,m:chat,m:block,d:feed-in,d:more +5
+small 44x24 Report or block nova  @ d:feed-out,m:chat,m:block,d:feed-in,d:more +5
+screens 48 errors [
+  'm:onboarding: locator.click: Timeout 6000ms exceeded.',
+  'd:onboarding: locator.click: Timeout 6000ms exceeded.'
+]
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+warning: in the working copy of 'docs/decisions/036-contrast-colors.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/__tests__/switch-row.web.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/switch-row.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/switch-row.web.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/__tests__/web-a11y.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/page-title.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/press-on-space.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/theme/__tests__/contrast.test.ts', LF will be replaced by CRLF the next time Git touches it
+M  AGENTS.md
+M  PHASE_3_PLAN.md
+A  docs/decisions/036-contrast-colors.md
+M  src/app/_layout.tsx
+M  src/app/auth/log-in.tsx
+M  src/app/auth/sign-up.tsx
+M  src/app/onboarding.tsx
+M  src/components/navigation/app-tabs.tsx
+A  src/components/ui/__tests__/switch-row.web.test.tsx
+M  src/components/ui/avatar.tsx
+M  src/components/ui/birth-date-input.tsx
+M  src/components/ui/button.tsx
+M  src/components/ui/game-chip.tsx
+M  src/components/ui/live-pill.tsx
+A  src/components/ui/switch-row.tsx
+A  src/components/ui/switch-row.web.tsx
+M  src/components/ui/text-field.tsx
+M  src/features/chat/chat-overlay.tsx
+M  src/features/chat/chat-panel.tsx
+M  src/features/feed/__tests__/stream-card.test.tsx
+M  src/features/feed/cold-start.tsx
+M  src/features/feed/live-feed.tsx
+M  src/features/feed/stream-card.tsx
+M  src/features/go-live/connect-obs.tsx
+M  src/features/go-live/live-dashboard.tsx
+M  src/features/go-live/stream-setup.tsx
+M  src/features/legal/legal-document-view.tsx
+M  src/features/legal/legal-links.tsx
+M  src/features/omens/omen-sheet.tsx
+M  src/features/onboarding/game-tile.tsx
+M  src/features/player/stream-player.tsx
+M  src/features/profile/edit-profile.tsx
+M  src/features/profile/mini-profile-sheet.tsx
+M  src/features/profile/profile-parts.tsx
+M  src/features/raids/raid-sheet.tsx
+M  src/features/reactions/hearts.tsx
+M  src/features/safety/safety-provider.tsx
+M  src/features/safety/settings-screens.tsx
+M  src/features/viewer-actions/action-sheet.tsx
+A  src/lib
+… [430 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; cat > ob.cjs <<'EOF'
+const {chromium}=require('@playwright/test');const fs=require('fs');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:390,height:844}});await p.goto('http://localhost:4599/onboarding');const k=p.getByRole('checkbox',{name:/Kart/});
+await k.click({timeout:4000}).catch(e=>console.log(e.message.replace(/\x1b\[\d+m/g,'').slice(0,900)));console.log(await k.getAttribute('aria-checked').catch(()=>0));
+await p.evaluate(fs.readFileSync('axe.min.js','utf8'));console.log(await p.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})).violations.map(v=>v.id+' '+v.nodes.length)));await b.close()})()
+EOF
+node api.mjs $S/a11y/dist > api.log 2>&1 & A=$!; sleep 1; timeout 40 node ob.cjs; kill $A
+grep -n "'onboarding'" audit.cjs | cut -c1-160
+cd /c/Users/sncha/gametime-wt-74; git fetch -q origin feat/signed-out-prompts; T=$(git merge-tree --write-tree HEAD FETCH_HEAD | head -1); for f in src/features/profile/mini-profile-sheet.tsx src/features/safety/safety-provider.tsx; do git show $T:$f | grep -n '<<<<<<<' -A22; done; git show FETCH_HEAD:src/features/auth/sign-up-sheet.tsx | grep -n "Modal\|color\|accessib"
+```
+
+<details><summary>Result</summary>
+
+```
+locator.click: Timeout 4000ms exceeded.
+Call log:
+  - waiting for getByRole('checkbox', { name: /Kart/ })
+    - locator resolved to <div tabindex="0" role="checkbox" aria-checked="false" aria-label="Kart Racing" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1q9bdsx r-d045u9 r-17s6mgv r-1udh08x r-edyy15">…</div>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <html lang="en">…</html> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <html lang="en">…</html> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    7 × wa
+false
+[]
+14:   await step('onboarding',async()=>{await go('/onboarding');await p.getByRole('checkbox',{name:/Kart/}).click()});
+8:<<<<<<< HEAD
+9-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+10-=======
+11-import { askToSignUp } from '@/features/auth/sign-up-prompt';
+12-import { followAfterSignUp } from '@/features/feed/follow';
+13-import { useAfterDismiss } from '@/hooks/use-after-dismiss';
+14->>>>>>> FETCH_HEAD
+15-import { colors, radius, spacing } from '@/theme/tokens';
+16-
+17-import { ProfileGames, ProfileHeader } from './profile-parts';
+18-import { useProfile } from './use-profile';
+19-
+20-type Props = {
+21-  /** The streamer to show; null closes the sheet. */
+22-  streamerId: string | null;
+23-  /** The stream it's open over: signing up to follow comes back to it. */
+24-  streamId?: string;
+25-  onClose: () => void;
+26-  /** Keeps the feed card's Follow button in step with the sheet's. */
+27-  onFollowChange: (streamerId: string, followed: boolean) => void;
+28-};
+29-
+30-/**
+--
+36:<<<<<<< HEAD
+37-  const reducedMotion = useReducedMotion();
+38-=======
+39-  const { onDismiss, afterDismiss } = useAfterDismiss();
+40->>>>>>> FETCH_HEAD
+41-  // Follow changes made here (and a rollback after a failed write) reach the feed card too.
+42-  const { state, reload, toggleFollow, viewerId, isOwn } = useProfile(streamerId ? { id: streamerId } : null, {
+43-    onFollowChange,
+44-  });
+45-
+46-  // Swipe down on the sheet to close it. `onClose` should be stable (useCallback). The capture
+47-  // phase lets the sheet take a downward drag even when it starts on a button o
+… [3,528 more characters cut]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\s-onboarding.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; cat > ob2.cjs <<'EOF'
+const {chromium}=require('@playwright/test');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:390,height:844}});await p.goto('http://localhost:4599/onboarding');const k=p.getByRole('checkbox',{name:/Kart/});await k.waitFor();await p.waitForTimeout(800);
+console.log(await p.evaluate(()=>{const e=document.querySelector('[role=checkbox]');const r=e.getBoundingClientRect();const o=[JSON.stringify(r)];for(let q=e;q;q=q.parentElement){const c=getComputedStyle(q),x=q.getBoundingClientRect();o.push(q.tagName+' '+[x.x,x.y,x.width,x.height].map(Math.round)+' ov:'+c.overflow+' pe:'+c.pointerEvents+' '+c.position)}const h=document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2);return o.join('\n')+'\nHIT '+h.map(x=>x.tagName)}));await b.close()})()
+EOF
+for d in $S/a11y/dist $S/web52/dist; do node api.mjs $d > api.log 2>&1 & A=$!; sleep 1; echo "== $d"; timeout 30 node ob2.cjs; kill $A; sleep 1; done; sed -n 70,165p /c/Users/sncha/gametime-wt-74/src/app/onboarding.tsx
+```
+
+<details><summary>Result</summary>
+
+```
+== C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/a11y/dist
+{"x":195,"y":1692,"width":108,"height":108,"top":1692,"right":303,"bottom":1800,"left":195}
+DIV 195,1692,108,108 ov:hidden pe:auto relative
+DIV 195,1692,0,108 ov:visible pe:auto relative
+DIV 195,1692,0,108 ov:visible pe:auto relative
+DIV 195,1692,0,352 ov:visible pe:auto relative
+DIV 195,1692,0,0 ov:hidden auto pe:auto relative
+DIV 171,0,48,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto absolute
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto static
+BODY 0,0,390,844 ov:hidden pe:auto static
+HTML 0,0,390,844 ov:visible pe:auto static
+HIT 
+== C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/web52/dist
+{"x":195,"y":1692,"width":108,"height":108,"top":1692,"right":303,"bottom":1800,"left":195}
+DIV 195,1692,108,108 ov:hidden pe:auto relative
+DIV 195,1692,0,108 ov:visible pe:auto relative
+DIV 195,1692,0,108 ov:visible pe:auto relative
+DIV 195,1692,0,352 ov:visible pe:auto relative
+DIV 195,1692,0,0 ov:hidden auto pe:auto relative
+DIV 171,0,48,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto absolute
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto relative
+DIV 0,0,390,844 ov:visible pe:auto static
+BODY 0,0,390,844 ov:hidden pe:auto static
+HTML 0,0,390,844 ov:visible pe:auto static
+HIT 
+      await setLocalFavorites(picked);
+      await completeOnboarding();
+    } catch (error) {
+      console.warn('Saving favorite games failed', error);
+      setSaveFailed(true);
+      return;
+    } finally {
+      setSaving(false);
+    }
+    router.replace('/');
+  }
+
+  return (
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <View style={[styles.column, { width: Math.min(width, MAX_WIDTH) }]}>
+        <View style={styles.top}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => router.push('/auth/log-in')}
+            hitSlop={spacing.sm}
+            style={styles.login}>
+            <AppText variant="bodyStrong" color="primaryText">
+              Log in
+            </AppText>
+          </Pressable>
+        </View>
+        <AppT
+… [2,975 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd $S/a11y; cat > hyd.cjs <<'EOF'
+const {chromium}=require('@playwright/test');const B='http://localhost:4599';(async()=>{const b=await chromium.launch({channel:'chrome'});
+const shape=(p)=>p.evaluate(()=>[...document.querySelectorAll('#root *')].filter(e=>e.children.length<9&&(e.getAttribute('role')||e.innerText)).map(e=>{const r=e.getBoundingClientRect();return[(e.getAttribute('aria-label')||e.innerText||'').slice(0,25),Math.round(r.x),Math.round(r.width),getComputedStyle(e).backgroundColor].join('|')}));
+for(const vp of[{width:390,height:844},{width:1280,height:800}])for(const u of['/onboarding','/discover','/game/ringward','/auth/sign-up','/legal/terms','/','/settings','/go-live','/u/nova','/profile']){
+ const c=await b.newContext({viewport:vp});const p=await c.newPage();await p.goto(B+'/legal/terms');await p.evaluate(()=>localStorage.setItem('gametime.onboarded','true'));
+ await p.goto(B+u);await p.waitForTimeout(1000);const direct=await shape(p);if(u==='/onboarding'||u==='/discover')await p.screenshot({path:`h${vp.width}${u.replace('/','-')}.png`});
+ // the same screen reached inside the app: remount by resizing nudges width-dependent styles
+ await p.setViewportSize({width:vp.width+1,height:vp.height});await p.waitForTimeout(150);await p.setViewportSize(vp);await p.waitForTimeout(350);const again=await shape(p);
+ const d=direct.filter((x,i)=>x!==again[i]);console.log(vp.width,u,'differs:',d.length,d.slice(0,2));
+ if(u==='/onboarding')console.log(await p.evaluate(()=>{const o=[];for(let q=document.querySelector('[role=checkbox]');q;q=q.parentElement)o.push(getComputedStyle(q).backgroundColor);return o.join(' ')}));await c.close()}
+await b.close()})()
+EOF
+node api.mjs $S/a11y/dist > api.log 2>&1 & A=$!; sleep 1; timeout 80 node hyd.cjs; kill $A; grep -n "tileSize\|useWindowDimensions" /c/Users/sncha/gametime-wt-74/src/app/onboarding.tsx; grep -rln "useWindowDimensions" /c/Users/sncha/gametime-wt-74/src
+```
+
+<details><summary>Result</summary>
+
+```
+390 /onboarding differs: 40 [
+  'Log in\nWhat do you play?\n|171|48|rgba(0, 0, 0, 0)',
+  'Log in|195|0|rgba(0, 0, 0, 0)'
+]
+rgba(124, 92, 255, 0.2) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgb(11, 11, 18) rgb(11, 11, 18) rgba(0, 0, 0, 0) rgb(11, 11, 18) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)
+390 /discover differs: 0 []
+390 /game/ringward differs: 0 []
+390 /auth/sign-up differs: 0 []
+390 /legal/terms differs: 0 []
+390 / differs: 0 []
+390 /settings differs: 0 []
+390 /go-live differs: 0 []
+390 /u/nova differs: 0 []
+390 /profile differs: 0 []
+1280 /onboarding differs: 0 []
+rgba(124, 92, 255, 0.2) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgb(11, 11, 18) rgb(11, 11, 18) rgba(0, 0, 0, 0) rgb(11, 11, 18) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)
+1280 /discover differs: 0 []
+1280 /game/ringward differs: 0 []
+1280 /auth/sign-up differs: 0 []
+1280 /legal/terms differs: 0 []
+1280 / differs: 0 []
+1280 /settings differs: 0 []
+1280 /go-live differs: 0 []
+1280 /u/nova differs: 0 []
+1280 /profile differs: 0 []
+3:import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+26:  const { width } = useWindowDimensions();
+59:  const tileSize = Math.floor((contentWidth - spacing.sm * (COLUMNS - 1)) / COLUMNS);
+110:              <View key={i} style={[styles.skeleton, { width: tileSize, height: tileSize }]} />
+122:              <GameTile game={item} size={tileSize} selected={picked.includes(item.id)} onPress={() => toggle(item.id)} />
+/c/Users/sncha/gametime-wt-74/src/app/onboarding.tsx
+/c/Users/sncha/gametime-wt-74/src/components/navigation/app-tabs.tsx
+/c/Users/sncha/gametime-wt-74/src/features/discover/discover-screen.tsx
+/c/Users/sncha/gametime-wt-74/src/features/feed/live-feed.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+ed('src/app/onboarding.tsx',("style={[styles.column, { width: Math.min(width, MAX_WIDTH) }]}","style={styles.column}"),
+("  column: { flex: 1,","  // Not the window's width: the web page is made ahead of time, where that's 0, and keeps that size.\n  column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH,"))
+def mv(f,line,before):
+    s=load(f); nl='\r\n' if '\r\n' in s else '\n'; assert s.count(line+nl)==1; s=s.replace(line+nl,'',1); i=s.index(before); s=s[:i]+line+nl+s[i:]; open(f,'w',encoding='utf-8',newline='').write(s)
+RM="import { useReducedMotion } from '@/hooks/use-reduced-motion';"; SP="import { pressOnSpace } from '@/lib/press-on-space';"
+P='src/features/profile/mini-profile-sheet.tsx'; Q='src/features/safety/safety-provider.tsx'
+mv(P,RM,"import { AppText }"); mv(P,"  const reducedMotion = useReducedMotion();","  const profile = state.status")
+# modal props on lines of their own
+ed(P,("""<Modal aria-label="Profile" visible={!!streamerId} transparent animationType={reducedMotion ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent>""","""<Modal
+      aria-label="Profile"
+      visible={!!streamerId}
+      transparent
+      animationType={reducedMotion ? 'none' : 'slide'}
+      onRequestClose={onClose}
+      statusBarTranslucent>"""))
+mv(Q,RM,"import { AppText }"); mv(Q,SP,"import { AppText }")
+EOF
+git diff --stat; grep -n "import" src/features/safety/safety-provider.tsx | head -16
+git add -A; git commit -qm "Onboarding keeps its width when opened directly on the web" 2>/dev/null
+for b in feat/signed-out-prompts fix/feed-keeps-place-on-back fix/app-bug-sweep test/web-smoke; do git fetch -q origin $b; echo "== $b"; git merge-tree --write-tree --name-only HEAD FETCH_HEAD | grep -i conflict; done
+bash $S/a11y/check.sh
+```
+- **description**: `Fix onboarding width, reduce conflicts, full recheck and build`
+- **run_in_background**: `true`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\515037132956\scratchpad\a11y\h1280-discover.png`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: br1olpksu. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\br1olpksu.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:37)
+
+Desktop looks right. The final check is running with the onboarding fix in, and I'll open the PR once it passes.
+
+### 🧑 Me (2026-12-31 07:42)
+
+<task-notification>
+<task-id>br1olpksu</task-id>
+<tool-use-id>toolu_01WQfSgvf5SGnHPCWHjcYYsm</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\br1olpksu.output</output-file>
+<status>completed</status>
+<summary>Background command "Fix onboarding width, reduce conflicts, full recheck and build" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/br1olpksu.output; cd $S/a11y
+node api.mjs $S/a11y/dist > api.log 2>&1 & A=$!; sleep 1; timeout 40 node ob.cjs; timeout 40 node keys.cjs; kill $A
+cd /c/Users/sncha/gametime-wt-74; git status --short; git log --oneline -3
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+sleep 45; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; timeout 115 bash $S/a11y/run.sh $S/a11y/dist after.txt; cd $S/a11y; grep '^v ' after.txt | awk -F'|' '{print $1}' | sort | uniq -c; grep ^small after.txt|cut -c1-90; grep -A5 ^screens after.txt
+```
+- **timeout**: `200000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; git fetch -q origin feat/signed-out-prompts; T=$(git merge-tree --write-tree HEAD FETCH_HEAD | head -1); for f in src/features/profile/mini-profile-sheet.tsx src/features/safety/safety-provider.tsx; do git show $T:$f | grep -n '<<<<<<<' -A20; done
+```
+
+<details><summary>Result</summary>
+
+```
+src/app/onboarding.tsx                      |  5 +++--
+ src/features/profile/mini-profile-sheet.tsx | 12 +++++++++---
+ src/features/safety/safety-provider.tsx     |  4 ++--
+ 3 files changed, 14 insertions(+), 7 deletions(-)
+1:import Ionicons from '@expo/vector-icons/Ionicons';
+2:import { router } from 'expo-router';
+3:import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+4:import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+5:import { useSafeAreaInsets } from 'react-native-safe-area-context';
+7:import { useReducedMotion } from '@/hooks/use-reduced-motion';
+8:import { pressOnSpace } from '@/lib/press-on-space';
+9:import { AppText } from '@/components/ui/app-text';
+10:import { Button } from '@/components/ui/button';
+11:import { useAuth } from '@/features/auth/session';
+12:import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+14:import {
+== feat/signed-out-prompts
+CONFLICT (content): Merge conflict in src/features/profile/mini-profile-sheet.tsx
+== fix/feed-keeps-place-on-back
+== fix/app-bug-sweep
+== test/web-smoke
+tsc 0
+eslint 0
+jest 1
+      2   ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+      2   ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+      2 FAIL src/features/legal/__tests__/documents.test.ts
+      1 Test Suites: 1 failed, 39 passed, 40 total
+      1 Tests:       2 failed, 354 passed, 356 total
+build 0
+
+[exited with code 0]
+true
+[]
+tile space [ 'false', 'true', 'false' ]
+signup error [ 'true', 'Enter a valid email address.', 'Create account · GameTime' ]
+mode tab space true
+nav tab space [ 'http://localhost:4599/discover', 'Discover · GameTime', 'true' ]
+switch [ 'true', 'false', '310x56', 2 ]
+report radio + dialog name true
+go-live radio true
+running animations with reduced motion []
+112de2d Onboarding keeps its width when opened directly on the web
+9c64adc Accessibility pass: contrast, web labels and keyboard, touch targets, reduced motion (#74)
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+170 after.txt
+     22 v label-content-name-mismatch 
+     99 v region 
+small 44x24 Report or block fan0  @ d:feed-out,m:chat,m:block,d:feed-in,d:more +5
+small 44x24 Report or block fan2  @ d:feed-out,m:chat,m:block,d:feed-in,d:more +5
+small 44x24 Report or block nova  @ d:feed-out,m:chat,m:block,d:feed-in,d:more +5
+screens 50 errors []
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+59:<<<<<<< HEAD
+60-    <Modal
+61-      aria-label="Profile"
+62-      visible={!!streamerId}
+63-      transparent
+64-      animationType={reducedMotion ? 'none' : 'slide'}
+65-      onRequestClose={onClose}
+66-      statusBarTranslucent>
+67-=======
+68-    <Modal visible={!!streamerId} transparent animationType="slide" onRequestClose={onClose} onDismiss={onDismiss} statusBarTranslucent>
+69->>>>>>> FETCH_HEAD
+70-      <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close profile" accessibilityRole="button" />
+71-      <View
+72-        style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}
+73-        accessibilityViewIsModal
+74-        {...pan.panHandlers}>
+75-        <View style={styles.handle} />
+76-        {state.status === 'loading' ? (
+77-          <ActivityIndicator color={colors.primary} style={styles.loading} accessibilityLabel="Loading profile" />
+78-        ) : state.status === 'error' || state.status === 'not-found' ? (
+79-          <View style={styles.body}>
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+cat > $S/a11y/pr.md <<'EOF'
+Part of #74 (P4-APP-01). Everything a computer can check is done. **Left on the ticket:** VoiceOver and TalkBack on real phones, and listening to a web screen reader.
+
+I audited 25 screens at phone and desktop size (50 runs) with axe-core, against a stand-in API, before and after.
+
+## Decision for you
+[036](docs/decisions/036-contrast-colors.md) (proposed) answers the hi-fi's first open question: add contrast colors, or darken `primary` and `live`? I added them and left the brand colors alone. Merging accepts it.
+
+## What looks different
+- Main buttons and the LIVE pill are slightly darker; violet links are slightly lighter.
+- In the feed, the action rail and the streamer/title/game block each sit on a dark panel. Over a bright stream they were close to unreadable.
+- The selected Following / For You tab is underlined.
+- On the web, the whole Chat filters row is the switch.
+
+## Findings and fixes
+
+**Contrast (AA is 4.5:1)**
+| Was | Ratio | Now |
+|---|---|---|
+| White on `live` (LIVE pill, Block, Watch live) | 3.48 | 4.69 |
+| White on `primary` (main buttons, avatars) | 4.35 | 5.44 |
+| `primary` as text on `surface` (links, Show, selected tab) | 4.13 | 6.02 |
+| Grey text on the scrim over white video (tab, "is offline now") | 3.21 | 5.33 |
+| The streamer's name in chat over white video | 2.73 | 5.23 |
+| Rail captions and title over white video | as low as 1.0 | 8.1 or more |
+
+`src/theme/__tests__/contrast.test.ts` measures these, so they can't slip back.
+
+**Screen readers and keyboard, on the web**
+- Nothing said "checked" or "selected": react-native-web drops `accessibilityState`. Radios, checkboxes, switches and tabs now use `aria-*`.
+- Space did nothing on those controls. It works now.
+- No page had a title, dialogs had no name, form errors weren't tied to their field, and each switch was announced twice.
+- The sound button's label now includes its visible text ("Sound off"), so voice control finds it.
+
+**Touch targets**
+- Fixed: the streamer row (36 px), LIVE badge (24 px; the whole picture is tappable now), web switches (20 px), Show, and Log in. `hitSlop` does nothing on the web.
+- Exception: the web chat's ⋯ button is 44 × 24 px. Taller would double the height of every message. It meets AA's 24 px, and long-press on the message opens the same menu.
+
+**Reduced motion**
+- Hearts, pulses and auto-advance already stopped. Sliding sheets and chat scrolling now do too.
+
+**Also found and fixed:** opening or reloading `/onboarding` directly on the web squashed it into a 48 px column, so nobody could pick games.
+
+## Checks
+- `tsc` and ESLint clean; 354 of 356 tests pass locally. The other 2 compare the legal documents and fail only on Windows line endings.
+- In the web build: Space on each kind of control, field errors, titles, dialog names, and no running animations with reduced motion.
+- axe's color, role, state, name and title failures are all gone. It still lists two best-practice notes: no page landmarks, and labels worded differently from the visible text (such as "nova's profile", where the picture adds an "N").
+- Not tested on a phone.
+
+## Merging with #228
+One conflict, in `mini-profile-sheet.tsx`: keep this branch's `<Modal>` and add `onDismiss={onDismiss}`. #228's new sign-up sheet also needs an `aria-label` and the reduced-motion check; whichever merges second should add them.
+EOF
+git push -qu origin feat/accessibility-pass && gh pr create -R rresnik2/gametime --base main --head feat/accessibility-pass --title "Accessibility pass: contrast, web labels and keyboard, touch targets, reduced motion (P4-APP-01, #74)" --body-file $S/a11y/pr.md --assignee SudipKing --reviewer rresnik2
+# together with #228, throwaway
+git fetch -q origin feat/signed-out-prompts; git worktree add -q --detach C:/Users/sncha/gametime-wt-try74 HEAD; cd C:/Users/sncha/gametime-wt-try74; git merge --no-commit --no-ff FETCH_HEAD 2>&1 | tail -2
+python -I - <<'EOF'
+import re
+f='src/features/profile/mini-profile-sheet.tsx'; s=open(f,encoding='utf-8',newline='').read()
+s=re.sub(r'<<<<<<< HEAD\r?\n(.*?)=======.*?>>>>>>> [^\n]*\n',lambda m:m[1].replace('onRequestClose={onClose}','onRequestClose={onClose} onDismiss={onDismiss}'),s,flags=re.S); open(f,'w',encoding='utf-8',newline='').write(s)
+EOF
+grep -rn "<<<<<<<" src | head; cmd //c "mklink /J C:\\Users\\sncha\\gametime-wt-try74\\node_modules C:\\Users\\sncha\\gametime-wt-49\\node_modules" | tail -1; ls -d expo-env.d.ts ../gametime-wt-74/expo-env.d.ts 2>/dev/null
+```
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__ccd_pr__get_status,mcp__ccd_pr__bind_pr`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 2
+remote: 
+remote: Create a pull request for 'feat/accessibility-pass' on GitHub by visiting:        
+remote:      https://github.com/rresnik2/gametime/pull/new/feat/accessibility-pass        
+remote: 
+https://github.com/rresnik2/gametime/pull/233
+fatal: could not open 'C:/Users/sncha/gametime/.git/worktrees/gametime-wt-try74/FETCH_HEAD' for reading: No such file or directory
+Junction created for C:\Users\sncha\gametime-wt-try74\node_modules <<===>> C:\Users\sncha\gametime-wt-49\node_modules
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__get_status"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_pr__bind_pr"}
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:45)
+
+PR #233 is up. Now the combined check with #228.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad; cd /c/Users/sncha/gametime-wt-try74 && H=$(gh pr view 228 -R rresnik2/gametime --json headRefOid -q .headRefOid) && git merge --no-commit --no-ff $H 2>&1 | tail -2
+python -I - <<'EOF'
+import re
+f='src/features/profile/mini-profile-sheet.tsx'; s=open(f,encoding='utf-8',newline='').read()
+s=re.sub(r'<<<<<<< HEAD\r?\n(.*?)=======.*?>>>>>>> [^\n]*\n',lambda m:m[1].replace('onRequestClose={onClose}','onRequestClose={onClose} onDismiss={onDismiss}'),s,flags=re.S); open(f,'w',encoding='utf-8',newline='').write(s)
+EOF
+grep -rln "<<<<<<<" src; cp -n ../gametime-wt-74/expo-env.d.ts . 2>/dev/null
+cat > $S/a11y/try.sh <<EOF
+L=$S/locks/heavy; until mkdir \$L 2>/dev/null; do sleep 2; done; trap "rmdir \$L" EXIT
+cd C:/Users/sncha/gametime-wt-try74; npx tsc --noEmit | head; echo "tsc \${PIPESTATUS[0]}"; npx jest -i --silent src/features/auth src/features/profile src/features/safety src/features/feed src/features/chat src/features/raids src/features/omens src/features/reactions 2>&1 | grep -E "^(FAIL|Tests:|Test Suites:)|●"
+EOF
+bash $S/a11y/try.sh
+```
+- **description**: `Test this branch merged with #228 in a throwaway copy`
+- **run_in_background**: `true`
+
+**Tool call — `mcp__ccd_pr__get_status`**
+
+- **url**: `https://github.com/rresnik2/gametime/pull/233`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; F=logs/artifact-5-gametime.md; sed -n 10,16p $F | cut -c1-300; grep -n "^#\|#232\|#231" $F | cut -c1-200 | tail -45; tail -4 $F | cut -c1-300; grep -n "Update (Dec 30)" -A12 $F | cut -c1-400; grep -m1 -n -- "- \*\*Note:\*\*" /c/Users/sncha/gametime-wt-history/HISTORY.md | cut -c1-900
+```
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: by9za2kgr. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\by9za2kgr.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{
+  "bound": false,
+  "message": "That pull request is not bound to this session. get_status with no url lists those that are; bind_pr binds an existing one.",
+  "monitor": {
+    "auto_archive_on_close": false
+  }
+}
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+- Phase 11 of my portfolio log (`logs/artifact-1-portfolio.md`) for the portfolio card.
+
+Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described f
+
+**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229 and the bug fixes #231 and #232 are i
+
+---
+1:# Artifact 5 Log: The Moonshot: GameTime
+14:**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web 
+18:## 1. Origin: what started it and why
+24:## 2. Planning and analysis
+36:## 3. Timeline
+38:### Phase 1: Repo setup and my first PR (Nov 15–16)
+48:### Phase 2: Reece's design sprint and the game pick (Nov 16–17)
+58:### Phase 3: A shared session engine (Nov 22)
+67:### Phase 4: Ringward deploy, CI and core loop (Nov 26–28)
+73:### Phase 5: Game sessions, OBS guide, and reviewing Reece's PRs (Nov 29–Dec 1)
+83:### Phase 6: Closing issues properly and a batch of game PRs (Dec 2)
+101:### Phase 7: The D1 streaming spike (Dec 2–6)
+111:### Phase 8: Merging Reece's app PRs and a privacy fix (Dec 4–6)
+119:### Phase 9: The create-ingest function and the video webhook while IVS waits (Dec 7)
+130:### Phase 10: Looking for small issues, and share a stream (Dec 10)
+141:### Phase 11: Six agents on every open issue of mine (Dec 9–10)
+155:### Phase 12: Saving my session history (Dec 12)
+164:### Phase 13: D1 still waiting, so Reece's demo workaround goes in (Dec 12)
+172:### Phase 14: Starting on Reece's top three, #31, #35 and #43 (Dec 12–13)
+188:### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+197:### Phase 16: Chat filters while I wait on Supabase (Dec 13)
+210:### Phase 17: Supabase access and the clips arrive, AWS still pending (Dec 14)
+262:### Phase 18: Checking Reece's merges, merging his #200, D1 still pending (Dec 19)
+294:### Phase 19: Reece's review round, worst problem first (Dec 21)
+327:### Phase 20: What Reece's batch merge unblocked (Dec 23 to 24)
+365:### Phase 21: Reece merges the whole stack, and I merge his two (Dec 30)
+3
+… [5,893 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:45)
+
+I'll write the log while the checks run.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 6 of 6 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; F=logs/artifact-5-gametime.md; sed -n 388,393p $F | cut -c1-700; sed -n 440,447p $F | cut -c1-350; sed -n 508,516p $F|cut -c1-250; sed -n 14p $F | tail -c 250; sed -n 519p $F | tail -c 700; echo; grep -m1 -- "- \*\*Note:\*\*" /c/Users/sncha/gametime-wt-history/HISTORY.md | tail -c 900; gh pr checks 233 -R rresnik2/gametime | cut -f1,2
+```
+
+<details><summary>Result</summary>
+
+```
+- **Fixed (app, [#232](https://github.com/rresnik2/gametime/pull/232), waiting on Reece):** five bugs in the profile's stream count, the live dashboard, the Go Live ring and chat.
+  - **Fixed (sign-up sheet, `8bafe03`, added to #228):** a double tap on "Log in" opened two log-in pages. Only the first tap counts now.
+  - **Analysis (checked together):** I merged #228 to #232 in a throwaway copy. The feature tests pass (338 of 340; the other two only fail on Windows), and in the web build chat, raid and heart still return to the right stream after logging in. CI is green on all five. Nothing was tried on a phone or against real IVS.
+  - **Analysis (picking the issue):** #72 had nothing blocking it and needed no phone. #17 edits the same file as two open PRs, #93 needs a new phone build, and #185 needs a contact address from Reece and me.
+  - **Analysis (found, not fixed):** if OBS reconnects before the old broadcast's end event arrives, the new broadcast can run, and cost money, with no stream attached. That needs a decision from us both (decision 028). The "Blocked · Undo" message is still missing.
+
+| Biosphere stream view and cover | Status banner and larger labels for phones; cover image | Dec 10, [#190](https://github.com/rresnik2/gametime/pull/190) (open) |
+| Ringward final art | Art drawn in code, title screen, cover image, hit and score effects | Dec 10, [#188](https://github.com/rresnik2/gametime/pull/188) (open) |
+| Streaming runbooks and scripts | IAM user and secrets, EventBridge webhook, replay loop, cost check | Dec 10, [#180](https://github.com/rresnik2/gametime/pull/180), [#177](https://github.com/rresnik2/gametime/pull/177), [#183](https://github.com/rresnik2/gametime/pull/183) (open) |
+| StreamPlayer, feed data, age gate, onboarding (Reece) | HLS playback on iOS/Android/web; ranked feed RPCs; 13+ age gate; device favorites | Dec 6, `34703a3`, `192d591`, `3fdabfc`, `18dbbc8` ([#149](https://github.com/rresnik2/gametime/pull/149), [#151](https://github.com/rresnik2/gametime/pull/151)–[#153](https://github.com/rresnik2/gametime/pu
+| End-of-stream summary (Reece's #42, merged Dec 24) | Stream numbers after ending, Go live again, Done | Dec 21, `daeaa1f` ([#217](https://github.com/rresnik2/gametime/pull/217), stacked on #193) |
+| Sign-up sheet for signed-out taps (Reece's #52, in review) | Says what you tapped, then brings you back to the stream and finishes it | Dec 30, `73f374a` ([#228](https://github.com/rresnik2/gametime/pull/228)) |
+| Web sm
+… [3,926 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; S=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad
+python -I - "$S/a11y/lib.txt" <<'EOF'
+import sys
+exec(open(sys.argv[1],encoding='utf-8').read())
+F='logs/artifact-5-gametime.md'; P='[#233](https://github.com/rresnik2/gametime/pull/233)'
+s=load(F).replace('\r\n','\n')
+a='The "Blocked · Undo" message is still missing.\n'; assert s.count(a)==1
+ed(F,(a,a+f'''- **Accessibility pass on #74 (Dec 30, {P}, waiting on Reece).** I picked "Accessibility pass": "I start #74: contrast, labels and touch targets, leaving out phone checks."
+  - **Analysis:** 25 screens checked at phone and desktop size with axe, an accessibility checker, against a stand-in server. It found button and link text under the AA contrast limit, feed text that a bright stream could hide, and radios, checkboxes and tabs that never told a screen reader what was selected on the web.
+  - **Changed (`9c64adc`):** new color tokens for text, buttons and video (decision 036, proposed, for Reece to confirm); dark panels behind the feed's buttons and stream details; bigger touch targets; sheets and chat don't slide with reduced motion.
+  - **Fixed (`9c64adc`):** on the web, Space did nothing on radios, checkboxes, switches and tabs, pages had no titles, and dialogs had no names.
+  - **Fixed (`112de2d`):** opening `/onboarding` directly on the web squashed it into a thin column, so nobody could pick games. It was there before this work.
+  - **Added:** tests that measure the contrast of the color pairs.
+  - **Not done:** VoiceOver, TalkBack and listening to a web screen reader, so #74 stays open. #233 has one small conflict with #228.
+'''),
+ ("is announced"*50,"") if False else ("the browser test #229 and the bug fixes #231 and #232 are in review;","the browser test #229, the bug fixes #231 and #232 and the accessibility pass #233 are in review;"),
+ ("also waiting on Reece. Small follow-up:",f"also waiting on Reece. The accessibility pass (#74) is {P}; its phone checks with VoiceOver and TalkBack are left. Small follow-up:"),
+ ("on every PR | Dec 30 ([#229](https://github.com/rresnik2/gametime/pull/229)) |\n",f"on every PR | Dec 30 ([#229](https://github.com/rresnik2/gametime/pull/229)) |\n| Accessibility pass (Reece's #74, in review) | Readable contrast, web screen reader and keyboard support, bigger touch targets, reduced motion | Dec 30, `9c64adc` ({P}) |\n"),
+ ("\n## 6. Removed and abandoned",f"| On the web, Space did nothing on radios, checkboxes, switches and tabs, and screen readers weren't told what was selected | react-native-web only handles Space on buttons and drops `accessibilityState` | A small Space helper, and `aria-*` props | Dec 30, `9c64adc` ({P}) |\n| Opening `/onboarding` directly on the web squashed it into a thin column | The prebuilt page kept a width measured as 0 | CSS sets the width | Dec 30, `112de2d` ({P}) |\n\n## 6. Removed and abandoned"),
+ ("\n## 8. Where it stands / next",f"- **Add contrast colors instead of darkening the brand ones (Dec 30, decision 036, proposed).** The brand violet and red still work for borders and icons, so only text and the fills behind it changed. Reece decides by merging {P}.\n\n## 8. Where it stands / next"))
+s=load(F); nl='\r\n' if '\r\n' in s else '\n'; s=s.rstrip()+nl+"| 2026-12-30 | Phase 21: #233, the accessibility pass (#74) |"+nl; open(F,'w',encoding='utf-8',newline='').write(s)
+EOF
+sed -n '/^## 7/,/^## 8/p' logs/artifact-5-gametime.md | tail -5 | cut -c1-90; sed -n '/^| Chat showed your old/,/^## 6/p' logs/artifact-5-gametime.md | cut -c1-80; git diff --stat; cat C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/by9za2kgr.output
+```
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:Monitor`
+
+<details><summary>Result</summary>
+
+```
+- **Put my session history on its own branch (Dec 12).** It's a team repo, so the history 
+- **Fix End stream in its own PR, not on #193 (Dec 21).** A push to #193 would clear Reece
+- **Add contrast colors instead of darkening the brand ones (Dec 30, decision 036, propose
+
+## 8. Where it stands / next
+| Chat showed your old name after a username change, and kept messages deleted w
+| On the web, Space did nothing on radios, checkboxes, switches and tabs, and sc
+| Opening `/onboarding` directly on the web squashed it into a thin column | The
+
+## 6. Removed and abandoned
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+Auto-merging src/features/safety/safety-provider.tsx
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "Monitor"}
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `git add logs/artifact-5-gametime.md && git commit -qm "Artifact 5 log: accessibility pass #233 (#74)" 2>/dev/null; git log --oneline -1`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+T=C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/by9za2kgr.output
+for i in $(seq 40); do gh pr checks 233 -R rresnik2/gametime 2>/dev/null | grep -v -i vercel | grep -q pending || grep -q "^Tests:" $T && { gh pr checks 233 -R rresnik2/gametime | grep -v -i vercel | grep -q pending || { grep -q "^Tests:" $T && break; }; }; sleep 15; done; gh pr checks 233 -R rresnik2/gametime | cut -f1,2; gh pr view 233 -R rresnik2/gametime --json mergeable,reviewRequests -q '.mergeable,.reviewRequests[].login'; cat $T
+```
+- **description**: `Wait for CI on #233 and the combined test with #228`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+336fb70 Artifact 5 log: accessibility pass #233 (#74)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bo511a7m9. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bo511a7m9.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:45)
+
+[PR #233](https://github.com/rresnik2/gametime/pull/233) is open. I'm waiting on CI and on the combined test with #228, then I'll clean up and save the session history.
+
+### 🧑 Me (2026-12-31 07:47)
+
+<task-notification>
+<task-id>by9za2kgr</task-id>
+<tool-use-id>toolu_01HgBXrNupsYWu458rDEXP15</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\by9za2kgr.output</output-file>
+<status>completed</status>
+<summary>Background command "Test this branch merged with #228 in a throwaway copy" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**: `tail -12 C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/by9za2kgr.output; gh pr checks 233 -R rresnik2/gametime | cut -f1,2`
+
+<details><summary>Result</summary>
+
+```
+Auto-merging src/features/safety/safety-provider.tsx
+Automatic merge failed; fix conflicts and then commit the result.
+tsc 0
+Test Suites: 24 passed, 24 total
+Tests:       233 passed, 233 total
+
+[exited with code 0]
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel Preview Comments	pass
+Vercel – gametime	pending
+Vercel – ringward	pass
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:47)
+
+The two branches work together: 233 of 233 tests pass. I'll remove the throwaway copy, unlinking the shared `node_modules` first.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-74 && cmd //c "rmdir C:\\Users\\sncha\\gametime-wt-try74\\node_modules"; ls /c/Users/sncha/gametime-wt-try74/node_modules 2>&1 | head -1; git worktree remove --force C:/Users/sncha/gametime-wt-try74; ls -d /c/Users/sncha/gametime-wt-49/node_modules/expo; git worktree list | grep -c try74; git status --short | head
+```
+
+<details><summary>Result</summary>
+
+```
+ls: cannot access '/c/Users/sncha/gametime-wt-try74/node_modules': No such file or directory
+/c/Users/sncha/gametime-wt-49/node_modules/expo
+0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 07:48)
+
+The shared packages are intact and the throwaway copy is gone. Only the App check is still running.
+
+### 🧑 Me (2026-12-31 07:48)
+
+<task-notification>
+<task-id>bo511a7m9</task-id>
+<tool-use-id>toolu_01HzYCLfaGtnzVB8NzH8MxQL</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\72c5562c-51cd-44a7-8e09-65ff0e6838ad\tasks\bo511a7m9.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI on #233 and the combined test with #228" completed (exit code 0)</summary>
+</task-notification>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+head -12 C:/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/72c5562c-51cd-44a7-8e09-65ff0e6838ad/tasks/bo511a7m9.output
+cd /c/Users/sncha/Sudip-Portfolio; W=/c/Users/sncha/gametime-wt-history
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227" | tail -3
+cd $W; python -I - <<'EOF'
+import re
+s=open('HISTORY.md',encoding='utf-8',newline='').read()
+a='#196, #228 to #232 and draft #146 are open'; assert s.count(a)>=1
+s=s.replace(a,'#233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open',1)
+s,n=re.subn(r'\[vc\]: #[^\s]*','[vc]: (removed)',s); print('vc',n)
+open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
+EOF
+git diff -U0 | grep '^+' | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|eyJ[A-Za-z0-9_-]{15,}|sb_secret_[A-Za-z0-9]+|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{12,}|\b[0-9]{12}\b" | sort | uniq -c | sort -rn | head -20; git diff --stat
 ```
 
 ---
