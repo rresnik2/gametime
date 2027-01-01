@@ -6,7 +6,8 @@
 // (EventBridge can't HMAC-sign requests; a shared secret over HTTPS is what it offers). Anything
 // without the right secret is refused. The state rules themselves are in the database function
 // `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql, replaced by
-// 20261209000500_unclaimed_broadcasts.sql and 20261230000300_unmatched_broadcast_ends.sql). When it reports an `unclaimed_broadcast` (OBS is
+// 20261209000500_unclaimed_broadcasts.sql, 20261230000300_unmatched_broadcast_ends.sql and
+// 20261231000100_reconnect_before_end.sql). When it reports an `unclaimed_broadcast` (OBS is
 // live on the channel but the streamer has no pending or live stream), this function stops the
 // broadcast at IVS so it isn't billed for video nobody can watch (decision 028).
 // Dependencies are injected so this runs under `node --test`; `index.ts` wires the real ones.
@@ -100,7 +101,8 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
     const outcome = await deps.applyEvent(parsed.event);
     deps.log(`${parsed.event.event} ${parsed.event.sessionId} on ${parsed.event.channelId}: ${outcome}`);
     if (outcome === UNCLAIMED) {
-      // Only a start can be unclaimed. A failed stop is a 500 below, so EventBridge retries; the
+      // A start nobody tapped Go Live for, or an end that leaves a newer broadcast (OBS reconnected)
+      // with no stream. A failed stop is a 500 below, so EventBridge retries; the
       // retry finds the same outcome unless the streamer has tapped Go Live since.
       await deps.stopBroadcast(parsed.event.channelId);
       return json(200, { outcome, stopped: true });
