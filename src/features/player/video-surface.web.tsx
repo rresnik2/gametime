@@ -132,7 +132,7 @@ export function VideoSurface({
         ref={ref}
         playsInline
         muted={muted}
-        style={{ width: '100%', height: '100%', objectFit: contentFit, background: '#000', display: 'block' }}
+        style={{ width: '100%', height: '100%', objectFit: contentFit, background: 'transparent', display: 'block' }}
       />
     </View>
   );
