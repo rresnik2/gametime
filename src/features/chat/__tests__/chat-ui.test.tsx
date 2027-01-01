@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 
-import { BackHandler } from 'react-native';
+import { BackHandler, FlatList, Platform } from 'react-native';
 
 import type { ChatMessage } from '@/features/chat/chat-list';
 import { CHAT_KEEP, OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
@@ -101,14 +101,53 @@ describe('chat panel (W2)', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it('sends with Enter on web, but not Shift+Enter or while an input method is open', async () => {
+    const os = jest.replaceProperty(Platform, 'OS', 'web');
+    const chat = chatState();
+    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="docked" />);
+    const box = screen.getByLabelText('Message');
+    await fireEvent.changeText(box, 'gg');
+    const press = async (more = {}) => {
+      const preventDefault = jest.fn();
+      await fireEvent(box, 'keyPress', { nativeEvent: { key: 'Enter', ...more }, preventDefault });
+      return preventDefault;
+    };
+    expect(await press({ shiftKey: true })).not.toHaveBeenCalled();
+    expect(await press({ isComposing: true })).not.toHaveBeenCalled();
+    expect(chat.send).not.toHaveBeenCalled();
+    expect(await press()).toHaveBeenCalled();
+    expect(chat.send).toHaveBeenCalledWith('gg');
+    os.restore();
+  });
+
+  it("shows every message inside the feed's list, not only the first ten", async () => {
+    const messages = Array.from({ length: 40 }, (_, i) => msg(i + 1));
+    const sheet = <ChatPanel chat={chatState({ messages })} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />;
+    await render(<FlatList data={['card']} renderItem={() => sheet} />);
+    expect(screen.getByLabelText('viewer40: message 40')).toBeOnTheScreen();
+  });
+
+  const scrollTo = (y: number, height = 5000) =>
+    fireEvent.scroll(screen.getByLabelText('viewer1: message 1'), {
+      nativeEvent: { contentOffset: { y }, contentSize: { height }, layoutMeasurement: { height: 400 } },
+    });
+
+  it('keeps following the newest message when the list grows while it scrolls there', async () => {
+    const props = { streamerId: 'streamer', readOnly: false, variant: 'docked' as const };
+    const view = await render(<ChatPanel chat={chatState({ messages: [msg(1), msg(2)] })} {...props} />);
+    await scrollTo(100, 600);
+    await scrollTo(200, 1300);
+    await view.rerender(<ChatPanel chat={chatState({ messages: [msg(1), msg(2), msg(3)] })} {...props} />);
+    expect(screen.queryByRole('button', { name: '1 new message, show them' })).not.toBeOnTheScreen();
+  });
+
   it('keeps counting new messages for the pill once the list is full', async () => {
     const full = Array.from({ length: CHAT_KEEP }, (_, i) => msg(i + 1));
     const props = { streamerId: 'streamer', readOnly: false, variant: 'docked' as const };
     const view = await render(<ChatPanel chat={chatState({ messages: full })} {...props} />);
+    await scrollTo(4600);
     // Scrolled up, away from the newest message.
-    await fireEvent.scroll(screen.getByLabelText('viewer1: message 1'), {
-      nativeEvent: { contentOffset: { y: 0 }, contentSize: { height: 5000 }, layoutMeasurement: { height: 400 } },
-    });
+    await scrollTo(0);
     const next = [...full.slice(2), msg(CHAT_KEEP + 1), msg(CHAT_KEEP + 2)];
     await view.rerender(<ChatPanel chat={chatState({ messages: next })} {...props} />);
     expect(screen.getByRole('button', { name: '2 new messages, show them' })).toBeOnTheScreen();
