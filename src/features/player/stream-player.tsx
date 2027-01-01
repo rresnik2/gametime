@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCallback, useEffect, useReducer, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
@@ -24,7 +24,7 @@ export type StreamPlayerProps = {
   /** Width over height of the video itself, once known (P2-APP-10 compares it with `streams.orientation`). */
   onAspectRatio?: (ratio: number) => void;
   onPhaseChange?: (phase: PlayerPhase) => void;
-  /** Show the built-in "Tap to unmute" pill. Off when the caller has its own sound control (the feed's rail). */
+  /** Show the built-in "Tap to unmute" ("Click for sound" on web) pill. Off when the caller has its own sound control (the feed's rail). */
   showMuteControl?: boolean;
   style?: StyleProp<ViewStyle>;
 };
@@ -126,11 +126,11 @@ export function StreamPlayer({
         <Pressable
           onPress={() => setMuted(!muted)}
           accessibilityRole="button"
-          accessibilityLabel={muted ? 'Unmute' : 'Mute'}
+          accessibilityLabel={!muted ? 'Mute' : Platform.OS === 'web' ? 'Click for sound' : 'Unmute'}
           hitSlop={spacing.sm}
           style={styles.mute}>
           <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={20} color={colors.text} />
-          {muted ? <AppText variant="caption">Tap to unmute</AppText> : null}
+          {muted ? <AppText variant="caption">{Platform.OS === 'web' ? 'Click for sound' : 'Tap to unmute'}</AppText> : null}
         </Pressable>
       ) : null}
     </View>

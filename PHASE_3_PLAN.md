@@ -187,8 +187,9 @@ notes conflict.
 **In review: Reece's tickets taken by Sudip (Dec 12–13, 2026)**
 - [x] **P2-APP-09 web and tablet feed (#17)**, Sudip, Dec 31, 2026: from 768 px a portrait stream sits in a
   centered 9:16 frame, uncropped; on web, one stream per ↑ ↓ key or wheel flick. The chat column came with #43.
-  **Left for later:** hi-fi X1's row of actions under the video and ▲ ▼ buttons, X5's chat under the video on
-  tablets, and "Full screen" (#93)
+  Then hi-fi X1's row of actions under the video, ▲ ▼ buttons and sound on the video, from 1024 px where it fits;
+  M for sound, C for chat, and docked chat collapses. **Left for later:** X5's chat under the video on tablets, and
+  "Full screen" (#93)
 - [x] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
   1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
   limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the

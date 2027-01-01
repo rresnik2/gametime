@@ -23,7 +23,7 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { LivePill } from '@/components/ui/live-pill';
 import { useAuth } from '@/features/auth/session';
-import { ChatPanel } from '@/features/chat/chat-panel';
+import { ChatPanel, type ChatPanelHandle } from '@/features/chat/chat-panel';
 import { useChat } from '@/features/chat/use-chat';
 import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
 import type { ChatMessage } from '@/features/chat/chat-list';
@@ -35,10 +35,11 @@ import { colors, minTouchTarget, radius, sidebarBreakpoint, spacing } from '@/th
 
 import { fetchFeedRow } from './api';
 import { EndCard, NobodyLive } from './cold-start';
-import { useFeedControls, type FeedStep } from './feed-controls';
+import { focusCard, useFeedControls, type FeedStep, type Shortcut } from './feed-controls';
 import type { FeedItem, FeedMode } from './feed-list';
 import { toggleFollow } from './follow';
 import { createFirstFrameTimer, summarize } from './first-frame-timer';
+import { stageFits } from './stage-layout';
 import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
 import { usePlaybackAllowed } from './use-playback-allowed';
@@ -110,6 +111,9 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   const { width } = useWindowDimensions();
   const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
   const wide = width >= sidebarBreakpoint;
+  // The desktop layout (hi-fi X1), when the feed's column has room for it beside chat.
+  const [column, setColumn] = useState(0);
+  const stage = chatDocked && stageFits(column, height) ? { width: column, topInset: insets.top } : undefined;
   const mouseLikely = wide && Platform.OS === 'web';
   const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
   const [chatOpenFor, setChatOpenFor] = useState<string | null>(null);
@@ -118,6 +122,21 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     (open: boolean) => setChatOpenFor(open && active ? active.stream_id : null),
     [active],
   );
+  // Docked chat can be collapsed to give the video more room (hi-fi X1), for this visit to the app.
+  const [chatCollapsed, setChatCollapsed] = useState(false);
+  const chatPanel = useRef<ChatPanelHandle>(null);
+  const [chatFocus, setChatFocus] = useState<{ where: 'box' | 'header' } | null>(null);
+  const expandChat = useCallback((where: 'box' | 'header') => {
+    setChatCollapsed(false);
+    setChatFocus({ where });
+  }, []);
+  // After the render that shows the panel: a hidden one can't scroll or take focus.
+  useEffect(() => {
+    if (!chatCollapsed) chatPanel.current?.showNewest();
+  }, [chatCollapsed]);
+  useEffect(() => {
+    if (chatFocus) chatPanel.current?.focus(chatFocus.where);
+  }, [chatFocus]);
   // Hearts for the card on screen (P3-APP-06), on their own Realtime channel like chat.
   const reactions = useReactions(active?.stream_id ?? '', !!active && !active.ended && playbackAllowed);
   // Counts this viewer on the stream they're watching (P2-DATA-06, decision 027).
@@ -351,11 +370,36 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     },
     [items, activeIndex, onEndCard, coldStart, gameEnd, height, reducedMotion, chatOpen],
   );
-  useFeedControls(listRef, playbackAllowed && items.length > 0, step);
+  const onShortcut = useCallback(
+    (shortcut: Shortcut) => {
+      // Nothing to hear or chat in on the end card.
+      if (!activeStreamId) return;
+      if (shortcut === 'sound') setMuted((m) => !m);
+      else if (chatDocked) expandChat('box');
+    },
+    [activeStreamId, chatDocked, expandChat],
+  );
+  useFeedControls(listRef, playbackAllowed && items.length > 0, step, onShortcut);
 
   const jumpTo = useCallback(
     (index: number) => listRef.current?.scrollToIndex({ index, animated: !reducedMotion }),
     [reducedMotion],
+  );
+
+  // Live and where you are in the feed: first on a phone, after the toggle on desktop.
+  const pill = (
+    <View style={styles.pill}>
+      {active && !active.ended ? (
+        <View style={styles.pillRow}>
+          {stage ? null : <LivePill viewerCount={active.viewer_count} />}
+          {coldStart ? (
+            <AppText variant="caption" style={styles.counter}>
+              {activeIndex + 1} of {items.length} live
+            </AppText>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
   );
 
   return (
@@ -396,6 +440,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
                 item={item}
                 height={height}
                 framed={wide}
+                stage={stage}
                 active={!onEndCard && index === activeIndex}
                 mounted={Math.abs(index - activeIndex) <= 1}
                 playbackAllowed={playbackAllowed}
@@ -413,6 +458,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
                 chat={index === activeIndex && !onEndCard ? chat : undefined}
                 chatOpen={index === activeIndex && chatOpen}
                 chatDocked={chatDocked}
+                onExpandChat={chatDocked && chatCollapsed ? () => expandChat('header') : undefined}
                 onChatOpenChange={setChatOpen}
                 reactions={index === activeIndex && !onEndCard ? reactions : undefined}
                 gameActions={index === activeIndex && !onEndCard && playbackAllowed}
@@ -459,19 +505,13 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
           />
         )}
 
-        <View pointerEvents="box-none" style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
-          <View style={styles.pill}>
-            {active && !active.ended ? (
-              <View style={styles.pillRow}>
-                <LivePill viewerCount={active.viewer_count} />
-                {coldStart ? (
-                  <AppText variant="caption" style={styles.counter}>
-                    {activeIndex + 1} of {items.length} live
-                  </AppText>
-                ) : null}
-              </View>
-            ) : null}
-          </View>
+        <View
+          testID="feed-header"
+          pointerEvents="box-none"
+          // As wide as the column. Covered by another page, it measures 0.
+          onLayout={(e) => e.nativeEvent.layout.width && setColumn(Math.round(e.nativeEvent.layout.width))}
+          style={[styles.header, { paddingTop: insets.top + spacing.sm }, stage && styles.headerStage]}>
+          {stage ? null : pill}
           {game ? (
             <Pressable
               accessibilityRole="button"
@@ -509,6 +549,18 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
               ))}
             </View>
           )}
+          {stage ? pill : null}
+          {stage && items.length > 0 && feed.status === 'ready' ? (
+            <View style={styles.arrows}>
+              <ArrowButton icon="chevron-up" label="Previous stream" disabled={!onEndCard && activeIndex === 0} onPress={() => step(-1)} />
+              <ArrowButton
+                icon="chevron-down"
+                label="Next stream"
+                disabled={coldStart || gameEnd ? onEndCard : activeIndex === items.length - 1}
+                onPress={() => step(1)}
+              />
+            </View>
+          ) : null}
         </View>
 
         {hint && items.length > 1 && feed.status === 'ready' ? (
@@ -524,7 +576,8 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
         <MiniProfileSheet streamerId={sheetFor} onClose={closeSheet} onFollowChange={setFollowed} />
       </View>
       {chatDocked && active && feed.status === 'ready' ? (
-        <View style={styles.dock}>
+        // Collapsed, it stays mounted to keep a draft.
+        <View style={[styles.dock, chatCollapsed && styles.hidden]}>
           {/* Keyed by stream, so a draft, an error or the scroll position never carries over to the next one. */}
           <ChatPanel
             key={active.stream_id}
@@ -532,11 +585,31 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
             streamerId={active.streamer_id}
             readOnly={!!active.ended}
             variant="docked"
+            ref={chatPanel}
+            onClose={() => {
+              setChatCollapsed(true);
+              focusCard(active.stream_id);
+            }}
             onMessageActions={openMessageActions}
           />
         </View>
       ) : null}
     </View>
+  );
+}
+
+/** ▲ ▼ in the desktop header (hi-fi X1). */
+function ArrowButton({ icon, label, disabled, onPress }: { icon: 'chevron-up' | 'chevron-down'; label: string; disabled: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.arrow, disabled && styles.arrowDisabled]}>
+      <Ionicons name={icon} size={20} color={colors.text} />
+    </Pressable>
   );
 }
 
@@ -598,7 +671,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
   },
+  headerStage: { justifyContent: 'flex-start', gap: spacing.md, paddingHorizontal: spacing.xxl },
   pill: { minHeight: minTouchTarget, justifyContent: 'center' },
+  arrows: { flexDirection: 'row', gap: spacing.sm, marginLeft: 'auto' },
+  arrow: {
+    width: 52,
+    height: minTouchTarget,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.surfaceRaised,
+  },
+  hidden: { display: 'none' },
+  arrowDisabled: { opacity: 0.4 },
   pillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   counter: { backgroundColor: colors.scrim, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radius.sm },
   toggle: { flexDirection: 'row', backgroundColor: colors.scrim, borderRadius: radius.pill, paddingHorizontal: spacing.xs },

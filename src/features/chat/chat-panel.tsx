@@ -1,18 +1,20 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useImperativeHandle, useRef, useState, type ComponentRef, type Ref } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
-  FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   TextInput,
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type ScrollViewInstance,
+  type TextInputKeyPressEvent,
 } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
@@ -39,6 +41,13 @@ export type ChatState = {
 
 export type ChatPanelProps = Props;
 
+export type ChatPanelHandle = {
+  /** Moves the keyboard's focus to the message box, or to the header's button when there's none. */
+  focus: (where: 'box' | 'header') => void;
+  /** After being hidden, which puts a web list back at its top. */
+  showNewest: () => void;
+};
+
 type Props = {
   chat: ChatState;
   streamerId: string;
@@ -46,22 +55,37 @@ type Props = {
   readOnly: boolean;
   /**
    * `sheet`: over the lower part of the card on phones, with a close button (W2).
-   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).
+   * `docked`: a column beside the stream on wide screens (P2-APP-09's column).
    */
   variant: 'sheet' | 'docked';
+  /** Closes the sheet, or collapses the column. */
   onClose?: () => void;
+  ref?: Ref<ChatPanelHandle>;
   /** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */
   onMessageActions?: (message: ChatMessage) => void;
 };
 
+/**
+ * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
+ * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
+ */
+function enterSends(e: TextInputKeyPressEvent): boolean {
+  if (Platform.OS !== 'web') return false;
+  const { key, shiftKey, isComposing } = e.nativeEvent as unknown as KeyboardEvent;
+  return key === 'Enter' && !shiftKey && !isComposing;
+}
+
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
-export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, ref, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
-  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const listRef = useRef<ScrollViewInstance>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const closeRef = useRef<ComponentRef<typeof View>>(null);
   const focused = useIsFocused();
   // Scrolled up: the newest message there was at that moment. Null while following the newest.
   const [seen, setSeen] = useState<ChatMessage | null>(null);
   const atEnd = !seen;
+  const lastY = useRef(0);
   // By message, not by list length: the list stops growing at CHAT_KEEP.
   const unseen = seen ? countNewer(messages, seen) : 0;
   const newest = messages.at(-1);
@@ -80,13 +104,26 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
-    setSeen((current) => (end ? null : (current ?? newest ?? null)));
+    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+    else if (up) setSeen((current) => current ?? newest ?? null);
   }, [newest]);
 
   const jumpToNewest = useCallback(() => {
     listRef.current?.scrollToEnd({ animated: true });
     setSeen(null);
   }, []);
+
+  useImperativeHandle(ref, () => ({
+    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),
+    showNewest: () => {
+      lastY.current = 0;
+      setSeen(null);
+      listRef.current?.scrollToEnd({ animated: false });
+    },
+  }));
 
   // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
   // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
@@ -128,12 +165,13 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
         </View>
         {onClose ? (
           <Pressable
+            ref={closeRef}
             accessibilityRole="button"
-            accessibilityLabel="Close chat"
+            accessibilityLabel={variant === 'docked' ? 'Collapse chat' : 'Close chat'}
             onPress={onClose}
             hitSlop={spacing.sm}
             style={styles.iconButton}>
-            <Ionicons name="chevron-down" size={26} color={colors.text} />
+            <Ionicons name={variant === 'docked' ? 'chevron-forward' : 'chevron-down'} size={26} color={colors.text} />
           </Pressable>
         ) : null}
       </View>
@@ -155,17 +193,10 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
             </AppText>
           </View>
         ) : (
-          <FlatList
+          // Not a FlatList: the sheet sits inside the feed's list, where a list of its own can't scroll
+          // and stops at its first ten rows. There are never more than CHAT_KEEP messages.
+          <ScrollView
             ref={listRef}
-            data={messages}
-            keyExtractor={(m) => String(m.id)}
-            renderItem={({ item }) => (
-              <Line
-                message={item}
-                streamer={item.user_id === streamerId}
-                onActions={onMessageActions && item.user_id !== chat.viewerId ? () => onMessageActions(item) : undefined}
-              />
-            )}
             onScroll={onScroll}
             scrollEventThrottle={32}
             onContentSizeChange={() => {
@@ -173,7 +204,17 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
             }}
             contentContainerStyle={styles.list}
             keyboardShouldPersistTaps="handled"
-          />
+            // Android: scroll inside the feed's list.
+            nestedScrollEnabled>
+            {messages.map((m) => (
+              <Line
+                key={m.id}
+                message={m}
+                streamer={m.user_id === streamerId}
+                onMessageActions={m.user_id !== chat.viewerId ? onMessageActions : undefined}
+              />
+            ))}
+          </ScrollView>
         )}
         {unseen > 0 ? (
           <Pressable
@@ -206,6 +247,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
           ) : null}
           <View style={styles.inputRow}>
             <TextInput
+              ref={inputRef}
               value={draft}
               onChangeText={(text) => {
                 setDraft(text);
@@ -220,6 +262,11 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
               returnKeyType="send"
               submitBehavior="submit"
               onSubmitEditing={submit}
+              onKeyPress={(e) => {
+                if (!enterSends(e)) return;
+                e.preventDefault();
+                submit();
+              }}
               style={styles.input}
             />
             <Pressable
@@ -262,7 +309,11 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   );
 }
 
-function Line({ message, streamer, onActions }: { message: ChatMessage; streamer: boolean; onActions?: () => void }) {
+type LineProps = { message: ChatMessage; streamer: boolean; onMessageActions?: (message: ChatMessage) => void };
+
+/** Memoized: a new message leaves the others as they are. */
+const Line = memo(function Line({ message, streamer, onMessageActions }: LineProps) {
+  const onActions = onMessageActions && (() => onMessageActions(message));
   const label = `${message.username}${streamer ? ', streamer' : ''}: ${message.text}`;
   const text = (
     <AppText style={styles.line} accessibilityLabel={onActions ? undefined : label}>
@@ -309,7 +360,7 @@ function Line({ message, streamer, onActions }: { message: ChatMessage; streamer
       {text}
     </Pressable>
   );
-}
+});
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
