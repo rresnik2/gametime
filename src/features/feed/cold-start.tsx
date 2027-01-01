@@ -102,7 +102,8 @@ export function EndCard({
   topInset: number;
 }) {
   return (
-    <View style={[styles.page, { height, paddingTop: topInset }]}>
+    // minHeight: on web, the page's `flex: 1` overrides a height, and the card was too short to scroll to.
+    <View testID="end-card" style={[styles.page, { minHeight: height, paddingTop: topInset }]}>
       <AppText variant="title" accessibilityRole="header">
         You&apos;ve seen everyone live
       </AppText>
