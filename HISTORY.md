@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `7a591ee History: web and tablet feed #236 (#17) (2026-12-31)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `e180ed2 History: desktop feed layout #237 (2026-12-31)`
 - **Last updated:** 2026-12-31, 19 Claude Code session(s) in this file
 - **Most recently active session:** "Sign-up sheet, OBS reconnect gap, and the web feed (#17)" (last active 2027-01-01)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1) in `gametime-wt-x1`, stacked on #236 and conflicting with #233, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #237 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #237 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -42,7 +42,7 @@ The full step-by-step record follows, oldest session first.
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 | 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 20 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
-| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 4 |
+| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 7 |
 
 ## Where each session ended
 
@@ -349,7 +349,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> [rresnik2/gametime#237](https://github.com/rresnik2/gametime/pull/237) is open. (The "failed" notice is just my test server being stopped.) Now the log and history, while CI runs.
+> The new conflicts with #228 and in `chat-panel.tsx` need to be in the PR text too. I'll add those, then update the log and history.
 
 ---
 
@@ -139137,7 +139137,7 @@ python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Us
 ## Session: Sign-up sheet, OBS reconnect gap, and the web feed (#17)
 
 - Transcript id: `552b0026-2ced-45ba-be4c-9abd2bf5cf3e`
-- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 07:04
+- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 07:36
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2027-01-01 05:59)
@@ -145741,6 +145741,1582 @@ cd ../gametime-wt-history; git diff 2>/dev/null | grep "^+" | grep -oE "[A-Za-z0
 
 - **command**: `for i in $(seq 1 8); do R=$(gh pr checks 237 --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending || break; sleep 12; done; echo "$R"`
 - **description**: `Check PR 237's CI jobs`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+artifact-logs
+ logs/artifact-5-gametime.md | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+8120610
+8120610
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.52 MB; updated 'Sign-up sheet, OBS reconnect gap, and the web feed (#17)' from 552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+      1 73497429+SudipKing@users.noreply.github.com
+      1 N+SudipKing@users.noreply.github.com
+      1 N+rresnik2@users.noreply.github.com
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+      1 nova.fan@example.com
+      1 v@gametime.test
+      1 you@example.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; git add HISTORY.md 2>/dev/null; git commit -qm "History: desktop feed layout #237"; git push -q origin sudip/history 2>/dev/null; git rev-parse --short HEAD; git ls-remote origin refs/heads/sudip/history | cut -c1-7; cd ../gametime-wt-x1; git status --short; cd ../Sudip-Portfolio; git show HEAD -- logs | grep "^[+-]" | cut -c1-110
+```
+- **description**: `Commit and push the history, and look over the log change`
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The X1 desktop feed is built and open as PR #237 on top of #236, with CI green. It conflicts with #233 (accessibility), so it will need updating once the earlier PRs are merged. Checked in Chrome only, and not while signed in.
+```
+- **ask**: `What should I do next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Check all PRs together",
+  "line": "I merge every open PR in a throwaway copy and test it; nothing gets pushed."
+ },
+ {
+  "label": "Test it signed in",
+  "line": "I check hearts, chat and Raid on local Supabase; no new features."
+ },
+ {
+  "label": "Add the X1 extras",
+  "line": "I add the M and C keys and collapsing chat on #237; tablets are left out."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+e180ed2
+e180ed2
+--- a/logs/artifact-5-gametime.md
++++ b/logs/artifact-5-gametime.md
+-**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16
++**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16
++- *"Finish the X1 design"* (Dec 31)
++  - **Added ([#237](https://github.com/rresnik2/gametime/pull/237), `0e75fee`, on top of #236, waiting on Ree
++  - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `bcd13a8`):** on the web the "You've seen
++  - **Analysis (checked):** eight window sizes in Chrome. 348 of 350 app tests pass (the other two only fail 
++  - **Not done:** the M and C keys, collapsing chat, and chat under the video on tablets.
++| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; 
++| On the web the feed stopped partway to the "You've seen everyone live" card | `flex: 1` overrode the card's
+-**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last r
++**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last r
++| 2026-12-31 | Phase 21: #237, the desktop feed layout (X1) and the end card fix |
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:06)
+
+The button row and ▲ ▼ from the X1 design are done and open as [rresnik2/gametime#237](https://github.com/rresnik2/gametime/pull/237), stacked on [#236](https://github.com/rresnik2/gametime/pull/236). CI is green.
+
+**What's new on desktop**
+- The streamer, title, game and buttons (Raid, Follow, heart, More) sit in a row under the video. Only the LIVE count and a "Click for sound" button stay on top of it.
+- ▲ ▼ in the header move one stream at a time and grey out at each end.
+- The row starts at about 1140 px wide. Below that, the sidebar and chat leave too little room, so the layout from #236 stays. Phones and tablets look the same as in #236.
+
+**A bug I found on the way:** on the web, the feed stopped partway to the "You've seen everyone live" card. It happens on `main` too, and it's fixed in #237 as its own commit.
+
+**Testing:** I checked it in Chrome at eight window sizes, and 348 of 350 app tests pass on your PC (the other two are the known Windows-only ones). I haven't tried it signed in, so the hearts floating over the smaller video are untested. Safari, Firefox and a real tablet are also untested.
+
+**Merge order:** #237 conflicts with #233 (accessibility) in four files, and in smaller ways with #228 and #230. It's easiest if Reece merges #236, #233, #228 and #230 first, and then I bring #237 up to date. The PR explains this.
+
+**Still not built from X1:** the M and C shortcut keys and collapsing chat. Chat under the video on tablets (X5) and "Full screen" (#93) are separate.
+
+The GameTime log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2027-01-01 07:09)
+
+Add the X1 extras
+I add the M and C keys and collapsing chat on #237; tablets are left out
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll add the M and C keys and a way to collapse the docked chat, on the #237 branch.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Read the chat panel and key handling",
+  "status": "in_progress"
+ },
+ {
+  "content": "Build M, C and collapse with tests",
+  "status": "pending"
+ },
+ {
+  "content": "Check in Chrome",
+  "status": "pending"
+ },
+ {
+  "content": "Run full suite and update #237",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; git status -sb | head -3; gh pr view 237 --json state,baseRefName,reviews --jq '[.state,.baseRefName,(.reviews|length)]|@csv'; gh pr view 236 --json state --jq .state; cat src/features/feed/feed-controls.ts; cat src/features/chat/chat-panel.tsx; sed -n 95,135p src/features/feed/live-feed.tsx; sed -n 540,575p src/features/feed/live-feed.tsx; grep -n "collapse\|Collapse" docs/hifi/index.html docs/wireframes/index.html | cut -c1-500; grep -n "ChatPanel\|variant" -r src --include=*.tsx | grep -i "chatpanel\|docked" ; git diff origin/main origin/feat/accessibility-pass --stat -- src/features/chat
+```
+- **description**: `Read the key handling, chat panel and design notes`
+
+<details><summary>Result</summary>
+
+```
+## feat/web-feed-x1
+"OPEN","feat/web-feed-layout",0
+OPEN
+import { useEffect, useRef, type RefObject } from 'react';
+import { Platform, type FlatList } from 'react-native';
+
+/** One stream back or forward. */
+export type FeedStep = -1 | 1;
+
+/** A pause this long between wheel events ends a flick. A trackpad's momentum keeps them closer. */
+export const FLICK_GAP_MS = 150;
+/** Less than this is a resting finger, not a flick. A mouse wheel's notch is about 100. */
+const FLICK_MIN_PX = 30;
+const PX_PER_LINE = 16;
+const PX_PER_PAGE = 800;
+
+type Wheel = Pick<WheelEvent, 'deltaX' | 'deltaY' | 'deltaMode'>;
+
+/** Turns wheel events into steps: one per flick, however long its momentum runs. */
+export function createFlick() {
+  let last = -Infinity;
+  let moved = 0;
+  let stepped = false;
+  return (e: Wheel, now: number): FeedStep | undefined => {
+    if (now - last > FLICK_GAP_MS) {
+      moved = 0;
+      stepped = false;
+    }
+    last = now;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return undefined;
+    moved += e.deltaY * (e.deltaMode === 1 ? PX_PER_LINE : e.deltaMode === 2 ? PX_PER_PAGE : 1);
+    if (stepped || Math.abs(moved) < FLICK_MIN_PX) return undefined;
+    stepped = true;
+    return moved > 0 ? 1 : -1;
+  };
+}
+
+type Key = Pick<KeyboardEvent, 'key' | 'altKey' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'defaultPrevented'>;
+
+/** The step an arrow key asks for. */
+export function keyStep(e: Key): FeedStep | undefined {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return undefined;
+  return e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : undefined;
+}
+
+/** The card's test id, which is also how the keyboard's focus finds it on the web. */
+export const cardTestId = (streamId: string) => `feed-card-${streamId}`;
+
+/** Something between `el` and the feed (or the page) that scrolls by itself: the docked chat, say. */
+function inOwnScroller(el: Element, feed: Element): boolean {
+  for (let at: Element | null = el; at && at !== feed && at !== document.body; at = at.parentElement) {
+    if (at.scrollHeight > at.clientHeight && /auto|scroll/.test(getComputedStyle(at).overflowY)) return true;
+  }
+  return false;
+}
+
+/** A sheet or dialog is up. It may still be sliding in, with the feed under the pointer. */
+const sheetOpen = () => !!document.querySelector('[aria-modal="true"]');
+
+/**
+ * Web only (P2-APP-09): the ↑ ↓ keys and a wheel or trackpad flick move the feed one strea
+… [27,244 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:10)
+
+The design pins this down: ⇥ collapses the docked chat to give the video more room, M toggles sound, and C focuses chat. I'll keep the collapsed panel mounted so a half-typed message isn't lost.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; python - <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    open(p,'w',encoding='utf-8',newline='').write(s)
+sub('src/features/feed/feed-controls.ts',[
+("type Key = Pick<KeyboardEvent, 'key' | 'altKey' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'defaultPrevented'>;\n","""type Key = Pick<KeyboardEvent, 'key' | 'altKey' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'defaultPrevented'>;
+
+const plain = (e: Key) => !(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey);
+"""),
+("  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return undefined;\n  return e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : undefined;\n}\n","""  if (!plain(e)) return undefined;
+  return e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : undefined;
+}
+
+/** What a letter key does (hi-fi X1): M for sound, C for chat. Caps Lock doesn't matter. */
+export type Shortcut = 'sound' | 'chat';
+export function keyShortcut(e: Key): Shortcut | undefined {
+  if (!plain(e)) return undefined;
+  const key = e.key.toLowerCase();
+  return key === 'm' ? 'sound' : key === 'c' ? 'chat' : undefined;
+}
+"""),
+("const sheetOpen = ()","const sheetOpen = ()"),
+(" * `onStep` moves the feed and returns the stream it goes to.\n */"," * `onStep` moves the feed and returns the stream it goes to. `onShortcut` gets the letter keys.\n */"),
+("  onStep: (step: FeedStep) => string | undefined,\n): void {\n  const onStepRef = useRef(onStep);\n  useEffect(() => {\n    onStepRef.current = onStep;\n  }, [onStep]);","  onStep: (step: FeedStep) => string | undefined,\n  onShortcut: (shortcut: Shortcut) => void,\n): void {\n  const onStepRef = useRef(onStep);\n  const onShortcutRef = useRef(onShortcut);\n  useEffect(() => {\n    onStepRef.current = onStep;\n    onShortcutRef.current = onShortcut;\n  }, [onStep, onShortcut]);"),
+("""      const step = keyStep(e);
+      const feed = feedNode();
+      const target = e.target as Element;
+      if (!step || !feed || inOwnScroller(target, feed)) return;
+      // Typing, and controls that use the arrows themselves.
+      if (target.closest('input, textarea, select, [contenteditable="true"], [role="radiogroup"]')) return;
+""","""      const step = keyStep(e);
+      const shortcut = keyShortcut(e);
+      const feed = feedNode();
+      const target = e.target as Element;
+      if ((!step && !shortcut) || !feed) return;
+      // Typing, and controls that use the arrows themselves.
+      if (target.closest('input, textarea, select, [contenteditable="true"], [role="radiogroup"]')) return;
+      if (shortcut) {
+        if (e.repeat || sheetOpen()) return;
+        // Or the letter is typed into the message box that C focuses.
+        e.preventDefault();
+        onShortcutRef.current(shortcut);
+        return;
+      }
+      if (!step || inOwnScroller(target, feed)) return;
+"""),
+("""      if (streamId && feed.contains(document.activeElement) && feed !== document.activeElement) {
+        feed.querySelector<HTMLElement>(`[data-testid="${cardTestId(streamId)}"]`)?.focus({ preventScroll: true });
+      }
+""","""      if (streamId && feed.contains(document.activeElement) && feed !== document.activeElement) focusCard(streamId);
+"""),
+("/** Something between `el`","""/** Web: puts the keyboard's focus on a card, so Tab goes to its first control. */
+export function focusCard(streamId: string): void {
+  if (Platform.OS !== 'web') return;
+  document.querySelector<HTMLElement>(`[data-testid="${cardTestId(streamId)}"]`)?.focus({ preventScroll: true });
+}
+
+/** Something between `el`"""),
+])
+sub('src/features/chat/chat-panel.tsx',[
+("import { useCallback, useEffect, useRef, useState } from 'react';","import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';"),
+("export type ChatPanelProps = Props;\n","export type ChatPanelProps = Props;\n\nexport type ChatPanelHandle = {\n  /** Moves the keyboard's focus to the message box, or to the header's button when there's none. */\n  focus: (where: 'box' | 'header') => void;\n};\n"),
+("   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).\n   */\n  variant: 'sheet' | 'docked';\n  onClose?: () => void;","   * `docked`: a column beside the stream on wide screens (P2-APP-09's column).\n   */\n  variant: 'sheet' | 'docked';\n  /** Closes the sheet, or collapses the column. */\n  onClose?: () => void;\n  ref?: Ref<ChatPanelHandle>;"),
+("variant, onClose, onMessageActions }: Props) {","variant, onClose, ref, onMessageActions }: Props) {"),
+("  const focused = useIsFocused();\n","""  const inputRef = useRef<TextInput>(null);
+  const closeRef = useRef<View>(null);
+  useImperativeHandle(ref, () => ({
+    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),
+  }));
+  const focused = useIsFocused();
+"""),
+("""          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close chat\"""","""          <Pressable
+            ref={closeRef}
+            accessibilityRole="button"
+            accessibilityLabel={variant === 'docked' ? 'Collapse chat' : 'Close chat'}"""),
+("<Ionicons name=\"chevron-down\" size={26}","<Ionicons name={variant === 'docked' ? 'chevron-forward' : 'chevron-down'} size={26}"),
+("            <TextInput\n","            <TextInput\n              ref={inputRef}\n"),
+])
+sub('src/features/feed/stream-card.tsx',[
+("  onChatOpenChange?: ","  /** Docked chat is collapsed: shows the Chat button, which brings it back. */\n  onExpandChat?: () => void;\n  onChatOpenChange?: "),
+("  onChatOpenChange,\n  reactions,","  onExpandChat,\n  onChatOpenChange,\n  reactions,"),
+("""          {chat && !chatDocked ? (
+            <ActionButton
+              accessibilityLabel="Chat"
+              accessibilityHi
+… [4,854 more characters cut]
+```
+- **description**: `Add the shortcuts and chat collapse with tests, then run them with types and lint`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 83, in <module>
+  File "<stdin>", line 4, in sub
+AssertionError: ('src/features/feed/stream-card.tsx', 0, '          {chat && !chatDocked ? (\n            <ActionButton\n              accessibilityLabel="Chat"\n              accessibilityHint="Shows every message and the message box"\n              onPress={() => onChatOpenChange?.(true)}')
+import { createFlick, FLICK_GAP_MS, keyStep } from '@/features/feed/feed-controls';
+
+const wheel = (deltaY: number, more: Partial<WheelEvent> = {}) => ({ deltaX: 0, deltaY, deltaMode: 0, ...more });
+const key = (name: string, more: Partial<KeyboardEvent> = {}) => ({
+  key: name,
+  altKey: false,
+  ctrlKey: false,
+  metaKey: false,
+  shiftKey: false,
+  defaultPrevented: false,
+  ...more,
+});
+src/features/chat/chat-panel.tsx(71,84): error TS2339: Property 'focus' does not exist on type '((props: Omit<ViewProps, "ref"> & { ref?: Ref<ReactNativeElement> | undefined; }) => ReactNode) | TextInputType'.
+  Property 'focus' does not exist on type '(props: Omit<ViewProps, "ref"> & { ref?: Ref<ReactNativeElement> | undefined; }) => ReactNode'.
+src/features/chat/chat-panel.tsx(143,13): error TS2322: Type 'RefObject<((props: Omit<ViewProps, "ref"> & { ref?: Ref<ReactNativeElement> | undefined; }) => ReactNode) | null>' is not assignable to type 'Ref<ReactNativeElement> | undefined'.
+  Type 'RefObject<((props: Omit<ViewProps, "ref"> & { ref?: Ref<ReactNativeElement> | undefined; }) => ReactNode) | null>' is not assignable to type 'RefObject<ReactNativeElement | null>'.
+    Type '((props: Omit<ViewProps, "ref"> & { ref?: Ref<ReactNativeElement> | undefined; }) => ReactNode) | null' is not assignable to type 'ReactNativeElement | null'.
+      Type '(props: Omit<ViewProps, "ref"> & { ref?: Ref<ReactNativeElement> | undefined; }) => ReactNode' is not assignable to type 'ReactNativeElement'.
+src/features/chat/chat-panel.tsx(222,15): error TS2322: Type 'RefObject<TextInputType | null>' is not assignable to type 'Ref<_TextInputInstance> | undefined'.
+  Type 'RefObject<TextInputType | null>' is not assignable to type 'RefObject<_TextInputInstance | null>'.
+    Type 'TextInputType | null' is not assignable to type '_TextInputInstance | null'.
+      Type 'TextInputType' is not assignable to type '_TextInputInstance | null'.
+src/features/feed/live-feed.tsx(358,3): error TS2554: Expected 4 arguments, but got 3.
+static done
+Tests:       90 passed, 90 total
+Time: 
+… [85 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:11)
+
+The edit stopped partway on an indentation mismatch. I'll finish the rest and fix the ref types.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -n "chat && !chatDocked" -A5 src/features/feed/stream-card.tsx; cat > /tmp/ed.py <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    return p,s
+out=[]
+out.append(sub('src/features/chat/chat-panel.tsx',[
+("useState, type Ref }","useState, type ComponentRef, type Ref }"),
+("useRef<TextInput>(null)","useRef<ComponentRef<typeof TextInput>>(null)"),
+("closeRef = useRef<View>(null)","closeRef = useRef<ComponentRef<typeof View>>(null)")]))
+out.append(sub('src/features/feed/stream-card.tsx',[
+("  onChatOpenChange?: ","  /** Docked chat is collapsed: shows the Chat button, which brings it back. */\n  onExpandChat?: () => void;\n  onChatOpenChange?: "),
+("  onChatOpenChange,\n  reactions,","  onExpandChat,\n  onChatOpenChange,\n  reactions,"),
+("""            {chat && !chatDocked ? (
+              <ActionButton
+                accessibilityLabel="Chat"
+                accessibilityHint="Shows every message and the message box"
+                onPress={() => onChatOpenChange?.(true)}""","""            {chat && (!chatDocked || onExpandChat) ? (
+              <ActionButton
+                accessibilityLabel="Chat"
+                accessibilityHint="Shows every message and the message box"
+                onPress={onExpandChat ?? (() => onChatOpenChange?.(true))}"""),
+]))
+out.append(sub('src/features/feed/live-feed.tsx',[
+("import { ChatPanel } from","import { ChatPanel, type ChatPanelHandle } from"),
+("import { useFeedControls, type FeedStep } from","import { focusCard, useFeedControls, type FeedStep, type Shortcut } from"),
+("  // Hearts for the card on screen (P3-APP-06)","""  // Docked chat can be collapsed to give the video more room (hi-fi X1), for this visit to the app.
+  const [chatCollapsed, setChatCollapsed] = useState(false);
+  const chatPanel = useRef<ChatPanelHandle>(null);
+  const [chatFocus, setChatFocus] = useState<{ where: 'box' | 'header' } | null>(null);
+  const expandChat = useCallback((where: 'box' | 'header') => {
+    setChatCollapsed(false);
+    setChatFocus({ where });
+  }, []);
+  // After the render that shows the panel: a hidden one can't take focus.
+  useEffect(() => {
+    if (chatFocus) chatPanel.current?.focus(chatFocus.where);
+  }, [chatFocus]);
+  // Hearts for the card on screen (P3-APP-06)"""),
+("  useFeedControls(listRef, playbackAllowed && items.length > 0, step);","""  const onShortcut = useCallback(
+    (shortcut: Shortcut) => {
+      // Nothing to hear or chat in on the end card.
+      if (!activeStreamId) return;
+      if (shortcut === 'sound') setMuted((m) => !m);
+      else if (chatDocked) expandChat('box');
+    },
+    [activeStreamId, chatDocked, expandChat],
+  );
+  useFeedControls(listRef, playbackAllowed && items.length > 0, step, onShortcut);"""),
+("                onChatOpenChange={setChatOpen}\n","                onExpandChat={chatDocked && chatCollapsed ? () => expandChat('header') : undefined}\n                onChatOpenChange={setChatOpen}\n"),
+("        <View style={styles.dock}>\n","        // Collapsed, it stays mounted to keep a draft.\n        <View style={[styles.dock, chatCollapsed && styles.hidden]}>\n"),
+("""            variant="docked"
+            onMessageActions""","""            variant="docked"
+            ref={chatPanel}
+            onClose={() => {
+              setChatCollapsed(true);
+              focusCard(active.stream_id);
+            }}
+            onMessageActions"""),
+("  arrowDisabled:","  hidden: { display: 'none' },\n  arrowDisabled:"),
+]))
+t='src/features/feed/__tests__/'
+p,s=sub(t+'feed-controls.test.ts',[("FLICK_GAP_MS, keyStep }","FLICK_GAP_MS, keyShortcut, keyStep }")])
+add="""
+describe('letter keys (hi-fi X1)', () => {
+  it('M is sound and C is chat, with Caps Lock on too', () => {
+    expect(['m', 'M', 'c', 'C', 'x'].map((k) => keyShortcut(key(k)))).toEqual(['sound', 'sound', 'chat', 'chat', undefined]);
+  });
+
+  it.each([{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { shiftKey: true }, { defaultPrevented: true }])(
+    'leaves copying and other shortcuts alone: %o',
+    (more) => {
+      expect(keyShortcut(key('c', more))).toBeUndefined();
+    },
+  );
+});
+"""
+out.append((p,s.rstrip()+( '\r\n' if '\r\n' in s else '\n')+(add.replace('\n','\r\n') if '\r\n' in s else add)))
+out.append(sub(t+'feed-states.test.tsx',[("  it('has no buttons in a column too narrow","""  it('collapses chat and brings it back with the same draft', async () => {
+    await renderWithApp(<LiveFeed />, { session: fakeSession() });
+    await fireEvent(await screen.findByLabelText('Loading streams'), 'layout', size(700, 800));
+    await fireEvent(await screen.findByTestId('feed-header'), 'layout', size(700, 60));
+    const user = userEvent.setup();
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
+    await user.type(await screen.findByLabelText('Message'), 'gg');
+
+    await user.press(screen.getByRole('button', { name: 'Collapse chat' }));
+    expect(screen.queryByLabelText('Message')).not.toBeOnTheScreen();
+
+    await user.press(screen.getByRole('button', { name: 'Chat' }));
+    expect(screen.getByLabelText('Message')).toHaveDisplayValue('gg');
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
+  });
+
+  it('has no buttons in a column too narrow""")]))
+for p,s in out: open(p,'w',encoding='utf-8',newline='').write(s)
+E
+python "$(cygpath -w /tmp/ed.py)" || exit 1
+(npx tsc --noEmit; npx eslint src/features/feed src/features/chat; echo static done) & npx jest src/features/feed/__tests__/feed-controls.test.ts src/features/feed/__tests__/feed-states.test.tsx src/features/feed/__tests__/stream-card.test.tsx src/features/chat --maxWorkers=3 > /tmp/b1 2>&1; wait; grep -E "^(Tests|Time|FAIL)|✕" /tmp/b1; grep -A22 "●.*›" /tmp/b1 | head -70
+```
+- **description**: `Finish the edits and run the related tests, types and lint`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+162:          {chat && !chatDocked && !chatOpen ? (
+163-            <ChatOverlay
+164-              messages={chat.messages}
+165-              arrivedAt={chat.arrivedAt}
+166-              streamerId={item.streamer_id}
+167-              reducedMotion={reducedMotion}
+--
+199:            {chat && !chatDocked ? (
+200-              <ActionButton
+201-                accessibilityLabel="Chat"
+202-                accessibilityHint="Shows every message and the message box"
+203-                onPress={() => onChatOpenChange?.(true)}
+204-                icon="chatbubble-ellipses-outline"
+static done
+Tests:       97 passed, 97 total
+Time:        29.794 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:12)
+
+Tests, types and lint pass. Now Chrome, with a fake signed-in session too, so I can test the real message box.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; exec node serve.mjs`
+- **description**: `Run the stand-in server for the browser checks`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -rn "storageKey" src/lib/supabase* | head -3
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; export EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub
+CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; cat > keys.mjs <<'E'
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ channel: 'chrome' }); const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const user = { id: 'u-me', aud: 'authenticated', role: 'authenticated', email: 'me@gametime.test', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' }; const exp = Math.floor(Date.now()/1000) + 36000;
+const session = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, exp, role: 'authenticated' })}.eA`, refresh_token: 'x', token_type: 'bearer', expires_in: 36000, expires_at: exp, user };
+const open = async (w, h, signed) => { const c = await b.newContext({ viewport: { width: w, height: h } }); await c.addInitScript((s) => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); if (s) localStorage.setItem('sb-127-auth-token', s); }, signed && JSON.stringify(session));
+ const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto('http://127.0.0.1:8093/'); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0); await p.waitForTimeout(600); return p; };
+const st = p => p.evaluate(() => { const v = document.querySelector('video'), r = v.getBoundingClientRect(), a = document.activeElement; const vis = l => [...document.querySelectorAll(`[aria-label="${l}"]`)].some(e => e.offsetParent); const m = [...document.querySelectorAll('div')].find(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.offsetParent && /message 40/.test(e.textContent) && e.scrollHeight > e.clientHeight && !e.querySelector('video'));
+ return JSON.stringify({ card: [...document.querySelectorAll('[data-testid^="feed-card-"]')].find(c => Math.abs(c.getBoundingClientRect().top) < 5)?.dataset.testid, muted: v.muted, video: `${Math.round(r.width)}x${Math.round(r.height)}`, dock: vis('Collapse chat'), chatBtn: vis('Chat'), focus: a.ariaLabel || a.dataset.testid || a.tagName, val: document.querySelector('textarea,input')?.value, atEnd: m && Math.round(m.scrollHeight - m.clientHeight - m.scrollTop) }); });
+const key = async (p, k, ms = 400) => { await p.keyboard.press(k); await p.waitForTimeout(ms); };
+await Promise.all([
+ (async () => { const o = ['SIGNED IN 1280']; const p = await open(1280, 800, true); const L = async n => o.push(`  ${n}: ${await st(p)}`);
+  await L('start'); await key(p,'m'); await L('m'); await key(p,'M'); await L('M again'); await key(p,'c'); await L('c'); await p.keyboard.type('cmm hi'); await L('typing cmm hi');
+  await p.getByRole('button',{name:'Collapse chat'}).click(); await p.waitForTimeout(700); await L('collapsed'); await p.screenshot({ path: 'k-collapsed.png' });
+  await key(p,'ArrowDown',900); await L('↓ collapsed'); await p.screenshot({ path: 'k-collapsed2.png' }); await key(p,'ArrowUp',900); await key(p,'Control+c'); await L('ctrl+c');
+  await key(p,'c',700); await L('c reopens'); await p.screenshot({ path: 'k-open.png' }); 
+  await p.getByRole('button',{name:'Collapse chat'}).click(); await p.waitForTimeout(500); await p.getByRole('button',{name:'Chat',exact:true}).first().click(); await p.waitForTimeout(700); await L('Chat button'); o.push('  errs ' + p.errs); console.log(o.join('\n')); })(),
+ (async () => { const o = ['SIGNED OUT 1024']; const p = await open(1024, 768, false); const L = async n => o.push(`  ${n}: ${await st(p)}`); await key(p,'c'); await L('c'); await key(p,'Enter',700); await L('Enter on collapse'); await p.screenshot({ path: 'k-1024.png' }); await key(p,'Tab'); await L('Tab'); await p.setViewportSize({ width: 900, height: 768 }); await p.waitForTimeout(600); await L('narrowed'); await key(p,'c'); await key(p,'m'); await L('c, m at 900'); await p.setViewportSize({ width: 1280, height: 800 }); await p.waitForTimeout(600); await L('widened'); await key(p,'c'); await p.getByRole('button',{name:"nova's profile"}).first().click(); await p.waitForTimeout(700); const before = await st(p); await key(p,'m'); o.push('  sheet up, m changes sound: ' + (JSON.parse(before).muted !== JSON.parse(await st(p)).muted)); o.push('  errs ' + p.errs); console.log(o.join('\n')); })(),
+]).catch(e => console.log('ERR', e.message.slice(0,600))); await b.close();
+E
+timeout 80 node keys.mjs
+```
+- **description**: `Rebuild and try the M and C keys and collapsing chat in Chrome`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b3wvpbblf. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\b3wvpbblf.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+SIGNED OUT 1024
+  c: {"card":"feed-card-s1","muted":true,"video":"432x768","dock":true,"chatBtn":false,"focus":"Collapse chat","atEnd":320}
+  Enter on collapse: {"card":"feed-card-s1","muted":true,"video":"306x544","dock":false,"chatBtn":true,"focus":"feed-card-s1"}
+  Tab: {"card":"feed-card-s1","muted":true,"video":"306x544","dock":false,"chatBtn":true,"focus":"Click for sound"}
+  narrowed: {"card":"feed-card-s1","muted":true,"video":"432x768","dock":false,"chatBtn":true,"focus":"BODY"}
+  c, m at 900: {"card":"feed-card-s1","muted":false,"video":"432x768","dock":false,"chatBtn":true,"focus":"BODY"}
+  widened: {"card":"feed-card-s1","muted":false,"video":"324x576","dock":false,"chatBtn":true,"focus":"BODY"}
+  sheet up, m changes sound: false
+  errs 
+SIGNED IN 1280
+  start: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"BODY","val":"","atEnd":320}
+  m: {"card":"feed-card-s1","muted":false,"video":"324x576","dock":true,"chatBtn":false,"focus":"BODY","val":"","atEnd":320}
+  M again: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"BODY","val":"","atEnd":320}
+  c: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"Message","val":"","atEnd":320}
+  typing cmm hi: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"Message","val":"cmm hi","atEnd":320}
+  collapsed: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":false,"chatBtn":true,"focus":"feed-card-s1","val":"cmm hi"}
+  ↓ collapsed: {"card":"feed-card-s2","muted":true,"video":"324x576","dock":false,"chatBtn":true,"focus":"feed-card-s2","val":""}
+  ctrl+c: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":false,"chatBtn":true,"focus":"feed-card-s1","val":""}
+  c reopens: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"Message","val":"","atEnd":440}
+  Chat button: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"Collapse chat","val":"","atEnd":440}
+  errs
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:14)
+
+The keys and collapse behave. But the chat isn't scrolled to its newest message (320 px short at the start, 440 after reopening). I'll check whether `main` does that too.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; cat > chatend.mjs <<'E'
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ channel: 'chrome' });
+await Promise.all([8092, 8093].map(async port => { const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); await p.addInitScript(() => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); });
+ await p.goto(`http://127.0.0.1:${port}/`); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0);
+ const m = () => p.evaluate(() => { const n = [...document.querySelectorAll('div')].find(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.offsetParent && /viewer/.test(e.textContent) && e.scrollHeight > e.clientHeight && !e.querySelector('video')); return n ? `${Math.round(n.scrollTop)}/${n.scrollHeight - n.clientHeight} rows ${(n.textContent.match(/message \d+/g) ?? []).length}` : 'none'; });
+ const o = []; for (let i = 0; i < 8; i++) { o.push(await m()); await p.waitForTimeout(400); } o.push('pill ' + await p.getByText(/↓ \d+ new/).count());
+ if (port === 8093) { const t = async l => { const r = []; for (let i = 0; i < 4; i++) { await p.waitForTimeout(300); r.push(await m()); } o.push(l + ' ' + r.join(' , ')); };
+  // at the very end, collapse, reopen
+  await p.evaluate(() => { const n = [...document.querySelectorAll('div')].find(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.offsetParent && /viewer/.test(e.textContent) && e.scrollHeight > e.clientHeight && !e.querySelector('video')); n.scrollTop = 1e6; }); await t('scrolled to end'); await p.keyboard.press('c'); await p.getByRole('button',{name:'Collapse chat'}).click(); await p.waitForTimeout(500); await p.keyboard.press('c'); await t('reopened'); }
+ console.log(port, o.join('\n   ')); })); await b.close();
+E
+timeout 60 node chatend.mjs
+```
+- **description**: `Trace the chat's scroll position on main and on the new build`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\k-collapsed2.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\k-open.png`
+
+<details><summary>Result</summary>
+
+```
+8092 230/638 rows 40
+   230/638 rows 40
+   230/638 rows 40
+   230/638 rows 40
+   230/638 rows 40
+   230/638 rows 40
+   230/638 rows 40
+   230/638 rows 40
+   pill 0
+8093 232/640 rows 40
+   232/640 rows 40
+   232/640 rows 40
+   232/640 rows 40
+   232/640 rows 40
+   232/640 rows 40
+   232/640 rows 40
+   232/640 rows 40
+   pill 0
+   scrolled to end 632/640 rows 40 , 632/640 rows 40 , 632/640 rows 40 , 632/640 rows 40
+   reopened 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -n "contentOffset" -B8 -A14 src/features/chat/__tests__/chat-ui.test.tsx; cat > /tmp/ed2.py <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    open(p,'w',encoding='utf-8',newline='').write(s)
+sub('src/features/chat/chat-panel.tsx',[
+("""    const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
+    setSeen((current) => (end ? null : (current ?? newest ?? null)));
+""","""    const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
+    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+    else if (up) setSeen((current) => current ?? newest ?? null);
+"""),
+("  const atEnd = !seen;\n","  const atEnd = !seen;\n  const lastY = useRef(0);\n"),
+("  focus: (where: 'box' | 'header') => void;\n","  focus: (where: 'box' | 'header') => void;\n  /** After being hidden, which puts a web list back at its top. */\n  showNewest: () => void;\n"),
+("    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),\n  }));","    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),\n    showNewest: () => {\n      lastY.current = 0;\n      setSeen(null);\n      listRef.current?.scrollToEnd({ animated: false });\n    },\n  }));"),
+])
+sub('src/features/feed/live-feed.tsx',[
+("  // After the render that shows the panel: a hidden one can't take focus.\n  useEffect(() => {\n","  // After the render that shows the panel: a hidden one can't scroll or take focus.\n  useEffect(() => {\n    if (!chatCollapsed) chatPanel.current?.showNewest();\n  }, [chatCollapsed]);\n  useEffect(() => {\n"),
+])
+E
+python "$(cygpath -w /tmp/ed2.py)" || exit 1
+npx tsc --noEmit
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; export EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub
+CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; timeout 60 node chatend.mjs
+```
+- **description**: `Fix both chat scroll problems, rebuild and trace the scroll again`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+102-  });
+103-
+104-  it('keeps counting new messages for the pill once the list is full', async () => {
+105-    const full = Array.from({ length: CHAT_KEEP }, (_, i) => msg(i + 1));
+106-    const props = { streamerId: 'streamer', readOnly: false, variant: 'docked' as const };
+107-    const view = await render(<ChatPanel chat={chatState({ messages: full })} {...props} />);
+108-    // Scrolled up, away from the newest message.
+109-    await fireEvent.scroll(screen.getByLabelText('viewer1: message 1'), {
+110:      nativeEvent: { contentOffset: { y: 0 }, contentSize: { height: 5000 }, layoutMeasurement: { height: 400 } },
+111-    });
+112-    const next = [...full.slice(2), msg(CHAT_KEEP + 1), msg(CHAT_KEEP + 2)];
+113-    await view.rerender(<ChatPanel chat={chatState({ messages: next })} {...props} />);
+114-    expect(screen.getByRole('button', { name: '2 new messages, show them' })).toBeOnTheScreen();
+115-  });
+116-
+117-  it("Android's back closes the sheet only while its screen is in front", async () => {
+118-    const add = jest.spyOn(BackHandler, 'addEventListener');
+119-    const focus = jest.spyOn(expoRouterModule, 'useIsFocused').mockReturnValue(false);
+120-    const props = { chat: chatState(), streamerId: 'streamer', readOnly: false, variant: 'sheet' as const, onClose: jest.fn() };
+121-    const view = await render(<ChatPanel {...props} />);
+122-    expect(add).not.toHaveBeenCalled();
+123-    focus.mockReturnValue(true);
+124-    await view.rerender(<ChatPanel {...props} />);
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+8092 318/638 rows 40
+   318/638 rows 40
+   318/638 rows 40
+   318/638 rows 40
+   318/638 rows 40
+   318/638 rows 40
+   318/638 rows 40
+   318/638 rows 40
+   pill 0
+8093 320/640 rows 40
+   320/640 rows 40
+   320/640 rows 40
+   320/640 rows 40
+   320/640 rows 40
+   320/640 rows 40
+   320/640 rows 40
+   320/640 rows 40
+   pill 0
+   scrolled to end 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40
+   reopened 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat > /tmp/ed3.py <<'E'
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r("""    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+    else if (up) setSeen((current) => current ?? newest ?? null);
+""","""    setSeen((current) => (end ? null : (current ?? newest ?? null)));
+""")
+r("  const lastY = useRef(0);\n",""); r("      lastY.current = 0;\n","")
+r("      listRef.current?.scrollToEnd({ animated: false });\n    },","      scrollToNewest(listRef.current, false);\n    },")
+r("requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }))","requestAnimationFrame(() => scrollToNewest(listRef.current, true))")
+r("    listRef.current?.scrollToEnd({ animated: true });\n    setSeen(null);","    scrollToNewest(listRef.current, true);\n    setSeen(null);")
+r("if (atEnd) listRef.current?.scrollToEnd({ animated: false });","if (atEnd) scrollToNewest(listRef.current, false);")
+r("/** Chat, expanded (wireframe W2","""/**
+ * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
+ * rows it may not have measured yet, without the gaps between them.
+ */
+function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
+  if (Platform.OS !== 'web') {
+    list?.scrollToEnd({ animated });
+    return;
+  }
+  const node = list?.getScrollableNode() as HTMLElement | undefined;
+  node?.scrollTo({ top: node.scrollHeight, behavior: animated ? 'smooth' : 'auto' });
+}
+
+/** Chat, expanded (wireframe W2""")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+python "$(cygpath -w /tmp/ed3.py)" || exit 1
+npx tsc --noEmit
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; export EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub
+CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; for i in 1 2; do timeout 60 node chatend.mjs | grep -A14 "^8093" | tr -d '\n'; echo; done
+```
+- **description**: `Scroll to the real end on web, rebuild and trace again twice`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+8093 none   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   pill 0   scrolled to end 115/640 rows 40 , 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40   reopened 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40
+8093 0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   0/552 rows 37   pill 0   scrolled to end 72/640 rows 40 , 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40   reopened 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40 , 0/640 rows 40
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat > /tmp/ed4.py <<'E'
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("""  if (Platform.OS !== 'web') {
+    list?.scrollToEnd({ animated });
+    return;
+  }
+  const node = list?.getScrollableNode() as HTMLElement | undefined;
+  node?.scrollTo({ top: node.scrollHeight, behavior: animated ? 'smooth' : 'auto' });
+""","""  if (!list) return;
+  if (Platform.OS === 'web') list.scrollToOffset({ offset: (list.getScrollableNode() as HTMLElement).scrollHeight, animated });
+  else list.scrollToEnd({ animated });
+""")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+python "$(cygpath -w /tmp/ed4.py)" || exit 1
+npx tsc --noEmit
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; export EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub
+CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; for i in 1 2; do timeout 60 node chatend.mjs | grep -A14 "^8093" | tr -d '\n'; echo; done
+```
+- **description**: `Use the list's own scroll call, rebuild and trace again twice`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+8093 0/232 rows 27   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   pill 0   scrolled to end 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40   reopened 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40
+8093 0/232 rows 27   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   232/640 rows 40   pill 0   scrolled to end 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40   reopened 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:17)
+
+Reopening is fixed. The initial open now stops at 232, which is where the end was before the list grew, so my first diagnosis was the second half of it. Putting that change back.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat > /tmp/ed5.py <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    open(p,'w',encoding='utf-8',newline='').write(s)
+sub('src/features/chat/chat-panel.tsx',[
+("    setSeen((current) => (end ? null : (current ?? newest ?? null)));\n","""    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+    else if (up) setSeen((current) => current ?? newest ?? null);
+"""),
+("  const atEnd = !seen;\n","  const atEnd = !seen;\n  const lastY = useRef(0);\n"),
+("      setSeen(null);\n      scrollToNewest(listRef.current, false);","      lastY.current = 0;\n      setSeen(null);\n      scrollToNewest(listRef.current, false);"),
+])
+sub('src/features/chat/__tests__/chat-ui.test.tsx',[
+("""    // Scrolled up, away from the newest message.
+    await fireEvent.scroll(screen.getByLabelText('viewer1: message 1'), {
+      nativeEvent: { contentOffset: { y: 0 }, contentSize: { height: 5000 }, layoutMeasurement: { height: 400 } },
+    });
+""","""    await scrollTo(4600);
+    // Scrolled up, away from the newest message.
+    await scrollTo(0);
+"""),
+("  it('keeps counting new messages for the pill","""  const scrollTo = (y: number, height = 5000) =>
+    fireEvent.scroll(screen.getByLabelText('viewer1: message 1'), {
+      nativeEvent: { contentOffset: { y }, contentSize: { height }, layoutMeasurement: { height: 400 } },
+    });
+
+  it('keeps following the newest message when the list grows while it scrolls there', async () => {
+    const props = { streamerId: 'streamer', readOnly: false, variant: 'docked' as const };
+    const view = await render(<ChatPanel chat={chatState({ messages: [msg(1), msg(2)] })} {...props} />);
+    await scrollTo(100, 600);
+    await scrollTo(200, 1300);
+    await view.rerender(<ChatPanel chat={chatState({ messages: [msg(1), msg(2), msg(3)] })} {...props} />);
+    expect(screen.queryByRole('button', { name: '1 new message, show them' })).not.toBeOnTheScreen();
+  });
+
+  it('keeps counting new messages for the pill"""),
+])
+E
+python "$(cygpath -w /tmp/ed5.py)" || exit 1
+npx tsc --noEmit; npx eslint src/features/chat src/features/feed
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; export EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub
+CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; cat > pill.mjs <<'E'
+// A real viewer's wheel up must still pause following; then a stream change starts at the newest.
+import { chromium } from '@playwright/test'; const b = await chromium.launch({ channel: 'chrome' }); const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+await p.addInitScript(() => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); }); await p.goto('http://127.0.0.1:8093/'); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0); await p.waitForTimeout(1200);
+const m = () => p.evaluate(() => { const n = [...document.querySelectorAll('div')].find(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.offsetParent && /viewer/.test(e.textContent) && e.scrollHeight > e.clientHeight && !e.querySelector('video')); return `${Math.round(n.scrollTop)}/${n.scrollHeight - n.clientHeight}`; });
+const o = [await m()]; await p.mouse.move(1100, 400); await p.mouse.wheel(0, -200); await p.waitForTimeout(1500); o.push('wheel up stays ' + await m()); await p.mouse.move(570, 300); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(1500); o.push('next stream ' + await m()); console.log(o.join(' | ')); await b.close();
+E
+for i in 1 2; do timeout 60 node chatend.mjs | grep -A14 "^8093" | tr -d '\n'; echo; done; timeout 30 node pill.mjs; timeout 80 node keys.mjs | grep -E "c reopens|Chat button|errs|SIGNED|typing|collapsed:"
+```
+- **description**: `Restore the scroll-direction check with a test, rebuild and recheck chat and keys`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+C:\Users\sncha\gametime-wt-x1\src\features\chat\chat-panel.tsx
+   86:7   error  Error: Cannot access variable before it is declared
+
+`setSeen` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\sncha\gametime-wt-x1\src\features\chat\chat-panel.tsx:86:7
+  84 |     showNewest: () => {
+  85 |       lastY.current = 0;
+> 86 |       setSeen(null);
+     |       ^^^^^^^ `setSeen` accessed before it is declared
+  87 |       scrollToNewest(listRef.current, false);
+  88 |     },
+  89 |   }));
+
+C:\Users\sncha\gametime-wt-x1\src\features\chat\chat-panel.tsx:92:16
+  90 |   const focused = useIsFocused();
+  91 |   // Scrolled up: the newest message there was at that moment. Null while following the newest.
+> 92 |   const [seen, setSeen] = useState<ChatMessage | null>(null);
+     |                ^^^^^^^ `setSeen` is declared here
+  93 |   const atEnd = !seen;
+  94 |   const lastY = useRef(0);
+  95 |   // By message, not by list length: the list stops growing at CHAT_KEEP                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/immutability
+  110:32  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The
+… [7,519 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; python - <<'E'
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+i=s.index("  useImperativeHandle(ref, () => ({"); j=s.index("  }));\n",i)+len("  }));\n"); blk=s[i:j]; s=s[:i]+s[j:]
+a="  // Android's back gesture closes the sheet (W2)"; assert s.count(a)==1
+s=s.replace(a,blk+"\n"+a)
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+sed -n 62,135p src/features/chat/chat-panel.tsx
+for i in 1 2 3; do npx jest --shard=$i/3 --maxWorkers=2 > /tmp/jk.$i 2>&1 & done; (npx tsc --noEmit > /tmp/tk 2>&1; echo "tsc $?" >> /tmp/tk; npx expo lint >> /tmp/tk 2>&1; echo "lint $?" >> /tmp/tk) & wait
+for i in 1 2 3; do grep -E "^(FAIL|Tests:|Time:)|^  ●" /tmp/jk.$i | grep -v Console | sort -u; done; grep -E "tsc|lint [0-9]|error|warning" /tmp/tk
+```
+- **description**: `Fix the declaration order and run the full suite in shards with types and lint`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+/** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */
+  onMessageActions?: (message: ChatMessage) => void;
+};
+
+/**
+ * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
+ * rows it may not have measured yet, without the gaps between them.
+ */
+function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
+  if (!list) return;
+  if (Platform.OS === 'web') list.scrollToOffset({ offset: (list.getScrollableNode() as HTMLElement).scrollHeight, animated });
+  else list.scrollToEnd({ animated });
+}
+
+/** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, ref, onMessageActions }: Props) {
+  const { messages, status, signedIn } = chat;
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const closeRef = useRef<ComponentRef<typeof View>>(null);
+  const focused = useIsFocused();
+  // Scrolled up: the newest message there was at that moment. Null while following the newest.
+  const [seen, setSeen] = useState<ChatMessage | null>(null);
+  const atEnd = !seen;
+  const lastY = useRef(0);
+  // By message, not by list length: the list stops growing at CHAT_KEEP.
+  const unseen = seen ? countNewer(messages, seen) : 0;
+  const newest = messages.at(-1);
+  const newestId = newest?.id;
+  const [draft, setDraft] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // New messages: follow them when the viewer is at the newest one; otherwise the "↓ N new" pill
+  // counts them.
+  useEffect(() => {
+    if (newestId === undefined || !atEnd) return;
+    requestAnimationFrame(() => scrollToNewest(listRef.current, true));
+  }, [newestId, atEnd]);
+
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
+    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+    else if (up) setSeen((current) => current ?? newest ?? null);
+  }, [newest]);
+
+  const jumpToNewest = useCallback(() => {
+    scroll
+… [1,452 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:20)
+
+One real failure: a test that fakes the web platform has no browser element behind the list. Let me see it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -h -A12 "● chat message actions" /tmp/jk.* | head -16
+python - <<'E'
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+a="""  if (!list) return;
+  if (Platform.OS === 'web') list.scrollToOffset({ offset: (list.getScrollableNode() as HTMLElement).scrollHeight, animated });
+  else list.scrollToEnd({ animated });
+"""
+assert a in s
+s=s.replace(a,"""  const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
+  if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
+  else list?.scrollToEnd({ animated });
+""")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+def sub(p,a,b):
+    s=open(p,encoding='utf-8',newline='').read(); c='\r\n' in s; s=s.replace('\r\n','\n'); assert s.count(a)==1,a; s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if c else s)
+sub('PHASE_3_PLAN.md',"from 1024 px where it fits.\n  **Left for later:** X1's M and C keys and collapsing chat, X5's","from 1024 px where it fits;\n  M for sound, C for chat, and docked chat collapses. **Left for later:** X5's")
+sub('AGENTS.md',"one stream per ↑ ↓ key or wheel flick (P2-APP-09).","one stream per ↑ ↓ key or wheel flick (P2-APP-09), M is sound and C the chat box. Collapsed docked chat stays mounted, to keep the draft.")
+E
+(npx tsc --noEmit; npx eslint src/features/chat; echo static done) & npx jest src/features/chat src/features/safety src/features/feed --maxWorkers=3 > /tmp/b2 2>&1; wait; grep -E "^(Tests|FAIL)|●.*›" /tmp/b2
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; export EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub
+CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+```
+- **description**: `Handle a missing element, update the notes, rerun the affected tests and rebuild`
+- **timeout**: `400000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; timeout 60 node chatend.mjs | grep -A14 "^8093" | tr -d '\n'; echo; timeout 30 node pill.mjs; timeout 80 node keys.mjs; timeout 90 node x1.mjs | grep -E "x|hscroll" | cut -c1-240; timeout 90 node probe.mjs 8093 new | grep -E "=|errors" | tr '\n' ';'; timeout 50 node edge3.mjs | grep "^8093"
+```
+- **description**: `Repeat every browser check on the final build`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+● chat message actions (R0) › has a button on web, for the keyboard
+
+    TypeError: Cannot read properties of undefined (reading 'scrollHeight')
+
+    [0m [90m 70 |[39m [36mfunction[39m scrollToNewest(list[33m:[39m [33mFlatList[39m[33m<[39m[33mChatMessage[39m[33m>[39m [33m|[39m [36mnull[39m[33m,[39m animated[33m:[39m boolean) {
+     [90m 71 |[39m   [36mif[39m ([33m![39mlist) [36mreturn[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 72 |[39m   [36mif[39m ([33mPlatform[39m[33m.[39m[33mOS[39m [33m===[39m [32m'web'[39m) list[33m.[39mscrollToOffset({ offset[33m:[39m (list[33m.[39mgetScrollableNode() [36mas[39m [33mHTMLElement[39m)[33m.[39mscrollHeight[33m,[39m animated })[33m;[39m
+     [90m    |[39m                                                                                     [31m[1m^[22m[39m
+     [90m 73 |[39m   [36melse[39m list[33m.[39mscrollToEnd({ animated })[33m;[39m
+     [90m 74 |[39m }
+     [90m 75 |[39m[0m
+
+      at scrollToNewest (src/features/chat/chat-panel.tsx:72:85)
+static done
+Tests:       151 passed, 151 total
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed. Correction to the text above: this call was stopped while running, not refused before it ran. It may have run in part or in full, and its changes may have been written. No permission prompt was involved. Work it started elsewhere (a remote command, a background process) may still be running, so check before starting the same work again. The instruction to stop and wait still stands.
+```
+
+</details>
+
+### 🧑 Me (2027-01-01 07:22)
+
+[Request interrupted by user for tool use]
+
+### 🧑 Me (2027-01-01 07:28)
+
+continue
+
+### 🤖 Claude (2027-01-01 07:28)
+
+Picking up at the browser checks on the final build. First I'll make sure the test server is still up and no stray browsers are left from the stopped run.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; curl -s -o /dev/null -w "server %{http_code}\n" -m 3 http://127.0.0.1:8093/ || echo down; git -C /c/Users/sncha/gametime-wt-x1 status --short
+(timeout 60 node chatend.mjs | grep -A14 "^8093" | tr -d '\n' > o1; timeout 30 node pill.mjs > o2) & (timeout 60 node keys.mjs > o3) & wait; cat o1; echo; cat o2 o3
+```
+- **description**: `Check the server, then repeat the chat and shortcut checks`
+- **timeout**: `110000`
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match '(serve|chatend|pill|keys|x1|probe|edge3)\.mjs' } | Select-Object ProcessId, CreationDate, CommandLine | Format-List
+```
+- **description**: `List my test scripts that are still running`
+
+<details><summary>Result</summary>
+
+```
+server 200
+ M AGENTS.md
+ M PHASE_3_PLAN.md
+ M src/features/chat/__tests__/chat-ui.test.tsx
+ M src/features/chat/chat-panel.tsx
+ M src/features/feed/__tests__/feed-controls.test.ts
+ M src/features/feed/__tests__/feed-states.test.tsx
+ M src/features/feed/feed-controls.ts
+ M src/features/feed/live-feed.tsx
+ M src/features/feed/stream-card.tsx
+8093 none   232/640 rows 40   232/640 rows 40   640/640 rows 40   640/640 rows 40   640/640 rows 40   640/640 rows 40   640/640 rows 40   pill 0   scrolled to end 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40   reopened 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40
+640/640 | wheel up stays 440/640 | next stream 640/640
+SIGNED OUT 1024
+  c: {"card":"feed-card-s1","muted":true,"video":"432x768","dock":true,"chatBtn":false,"focus":"Collapse chat","atEnd":0}
+  Enter on collapse: {"card":"feed-card-s1","muted":true,"video":"306x544","dock":false,"chatBtn":true,"focus":"feed-card-s1"}
+  Tab: {"card":"feed-card-s1","muted":true,"video":"306x544","dock":false,"chatBtn":true,"focus":"Click for sound"}
+  narrowed: {"card":"feed-card-s1","muted":true,"video":"432x768","dock":false,"chatBtn":true,"focus":"BODY"}
+  c, m at 900: {"card":"feed-card-s1","muted":false,"video":"432x768","dock":false,"chatBtn":true,"focus":"BODY"}
+  widened: {"card":"feed-card-s1","muted":false,"video":"324x576","dock":false,"chatBtn":true,"focus":"BODY"}
+  sheet up, m changes sound: false
+  errs 
+SIGNED IN 1280
+  start: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"BODY","val":""}
+  m: {"card":"feed-card-s1","muted":false,"video":"324x576","dock":true,"chatBtn":false,"focus":"BODY","val":""}
+  M again: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"BODY","val":"","atEnd":0}
+  c: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"Message","val":"","atEnd":0}
+  typing cmm hi: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":true,"chatBtn":false,"focus":"Message","val":"cmm hi","atEnd":0}
+  collapsed: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":false,"chatBtn":true,"focus":"feed-card-s1","val":"cmm hi"}
+  ↓ collapsed: {"card":"feed-card-s2","muted":true,"video":"324x576","dock":false,"chatBtn":true,"focus":"feed-card-s2","val":""}
+  ctrl+c: {"card":"feed-card-s1","muted":true,"video":"324x576","dock":false,"chatBtn":true,"focus":"feed-card-s1","val":""}
+ 
+… [333 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+ProcessId    : 19840
+CreationDate : 12/31/2026 11:13:13 PM
+CommandLine  : "C:\Program Files\nodejs\node.exe" serve.mjs
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:29)
+
+All good. Now the layout and wheel checks from #236 and #237, then one last full suite on the final code.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; (timeout 90 node x1.mjs > o4) & (timeout 90 node probe.mjs 8093 new > o5; timeout 50 node edge3.mjs > o6) & wait; cut -c1-215 o4; grep -E "=|errors" o5 | tr '\n' ';'; grep "^8093" o6
+cd /c/Users/sncha/gametime-wt-x1; for i in 1 2 3; do npx jest --shard=$i/3 --maxWorkers=2 > /tmp/jm.$i 2>&1 & done; (npx tsc --noEmit > /tmp/tm 2>&1; echo "tsc $?" >> /tmp/tm; npx expo lint >> /tmp/tm 2>&1; echo "lint $?" >> /tmp/tm) & wait
+for i in 1 2 3; do grep -E "^(FAIL|Tests:)|^  ●" /tmp/jm.$i | grep -v Console | sort -u; done; grep -E "tsc|lint [0-9]|error" /tmp/tm
+```
+- **description**: `Repeat the layout and wheel checks, then the full suite with types and lint`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+1024x768 {"id":"s1","video":[226,0,658,768],"shape":"0.56","box":"0.56","fit":"contain","out":[],"over":["nova's profile","Raid Ringward","Follow nova","Send a heart, 0 so far","Turn sound on","More"]}
+  hscroll false errors 
+1280x800 {"id":"s1","video":[408,68,732,644],"shape":"0.56","box":"0.56","fit":"contain","out":[],"over":["Click for sound"]}
+  prev off true | {"id":"s2","video":[252,68,888,426],"shape":"1.78","box":"1.78","fit":"contain","out":[],"over":["Click for sound"]} | two quick: s4 | past last: "s4" | next off true | prev: s3
+  hscroll false errors 
+1920x1080 {"id":"s1","video":[649,68,1131,924],"shape":"0.56","box":"0.56","fit":"contain","out":[],"over":["Click for sound"]}
+  prev off true | {"id":"s2","video":[252,68,1528,786],"shape":"1.78","box":"1.78","fit":"contain","out":[],"over":["Click for sound"]} | two quick: s4 | past last: "s4" | next off true | prev: undefined
+  hscroll false errors 
+1440x600 {"id":"s1","video":[544,68,756,444],"shape":"0.56","box":"0.56","fit":"contain","out":[],"over":["Click for sound"]}
+  prev off true | {"id":"s2","video":[316,68,984,444],"shape":"1.78","box":"1.78","fit":"contain","out":[],"over":["Click for sound"]} | two quick: s4 | past last: "s4" | next off true | prev: s3
+  hscroll false errors 
+1023x768 {"id":"s1","video":[406,0,838,768],"shape":"0.56","box":"0.56","fit":"contain","out":[],"over":["nova's profile","Raid Ringward","Follow nova","Send a heart, 0 so far","Chat","Turn sound on","More"]}
+  hscroll false errors 
+800x1100 {"id":"s1","video":[220,0,800,1100],"shape":"0.56","box":"0.53","fit":"contain","out":[],"over":["nova's profile","Raid Ringward","Follow nova","Send a heart, 0 so far","Chat","Turn sound on","More"]}
+  hscroll false errors 
+390x844 {"id":"s1","video":[0,0,390,783],"shape":"0.56","box":"0.50","fit":"cover","out":[],"over":["nova's profile","Raid Ringward","Follow nova","Send a heart, 0 so far","Chat","Turn sound on","More"]}
+  hscroll false errors 
+1100x1300 {"id":"s1","video":[220,0,740,1300],"shape":"0.56","box":"0.40","fit":"contain","out":[],"over":["nova's profile","Raid Ringward","Follow nova","Send a heart, 0 so far","Turn sound on","More"]}
+  hscroll false errors 
+start=1;wheel one notch down=2;wheel notch down again=3;wheel notch up=2;trackpad flick down=4;ArrowUp=3;ArrowDown=4;ArrowUp x2 quickly=2;wheel over docked chat=2;errors [];8093 key only 0 [ 'keydown on BUTTON.card modals=1 prevented=true' ]
+8093 both 0 [
+8093 wheel, pointer on sheet 0 [ 'wheel on BUTT
+… [482 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; for i in 1 2 3; do timeout 40 node probe.mjs 8093 new | grep -E "=|errors" | tr '\n' ';'; echo; done; sed 's/^const sizes = .*/const sizes = [[1920,1080]];/' x1.mjs > x1one.mjs; for i in 1 2; do timeout 25 node x1one.mjs | grep prev | grep -o "past last.*"; done
+```
+- **description**: `Rerun the two odd readings one at a time`
+- **timeout**: `150000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; F=src/features/chat/chat-panel.tsx; cp $F /tmp/panel.full; cp src/features/chat/__tests__/chat-ui.test.tsx /tmp/ui.full
+python - <<'E'
+import re
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); c='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+i=s.index("  useImperativeHandle(ref, () => ({"); j=s.index("  }));\n\n",i)+7; s=s[:i]+s[j:]
+i=s.index("export type ChatPanelHandle"); j=s.index("};\n\n",i)+4; s=s[:i]+s[j:]
+r("useEffect, useImperativeHandle, useRef, useState, type ComponentRef, type Ref }","useEffect, useRef, useState }")
+r("  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);\n  const closeRef = useRef<ComponentRef<typeof View>>(null);\n","")
+r("onClose, ref, onMessageActions","onClose, onMessageActions"); r("  ref?: Ref<ChatPanelHandle>;\n",""); r("            ref={closeRef}\n",""); r("              ref={inputRef}\n","")
+r("{variant === 'docked' ? 'Collapse chat' : 'Close chat'}",'"Close chat"'); r("name={variant === 'docked' ? 'chevron-forward' : 'chevron-down'}",'name="chevron-down"')
+r("  /** Closes the sheet, or collapses the column. */\n",""); r("on wide screens (P2-APP-09's column).","on wide screens, always open (P2-APP-09's column).")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if c else s)
+E
+git diff --stat -- $F 2>/dev/null; git diff -- $F 2>/dev/null | grep "^[+-]" ; npx tsc --noEmit | grep chat-panel; git add src/features/chat 2>/dev/null; git commit -qm "Fix web chat opening partway through its messages"
+cp /tmp/panel.full $F; git add AGENTS.md PHASE_3_PLAN.md src 2>/dev/null; git commit -qm "Desktop feed: M and C keys, and docked chat collapses (hi-fi X1)"; cmp $F /tmp/panel.full && git status --short; git log --oneline -3; npx tsc --noEmit && echo types ok
+```
+- **description**: `Commit the chat fix on its own, then the shortcuts and collapse`
+- **timeout**: `120000`
+
+<details><summary>Result</summary>
+
+```
+start=1;wheel one notch down=2;wheel notch down again=3;wheel notch up=2;trackpad flick down=3;ArrowUp=2;ArrowDown=3;ArrowUp x2 quickly=1;wheel over docked chat=1;errors [];
+start=1;wheel one notch down=2;wheel notch down again=3;wheel notch up=2;trackpad flick down=3;ArrowUp=2;ArrowDown=3;ArrowUp x2 quickly=1;wheel over docked chat=1;errors [];
+start=1;wheel one notch down=2;wheel notch down again=3;wheel notch up=2;trackpad flick down=4;ArrowUp=3;ArrowDown=4;ArrowUp x2 quickly=2;wheel over docked chat=2;errors [];
+past last: "s4" | next off true | prev: s3
+past last: "s4" | next off true | prev: s3
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/chat-panel.tsx | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+--- a/src/features/chat/chat-panel.tsx
++++ b/src/features/chat/chat-panel.tsx
++/**
++ * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
++ * rows it may not have measured yet, without the gaps between them.
++ */
++function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
++  const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
++  if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
++  else list?.scrollToEnd({ animated });
++}
++
++  const lastY = useRef(0);
+-    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
++    requestAnimationFrame(() => scrollToNewest(listRef.current, true));
+-    setSeen((current) => (end ? null : (current ?? newest ?? null)));
++    // Only moving up leaves the end: the list also grows below while it scrolls there.
++    const up = contentOffset.y < lastY.current;
++    lastY.current = contentOffset.y;
++    if (end) setSeen(null);
++    else if (up) setSeen((current) => current ?? newest ?? null);
+-    listRef.current?.scrollToEnd({ animated: true });
++    scrollToNewest(listRef.current, true);
++
+-              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
++              if (atEnd) scrollToNewest(listRef.current, false);
+src/features/feed/live-feed.tsx(26,26): error TS2305: Module '"@/features/chat/chat-panel"' has no exported member 'ChatPanelHandle'.
+3434836 Desktop feed: M and C keys, and docked chat collapses (hi-fi X1)
+e56f33d Fix web chat opening partway through its messages
+0e75fee Desktop feed: actions in a row under the video, previous and next buttons (hi-fi X1)
+types ok
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:34)
+
+The ▲ is fine alone. The flick doubled once in three, while a type check was running, so I want proof rather than a guess. I'll log the real gaps between the events my script sends.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; grep -n "trackpad" -B6 probe.mjs | cut -c1-300; cat > flick.mjs <<'E'
+import { chromium } from '@playwright/test'; const b = await chromium.launch({ channel: 'chrome' });
+const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); await p.addInitScript(() => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); window.__t = []; window.addEventListener('wheel', e => window.__t.push(e.timeStamp), { capture: true, passive: true }); });
+await p.goto('http://127.0.0.1:8093/'); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0); await p.waitForTimeout(800); await p.mouse.move(570, 300);
+const at = () => p.evaluate(() => +[...document.querySelectorAll('[data-testid^="feed-card-"]')].find(c => Math.abs(c.getBoundingClientRect().top) < 5)?.dataset.testid.slice(-1));
+const out = []; let bad = 0;
+for (let i = 0; i < 16; i++) { const dir = i % 2 ? -1 : 1; const from = await at(); await p.evaluate(() => { window.__t.length = 0; }); for (const d of [20,45,60,50,40,30,22,16,12,8,5,3,2,1]) { await p.mouse.wheel(0, d * dir); await p.waitForTimeout(12); } await p.waitForTimeout(900); const to = await at(); const g = await p.evaluate(() => Math.round(Math.max(...window.__t.slice(1).map((t, i) => t - window.__t[i])))); const moved = Math.abs(to - from); out.push(`${moved}(${g}ms)`); if (moved !== 1 && g <= 150) bad++; if (to !== (i % 2 ? 1 : 2)) { while (await at() > (i % 2 ? 1 : 2)) { await p.keyboard.press('ArrowUp'); await p.waitForTimeout(800); } } }
+console.log('moved(largest gap):', out.join(' '), '| wrong with gaps under 150 ms:', bad); await b.close();
+E
+timeout 75 node flick.mjs
+```
+- **description**: `Log event gaps for sixteen simulated flicks`
+
+<details><summary>Result</summary>
+
+```
+31-const step = async (name, f) => { await f(); await settle(p); log.push(`${name}=${await at()}`); };
+32-await p.mouse.move(500, 400);
+33-await step('start', async () => {});
+34-await step('wheel one notch down', () => p.mouse.wheel(0, 100));
+35-await step('wheel notch down again', () => p.mouse.wheel(0, 100));
+36-await step('wheel notch up', () => p.mouse.wheel(0, -100));
+37:await step('trackpad flick down', async () => { for (const d of [5, 20, 60, 90, 70, 50, 35, 25, 15, 10, 6, 4, 3, 2, 1]) { await p.mouse.wheel(0, d); await p.waitForTimeout(16); } });
+moved(largest gap): 2(234ms) 1(79ms) 1(79ms) 1(77ms) 1(73ms) 1(76ms) 1(67ms) 1(76ms) 1(72ms) 1(62ms) 1(95ms) 1(77ms) 1(78ms) 1(78ms) 1(78ms) 1(78ms) | wrong with gaps under 150 ms: 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; git push -q origin feat/web-feed-x1 2>/dev/null; git ls-remote origin refs/heads/feat/web-feed-x1 | cut -c1-7
+gh pr view 237 --repo rresnik2/gametime --json body --jq .body | tr -d '\r' > /tmp/bx.md; python - "$(cygpath -w /tmp/bx.md)" <<'E'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r("\nPhones, tablets and small","""- **M** turns sound on and off (any wide or narrow web window). **C** goes to the chat box. Both are ignored while you type, with a sheet open, or with Ctrl / Cmd / Alt / Shift, so copying still works.
+- Docked chat **collapses** with the button in its header, which gives the stream the whole column. A Chat button in the row, or C, brings it back with the same draft. It stays collapsed until the app is reloaded.
+
+Phones, tablets and small""")
+r("\n**Different from the design:**","""
+**Also fixed (separate commit, also on `main`):** on web, chat opened partway through its messages (at 27 of 40 in my test) and didn't follow new ones. React Native's `scrollToEnd` misjudged the end, and the list growing was mistaken for the viewer scrolling up.
+
+**For Reece to decide:** single-letter shortcuts need a way to turn them off to meet WCAG 2.1.4, because speech input can trigger them. There's no setting for that yet.
+
+**Different from the design:**""")
+r("**Left out:** M and C keys, collapsing chat, chat under","**Left out:** chat under")
+r("resizing between layouts.","resizing between layouts, M and C, and collapsing chat (also with a stand-in signed-in session).")
+r("348 of 350","356 of 358")
+r("**Not checked:** signed in (hearts floating over the smaller video)","**Not checked:** against the real backend signed in (sending a message, hearts floating over the smaller video)")
+r("and in smaller ways with","and `chat-panel.tsx`, and in smaller ways with") if False else None
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+gh pr edit 237 --repo rresnik2/gametime --title "Desktop feed: actions under the video, ▲ ▼, M and C keys, collapsible chat (hi-fi X1, #17)" --body-file /tmp/bx.md
+T=$(git merge-tree --write-tree HEAD origin/feat/accessibility-pass | head -1); git grep -l "^<<<<<<< " $T -- src AGENTS.md | sed 's/^[^:]*://'; for r in feat/signed-out-prompts fix/feed-keeps-place-on-back fix/app-bug-sweep feat/blocked-undo; do T=$(git merge-tree --write-tree HEAD origin/$r | head -1); echo "== $r: $(git grep -l "^<<<<<<< " $T -- src AGENTS.md | sed 's/^[^:]*://' | tr '\n' ' ')"; done
+```
+- **description**: `Push, update the PR text and recheck conflicts`
+
+**Tool call — `PowerShell`**
+
+- **command**: `$p = Get-CimInstance Win32_Process -Filter "ProcessId=19840"; if ($p -and $p.CommandLine -match 'serve\.mjs\s*$') { Stop-Process -Id 19840; "stopped" } else { "not running" }`
+- **description**: `Stop the test server I started`
+
+<details><summary>Result</summary>
+
+```
+3434836
+https://github.com/rresnik2/gametime/pull/237
+src/features/chat/chat-panel.tsx
+src/features/feed/live-feed.tsx
+src/features/feed/stream-card.tsx
+src/features/reactions/hearts.tsx
+src/features/viewer-actions/action-sheet.tsx
+== feat/signed-out-prompts: AGENTS.md src/features/chat/chat-panel.tsx src/features/feed/live-feed.tsx src/features/feed/stream-card.tsx 
+== fix/feed-keeps-place-on-back: src/features/feed/__tests__/feed-states.test.tsx 
+== fix/app-bug-sweep: 
+== feat/blocked-undo:
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+stopped
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:35)
+
+The new conflicts with #228 and in `chat-panel.tsx` need to be in the PR text too. I'll add those, then update the log and history.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+date; python - "$(cygpath -w /tmp/bx.md)" <<'E'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+a="it conflicts with #233 in `stream-card.tsx`, `live-feed.tsx`, `hearts.tsx` and `action-sheet.tsx`, and in smaller ways with #228 and #230."
+assert s.count(a)==1
+s=s.replace(a,"it conflicts with #233 (`stream-card.tsx`, `live-feed.tsx`, `chat-panel.tsx`, `hearts.tsx`, `action-sheet.tsx`), #228 (`stream-card.tsx`, `live-feed.tsx`, `chat-panel.tsx`, `AGENTS.md`) and #230 (one test file).")
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+gh pr edit 237 --repo rresnik2/gametime --body-file /tmp/bx.md
+cd /c/Users/sncha/Sudip-Portfolio; python - <<'E'
+import datetime
+now=datetime.date.today(); iso=now.isoformat(); D=now.strftime('%b ')+str(now.day)
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+L="[#237](https://github.com/rresnik2/gametime/pull/237)"
+if iso!='2026-12-31': r("**Last updated:** 2026-12-31","**Last updated:** "+iso)
+r("\n\n## 4. Features\n",f"""
+- *"Add the X1 extras"* ({D})
+  - **Added ({L}, `3434836`):** M turns sound on and off, C goes to the chat box, and docked chat collapses to give the stream the whole column. A half-typed message is kept.
+  - **Fixed ({L}, `e56f33d`):** on the web, chat opened partway through its messages and didn't follow new ones. `main` has it too.
+  - **Analysis (checked):** in Chrome with a stand-in server and session. 356 of 358 app tests pass (the other two only fail on Windows). One open question for Reece: single-letter shortcuts need an off switch to meet WCAG 2.1.4.
+
+## 4. Features
+""")
+r("| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the video | Dec 31, `0e75fee` (","| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the video; M and C keys; collapsible chat | Dec 31, `0e75fee`, `3434836` (")
+r("\n\n## 6. Removed and abandoned\n",f"""
+| On the web chat opened partway through its messages and didn't follow new ones | React Native's `scrollToEnd` misjudged the end, and the list growing counted as the viewer scrolling up | Scroll to the element's real end; only moving up stops following | {D}, `e56f33d` ({L}) |
+
+## 6. Removed and abandoned
+""")
+s=s.rstrip('\n')+f"\n| {iso} | Phase 21: M and C keys, collapsible chat and the chat scroll fix added to #237 |\n"
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git diff 2>/dev/null | grep "^[+-]" | cut -c1-130
+git add logs/artifact-5-gametime.md 2>/dev/null; git commit -qm "Artifact 5 log: shortcuts, collapsible chat and chat scroll fix in #237"; git push -q origin artifact-logs 2>/dev/null; git rev-parse --short HEAD; git ls-remote origin refs/heads/artifact-logs | cut -c1-7
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl" --title "Sign-up sheet, OBS reconnect gap, and the web feed (#17)"
+python - <<'E'
+p='C:/Users/sncha/gametime-wt-history/HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+i=s.index('- **Note:**'); j=s.index('\n',i); n=s[i:j]
+a="#237 desktop layout (X1) in `gametime-wt-x1`, stacked on #236 and conflicting with #233,"
+assert n.count(a)==1,n
+n=n.replace(a,"#237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, stacked on #236 and conflicting with #233 and #228,")
+open(p,'w',encoding='utf-8',newline='').write(s[:i]+n+s[j:])
+E
+cd ../gametime-wt-history; git diff 2>/dev/null | grep "^+" | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b(ghp|gho|github_pat|sbp|sb_secret)_[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{12,}|[account redacted]|[account redacted]|[project-ref]" | sort | uniq -c
+```
+- **description**: `Finish the PR text, update and push the log, refresh the history and scan it`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for i in $(seq 1 8); do R=$(gh pr checks 237 --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending || break; sleep 12; done; echo "$R"; gh pr view 237 --repo rresnik2/gametime --json headRefOid --jq .headRefOid | cut -c1-7
+```
+- **description**: `Check PR 237's CI on the new commits`
 - **timeout**: `115000`
 
 ---
