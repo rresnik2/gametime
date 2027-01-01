@@ -413,6 +413,9 @@ dd .nm-in{font-weight:700}
 .app.stream .side.open{display:flex;position:fixed;right:12px;top:64px;bottom:12px;width:300px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.5)}
 .app.stream .only-narrow{display:inline-block}
 .app.stream .stage .tip{display:none}
+/* the ?session test panel covers the banner and the top right of the map, and its 13 px text can't be
+   read on a phone; the banner already carries its status line. V brings it back for the host. */
+.app.stream .gt-session{display:none}
 .stream-bar{position:absolute;left:50%;top:1.2vw;transform:translateX(-50%);max-width:calc(100% - 24px);box-sizing:border-box;
   background:rgba(8,10,24,.86);border:3px solid rgba(255,255,255,.22);border-radius:14px;padding:.5vw 1.4vw .6vw;
   text-align:center;color:#fff;pointer-events:none;z-index:4;text-shadow:0 2px 0 #000}

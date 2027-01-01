@@ -61,6 +61,48 @@ is happening. Try it: serve `games/` and open
 the repo root (the real simulation runs headless, `test/load-headless.cjs`). The adapter is
 `src/session.js`; `src/session-local.js` simulates the network and draws the session panel.
 
+## Hosting a GameTime stream (host panel)
+
+Press **H** to open the host panel. It opens in **its own window**, so an OBS Window Capture of the
+game window never shows it ([decision 031](../../docs/decisions/031-biosphere-host-panel.md)); allow
+pop-ups for the game's site. In it the streamer signs in with their GameTime account. The game finds
+their live (or pending) stream of The Biosphere Realm, creates or reuses its `game_sessions` row and
+joins the private channel `biosphere:<stream_id>`. Then:
+
+- Viewers' omens arrive from the `biosphere-omen` Edge Function as `{ request_id, viewer_id, kind, kingdom, by }` and go
+  through the session adapter like any viewer action (kingdom and omen from its lists, lightning only
+  with chaos, the engine's cooldown and audience budget). The Chronicle names the viewer exactly as
+  `by` was sent; a `by` that isn't a valid GameTime username is dropped.
+- The page broadcasts `state` (kingdoms, allowed omens, omens on/off, chaos on/off, paused) when it
+  changes and every 15 s, for the app's Omen sheet, and an `omen_result` for each omen.
+- The **Viewer omens** and **Chaos omens** switches save to `game_sessions.omens_enabled` and
+  `chaos_enabled`. A reload keeps the sign-in (this tab only) and the saved switches.
+
+Signed out, offline or with no settings, nothing of this runs and the game plays as before. The
+code: `src/host.js` (omens, state, the connection state machine; no DOM, tested in
+`test/host.test.cjs`), `src/host-supabase.js` (Supabase calls), `src/host-panel.js` (the window),
+`src/host-config.js` (public settings), and supabase-js's browser build in `vendor/` (loaded only
+when the panel is used).
+
+**Settings.** The repo's `src/host-config.js` is empty, so host sign-in is off. `node build-web.mjs`
+writes the public values from `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` into the build (it
+refuses a secret or service-role key). To try it against local Supabase (`npm run db:start` in the
+repo root; `npx supabase status` prints the URL and publishable key):
+
+```sh
+SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_PUBLISHABLE_KEY=<publishable key> node build-web.mjs
+python3 -m http.server 8093 --directory dist/web
+```
+
+Sign in as a local user with a pending or live stream of The Biosphere Realm, then send omens as the
+Edge Function would, from the repo root (local Supabase only: it refuses any other URL):
+
+```sh
+SUPABASE_SERVICE_ROLE_KEY=<service role key> npm run omens:dev -- --stream <stream_id> --kingdom "<a kingdom from the panel>" [--kind harvest] [--count 10] [--spoof]
+```
+
+`--spoof` also sends a name with markup and an omen with no kingdom; the panel lists them as dropped.
+
 ## AI chronicles
 
 Open any kingdom's Realm Codex, go to **History** and press **Ask Claude for a chronicle**. Copy the prompt into Claude, paste the reply back, and the game checks every name, year and citation against the kingdom's recorded events before keeping it. This works on the published page too, because the game itself never calls Claude. To chronicle a whole world at once, use `tools/chronicler`, which runs `claude -p` headless. See [tools/chronicler/README.md](tools/chronicler/README.md).
@@ -175,7 +217,9 @@ press **V**) when streaming:
   line is about 58 px at 1920 wide, about 12 px in the feed card;
 - kingdom labels (22–30 px) and floating texts (20 px and up) are about twice as large;
 - the overview panel folds away (the **Overview** button opens it), so the map gets the width, and the
-  "Tap anywhere to turn on sound" tip is hidden.
+  "Tap anywhere to turn on sound" tip is hidden;
+- the `?session` test panel is hidden too: it covered the banner and the top right of the map, and
+  the banner already says what it says. Press **V** to get it back.
 
 The banner sits at the top because the app draws the streamer's name and title over the bottom of
 the video and its buttons down the right edge. It covers the top of the map, so labels up there can
@@ -202,6 +246,7 @@ code by `tools/cover.html` and deployed at `<production URL>/cover.png` for the 
 | Tray tabs | `1` to `6` |
 | Chronicle | `C` |
 | Stream view (big status banner and labels) | `V`, or `?stream` |
+| Host panel (GameTime streams) | `H` |
 | Close panels | Escape |
 
 ## Project layout
@@ -224,5 +269,8 @@ code by `tools/cover.html` and deployed at `<production URL>/cover.png` for the 
 | `src/stream.js` | GameTime only: the stream view (`?stream` or V) |
 | `cover.png`, `tools/cover.html` | The games list's cover art and the page that draws it |
 | `shots.html` | Dev only: the game at the capture size inside a phone, for readability checks |
+| `src/host.js`, `src/host-supabase.js`, `src/host-panel.js`, `src/host-config.js` | GameTime only: host sign-in, the stream channel and viewer omens (H) |
+| `vendor/` | supabase-js's browser build for the host panel (MIT) |
+| `scripts/send-omens.mjs` | Dev only: sends omens as the service role to local Supabase (`npm run omens:dev`) |
 
 The simulation runs at a fixed rate (20 steps per second at 1x) and the renderer interpolates between steps, so movement stays smooth at any frame rate.

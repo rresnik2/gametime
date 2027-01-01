@@ -41,3 +41,5 @@ and an unrelated project's account.
 - The organization's Root SCP `AdvancedModeRegionRestrictionSecurityControlPolicy` limits member
   accounts to us-east-1, us-east-2 and us-west-2, and in us-west-2 to a list of services. IVS,
   EventBridge and CloudWatch Logs were added to that list on Dec 6, 2026.
+  Secrets Manager and CloudWatch (metrics) are not on it (refused on Dec 14, 2026); the IVS
+  webhook needs both, see [docs/streaming-setup.md](../streaming-setup.md).

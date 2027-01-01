@@ -4,19 +4,29 @@ import { useAuth } from '@/features/auth/session';
 import { getLocalFavorites } from '@/features/favorites/store';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
-import { fetchFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
+import { onBlockChange } from '@/features/safety/api';
+
+import { fetchFeedPage, fetchGameFeedPage, FEED_PAGE_SIZE, onFollowSaved } from './api';
 import { appendPage, applyStreamUpdate, dropEnded, type FeedItem, type FeedMode, type FeedRow } from './feed-list';
 
 export type FeedStatus = 'loading' | 'ready' | 'error' | 'signed-out';
+
+/** A page without the streamers whose last change since it was requested was a block. */
+function withoutBlockedSince(page: FeedRow[], changes: { userId: string; blocked: boolean }[]): FeedRow[] {
+  if (!changes.length) return page;
+  const last = new Map(changes.map((c) => [c.userId, c.blocked]));
+  return page.filter((row) => !last.get(row.streamer_id));
+}
 
 /**
  * The Live tab's list (P2-APP-04): pages of `get_feed` for the mode, kept up to date by Realtime
  * (`streams` is in the publication): viewer counts change and ended streams are marked
  * (P2-VID-03). Signed-out viewers send their device's favorite games (decision 004).
+ * With a `gameId` it's that game's live streams instead, and the mode doesn't matter (P3-APP-09).
  * `live` is false while the Live tab is out of view; the Realtime channel is closed then.
  * The returned object and its functions keep their identity between renders.
  */
-export function useFeed(mode: FeedMode, live = true) {
+export function useFeed(mode: FeedMode, live = true, gameId?: string) {
   const { session, loading: authLoading } = useAuth();
   const signedIn = !!session;
   const [items, setItems] = useState<FeedItem[]>([]);
@@ -25,6 +35,9 @@ export function useFeed(mode: FeedMode, live = true) {
   const [hasMore, setHasMore] = useState(true);
   const loadingMore = useRef(false);
   const generation = useRef(0);
+  // Streamers blocked (true) or unblocked here, in order. A page requested before a block can be
+  // answered after it, so each request leaves out whoever was blocked while it was on its way.
+  const blockLog = useRef<{ userId: string; blocked: boolean }[]>([]);
   // Counts full loads. Each one shows the skeleton and then a new list scrolled to the top, so
   // anything remembered about the old list (the active card) is stale.
   const [listKey, setListKey] = useState(0);
@@ -34,7 +47,7 @@ export function useFeed(mode: FeedMode, live = true) {
     async (kind: 'initial' | 'refresh'): Promise<boolean> => {
       if (authLoading) return false;
       const gen = ++generation.current;
-      if (mode === 'following' && !signedIn) {
+      if (!gameId && mode === 'following' && !signedIn) {
         setItems([]);
         setStatus('signed-out');
         setRefreshing(false);
@@ -46,9 +59,12 @@ export function useFeed(mode: FeedMode, live = true) {
       } else setRefreshing(true);
       try {
         const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
-        const page = await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
+        const asked = blockLog.current.length;
+        const page = gameId
+          ? await fetchGameFeedPage(gameId, null)
+          : await fetchFeedPage({ mode, cursor: null, favoriteGameIds });
         if (gen !== generation.current) return false;
-        setItems(page);
+        setItems(withoutBlockedSince(page, blockLog.current.slice(asked)));
         setHasMore(page.length === FEED_PAGE_SIZE);
         setStatus('ready');
         return true;
@@ -61,7 +77,7 @@ export function useFeed(mode: FeedMode, live = true) {
         if (gen === generation.current) setRefreshing(false);
       }
     },
-    [mode, signedIn, authLoading],
+    [mode, signedIn, authLoading, gameId],
   );
 
   const loadMore = useCallback(async () => {
@@ -71,16 +87,20 @@ export function useFeed(mode: FeedMode, live = true) {
     const gen = generation.current;
     try {
       const favoriteGameIds = signedIn ? [] : await getLocalFavorites();
-      const page = await fetchFeedPage({ mode, cursor: last.next_cursor, favoriteGameIds });
+      const asked = blockLog.current.length;
+      const page = gameId
+        ? await fetchGameFeedPage(gameId, last.next_cursor)
+        : await fetchFeedPage({ mode, cursor: last.next_cursor, favoriteGameIds });
       if (gen !== generation.current) return;
-      setItems((current) => appendPage(current, page));
+      const shown = withoutBlockedSince(page, blockLog.current.slice(asked));
+      setItems((current) => appendPage(current, shown));
       setHasMore(page.length === FEED_PAGE_SIZE);
     } catch (error) {
       console.warn('Loading more of the feed failed', error);
     } finally {
       loadingMore.current = false;
     }
-  }, [items, hasMore, status, mode, signedIn]);
+  }, [items, hasMore, status, mode, signedIn, gameId]);
 
   useEffect(() => {
     // Fetching is the point of this effect; state updates arrive after the request.
@@ -123,6 +143,17 @@ export function useFeed(mode: FeedMode, live = true) {
   // A follow saved anywhere else (a profile page) shows on this feed's cards too.
   useEffect(() => onFollowSaved(setFollowed), [setFollowed]);
 
+  // Blocking a streamer takes their streams out of the feed at once (`get_feed` leaves them out
+  // from the next load); the card on screen gives way to the next one (P3-APP-11).
+  useEffect(
+    () =>
+      onBlockChange((userId, blocked) => {
+        blockLog.current.push({ userId, blocked });
+        if (blocked) setItems((current) => current.filter((i) => i.streamer_id !== userId));
+      }),
+    [],
+  );
+
   /** The player reached the end of the stream (an HLS end tag) before Realtime reported it. */
   const markEnded = useCallback((streamId: string) => {
     setItems((current) => applyStreamUpdate(current, { id: streamId, status: 'ended' }));
@@ -132,7 +163,7 @@ export function useFeed(mode: FeedMode, live = true) {
   const retry = useCallback(() => load('initial'), [load]);
 
   return useMemo(
-    () => ({ items, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
-    [items, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
+    () => ({ items, hasMore, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream }),
+    [items, hasMore, status, listKey, refreshing, refresh, retry, loadMore, markEnded, pruneEnded, setFollowed, showStream],
   );
 }

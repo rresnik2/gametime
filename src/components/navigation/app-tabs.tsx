@@ -1,10 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { TabList, TabSlot, TabTrigger, Tabs, type TabTriggerSlotProps } from 'expo-router/ui';
-import type { ComponentProps } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useEffect, useState, type ComponentProps } from 'react';
+import { Animated, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
+import { useOwnLive } from '@/features/go-live/use-own-live';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { colors, minTouchTarget, radius, sidebarBreakpoint, spacing } from '@/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -95,16 +97,41 @@ function TabButton({ tab, sidebar, isFocused, ...props }: ButtonProps) {
   );
 }
 
-/** Center "+" button. Later it gets a pulsing red-violet ring while the user is live. */
+/**
+ * Center "+" button. While the user is live it gets a pulsing red ring (P3-APP-03), static with
+ * reduced motion, and leads back to the dashboard.
+ */
 function GoLiveButton({ tab, sidebar, isFocused, ...props }: ButtonProps) {
+  const live = useOwnLive();
+  const reducedMotion = useReducedMotion();
+  const [pulse] = useState(() => new Animated.Value(1));
+
+  useEffect(() => {
+    if (!live || reducedMotion) {
+      pulse.setValue(1);
+      return;
+    }
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 0.25, duration: 800, useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 1, duration: 800, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [live, reducedMotion, pulse]);
+
   return (
     <Pressable
       {...props}
       accessibilityRole="tab"
-      accessibilityLabel="Go live"
+      accessibilityLabel={live ? 'Go live, you are live now' : 'Go live'}
       accessibilityState={{ selected: isFocused }}
       style={[styles.tab, sidebar && styles.tabSidebar]}>
       <View style={[styles.goLive, isFocused && styles.goLiveFocused]}>
+        {live ? (
+          <Animated.View testID="go-live-ring" pointerEvents="none" style={[styles.liveRing, { opacity: pulse }]} />
+        ) : null}
         <Ionicons name="add" size={28} color={colors.text} />
       </View>
       {sidebar && <AppText variant="caption">{tab.label}</AppText>}
@@ -164,4 +191,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   goLiveFocused: { borderColor: colors.text },
+  liveRing: {
+    position: 'absolute',
+    top: -6,
+    left: -6,
+    right: -6,
+    bottom: -6,
+    borderRadius: radius.md + 6,
+    borderWidth: 3,
+    borderColor: colors.live,
+  },
 });

@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 10, 2026)
+## Status (updated Dec 23, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -42,70 +42,161 @@ Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded her
   pushed. Both reopened: **not deployed or run against IVS** (needs the IVS channel, #71's secrets
   and the EventBridge destination)
 - [x] **P3-DATA-06 (#58)** games list merged and pushed Dec 8, 2026; reopened for cover art. Ringward's is in #188
-  (migration `20261209000700`, for Reece to push after merging); The Biosphere Realm's comes later
+  (merged Dec 11, 2026; migration `20261209000700` is on the hosted project); The Biosphere Realm's comes later
 
-**In review: Sudip's PRs** (opened or updated Dec 10, 2026; each needs Reece's review. Stacked PRs
-merge bottom first; check each one's base is `main` before merging, see AGENTS.md)
-- [ ] #173 Edge Functions in CI and the deploy runbook (#70)
-- [ ] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
+**Merged Dec 11, 2026** (Sudip's PRs, reviewed and merged by Reece). Their five migrations
+(`20261209000100`, `000200`, `000300`, `000500`, `000700`) are on the hosted project (checked Dec 12,
+2026). **No Edge Function is deployed yet:** `stop-streams`, `ringward-launch`, `biosphere-omen` and the
+updated `video-webhook` wait for Reece (README → "Edge Functions") and the IVS secrets (#180)
+- [x] #173 Edge Functions in CI and the deploy runbook (#70)
+- [x] #174 **P3-VID-03 stream caps (#61, part) and P3-DATA-01 stream housekeeping (#53)** (Dec 9, 2026,
   Phase 3 tickets started early; [decision 028](docs/decisions/028-stream-caps-and-housekeeping.md)):
   Basic low-latency channels (already what `create-live-stream` creates), 720p30 at 2,500 Kbps,
   4 hours per stream; `docs/obs-setup.md` matches. pg_cron job `stream-housekeeping` (every
   minute) ends pending streams after 30 min and live streams past the cap, and asks the new
   `stop-streams` Edge Function (through `pg_net`) to call IVS `StopStream` so OBS is cut off.
   pgTAP tests in `supabase/tests/stream_housekeeping.test.sql`, Node tests for `stop-streams`.
-  **Left:** push the migration, deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
+  **Left:** deploy `stop-streams`, set `STREAM_HOUSEKEEPING_SECRET` and the
   two Vault secrets (steps in decision 028; Reece, or Sudip with approval); a live test that the
   cap really cuts OBS off, and the measured values in `docs/obs-setup.md` (P3-VID-04, after AWS
   verification)
-- [ ] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
+- [x] #184 **Unclaimed broadcasts stopped (follow-up to #60 and #53)** (Dec 9, 2026, decision 028's
   amendment): when a start event finds the streamer has no pending or live stream,
   `apply_stream_event` returns `unclaimed_broadcast` and `video-webhook` calls IVS `StopStream`,
   so OBS started before Go Live, or reconnecting after the cap, isn't billed; a delayed start while
   a stream is pending or live stops nothing. Migration `20261209000500`, pgTAP and Node tests.
   **Left:** `video-webhook` needs the IVS secrets (#71) when deployed; check it in the live test
-- [ ] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
+- [x] #175 **P3-DATA-05 stream summary stats (#57)** (Dec 9, 2026, Phase 3 ticket started early):
   `get_stream_summary(stream_id)` returns duration, peak viewers, new followers during the
   stream, chat and reaction counts, for the streamer only (anyone else gets `42501`). Security
   invoker in `public`, because every table it reads is public. Migration `20261209000200`, pgTAP
-  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. **Left:**
-  push the migration to the hosted project (Reece); the summary screen is P3-APP-04
-- [ ] #176 `ringward-launch` (#107; decision 030) → #179 `biosphere-omen` (#129, stacked)
-- [ ] #180 function secrets and IVS webhook runbook (#71; decision 029, proposed):
+  tests in `supabase/tests/stream_summary.test.sql`, `database.types.ts` updated by hand. The
+  summary screen (P3-APP-04, #42) is #217, stacked on #193
+- [x] #176 `ringward-launch` (#107; decision 030) and #179 `biosphere-omen` (#129)
+- [x] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
+  for OBS, disconnected, time limit) with the stream status behind each, what happens when OBS
+  starts before Go Live (#184 cuts it off; OBS's retry goes live once Go Live is tapped), and an
+  exact screenshot spec. Left: Sudip takes the 10 screenshots
+- [x] #139 Biosphere deploy (#130); left: Reece creates its Vercel project
+- [x] #190 Biosphere stream view for phones (#131) and cover art (#58). Left: the
+  OBS-to-phone run and the 5-second test (Sudip, in person); the `cover_art_url` migration once
+  #130's URL exists
+- [x] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
+  (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
+- [x] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece was away (#191):
+  title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
+  resumes the one already pending or live. The dashboard (#41) is #193
+- [x] **P3-APP-02 stream key and OBS guide (#40)**, Sudip (#192): server and key from
+  `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
+  the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
+- [x] #183 cost check (#88, Phase 4 ticket started early): `docs/cost-usage-check.md`, read-only IVS
+  and Supabase usage scripts, projection to demo day, AWS Budgets steps; left: run it once IVS has
+  usage, Reece checks the budget and spend cap
+
+**Dec 22, 2026 batch:** #177, #180, #181, #198, #199, #201, #204, #210 and #213, each approved by Reece,
+merged as one PR to save Vercel deployments; ticked below. #201's migration `20261221000100` isn't on the
+hosted project yet: merge and push #216's older `20261220000300` first
+
+**Sudip's PRs** (reviewed Dec 11, 2026; stacked PRs merge bottom first, and check each
+one's base is `main` before merging, see AGENTS.md)
+- [ ] **P3-APP-13 chat filter settings (#51), Reece's ticket taken by Sudip Dec 13, 2026 (#203):**
+  `/settings/chat-filters` (hi-fi P6) with the two switches, each saved at once (flips back with "Couldn't save. Try again."
+  on failure), and a "Chat filters for my streams" row in Settings for 16+ accounts. The live
+  dashboard's stream card links there too ("Chat filters", X4)
+- [ ] **P3-APP-06 reactions (#44)**, Reece's ticket taken by Sudip Dec 23, 2026 (#222):
+  `src/features/reactions/` (hi-fi W3). Double-tap the video or tap (or hold) the rail's heart; others' hearts
+  float up over Realtime. **Left:** a run against a real Supabase and a check on a phone (gestures, haptics)
+- [ ] **P3-APP-15 Raid button and sheet (#106)**, Reece's ticket taken by Sudip Dec 23, 2026 (#223):
+  `src/features/raids/` (hi-fi RD1 to RD6). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
+- [ ] **P3-APP-16 Omen button and sheet (#127)**, Reece's ticket taken by Sudip Dec 24, 2026 (#225):
+  `src/features/omens/` (hi-fi OM1 to OM4). Left: a try against a real host and on a phone; the joined landscape view when #93 builds it
+- [ ] **P3-APP-11 report and block (#49), Reece's ticket taken by Sudip Dec 13, 2026 (#202; chat, #198, is in `main`):** report a
+  stream (the rail's new ⋯), a person (⋯ on their profile) or a chat message (long-press) with hi-fi R1–R3's reasons,
+  details and "Also block"; block with B1's confirm; blocked streamers leave the feed and their chat goes at once;
+  Settings (gear on your profile) with Blocked accounts (unblock, Undo), the terms and Log out. The chat filter
+  row is #203 (#51). **Left:** the contact row (#185), the "Blocked nova · Undo" toast, a run against a real Supabase, and a
+  check on an iPhone (Report, Block and View profile open from the menu; the keyboard doesn't cover the details box)
+- [x] **P3-DATA-02 chat filters (#54), Reece's ticket taken by Sudip Dec 13, 2026:** `chat_filters`
+  (built-in list on, links allowed by default; RLS: the streamer's own row only) and an insert trigger on
+  `chat_messages` that refuses filtered messages with "Not sent: blocked by the streamer's chat filters".
+  How the list matches is [decision 034](docs/decisions/034-built-in-chat-filter.md). Migration
+  `20261221000100`, pgTAP tests in `supabase/tests/chat_filters.test.sql`. The settings screen is #51
+- [x] #180 function secrets and IVS webhook runbook (#71 stays open until it's run; decision 029, proposed):
   [docs/streaming-setup.md](docs/streaming-setup.md) and `scripts/streaming-setup/`, run by a person:
   IAM user `gametime-edge-functions` limited to the IVS calls in `_shared/ivs.ts`, the function
-  secrets via `supabase secrets set`, and a new EventBridge rule `gametime-ivs-stream-state` to the
+  secrets via `supabase secrets set`, the deploy of `create-live-stream`, `video-webhook` and
+  `stop-streams`, and a new EventBridge rule `gametime-ivs-stream-state` to the
   `video-webhook` API destination (the spike's rule only logs). Local secrets in
   `supabase/functions/.env` from `.env.example`. Nothing run yet: after AWS verification, Sudip or
   Reece runs the AWS steps and Reece the Supabase step
-- [ ] #182 OBS guide (#68): `docs/obs-setup.md` has the error copy (wrong key or server, waiting
-  for OBS, disconnected, time limit) with the stream status behind each, "tap Go Live before Start
-  Streaming in OBS" (#164's gap), and an exact screenshot spec. Left: Sudip takes the 10 screenshots
-- [ ] #139 Biosphere deploy (#130; Reece creates its Vercel project) → #181 Biosphere host sign-in
-  and omens (#132; decision 031, stacked)
-- [ ] #190 Biosphere stream view for phones (#131) and cover art (#58), stacked on #139. Left: the
-  OBS-to-phone run and the 5-second test (Sudip, in person); the `cover_art_url` migration once
-  #130's URL exists
+- [x] #181 Biosphere host sign-in and omens (#132; decision 031); Sudip ran it end to end on local
+  Supabase on Dec 20, 2026
+- [x] #193 live dashboard (P3-APP-03, #41), merged Dec 22, 2026
+- [ ] #215 End stream also stops the broadcast at IVS (follow-up to #193's review; decision
+  028's Dec 21, 2026 amendment). Migration `20261221000300`; the ones before it are on the hosted project (Dec 24, 2026)
 - [ ] Phase 2's #143 host sign-in (#103) → #145 raids (#104) → #146 online duo (#105, Phase 3,
   draft). #143 and #145 need one local end-to-end run before merging
-- [ ] Phase 4 tickets started early: #177 fallback loop (#79): `scripts/fallback-loop/`, ffmpeg loop
-  to a house account during set hours, off at 2+ real live streams, "replay loop" title on its
-  stream row, Node tests; left: the recording (#81), a house account and a live test. #183 cost
-  check (#88): `docs/cost-usage-check.md`, read-only IVS and Supabase usage scripts, projection to
-  demo day, AWS Budgets steps; left: run it once IVS has usage, Reece checks the budget and spend cap
-- [ ] #188 Ringward final art, title screen and logo, cover art (#63, closes it), feedback effects
-  (#65: left, tuning from playtest #1's findings) and Phase 2's readability pass (#30). Opened Dec 10, 2026
-- [ ] **P3-APP-01 Go Live setup (#39), Reece's ticket taken by Sudip Dec 10, 2026** while Reece is away:
-  title, game picker (favorites first, `?game=` pre-fill), orientation; creates a `pending` stream or
-  resumes the one already pending or live. The key and OBS guide (#40) and dashboard (#41) come next
-- [ ] **P3-APP-02 stream key and OBS guide (#40)**, Sudip, stacked on #39's PR: server and key from
-  `create-live-stream`, show/copy/reset, the seven OBS steps for the picked orientation. Copy is web only;
-  the OBS screenshots (#68) and the D1 values (bitrate, maximum length) are still to come
+- [ ] **P3-APP-09 game page and filtered feed (#47)**, Reece's ticket taken by Sudip Dec 23, 2026
+  (#220): `src/features/games/` (hi-fi D3, D3b, D4). The game's live streams, "Play it" for GameTime's own games,
+  "Add to my games", and "Go live with <game>". A stream opens the feed filtered to the game, starting there.
+  **Left:** a run against a real Supabase and a check on a phone
+- [ ] **P3-APP-08 Discover tab (#46)**, Reece's ticket taken by Sudip Dec 23, 2026 (#219):
+  `src/features/discover/` (hi-fi D1, D1b; wireframe X2). "Live now" row (top 20 by viewers; a card opens the
+  feed at that stream) and the game tiles: originals, then favorites, then by live count. Read again every 30 s
+  while the tab is on screen. Tiles open the game page (#47). **Left:** a run
+  against a real Supabase and a check on a phone
+- [ ] **P3-DATA-03 Discover RPCs (#55)**, Reece's ticket taken by Sudip Dec 20, 2026:
+  `get_discover_games()` for the game tiles and `get_live_streams(game, cursor, page_size)` for the
+  "live now" row and the game page, with the feed's block filtering. Migration `20261221000200`,
+  pgTAP tests in `supabase/tests/discover.test.sql`. **Left:** the Discover tab (#46) and the game
+  page (#47) use them
+- [x] **P3-APP-07 follow and unfollow (#45)**, Reece's ticket taken by Sudip Dec 20, 2026. Most of it
+  shipped with #154 and #156 (the buttons on the feed card, mini-profile and profile, optimistic
+  counts, the Following feed). #210 adds the rest: a light haptic on iOS and Android, one shared
+  `toggleFollow` in `src/features/feed/follow.ts` that ignores a second tap on the same streamer
+  while the first write is in flight, and profile screens that show a follow saved elsewhere.
+  Signed out, follow still opens sign-up; the sign-up sheet is #52
+- [x] **P2-DATA-03 avatars bucket (#20)**, merged Dec 21, 2026 (#212). Reece's ticket (moved to
+  Phase 3 by decision 016) taken by Sudip Dec 20, 2026: public `avatars` bucket, 2 MB, images only,
+  users write only `<their id>/…`.
+  Migration `20261220000200`, pgTAP tests in `supabase/tests/avatars.test.sql`. **Left:** edit
+  profile (#15) uploads to it
+- [x] **P2-APP-07 edit profile (#15)**, Reece's ticket (moved to Phase 3 by decision 016) taken by
+  Sudip Dec 20, 2026 (PR #213): `/profile/edit` (wireframe P3) with photo, username,
+  bio (160) and favorite games (at least 1, decision 023). Photos are cropped square, resized to
+  512 px JPEG and uploaded to `avatars/<id>/<time>.jpg`; a photo that's replaced or never saved is
+  deleted. Save shows the change on every profile on screen at once and rolls back with a message
+  if it fails. The profile row and the games are separate requests: what's saved is tracked after each,
+  so a partial save never deletes the live photo, and the screen can't be left while saving. New native modules `expo-image-picker` and `expo-image-manipulator`: **iOS and
+  Android need a new development build** (EAS, Reece) before Change photo works there
+- [x] #177 fallback loop (#79, Phase 4 ticket started early):
+  `scripts/fallback-loop/`, ffmpeg loop to a house account during set hours, off at 2+ real live
+  streams, "replay loop" title on its stream row, Node tests; left: the recording (#81), a house
+  account and a live test
+- #189 share a stream (#50) was closed unmerged Dec 12, 2026 (cut to v2 by decision 032); its
+  branch `feat/share-stream` stays
 
 Each of these PRs edits PHASE_2_PLAN.md and AGENTS.md, so each merge leaves the next a small
-notes conflict. Decision numbers 020 and 028–031 are taken by them.
+notes conflict.
 
-**Not started:** all of Reece's Phase 3 tickets.
+**In review: Reece's tickets taken by Sudip (Dec 12–13, 2026)**
+- [x] **P3-APP-05 chat (#43)**, Sudip: collapsed overlay (W1), panel (W2) and a docked column from
+  1024 px, history plus Realtime for the card on screen, blocked accounts hidden, the 300-character
+  limit, signed-out and ended states, and a filter's rejection shown to the sender. Built from the
+  wireframes and tokens, then matched to #35's hi-fi (#199): the rail's Chat button, and `colors.primaryText`
+  (#9B82FF, the hi-fi's readable violet). Reece's Dec 21, 2026 review is fixed.
+  **Left:** a check on an Android phone (the keyboard doesn't cover the message box or close after a
+  send; back works with a profile open over the chat), the joined landscape view's lower-left placement (needs #93), long-press → report
+  (#49), and the ☺ emoji picker (the system keyboard has emoji)
+
+**In review: high-fidelity mockups**
+- [x] #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety and raids (Sudip, Dec 13, 2026):
+  [docs/hifi/index.html](docs/hifi/index.html), every checklist item drawn, search results marked v2
+  (decision 032). Proposes three contrast colours (`primaryFill`, `primaryText`, `liveFill`) and a
+  few changes to the built Go Live screens; Reece's answers to the open questions in
+  [docs/hifi/REVIEW.md](docs/hifi/REVIEW.md) decide what the app tickets build
+
+**Not started:** the rest of Reece's Phase 3 tickets.
 
 **Not built, and not in any ticket yet**
 - "Forgot password?" on log-in (carried from PHASE_2_PLAN.md)
@@ -121,7 +212,7 @@ plus the two new S tickets) and Sudip 31, much of Sudip's already in review.
 
 | Week | Tickets |
 |---|---|
-| 6 (Dec 21–25) | **Review Sudip's queue first**, in this order: #173, #174 → #184, #175, #180, #176 → #179, #143 → #145, #139 → #181, #182, #137. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until then every hosted deploy and secret is Reece's), the Biosphere Vercel project (#139). **Tickets:** #186 P3-OPS-05 custom SMTP · #185 P3-APP-17 contact channel · #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety (decision 016: first, the screens below need it) · #54 P3-DATA-02 chat filters · **#43 P3-APP-05 chat** (on seed streams) · **#39 P3-APP-01 Go Live setup** |
+| 6 (Dec 21–25) | **Review Sudip's open PRs first** (the rest merged Dec 11, 2026): #180, #143 → #145, #181, #193, #177. **Admin:** add Sudip to the Supabase org (a Phase 1 leftover; until then every hosted deploy and secret is Reece's), the Biosphere Vercel project (#139). **Tickets:** #186 P3-OPS-05 custom SMTP · #185 P3-APP-17 contact channel · #35 P2-DES-04 hi-fi Go Live, chat, Discover, safety (decision 016: first, the screens below need it) · #54 P3-DATA-02 chat filters · **#43 P3-APP-05 chat** (on seed streams) · **#39 P3-APP-01 Go Live setup** |
 | 7 (Dec 28–Jan 1) | **#40 P3-APP-02 stream key and OBS guide** (copy from #182) · **#41 P3-APP-03 live dashboard** · #42 P3-APP-04 summary (on #175) · #44 P3-APP-06 reactions · #49 P3-APP-11 report and block · #51 P3-APP-13 filter settings · #56 P3-DATA-04 moderation runbook · #52 P3-APP-14 signed-out prompts · #45 P3-APP-07 follow (partly built in #154/#156: check what's left) |
 | 8 (Jan 4–8) | #55 P3-DATA-03 Discover RPCs (game tiles and live counts; no search results) · #46 P3-APP-08 Discover · #47 P3-APP-09 game page · #106 P3-APP-15 Raid sheet · #127 P3-APP-16 Omen sheet · #93 P2-APP-10 landscape join · #72 P3-OPS-03 web smoke test · #69 P3-DES-02 usability test · #73 P3-OPS-04 preview builds (only with Reece's go-ahead: EAS credits) · then #17 web/tablet layout, #15 + #20 edit profile and avatars, #32 hi-fi for the Phase 2 screens |
 

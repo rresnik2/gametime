@@ -26,8 +26,29 @@ export function setSearchParams(params: Record<string, string | undefined>) {
   searchParams = params;
 }
 
+type PreventRemoveCallback = (options: { data: { action: unknown }; repeat: () => void }) => void;
+let preventRemove: { prevent: boolean; callback?: PreventRemoveCallback } = { prevent: false };
+
+/** What `usePreventRemove` last asked for: whether leaving is blocked now. */
+export function isLeavingPrevented() {
+  return preventRemove.prevent;
+}
+
+/**
+ * Tries to leave the screen (a back gesture, or `router.back()`), as the navigator would: if the
+ * screen prevents it, its callback runs, and `repeat` is the returned mock. Otherwise the screen
+ * just goes back.
+ */
+export function leaveScreen(): jest.Mock {
+  const repeat = jest.fn();
+  if (preventRemove.prevent && preventRemove.callback) preventRemove.callback({ data: { action: { type: 'GO_BACK' } }, repeat });
+  else mockRouter.back();
+  return repeat;
+}
+
 export function resetMockRouter() {
   searchParams = {};
+  preventRemove = { prevent: false };
   for (const fn of Object.values(mockRouter)) fn.mockClear();
   mockRouter.canGoBack.mockImplementation(() => false);
 }
@@ -49,6 +70,10 @@ export const expoRouterModule = {
   useRouter: () => mockRouter,
   useLocalSearchParams: () => searchParams,
   useIsFocused: () => true,
+  usePreventRemove: (prevent: boolean, callback?: PreventRemoveCallback) => {
+    preventRemove = { prevent, callback };
+    return () => undefined;
+  },
   Link,
   Redirect,
 };

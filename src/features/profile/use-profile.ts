@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useAuth } from '@/features/auth/session';
-import { setFollowing } from '@/features/feed/api';
+import { onFollowSaved } from '@/features/feed/api';
+import { toggleFollow as saveFollow } from '@/features/feed/follow';
 
 import { fetchProfile, type Profile } from './api';
+import { onProfileEdited } from './edit-api';
 
 type State =
   | { status: 'loading' }
@@ -34,7 +36,6 @@ export function useProfile(
   // A state for another profile (the sheet reopened for someone else, another account signed in)
   // reads as loading, so the previous person never shows for a frame under the new name.
   const state = useMemo<State>(() => (keyed.key === key ? keyed : { status: 'loading' }), [keyed, key]);
-  const [following, setFollowingBusy] = useState(false);
   // Only the latest request may set the state: on a slow network an older response (streamer A's,
   // after the sheet moved on to B) can arrive last.
   const latest = useRef(0);
@@ -67,39 +68,50 @@ export function useProfile(
   }, [load]);
 
   const toggleFollow = useCallback(async () => {
-    if (state.status !== 'ready' || !viewerId || following) return;
+    if (state.status !== 'ready' || !viewerId) return;
     const { profile } = state;
-    const next = !profile.isFollowed;
-    const apply = (followed: boolean) => {
+    await saveFollow(viewerId, profile.id, !profile.isFollowed, (followed) => {
       onFollowChange.current?.(profile.id, followed);
-      setKeyed((s) =>
-        s.status === 'ready' && s.profile.id === profile.id
-          ? {
-              key: s.key,
-              status: 'ready',
-              profile: {
-                ...s.profile,
-                isFollowed: followed,
-                followerCount: s.profile.followerCount + (followed === s.profile.isFollowed ? 0 : followed ? 1 : -1),
-              },
-            }
-          : s,
-      );
-    };
-    apply(next);
-    setFollowingBusy(true);
-    try {
-      await setFollowing(viewerId, profile.id, next);
-    } catch (error) {
-      console.warn('Follow failed', error);
-      apply(!next);
-    } finally {
-      setFollowingBusy(false);
-    }
-  }, [state, viewerId, following]);
+      setKeyed((s) => withFollowed(s, profile.id, followed));
+    });
+  }, [state, viewerId]);
+
+  // A follow saved anywhere else (a feed card, the mini-profile) shows here too: the button and
+  // the follower count.
+  useEffect(() => onFollowSaved((followeeId, followed) => setKeyed((s) => withFollowed(s, followeeId, followed))), []);
+
+  // An edit to this profile (edit profile, P2-APP-07) shows at once, and goes back if it fails.
+  useEffect(
+    () =>
+      onProfileEdited((profileId, edit) =>
+        setKeyed((s) =>
+          s.status === 'ready' && s.profile.id === profileId
+            ? {
+                ...s,
+                profile: { ...s.profile, username: edit.username, bio: edit.bio, avatarUrl: edit.avatarUrl, games: edit.games },
+              }
+            : s,
+        ),
+      ),
+    [],
+  );
 
   const reload = useCallback(() => load(), [load]);
   const refresh = useCallback(() => load({ quiet: true }), [load]);
 
   return { state, reload, refresh, toggleFollow, viewerId, isOwn: state.status === 'ready' && state.profile.id === viewerId };
+}
+
+/** `s` with `profileId` followed or not, its follower count moved by one if that changed. */
+function withFollowed(s: Keyed, profileId: string, followed: boolean): Keyed {
+  if (s.status !== 'ready' || s.profile.id !== profileId || s.profile.isFollowed === followed) return s;
+  return {
+    key: s.key,
+    status: 'ready',
+    profile: {
+      ...s.profile,
+      isFollowed: followed,
+      followerCount: Math.max(0, s.profile.followerCount + (followed ? 1 : -1)),
+    },
+  };
 }

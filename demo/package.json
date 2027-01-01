@@ -1,0 +1,16 @@
+{
+  "name": "gametime-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds demo/moonshot-demo.mp4, GameTime's captioned demo video",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
