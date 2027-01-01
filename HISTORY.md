@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `ce461b0 History: accessibility pass #233 (#74) (2026-12-30)`
-- **Last updated:** 2026-12-31, 18 Claude Code session(s) in this file
-- **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #196, #228 to #234 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Branch when this file was last updated:** `sudip/history`, latest commit `6088458 HISTORY: "Blocked · Undo" (#234) (2026-12-31)`
+- **Last updated:** 2026-12-31, 19 Claude Code session(s) in this file
+- **Most recently active session:** "Finish the sign-up sheet and fix the OBS reconnect gap" (last active 2027-01-01)
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #196, #228 to #235 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -42,6 +42,7 @@ The full step-by-step record follows, oldest session first.
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 | 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 20 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
+| 19 | Finish the sign-up sheet and fix the OBS reconnect gap | 2027-01-01 → 2027-01-01 | 1 |
 
 ## Where each session ended
 
@@ -339,6 +340,16 @@ The full step-by-step record follows, oldest session first.
 **Claude's last message:**
 
 > 323 of 325 pass (the two failures are the known Windows-only legal ones), all CI is green, and the lock is released. Updating the PR text, the log and the history.
+
+### 19. Finish the sign-up sheet and fix the OBS reconnect gap
+
+**First prompt:**
+
+> finish the sign up sheet then work on the OBS gap
+
+**Claude's last message:**
+
+> PR #235 is open. I'll update the log while CI runs.
 
 ---
 
@@ -139120,5 +139131,2101 @@ python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Us
 **Tool call — `mcp__ccd_turn__update_plan`**
 
 - **advance**: `true`
+
+---
+
+## Session: Finish the sign-up sheet and fix the OBS reconnect gap
+
+- Transcript id: `552b0026-2ced-45ba-be4c-9abd2bf5cf3e`
+- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 06:11
+- Git branches seen: `artifact-logs`
+
+### 🧑 Me (2027-01-01 05:59)
+
+finish the sign up sheet then work on the OBS gap
+
+### 🤖 Claude (2027-01-01 05:59)
+
+I'll find where both of these were left off first.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll look up where the sign-up sheet and the OBS gap stand, then finish them in that order.`
+- **scope**: `first_task`
+- **items**:
+
+```
+[
+ {
+  "content": "Find sign-up sheet and OBS gap context",
+  "status": "in_progress"
+ },
+ {
+  "content": "Finish the sign-up sheet",
+  "status": "pending"
+ },
+ {
+  "content": "Work on the OBS gap",
+  "status": "pending"
+ },
+ {
+  "content": "Verify the changes",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; grep -rniE "sign-?\s?up sheet|signup sheet|\bOBS\b" logs/ | cut -c1-500 | tail -40; echo ---MEM; cat ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/gametime-d1-spike-progress.md ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/gametime-pr-handoff-to-reece.md; echo ---WT; git -C /c/Users/sncha/gametime worktree list
+```
+- **description**: `Search logs and memory for the two topics and list GameTime worktrees`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; grep -rniE "sign-?\s?up sheet|signup sheet|OBS gap" --include=*.md --include=*.ts --include=*.tsx --exclude-dir=node_modules . | cut -c1-400 | tail -40; gh issue list --state open --limit 100; gh pr list --state open
+```
+- **description**: `Search GameTime for the topics and list open issues and PRs`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/Sudip-Portfolio; sed -n '/## 8/,$p' logs/artifact-5-gametime.md | cut -c1-900 | head -80`
+- **description**: `Read the GameTime log's current status section`
+
+<details><summary>Result</summary>
+
+```
+logs/artifact-5-gametime.md:220:- **Analysis:** *"so do we pass the d1 spike test? does this mean we can finish those blocked issues now?"* No. The demo proves OBS → phone works through our own stand-in (decision 033), but D1 is about IVS: decision 001 needs IVS's ingest, webhooks and latency numbers, and the channel still can't be created. #59, #60, #61, #62, #71, #79 and #88 (and #41, #67, #80 behind them) stay blocked. What the working demo does unblock is the in-person OBS work: Biosphere'
+logs/artifact-5-gametime.md:221:- *"start on #131 then #30 then #68"*. The demo had ended at 4:00 PM (Ctrl-C), so I checked Biosphere with `shots.html` at phone sizes. My OBS URL had left out `?stream`, so my stream had shown the desktop layout. With `?stream&session`, the simulated session panel covered the right end of the banner and the top right of the map. **Added:** [#204](https://github.com/rresnik2/gametime/pull/204) (`4b58162`, part of #131): the stream view hides that panel (V brings i
+logs/artifact-5-gametime.md:222:- **Analysis:** `record-clip.mjs` records only the canvas, so the Biosphere replay never shows the banner. That's a possible follow-up. #30's browser part was already done in #188, and #68 is ten hand-taken OBS shots with exact specs, so what's left on all three is in person: phone screenshots with OBS streaming Biosphere (`?stream`) and Ringward (portrait), the 5-second test with someone new, and the OBS shots.
+logs/artifact-5-gametime.md:224:- Getting the Biosphere stream right took a few OBS fixes: the output settings hadn't been saved (Apply, then Advanced CBR 2,500 Kbps with 2 s keyframes, so 2 s segments), the Browser source was still at its 800x600 default, and its position was off. OBS also kept a cached `style.css`, so I hid the session panel with Custom CSS. The final frame (banner, the whole map, no panel) is now in [#204](https://github.com/rresnik2/gametime/pull/204) (`f8cd366`), and the st
+logs/artifact-5-gametime.md:227:- Getting Ringward to stream portrait took two tries: the first time OBS's Video settings didn't save, so a portrait page sat in a landscape canvas. Since 5:05 PM it's 720x1280 portrait, with the score, timer and combo clear in the frame. MediaMTX logged segments going from 2 s to 4 s even though OBS is set to 2 s keyframes, so the delay may be a few seconds longer than with Biosphere.
+logs/artifact-5-gametime.md:228:- **Added:** [#205](https://github.com/rresnik2/gametime/pull/205) (closes #30), Ringward through 
+… [20,999 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+./.claude/worktrees/agent-a1b85ef7731bf679c/docs/backlog.md:586:- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+./docs/backlog.md:599:- [ ] Chat, follow, react, report and block open a short sign-up sheet instead of failing
+186	OPEN	[P3-OPS-05] Custom SMTP for auth email	safety, size:S, ws:devops-qa	2026-12-10T21:12:41Z
+185	OPEN	[P3-APP-17] Contact the GameTime team	ws:app, safety, size:S	2026-12-10T21:12:39Z
+131	OPEN	[P3-GAME-07] The Biosphere Realm: stream readability through OBS	size:S, ws:game	2026-11-30T22:55:11Z
+130	OPEN	[P3-GAME-06] The Biosphere Realm: public build and deploy	size:S, ws:game	2026-12-15T02:25:22Z
+105	OPEN	[P2-GAME-08] Online duo partner	size:L, ws:game	2026-12-25T12:24:21Z
+93	OPEN	[P2-APP-10] Join a landscape stream in landscape full screen	ws:app, size:L	2026-11-30T03:09:09Z
+90	OPEN	[P4-OPS-06] Final handover notes	size:S, ws:devops-qa	2026-11-23T07:20:32Z
+89	OPEN	[P4-OPS-05] Demo-day setup and dry runs	size:M, ws:devops-qa, demo	2026-11-23T07:20:35Z
+88	OPEN	[P4-OPS-04] Cost and usage check	size:S, ws:devops-qa	2026-12-08T05:29:09Z
+87	OPEN	[P4-OPS-03] Production release	size:M, ws:devops-qa	2026-11-23T07:20:39Z
+86	OPEN	[P4-OPS-02] Bug bash	size:S, ws:devops-qa	2026-11-23T07:20:41Z
+85	OPEN	[P4-OPS-01] Test plan and regression pass	size:M, ws:devops-qa	2026-11-23T07:20:44Z
+84	OPEN	[P4-DES-03] Store-style screenshots and demo assets	size:S, ws:design, demo	2026-11-23T07:20:46Z
+83	OPEN	[P4-DES-02] Demo script and slides	size:M, ws:design, demo	2026-11-23T07:20:48Z
+82	OPEN	[P4-DES-01] Team streaming schedule	size:S, cold-start, ws:design	2026-11-23T07:20:50Z
+81	OPEN	[P4-GAME-02] Record gameplay for the fallback loop and demo	size:S, cold-start, ws:game, demo	2026-11-23T07:20:52Z
+80	OPEN	[P4-GAME-01] Game bug fixing and freeze	size:M, ws:game	2026-11-23T07:20:54Z
+79	OPEN	[P4-VID-01] Fallback looping stream for gaps	size:M, cold-start, ws:video, demo	2026-12-08T05:29:08Z
+78	OPEN	[P4-DATA-02] Safety verification	safety, size:S, ws:backend	2026-11-23T07:20:59Z
+77	OPEN	[P4-DATA-01] Production streamers and schedule	size:S, cold-start, ws:backend	2026-12-04T01:20:05Z
+76	OPEN	[P4-APP-03] Performance pass	ws:app, size:M	2026-11-23T07:21:04Z
+75	OPEN	[P4-APP-02] Polish pass	ws:app, size:M	2026-11-23T07:21:06Z
+74	OPEN	[P4-APP-01] Accessibility audit and fixes	accessibility, ws:app, size:M	2026-12-31T07:08:57Z
+73	OPEN	[P3-OPS-04] Mid-quarter preview builds	size:S, ws:devops-qa	2026-11-23T07:21:11Z
+72	OPEN	[
+… [2,826 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+## 8. Where it stands / next
+
+**Update (Dec 30):** everything I had in review is merged except [#196](https://github.com/rresnik2/gametime/pull/196) (this history, waiting on Reece) and [#146](https://github.com/rresnik2/gametime/pull/146) (online duo, a draft that now conflicts). The 16+ leak is closed: `20261230000100` is on the hosted project. #52, the sign-up sheet, is waiting on Reece as [#228](https://github.com/rresnik2/gametime/pull/228). Also waiting on Reece: [#229](https://github.com/rresnik2/gametime/pull/229) (#72, the browser test), [#231](https://github.com/rresnik2/gametime/pull/231) (three database fixes) and [#232](https://github.com/rresnik2/gametime/pull/232) (five app fixes). After #231 merges, push its three migrations. Next: a real run of hearts, raids, omens, chat filters, report and block on a phone, and the check on a real iPhone. The web feed losing your place when you go back is fixed in [
+
+**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Once #202 is in: [#222](https://github.com/rresnik2/gametime/pull/222), reactions (#44), with its base switched to `main`. After it, [#223](https://github.com/rresnik2/gametime/pull/223), the Raid button and sheet (#106), the same way. Then [#225](ht
+
+**Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
+
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pus
+… [9,155 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 05:59)
+
+"Sign-up sheet" is PR #228 and "OBS gap" looks like the OBS-reconnect problem logged on Dec 30. Next I'll see what's left on each.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git fetch -q origin; gh pr view 228 --json body,state,mergeable,mergeStateStatus,reviewDecision,reviews,comments,statusCheckRollup,headRefOid,reviewRequests --jq '{state,mergeable,mergeStateStatus,reviewDecision,headRefOid,reviewRequests,body,reviews:[.reviews[]|{a:.author.login,state,body}],comments:[.comments[]|{a:.author.login,body}],checks:[.statusCheckRollup[]|{n:(.name//.context),c:(.conclusion//.state)}]}'; echo; echo INLINE; gh api repos/rresnik2/gametime/pulls/228/comments --jq '.[]|{user:.user.login,path,line,body}'; echo ISSUE; gh issue view 52 --comments --json body,comments --jq '.body,(.comments[]|.author.login+": "+.body)'; git -C ../gametime-wt-52 status -sb; git log --oneline -5 origin/main
+```
+- **description**: `Check PR 228's review, CI and issue checklist`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; sed -n '370,400p' logs/artifact-5-gametime.md; cd /c/Users/sncha/gametime; ls ../gametime-wt-*/ -d | wc -l; git worktree list | grep stream-database; git log --oneline -6 origin/fix/stream-database-bugs; grep -n "028" -A45 docs/decisions.md 2>/dev/null | head -120 || ls docs
+```
+- **description**: `Read the log's Dec 30 entries and decision 028`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; gh pr view 231 --json body,reviews,comments,mergeable --jq '.body,.mergeable,(.reviews[]|.author.login+" "+.state+" "+.body),(.comments[]|.author.login+": "+.body)'; git ls-tree -r --name-only origin/fix/stream-database-bugs supabase docs | grep -vE "seed|\.png"
+```
+- **description**: `Read PR 231 and list Supabase files on its branch`
+
+<details><summary>Result</summary>
+
+```
+{"body":"Closes #52\n\nSigned-out viewers who tap chat, follow, heart, report, block, raid or omen now get a short sign-up sheet (hi-fi W2d) instead of being thrown onto the full sign-up page. After they sign up or log in, the feed goes back to the stream they were on and finishes what they tapped.\n\n**How it works**\n- `askToSignUp({ title, streamId, resume, run })` in `src/features/auth/sign-up-prompt.ts` remembers the action; `SignUpSheet` (mounted in the root layout) shows it.\n- Signing in reloads the feed from the top, so the feed jumps back to `streamId`. Then the heart is sent, chat opens with the message box focused, or the raid/omen sheet opens. Follow and the report/block menu run once, with the new viewer's id.\n- \"Not now\", tapping outside, or leaving the auth screens forgets the action. It's kept in memory only.\n- If the stream ended meanwhile, you land at the top of the feed and nothing is sent. Logging in as the streamer doesn't follow yourself.\n- A feed answer that was read before the follow was saved no longer turns \"Following\" back into \"Follow\".\n- Favorites picked in onboarding already carried over (decision 004), so nothing changed there.\n\nThe Profile tab, Go Live and the Following tab's own Sign up / Log in buttons still go straight to those pages.\n\n**Checked**\n- Typecheck and lint pass. Full app suite: 334 of 336; the two failures are the legal-document comparisons that fail on my Windows PC and pass in CI. 14 new tests cover the sheet and the way back.\n- Tried in the exported web build against a stand-in API. At phone size: heart, raid, follow and the ⋯ menu through log-in, and chat through sign-up → \"Check your email\" → log in. At desktop size: chat through log-in. Also backed out of log-in and logged in later: no heart was sent.\n\n**Not checked:** a real Supabase project, or a phone. On iOS, look at the sheet opening after the mini-profile closes.\n\n**Added after opening:** the sheet can still be tapped while it slides away, so a double tap on \"Log in\" opened two log-in pages and left you on the second one after logging in. Now only the first tap counts, with a test.\n\n**With my other open PRs** (#229, #230, #231, #232): merged together locally, the feature tests pass, apart from the two legal-document ones. In the web build, chat, raid and heart still come back to the right stream and finish. #230 also keeps your stream when you back out of log-in.\n","checks":[{"c":"SUCCESS","n":"App (lint, typecheck, test
+… [6,495 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+- **Fixed (Reece's [#227](https://github.com/rresnik2/gametime/pull/227), approved and merged by me, `0615f1e`):** anyone, signed out included, could ask the API whether a given user is 16 or older. The check now lives in the private schema. I confirmed the hole was open in production with a made-up id. Merging alone didn't close it; the migration had to be pushed (below).
+- **Changed (Reece's [#226](https://github.com/rresnik2/gametime/pull/226), approved and merged by me, `d0bd456`):** the plans and README now match what's in production. Two stale lines about #143 and #145 are left in the plans.
+- **Analysis (checked):** CI passed on both PRs. I didn't run the database tests on my PC.
+- **Analysis (what's next):** #52, signed-out prompts, was waiting on #202 and is free now. Today every signed-out tap opens the full sign-up page, and the ticket wants a short sheet that brings you back and finishes the action. IVS not rechecked: my AWS sign-in has expired.
+- *"Push the migration / Push only 20261230000100 to production, then confirm signed-out calls are refused"*
+  - **Fixed (production):** pushed `20261230000100`, the only migration waiting. A signed-out call to `can_stream` now gets "permission denied" (it answered before). Production's grants refuse signed-in users too and still allow the service role, and the rule for creating a stream uses the private check. I didn't create a real stream in production to try it.
+- *"Build the signed-out prompts and open a PR for Reece"*
+  - **Added:** [#228](https://github.com/rresnik2/gametime/pull/228) (closes #52, `73f374a`, waiting on Reece): tapping chat, follow, heart, report, block, raid or omen while signed out opens a short sign-up sheet. After signing up or logging in, the feed goes back to the same stream and finishes the action. "Not now" or leaving the sign-up pages forgets it.
+  - **Fixed (in the same PR):** a feed that loaded just before a follow was saved no longer turns "Following" back into "Follow".
+  - **Analysis (checked):** 334 of 336 app tests pass on my PC; the other two only fail on Windows. I tried every action except omen and block in the web build against a stand-in API. Not tried on a phone or against real Supabase.
+  - **Analysis (found, not fixed):** on the web, opening a page from the feed and going back puts you at the first stream. The cause is already on `main`.
+- **Fixing that bug the same day** (a separate session, started from the one above)
+  - **Fixed:** [#230](https://github.c
+… [4,861 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Three bugs in the streaming database functions, each fixed by a new migration with a pgTAP test.
+
+| Bug | What went wrong | Fix |
+|---|---|---|
+| Stopping more than 20 streams at once stopped none | Housekeeping sent every channel in one request, and `stop-streams` refuses more than 20 | `20261230000200` sends 20 per request |
+| Starting OBS before tapping Go Live could end the new stream | The webhook stops the early broadcast. Its end event then arrived after Go Live and ended the stream waiting for OBS | `20261230000300` remembers broadcasts no stream took, in `private.unmatched_broadcasts`, and ignores their end |
+| "Usually live" listed people who had never streamed | A cancelled or timed-out Go Live counted as a stream | `20261230000400` leaves out streams that never started |
+
+It also corrects the plan notes: #143 and #145 are merged.
+
+**After merging:** push the three migrations to the hosted project. No function needs redeploying: the only change there is a comment.
+
+**Checked:** CI's Database job runs the new tests. I couldn't run them on my PC. **Not checked:** real IVS.
+
+**Known limit:** several stop requests at once can exceed IVS's 5 calls a second. The ones it refuses are asked for again a minute later.
+
+**Found, not fixed:** if OBS reconnects and its new start event arrives before the old broadcast's end event, the new broadcast can keep running with no stream attached, which costs money. Stopping a channel stops whatever is on it, so the fix needs a decision under 028.
+
+MERGEABLE
+rresnik2 COMMENTED **Automated review** (daily PR check, run under Reece's login). Comment only: this is not an approval and does not count as Reece's review.
+
+**No serious findings.**
+
+- The three migrations sort after the newest one on `main` (`20261230000100`), `private.unmatched_broadcasts` has RLS on with no client grants, and each fix has pgTAP tests. The Database job passed on this commit.
+- **Known gap, stated in the PR:** if OBS reconnects and the new start arrives before the old end, the new broadcast can run with no stream attached and keep costing money. It needs a decision under 028 and has no ticket linked here, so it's worth filing one.
+- **Notes:** the Status heading in `PHASE_3_PLAN.md` still says Dec 28, 2026; `AGENTS.md` asks for it to be updated with the section.
+- **After merging:** the migrations still have to be pushed to the hosted project by a person.
+- **Merging:** no conflict with `main` or the other open non-draft PRs.
+
+_Generated with 
+… [2,988 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:00)
+
+Clear targets now. The sign-up sheet has one open review finding: reporting a chat message loses your stream. The OBS gap is recorded in #231 as needing a decision.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; git status --short | head; git log --oneline -3; cat src/features/safety/safety-provider.tsx src/features/auth/sign-up-prompt.ts; grep -rn "openMenu\|openReport\|ReportTarget\|useSafety" src app --include=*.ts --include=*.tsx | grep -v "safety-provider.tsx"; ls src/features/safety src/features/auth src/features/chat
+```
+- **description**: `Read the safety provider, sign-up prompt and their callers`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git config --get-all remote.origin.fetch; git fetch origin "+refs/heads/fix/stream-database-bugs:refs/remotes/origin/fix/stream-database-bugs"; git log --oneline -5 origin/fix/stream-database-bugs; git diff --stat origin/main...origin/fix/stream-database-bugs; grep -rln "028" docs --include=*.md; ls supabase/functions supabase/functions/* supabase/tests* | head -80
+```
+- **description**: `Fetch PR 231's branch and locate streaming code and decision 028`
+
+<details><summary>Result</summary>
+
+```
+8bafe03 Sign-up sheet: only the first tap counts while it slides away
+73f374a Sign-up sheet that finishes what you tapped (P3-APP-14, #52)
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/session';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
+import { useAfterDismiss } from '@/hooks/use-after-dismiss';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import {
+  blockUser,
+  fileReport,
+  REPORT_DETAILS_MAX,
+  REPORT_REASONS,
+  reportTitle,
+  type ReportReason,
+  type ReportTarget,
+  type SafetyUser,
+} from './api';
+
+type ActionsOptions = { onViewProfile?: () => void };
+
+type Safety = {
+  /** The ⋯ menu for a stream (W4), a chat message (R0) or a profile: report, block, view profile. */
+  openActions: (target: ReportTarget, options?: ActionsOptions) => void;
+  /** The report flow (R1 → R2 → R3). */
+  report: (target: ReportTarget) => void;
+  /** "Block nova?" (B1). */
+  block: (user: SafetyUser) => void;
+};
+
+const SafetyContext = createContext<Safety | null>(null);
+
+type Open =
+  | { kind: 'actions'; target: ReportTarget; options: ActionsOptions }
+  | { kind: 'report'; target: ReportTarget }
+  | { kind: 'block'; user: SafetyUser }
+  | null;
+
+/**
+ * Report and block (P3-APP-11), from anywhere in the app: one menu, one report flow and one block
+ * dialog, so every place that offers them (the feed's ⋯, a chat message, a profile) behaves the
+ * same. Signed-out viewers get the sign-up sheet first, then what they opened. Screens that show people learn about a
+ * block through `onBlockChange` (./api).
+ *
+ * All of it is one `Modal` whose contents change: iOS can refuse to present a modal while another
+ * is closing, so going from the menu to a report must not close one and open another.
+ */
+export function SafetyProvider({ children }: { children: ReactNode }) {
+  const { session } = useAuth();
+  const viewerId = session?.user.id ?? null;
+  const [open, setOpen] = useState<Open>(null);
+  const close = useCallback(() 
+… [18,468 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
++refs/heads/main:refs/remotes/origin/main
+From https://github.com/rresnik2/gametime
+ * [new branch]      fix/stream-database-bugs -> origin/fix/stream-database-bugs
+ea39918 Notes: #143 and #145 are merged
+f895528 Usually live: leave out streams that never went live
+5f7e220 Don't let a stopped broadcast's end event end a new Go Live
+2db71d7 Ask stop-streams for at most 20 channels at a time
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+ PHASE_2_PLAN.md                                    |  13 ++-
+ PHASE_3_PLAN.md                                    |   7 +-
+ docs/decisions/028-stream-caps-and-housekeeping.md |   4 +-
+ supabase/functions/video-webhook/handler.ts        |   2 +-
+ .../20261230000200_stop_streams_in_batches.sql     |  49 +++++++++
+ .../20261230000300_unmatched_broadcast_ends.sql    | 117 +++++++++++++++++++++
+ .../20261230000400_usually_live_went_live.sql      |  67 ++++++++++++
+ supabase/tests/end_stream_stops_broadcast.test.sql |  18 +++-
+ supabase/tests/feed.test.sql                       |  14 ++-
+ supabase/tests/stream_events.test.sql              |  34 +++++-
+ 10 files changed, 309 insertions(+), 16 deletions(-)
+ls: cannot access 'supabase/functions': No such file or directory
+ls: cannot access 'supabase/functions/*': No such file or directory
+supabase/tests:
+game_sessions.test.sql
+rls.test.sql
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; grep -n "safety\.\|openActions\|askToSignUp" -B3 -A8 src/features/feed/live-feed.tsx | sed -n 1,140p; echo ------; grep -rn "safety.openActions\|safety.report\|safety.block" src/features/profile/full-profile.tsx; sed -n 1,60p src/features/safety/__tests__/safety.test.tsx; ls src/features/auth/__tests__ src/features/feed/__tests__; grep -n "signed out\|sign-up\|askToSignUp\|streamId" -i src/features/safety/__tests__/*.tsx src/features/feed/__tests__/*.tsx src/features/auth/__tests__/*sign-up* | head -60
+```
+- **description**: `See how the feed opens the report menu and existing tests`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; B=origin/fix/stream-database-bugs; git show $B:docs/decisions/028-stream-caps-and-housekeeping.md; git show $B:supabase/migrations/20261230000300_unmatched_broadcast_ends.sql; git show $B:supabase/functions/video-webhook/handler.ts; git show $B:supabase/tests/stream_events.test.sql; git ls-tree -r --name-only $B supabase/functions supabase/migrations; git grep -ln "stop_requested\|stop-streams\|stop_streams" $B
+```
+- **description**: `Read decision 028, the webhook and its stream event SQL`
+
+<details><summary>Result</summary>
+
+```
+23-import { Button } from '@/components/ui/button';
+24-import { LivePill } from '@/components/ui/live-pill';
+25-import { useAuth } from '@/features/auth/session';
+26:import { askToSignUp, forgetPendingAction, usePendingAction, type StreamAction } from '@/features/auth/sign-up-prompt';
+27-import { ChatPanel } from '@/features/chat/chat-panel';
+28-import { useChat } from '@/features/chat/use-chat';
+29-import { MiniProfileSheet } from '@/features/profile/mini-profile-sheet';
+30-import type { ChatMessage } from '@/features/chat/chat-list';
+31-import { onBlockChange } from '@/features/safety/api';
+32-import { useSafety } from '@/features/safety/safety-provider';
+33-import { useReactions } from '@/features/reactions/use-reactions';
+34-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+--
+219-    return () => clearTimeout(timer);
+220-  }, [resume, onResumed]);
+221-  const signUpToChat = useCallback(
+222:    () => askToSignUp({ title: 'Sign up to chat', streamId: activeStreamId, resume: 'chat' }),
+223-    [activeStreamId],
+224-  );
+225-
+226-  useEffect(() => {
+227-    const target = pendingJump.current;
+228-    if (!target || !height) return;
+229-    const index = items.findIndex((i) => i.stream_id === target);
+230-    if (index === -1) return;
+--
+239-  const safety = useSafety();
+240-  const openStreamActions = useCallback(
+241-    (item: FeedItem) =>
+242:      safety.openActions(
+243-        { type: 'stream', streamId: item.stream_id, user: { id: item.streamer_id, username: item.streamer_username } },
+244-        { onViewProfile: () => openProfile(item) },
+245-      ),
+246-    [safety, openProfile],
+247-  );
+248-  const openMessageActions = useCallback(
+249-    (m: ChatMessage) =>
+250:      safety.openActions(
+251-        { type: 'chat_message', messageId: m.id, user: { id: m.user_id, username: m.username } },
+252-        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },
+253-      ),
+254-    [safety],
+255-  );
+256-
+257-  // The list as last rendered, for work that runs after a delay (settle).
+258-  const itemsRef = useRef(items);
+--
+349-  const follow = useCallback(
+350-    (item: FeedItem) => {
+351-      if (!session) {
+352:        askToSignUp({
+353-          title: `Sign up to follow ${item.streamer_username}`,
+354-          streamId: item.stream_id,
+355-          run: (id) => followAfterSignUp(id, item.streamer_id),
+356-        });
+357-        return;
+358-      }
+359-      toggleFollow(session.u
+… [5,377 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+<persisted-output>
+Output too large (33.5KB). Full output saved to: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tool-results\b07r7m712.txt
+
+Preview (first 2KB):
+# 028. Stream caps (Basic, 720p, 4 hours) and cutting off over-cap broadcasts
+
+- **Status:** Decided. Not yet tried against IVS: the AWS account is waiting on verification
+- **Date:** Dec 9, 2026 (amended the same day: unclaimed broadcasts, and Dec 21, 2026: End stream, below)
+- **Decided by:** Sudip (owner of P3-VID-03 #61 and P3-DATA-01 #53); Reece reviews in the PR
+
+## Context
+Risk #2 in the product plan is streaming cost. Decision 001 picked Amazon IVS on a budget of
+about 125 broadcast hours for the quarter (4 streamers × 3 h a week × 10 weeks, plus a 5-hour
+demo day), costed on a **Basic** channel, and left the channel type and the caps to #61.
+#53 needs a duration cap to end live streams whose end event never arrives.
+
+Facts from the IVS docs (low-latency user guide, "Streaming configuration" and "Service quotas",
+read Dec 9, 2026):
+- A Basic channel doesn't transcode: viewers get the streamer's one rendition. Its input is capped
+  at 3.5 Mbps above 480p (up to 1080p) and 1.5 Mbps at 480p; over the cap the stream "probably
+  will disconnect immediately". This cap is enforced by IVS, not by us.
+- IVS takes H.264 video and AAC-LC audio (96–320 Kbps, 44.1 or 48 kHz), asks for CBR and a
+  2-second keyframe interval (stream start takes about 6–7 s at 2 s), and accepts up to 60 fps.
+- Ingest is `rtmps://<ingest endpoint>:443/app/` with a stream key like `sk_us-west-2_…`.
+- IVS has **no maximum broadcast length** setting or quota. A broadcast runs, and is billed, until
+  OBS stops or someone calls `StopStream`.
+
+## Decision
+**Caps**
+- **Channel type Basic, latency mode Low.** `create-live-stream` already creates every channel
+  this way (`createChannel` in `supabase/functions/_shared/ivs.ts`, checked by `ivs.test.ts`).
+- **720p30 output at 2,500 Kbps video CBR + 128 Kbps AAC audio**, 2-second keyframes, H.264
+  Main. About 2.6 Mbps in all, so OBS's bitrate swings stay under Basic's 3.5 Mbps. The canvas
+  follows decision 011; `docs/obs-setup.md` has the settings.
+...
+</persisted-output>
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; cat src/features/auth/__tests__/sign-up-prompt.test.tsx; grep -n "onMessageActions\|openMessageActions\|messageActions" -r src | head; grep -n "accessibilityLabel\|onLongPress" src/features/chat/*.tsx | head -30
+```
+- **description**: `Read the sign-up prompt tests and how chat opens message actions`
+
+**Tool call — `Bash`**
+
+- **command**: `cat "/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tool-results/b07r7m712.txt" | sed -n 38,330p`
+- **description**: `Read the rest of decision 028 and the webhook migration`
+
+**Tool call — `Bash`**
+
+- **command**: `cat "/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tool-results/b07r7m712.txt" | sed -n '331,$p'`
+- **description**: `Read the webhook handler, tests and file list`
+
+<details><summary>Result</summary>
+
+```
+**Housekeeping (#53)**
+- pg_cron job `stream-housekeeping` runs `private.run_stream_housekeeping()` every minute, like
+  decision 027's viewer counts. It ends pending streams older than 30 minutes and live streams
+  past the cap (only those with a provider session, `playback_id`, so the local seed's live
+  streams stay live). Each step only updates rows that still match, so it is idempotent.
+- **Cutting off the broadcast at IVS:** the same run sends the over-cap channel ARNs through
+  `pg_net` to a new Edge Function, `stop-streams`, which calls the existing `stopStream` in
+  `_shared/ivs.ts`. It is refused without the header `x-gametime-housekeeping-secret`.
+  The job keeps asking for 10 minutes after the cut-off (`private.provider_stop_window()`), which
+  retries a failed call and also catches OBS's automatic reconnect, unless the streamer has
+  started a new stream in the app since. `StopStream` on an idle channel is a no-op.
+
+## Why
+- **pg_net to an Edge Function** keeps the AWS keys in one place (function secrets, #71) and
+  reuses the signed IVS client that already has tests. Rejected:
+  - calling IVS from SQL: SigV4 signing in plpgsql, and the AWS secret in Vault as well;
+  - an EventBridge Scheduler or Lambda in AWS: a second place for the rules, and AWS changes we
+    can't make while the account is unverified;
+  - rotating the stream key at the cap: it does stop OBS for good, but the streamer then has to
+    paste a new key, which breaks decision 006's persistent key;
+  - a cron Edge Function that does everything: the rules then aren't in SQL, where the pgTAP tests
+    cover the rest of the lifecycle (`apply_stream_event`).
+- A shared secret header matches `video-webhook`; the function only stops channels, so the worst
+  a leaked secret does is end broadcasts early.
+
+## Consequences
+- **Setup, before the job can stop anything on the hosted project (Reece, or Sudip with
+  approval):**
+  1. Push the migration (`npx supabase db push --remote`); it enables `pg_net` and schedules the
+     job. Without the next steps the job still ends rows but sends nothing.
+  2. Make a random secret (for example `openssl rand -hex 32`) and keep it in a password manager.
+  3. Set it as a function secret: `npx supabase secrets set STREAM_HOUSEKEEPING_SECRET=[redacted]`
+     (the IVS secrets from #71 are needed too).
+  4. Deploy: `npx supabase functions deploy stop-streams` (`verify_jwt = false` comes from
+     `config.toml`).
+  5. In the SQL editor, store the same secre
+… [13,422 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+
+import AuthLayout from '@/app/auth/_layout';
+import { leaveAuth } from '@/features/auth/finish';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
+import { LiveFeed } from '@/features/feed/live-feed';
+import { FullProfile } from '@/features/profile/full-profile';
+import { mockRouter } from '@/test/expo-router';
+import { feedRow, usuallyLiveRow } from '@/test/fixtures';
+import { renderWithApp } from '@/test/render';
+import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
+
+jest.mock('@/lib/supabase', () => jest.requireActual('@/test/supabase').supabaseModule);
+jest.mock('expo-router', () => {
+  const { expoRouterModule } = jest.requireActual('@/test/expo-router');
+  return { ...expoRouterModule, Stack: Object.assign(() => null, { Screen: () => null }) };
+});
+jest.mock('@/features/player/stream-player', () => {
+  const { View } = jest.requireActual('react-native');
+  const { createElement } = jest.requireActual('react');
+  return {
+    StreamPlayer: ({ uri, active }: { uri: string; active: boolean }) =>
+      createElement(View, { testID: `player:${uri}:${active ? 'playing' : 'paused'}` }),
+  };
+});
+
+const ME = 'me';
+const FIRST = feedRow({ stream_id: 's1', streamer_id: 'nova-id', streamer_username: 'nova', playback_url: 'https://x.test/1.m3u8' });
+const SECOND = feedRow({ stream_id: 's2', streamer_id: 'kq-id', streamer_username: 'kartqueen', playback_url: 'https://x.test/2.m3u8' });
+const HEIGHT = 844;
+
+const button = (name: string | RegExp) => screen.getByRole('button', { name });
+const press = async (name: string | RegExp) => fireEvent.press(button(name));
+const playing = (n: number) => screen.findByTestId(`player:https://x.test/${n}.m3u8:playing`, {}, { timeout: 3000 });
+const saved = (table: string) => fakeSupabase.calls.from.filter((q) => q.table === table && q.action === 'insert').map((q) => q.values);
+const layout = async () =>
+  fireEvent(await screen.findByLabelText('Loading streams'), 'layout', {
+    nativeEvent: { layout: { x: 0, y: 0, width: 390, height: HEIGHT } },
+  });
+
+/** The feed, signed out, on its second stream. */
+async function watchSecond() {
+  await renderWithApp(<LiveFeed />);
+  await layout();
+  await playing(1);
+  await fireEvent.scroll(screen.getByTestId('feed-list'), {
+    nativeEvent: { contentOffset: { y: HEIGHT, x: 0 }, contentSize: { height: HEIGHT * 3, width: 390 }, layoutMeasurement: { height: HEIGHT, width: 3
+… [9,599 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+typeof detail !== 'object' ||
+    detail === null ||
+    typeof detail.event_name !== 'string' ||
+    typeof detail.stream_id !== 'string' ||
+    !detail.stream_id
+  ) {
+    return { ok: false };
+  }
+  const event = EVENTS[detail.event_name];
+  if (!event) return { ok: true, event: null, name: detail.event_name };
+  return {
+    ok: true,
+    name: detail.event_name,
+    event: { channelId: resources[0], event, sessionId: detail.stream_id, at: e.time },
+  };
+}
+
+export async function handle(request: Request, deps: Deps): Promise<Response> {
+  if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' });
+  if (!(await secretsMatch(request.headers.get(SECRET_HEADER), deps.secret))) {
+    return json(401, { error: 'unauthorized' });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { error: 'bad_request' });
+  }
+  const parsed = parseEvent(body);
+  if (!parsed.ok) return json(400, { error: 'bad_request' });
+  if (!parsed.event) return json(200, { outcome: 'ignored', event_name: parsed.name });
+
+  try {
+    const outcome = await deps.applyEvent(parsed.event);
+    deps.log(`${parsed.event.event} ${parsed.event.sessionId} on ${parsed.event.channelId}: ${outcome}`);
+    if (outcome === UNCLAIMED) {
+      // Only a start can be unclaimed. A failed stop is a 500 below, so EventBridge retries; the
+      // retry finds the same outcome unless the streamer has tapped Go Live since.
+      await deps.stopBroadcast(parsed.event.channelId);
+      return json(200, { outcome, stopped: true });
+    }
+    return json(200, { outcome });
+  } catch (error) {
+    // A 5xx makes EventBridge retry, and the database function is idempotent.
+    deps.log(`video-webhook failed for ${parsed.event.sessionId}`, error);
+    return json(500, { error: 'internal_error' });
+  }
+}
+-- apply_stream_event (P3-VID-02, #60): the stream lifecycle the video webhook drives.
+-- Run with `npm run db:test` (needs the local stack). Uses scroller (...b006, adult, not live).
+begin;
+select plan(36);
+
+-- scroller's ingest, as create-live-stream stores it.
+insert into public.stream_keys (user_id, provider, provider_stream_id, stream_key, ingest_url, playback_url)
+values (
+  '00000000-0000-4000-b000-000000000006', 'ivs', 'arn:test:channel/scroller', 'sk_test_scroller',
+  'rtmps://test.global-contribute.live-video.net:443/app/', 'https://test.playback.live-video.net/scroller.m3u8'
+);
+
+create temporary table current_stream as select null::uuid as
+… [13,287 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:01)
+
+The sign-up fix is small: the feed knows which stream the chat belongs to and just doesn't pass it on. I'll write the failing test first.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; python - <<'E'
+p='src/features/auth/__tests__/sign-up-prompt.test.tsx'
+s=open(p,encoding='utf-8').read()
+a="  it('opens the raid sheet', async () => {"
+assert s.count(a)==1
+s=s.replace(a,"""  it('opens the menu for a chat message, on the stream it was sent in', async () => {
+    fakeSupabase.onTable('chat_messages', {
+      data: [{ id: 42, stream_id: 's2', user_id: 'troll-id', body: 'free skins', created_at: '2026-12-30T00:00:00Z', profiles: { username: 'troll_42' } }],
+    });
+    await watchSecond();
+    await press('Chat');
+    await fireEvent(await screen.findByLabelText(/free skins/), 'longPress');
+    expect(screen.getByRole('header', { name: 'Sign up to report or block troll_42' })).toBeOnTheScreen();
+    await press('Sign up');
+    await signIn();
+    expect(await screen.findByText('Report message')).toBeOnTheScreen();
+    await playing(2);
+  });
+
+"""+a)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+git diff --stat; cat src/features/chat/api.ts | head -60; npx jest src/features/auth/__tests__/sign-up-prompt.test.tsx 2>&1 | tail -70
+```
+- **description**: `Add a failing test for the chat-message case and run it`
+- **timeout**: `300000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker info --format '{{.ServerVersion}}' 2>&1 | tail -1; cat ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/gametime-local-supabase.md; cd /c/Users/sncha/gametime; for b in $(git ls-remote --heads origin | awk '{print $2}'); do :; done; gh pr diff 234 --name-only; gh pr diff 233 --name-only | head -60; grep -n '"' package.json | grep -iE "db:|test|supabase"
+```
+- **description**: `Check Docker, local Supabase notes and files in neighbouring PRs`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'src/features/auth/__tests__/sign-up-prompt.test.tsx', LF will be replaced by CRLF the next time Git touches it
+ src/features/auth/__tests__/sign-up-prompt.test.tsx | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+import { getSupabase } from '@/lib/supabase';
+
+import { CHAT_HISTORY, type ChatMessage } from './chat-list';
+
+type Author = { username: string; avatar_url: string };
+
+type MessageRow = {
+  id: number;
+  stream_id: string;
+  user_id: string;
+  text: string;
+  created_at: string;
+  profiles?: { username: string; avatar_url: string | null } | null;
+};
+
+const MESSAGE_COLUMNS = 'id, stream_id, user_id, text, created_at, profiles(username, avatar_url)';
+
+function toMessage(row: MessageRow): ChatMessage {
+  return {
+    id: row.id,
+    stream_id: row.stream_id,
+    user_id: row.user_id,
+    text: row.text,
+    created_at: row.created_at,
+    username: row.profiles?.username ?? '',
+    avatar_url: row.profiles?.avatar_url ?? '',
+  };
+}
+
+/** The stream's newest CHAT_HISTORY messages, oldest first. Chat is public to read. */
+export async function fetchRecentMessages(streamId: string): Promise<ChatMessage[]> {
+  const { data, error } = await getSupabase()
+    .from('chat_messages')
+    .select(MESSAGE_COLUMNS)
+    .eq('stream_id', streamId)
+    .order('created_at', { ascending: false })
+    .limit(CHAT_HISTORY);
+  if (error) throw error;
+  return ((data ?? []) as MessageRow[]).map(toMessage).reverse();
+}
+
+/** Usernames for messages that arrive over Realtime (its rows carry only `user_id`). */
+const authors = new Map<string, Promise<Author>>();
+
+export function fetchAuthor(userId: string): Promise<Author> {
+  let author = authors.get(userId);
+  if (!author) {
+    author = (async () => {
+      const { data, error } = await getSupabase()
+        .from('profiles')
+        .select('username, avatar_url')
+        .eq('id', userId)
+        .maybeSingle();
+      if (error) throw error;
+      return { username: data?.username ?? '', avatar_url: data?.avatar_url ?? '' };
+    })();
+    // A failed lookup is retried next time rather than remembered.
+    author.catch(() => authors.delete(userId));
+    authors.set(userId, author);
+  }
+                    [36m<Text>[39m
+                      [0mLIVE[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m1
+… [2,849 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+---
+name: gametime-local-supabase
+description: "Docker + local Supabase work on Sudip's PC since 2026-12-20; run from gametime-wt-demo; WinNAT port-reservation fix"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 30307383-6e39-442d-9baf-5e661cf0cd71
+  modified: 2026-12-21T04:25:11.430Z
+---
+
+Since 2026-12-20, Docker Desktop (per-user install, `C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe`, not on the bash PATH) runs on WSL 2 on Sudip's Windows Home PC, and local Supabase for GameTime starts from `C:\Users\sncha\gametime-wt-demo` with CI's command (`npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit`). `supabase db lint` and `supabase test db` pass there (210 tests).
+
+Pitfall: Windows' WinNAT reserved ports 53847–54346, covering Supabase's 54321–54324 ("bind: An attempt was made to access a socket in a way forbidden"). Fix: quit Docker Desktop, then as admin `net stop winnat` and `net start winnat`, then reopen Docker. Check with `netsh interface ipv4 show excludedportrange protocol=tcp`.
+
+**Why:** #143 → #145 and #181 were waiting on end-to-end runs against local Supabase; DB tests used to run only in CI.
+**How to apply:** prepend the Docker bin dir to PATH before `npx supabase`. If ports are reserved again after a reboot, ask Sudip to do the WinNAT restart (admin). See [[gametime-teammate-reece]].
+AGENTS.md
+PHASE_3_PLAN.md
+src/features/chat/__tests__/use-chat.test.tsx
+src/features/chat/use-chat.ts
+src/features/feed/__tests__/feed-states.test.tsx
+src/features/feed/__tests__/use-feed-block.test.tsx
+src/features/feed/live-feed.tsx
+src/features/feed/usually-live.ts
+src/features/safety/__tests__/safety.test.tsx
+src/features/safety/api.ts
+src/features/safety/blocked-toast.tsx
+src/features/safety/safety-provider.tsx
+AGENTS.md
+PHASE_3_PLAN.md
+docs/decisions/036-contrast-colors.md
+src/app/_layout.tsx
+src/app/auth/log-in.tsx
+src/app/auth/sign-up.tsx
+src/app/onboarding.tsx
+src/components/navigation/app-tabs.tsx
+src/components/ui/__tests__/switch-row.web.test.tsx
+src/components/ui/avatar.tsx
+src/components/ui/birth-date-input.tsx
+src/components/ui/button.tsx
+src/components/ui/game-chip.tsx
+src/components/ui/live-pill.tsx
+src/components/ui/switch-row.tsx
+s
+… [2,004 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:02)
+
+My fixture used the wrong column name (`text`, not `body`). I'll fix that and confirm the test fails for the right reason, running only that test. Docker can start alongside for the database work.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; sed -i "s/body: 'free skins'/text: 'free skins'/" src/features/auth/__tests__/sign-up-prompt.test.tsx; time npx jest src/features/auth/__tests__/sign-up-prompt.test.tsx -t "chat message" 2>&1 | grep -vE "^\s+.\[3[36]m|^\s+.\[0m" | tail -40
+```
+- **description**: `Run only the new chat-message test before the fix`
+- **timeout**: `120000`
+
+**Tool call — `PowerShell`**
+
+- **command**: `Start-Process "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"; netsh interface ipv4 show excludedportrange protocol=tcp | Select-String "5[34]\d{3}"`
+- **description**: `Start Docker Desktop and check Supabase's ports are free`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git show origin/fix/stream-database-bugs:supabase/functions/video-webhook/handler.test.ts; git show origin/fix/stream-database-bugs:PHASE_3_PLAN.md | grep -n "20261230000\|unclaimed\|Status" ; git diff origin/main...origin/fix/stream-database-bugs -- PHASE_3_PLAN.md; git show origin/fix/stream-database-bugs:docs/obs-setup.md | grep -n -i "reconnect"; git -C ../gametime-wt-demo status -sb | head; cat .github/workflows/*.yml | grep -n "supabase\|deno\|node --test"
+```
+- **description**: `Read webhook tests, plan notes and CI commands`
+
+<details><summary>Result</summary>
+
+```
+}
+                        }[39m
+                          {
+                            "selected": false,
+                          }
+                        }[39m
+                        {
+                          "disabled": false,
+                        }
+                      }[39m
+                  {
+                    "selected": false,
+                  }
+                }[39m
+                  {
+                    "selected": true,
+                  }
+                }[39m
+                {
+                  "disabled": false,
+                }
+              }[39m
+
+     [90m 33 |[39m [36mconst[39m press [33m=[39m [36masync[39m (name[33m:[39m string [33m|[39m [33mRegExp[39m) [33m=>[39m fireEvent[33m.[39mpress(button(name))[33m;[39m
+    [31m[1m>[22m[39m[90m 34 |[39m [36mconst[39m playing [33m=[39m (n[33m:[39m number) [33m=>[39m screen[33m.[39mfindByTestId([32m`player:https://x.test/${n}.m3u8:playing`[39m[33m,[39m {}[33m,[39m { timeout[33m:[39m [35m3000[39m })[33m;[39m
+     [90m    |[39m                                       [31m[1m^[22m[39m
+     [90m 35 |[39m [36mconst[39m saved [33m=[39m (table[33m:[39m string) [33m=>[39m fakeSupabase[33m.[39mcalls[33m.[39m[36mfrom[39m[33m.[39mfilter((q) [33m=>[39m q[33m.[39mtable [33m===[39m table [33m&&[39m q[33m.[39maction [33m===[39m [32m'insert'[39m)[33m.[39mmap((q) [33m=>[39m q[33m.[39mvalues)[33m;[39m
+     [90m 36 |[39m [36mconst[39m layout [33m=[39m [36masync[39m () [33m=>[39m
+     [90m 37 |[39m   fireEvent([36mawait[39m screen[33m.[39mfindByLabelText([32m'Loading streams'[39m)[33m,[39m [32m'layout'[39m[33m,[39m {[0m
+
+      at findByTestId (src/features/auth/__tests__/sign-up-prompt.test.tsx:34:39)
+      at Object.playing (src/features/auth/__tests__/sign-up-prompt.test.tsx:190:11)
+      at asyncGeneratorStep (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../gametime-wt-49/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 skipped, 15 total
+Snapshots:   0 total
+Time:        16.616 s, estimated 33 s
+Ran all test suites matching src/features/auth/__tests__/sign-up-prompt.test.tsx with tests matching "chat message".
+
+real	0m24.138s
+user	0m0.259s
+sys	0m0.461s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+(PowerShell completed with no output)
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+// deno-lint-ignore-file require-await
+// (Test doubles implement async interfaces and often have nothing to await.)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { handle, parseEvent, secretsMatch, SECRET_HEADER, type Deps, type StreamEvent } from './handler.ts';
+
+const fixture = (name: string) =>
+  JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8')) as Record<string, unknown>;
+
+const SECRET = [redacted]';
+
+function world(apply?: Deps['applyEvent']) {
+  const applied: StreamEvent[] = [];
+  const stopped: string[] = [];
+  const logs: string[] = [];
+  const deps: Deps = {
+    secret: [redacted]
+    applyEvent:
+      apply ??
+      (async (event) => {
+        applied.push(event);
+        return event.event === 'start' ? 'live' : 'ended';
+      }),
+    stopBroadcast: async (channelId) => {
+      stopped.push(channelId);
+    },
+    log: (message) => {
+      logs.push(message);
+    },
+  };
+  return { deps, applied, stopped, logs };
+}
+
+function post(body: unknown, secret: [redacted] | null = SECRET) {
+  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  if (secret !== null) headers[SECRET_HEADER] = secret;
+  return new Request('http://localhost/functions/v1/video-webhook', {
+    method: 'POST',
+    headers,
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  });
+}
+
+test('Stream Start applies a start with the channel, session and event time', async () => {
+  const w = world();
+  const response = await handle(post(fixture('stream-start')), w.deps);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { outcome: 'live' });
+  assert.deepEqual(w.applied, [
+    {
+      channelId: 'arn:aws:ivs:us-west-2:[account redacted]:channel/AbCdef1G2hij',
+      event: 'start',
+      sessionId: 'st-1A2b3c4D5e6F78ghij9Klmn',
+      at: '2026-12-07T20:12:36Z',
+    },
+  ]);
+});
+
+test('Stream End applies an end', async () => {
+  const w = world();
+  const response = await handle(post(fixture('stream-end')), w.deps);
+  assert.equal(response.status, 200);
+  assert.equal(w.applied[0].event, 'end');
+  assert.equal(w.applied[0].at, '2026-12-07T20:52:10Z');
+});
+
+test('Stream Failure and other event names are acknowledged and ignored', async () => {
+  const w = world();
+  const response = await handle(post(fixture('stream-failure')), w.deps);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await respons
+… [6,912 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:03)
+
+The test now fails for the right reason: after signing in, the menu opens but the feed is on stream 1. I'll apply the fix, check it, and set up a branch for the OBS work on top of #231.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; python - <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read()
+    crlf='\r\n' in s
+    s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a); s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    open(p,'w',encoding='utf-8',newline='').write(s)
+sub('src/features/safety/safety-provider.tsx',[
+("type ActionsOptions = { onViewProfile?: () => void };","""type ActionsOptions = {
+  onViewProfile?: () => void;
+  /** The stream on screen, for a target that doesn't name one (a chat message): signing in comes back to it. */
+  streamId?: string;
+};"""),
+("""        askToSignUp({
+          title: `Sign up to ${verb}""","""        const onScreen = next.kind === 'actions' ? next.options.streamId : undefined;
+        askToSignUp({
+          title: `Sign up to ${verb}"""),
+("next.target.type === 'stream' ? next.target.streamId : undefined,","next.target.type === 'stream' ? next.target.streamId : onScreen,"),
+])
+sub('src/features/feed/live-feed.tsx',[
+("        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },\n      ),\n    [safety],",
+"""        {
+          streamId: activeStreamId,
+          onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }),
+        },
+      ),
+    [safety, activeStreamId],"""),
+])
+E
+git diff --stat; grep -n "const activeStreamId" src/features/feed/live-feed.tsx
+(npx tsc --noEmit > /tmp/t52 2>&1; echo "tsc $?" >> /tmp/t52) &
+(npx eslint src/features/safety src/features/feed src/features/auth > /tmp/l52 2>&1; echo "eslint $?" >> /tmp/l52) &
+npx jest src/features/auth src/features/safety src/features/feed 2>&1 | grep -E "^(PASS|FAIL|Tests|Test Suites|Time)|●" ; wait; tail -5 /tmp/t52 /tmp/l52
+```
+- **description**: `Apply the fix, then run types, lint and related tests side by side`
+- **timeout**: `300000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git worktree add -q -b fix/obs-reconnect-gap ../gametime-wt-reconnect origin/fix/stream-database-bugs && git -C ../gametime-wt-reconnect log --oneline -1; cd ../gametime-wt-reconnect; git show HEAD:supabase/migrations/20261221000300_end_stream_stops_broadcast.sql; cat supabase/migrations/20261230000200_stop_streams_in_batches.sql; grep -n "one_active\|unique index" -r supabase/migrations | head; sed -n 120,145p PHASE_3_PLAN.md; git diff HEAD~4 -- docs/decisions PHASE_2_PLAN.md; cat supabase/functions/stop-streams/handler.ts | head -40; for b in feat/accessibility-pass feat/blocked-undo test/web-smoke fix/app-bug-sweep; do git -C ../gametime-wt-bugs ls-tree -r --name-only $b supabase/migrations | tail -1; done
+```
+- **description**: `Create the OBS worktree on top of PR 231 and read related SQL`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+warning: in the working copy of 'src/features/auth/__tests__/sign-up-prompt.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/safety/safety-provider.tsx', LF will be replaced by CRLF the next time Git touches it
+ src/features/auth/__tests__/sign-up-prompt.test.tsx | 14 ++++++++++++++
+ src/features/feed/live-feed.tsx                     |  7 +++++--
+ src/features/safety/safety-provider.tsx             |  9 +++++++--
+ 3 files changed, 26 insertions(+), 4 deletions(-)
+128:  const activeStreamId = active?.stream_id;
+Test Suites: 14 passed, 14 total
+Tests:       122 passed, 122 total
+Time:        70.014 s
+tail: option used in invalid context -- 5
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+ea39918 Notes: #143 and #145 are merged
+-- "End stream" in the app also cuts off the broadcast at IVS (decision 028, amended Dec 21, 2026;
+-- follow-up to P3-APP-03, #41).
+--
+-- end_my_stream only ended our row. If OBS was left running, IVS kept ingesting (and billing) a
+-- broadcast nobody could watch: the housekeeping job stopped channels only at the duration cap,
+-- and the webhook stops an unclaimed broadcast only when it starts.
+--
+-- Now end_my_stream records that the streamer ended the broadcast and asks `stop-streams` to cut
+-- it off right away. The housekeeping job repeats the request every minute for the stop window,
+-- which covers a failed call. After that, OBS reconnecting is a new, unclaimed broadcast, which
+-- video-webhook stops. A new Go Live is never cut off by the old stream (channels_to_stop).
+
+-- Streams whose streamer pressed End stream while a broadcast was running. Private rather than a
+-- column on public.streams, which everyone can read.
+create table private.stream_stop_requests (
+  stream_id uuid primary key references public.streams (id) on delete cascade,
+  requested_at timestamptz not null default now()
+);
+revoke all on private.stream_stop_requests from public, anon, authenticated;
+
+-- IVS channels to cut off: streams ended within the stop window, either at the cap or by the
+-- streamer, whose streamer has no pending or live stream now.
+create or replace function private.channels_to_stop()
+returns table (channel_arn text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select distinct k.provider_stream_id
+  from public.streams s
+  join public.stream_keys k on k.user_id = s.user_id
+  where s.status = 'ended'
+    and s.playback_id is not null
+    and s.ended_at >= now() - private.provider_stop_window()
+    and (
+      s.ended_at - s.started_at >= private.max_stream_duration()
+      or exists (select 1 from private.stream_stop_requests r where r.stream_id = s.id)
+    )
+    and k.provider = 'ivs'
+    and not exists (
+      select 1 from public.streams o
+      where o.user_id = s.user_id and o.status in ('pending', 'live')
+    );
+$$;
+
+-- Asks the stop-streams function to cut off these channels. Returns the pg_net request id, or
+-- null when nothing was sent (no channels, or the Vault secrets aren't set). pg_net sends it
+-- after the transaction commits.
+create function private.request_channel_stop(arns text[])
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  base_url text;
+  s
+… [14,296 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; nproc; cat /tmp/t52 /tmp/l52
+W=$(( $(nproc)/3 )); [ $W -lt 1 ] && W=1
+for i in 1 2 3; do npx jest --shard=$i/3 --maxWorkers=$W > /tmp/j52.$i 2>&1 & done; wait
+for i in 1 2 3; do grep -E "^(FAIL|Tests:|Test Suites:|Time:)|^  ●" /tmp/j52.$i | sort -u; done
+```
+- **description**: `Show types and lint results, run the full app suite in three parallel shards`
+- **timeout**: `400000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-reconnect; python - <<'E'
+import re
+src=open('supabase/migrations/20261230000300_unmatched_broadcast_ends.sql',encoding='utf-8').read()
+fn=src[src.index('create or replace function public.apply_stream_event('):]
+def r(a,b):
+    global fn
+    assert fn.count(a)==1,a; fn=fn.replace(a,b)
+r("  owner_playback_url text;\n","  owner_playback_url text;\n  outcome text;\n  was_unmatched boolean;\n")
+r("""insert into private.unmatched_broadcasts (user_id, session_id)
+    values (owner_id, apply_stream_event.session_id)""","""insert into private.unmatched_broadcasts (user_id, session_id, started_at)
+    values (owner_id, apply_stream_event.session_id, event_at)""")
+i=fn.index("  -- event = 'end'\n")
+fn=fn[:i]+"""  -- event = 'end'
+  update private.unmatched_broadcasts u
+  set ended_at = coalesce(u.ended_at, event_at)
+  where u.user_id = owner_id and u.session_id = apply_stream_event.session_id;
+  was_unmatched := found;
+
+  update public.streams s
+  set status = 'ended', ended_at = event_at
+  where s.user_id = owner_id and s.playback_id = session_id and s.status = 'live';
+  if found then
+    outcome := 'ended';
+  elsif exists (
+    select 1 from public.streams s
+    where s.user_id = owner_id and s.playback_id = session_id and s.status = 'ended'
+  ) then
+    outcome := 'duplicate';
+  end if;
+
+  if outcome is not null then
+    -- OBS reconnected before this end arrived: the newer broadcast is still on air and no stream
+    -- has it. The webhook stops it, unless the streamer has a stream it mustn't cut off. Repeats
+    -- are judged again, so a failed stop is retried.
+    if not exists (
+      select 1 from public.streams s where s.user_id = owner_id and s.status in ('pending', 'live')
+    ) and exists (
+      select 1
+      from private.unmatched_broadcasts u
+      join public.streams s on s.user_id = u.user_id and s.playback_id = apply_stream_event.session_id
+      where u.user_id = owner_id and u.ended_at is null and u.started_at > s.started_at
+    ) then
+      return 'unclaimed_broadcast';
+    end if;
+    return outcome;
+  end if;
+
+  -- The end of a broadcast whose start no stream took: a stream waiting now isn't waiting for it.
+  if was_unmatched then
+    return 'no_matching_stream';
+  end if;
+
+  -- End before start: the broadcast came and went while this stream waited for its start event.
+  update public.streams s
+  set status = 'ended', ended_at = event_at, playback_id = session_id
+  where s.user_id = owner_id
+    and s.status = 'pending'
+    and s.playback_id is null
+    and s.created_at <= event_at + interval '2 minutes';
+  return case when found then 'ended_before_start' else 'no_matching_stream' end;
+end;
+$$;
+"""
+head="""-- A broadcast OBS reconnected with before the old one's end event arrived is stopped (follow-up to
+-- 20261230000300, decision 028).
+--
+-- OBS drops and reconnects, and the new broadcast's start event overtakes the old one's end. The
+-- old stream is still live, so the start is `no_pending_stream` and nothing is stopped. Then the
+-- old end arrives and ends the stream, and the new broadcast ran on, billed, with no stream.
+-- In the usual order (end, then start) the same reconnect is an `unclaimed_broadcast`, which the
+-- webhook stops. Now an end that leaves a newer broadcast running returns that outcome too.
+
+alter table private.unmatched_broadcasts
+  -- The provider's event times. `ended_at` is null while the broadcast may still be on air.
+  add column started_at timestamptz,
+  add column ended_at timestamptz;
+update private.unmatched_broadcasts set started_at = seen_at;
+alter table private.unmatched_broadcasts alter column started_at set not null;
+grant update on private.unmatched_broadcasts to service_role;
+
+-- As in 20261230000300 apart from the steps on started_at and ended_at. Grants carry over
+-- (create or replace).
+"""
+open('supabase/migrations/20261231000100_reconnect_before_end.sql','w',encoding='utf-8',newline='\n').write(head+fn)
+
+p='supabase/tests/stream_events.test.sql'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+def t(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+t('select plan(36);','select plan(54);')
+def golive(n): return f"""reset role;
+with s as (
+  insert into public.streams (user_id, title, game_id)
+  values ('00000000-0000-4000-b000-000000000006', 'Webhook test {n}', '00000000-0000-4000-a000-000000000001')
+  returning id
+)
+update current_stream set id = (select id from s);
+set local role service_role;
+"""
+def ev(e,sid,at,exp,msg): return f"select is(public.apply_stream_event('arn:test:channel/scroller', '{e}', '{sid}', {at}), '{exp}',\n  '{msg}');\n"
+bar='-- '+'-'*75+'\n'
+new=bar+"-- OBS reconnects, and the new start arrives before the old end\n"+bar+golive(6)
+new+=ev('start','st-I',"now() + interval '10 minutes'",'live','a stream goes live')
+new+=ev('start','st-J',"now() + interval '20 minutes'",'no_pending_stream','OBS reconnects: the new start comes first, while the old broadcast is still live')
+new+=ev('end','st-I',"now() + interval '19 minutes'",'unclaimed_broadcast','the old end leaves the new broadcast with no stream, so the webhook stops it')
+new+="""select results_eq(
+  $$ select status::text, playback_id, ended_at = now() + interval '19 minutes' from public.streams where id = (select id from current_stream) $$,
+  $$ values ('ended', 'st-I', true) $$,
+  'and the stream has ended, at its own end time'
+);
+"""
+new+=ev('end','st-I',"now() + interval '19 minutes'",'unclaimed_broadcast','a repeat asks for the stop again, in case it failed')
+new+=ev('end','st-J',"now() + interval '21 minutes'",'no_matching_stream','the stopped broadcast ends')
+new+=ev('end','st-I',"now() + interval '19 minutes'",'duplicate','and then there is nothing left to stop')
+new+="\n-- A new Go Live is never cut off by the old broadcast's repeated end.\n"+golive(7)
+new+=ev('start','st-K',"now() + interval '30 minutes'",'live','another stream goes live')
+new+=ev('start','st-L',"now
+… [1,872 more characters cut]
+```
+- **description**: `Write the reconnect migration and its database tests`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="$PATH:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin"; for i in $(seq 1 20); do docker info --format '{{.ServerVersion}}' 2>/dev/null && break; sleep 3; done; docker ps -a --format '{{.Names}} {{.Status}}'; docker volume ls -q; ls /c/Users/sncha/gametime-wt-49/node_modules/.bin | grep -i supabase; grep -n "project_id\|^port\|shadow_port" /c/Users/sncha/gametime-wt-reconnect/supabase/config.toml
+```
+- **description**: `Wait for Docker and list existing containers and volumes`
+- **timeout**: `90000`
+
+<details><summary>Result</summary>
+
+```
+8
+tsc 0
+eslint 0
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts (7.576 s)
+Test Suites: 1 failed, 12 passed, 13 total
+Tests:       2 failed, 118 passed, 120 total
+Time:        56.915 s, estimated 72 s
+Test Suites: 13 passed, 13 total
+Tests:       112 passed, 112 total
+Time:        65.757 s, estimated 88 s
+Test Suites: 12 passed, 12 total
+Tests:       106 passed, 106 total
+Time:        57.564 s, estimated 64 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+18
+ M supabase/tests/stream_events.test.sql
+?? supabase/migrations/20261231000100_reconnect_before_end.sql
+A stream that never connects is ended after 30 minutes (P3-DATA-01); start again from Go Live.
+
+## 7. End the stream
+
+1. In the app: **End stream** and confirm, **and** in OBS: **Stop Streaming**. Stopping in OBS
+   alone also ends it: the provider reports the stream idle and the webhook marks it `ended`.
+2. If you end in the app but leave OBS running, IVS cuts OBS off (decision 028), but OBS keeps
+   trying to reconnect. Always stop OBS too.
+3. At the maximum length (4 hours) the stream is ended for you and IVS cuts off OBS (P3-DATA-01).
+   Stop OBS, then start a new stream from Go Live if you want to keep going.
+4. ⛔ live test: how long a dropped connection can reconnect before the stream ends (the
+   wireframes draw 60 s).
+
+## Troubleshooting
+
+| What you see | Likely cause | Do this |
+|---|---|---|
+| OBS: "Failed to connect to server" or "could not access the stream key" | Wrong or old key, or wrong server URL | Copy both again from the app. If you reset the key, paste the new one |
+| App stays on "Waiting for OBS…" | OBS not started, or sending to another service | Check Settings → Stream says Custom with GameTime's server; click Start Streaming |
+| OBS keeps disconnecting and reconnecting right after Start Streaming | You started OBS before Go Live in the app, so GameTime cut it off | Tap Go Live in the app; OBS's next reconnect goes live |
+| Viewers see black | Capture source empty or hidden | Check the OBS preview; see the Window Capture notes |
+| Stream is sideways or has bars | Canvas doesn't match the orientation picked in Go Live | Fix Settings → Video, or end and restart with the other orientation |
+| Choppy video, dropped frames | Upload too slow, or encoder overloaded | Lower the bitrate, use a hardware encoder, close other uploads |
+
+---
+supabase/migrations/20261206000100_private_is_blocked_by.sql:6:-- The helper moves to a `private` schema that the Data API doesn't expose (config.toml
+supabase/migrations/20261206000100_private_is_blocked_by.sql:13:grant usage on schema private to anon, authenticated, service_role;
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+29.10.2
+supabase_db_gametime
+supabase_storage_gametime
+supabase
+supabase.cmd
+supabase.ps1
+6:project_id = "gametime"
+11:port = 54321
+35:port = 54322
+37:shadow_port = 54320
+49:port = 54329
+99:port = 54323
+110:port = 54324
+357:# project_id = "my-firebase-project"
+412:port = 54327
+443:project_id = "[project-ref]"
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="$PATH:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin"
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/dbiso; mkdir -p $S; cp -r /c/Users/sncha/gametime-wt-reconnect/supabase $S/
+cd $S; sed -i '6s/"gametime"/"gt-reconnect-test"/' supabase/config.toml; sed -n 6p supabase/config.toml
+mv supabase/migrations/20261231000100_reconnect_before_end.sql $S/held.sql
+SB=/c/Users/sncha/gametime-wt-49/node_modules/.bin/supabase
+time $SB db start 2>&1 | tail -15
+echo "=== RED (without the migration)"; $SB test db supabase/tests/stream_events.test.sql 2>&1 | grep -vE "^\s*$" | tail -40
+mv $S/held.sql supabase/migrations/20261231000100_reconnect_before_end.sql
+echo "=== APPLY"; $SB migration up --local 2>&1 | tail -5
+echo "=== GREEN"; $SB test db supabase/tests/stream_events.test.sql 2>&1 | tail -15
+```
+- **description**: `Run the new database tests before and after the migration in an isolated local database`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; git config user.email | sed 's/.*@/…@/'; git add src/features/auth/__tests__/sign-up-prompt.test.tsx src/features/feed/live-feed.tsx src/features/safety/safety-provider.tsx 2>/dev/null; git commit -qm "Sign-up sheet: reporting a chat message comes back to its stream" && git push -q origin feat/signed-out-prompts; git log --oneline -1; git status -sb | head -3
+cd ../gametime-wt-reconnect; python - <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,a); s=s.replace(a,b)
+    if crlf: s=s.replace('\n','\r\n')
+    open(p,'w',encoding='utf-8',newline='').write(s)
+sub('supabase/functions/video-webhook/handler.ts',[
+("// 20261209000500_unclaimed_broadcasts.sql and 20261230000300_unmatched_broadcast_ends.sql). When it","// 20261209000500_unclaimed_broadcasts.sql, 20261230000300_unmatched_broadcast_ends.sql and\n// 20261231000100_reconnect_before_end.sql). When it"),
+("      // Only a start can be unclaimed. A failed stop","      // A start nobody tapped Go Live for, or an end that leaves a newer broadcast (OBS reconnected)\n      // with no stream. A failed stop"),
+])
+sub('supabase/functions/video-webhook/handler.test.ts',[
+("test('no other outcome stops anything","""test('an end that leaves a newer broadcast unclaimed (OBS reconnected first) stops it too', async () => {
+  const w = world(async () => 'unclaimed_broadcast');
+  const response = await handle(post(fixture('stream-end')), w.deps);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { outcome: 'unclaimed_broadcast', stopped: true });
+  assert.deepEqual(w.stopped, ['arn:aws:ivs:us-west-2:[account redacted]:channel/AbCdef1G2hij']);
+});
+
+test('no other outcome stops anything"""),
+])
+p='docs/decisions/028-stream-caps-and-housekeeping.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+a="(amended the same day: unclaimed broadcasts, and Dec 21, 2026: End stream, below)"
+assert s.count(a)==1
+s=s.replace(a,"(amended the same day: unclaimed broadcasts; Dec 21, 2026: End stream; and proposed\n  Dec 31, 2026: reconnects, below)")
+s=s.rstrip('\n')+"""
+
+## Amendment (proposed Dec 31, 2026, for Reece to confirm): a reconnect that starts before the old end
+**Context.** OBS drops and reconnects, and the new broadcast's start event arrives before the old
+one's end. The old stream is still live, so the start is `no_pending_stream`. Then the old end ends
+the stream, and the new broadcast ran on, billed, with no stream attached.
+
+**Decision.** The broadcast is stopped. `private.unmatched_broadcasts` now keeps each broadcast's
+start and end times (migration `20261231000100_reconnect_before_end.sql`). When an end leaves the
+streamer with no pending or live stream while a broadcast that started later hasn't ended,
+`apply_stream_event` returns `unclaimed_broadcast`, and `video-webhook` stops the channel.
+
+**Why.**
+- In the usual order (end, then start) the same reconnect is already stopped as unclaimed. The
+  result shouldn't depend on which event arrives first.
+- Nothing is stopped while the streamer has a pending or live stream, the same rule as above.
+- Not chosen now: handing the stream to the new broadcast, so a short drop doesn't end it. That
+  would be better for streamers, but it needs a grace period for the usual order too, and the
+  wireframes' 60 s reconnect window still waits on the live test (`docs/obs-setup.md`).
+
+**Consequences.**
+- After a drop the stream ends and OBS is cut off, in either order. The streamer taps Go Live again.
+- If the new broadcast's end event never arrives, a repeat of the old end can stop the channel again.
+  That happens only with no pending or live stream, so there is nothing to cut off.
+- `video-webhook` behaves as before, so this needs only the migration.
+- Not verified live: P3-VID-04 should drop OBS's connection and check both the stream and the channel.
+"""
+if crlf: s=s.replace('\n','\r\n')
+open(p,'w',encoding='utf-8',newline='').write(s)
+sub('PHASE_3_PLAN.md',[
+("  so migration `20261230000200` sends them 20 at a time (not on the hosted project yet)\n","  so migration `20261230000200` sends them 20 at a time (not on the hosted project yet)\n- [ ] OBS reconnecting before the old broadcast's end event: the new broadcast is stopped instead of\n  running with no stream (decision 028's Dec 31, 2026 amendment, proposed). Migration `20261231000100`, in review\n"),
+("## Status (updated Dec 28, 2026)","## Status (updated Dec 31, 2026)"),
+])
+E
+sed -n 1,16p supabase/functions/video-webhook/handler.ts
+node --test supabase/functions/video-webhook/*.test.ts supabase/functions/stop-streams/*.test.ts 2>&1 | grep -E "^(# |ℹ|not ok|✖)"; git diff --stat
+```
+- **description**: `Commit and push the sign-up fix, write the webhook test and decision note, run webhook tests`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bfhl6tmsq. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\bfhl6tmsq.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+…@users.noreply.github.com
+c5458bd Sign-up sheet: reporting a chat message comes back to its stream
+## feat/signed-out-prompts
+// `video-webhook` (P3-VID-02, #60): turns the provider's stream start/end events into
+// `streams` status changes, so the feed only lists streams that are really live.
+//
+// IVS reports broadcasts as EventBridge "IVS Stream State Change" events. An EventBridge rule
+// sends them to this function through an API destination, whose connection adds a secret header
+// (EventBridge can't HMAC-sign requests; a shared secret over HTTPS is what it offers). Anything
+// without the right secret is refused. The state rules themselves are in the database function
+// `apply_stream_event` (supabase/migrations/20261207000200_apply_stream_event.sql, replaced by
+// 20261209000500_unclaimed_broadcasts.sql, 20261230000300_unmatched_broadcast_ends.sql and
+// 20261231000100_reconnect_before_end.sql). When it reports an `unclaimed_broadcast` (OBS is
+// live on the channel but the streamer has no pending or live stream), this function stops the
+// broadcast at IVS so it isn't billed for video nobody can watch (decision 028).
+// Dependencies are injected so this runs under `node --test`; `index.ts` wires the real ones.
+
+import { secretsMatch } from '../_shared/secrets.ts';
+
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 862.8897
+ PHASE_3_PLAN.md                                    |  4 +-
+ docs/decisions/028-stream-caps-and-housekeeping.md | 28 +++++++-
+ supabase/functions/video-webhook/handler.test.ts   |  8 +++
+ supabase/functions/video-webhook/handler.ts        |  6 +-
+ supabase/tests/stream_events.test.sql              | 74 +++++++++++++++++++++-
+ 5 files changed, 114 insertions(+), 6 deletions(-)
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:08)
+
+Webhook tests pass (23). While the database run finishes, I'll confirm the push, update #228's description and see the log's layout.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-52; git ls-remote origin refs/heads/feat/signed-out-prompts; gh pr view 228 --json body --jq .body > /tmp/b228.md
+python - "$(cygpath -w /tmp/b228.md)" <<'E'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read().replace('\r\n','\n')
+a="**With my other open PRs**"
+assert s.count(a)==1
+s=s.replace(a,"**Added after the automated review (`c5458bd`):** signing in from a chat message's report menu left the feed on its first stream. It now comes back to the stream the message was in, with a test that failed before the fix. Full app suite: 336 of 338, the same two Windows-only failures.\n\n"+a)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+gh pr edit 228 --body-file /tmp/b228.md; gh pr checks 228 | cut -f1,2
+cd /c/Users/sncha/Sudip-Portfolio; git status -sb | head; grep -n "Last updated\|^## \|^### " logs/artifact-5-gametime.md; sed -n 400,412p logs/artifact-5-gametime.md; sed -n 455,466p logs/artifact-5-gametime.md; sed -n 484,500p logs/artifact-5-gametime.md; sed -n 522,536p logs/artifact-5-gametime.md; tail -6 logs/artifact-5-gametime.md
+```
+- **description**: `Confirm the push, update PR 228's description, view the log layout`
+
+<details><summary>Result</summary>
+
+```
+c5458bdff4954a9a3b00c8d4a63fce481d8f6204	refs/heads/feat/signed-out-prompts
+https://github.com/rresnik2/gametime/pull/228
+Vercel Preview Comments	pass
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pending
+Engine (session rules, Biosphere end to end)	pending
+Game (Ringward typecheck, test, build)	pending
+Vercel – gametime	pending
+Vercel – ringward	pass
+## artifact-logs...origin/artifact-logs [ahead 7]
+?? .claude/
+14:**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; IVS not rechecked)
+18:## 1. Origin: what started it and why
+24:## 2. Planning and analysis
+36:## 3. Timeline
+38:### Phase 1: Repo setup and my first PR (Nov 15–16)
+48:### Phase 2: Reece's design sprint and the game pick (Nov 16–17)
+58:### Phase 3: A shared session engine (Nov 22)
+67:### Phase 4: Ringward deploy, CI and core loop (Nov 26–28)
+73:### Phase 5: Game sessions, OBS guide, and reviewing Reece's PRs (Nov 29–Dec 1)
+83:### Phase 6: Closing issues properly and a batch of game PRs (Dec 2)
+101:### Phase 7: The D1 streaming spike (Dec 2–6)
+111:### Phase 8: Merging Reece's app PRs and a privacy fix (Dec 4–6)
+119:### Phase 9: The create-ingest function and the video webhook while IVS waits (Dec 7)
+130:### Phase 10: Looking for small issues, and share a stream (Dec 10)
+141:### Phase 11: Six agents on every open issue of mine (Dec 9–10)
+155:### Phase 12: Saving my session history (Dec 12)
+164:### Phase 13: D1 still waiting, so Reece's demo workaround goes in (Dec 12)
+172:### Phase 14: Starting on Reece's top three, #31, #35 and #43 (Dec 12–13)
+188:### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+197:### Phase 16: Chat filters while I wait on Supabase (Dec 13)
+210:### Phase 17: Supabase access and the clips arrive, AWS still pending (Dec 14)
+262:### Phase 18: Checking Reece's merges, merging his #200, D1 still pending (Dec 19)
+294:### Phase 19: Reece's review round, worst problem first (Dec 21)
+327:### Phase 20: What Reece's batch merge unblocked (Dec 23 to 24)
+365:### Phase 21: Reece merges the whole stack, and I merge his two (Dec 30)
+406:## 4. Features
+462:## 5. Bug fixes
+495:## 6. 
+… [10,880 more characters cut]
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\bfhl6tmsq.output`
+
+<details><summary>Result</summary>
+
+```
+1	project_id = "gt-reconnect-test"
+2
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="$PATH:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin"; F="/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tasks/bfhl6tmsq.output"; docker ps --format '{{.Names}} {{.Status}}'; for i in $(seq 1 18); do grep -q "=== GREEN" "$F" && grep -q "Result" <(sed -n '/=== GREEN/,$p' "$F") && break; sleep 3; done; cat "$F"; docker ps -a --format '{{.Names}} {{.Status}}'
+```
+- **description**: `Check the isolated database run, waiting up to a minute`
+- **timeout**: `80000`
+
+<details><summary>Result</summary>
+
+```
+confident_beaver Up 1 second
+supabase_db_gt-reconnect-test Up 17 seconds (health: starting)
+project_id = "gt-reconnect-test"
+Applying migration 20261210000100_end_my_stream.sql...
+Applying migration 20261214000100_moderation.sql...
+Applying migration 20261220000200_avatars_bucket.sql...
+Applying migration 20261220000300_open_reports_count.sql...
+Applying migration 20261221000100_chat_filters.sql...
+Applying migration 20261221000200_discover_rpcs.sql...
+Applying migration 20261221000300_end_stream_stops_broadcast.sql...
+Applying migration 20261230000100_private_can_stream.sql...
+Applying migration 20261230000200_stop_streams_in_batches.sql...
+Applying migration 20261230000300_unmatched_broadcast_ends.sql...
+Applying migration 20261230000400_usually_live_went_live.sql...
+Seeding data from supabase/seed.sql...
+{"status":"started","message":"Started local database."}
+A new version of Supabase CLI is available: v3.8.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+
+real	1m1.553s
+user	0m0.307s
+sys	0m0.665s
+=== RED (without the migration)
+Target: local stack (127.0.0.1:54322)
+psql:/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/dbiso/supabase/tests/stream_events.test.sql:222: ERROR:  column "ended_at" does not exist
+LINE 1: ...oadcasts where session_id in ('st-J', 'st-L') and ended_at i...
+                                                             ^
+/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/dbiso/supabase/tests/stream_events.test.sql .. 
+# Failed test 37: "the old end leaves the new broadcast with no stream, so the webhook stops it"
+#         have: ended
+#         want: unclaimed_broadcast
+# Failed test 39: "a repeat asks for the stop again, in case it failed"
+#         have: duplicate
+#         want: unclaimed_broadcast
+# Failed test 44: "its end asks for the stop"
+#         have: ended
+#         want: unclaimed_broadcast
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 7/54 subtests 
+Test Summary Report
+-------------------
+/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/dbiso/supabase/tests/stream_events.test.sql (Wstat: 768 (exited 3) Tests: 50 Failed: 3)
+  Failed tests:  37, 39, 44
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 54 tests but ran 50.
+Files=1, Tests=50,  1 wallclock secs ( 0.08 usr  0.05 sys +  0.01 cusr  0.06 csys =  0.20 CPU)
+Result: FAIL
+erro
+… [1,207 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:09)
+
+The new tests fail without the migration, with the leftover broadcast not stopped, and all 54 pass with it. Next are the full database suite and lint, then the PR.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="$PATH:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin"
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/dbiso; SB=/c/Users/sncha/gametime-wt-49/node_modules/.bin/supabase
+($SB db lint --fail-on error > lint.out 2>&1; echo "lint exit $?" >> lint.out) &
+$SB test db > test.out 2>&1; echo "test exit $?"; wait
+grep -E "ok$|FAIL|Failed|Result|Files=" test.out | sed 's#.*/tests/##'; tail -6 lint.out
+cmp supabase/migrations/20261231000100_reconnect_before_end.sql /c/Users/sncha/gametime-wt-reconnect/supabase/migrations/20261231000100_reconnect_before_end.sql && echo same-migration
+cmp supabase/tests/stream_events.test.sql /c/Users/sncha/gametime-wt-reconnect/supabase/tests/stream_events.test.sql && echo same-test
+cd /c/Users/sncha/gametime-wt-reconnect; git diff origin/fix/stream-database-bugs --stat; diff <(git show HEAD:supabase/migrations/20261230000300_unmatched_broadcast_ends.sql | sed -n '/create or replace function/,$p') <(sed -n '/create or replace function public/,$p' supabase/migrations/20261231000100_reconnect_before_end.sql)
+```
+- **description**: `Run the whole database suite and lint together, and review the function diff`
+- **timeout**: `200000`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime; gh pr checks 228 | cut -f1,2; git fetch -q origin; gh pr view 231 --json state,headRefOid --jq '.state+" "+.headRefOid'`
+- **description**: `Check PR 228's CI and that PR 231 hasn't moved`
+
+<details><summary>Result</summary>
+
+```
+test exit 0
+avatars.test.sql ..................... ok
+biosphere_sessions.test.sql .......... ok
+chat_filters.test.sql ................ ok
+discover.test.sql .................... ok
+end_my_stream.test.sql ............... ok
+end_stream_stops_broadcast.test.sql .. ok
+feed.test.sql ........................ ok
+game_sessions.test.sql ............... ok
+games.test.sql ....................... ok
+moderation.test.sql .................. ok
+rls.test.sql ......................... ok
+stream_events.test.sql ............... ok
+stream_housekeeping.test.sql ......... ok
+stream_keys.test.sql ................. ok
+stream_summary.test.sql .............. ok
+viewer_cooldowns.test.sql ............ ok
+viewer_counts.test.sql ............... ok
+Files=17, Tests=360,  4 wallclock secs ( 0.30 usr  0.19 sys +  0.38 cusr  0.45 csys =  1.32 CPU)
+Result: PASS
+
+No schema errors found
+{"results":[],"message":"db lint","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+A new version of Supabase CLI is available: v3.8.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+lint exit 0
+same-migration
+same-test
+ PHASE_3_PLAN.md                                    |  4 +-
+ docs/decisions/028-stream-caps-and-housekeeping.md | 28 +++++++-
+ supabase/functions/video-webhook/handler.test.ts   |  8 +++
+ supabase/functions/video-webhook/handler.ts        |  6 +-
+ supabase/tests/stream_events.test.sql              | 74 +++++++++++++++++++++-
+ 5 files changed, 114 insertions(+), 6 deletions(-)
+14a15,16
+>   outcome text;
+>   was_unmatched boolean;
+46,47c48,49
+<     insert into private.unmatched_broadcasts (user_id, session_id)
+<     values (owner_id, apply_stream_event.session_id)
+---
+>     insert into private.unmatched_broadcasts (user_id, session_id, started_at)
+>     values (owner_id, apply_stream_event.session_id, event_at)
+58a61,65
+>   update private.unmatched_broadcasts u
+>   set ended_at = coalesce(u.ended_at, event_at)
+>   where u.user_id = owner_id and u.session_id = apply_stream_event.session_id;
+>   was_unmatched := found;
+> 
+63,66c70,71
+<     return 'ended';
+<   end if;
+< 
+<   if exists (
+---
+>     outcome := 'ended';
+>   elsif exists (
+70c75,92
+<     return 'duplicate';
+---
+>     outcome := 'duplicate';
+>   end if;
+> 
+>   if outcome is not null then
+>     -- OBS reconnected before this end arrived: the newer broadcast is still on air and no stream
+>     -- has it. The webh
+… [817 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Database (migrations, seed, RLS tests)	pending
+Vercel Preview Comments	pass
+App (lint, typecheck, test, web build)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel – gametime	pending
+Vercel – ringward	pass
+OPEN ea39918162b4f3de7a33356c27a666ef1e1dee94
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:09)
+
+All 360 database tests pass and lint is clean. I'll open the PR stacked on #231 and remove my throwaway database.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-reconnect; git add -A supabase docs PHASE_3_PLAN.md 2>/dev/null; git status --short; git commit -qm "Stop a broadcast OBS reconnected with before the old one ended" && git push -q -u origin fix/obs-reconnect-gap
+cat > /tmp/brec.md <<'E'
+Stacked on #231. Merge that first, then switch this PR's base to `main`.
+
+**The bug:** OBS drops and reconnects, and the new broadcast's start event arrives before the old one's end. The old stream is still live, so the new start is ignored. Then the old end ends the stream, and the new broadcast keeps running, and costing money, with no stream attached. Found in #231.
+
+**The fix:** `private.unmatched_broadcasts` now keeps each broadcast's start and end times (migration `20261231000100`). When an end leaves the streamer with no pending or live stream while a later broadcast is still running, `apply_stream_event` returns `unclaimed_broadcast`, and `video-webhook` stops the channel as it already does for that outcome.
+
+- A new Go Live is never cut off: nothing is stopped while the streamer has a pending or live stream.
+- If the stop fails, EventBridge sends the end again and the stop is retried.
+- A late delivery of an older broadcast's start isn't taken for a reconnect.
+
+**For Reece to confirm (decision 028, amendment proposed Dec 31):** after a drop, the stream ends and OBS is cut off, whichever event comes first. That's already what happens in the usual order. The alternative is to keep the stream going through a short drop. It's better for streamers, but it needs a grace period, and the 60 s window in the wireframes is waiting on the live IVS test.
+
+**After merging:** push migration `20261231000100` with #231's three. No function code changes behaviour.
+
+**Checked:** on local Supabase, the new tests fail without the migration and pass with it. All 360 database tests, the database lint and the webhook tests pass. **Not checked:** real IVS, where a dropped OBS connection should be tried in #62.
+E
+gh pr create --base fix/stream-database-bugs --head fix/obs-reconnect-gap --title "Stop a broadcast OBS reconnected with before the old one ended" --body-file /tmp/brec.md; git status -sb | head -2; git log --oneline -1
+```
+- **description**: `Commit, push and open the OBS reconnect PR`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+export PATH="$PATH:/c/Users/sncha/AppData/Local/Programs/DockerDesktop/resources/bin"; cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/dbiso; /c/Users/sncha/gametime-wt-49/node_modules/.bin/supabase stop --project-id gt-reconnect-test --no-backup 2>&1 | tail -2; docker ps -a --format '{{.Names}}'; docker volume ls -q; docker desktop stop 2>&1 | tail -1
+```
+- **description**: `Remove only the throwaway test database and close Docker, which I started`
+- **timeout**: `90000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+ls -t ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/*.jsonl | head -2; cd /c/Users/sncha/gametime-wt-history; git status -sb; grep -n "pick this up again" -i -A25 HISTORY.md | cut -c1-600 | head -40; sed -n 1,40p ~/.claude/tools/history/update_history.py
+```
+- **description**: `Look at the history branch, its pick-up notes and the history script`
+
+<details><summary>Result</summary>
+
+```
+M  PHASE_3_PLAN.md
+M  docs/decisions/028-stream-caps-and-housekeeping.md
+M  supabase/functions/video-webhook/handler.test.ts
+M  supabase/functions/video-webhook/handler.ts
+A  supabase/migrations/20261231000100_reconnect_before_end.sql
+M  supabase/tests/stream_events.test.sql
+remote: 
+remote: Create a pull request for 'fix/obs-reconnect-gap' on GitHub by visiting:        
+remote:      https://github.com/rresnik2/gametime/pull/new/fix/obs-reconnect-gap        
+remote: 
+https://github.com/rresnik2/gametime/pull/235
+## fix/obs-reconnect-gap
+c2fd13d Stop a broadcast OBS reconnected with before the old one ended
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+A new version of Supabase CLI is available: v3.8.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+supabase_db_gametime
+supabase_storage_gametime
+✓ Stopping Docker Desktop
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+/c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl
+## sudip/history
+8:## How to pick this up again
+9-
+10-- **Repo:** https://github.com/rresnik2/gametime
+11-- **Branch when this file was last updated:** `sudip/history`, latest commit `ce461b0 History: accessibility pass #233 (#74) (2026-12-30)`
+12-- **Last updated:** 2026-12-31, 18 Claude Code session(s) in this file
+13-- **Most recently active session:** "Review Reece's merges; merge #226 and #227" (last active 2026-12-31)
+14-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation ru
+15-
+16-To continue with a new Claude account, open this repo folder in Claude Code and start with:
+17-
+18-> Read HISTORY.md, especially "Where each session ended" and the last session in full, then check the
+19-> repo's current state (git status, open branches and PRs) and continue from where it left off.
+20-
+21-The full step-by-step record follows, oldest session first.
+22-
+23-## Sessions in this file
+24-
+25-| # | Session | Dates (UTC) | My prompts |
+26-|---|---|---|---|
+27-| 1 | Gametime repository analysis | 2026-11-16 → 2026-11-16 | 14 |
+28-| 2 | Game framework and engine | 2026-11-23 → 2026-11-23 | 5 |
+29-| 3 | Assigned issues priority list | 2026-11-29 → 2026-12-01 | 15 |
+30-| 4 | Open PRs merge order | 2026-12-01 → 2026-12-01 | 12 |
+31-| 5 | PR 135 merge review | 2026-12-02 → 2026-12-02 | 4 |
+32-| 6 | PR 135 merge review | 2026-12-02 → 2026-12-08 | 32 |
+33-| 7 | PR review for merge | 2026-12-04 → 2026-12-04 | 4 |
+--
+97923:- At end of session run `python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "<repo path>"` from the session's own folder (`C:\Users\sncha\Sudip-Portfolio`), for GameTime with `--repo C:\Users\sncha\gametime-wt-history` (branch `sudip/history`, never a feature branch or main); pass `--title` i
+… [4,711 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 06:10)
+
+PR #235 is open. I'll update the log while CI runs.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python - <<'E'
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+P=lambda n:f"[#{n}](https://github.com/rresnik2/gametime/pull/{n})"
+r('the "Blocked · Undo" message #234 are in review; IVS not rechecked)','the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; IVS not rechecked)')
+r("\n## 4. Features\n",f"""- *"finish the sign up sheet then work on the OBS gap"* (Dec 31)
+  - **Fixed (sign-up sheet, `c5458bd`, added to {P(228)}):** the automated review on #228 found one gap. If you opened the report menu on a chat message while signed out, signing in put the feed back on its first stream behind the menu. It now comes back to the stream the message was in. The new test failed before the fix.
+  - **Fixed (the OBS gap, {P(235)}, `c2fd13d`, stacked on #231, waiting on Reece):** if OBS reconnected before the old broadcast's end event arrived, the new broadcast ran on and cost money with no stream attached. The database now keeps each leftover broadcast's start and end times, and the webhook stops one that's still running when the old stream ends. A new Go Live is never cut off.
+  - **Analysis (the decision):** in the usual order of events, a reconnect was already stopped, so I made the other order do the same (decision 028, amendment proposed). Keeping the stream going through a short drop would be nicer for streamers, but it needs a grace period, and that waits on the live IVS test. Reece confirms.
+  - **Analysis (checked):** 336 of 338 app tests pass on my PC (the other two only fail on Windows). All 360 database tests pass on local Supabase, and the new ones fail without the migration. Not tried against real IVS or on a phone.
+
+## 4. Features
+""")
+r("\n## 6. Removed and abandoned\n",f"""| Signing in from a chat message's report menu lost your stream | The menu didn't pass on which stream the chat was in | The feed passes it, and comes back to it | Dec 31, `c5458bd` ({P(228)}) |
+| OBS reconnecting before the old broadcast's end left a broadcast running, and billed, with no stream | The early start was ignored, and nothing looked at it again | When the old stream ends, a newer broadcast still running is stopped | Dec 31, `c2fd13d` ({P(235)}) |
+
+## 6. Removed and abandoned
+""")
+s=s.replace("|\n\n| Signing in from a chat","|\n| Signing in from a chat")
+r("\n## 8. Where it stands / next\n",f"""- **Stop a reconnect instead of keeping the stream going (Dec 31, decision 028 amendment, proposed).** A reconnect is already cut off when the events arrive in order, so the result no longer depends on which comes first. A grace period for short drops can come after the live IVS test. Reece confirms on {P(235)}.
+
+## 8. Where it stands / next
+
+**Update (Dec 31):** the sign-up sheet ({P(228)}) has its last review gap fixed and waits on Reece. The OBS reconnect fix is {P(235)}: merge {P(231)} first, switch #235's base to `main`, merge it, then push all four migrations. The rest of the Dec 30 update still holds.
+""")
+s=s.replace("instead of darkening","instead of darkening").replace(f"merging {P(233)}.\n\n- **Stop a reconnect",f"merging {P(233)}.\n- **Stop a reconnect")
+s=s.rstrip('\n')+"\n| 2026-12-31 | Phase 21: #228's last review gap fixed; #235, the OBS reconnect fix |\n"
+if crlf: s=s.replace('\n','\r\n')
+open(p,'w',encoding='utf-8',newline='').write(s)
+E
+git diff --stat; git diff | grep "^[-+]" | cut -c1-140; git add logs/artifact-5-gametime.md; git commit -qm "Artifact 5 log: sign-up sheet gap fixed, OBS reconnect fix #235"; git log --oneline -1
+for n in 228 235; do echo "== $n"; gh pr checks $n --repo rresnik2/gametime | cut -f1,2; done
+```
+- **description**: `Update and commit the GameTime log, then check CI on both PRs`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+--- a/logs/artifact-5-gametime.md
++++ b/logs/artifact-5-gametime.md
+-**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production
++**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production
++- *"finish the sign up sheet then work on the OBS gap"* (Dec 31)
++  - **Fixed (sign-up sheet, `c5458bd`, added to [#228](https://github.com/rresnik2/gametime/pull/228)):** the automated review on #228 foun
++  - **Fixed (the OBS gap, [#235](https://github.com/rresnik2/gametime/pull/235), `c2fd13d`, stacked on #231, waiting on Reece):** if OBS re
++  - **Analysis (the decision):** in the usual order of events, a reconnect was already stopped, so I made the other order do the same (deci
++  - **Analysis (checked):** 336 of 338 app tests pass on my PC (the other two only fail on Windows). All 360 database tests pass on local S
++| Signing in from a chat message's report menu lost your stream | The menu didn't pass on which stream the chat was in | The feed passes it
++| OBS reconnecting before the old broadcast's end left a broadcast running, and billed, with no stream | The early start was ignored, and n
++- **Stop a reconnect instead of keeping the stream going (Dec 31, decision 028 amendment, proposed).** A reconnect is already cut off when 
++**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on R
++
++| 2026-12-31 | Phase 21: #228's last review gap fixed; #235, the OBS reconnect fix |
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+76a5f5d Artifact 5 log: sign-up sheet gap fixed, OBS reconnect fix #235
+== 228
+Database (migrations, seed, RLS tests)	pass
+Vercel Preview Comments	pass
+App (lint, typecheck, test, web build)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+Vercel – gametime	pending
+Vercel – ringward	pass
+== 235
+App (lint, typecheck, t
+… [284 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; H=/c/Users/sncha/gametime-wt-history
+python - <<'E'
+p='C:/Users/sncha/gametime-wt-history/HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+i=s.index('- **Note:**'); print(repr(s[i:s.index('\n',i)][-900:]))
+E
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl" --title "Finish the sign-up sheet and fix the OBS reconnect gap"
+git -C $H diff --stat 2>/dev/null
+git -C $H diff 2>/dev/null | grep "^+" > /tmp/hadd; wc -l /tmp/hadd
+grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b(ghp|gho|sk|sbp|eyJ)[A-Za-z0-9_-]{16,}|\b[0-9]{12}\b|[project-ref]|AKIA[A-Z0-9]{12,}" /tmp/hadd | sort -t: -k2 -u | head -20
+```
+- **description**: `Add this session to GameTime's HISTORY.md and scan it for secrets`
+- **timeout**: `90000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; for i in 1 2 3 4 5 6; do A=$(gh pr checks 228 | grep -v Vercel | cut -f1,2); B=$(gh pr checks 235 | grep -v Vercel | cut -f1,2); echo "$A$B" | grep -q pending || break; sleep 12; done; echo "228"; echo "$A"; echo "235"; echo "$B"; gh pr view 228 --json mergeable --jq .mergeable; gh pr view 235 --json mergeable,baseRefName --jq '.mergeable+" "+.baseRefName'
+```
+- **description**: `Check required CI jobs on both PRs, waiting about a minute at most`
+- **timeout**: `110000`
 
 ---
