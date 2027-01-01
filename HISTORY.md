@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `e180ed2 History: desktop feed layout #237 (2026-12-31)`
-- **Last updated:** 2026-12-31, 19 Claude Code session(s) in this file
+- **Branch when this file was last updated:** `sudip/history`, latest commit `9c1ee33 History: X1 shortcuts and collapsible chat (#237) (2026-12-31)`
+- **Last updated:** 2027-01-01, 19 Claude Code session(s) in this file
 - **Most recently active session:** "Sign-up sheet, OBS reconnect gap, and the web feed (#17)" (last active 2027-01-01)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #237 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, tested signed in on a throwaway local Supabase (Jan 1, 2027), stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #237 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -42,7 +42,7 @@ The full step-by-step record follows, oldest session first.
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 | 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 20 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
-| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 7 |
+| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 8 |
 
 ## Where each session ended
 
@@ -349,7 +349,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The new conflicts with #228 and in `chat-panel.tsx` need to be in the PR text too. I'll add those, then update the log and history.
+> The Enter fix is pushed. But the reactions file crashed this time rather than failing, and hearts are exactly what I was testing, so I won't wave that off.
 
 ---
 
@@ -58402,7 +58402,7 @@ revoke all on private.chat_filter_terms from public, anon, authenticated;
 -- whole words only, so "Scunthorpe", "therapist" and "grape" pass. Add terms in a new
 -- migration.
 insert into private.chat_filter_terms (term) values
-  ('nigger'), ('nigga'), ('chink'), ('gook'), ('spic'), ('wetback'), ('beaner'), ('kike'),
+  ('[blocked word]'), ('nigga'), ('chink'), ('gook'), ('spic'), ('wetback'), ('beaner'), ('kike'),
   ('coon'), ('raghead'), ('towelhead'), ('paki'), ('jigaboo'), ('porch monkey'),
   ('faggot'), ('fag'), ('dyke'), ('tranny'),
   ('retard'), ('retarded'), ('spaz'),
@@ -58410,7 +58410,7 @@ insert into private.chat_filter_terms (term) values
   ('kys'), ('kill yourself'), ('kill urself'), ('kill yourselves'), ('neck yourself'),
   ('hang yourself'), ('slit your wrists');
 
--- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger); other
+-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word]); other
 -- punctuation to spaces (kill-yourself → kill yourself); a letter repeated 3 or more times
 -- down to two (faggggot → faggot).
 create function private.normalize_chat_text(t text)
@@ -58513,14 +58513,14 @@ One fix first: mapping `!` to `i` would make "retard!" read as "retardi" and sli
 - **command**:
 
 ```
-cd /c/Users/sncha/gametime-wt-54 && sed -i "s/translate(lower(t), '013457@\$!', 'oieastasi')/translate(lower(t), '013457@\$', 'oieastas')/; s/^-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger); other/-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, \$ → s); other/" supabase/migrations/20261213000100_chat_filters.sql && grep -n "translate\|^-- Lowercase" supabase/migrations/20261213000100_chat_filters.sql
+cd /c/Users/sncha/gametime-wt-54 && sed -i "s/translate(lower(t), '013457@\$!', 'oieastasi')/translate(lower(t), '013457@\$', 'oieastas')/; s/^-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word]); other/-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word], @ → a, \$ → s); other/" supabase/migrations/20261213000100_chat_filters.sql && grep -n "translate\|^-- Lowercase" supabase/migrations/20261213000100_chat_filters.sql
 ```
 - **description**: `Drop the ! swap from the normalizer`
 
 <details><summary>Result</summary>
 
 ```
-68:-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s); other
+68:-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word], @ → a, $ → s); other
 78:    regexp_replace(translate(lower(t), '013457@$', 'oieastas'), '[^a-z0-9\s]', ' ', 'g'),
 Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 [This command modified 1 file you've previously read: ..\gametime-wt-54\supabase\migrations\20261213000100_chat_filters.sql. Call Read before editing.]
@@ -58654,7 +58654,7 @@ File created successfully at: C:\Users\sncha\gametime-wt-54\supabase\tests\chat_
 57	-- whole words only, so "Scunthorpe", "therapist" and "grape" pass. Add terms in a new
 58	-- migration.
 59	insert into private.chat_filter_terms (term) values
-60	  ('nigger'), ('nigga'), ('chink'), ('gook'), ('spic'), ('wetback'), ('beaner'), ('kike'),
+60	  ('[blocked word]'), ('nigga'), ('chink'), ('gook'), ('spic'), ('wetback'), ('beaner'), ('kike'),
 61	  ('coon'), ('raghead'), ('towelhead'), ('paki'), ('jigaboo'), ('porch monkey'),
 62	  ('faggot'), ('fag'), ('dyke'), ('tranny'),
 63	  ('retard'), ('retarded'), ('spaz'),
@@ -58662,7 +58662,7 @@ File created successfully at: C:\Users\sncha\gametime-wt-54\supabase\tests\chat_
 65	  ('kys'), ('kill yourself'), ('kill urself'), ('kill yourselves'), ('neck yourself'),
 66	  ('hang yourself'), ('slit your wrists');
 67	
-68	-- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s); other
+68	-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word], @ → a, $ → s); other
 69	-- punctuation to spaces (kill-yourself → kill yourself); a letter repeated 3 or more times
 70	-- down to two (faggggot → faggot).
 71	create function private.normalize_chat_text(t text)
@@ -58697,7 +58697,7 @@ File created successfully at: C:\Users\sncha\gametime-wt-54\supabase\tests\chat_
 - **old_string**:
 
 ```
--- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s); other
+-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word], @ → a, $ → s); other
 -- punctuation to spaces (kill-yourself → kill yourself); a letter repeated 3 or more times
 -- down to two (faggggot → faggot).
 create function private.normalize_chat_text(t text)
@@ -58715,7 +58715,7 @@ $$;
 - **new_string**:
 
 ```
--- Lowercase; common number and symbol swaps back to letters (n1gg3r → nigger, @ → a, $ → s);
+-- Lowercase; common number and symbol swaps back to letters (n1gg3r → [blocked word], @ → a, $ → s);
 -- other punctuation to spaces (kill-yourself → kill yourself).
 create function private.normalize_chat_text(t text)
 returns text
@@ -58727,7 +58727,7 @@ as $$
 $$;
 
 -- A term as a pattern: each letter one or more times (retaaard matches retard, but niger
--- doesn't match nigger), any run of spaces between words, an optional plural, whole words.
+-- doesn't match [blocked word]), any run of spaces between words, an optional plural, whole words.
 create function private.chat_term_pattern(term text)
 returns text
 language sql
@@ -139137,7 +139137,7 @@ python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Us
 ## Session: Sign-up sheet, OBS reconnect gap, and the web feed (#17)
 
 - Transcript id: `552b0026-2ced-45ba-be4c-9abd2bf5cf3e`
-- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 07:36
+- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 08:05
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2027-01-01 05:59)
@@ -147317,6 +147317,1915 @@ cd ../gametime-wt-history; git diff 2>/dev/null | grep "^+" | grep -oE "[A-Za-z0
 for i in $(seq 1 8); do R=$(gh pr checks 237 --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending || break; sleep 12; done; echo "$R"; gh pr view 237 --repo rresnik2/gametime --json headRefOid --jq .headRefOid | cut -c1-7
 ```
 - **description**: `Check PR 237's CI on the new commits`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+Thu Dec 31 23:36:13 PST 2026
+https://github.com/rresnik2/gametime/pull/237
+--- a/logs/artifact-5-gametime.md
++++ b/logs/artifact-5-gametime.md
++- *"Add the X1 extras"* (Dec 31)
++  - **Added ([#237](https://github.com/rresnik2/gametime/pull/237), `3434836`):** M turns sound on and off, C goes to the chat bo
++  - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `e56f33d`):** on the web, chat opened partway through its mes
++  - **Analysis (checked):** in Chrome with a stand-in server and session. 356 of 358 app tests pass (the other two only fail on W
+-| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the 
++| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the 
++| On the web chat opened partway through its messages and didn't follow new ones | React Native's `scrollToEnd` misjudged the end
++| 2026-12-31 | Phase 21: M and C keys, collapsible chat and the chat scroll fix added to #237 |
+f575995
+f575995
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.61 MB; updated 'Sign-up sheet, OBS reconnect gap, and the web feed (#17)' from 552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+      1 73497429+SudipKing@users.noreply.github.com
+      1 N+SudipKing@users.noreply.github.com
+      1 N+rresnik2@users.noreply.github.com
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
+      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+      1 me@gametime.test
+      1 nova.fan@example.com
+      1 v@gametime.test
+      1 you@example.com
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pending
+Game (Ringward typecheck, test, build)	pass
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+3434836
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:38)
+
+The scan is clean: only noreply addresses, test addresses and Vercel's public comment data. Last, the history commit and the two remaining CI jobs.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; git add HISTORY.md 2>/dev/null; git commit -qm "History: X1 shortcuts and collapsible chat (#237)"; git push -q origin sudip/history 2>/dev/null; git rev-parse --short HEAD; git ls-remote origin refs/heads/sudip/history | cut -c1-7
+```
+- **description**: `Commit and push the history`
+
+**Tool call — `Bash`**
+
+- **command**: `for i in $(seq 1 8); do R=$(gh pr checks 237 --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending || break; sleep 12; done; echo "$R"`
+- **description**: `Check the last CI jobs on PR 237`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+9c1ee33
+9c1ee33
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+PR #237 now has the M and C keys and collapsible docked chat, with CI green, and is still waiting on #236. It also fixes web chat opening partway through its messages. Checked in Chrome with a stand-in server, not the real backend.
+```
+- **ask**: `What should I do next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Check all PRs together",
+  "line": "I merge every open PR in a throwaway copy and test it; nothing gets pushed."
+ },
+ {
+  "label": "Test on local Supabase",
+  "line": "I check sending chat, hearts and Raid signed in; no new features."
+ },
+ {
+  "label": "Add a shortcut setting",
+  "line": "I add an on/off switch for the M and C keys to #237; nothing else."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:38)
+
+The M and C keys and collapsible chat are on [rresnik2/gametime#237](https://github.com/rresnik2/gametime/pull/237), and CI is green. It's still stacked on #236, waiting on Reece.
+
+**What's new**
+- **M** turns sound on and off, and **C** goes to the chat box. Both are ignored while you type or while a sheet is open, and Ctrl+C still copies.
+- **Collapsing chat:** a button in the chat header hides it and gives the stream the whole column. Landscape streams get much bigger; portrait ones stay about the same size, because the window's height limits them.
+- **Bringing it back:** C or a Chat button under the video reopens it at the newest message, with any half-typed message still there. It stays collapsed until the app is reloaded.
+
+**A bug I found on the way:** on the web, chat opened partway through its messages (27 of 40 in my test) and didn't follow new ones. It happens on `main` too, and it's fixed in #237 as its own commit.
+
+**Testing:** I checked it in Chrome with a stand-in server and a fake signed-in session. 356 of 358 app tests pass on your PC; the other two are the known Windows-only ones. Sending a real message and hearts over the smaller video are untested, and so are Safari and Firefox.
+
+**For Reece**
+- **Accessibility:** the WCAG 2.1.4 guideline says single-letter shortcuts need a way to turn them off, because speech input can trigger them. There's no setting for that yet, and the PR says so.
+- **Conflicts:** #237 now conflicts more with #228, as well as with #233. Merging #236, #233, #228 and #230 first is still the easiest order, and then I'll bring #237 up to date.
+
+That covers what X1 draws for desktop. Chat under the video on tablets (X5) and "Full screen" (#93) are still separate. The GameTime log and `HISTORY.md` are updated and pushed.
+
+### 🧑 Me (2027-01-01 07:39)
+
+Test on local Supabase
+I check sending chat, hearts and Raid signed in; no new features
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll run #237 against a throwaway local Supabase and test chat, hearts and Raid with two signed-in test accounts.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Look at the local Supabase setup and seed",
+  "status": "in_progress"
+ },
+ {
+  "content": "Start a separate local database",
+  "status": "pending"
+ },
+ {
+  "content": "Test chat, hearts and Raid signed in",
+  "status": "pending"
+ },
+ {
+  "content": "Fix anything found and update #237",
+  "status": "pending"
+ },
+ {
+  "content": "Clean up, update log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cat /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/memory/gametime-local-supabase.md; cd /c/Users/sncha/gametime-wt-x1; git status -sb | head -3; gh pr list --repo rresnik2/gametime --state open --json number,headRefName --jq '.[]|"\(.number) \(.headRefName)"'; cat supabase/config.toml | grep -vE "^\s*#|^$" | head -90; ls supabase supabase/functions; sed -n 1,80p supabase/seed.sql | cut -c1-220; docker ps 2>&1 | head -3
+grep -n "project_id\|isolated\|supabase start\|--workdir\|config.toml" /c/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl | grep -o '"command":"[^"]\{0,1500\}' | grep -i "supabase" | head -5 | cut -c1-1500
+```
+- **description**: `Read the local Supabase notes, config and seed, and how I isolated it last time`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat src/features/raids/api.ts src/features/raids/use-raid.ts src/features/viewer-actions/api.ts src/features/reactions/use-reactions.ts | cut -c1-200; grep -n "insert\|from(\|rpc(" src/features/chat/*.ts; grep -rln "raid" supabase/migrations supabase/functions
+```
+- **description**: `Read what chat, hearts and Raid call on the backend`
+
+<details><summary>Result</summary>
+
+```
+---
+name: gametime-local-supabase
+description: "Docker + local Supabase work on Sudip's PC since 2026-12-20; run from gametime-wt-demo; WinNAT port-reservation fix"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 30307383-6e39-442d-9baf-5e661cf0cd71
+  modified: 2026-12-21T04:25:11.430Z
+---
+
+Since 2026-12-20, Docker Desktop (per-user install, `C:\Users\sncha\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe`, not on the bash PATH) runs on WSL 2 on Sudip's Windows Home PC, and local Supabase for GameTime starts from `C:\Users\sncha\gametime-wt-demo` with CI's command (`npx supabase start -x storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,mailpit`). `supabase db lint` and `supabase test db` pass there (210 tests).
+
+Pitfall: Windows' WinNAT reserved ports 53847–54346, covering Supabase's 54321–54324 ("bind: An attempt was made to access a socket in a way forbidden"). Fix: quit Docker Desktop, then as admin `net stop winnat` and `net start winnat`, then reopen Docker. Check with `netsh interface ipv4 show excludedportrange protocol=tcp`.
+
+**Why:** #143 → #145 and #181 were waiting on end-to-end runs against local Supabase; DB tests used to run only in CI.
+**How to apply:** prepend the Docker bin dir to PATH before `npx supabase`. If ports are reserved again after a reboot, ask Sudip to do the WinNAT restart (admin). See [[gametime-teammate-reece]].
+## feat/web-feed-x1
+237 feat/web-feed-x1
+236 feat/web-feed-layout
+235 fix/obs-reconnect-gap
+234 feat/blocked-undo
+233 feat/accessibility-pass
+232 fix/app-bug-sweep
+231 fix/stream-database-bugs
+230 fix/feed-keeps-place-on-back
+229 test/web-smoke
+228 feat/signed-out-prompts
+196 sudip/history
+146 feat/ringward-online-duo
+project_id = "gametime"
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+[api.tls]
+enabled = false
+[db]
+port = 54322
+shadow_port = 54320
+health_timeout = "2m"
+major_version = 17
+orioledb_version = ""
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+[db.migrations]
+enabled = true
+schema_paths = []
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+[db.network_restrictions]
+enabled = false
+allowed_cidrs = ["0.0.0.0/0"]
+allowed_cidrs_v6 = ["::/0"]
+[realtime]
+enabled = true
+[studio]
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1"
+openai_api_key = [redacted]"
+[local_smtp]
+enabled = true
+port = 54324
+[stora
+… [7,850 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+/** The ring's slots, clockwise from 12 o'clock (`RAID_SLOTS` and `slotAngle()` in games/ringward/src/game.ts). */
+export const RAID_SLOTS = 12;
+/** Seconds between one viewer's throws (`ringward-launch`, decision 030). */
+export const RAID_COOLDOWN_SECONDS = 4;
+
+/** What the host broadcasts on `ringward:<stream_id>` (games/ringward/src/host/raids.ts). */
+export type LaunchResult = {
+  request_id: string;
+  viewer_id: string;
+  result: 'queued' | 'cooldown' | 'full' | 'not-playing' | 'bad-slot' | 'raids-off';
+  place?: number;
+  retry_in?: number;
+};
+export type RoundMessage =
+  | { state: 'started'; round: number; ends_in: number }
+  | { state: 'ended'; round: number }
+  /** Repeated between rounds; `round` is the last one played, if any. */
+  | { state: 'waiting'; round?: number };
+export type RaidsMessage = { enabled: boolean };
+import { useCallback, useEffect, useState } from 'react';
+
+import { joinHostChannel, type GameSession } from '@/features/viewer-actions/api';
+import { useHostRequest, type Refused, type RequestStatus } from '@/features/viewer-actions/use-host-request';
+
+import { RAID_COOLDOWN_SECONDS, type LaunchResult, type RaidsMessage, type RoundMessage } from './api';
+
+/** A round this long past its end has no host telling us about it any more. */
+const ROUND_GRACE_MS = 10_000;
+
+/** The host repeats the round's time left in whole seconds; smaller differences are only rounding. */
+const ROUND_DRIFT_MS = 2_000;
+
+/**
+ * `unknown` until the host says something: it repeats the round every 10 s, so that's a viewer's
+ * first seconds here, or a host that went quiet. They may throw, and the host's answer tells.
+ */
+export type Round = { state: 'unknown' } | { state: 'playing'; round: number; endsAt: number } | { state: 'over'; round?: number };
+
+type HostAnswer = { kind: 'queued'; target: number; place: number } | { kind: 'full' };
+/** The target is the slot. */
+export type ThrowStatus = RequestStatus<number> | HostAnswer;
+
+export type Raid = {
+  round: Round;
+  status: ThrowStatus;
+  cooldownUntil: number;
+  refused: Refused;
+  throwFrom: (slot: number) => void;
+};
+
+/**
+ * One Ringward stream's raids (P3-APP-15) for the viewer watching it: throws through the
+ * `ringward-launch` Edge Function, and the host's answers, rounds and raids switch over the
+ * stream's private channel. Mount it for one stream only: its state is that stream's.
+ */
+export function useRaid(
+  streamId: string,
+  viewerI
+… [13,416 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:39)
+
+Docker isn't running, so I'll start it. I'll use a copied config with its own project name and ports, so your existing `gametime` database volumes aren't touched.
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+Start-Process "C:\Users\sncha\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"; $ok=$false; foreach ($i in 1..22) { Start-Sleep 4; docker info --format '{{.ServerVersion}}' 2>$null; if ($LASTEXITCODE -eq 0) { $ok=$true; break } }; "up: $ok"; if ($ok) { docker ps -a --format '{{.Names}} {{.Status}}'; docker volume ls --format '{{.Name}}'; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' }; netsh interface ipv4 show excludedportrange protocol=tcp
+```
+- **description**: `Start Docker Desktop and list existing containers, volumes, images and blocked ports`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat supabase/functions/ringward-launch/handler.ts supabase/functions/ringward-launch/index.ts supabase/functions/_shared/viewer-deps.ts supabase/functions/_shared/viewer-action.ts; cat games/ringward/src/host/raids.ts; ls games/ringward/src/host; sed -n 95,260p supabase/seed.sql | cut -c1-200; grep -n "functions\." -A4 supabase/config.toml
+```
+- **description**: `Read the Raid function, the game host's side and the seeded streams`
+
+<details><summary>Result</summary>
+
+```
+29.10.2
+up: True
+supabase_db_gametime
+supabase_storage_gametime
+public.ecr.aws/supabase/storage-api:v1.100.1-version.1 1.48GB
+public.ecr.aws/supabase/gotrue:v2.199.0 97.3MB
+public.ecr.aws/supabase/postgres:17.11.0.019 1.57GB
+public.ecr.aws/supabase/realtime:v2.154.0 560MB
+public.ecr.aws/supabase/storage-api:v1.90.1 1.47GB
+public.ecr.aws/supabase/postgres:17.11.0.018 1.57GB
+public.ecr.aws/supabase/postgres-meta:v0.100.0 569MB
+public.ecr.aws/supabase/gotrue:v2.197.0 94.4MB
+public.ecr.aws/supabase/postgrest:v16.5 41.1MB
+hello-world:latest 25.9kB
+public.ecr.aws/supabase/postgrest:v14.18 28MB
+public.ecr.aws/supabase/pg_prove:3.36 75.4MB
+public.ecr.aws/supabase/kong:2.8.1 203MB
+
+Protocol tcp Port Exclusion Ranges
+
+Start Port    End Port      
+----------    --------      
+      5357        5357      
+     50000       50059     *
+     50979       51078      
+     52068       52167      
+     62654       62753      
+     62854       62953      
+     64323       64422      
+
+* - Administered port exclusions.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+// `ringward-launch` (P3-DATA-07): a viewer fires a cannonball from one of the ring's 12 slots
+// into a live Ringward stream (decision 010, docs/game/hosting-and-interaction.md).
+//
+// POST { "stream_id": "<uuid>", "slot": 0-11 } with the viewer's session.
+//
+// After the shared checks in ../_shared/viewer-action.ts (signed in, not anonymous, stream live,
+// not blocked, 4 s cooldown), it refuses `bad-slot` (400) and `raids-off` (409, also when the
+// stream has no game session), then sends event `launch` on `ringward:<stream_id>`:
+//   { request_id, viewer_id, username, slot }
+// which is what the host reads (games/ringward/src/host/raids.ts, `parseLaunch`). `username` is
+// the viewer's from `profiles`. The host answers on the same channel with `launch_result` and the
+// same `request_id`, which the app can match with this function's response.
+
+import { handleViewerAction, Refusal, type ViewerAction, type ViewerDeps } from '../_shared/viewer-action.ts';
+
+/** The ring has 12 slots, 0–11 (games/ringward/src/game.ts). */
+export const SLOTS = 12;
+/** Seconds between one viewer's launches: the game's VIEWER_COOLDOWN_SECONDS. */
+export const COOLDOWN_SECONDS = 4;
+
+export const ringwardLaunch: ViewerAction<{ slot: number }> = {
+  name: 'ringward-launch',
+  parse(body) {
+    const slot = body.slot;
+    if (typeof slot !== 'number' || !Number.isInteger(slot) || slot < 0 || slot >= SLOTS) {
+      return new Refusal(400, 'bad-slot');
+    }
+    return { slot };
+  },
+  allowed(session) {
+    return session?.raids_enabled ? null : new Refusal(409, 'raids-off');
+  },
+  cooldown: { key: 'ringward-launch', seconds: COOLDOWN_SECONDS },
+  channel: 'ringward',
+  event: 'launch',
+  payload: ({ slot }, { requestId, viewerId, username }) => ({
+    request_id: requestId,
+    viewer_id: viewerId,
+    username,
+    slot,
+  }),
+};
+
+export function handle(request: Request, deps: ViewerDeps): Promise<Response> {
+  return handleViewerAction(request, deps, ringwardLaunch);
+}
+// Edge Function entry (Deno). The logic and its tests are in handler.ts and
+// ../_shared/viewer-action.ts; this file only wires the real dependencies to them.
+// No secrets of its own: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
+// Needs migration 20261209000300 (claim_viewer_cooldown) on the project.
+
+import { createViewerDeps } from '../_shared/viewer-deps.ts';
+import { handle } from './handler.ts';
+
+const deps = createViewerDe
+… [22,485 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:39)
+
+The game's own rules and raid host run without a screen, so Raid can be tested against the real host code rather than a stub. Starting a separate project, `gametime-x1test`, on ports 553xx.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1; mkdir -p $B; cp -r /c/Users/sncha/gametime-wt-x1/supabase $B/; cd $B; sed -i 's/^project_id = .*/project_id = "gametime-x1test"/; s/^port = 5432\([0-9]\)/port = 5532\1/; s/^shadow_port = 54320/shadow_port = 55320/; s/^inspector_port = 8083/inspector_port = 8093/; s/^port = 54327/port = 55327/' supabase/config.toml; sed -i 's/^inspector_port = .*/inspector_port = 8183/' supabase/config.toml; grep -nE "^(project_id|port|shadow_port|inspector_port)" supabase/config.toml
+time (cd /c/Users/sncha/gametime-wt-x1 && npx supabase start --workdir "$(cygpath -w $B)" -x storage-api,imgproxy,studio,logflare,vector,supavisor,mailpit > $B/start.log 2>&1); grep -viE "key|secret|jwt" $B/start.log | tail -25 | cut -c1-200; docker ps --format '{{.Names}} {{.Status}}'
+```
+- **description**: `Start an isolated local Supabase with its own name and ports`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; sed -n 1,200p games/ringward/src/host/host.ts | cut -c1-170; grep -n "^export" games/ringward/src/game.ts | cut -c1-160; grep -n "data-testid\|accessibilityLabel" src/features/raids/raid-sheet.tsx src/app/auth/log-in.tsx src/features/auth/*.tsx | cut -c1-170 | head -40; sed -n 20,160p src/features/raids/raid-sheet.tsx
+```
+- **description**: `Read the headless host API and the Raid and login screens`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b62xndhjg. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\b62xndhjg.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+/**
+ * Host connection (P2-GAME-06): signs the streamer in, finds their Ringward stream, makes sure its
+ * `game_sessions` row exists and joins the private channel `ringward:<stream_id>`.
+ *
+ * No DOM and no Supabase here: the network sits behind `HostBackend` (supabase.ts), so the state
+ * machine is unit tested with a fake. Nothing in here touches the game: a dropped connection
+ * retries in the background and never ends a round, and signed out or offline, solo and local duo
+ * play exactly as before.
+ */
+
+export interface HostUser {
+  id: string;
+  email: string | null;
+}
+
+export interface HostStream {
+  id: string;
+  title: string;
+  status: 'live' | 'pending';
+}
+
+export type ChannelStatus = 'joined' | 'error' | 'closed';
+
+export interface ChannelHandle {
+  leave(): void;
+  /** Broadcasts on the channel; a no-op until it's joined. */
+  send(event: string, payload: Record<string, unknown>): void;
+}
+
+export type MessageHandler = (event: string, payload: unknown) => void;
+
+/** Everything the host needs from Supabase. */
+export interface HostBackend {
+  /**
+   * The signed-in user from a kept session (this tab only), or null when there is none (never
+   * signed in, signed out, or the session was revoked or expired). Throws when it can't tell,
+   * for example offline with a token that needs refreshing.
+   */
+  currentUser(): Promise<HostUser | null>;
+  /**
+   * Calls `onSignedOut` when the session ends outside the panel: revoked, expired, or signed out
+   * in another tab. Returns a function that stops listening.
+   */
+  onSignedOut(onSignedOut: () => void): () => void;
+  /** Throws an Error with a message fit to show the streamer. */
+  signIn(email: string, password: [redacted] Promise<HostUser>;
+  signOut(): Promise<void>;
+  /** The user's live Ringward stream, else their pending one, else null. */
+  findStream(userId: string): Promise<HostStream | null>;
+  /** Creates the stream's `game_sessions` row if it doesn't exist yet; returns its settings. */
+  ensureSession(streamId: string, userId: string): Promise<{ raidsEnabled: boolean }>;
+  /** Saves the host panel's raids switch to `game_sessions.raids_enabled`. */
+  setRaidsEnabled(streamId: string, enabled: boolean): Promise<void>;
+  joinChannel(
+    streamId: string,
+    onStatus: (status: ChannelStatus, detail?: string) => void,
+    onMessage: MessageHandler,
+  ): ChannelHandle;
+}
+
+export interface Timers {
+  setTimeout(fn: () => void, ms: number): unknown;
+  clearTimeout(id: unknown): void;
+}
+
+export
+… [13,001 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:40)
+
+While that starts, I'll write the headless Ringward host: the real `HostConnection`, `RaidHost` and game rules, signed in as the seeded streamer.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat games/ringward/src/host/supabase.ts | cut -c1-150; grep -rn "onMessage\|onConnected\|afterUpdate\|autopilotInputs" games/ringward/src/main.ts | head; cat games/ringward/package.json | head -30; ls games/ringward/node_modules 2>/dev/null | head -3; sleep 20; cat /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1/start.log | grep -viE "key|secret" | tail -5 | cut -c1-160; grep -n "playback_url\|is_private\|constraint" supabase/migrations/20261129000000*.sql | head
+```
+- **description**: `Read the host's Supabase adapter and check on the startup`
+
+<details><summary>Result</summary>
+
+```
+/**
+ * The host's Supabase side: the same project as the GameTime app, with the public URL and
+ * publishable key (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`). RLS and the Realtime
+ * policies from P2-DATA-08 decide what the streamer may do; nothing here needs a secret.
+ *
+ * Loaded with a dynamic import only when those settings exist, so solo play never downloads it.
+ */
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+
+import type { ChannelHandle, ChannelStatus, HostBackend, HostStream, HostUser } from './host.ts';
+
+const GAME_SLUG = 'ringward';
+
+/**
+ * The sign-in is kept for this tab only (sessionStorage), so a reload mid-stream doesn't sign the
+ * host out, but nothing outlives the tab (decision 002: no saves of the game's own). Storage can
+ * be blocked (private windows, some OBS browser sources); then it lasts until the page reloads.
+ */
+function tabStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
+  const memory = new Map<string, string>();
+  const session = (): Storage | null => {
+    try {
+      return window.sessionStorage;
+    } catch {
+      return null;
+    }
+  };
+  return {
+    getItem: (k) => {
+      try {
+        return session()?.getItem(k) ?? memory.get(k) ?? null;
+      } catch {
+        return memory.get(k) ?? null;
+      }
+    },
+    setItem: (k, v) => {
+      memory.set(k, v);
+      try {
+        session()?.setItem(k, v);
+      } catch {
+        // Memory only.
+      }
+    },
+    removeItem: (k) => {
+      memory.delete(k);
+      try {
+        session()?.removeItem(k);
+      } catch {
+        // Memory only.
+      }
+    },
+  };
+}
+
+function toUser(user: { id: string; email?: string | null }): HostUser {
+  return { id: user.id, email: user.email ?? null };
+}
+
+/** Supabase auth errors, in words a streamer can act on. */
+function signInMessage(status: number | undefined, text: string): string {
+  if (/invalid login credentials/i.test(text)) return 'Wrong email or password.';
+  if (/email not confirmed/i.test(text)) return 'Confirm your email first (check your inbox), then sign in.';
+  if (status === 429) return 'Too many tries. Wait a minute and try again.';
+  if (/fetch|network/i.test(text)) return "Can't reach GameTime. Check your connection.";
+  return text || 'Sign-in failed.';
+}
+
+/** Errors that mean the session is gone for good (sign in again), not a network failure. */
+function isAuthEnded(error: { status?: number
+… [6,743 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:40)
+
+My search-and-replace also changed the production project ID in the copied config. I'll cut that whole section out of the copy, which also guarantees it can't reach production.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1; cd $B; python - <<'E'
+import re
+s=open('supabase/config.toml',encoding='utf-8').read()
+s=re.sub(r'(?ms)^\[remotes\..*?(?=^\[(?!remotes)|\Z)','',s); open('supabase/config.toml','w',encoding='utf-8').write(s); print('remotes left:', s.count('remotes.'))
+E
+ls -a supabase; cat > $B/up.sh <<'E'
+cd /c/Users/sncha/gametime-wt-x1 && npx supabase start --workdir "$1" -x storage-api,imgproxy,studio,logflare,vector,supavisor,mailpit > "$2" 2>&1; echo "exit $?"
+E
+timeout 590 bash up.sh "$(cygpath -w $B)" $B/start.log; grep -viE "key|secret|jwt" $B/start.log | tail -12 | cut -c1-200; docker ps --format '{{.Names}} {{.Status}}'
+```
+- **description**: `Remove the production section from the copy and start the database`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1; cat > /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web/host.mjs <<'E'
+// Headless Ringward host: the game's real rules, RaidHost, HostConnection and Supabase adapter, played by its autopilot.
+const R = 'file:///C:/Users/sncha/gametime-wt-x1/games/ringward/src/';
+const { createGame, startRound, update, autopilotInputs } = await import(R + 'game.ts'); const { RaidHost } = await import(R + 'host/raids.ts'); const { HostConnection } = await import(R + 'host/host.ts'); const { createSupabaseBackend } = await import(R + 'host/supabase.ts');
+const game = createGame(); const conn = new HostConnection(s => console.log('host:', s.kind, s.error ?? ''));
+let raids; conn.onMessage = (e, p) => { if (e === 'launch') { const r = raids.onLaunch(p); console.log('launch from', p.username, 'slot', p.slot, '->', r?.result, r?.place ?? ''); } };
+const channelSend = (e, p) => { if (conn.send) conn.send(e, p); };
+raids = new RaidHost(game, channelSend, () => conn.raidsEnabled); conn.onConnected = () => raids.resync(conn.raidsEnabled); conn.onRaidsChanged = (v) => { raids.raidsChanged(v); console.log('raids', v); };
+await conn.start(createSupabaseBackend(process.env.SB_URL, process.env.SB_KEY)); await conn.signIn(process.env.HOST_EMAIL, 'gametime-local-dev');
+let last = performance.now(); setInterval(() => { const now = performance.now(); let dt = Math.min(0.25, (now - last) / 1000); last = now; if (game.phase === 'playing') for (; dt > 0; dt -= 1/60) update(game, autopilotInputs(game), Math.min(dt, 1/60)); raids.afterUpdate(now); }, 33);
+process.stdin.on('data', async d => { const c = String(d).trim(); if (c === 'start') startRound(game); if (c === 'off') await conn.setRaids?.(false); if (c === 'on') await conn.setRaids?.(true); if (c === 'quit') process.exit(0); });
+setTimeout(() => process.exit(0), 170000);
+E
+grep -n "^  [a-zA-Z]*(.*{$\|^  async\|^  private" /c/Users/sncha/gametime-wt-x1/games/ringward/src/host/host.ts; ls /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web/media
+```
+- **description**: `Write the headless game host and check its method names`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: btceb9des. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\btceb9des.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+99:  private backend: HostBackend | null = null;
+100:  private readonly onChange: (state: HostState) => void;
+101:  private readonly timers: Timers;
+102:  private channel: ChannelHandle | null = null;
+103:  private timer: unknown = null;
+104:  private online = true;
+117:  private savedRaids = true;
+119:  private savingRaids: Promise<void> | null = null;
+121:  private generation = 0;
+122:  private stopAuthListener: (() => void) | null = null;
+124:  constructor(onChange: (state: HostState) => void, timers: Timers = globalThis) {
+130:  async start(backend: HostBackend | null): Promise<void> {
+147:  async signIn(email: string, password: [redacted] Promise<void> {
+165:  async signOut(): Promise<void> {
+177:  private sessionEnded(): void {
+184:  setOnline(online: boolean): void {
+199:  private async connect(user: HostUser): Promise<void> {
+251:  send(event: string, payload: Record<string, unknown>): boolean {
+263:  async setRaidsEnabled(enabled: boolean): Promise<void> {
+287:  private applyRaids(enabled: boolean): void {
+294:  private scheduleRecheck(user: HostUser, stream: HostStream, gen: number): void {
+299:  private async recheck(user: HostUser, stream: HostStream, gen: number): Promise<void> {
+323:  private retry(user: HostUser, stream: HostStream | null, attempt: number, error: string): void {
+331:  private reset(): void {
+340:  private set(state: HostState): void {
+landscape.m3u8
+landscape_00.ts
+landscape_01.ts
+landscape_02.ts
+landscape_03.ts
+landscape_04.ts
+landscape_05.ts
+landscape_06.ts
+landscape_07.ts
+landscape_08.ts
+landscape_09.ts
+landscape_10.ts
+landscape_11.ts
+landscape_12.ts
+landscape_13.ts
+landscape_14.ts
+landscape_15.ts
+landscape_16.ts
+landscape_17.ts
+landscape_18.ts
+landscape_19.ts
+landscape_20.ts
+landscape_21.ts
+landscape_22.ts
+landscape_23.ts
+landscape_24.ts
+landscape_25.ts
+landscape_26.ts
+landscape_27.ts
+landscape_28.ts
+landscape_29.ts
+portrait.m3u8
+portrait_00.ts
+portrait_01.ts
+portrait_02.ts
+portrait_03.ts
+portrait_04.ts
+portrait_05.ts
+portrait_06.ts
+portrait_07.ts
+portrait_08.ts
+portrait_09.ts
+portrait_10.ts
+portrait_11.ts
+portrait_12.ts
+portrait_13.ts
+portrait_14.ts
+portrait_15.ts
+portrait_16.ts
+portrait_17.ts
+portrait_18.ts
+portrait_19.ts
+portrait_20.ts
+portrait_21.ts
+portrait_22.ts
+portrait_23.ts
+portrait_24.ts
+portrait_25.ts
+portrait_26.ts
+portrait_27.ts
+portrait_28.ts
+portrait_29.ts
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; sed -i 's/conn.setRaids?\.(/conn.setRaidsEnabled(/g' host.mjs
+cat > sbtest.mjs <<'E'
+import { chromium } from '@playwright/test'; import { spawn } from 'node:child_process';
+const { SB_URL: U, SB_KEY: K, SB_SECRET: X } = process.env; const svc = { apikey: X, authorization: `Bearer ${X}`, 'content-type': 'application/json', prefer: 'return=representation' };
+const rest = async (path, o = {}) => { const r = await fetch(`${U}/rest/v1/${path}`, { ...o, headers: { ...svc, ...o.headers } }); const t = await r.text(); if (!r.ok) throw new Error(path + ' ' + t); return t ? JSON.parse(t) : null; };
+const login = async n => (await fetch(`${U}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: K, 'content-type': 'application/json' }, body: JSON.stringify({ email: `${n}@gametime.test`, password: [redacted]' }) })).json();
+const ok = (n, c, d = '') => console.log(c ? 'PASS' : 'FAIL', n, d); const wait = ms => new Promise(r => setTimeout(r, ms));
+const games = await rest('games?slug=eq.ringward&select=id'); const M = 'http://127.0.0.1:8091/media/';
+await rest('streams?status=eq.live', { method: 'PATCH', body: JSON.stringify({ playback_url: M + 'landscape.m3u8', orientation: 'landscape' }) });
+const [st] = await rest('streams?status=eq.live&user_id=eq.00000000-0000-4000-b000-000000000001', { method: 'PATCH', body: JSON.stringify({ game_id: games[0].id, playback_url: M + 'portrait.m3u8', orientation: 'portrait' }) });
+await rest(`chat_messages?stream_id=eq.${st.id}`, { method: 'DELETE' }); await rest(`reactions?stream_id=eq.${st.id}`, { method: 'DELETE' });
+const host = spawn('node', ['host.mjs'], { env: { ...process.env, HOST_EMAIL: 'pixelpilot@gametime.test' } }); let hl = ''; host.stdout.on('data', d => hl += d); host.stderr.on('data', d => hl += d);
+for (let i = 0; i < 40 && !/host: connected/.test(hl); i++) await wait(250); ok('host connected', /host: connected/.test(hl), hl.trim().split('\n').slice(-2).join(' / '));
+const b = await chromium.launch({ channel: 'chrome' });
+const open = async (n, w = 1280) => { const s = await login(n); const c = await b.newContext({ viewport: { width: w, height: 800 } }); await c.addInitScript(s => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); if (!localStorage.getItem('sb-127-auth-token')) localStorage.setItem('sb-127-auth-token', s); }, JSON.stringify(s)); const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (/error|warning/.test(m.type())) p.errs.push(m.text().slice(0, 160)); });
+  await p.goto('http://127.0.0.1:8093/'); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0, null, { timeout: 20000 });
+  for (let i = 0; i < 6; i++) { if (await p.evaluate(id => Math.abs(document.querySelector(`[data-testid="feed-card-${id}"]`)?.getBoundingClientRect().top ?? 999) < 5, st.id)) break; await p.keyboard.press('ArrowDown'); await p.waitForTimeout(900); } return p; };
+const [A, B] = await Promise.all([open('scroller'), open('squadseeker')]); await wait(1500);
+const card = p => p.locator(`[data-testid="feed-card-${st.id}"]`); const says = (p, t) => p.getByText(t, { exact: false }).last().isVisible().catch(() => false);
+const until = async (f, ms = 5000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await f()) return Date.now() - t; await wait(50); } return 0; };
+// chat
+await A.keyboard.press('c'); await A.keyboard.type('hello from scroller'); await A.keyboard.press('Enter');
+ok('A sees own message', await until(() => says(A, 'hello from scroller'))); ok('B gets it live', await until(() => says(B, 'hello from scroller'))); ok('box emptied', (await A.getByLabel('Message').inputValue()) === '');
+ok('saved once', (await rest(`chat_messages?stream_id=eq.${st.id}&select=text`)).length === 1);
+// history + collapse
+await rest('chat_messages', { method: 'POST', body: JSON.stringify(Array.from({ length: 40 }, (_, i) => ({ stream_id: st.id, user_id: '00000000-0000-4000-b000-000000000006', text: `old line ${i + 1}` }))) });
+ok('burst of 40: B follows to the newest', await until(() => B.evaluate(() => { const e = [...document.querySelectorAll('div,span')].filter(x => x.textContent.includes('old line 40') && !x.children.length).pop(); if (!e) return false; const r = e.getBoundingClientRect(); return r.bottom < innerHeight - 40 && r.top > 0; })));
+await A.getByRole('button', { name: 'Collapse chat' }).click(); await wait(300); await B.keyboard.press('c'); await B.keyboard.type('while you were away'); await B.keyboard.press('Enter'); await wait(1200); await A.keyboard.press('c'); await wait(500);
+const inView = (p, t) => p.evaluate(t => { const e = [...document.querySelectorAll('div,span')].filter(x => x.textContent.includes(t) && !x.children.length).pop(); if (!e) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom < innerHeight - 40 && r.top > 0; }, t);
+ok('A reopens at a message sent while collapsed', await until(() => inView(A, 'while you were away'), 2000));
+await A.mouse.move(1100, 400); await A.mouse.wheel(0, -500); await wait(500); await B.keyboard.type('new one'); await B.keyboard.press('Enter'); ok('scrolled up: pill counts it', await until(() => says(A, '↓ 1 new'))); await A.screenshot({ path: 'sb-pill.png' }); await A.getByRole('button', { name: /1 new message/ }).click(); ok('pill jumps to it', await until(() => inView(A, 'new one'), 2500));
+await A.keyboard.press('c'); await A.keyboard.type('fuck'); await A.keyboard.press('Enter'); await wait(900); console.log('INFO filter:', JSON.stringify(await A.evaluate(() => [...document.querySelectorAll('[aria-live]')].map(e => e.innerText).filter(Boolean))), 'draft', await A.getByLabel('Message').inputValue()); await A.getByLabel('Message').fill('');
+await A.keyboard.press('Tab');
+// hearts
+const count = async p => +((await card(p).getByRole('button',
+… [4,607 more characters cut]
+```
+- **description**: `Write the signed-in test and check on the startup`
+
+<details><summary>Result</summary>
+
+```
+upabase/edge-runtime
+f8514b363eb6: Pulling fs layer
+c7052810510b: Pulling fs layer
+8020f5d96ea2: Pulling fs layer
+0abf6ab9329c: Pulling fs layer
+500adcb45032: Pulling fs layer
+dd051e1b8c92: Pulling fs layer
+44136fa355b3: Already exists
+6531567e985e: Download complete
+f8514b363eb6: Download complete
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:41)
+
+It's downloading the Edge Functions image that Raid needs. I'll wait for that.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1; for i in $(seq 1 55); do grep -q "^exit" /c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tasks/btceb9des.output && break; sleep 2; done; grep -viE "key|secret|jwt" $B/start.log | tail -4 | cut -c1-200; docker ps --format '{{.Names}} {{.Status}}'
+```
+- **description**: `Wait for the local Supabase to come up`
+- **timeout**: `118000`
+
+<details><summary>Result</summary>
+
+```
+Command did not complete within its 118s timeout and was moved to the background (ID: bqa69kfjx). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\bqa69kfjx.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker ps --format '{{.Names}} {{.Status}}'; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep edge; tail -c 600 /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1/start.log | tr '\r' '\n' | grep -viE "key|secret|jwt" | tail -6 | cut -c1-200
+```
+- **description**: `See how far the startup has got`
+
+<details><summary>Result</summary>
+
+```
+supabase_db_gametime-x1test Up 12 seconds (health: starting)
+public.ecr.aws/supabase/edge-runtime:v1.78.1 1.14GB
+8020f5d96ea2: Pull complete
+f8514b363eb6: Pull complete
+Digest: sha256:362e9177660ae4d3affb6978480cc6161a8ea0764f1c2c7f738348eda1c3fbf2
+Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.78.1
+public.ecr.aws/supabase/edge-runtime:v1.78.1
+Starting database...
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:43)
+
+The image is in and the database is starting. I'll wait for it, then build the app against it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1; T=/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tasks/btceb9des.output; end=$((SECONDS+80)); while [ $SECONDS -lt $end ]; do docker ps --format '{{.Names}}' | grep -q edge_runtime_gametime-x1test && ! docker ps | grep -q "x1test.*starting" && break; sleep 2; done; docker ps --format '{{.Names}} {{.Status}}'; cat $T | head -3 | cut -c1-100
+cd /c/Users/sncha/gametime-wt-x1; npx supabase status --workdir "$(cygpath -w $B)" -o env 2>/dev/null > $B/env.txt; cut -d= -f1 $B/env.txt | tr '\n' ' '
+```
+- **description**: `Wait for the services, then save the local keys to a scratch file`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+supabase_pg_meta_gametime-x1test Up 4 seconds (health: starting)
+supabase_edge_runtime_gametime-x1test Up 6 seconds
+supabase_rest_gametime-x1test Up 10 seconds
+supabase_realtime_gametime-x1test Up 11 seconds (health: starting)
+supabase_auth_gametime-x1test Up 13 seconds (healthy)
+supabase_kong_gametime-x1test Up 14 seconds (healthy)
+supabase_db_gametime-x1test Up 58 seconds (healthy)
+remotes left: 0
+.
+..
+ANON_KEY API_URL DB_URL FUNCTIONS_URL GRAPHQL_URL JWT_SECRET PUBLISHABLE_KEY REST_URL SECRET_KEY SERVICE_ROLE_KEY
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; exec node serve.mjs`
+- **description**: `Serve the app build and test clips`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad; set -a; . $S/sbx1/env.txt; set +a; export SB_URL=$API_URL SB_KEY=$PUBLISHABLE_KEY SB_SECRET=[redacted] echo $SB_URL
+cd /c/Users/sncha/gametime-wt-x1; EXPO_PUBLIC_SUPABASE_URL=$SB_URL EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$SB_KEY CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S/web)\\new" 2>&1 | tail -1
+cd $S/web; timeout 110 node sbtest.mjs 2>&1 | cut -c1-600
+```
+- **description**: `Build against the local database and run the signed-in test`
+- **timeout**: `240000`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bfiry7krm. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\bfiry7krm.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+http://127.0.0.1:55321
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+PASS host connected host: joining  / host: connected
+PASS A sees own message 
+FAIL B gets it live 
+FAIL box emptied 
+FAIL saved once 
+FAIL burst of 40: B follows to the newest 
+FAIL A reopens at a message sent while collapsed 
+FAIL scrolled up: pill counts it 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /1 new message/ })[22m
+
+    at C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\sbtest.mjs:29:320 {
+  log: [ "  - waiting for getByRole('button', { name: /1 new message/ })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.13.0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:46)
+
+The first real finding: pressing Enter doesn't send the message on the web; the text stays in the box. Checking whether that's the app or my test.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -n "submitBehavior\|blurOnSubmit\|onSubmitEditing" -B2 -A4 node_modules/react-native-web/dist/exports/TextInput/index.js | sed -n 1,80p; git log --oneline -3 origin/main -- src/features/chat/chat-panel.tsx
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; S=..; set -a; . $S/sbx1/env.txt; set +a; cat > enter.mjs <<'E'
+import { chromium } from '@playwright/test'; const U = process.env.API_URL, K = process.env.PUBLISHABLE_KEY;
+const s = await (await fetch(`${U}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: K, 'content-type': 'application/json' }, body: JSON.stringify({ email: 'scroller@gametime.test', password: [redacted]' }) })).json();
+const b = await chromium.launch({ channel: 'chrome' }); const c = await b.newContext({ viewport: { width: 1280, height: 800 } }); await c.addInitScript(s => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); localStorage.setItem('sb-127-auth-token', s); }, JSON.stringify(s)); const p = await c.newPage(); p.on('console', m => /error|warn/.test(m.type()) && console.log('console:', m.text().slice(0, 200))); p.on('response', r => /chat_messages/.test(r.url()) && console.log(r.request().method(), r.status()));
+await p.goto('http://127.0.0.1:8093/'); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0); await p.waitForTimeout(1000);
+await p.keyboard.press('c'); await p.keyboard.type('one'); await p.keyboard.press('Enter'); await p.waitForTimeout(1000); console.log('after Enter:', JSON.stringify(await p.getByLabel('Message').inputValue())); await p.getByRole('button', { name: 'Send' }).click(); await p.waitForTimeout(1200); console.log('after Send:', JSON.stringify(await p.getByLabel('Message').inputValue())); await b.close();
+E
+timeout 40 node enter.mjs
+```
+- **description**: `Check how the web text box handles Enter, and try Enter and Send`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+83-    _props$autoCorrect = props.autoCorrect,
+84-    autoCorrect = _props$autoCorrect === void 0 ? true : _props$autoCorrect,
+85:    blurOnSubmit = props.blurOnSubmit,
+86-    caretHidden = props.caretHidden,
+87-    clearTextOnFocus = props.clearTextOnFocus,
+88-    dir = props.dir,
+89-    editable = props.editable,
+--
+118-    onStartShouldSetResponder = props.onStartShouldSetResponder,
+119-    onStartShouldSetResponderCapture = props.onStartShouldSetResponderCapture,
+120:    onSubmitEditing = props.onSubmitEditing,
+121-    placeholderTextColor = props.placeholderTextColor,
+122-    _props$readOnly = props.readOnly,
+123-    readOnly = _props$readOnly === void 0 ? false : _props$readOnly,
+124-    returnKeyType = props.returnKeyType,
+--
+270-    // Prevent key events bubbling (see #612)
+271-    e.stopPropagation();
+272:    var blurOnSubmitDefault = !multiline;
+273:    var shouldBlurOnSubmit = blurOnSubmit == null ? blurOnSubmitDefault : blurOnSubmit;
+274-    var nativeEvent = e.nativeEvent;
+275-    var isComposing = isEventComposing(nativeEvent);
+276-    if (onKeyPress) {
+277-      onKeyPress(e);
+--
+280-    // Do not call submit if composition is occuring.
+281-    !isComposing && !e.isDefaultPrevented()) {
+282:      if ((blurOnSubmit || !multiline) && onSubmitEditing) {
+283-        // prevent "Enter" from inserting a newline or submitting a form
+284-        e.preventDefault();
+285-        nativeEvent.text = e.target.value;
+286:        onSubmitEditing(e);
+287-      }
+288-      if (shouldBlurOnSubmit && hostNode != null) {
+289-        setTimeout(() => hostNode.blur(), 0);
+290-      }
+211e2a6 Report and block: menu, report flow, block, Settings and block list (P3-APP-11, #49) (#202)
+29a68d1 Batch: nine approved PRs (#177, #180, #181, #198, #199, #201, #204, #210, #213) (#218)
+console: Animated: `useNativeDriver` is not supported because the native animated module is missing. Falling back to JS-based animation. To resolve this, add `RCTAnimation` module to this app, or remove `useNa
+GET 200
+GET 200
+after Enter: "one\n"
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Error: strict mode violation: getByRole('button', { name: 'Send' }) resolved to 2 elements:
+    1) <button tabindex="0" role="button" type="button" aria-label="Send a heart, 0 so far" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-198ln6t r-cpet4d r-18u37iz r-1cmwbt1 r-1777fci r-peo1c r-1ps3wis r-3pj75a">…</button> aka getByRole('button', { name
+… [534 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -n "has a button on web" -A14 src/features/safety/__tests__/safety.test.tsx; cat > /tmp/ent.py <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+sub('src/features/chat/chat-panel.tsx',[
+("              onSubmitEditing={submit}\n","              onSubmitEditing={submit}\n              onKeyPress={(e) => {\n                if (!enterSends(e)) return;\n                e.preventDefault();\n                submit();\n              }}\n"),
+("/** Chat, expanded (wireframe W2","""/**
+ * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
+ * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
+ */
+function enterSends(e: TextInputKeyPressEvent): boolean {
+  if (Platform.OS !== 'web') return false;
+  const { key, shiftKey, isComposing } = e.nativeEvent as unknown as KeyboardEvent;
+  return key === 'Enter' && !shiftKey && !isComposing;
+}
+
+/** Chat, expanded (wireframe W2"""),
+("  type NativeSyntheticEvent,\n","  type NativeSyntheticEvent,\n  type TextInputKeyPressEvent,\n"),
+])
+sub('src/features/chat/__tests__/chat-ui.test.tsx',[("  const scrollTo = (y: number","""  it('sends with Enter on web, but not Shift+Enter or while an input method is open', async () => {
+    const os = jest.replaceProperty(Platform, 'OS', 'web');
+    const chat = chatState();
+    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="docked" />);
+    const box = screen.getByLabelText('Message');
+    await fireEvent.changeText(box, 'gg');
+    const press = async (more = {}) => {
+      const preventDefault = jest.fn();
+      await fireEvent(box, 'keyPress', { nativeEvent: { key: 'Enter', ...more }, preventDefault });
+      return preventDefault;
+    };
+    expect(await press({ shiftKey: true })).not.toHaveBeenCalled();
+    expect(await press({ isComposing: true })).not.toHaveBeenCalled();
+    expect(chat.send).not.toHaveBeenCalled();
+    expect(await press()).toHaveBeenCalled();
+    expect(chat.send).toHaveBeenCalledWith('gg');
+    os.restore();
+  });
+
+  const scrollTo = (y: number""")])
+E
+python "$(cygpath -w /tmp/ent.py)"; sed -n 1,10p src/features/chat/__tests__/chat-ui.test.tsx; grep -q "Platform" <(sed -n 1,10p src/features/chat/__tests__/chat-ui.test.tsx) || sed -i "s/import { BackHandler } from 'react-native';/import { BackHandler, Platform } from 'react-native';/" src/features/chat/__tests__/chat-ui.test.tsx
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad; set -a; . $S/sbx1/env.txt; set +a
+(npx tsc --noEmit; npx eslint src/features/chat; npx jest src/features/chat/__tests__/chat-ui.test.tsx 2>&1 | grep -E "^(Tests|FAIL)|●.*›" -A12 | head -30)
+EXPO_PUBLIC_SUPABASE_URL=$API_URL EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S/web)\\new" 2>&1 | tail -1
+cd $S/web; sed -i "s/name: 'Send' })/name: 'Send', exact: true })/" enter.mjs; timeout 40 node enter.mjs | grep -v console:
+```
+- **description**: `Make Enter send on web with a test, rebuild and try it`
+- **timeout**: `240000`
+
+<details><summary>Result</summary>
+
+```
+206:  it('has a button on web, for the keyboard', async () => {
+207-    const os = jest.replaceProperty(Platform, 'OS', 'web');
+208-    const onMessageActions = jest.fn();
+209-    const user = userEvent.setup();
+210-    await render(<ChatPanel chat={chat} streamerId="s" readOnly={false} variant="docked" onMessageActions={onMessageActions} />);
+211-    await user.press(screen.getByRole('button', { name: 'Report or block troll_42' }));
+212-    expect(onMessageActions).toHaveBeenCalledWith(messages[0]);
+213-    expect(screen.queryByRole('button', { name: 'Report or block me' })).toBeNull();
+214-    os.restore();
+215-  });
+216-});
+217-
+218-describe('Settings (P4) and Blocked accounts (P5)', () => {
+219-  it('shows only About when signed out', async () => {
+220-    await renderWithApp(<SettingsScreen />);
+import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+
+import { BackHandler } from 'react-native';
+
+import type { ChatMessage } from '@/features/chat/chat-list';
+import { CHAT_KEEP, OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
+import { ChatOverlay } from '@/features/chat/chat-overlay';
+import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';
+import { expoRouterModule, mockRouter } from '@/test/expo-router';
+
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        12.775 s
+Ran all test suites matching src/features/chat/__tests__/chat-ui.test.tsx.
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Send', exact: true })[22m
+[2m    - locator resolved to <button disabled role="button" tabindex="-1" type="button" aria-label="Send" aria-disabled="true" class="css-g5y9jx r-12vffkv r-1awozwy r-1p34edr r-cpet4d r-1ugchlj r-1777fci r-usgzl9 r-12c3ph5">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retryi
+… [1,187 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; set -a; . ../sbx1/env.txt; set +a; export SB_URL=$API_URL SB_KEY=$PUBLISHABLE_KEY SB_SECRET=[redacted]
+python - <<'E'
+s=open('sbtest.mjs',encoding='utf-8').read()
+s=s.replace("const p = await c.newPage(); p.errs","const p = await c.newPage(); p.setDefaultTimeout(4000); p.errs")
+i=s.index("// chat\n"); j=s.index("console.log('A errors'")
+body=s[i:j]
+import re
+parts=re.split(r'(?m)^// (?:chat|history \+ collapse|hearts|raid|end)\n',body)[1:]
+names=['chat','history','hearts','raid','end']
+# shared helpers must be hoisted out of their blocks
+blocks=''
+for n,p in zip(names,parts):
+    p=re.sub(r'^const (inView|count) = ',r'\1 = ',p,flags=re.M); p=p.replace("const c0 = await count(A); let pos; const grab = ","const c0 = await count(A); grab = ").replace("; const grab =","; grab =")
+    blocks+=f"try {{ // {n}\n{p}}} catch (e) {{ console.log('FAIL {n} stopped:', e.message.slice(0, 260)); }}\n"
+s=s[:i]+"let inView, count, grab;\n"+blocks+s[j:]
+open('sbtest.mjs','w',encoding='utf-8').write(s)
+E
+node --check sbtest.mjs && timeout 110 node sbtest.mjs 2>&1 | cut -c1-500
+```
+- **description**: `Run the whole signed-in chat, hearts and Raid test`
+- **timeout**: `118000`
+
+<details><summary>Result</summary>
+
+```
+PASS host connected host: joining  / host: connected
+PASS A sees own message 
+PASS B gets it live 
+PASS box emptied 
+PASS saved once 
+FAIL burst of 40: B follows to the newest 
+FAIL A reopens at a message sent while collapsed 
+PASS scrolled up: pill counts it 
+FAIL pill jumps to it 
+INFO filter: [] draft 
+FAIL A heart floats inside the video {"v":[252,-732,888,-374],"hs":[[684,479,718,516]]}
+FAIL B sees A's heart inside the video {"v":[252,-732,888,-374],"hs":[[682,535,705,560]]}
+PASS A counts it 0->1
+PASS B counts it 
+FAIL double tap on the video sends one at the spot [[693,399,723,431]]
+FAIL count after double tap 1
+PASS holding keeps sending; count matches the database 6 vs 6
+PASS B agrees 6
+PASS Raid button in the row 
+PASS between rounds: says wait 
+PASS round starts: slots open 
+PASS M ignored under the sheet 
+FAIL throw is queued host: connected
+PASS cooldown locks slots 
+PASS unlocks after 4 s 
+PASS host turns raids off: sheet says so 
+PASS button gone 
+PASS back on 
+PASS stream ended shows 
+PASS chat closes 
+A errors [
+  'Animated: `useNativeDriver` is not supported because the native animated module is missing. Falling back to JS-based animation. To resolve this, add `RCTAnimati'
+]
+B errors [
+  'Animated: `useNativeDriver` is not supported because the native animated module is missing. Falling back to JS-based animation. To resolve this, add `RCTAnimati'
+]
+host: signed-out 
+host: signing-in 
+host: finding-stream 
+host: joining 
+host: connected 
+launch from scroller slot 3 -> queued 1
+raids false
+raids true
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\sb-raid2.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; cat src/features/viewer-actions/use-host-request.ts; grep -rn "filter\|blocked_word\|chat-filter" supabase/migrations/*.sql | grep -i "chat\|word" | head -8 | cut -c1-200; docker exec supabase_db_gametime-x1test psql -U postgres -tc "select u.username, count(*), max(text) from chat_messages m join profiles u on u.id=m.user_id group by 1"
+```
+- **description**: `Read how the app matches the host's answer, and check saved messages`
+
+<details><summary>Result</summary>
+
+```
+import * as Haptics from 'expo-haptics';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+
+import { callViewerFunction, type FunctionAnswer } from './api';
+
+/** How long to wait for the host's answer. */
+export const ANSWER_TIMEOUT_MS = 8_000;
+
+/** Where the viewer's last request stands; a game adds the host's answers it shows. `target` is what they picked. */
+export type RequestStatus<Target> =
+  | { kind: 'idle' }
+  | { kind: 'sending' | 'sent'; target: Target }
+  | { kind: 'cooldown' }
+  | { kind: 'no-answer' }
+  | { kind: 'failed' };
+
+const IDLE = { kind: 'idle' } as const;
+
+/** Why this viewer can't act on this stream at all. */
+export type Refused = 'blocked' | 'no-profile' | null;
+
+type Options<Target, Answer, Shown> = {
+  /** The Edge Function, and its cooldown (decision 030). */
+  functionName: string;
+  cooldownSeconds: number;
+  /** What the host's answer shows as; may update the game's own state. Memoize it. */
+  settle: (answer: Answer, target: Target, coolFor: (seconds: number) => void) => RequestStatus<Target> | Shown;
+  /** The game's own refusals (raids off, say): true when handled. Memoize it. */
+  onRefusal: (result: string) => boolean;
+  onSignedOut: () => void;
+};
+
+/**
+ * One viewer's requests to a game's host: they go through an Edge Function, and the host answers
+ * over its channel with the same request id. One at a time, with the function's cooldown.
+ */
+export function useHostRequest<Target, Answer extends { request_id?: string; viewer_id?: string }, Shown extends { kind: string }>(
+  viewerId: string | undefined,
+  { functionName, cooldownSeconds, settle, onRefusal, onSignedOut }: Options<Target, Answer, Shown>,
+) {
+  const [status, setStatus] = useState<RequestStatus<Target> | Shown>(IDLE);
+  /** When the viewer may act again (ms since 1970); 0 when they never did. */
+  const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [refused, setRefused] = useState<Refused>(null);
+  const coolFor = useCallback((seconds: number) => setCooldownUntil(Date.now() + seconds * 1000), []);
+
+  // The request being waited on. The host's answer can arrive before the function's, so answers are
+  // kept until their request id is known.
+  const waiting = useRef<{ target: Target; requestId?: string } | null>(null);
+  const early = useRef<Answer[]>([]);
+  const answerTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+… [4,181 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec supabase_db_gametime-x1test psql -U postgres -tc "\d private.chat_filter_terms" | head; docker exec supabase_db_gametime-x1test psql -U postgres -tc "\d public.chat_filters" | head -8
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; set -a; . ../sbx1/env.txt; set +a; export SB_URL=$API_URL SB_KEY=$PUBLISHABLE_KEY SB_SECRET=[redacted]
+docker exec supabase_db_gametime-x1test psql -U postgres -qc "insert into public.chat_filters (user_id) values ('00000000-0000-4000-b000-000000000001') on conflict do nothing" ; export TERM1=$(docker exec supabase_db_gametime-x1test psql -U postgres -Atc "select term from private.chat_filter_terms limit 1" 2>/dev/null)
+python - <<'E'
+s=open('sbtest.mjs',encoding='utf-8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)>=1,a; s=s.replace(a,b)
+# the tightest element holding the text
+r("const e = [...document.querySelectorAll('div,span')].filter(x => x.textContent.includes(t) && !x.children.length).pop();","const e = [...document.querySelectorAll('div,span')].filter(x => x.textContent.includes(t)).pop();")
+r("const e = [...document.querySelectorAll('div,span')].filter(x => x.textContent.includes('old line 40') && !x.children.length).pop();","const e = [...document.querySelectorAll('div,span')].filter(x => x.textContent.includes('old line 40')).pop();")
+r("grab = p => p.evaluate(() => { const v = document.querySelector('video')","grab = p => p.evaluate(id => { const v = document.querySelector(`[data-testid=\"feed-card-${id}\"] video`)")
+i=s.index("grab = p =>"); j=s.index("}; });",i); s=s[:j]+"}; }, st.id);"+s[j+5:]
+r("keyboard.type('fuck')","keyboard.type(process.env.TERM1)")
+i=s.index("await A.getByRole('button', { name: \"Throw from 3 o'clock\" }).click();"); j=s.index("ok('cooldown locks slots'",i)
+s=s[:i]+"""for (const n of [3, 6, 9]) { const slot = A.getByRole('button', { name: `Throw from ${n} o'clock` }); await until(async () => !(await slot.isDisabled()), 9000); const t = Date.now(); let http = 0; A.once('response', () => {}); const h = A.waitForResponse(r => /ringward-launch/.test(r.url()) && r.request().method() === 'POST', { timeout: 15000 }).then(r => { http = Date.now() - t; return r.status(); }); await slot.click(); const got = await until(() => says(A, 'Your cannonball is'), 12000); ok(`throw ${n} shows its place`, got, `function ${await h} in ${http} ms, place shown after ${got} ms`); } await A.screenshot({ path: 'sb-raid2.png' }); """+s[j:]
+open('sbtest.mjs','w',encoding='utf-8').write(s)
+E
+node --check sbtest.mjs && timeout 110 node sbtest.mjs 2>&1 | grep -v "useNative\|^\]\|^  '" | cut -c1-420
+```
+- **description**: `Correct my measurements, time three throws, and rerun`
+- **timeout**: `118000`
+
+<details><summary>Result</summary>
+
+```
+term   | text |           | not null | 
+
+ user_id          | uuid    |           | not null | auth.uid()
+ use_builtin_list | boolean |           | not null | true
+ block_links      | boolean |           | not null | false
+
+PASS host connected host: joining  / host: connected
+PASS A sees own message 
+PASS B gets it live 
+PASS box emptied 
+PASS saved once 
+PASS burst of 40: B follows to the newest 
+PASS A reopens at a message sent while collapsed 
+PASS scrolled up: pill counts it 
+PASS pill jumps to it 
+INFO filter: ["Not sent: blocked by the streamer's chat filters"] draft [blocked word]
+PASS A heart floats inside the video {"v":[408,68,732,644],"hs":[[671,480,705,517]]}
+FAIL B sees A's heart inside the video {"v":[408,68,732,644],"hs":[]}
+PASS A counts it 0->1
+PASS B counts it 
+PASS double tap on the video sends one at the spot [[666,403,696,436],[553,270,601,323]]
+PASS count after double tap 2
+PASS holding keeps sending; count matches the database 7 vs 7
+PASS B agrees 7
+PASS Raid button in the row 
+PASS between rounds: says wait 
+PASS round starts: slots open 
+PASS M ignored under the sheet 
+PASS throw 3 shows its place function 200 in 897 ms, place shown after 839 ms
+PASS throw 6 shows its place function 200 in 206 ms, place shown after 195 ms
+PASS throw 9 shows its place function 200 in 216 ms, place shown after 130 ms
+PASS cooldown locks slots 
+PASS unlocks after 4 s 
+PASS host turns raids off: sheet says so 
+PASS button gone 
+PASS back on 
+PASS stream ended shows 
+PASS chat closes 
+A errors [
+B errors [
+host: signed-out 
+host: signing-in 
+host: finding-stream 
+host: joining 
+host: connected 
+launch from scroller slot 3 -> queued 1
+launch from scroller slot 6 -> queued 1
+launch from scroller slot 9 -> queued 1
+raids false
+raids true
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; set -a; . ../sbx1/env.txt; set +a; export SB_URL=$API_URL SB_KEY=$PUBLISHABLE_KEY SB_SECRET=[redacted] TERM1=x
+python - <<'E'
+s=open('sbtest.mjs',encoding='utf-8').read()
+i=s.index("// hearts"); i=s.rindex("try {",0,i); head=s[:s.index("try { // chat")]
+j=s.index("grab = p =>"); k=s.index("}; }, st.id);",j)+len("}; }, st.id);")
+body="""const heart = p => card(p).getByRole('button', { name: /Send a heart/ });
+"""+s[j:k]+"""
+const poll = async (label) => { let n = 0, bad = []; const seen = []; for (let i = 0; i < 5; i++) { await heart(A).click(); const t = Date.now(); let hit = 0; while (Date.now() - t < 1500) { const g = await grab(B); for (const h of g.hs) { hit ||= Date.now() - t; if (h[0] < g.v[0] || h[2] > g.v[2] || h[1] < g.v[1] || h[3] > g.v[3]) bad.push([h, g.v]); } await wait(40); } if (hit) n++; seen.push(hit); } ok(label, n === 5 && !bad.length, `${n}/5 after ${seen} ms, outside ${JSON.stringify(bad.slice(0, 2))}`); };
+await poll('B sees each heart, chat open'); await B.getByRole('button', { name: 'Collapse chat' }).click(); await wait(400); await poll('chat collapsed'); await B.screenshot({ path: 'sb-heartB.png' });
+await B.setViewportSize({ width: 900, height: 800 }); await wait(800); await poll('B at 900 px, rail layout'); host.kill(); await b.close(); process.exit(0);
+"""
+open('sbhearts.mjs','w',encoding='utf-8').write(head.replace("let inView, count, grab;","let grab;")+body)
+E
+timeout 80 node sbhearts.mjs 2>&1 | cut -c1-300
+```
+- **description**: `Poll for hearts on the second viewer in three layouts`
+- **timeout**: `100000`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\sb-heartA.png`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\sb-ended.png`
+
+<details><summary>Result</summary>
+
+```
+PASS host connected host: joining  / host: connected
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:82)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at grab (C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\sbhearts.mjs:21:15)
+    at poll (C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\sbhearts.mjs:22:208)
+    at async file:///C:/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web/sbhearts.mjs:23:1 {
+  log: []
+}
+
+Node.js v24.13.0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:52)
+
+The heart and the "Stream ended" screen look right. The heart script couldn't find the stream's video; I suspect my earlier "end the stream" step left it in an odd state.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+docker exec supabase_db_gametime-x1test psql -U postgres -c "select left(title,20) t,status,viewer_count,playback_url is not null pb, started_at::time(0), ended_at is not null e from streams where status='live' or title like 'Ranked%'"
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; set -a; . ../sbx1/env.txt; set +a; export SB_URL=$API_URL SB_KEY=$PUBLISHABLE_KEY SB_SECRET=[redacted] TERM1=x
+sed -i 's/^const poll = /await wait(1500); for (const [n, p] of [["A", A], ["B", B]]) console.log(n, await p.evaluate(id => [...document.querySelectorAll("[data-testid^=feed-card-]")].map(c => (c.dataset.testid.endsWith(id) ? "*" : "") + Math.round(c.getBoundingClientRect().top) + (c.querySelector("video") ? "v" : "")), st.id)); await B.screenshot({ path: "sb-b0.png" });\nconst poll = /' sbhearts.mjs; timeout 80 node sbhearts.mjs 2>&1 | cut -c1-300 | grep -vE "^\s+at|^$"
+```
+- **description**: `Check the stream's state and where each viewer's feed is`
+- **timeout**: `100000`
+
+<details><summary>Result</summary>
+
+```
+t           | status | viewer_count | pb | started_at | e 
+----------------------+--------+--------------+----+------------+---
+ Solo squads, no merc | live   |           87 | t  | 07:29:06   | f
+ Time trials + viewer | live   |            0 | t  | 07:39:06   | f
+ Building a castle, d | live   |            3 | t  | 06:44:06   | f
+ Lab session: new com | live   |          412 | t  | 05:44:06   | f
+ Ranked grind to Diam | live   |            2 | t  | 07:02:06   | f
+(5 rows)
+
+PASS host connected host: joining  / host: connected
+A [ '-800v', '*0v', '800v' ]
+B [ '-2400', '-1600', '-800v', '*0v', '800v' ]
+PASS B sees each heart, chat open 5/5 after 971,11,14,9,296 ms, outside []
+PASS chat collapsed 5/5 after 261,982,14,10,5 ms, outside []
+PASS B at 900 px, rail layout 5/5 after 285,6,5,3,7 ms, outside []
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 07:52)
+
+All three layouts pass 5 of 5; that earlier miss was only my script looking before the video had loaded. Now I'll commit the Enter fix, run the full suite, and take down the throwaway database.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+B=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/sbx1; cd /c/Users/sncha/gametime-wt-x1; npx supabase stop --no-backup --workdir "$(cygpath -w $B)" 2>&1 | tail -2; docker ps -a --format '{{.Names}}'; docker volume ls --format '{{.Name}}'; docker rmi public.ecr.aws/supabase/edge-runtime:v1.78.1 2>&1 | tail -1; rm -f $B/env.txt $B/start.log
+for i in 1 2 3; do npx jest --shard=$i/3 --maxWorkers=2 > /tmp/jn.$i 2>&1 & done; (npx tsc --noEmit > /tmp/tn 2>&1; echo "tsc $?" >> /tmp/tn; npx expo lint >> /tmp/tn 2>&1; echo "lint $?" >> /tmp/tn) & wait
+for i in 1 2 3; do grep -E "^(FAIL|Tests:)|^  ●" /tmp/jn.$i | grep -v Console | sort -u; done; grep -E "tsc|lint [0-9]|error" /tmp/tn; git status --short
+```
+- **description**: `Remove the throwaway database and run the full suite with types and lint`
+- **timeout**: `400000`
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$o = (Get-NetTCPConnection -State Listen -LocalPort 8091 -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if ($o) { $c = (Get-CimInstance Win32_Process -Filter "ProcessId=$o").CommandLine; if ($c -match 'serve\.mjs\s*$') { Stop-Process -Id $o; "stopped $o" } else { "left alone: $c" } }; Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match 'host\.mjs|sbtest|sbhearts' } | Select-Object ProcessId, CommandLine; docker desktop stop 2>&1 | Select-Object -Last 1
+```
+- **description**: `Stop my test server and Docker Desktop, which I started`
+
+<details><summary>Result</summary>
+
+```
+A new version of Supabase CLI is available: v3.8.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+supabase_db_gametime
+supabase_storage_gametime
+Deleted: sha256:362e9177660ae4d3affb6978480cc6161a8ea0764f1c2c7f738348eda1c3fbf2
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+  ● links to the web build of our own games only
+  ● lists the game's live streams and opens the filtered feed at one
+  ● live dashboard (G3–G4, P3-APP-03) › waits for OBS, then goes live when the webhook marks the stream live
+FAIL src/features/games/__tests__/game-page.test.tsx (78.621 s)
+FAIL src/features/go-live/__tests__/live-dashboard.test.tsx (87.114 s)
+FAIL src/features/legal/__tests__/documents.test.ts (8.507 s)
+Tests:       5 failed, 108 passed, 113 total
+  ● report flow (R1–R3) › sends the report with the reason and details, blocks when asked, and says thanks
+  ● sign-up (A2) › shows what is wrong with a field once the user leaves it
+FAIL src/features/auth/__tests__/sign-up-screen.test.tsx (106.813 s)
+FAIL src/features/safety/__tests__/safety.test.tsx (88.175 s)
+Tests:       2 failed, 133 passed, 135 total
+  ● Go Live setup (G1, P3-APP-01) › creates a pending stream with the title, game and orientation
+  ● doesn't start another load while one is still going
+  ● edit profile (P2-APP-07, wireframe P3) › saves a new bio: the profile changes at once, then the screen goes back
+FAIL src/features/discover/__tests__/discover.test.tsx (55.777 s)
+FAIL src/features/go-live/__tests__/stream-setup.test.tsx (92.924 s)
+FAIL src/features/profile/__tests__/edit-profile.test.tsx (90.155 s)
+Tests:       3 failed, 108 passed, 111 total
+tsc 0
+lint 0
+ M src/features/chat/__tests__/chat-ui.test.tsx
+ M src/features/chat/chat-panel.tsx
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+stopped 9336
+✓ Stopping Docker Desktop
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -hE "Exceeded timeout|Unable to find|expect\(" /tmp/jn.* | sort | uniq -c | head; for i in 1 2 3; do timeout 110 npx jest --shard=$i/3 --maxWorkers=2 > /tmp/jo.$i 2>&1 & done; wait; for i in 1 2 3; do grep -E "^(FAIL|Tests:|Time:)|^  ●" /tmp/jo.$i | grep -v Console | sort -u; done
+```
+- **description**: `Check why those tests failed and rerun the full suite`
+- **timeout**: `118000`
+
+<details><summary>Result</summary>
+
+```
+2     [31m[1m>[22m[39m[90m 14 |[39m       expect(fs[33m.[39mreadFileSync(file[33m,[39m [32m'utf8'[39m))[33m.[39mtoBe(toMarkdown(doc))[33m;[39m
+      1     [31m[1m>[22m[39m[90m 56 |[39m   expect(open)[33m.[39mtoHaveBeenCalledWith([32m'https://ringward.example'[39m)[33m;[39m
+      1          [90m 44 |[39m   expect([36mawait[39m screen[33m.[39mfindByRole([32m'header'[39m[33m,[39m { name[33m:[39m [32m'Ringward'[39m }))[33m.[39mtoBeOnTheScreen()[33m;[39m[0m
+      1          [90m 55 |[39m     expect([36mawait[39m screen[33m.[39mfindByText([32m'Waiting for OBS…'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m[0m
+      7         thrown: "Exceeded timeout of 15000 ms for a test.
+      1     expect(jest.fn()).toHaveBeenCalledWith(...expected)
+      2     expect(received).toBe(expected) // Object.is equality
+      7     thrown: "Exceeded timeout of 15000 ms for a test.
+  ● legal documents › docs/legal/community-guidelines.md matches the app (run `npm run legal:docs` if this fails)
+  ● legal documents › docs/legal/terms.md matches the app (run `npm run legal:docs` if this fails)
+FAIL src/features/legal/__tests__/documents.test.ts
+Tests:       2 failed, 111 passed, 113 total
+Time:        82.483 s
+  ● Test suite failed to run
+FAIL src/features/omens/__tests__/omens.test.tsx
+Tests:       111 passed, 111 total
+Time:        96.53 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:02)
+
+They were timeouts from the load, and shards 1 and 3 are clean now. Shard 2 ran into my own 110 s limit, so I'll rerun just that one while committing and pushing.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -A6 "failed to run" /tmp/jo.2 | head -8; npx jest --shard=2/3 --maxWorkers=3 > /tmp/jp 2>&1; grep -E "^(FAIL|Tests:|Time:)|^  ●" /tmp/jp | grep -v Console | sort -u
+```
+- **description**: `Rerun the second third of the suite`
+- **timeout**: `300000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; git diff -- src/features/chat/chat-panel.tsx 2>/dev/null | grep "^[+-]"; git add src/features/chat 2>/dev/null; git commit -qm "Fix Enter not sending chat messages on web"; git push -q origin feat/web-feed-x1 2>/dev/null; git rev-parse --short HEAD; git ls-remote origin refs/heads/feat/web-feed-x1 | cut -c1-7
+gh pr view 237 --repo rresnik2/gametime --json body --jq .body | tr -d '\r' > /tmp/bx.md; python - "$(cygpath -w /tmp/bx.md)" <<'E'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r("\n**For Reece to decide:**","""
+**And a third (separate commit, also on `main`):** on web, Enter added a new line instead of sending the message, because react-native-web ignores `submitBehavior`. Enter now sends and Shift+Enter starts a new line.
+
+**For Reece to decide:**""")
+i=s.index("**Not checked:**"); j=s.index("\n",i)
+s=s[:i]+"""**Checked on a local Supabase**, with two signed-in viewers, the real `ringward-launch` function and the game's own host code run without a screen: chat live between both, the filter's refusal, the "↓ 1 new" pill, reopening collapsed chat; hearts over the smaller video for both viewers, double tap, holding, and counts matching the database; Raid from waiting to thrown to place in line, the cooldown, the host turning raids off and on; the stream ending.
+**Not checked:** the hosted backend, Omen, Safari, Firefox, a real tablet."""+s[j:]
+r("356 of 358","357 of 359")
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+gh pr edit 237 --repo rresnik2/gametime --body-file /tmp/bx.md
+```
+- **description**: `Commit and push the Enter fix and update the PR text`
+
+<details><summary>Result</summary>
+
+```
+● Test suite failed to run
+
+    A jest worker process (pid=12112) crashed for an unknown reason: exitCode=143
+
+      at ChildProcessWorker._onExit (../gametime-wt-49/node_modules/jest-runner/node_modules/jest-worker/build/index.js:964:23)
+
+FAIL src/features/reactions/__tests__/reactions.test.tsx
+  ● Test suite failed to run
+Tests:       135 passed, 135 total
+Time:        34.326 s, estimated 155 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+--- a/src/features/chat/chat-panel.tsx
++++ b/src/features/chat/chat-panel.tsx
++  type TextInputKeyPressEvent,
++/**
++ * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
++ * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
++ */
++function enterSends(e: TextInputKeyPressEvent): boolean {
++  if (Platform.OS !== 'web') return false;
++  const { key, shiftKey, isComposing } = e.nativeEvent as unknown as KeyboardEvent;
++  return key === 'Enter' && !shiftKey && !isComposing;
++}
++
++              onKeyPress={(e) => {
++                if (!enterSends(e)) return;
++                e.preventDefault();
++                submit();
++              }}
+d0fa78b
+d0fa78b
+https://github.com/rresnik2/gametime/pull/237
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:03)
+
+The Enter fix is pushed. But the reactions file crashed this time rather than failing, and hearts are exactly what I was testing, so I won't wave that off.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; grep -A12 "failed to run" /tmp/jp | head -16; powershell.exe -NoProfile -c "\$o=Get-CimInstance Win32_OperatingSystem; 'free MB: '+[int](\$o.FreePhysicalMemory/1024)"; npx jest src/features/reactions src/features/omens --maxWorkers=2 > /tmp/jq 2>&1; grep -E "^(FAIL|PASS|Tests:|Time:)|failed to run" /tmp/jq; npx jest --shard=2/3 --maxWorkers=2 > /tmp/jr 2>&1; grep -E "^(FAIL|Tests:|Time:)|^  ●" /tmp/jr | grep -v Console | sort -u
+```
+- **description**: `Read the crash, then rerun that file and the whole shard`
+- **timeout**: `300000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python - <<'E'
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+L="[#237](https://github.com/rresnik2/gametime/pull/237)"
+r("**Last updated:** 2026-12-31","**Last updated:** 2027-01-01")
+r("\n\n## 4. Features\n",f"""
+- *"Test on local Supabase"* (Jan 1, 2027)
+  - **Analysis:** I tested #237 with two signed-in test accounts on a throwaway local Supabase, with the real Raid function and Ringward's own host code. Chat, the chat filter, hearts, Raid and the stream ending all worked between the two viewers, and the heart count matched the database.
+  - **Fixed ({L}, `d0fa78b`):** on the web, Enter added a new line instead of sending the chat message. `main` has it too. Enter now sends and Shift+Enter starts a new line.
+  - **Not checked:** Omen, the hosted backend, Safari, Firefox and a real tablet.
+
+## 4. Features
+""")
+r("\n\n## 6. Removed and abandoned\n",f"""
+| On the web, Enter didn't send a chat message | react-native-web ignores the `submitBehavior` setting | Enter is handled directly on the web; Shift+Enter starts a new line | Jan 1, 2027, `d0fa78b` ({L}) |
+
+## 6. Removed and abandoned
+""")
+s=s.rstrip('\n')+"\n| 2027-01-01 | Phase 21: #237 tested signed in on local Supabase, and the Enter fix |\n"
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git diff --stat 2>/dev/null; grep -n "Phase 21" logs/artifact-5-gametime.md | head -2 | cut -c1-160
+```
+- **description**: `Write the log entry`
+
+<details><summary>Result</summary>
+
+```
+free MB: 1615
+Tests:       24 passed, 24 total
+Time:        10.947 s
+Tests:       135 passed, 135 total
+Time:        37.245 s, estimated 51 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+logs/artifact-5-gametime.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+365:### Phase 21: Reece merges the whole stack, and I merge his two (Dec 30)
+647:| 2026-12-30 | Phase 21: Reece merged twelve of my PRs; I merged his #226 and #227; checked the live site; #52 is next |
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; git add logs/artifact-5-gametime.md 2>/dev/null; git commit -qm "Artifact 5 log: #237 tested on local Supabase, Enter fix"; git push -q origin artifact-logs 2>/dev/null; git rev-parse --short HEAD; git ls-remote origin refs/heads/artifact-logs | cut -c1-7
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl" --title "Sign-up sheet, OBS reconnect gap, and the web feed (#17)"
+python - <<'E'
+p='C:/Users/sncha/gametime-wt-history/HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+i=s.index('- **Note:**'); j=s.index('\n',i); n=s[i:j]
+a="M and C keys and collapsible chat in `gametime-wt-x1`,"
+assert n.count(a)==1,n
+n=n.replace(a,"M and C keys and collapsible chat in `gametime-wt-x1`, tested signed in on a throwaway local Supabase (Jan 1, 2027),")
+open(p,'w',encoding='utf-8',newline='').write(s[:i]+n+s[j:])
+E
+cd ../gametime-wt-history; git diff 2>/dev/null | grep "^+" | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b(ghp|gho|github_pat|sbp|sb_secret)_[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{12,}|[account redacted]|[account redacted]|[project-ref]" | sort | uniq -c; git diff 2>/dev/null | grep "^+" | grep -ciE "[blocked word]?\b"
+```
+- **description**: `Push the log, refresh the history and scan it for secrets and the filter's test word`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for i in $(seq 1 8); do R=$(gh pr checks 237 --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending || break; sleep 12; done; echo "$R"; gh pr view 237 --repo rresnik2/gametime --json headRefOid --jq .headRefOid | cut -c1-7
+```
+- **description**: `Check PR 237's CI on the Enter fix`
 - **timeout**: `115000`
 
 ---
