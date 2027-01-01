@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ComponentRef, type Ref } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
@@ -39,6 +39,13 @@ export type ChatState = {
 
 export type ChatPanelProps = Props;
 
+export type ChatPanelHandle = {
+  /** Moves the keyboard's focus to the message box, or to the header's button when there's none. */
+  focus: (where: 'box' | 'header') => void;
+  /** After being hidden, which puts a web list back at its top. */
+  showNewest: () => void;
+};
+
 type Props = {
   chat: ChatState;
   streamerId: string;
@@ -46,10 +53,12 @@ type Props = {
   readOnly: boolean;
   /**
    * `sheet`: over the lower part of the card on phones, with a close button (W2).
-   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).
+   * `docked`: a column beside the stream on wide screens (P2-APP-09's column).
    */
   variant: 'sheet' | 'docked';
+  /** Closes the sheet, or collapses the column. */
   onClose?: () => void;
+  ref?: Ref<ChatPanelHandle>;
   /** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */
   onMessageActions?: (message: ChatMessage) => void;
 };
@@ -65,9 +74,11 @@ function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
 }
 
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
-export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, ref, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
   const listRef = useRef<FlatList<ChatMessage>>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const closeRef = useRef<ComponentRef<typeof View>>(null);
   const focused = useIsFocused();
   // Scrolled up: the newest message there was at that moment. Null while following the newest.
   const [seen, setSeen] = useState<ChatMessage | null>(null);
@@ -103,6 +114,14 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
     setSeen(null);
   }, []);
 
+  useImperativeHandle(ref, () => ({
+    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),
+    showNewest: () => {
+      lastY.current = 0;
+      setSeen(null);
+      scrollToNewest(listRef.current, false);
+    },
+  }));
 
   // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
   // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
@@ -144,12 +163,13 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
         </View>
         {onClose ? (
           <Pressable
+            ref={closeRef}
             accessibilityRole="button"
-            accessibilityLabel="Close chat"
+            accessibilityLabel={variant === 'docked' ? 'Collapse chat' : 'Close chat'}
             onPress={onClose}
             hitSlop={spacing.sm}
             style={styles.iconButton}>
-            <Ionicons name="chevron-down" size={26} color={colors.text} />
+            <Ionicons name={variant === 'docked' ? 'chevron-forward' : 'chevron-down'} size={26} color={colors.text} />
           </Pressable>
         ) : null}
       </View>
@@ -222,6 +242,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
           ) : null}
           <View style={styles.inputRow}>
             <TextInput
+              ref={inputRef}
               value={draft}
               onChangeText={(text) => {
                 setDraft(text);

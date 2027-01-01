@@ -55,6 +55,8 @@ type Props = {
   chatOpen?: boolean;
   /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
   chatDocked?: boolean;
+  /** Docked chat is collapsed: shows the Chat button, which brings it back. */
+  onExpandChat?: () => void;
   onChatOpenChange?: (open: boolean) => void;
   /** The on-screen card's hearts (P3-APP-06); other cards have none. */
   reactions?: Reactions;
@@ -91,6 +93,7 @@ export function StreamCard({
   chat,
   chatOpen = false,
   chatDocked = false,
+  onExpandChat,
   onChatOpenChange,
   reactions,
   gameActions = false,
@@ -196,11 +199,11 @@ export function StreamCard({
               style={stage && !item.is_followed ? styles.primary : undefined}
             />
             {reactions ? <HeartButton reactions={reactions} onSend={() => sendHeart('rail')} /> : null}
-            {chat && !chatDocked ? (
+            {chat && (!chatDocked || onExpandChat) ? (
               <ActionButton
                 accessibilityLabel="Chat"
                 accessibilityHint="Shows every message and the message box"
-                onPress={() => onChatOpenChange?.(true)}
+                onPress={onExpandChat ?? (() => onChatOpenChange?.(true))}
                 icon="chatbubble-ellipses-outline"
                 label="Chat"
               />

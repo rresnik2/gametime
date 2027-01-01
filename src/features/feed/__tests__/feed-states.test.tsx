@@ -284,6 +284,22 @@ describe('desktop layout (hi-fi X1)', () => {
     scrollTo.mockRestore();
   });
 
+  it('collapses chat and brings it back with the same draft', async () => {
+    await renderWithApp(<LiveFeed />, { session: fakeSession() });
+    await fireEvent(await screen.findByLabelText('Loading streams'), 'layout', size(700, 800));
+    await fireEvent(await screen.findByTestId('feed-header'), 'layout', size(700, 60));
+    const user = userEvent.setup();
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
+    await user.type(await screen.findByLabelText('Message'), 'gg');
+
+    await user.press(screen.getByRole('button', { name: 'Collapse chat' }));
+    expect(screen.queryByLabelText('Message')).not.toBeOnTheScreen();
+
+    await user.press(screen.getByRole('button', { name: 'Chat' }));
+    expect(screen.getByLabelText('Message')).toHaveDisplayValue('gg');
+    expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
+  });
+
   it('has no buttons in a column too narrow for the layout', async () => {
     await renderWithApp(<LiveFeed />, { session: null });
     await fireEvent(await screen.findByLabelText('Loading streams'), 'layout', size(444, 800));

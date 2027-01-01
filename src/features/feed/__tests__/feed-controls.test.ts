@@ -1,4 +1,4 @@
-import { createFlick, FLICK_GAP_MS, keyStep } from '@/features/feed/feed-controls';
+import { createFlick, FLICK_GAP_MS, keyShortcut, keyStep } from '@/features/feed/feed-controls';
 
 const wheel = (deltaY: number, more: Partial<WheelEvent> = {}) => ({ deltaX: 0, deltaY, deltaMode: 0, ...more });
 const key = (name: string, more: Partial<KeyboardEvent> = {}) => ({
@@ -47,5 +47,18 @@ describe('arrow keys (P2-APP-09)', () => {
   it.each([{ defaultPrevented: true }, { altKey: true }, { ctrlKey: true }, { metaKey: true }, { shiftKey: true }])(
     'leaves %p alone',
     (more) => expect(keyStep(key('ArrowDown', more))).toBeUndefined(),
+  );
+});
+
+describe('letter keys (hi-fi X1)', () => {
+  it('M is sound and C is chat, with Caps Lock on too', () => {
+    expect(['m', 'M', 'c', 'C', 'x'].map((k) => keyShortcut(key(k)))).toEqual(['sound', 'sound', 'chat', 'chat', undefined]);
+  });
+
+  it.each([{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { shiftKey: true }, { defaultPrevented: true }])(
+    'leaves copying and other shortcuts alone: %o',
+    (more) => {
+      expect(keyShortcut(key('c', more))).toBeUndefined();
+    },
   );
 });
