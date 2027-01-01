@@ -6,7 +6,7 @@ import type { ChatMessage } from '@/features/chat/chat-list';
 import { CHAT_KEEP, OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
 import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatState } from '@/features/chat/chat-panel';
-import { expoRouterModule, mockRouter } from '@/test/expo-router';
+import { expoRouterModule } from '@/test/expo-router';
 
 jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
 
@@ -153,12 +153,13 @@ describe('chat panel (W2)', () => {
     expect(screen.queryByRole('button', { name: 'Close chat' })).not.toBeOnTheScreen();
   });
 
-  it('signed out: no message box, a Sign up button instead', async () => {
+  it('signed out: no message box, a way to sign up instead', async () => {
+    const onSignUp = jest.fn();
     const user = userEvent.setup();
-    await render(<ChatPanel chat={chatState({ signedIn: false })} streamerId="streamer" readOnly={false} variant="docked" />);
+    await render(<ChatPanel chat={chatState({ signedIn: false })} streamerId="streamer" readOnly={false} variant="docked" onSignUp={onSignUp} />);
     expect(screen.queryByLabelText('Message')).not.toBeOnTheScreen();
-    await user.press(screen.getByRole('button', { name: 'Sign up' }));
-    expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');
+    await user.press(screen.getByRole('button', { name: 'Sign up to chat' }));
+    expect(onSignUp).toHaveBeenCalledTimes(1);
   });
 
   it('ended stream: read-only', async () => {

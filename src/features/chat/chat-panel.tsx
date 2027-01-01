@@ -50,12 +50,16 @@ type Props = {
    */
   variant: 'sheet' | 'docked';
   onClose?: () => void;
+  /** Asks a signed-out viewer to sign up to chat. */
+  onSignUp?: () => void;
+  /** Puts the cursor in the message box: the viewer just signed up to chat (P3-APP-14). */
+  autoFocus?: boolean;
   /** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */
   onMessageActions?: (message: ChatMessage) => void;
 };
 
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
-export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
+export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onSignUp, autoFocus = false, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const focused = useIsFocused();
@@ -191,12 +195,10 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
           This stream has ended. Chat is closed.
         </AppText>
       ) : !signedIn ? (
-        <View style={styles.signedOut}>
-          <AppText color="textSecondary" style={styles.flex}>
-            Sign up to chat.
-          </AppText>
-          <Button label="Sign up" onPress={() => router.push('/auth/sign-up')} />
-        </View>
+        // Looks like the message box; tapping it opens the sign-up sheet (wireframe W2).
+        <Pressable accessibilityRole="button" onPress={onSignUp} style={styles.signedOut}>
+          <AppText color="textSecondary">Sign up to chat</AppText>
+        </Pressable>
       ) : (
         <View>
           {error ? (
@@ -206,6 +208,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
           ) : null}
           <View style={styles.inputRow}>
             <TextInput
+              autoFocus={autoFocus}
               value={draft}
               onChangeText={(text) => {
                 setDraft(text);
@@ -363,7 +366,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   closed: { textAlign: 'center', paddingVertical: spacing.sm },
-  signedOut: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  signedOut: { minHeight: minTouchTarget, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surfaceRaised },
   error: { color: colors.live, marginBottom: spacing.xs },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
   input: {

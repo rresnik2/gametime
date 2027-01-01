@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/session';
+import { askToSignUp } from '@/features/auth/sign-up-prompt';
+import { useAfterDismiss } from '@/hooks/use-after-dismiss';
 import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
 
 import {
@@ -20,7 +21,11 @@ import {
   type SafetyUser,
 } from './api';
 
-type ActionsOptions = { onViewProfile?: () => void };
+type ActionsOptions = {
+  onViewProfile?: () => void;
+  /** The stream on screen, for a target that doesn't name one (a chat message): signing in comes back to it. */
+  streamId?: string;
+};
 
 type Safety = {
   /** The ⋯ menu for a stream (W4), a chat message (R0) or a profile: report, block, view profile. */
@@ -30,9 +35,6 @@ type Safety = {
   /** "Block nova?" (B1). */
   block: (user: SafetyUser) => void;
 };
-
-/** Longer than iOS's modal closing animation. */
-const DISMISS_FALLBACK_MS = 700;
 
 const SafetyContext = createContext<Safety | null>(null);
 
@@ -45,7 +47,7 @@ type Open =
 /**
  * Report and block (P3-APP-11), from anywhere in the app: one menu, one report flow and one block
  * dialog, so every place that offers them (the feed's ⋯, a chat message, a profile) behaves the
- * same. Signed-out viewers are sent to sign up instead. Screens that show people learn about a
+ * same. Signed-out viewers get the sign-up sheet first, then what they opened. Screens that show people learn about a
  * block through `onBlockChange` (./api).
  *
  * All of it is one `Modal` whose contents change: iOS can refuse to present a modal while another
@@ -57,31 +59,28 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<Open>(null);
   const close = useCallback(() => setOpen(null), []);
   // Runs once the modal has gone ("View profile" may open a modal of its own).
-  const afterClose = useRef<(() => void) | null>(null);
-  const runAfterClose = useCallback(() => {
-    const run = afterClose.current;
-    afterClose.current = null;
-    run?.();
-  }, []);
+  const { onDismiss, afterDismiss } = useAfterDismiss();
   const closeThen = useCallback(
     (run: () => void) => {
       setOpen(null);
-      if (Platform.OS !== 'ios') {
-        run();
-        return;
-      }
-      afterClose.current = run;
-      // In case iOS never reports the dismissal.
-      setTimeout(runAfterClose, DISMISS_FALLBACK_MS);
+      afterDismiss(run);
     },
-    [runAfterClose],
+    [afterDismiss],
   );
 
   const guard = useCallback(
     (next: Exclude<Open, null>) => {
       if (!viewerId) {
         setOpen(null);
-        router.push('/auth/sign-up');
+        const user = next.kind === 'block' ? next.user : next.target.user;
+        const verb = next.kind === 'actions' ? 'report or block' : next.kind;
+        const onScreen = next.kind === 'actions' ? next.options.streamId : undefined;
+        askToSignUp({
+          title: `Sign up to ${verb} ${user.username}`,
+          streamId: next.kind !== 'block' && next.target.type === 'stream' ? next.target.streamId : onScreen,
+          // They may have logged in as that person, who has nothing to report.
+          run: (id) => id !== user.id && setOpen(next),
+        });
         return;
       }
       setOpen(next);
@@ -109,7 +108,7 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
         transparent
         animationType={shown?.kind === 'block' ? 'fade' : 'slide'}
         onRequestClose={close}
-        onDismiss={runAfterClose}
+        onDismiss={onDismiss}
         statusBarTranslucent>
         {shown?.kind === 'actions' ? (
           <ActionsSheet

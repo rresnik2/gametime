@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider } from '@/features/auth/session';
+import { SignUpSheet } from '@/features/auth/sign-up-sheet';
 import { SafetyProvider } from '@/features/safety/safety-provider';
 
 import { fakeSupabase } from './supabase';
@@ -18,6 +19,7 @@ function AppProviders({ children }: { children: ReactNode }) {
     <SafeAreaProvider initialMetrics={metrics}>
       <AuthProvider>
         <SafetyProvider>{children}</SafetyProvider>
+        <SignUpSheet />
       </AuthProvider>
     </SafeAreaProvider>
   );

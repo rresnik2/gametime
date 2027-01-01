@@ -3,7 +3,6 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { StreamCard } from '@/features/feed/stream-card';
 import { MAX_FLOATING } from '@/features/reactions/hearts';
 import { COUNT_FLUSH_MS, REACTION_THROTTLE_MS, useReactions } from '@/features/reactions/use-reactions';
-import { mockRouter } from '@/test/expo-router';
 import { feedRow } from '@/test/fixtures';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase } from '@/test/supabase';
@@ -151,11 +150,11 @@ it("leaves the next stream's count alone when a heart fails after swiping on", a
   expect(heart('9')).toBeOnTheScreen();
 });
 
-it('opens sign-up when signed out, once, even when held', async () => {
+it('asks to sign up when signed out, even when held, and sends nothing', async () => {
   await renderReady({}, false);
   await fireEvent(heart('5'), 'longPress');
   await pass(2_000);
-  expect(mockRouter.push.mock.calls).toEqual([['/auth/sign-up']]);
+  expect(screen.getByRole('header', { name: 'Sign up to send hearts' })).toBeOnTheScreen();
   expect(sends()).toHaveLength(0);
   expect(floating()).toHaveLength(0);
 });

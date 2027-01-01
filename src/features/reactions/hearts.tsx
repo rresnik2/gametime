@@ -144,7 +144,7 @@ export function HeartButton({ reactions, onSend }: { reactions: Reactions; onSen
 
   const hold = () => {
     onSend();
-    // Signed out, that opened sign-up. The extra 20 ms keeps a tick that's early from being throttled.
+    // Signed out, that opened the sign-up sheet. The extra 20 ms keeps a tick that's early from being throttled.
     if (signedIn && !holding.current) holding.current = setInterval(() => latest.current(), REACTION_THROTTLE_MS + 20);
   };
 

@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { forgetPendingAction } from '@/features/auth/sign-up-prompt';
+
 import { resetMockRouter } from './expo-router';
 import { fakeSupabase } from './supabase';
 
@@ -12,5 +14,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 beforeEach(async () => {
   fakeSupabase.reset();
   resetMockRouter();
+  forgetPendingAction();
   await AsyncStorage.clear();
 });

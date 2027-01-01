@@ -3,7 +3,6 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { GameActions } from '@/features/viewer-actions/game-actions';
 import { SESSION_POLL_MS } from '@/features/viewer-actions/use-game-session';
 import { ANSWER_TIMEOUT_MS } from '@/features/viewer-actions/use-host-request';
-import { mockRouter } from '@/test/expo-router';
 import { renderWithApp } from '@/test/render';
 import { fakeSession, fakeSupabase, type FakeResult } from '@/test/supabase';
 
@@ -174,7 +173,7 @@ it('can be tried again after an error, or when the game never answers', async ()
 it('asks a signed-out viewer to sign up, and does not open the private channel for them', async () => {
   await renderWithApp(ui());
   await fireEvent.press(await raidButton());
-  expect(mockRouter.push).toHaveBeenCalledWith('/auth/sign-up');
+  expect(screen.getByRole('header', { name: 'Sign up to raid' })).toBeOnTheScreen();
   expect(screen.queryByText('Tap a slot to throw.')).toBeNull();
   expect(fakeSupabase.openChannels).toEqual([]);
 });

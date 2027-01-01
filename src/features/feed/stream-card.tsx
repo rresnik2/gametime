@@ -6,6 +6,7 @@ import { AppText } from '@/components/ui/app-text';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { GameChip } from '@/components/ui/game-chip';
+import type { StreamAction } from '@/features/auth/sign-up-prompt';
 import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
@@ -46,6 +47,12 @@ type Props = {
   /** Chat is docked beside the feed (wide screens), so the card shows no chat of its own. */
   chatDocked?: boolean;
   onChatOpenChange?: (open: boolean) => void;
+  onChatSignUp?: () => void;
+  /** Opens the keyboard with the chat. */
+  chatAutoFocus?: boolean;
+  /** What the viewer tapped before signing up, to finish now (P3-APP-14). `onResumed` clears it. */
+  resume?: StreamAction;
+  onResumed?: () => void;
   /** The on-screen card's hearts (P3-APP-06); other cards have none. */
   reactions?: Reactions;
   /** Offers the game's own actions on the rail (Raid or Omen): the on-screen card, while it's live. */
@@ -80,6 +87,10 @@ export function StreamCard({
   chatOpen = false,
   chatDocked = false,
   onChatOpenChange,
+  onChatSignUp,
+  chatAutoFocus,
+  resume,
+  onResumed,
   reactions,
   gameActions = false,
   onMore,
@@ -91,6 +102,16 @@ export function StreamCard({
   const sendHeart = (from: Parameters<HeartLayerHandle['float']>[0]) => {
     if (reactions?.react()) hearts.current?.float(from);
   };
+  const resumeHeart = useRef(() => sendHeart('rail'));
+  useEffect(() => {
+    resumeHeart.current = () => sendHeart('rail');
+  });
+  const heartResumed = resume === 'heart' && !!reactions?.signedIn;
+  useEffect(() => {
+    if (!heartResumed) return;
+    onResumed?.();
+    resumeHeart.current();
+  }, [heartResumed, onResumed]);
 
   return (
     <View style={[styles.card, { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface }]}>
@@ -152,7 +173,13 @@ export function StreamCard({
         </View>
         <View style={styles.rail}>
           {gameActions && !item.ended ? (
-            <GameActions streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
+            <GameActions
+              streamId={item.stream_id}
+              streamerName={item.streamer_username}
+              reducedMotion={reducedMotion}
+              resume={resume}
+              onResumed={onResumed}
+            />
           ) : null}
           <Pressable
             accessibilityRole="button"
@@ -218,6 +245,8 @@ export function StreamCard({
           readOnly={!!item.ended}
           variant="sheet"
           onClose={() => onChatOpenChange?.(false)}
+          onSignUp={onChatSignUp}
+          autoFocus={chatAutoFocus}
           onMessageActions={onMessageActions}
         />
       ) : null}
