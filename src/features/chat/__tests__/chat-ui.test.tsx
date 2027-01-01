@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 
-import { BackHandler, Platform } from 'react-native';
+import { BackHandler, FlatList, Platform } from 'react-native';
 
 import type { ChatMessage } from '@/features/chat/chat-list';
 import { CHAT_KEEP, OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
@@ -118,6 +118,13 @@ describe('chat panel (W2)', () => {
     expect(await press()).toHaveBeenCalled();
     expect(chat.send).toHaveBeenCalledWith('gg');
     os.restore();
+  });
+
+  it("shows every message inside the feed's list, not only the first ten", async () => {
+    const messages = Array.from({ length: 40 }, (_, i) => msg(i + 1));
+    const sheet = <ChatPanel chat={chatState({ messages })} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />;
+    await render(<FlatList data={['card']} renderItem={() => sheet} />);
+    expect(screen.getByLabelText('viewer40: message 40')).toBeOnTheScreen();
   });
 
   const scrollTo = (y: number, height = 5000) =>
