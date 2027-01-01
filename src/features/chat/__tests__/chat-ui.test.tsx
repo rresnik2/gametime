@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 
-import { BackHandler } from 'react-native';
+import { BackHandler, Platform } from 'react-native';
 
 import type { ChatMessage } from '@/features/chat/chat-list';
 import { CHAT_KEEP, OVERLAY_SHOW_MS } from '@/features/chat/chat-list';
@@ -99,6 +99,25 @@ describe('chat panel (W2)', () => {
 
     await user.press(screen.getByRole('button', { name: 'Close chat' }));
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it('sends with Enter on web, but not Shift+Enter or while an input method is open', async () => {
+    const os = jest.replaceProperty(Platform, 'OS', 'web');
+    const chat = chatState();
+    await render(<ChatPanel chat={chat} streamerId="streamer" readOnly={false} variant="docked" />);
+    const box = screen.getByLabelText('Message');
+    await fireEvent.changeText(box, 'gg');
+    const press = async (more = {}) => {
+      const preventDefault = jest.fn();
+      await fireEvent(box, 'keyPress', { nativeEvent: { key: 'Enter', ...more }, preventDefault });
+      return preventDefault;
+    };
+    expect(await press({ shiftKey: true })).not.toHaveBeenCalled();
+    expect(await press({ isComposing: true })).not.toHaveBeenCalled();
+    expect(chat.send).not.toHaveBeenCalled();
+    expect(await press()).toHaveBeenCalled();
+    expect(chat.send).toHaveBeenCalledWith('gg');
+    os.restore();
   });
 
   const scrollTo = (y: number, height = 5000) =>
