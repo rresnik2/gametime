@@ -249,9 +249,12 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     (m: ChatMessage) =>
       safety.openActions(
         { type: 'chat_message', messageId: m.id, user: { id: m.user_id, username: m.username } },
-        { onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }) },
+        {
+          streamId: activeStreamId,
+          onViewProfile: () => router.push({ pathname: '/u/[username]', params: { username: m.username } }),
+        },
       ),
-    [safety],
+    [safety, activeStreamId],
   );
 
   // The list as last rendered, for work that runs after a delay (settle).

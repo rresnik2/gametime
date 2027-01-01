@@ -21,7 +21,11 @@ import {
   type SafetyUser,
 } from './api';
 
-type ActionsOptions = { onViewProfile?: () => void };
+type ActionsOptions = {
+  onViewProfile?: () => void;
+  /** The stream on screen, for a target that doesn't name one (a chat message): signing in comes back to it. */
+  streamId?: string;
+};
 
 type Safety = {
   /** The ⋯ menu for a stream (W4), a chat message (R0) or a profile: report, block, view profile. */
@@ -70,9 +74,10 @@ export function SafetyProvider({ children }: { children: ReactNode }) {
         setOpen(null);
         const user = next.kind === 'block' ? next.user : next.target.user;
         const verb = next.kind === 'actions' ? 'report or block' : next.kind;
+        const onScreen = next.kind === 'actions' ? next.options.streamId : undefined;
         askToSignUp({
           title: `Sign up to ${verb} ${user.username}`,
-          streamId: next.kind !== 'block' && next.target.type === 'stream' ? next.target.streamId : undefined,
+          streamId: next.kind !== 'block' && next.target.type === 'stream' ? next.target.streamId : onScreen,
           // They may have logged in as that person, who has nothing to report.
           run: (id) => id !== user.id && setOpen(next),
         });

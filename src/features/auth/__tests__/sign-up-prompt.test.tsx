@@ -176,6 +176,20 @@ describe('back on the stream (P3-APP-14)', () => {
     await playing(2);
   });
 
+  it('opens the menu for a chat message, on the stream it was sent in', async () => {
+    fakeSupabase.onTable('chat_messages', {
+      data: [{ id: 42, stream_id: 's2', user_id: 'troll-id', text: 'free skins', created_at: '2026-12-30T00:00:00Z', profiles: { username: 'troll_42' } }],
+    });
+    await watchSecond();
+    await press('Chat');
+    await fireEvent(await screen.findByLabelText(/free skins/), 'longPress');
+    expect(screen.getByRole('header', { name: 'Sign up to report or block troll_42' })).toBeOnTheScreen();
+    await press('Sign up');
+    await signIn();
+    expect(await screen.findByText('Report message')).toBeOnTheScreen();
+    await playing(2);
+  });
+
   it('opens the raid sheet', async () => {
     fakeSupabase.onTable('game_sessions', {
       data: { raids_enabled: true, omens_enabled: false, chaos_enabled: false, streams: { games: { slug: 'ringward' } } },
