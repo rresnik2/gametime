@@ -23,7 +23,7 @@ IVS channel.
 
 ---
 
-## Status (updated Dec 28, 2026)
+## Status (updated Dec 31, 2026)
 
 Update this list in the same PR as the work. Sudip's PRs opened before this plan record their
 Phase 3 work in PHASE_2_PLAN.md; from Dec 21, 2026, Phase 3 work is recorded here.
@@ -140,6 +140,8 @@ one's base is `main` before merging, see AGENTS.md)
   **Left:** it stops nothing until `stop-streams` is deployed and its secrets and the two Vault secrets are
   set (#180's runbook); `stop-streams` refuses more than 20 channels in one request,
   so migration `20261230000200` sends them 20 at a time (not on the hosted project yet)
+- [ ] OBS reconnecting before the old broadcast's end event: the new broadcast is stopped instead of
+  running with no stream (decision 028's Dec 31, 2026 amendment, proposed). Migration `20261231000100`, in review
 - [ ] Phase 2's #143 host sign-in (#103, merged Dec 22, 2026) → #145 raids (#104, merged Dec 23, 2026) → #146
   online duo (#105, Phase 3), still a draft
 - [x] **P3-APP-09 game page and filtered feed (#47)**, merged Dec 28, 2026, Reece's ticket taken by Sudip Dec 23, 2026

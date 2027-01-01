@@ -134,6 +134,14 @@ test('an unclaimed broadcast (no Go Live in the app) is stopped at IVS', async (
   assert.deepEqual(w.stopped, ['arn:aws:ivs:us-west-2:123456789012:channel/AbCdef1G2hij']);
 });
 
+test('an end that leaves a newer broadcast unclaimed (OBS reconnected first) stops it too', async () => {
+  const w = world(async () => 'unclaimed_broadcast');
+  const response = await handle(post(fixture('stream-end')), w.deps);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { outcome: 'unclaimed_broadcast', stopped: true });
+  assert.deepEqual(w.stopped, ['arn:aws:ivs:us-west-2:123456789012:channel/AbCdef1G2hij']);
+});
+
 test('no other outcome stops anything (a delayed start while live is no_pending_stream)', async () => {
   for (const outcome of ['live', 'duplicate', 'no_pending_stream', 'unknown_channel', 'ended', 'no_matching_stream']) {
     const w = world(async () => outcome);

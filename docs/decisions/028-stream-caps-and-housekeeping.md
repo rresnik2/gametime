@@ -1,7 +1,8 @@
 # 028. Stream caps (Basic, 720p, 4 hours) and cutting off over-cap broadcasts
 
 - **Status:** Decided. Not yet tried against IVS: the AWS account is waiting on verification
-- **Date:** Dec 9, 2026 (amended the same day: unclaimed broadcasts, and Dec 21, 2026: End stream, below)
+- **Date:** Dec 9, 2026 (amended the same day: unclaimed broadcasts; Dec 21, 2026: End stream; and proposed
+  Dec 31, 2026: reconnects, below)
 - **Decided by:** Sudip (owner of P3-VID-03 #61 and P3-DATA-01 #53); Reece reviews in the PR
 
 ## Context
@@ -146,3 +147,28 @@ stops. A streamer with a new pending or live stream is never cut off by the old 
   isn't stopped. They have to restart OBS for the new stream to go live, as before.
 - Not verified live: the first OBS → IVS test (P3-VID-04) should press End stream with OBS running
   and check that OBS is cut off, and again when it reconnects.
+
+## Amendment (proposed Dec 31, 2026, for Reece to confirm): a reconnect that starts before the old end
+**Context.** OBS drops and reconnects, and the new broadcast's start event arrives before the old
+one's end. The old stream is still live, so the start is `no_pending_stream`. Then the old end ends
+the stream, and the new broadcast ran on, billed, with no stream attached.
+
+**Decision.** The broadcast is stopped. `private.unmatched_broadcasts` now keeps each broadcast's
+start and end times (migration `20261231000100_reconnect_before_end.sql`). When an end leaves the
+streamer with no pending or live stream while a broadcast that started later hasn't ended,
+`apply_stream_event` returns `unclaimed_broadcast`, and `video-webhook` stops the channel.
+
+**Why.**
+- In the usual order (end, then start) the same reconnect is already stopped as unclaimed. The
+  result shouldn't depend on which event arrives first.
+- Nothing is stopped while the streamer has a pending or live stream, the same rule as above.
+- Not chosen now: handing the stream to the new broadcast, so a short drop doesn't end it. That
+  would be better for streamers, but it needs a grace period for the usual order too, and the
+  wireframes' 60 s reconnect window still waits on the live test (`docs/obs-setup.md`).
+
+**Consequences.**
+- After a drop the stream ends and OBS is cut off, in either order. The streamer taps Go Live again.
+- If the new broadcast's end event never arrives, a repeat of the old end can stop the channel again.
+  That happens only with no pending or live stream, so there is nothing to cut off.
+- `video-webhook` behaves as before, so this needs only the migration.
+- Not verified live: P3-VID-04 should drop OBS's connection and check both the stream and the channel.
