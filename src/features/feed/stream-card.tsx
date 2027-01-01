@@ -15,13 +15,18 @@ import type { Reactions } from '@/features/reactions/use-reactions';
 import { GameActions } from '@/features/viewer-actions/game-actions';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
 
+import { cardTestId } from './feed-controls';
 import { isLandscape, type FeedItem } from './feed-list';
 
 export const ENDED_ADVANCE_SECONDS = 5;
+/** A framed portrait card is never narrower than a phone, or the details and the rail don't fit. */
+const FRAME_MIN_WIDTH = 360;
 
 type Props = {
   item: FeedItem;
   height: number;
+  /** Wide screens (P2-APP-09): the whole video shows, a portrait stream in a centered 9:16 card. */
+  framed?: boolean;
   /** On screen: plays (when playback is allowed). */
   active: boolean;
   /** Mounted with a player: the visible card and its neighbours (preloading). */
@@ -64,6 +69,7 @@ type Props = {
 export function StreamCard({
   item,
   height,
+  framed = false,
   active,
   mounted,
   playbackAllowed,
@@ -93,7 +99,15 @@ export function StreamCard({
   };
 
   return (
-    <View style={[styles.card, { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface }]}>
+    <View
+      testID={cardTestId(item.stream_id)}
+      tabIndex={-1}
+      style={[
+        styles.card,
+        { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface },
+        framed && styles.framed,
+        framed && !landscape && { width: Math.max(Math.round((height * 9) / 16), FRAME_MIN_WIDTH) },
+      ]}>
       {mounted && item.playback_url && !item.ended ? (
         <DoubleTapArea onDoubleTap={sendHeart}>
           <StreamPlayer
@@ -101,14 +115,14 @@ export function StreamCard({
             active={active && playbackAllowed}
             muted={muted}
             onMutedChange={onMutedChange}
-            contentFit={landscape ? 'contain' : 'cover'}
+            contentFit={landscape || framed ? 'contain' : 'cover'}
             onAspectRatio={setAspect}
             showMuteControl={false}
             onPhaseChange={(phase: PlayerPhase) => {
               if (phase === 'ended') onEnded(item.stream_id);
               if (phase === 'playing' && active) onPlaying?.(item.stream_id);
             }}
-            style={StyleSheet.absoluteFill}
+            style={[StyleSheet.absoluteFill, framed && styles.letterbox]}
           />
         </DoubleTapArea>
       ) : null}
@@ -282,6 +296,8 @@ function EndedOverlay({
 
 const styles = StyleSheet.create({
   card: { width: '100%', overflow: 'hidden' },
+  framed: { maxWidth: '100%', alignSelf: 'center', backgroundColor: colors.background },
+  letterbox: { backgroundColor: colors.background },
   scrim: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   scrimBand: { flex: 1, backgroundColor: colors.background },
   bottom: {

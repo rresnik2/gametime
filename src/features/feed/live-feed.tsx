@@ -31,10 +31,11 @@ import { onBlockChange } from '@/features/safety/api';
 import { useSafety } from '@/features/safety/safety-provider';
 import { useReactions } from '@/features/reactions/use-reactions';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
-import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
+import { colors, minTouchTarget, radius, sidebarBreakpoint, spacing } from '@/theme/tokens';
 
 import { fetchFeedRow } from './api';
 import { EndCard, NobodyLive } from './cold-start';
+import { useFeedControls, type FeedStep } from './feed-controls';
 import type { FeedItem, FeedMode } from './feed-list';
 import { toggleFollow } from './follow';
 import { createFirstFrameTimer, summarize } from './first-frame-timer';
@@ -108,6 +109,8 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   // Chat for the card on screen (P3-APP-05): one Realtime channel, closed while the tab is away.
   const { width } = useWindowDimensions();
   const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
+  const wide = width >= sidebarBreakpoint;
+  const mouseLikely = wide && Platform.OS === 'web';
   const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
   const [chatOpenFor, setChatOpenFor] = useState<string | null>(null);
   const chatOpen = !chatDocked && !!active && chatOpenFor === active.stream_id;
@@ -330,6 +333,26 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     [session, usuallyLive],
   );
 
+  // Web: the arrow keys and the wheel (P2-APP-09). A second press while the list is still moving
+  // counts from where it's going.
+  const stepping = useRef({ to: 0, until: 0 });
+  const step = useCallback(
+    (by: FeedStep) => {
+      // Paused while chat is open, like swiping (W2).
+      if (chatOpen) return undefined;
+      const now = Date.now();
+      const from = now < stepping.current.until ? stepping.current.to : onEndCard ? items.length : activeIndex;
+      const last = coldStart || gameEnd ? items.length : items.length - 1;
+      const to = Math.max(0, Math.min(last, from + by));
+      if (to === from) return undefined;
+      stepping.current = { to, until: now + 400 };
+      listRef.current?.scrollToOffset({ offset: to * height, animated: !reducedMotion });
+      return items[to]?.stream_id;
+    },
+    [items, activeIndex, onEndCard, coldStart, gameEnd, height, reducedMotion, chatOpen],
+  );
+  useFeedControls(listRef, playbackAllowed && items.length > 0, step);
+
   const jumpTo = useCallback(
     (index: number) => listRef.current?.scrollToIndex({ index, animated: !reducedMotion }),
     [reducedMotion],
@@ -372,6 +395,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
               <StreamCard
                 item={item}
                 height={height}
+                framed={wide}
                 active={!onEndCard && index === activeIndex}
                 mounted={Math.abs(index - activeIndex) <= 1}
                 playbackAllowed={playbackAllowed}
@@ -489,8 +513,10 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
 
         {hint && items.length > 1 && feed.status === 'ready' ? (
           <View style={styles.hint} accessibilityLiveRegion="polite">
-            <AppText variant="title">↑</AppText>
-            <AppText variant="bodyStrong">Swipe up for the next live stream</AppText>
+            <AppText variant="title">{mouseLikely ? '↓' : '↑'}</AppText>
+            <AppText variant="bodyStrong">
+              {mouseLikely ? 'Scroll or press ↓ for the next live stream' : 'Swipe up for the next live stream'}
+            </AppText>
             <Button label="Got it" variant="secondary" onPress={dismissHint} />
           </View>
         ) : null}

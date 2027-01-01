@@ -6,7 +6,14 @@ import { feedRow } from '@/test/fixtures';
 
 jest.mock('expo-router', () => jest.requireActual('@/test/expo-router').expoRouterModule);
 
-type PlayerProps = { uri: string; active: boolean; muted: boolean; onPhaseChange?: (phase: string) => void };
+type PlayerProps = {
+  uri: string;
+  active: boolean;
+  muted: boolean;
+  contentFit?: string;
+  onAspectRatio?: (ratio: number) => void;
+  onPhaseChange?: (phase: string) => void;
+};
 
 // The real player needs expo-video's native view; the card only decides what it should do.
 const mockPlayer = jest.fn<void, [PlayerProps]>();
@@ -222,5 +229,40 @@ describe('chat on the card (P3-APP-05)', () => {
   ])('%s: no chat on the card', async (_, overrides) => {
     await renderCard(feedRow(), overrides).result;
     expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeOnTheScreen();
+  });
+});
+
+describe('wide screens (P2-APP-09)', () => {
+  const card = () => screen.getByTestId(`feed-card-${feedRow().stream_id}`);
+  const portrait = feedRow({ orientation: 'portrait' });
+  const landscape = feedRow({ orientation: 'landscape' });
+
+  it('shows a whole portrait stream in a 9:16 card', async () => {
+    await renderCard(portrait, { framed: true }).result;
+    expect(card()).toHaveStyle({ width: 450, height: 800, alignSelf: 'center' });
+    expect(lastPlayer().contentFit).toBe('contain');
+  });
+
+  it('keeps the card as wide as a phone in a short window, so its controls fit', async () => {
+    await renderCard(portrait, { framed: true, height: 390 }).result;
+    expect(card()).toHaveStyle({ width: 360 });
+  });
+
+  it('gives a landscape stream the whole width', async () => {
+    await renderCard(landscape, { framed: true }).result;
+    expect(card()).toHaveStyle({ width: '100%' });
+    expect(lastPlayer().contentFit).toBe('contain');
+  });
+
+  it("follows the video's real shape over what the streamer picked", async () => {
+    await renderCard(landscape, { framed: true }).result;
+    await act(async () => lastPlayer().onAspectRatio?.(9 / 16));
+    expect(card()).toHaveStyle({ width: 450 });
+  });
+
+  it('still fills a phone with a portrait stream', async () => {
+    await renderCard(portrait).result;
+    expect(card()).toHaveStyle({ width: '100%' });
+    expect(lastPlayer().contentFit).toBe('cover');
   });
 });
