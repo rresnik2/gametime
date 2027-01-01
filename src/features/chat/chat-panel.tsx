@@ -54,6 +54,16 @@ type Props = {
   onMessageActions?: (message: ChatMessage) => void;
 };
 
+/**
+ * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
+ * rows it may not have measured yet, without the gaps between them.
+ */
+function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
+  const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
+  if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
+  else list?.scrollToEnd({ animated });
+}
+
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
 export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
@@ -62,6 +72,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   // Scrolled up: the newest message there was at that moment. Null while following the newest.
   const [seen, setSeen] = useState<ChatMessage | null>(null);
   const atEnd = !seen;
+  const lastY = useRef(0);
   // By message, not by list length: the list stops growing at CHAT_KEEP.
   const unseen = seen ? countNewer(messages, seen) : 0;
   const newest = messages.at(-1);
@@ -74,19 +85,24 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   // counts them.
   useEffect(() => {
     if (newestId === undefined || !atEnd) return;
-    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
+    requestAnimationFrame(() => scrollToNewest(listRef.current, true));
   }, [newestId, atEnd]);
 
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
-    setSeen((current) => (end ? null : (current ?? newest ?? null)));
+    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+    else if (up) setSeen((current) => current ?? newest ?? null);
   }, [newest]);
 
   const jumpToNewest = useCallback(() => {
-    listRef.current?.scrollToEnd({ animated: true });
+    scrollToNewest(listRef.current, true);
     setSeen(null);
   }, []);
+
 
   // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
   // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
@@ -169,7 +185,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
             onScroll={onScroll}
             scrollEventThrottle={32}
             onContentSizeChange={() => {
-              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
+              if (atEnd) scrollToNewest(listRef.current, false);
             }}
             contentContainerStyle={styles.list}
             keyboardShouldPersistTaps="handled"
