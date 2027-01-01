@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { FlatList } from 'react-native';
+import { Dimensions, FlatList } from 'react-native';
 
 import { setLocalFavorites } from '@/features/favorites/store';
 import { EndCard, NobodyLive } from '@/features/feed/cold-start';
@@ -260,5 +260,39 @@ describe('Live tab states (P2-APP-04, P2-APP-05, P2-APP-08)', () => {
       expect(screen.getByText('Stream ended')).toBeOnTheScreen();
       warn.mockRestore();
     });
+  });
+});
+
+describe('desktop layout (hi-fi X1)', () => {
+  const size = (width: number, height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height } } });
+  beforeEach(() => {
+    Dimensions.set({ window: { width: 1280, height: 800, scale: 1, fontScale: 1 } });
+    fakeSupabase.onRpc('get_feed', { data: [feedRow(), feedRow({ stream_id: 'stream-2', streamer_username: 'kartqueen' })] });
+    fakeSupabase.onRpc('get_usually_live', { data: [] });
+  });
+  afterEach(() => Dimensions.set({ window: { width: 750, height: 1334, scale: 2, fontScale: 2 } }));
+
+  it('moves between streams with the buttons, and stops at both ends', async () => {
+    const scrollTo = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    await renderWithApp(<LiveFeed />, { session: null });
+    await fireEvent(await screen.findByLabelText('Loading streams'), 'layout', size(700, 800));
+    await fireEvent(await screen.findByTestId('feed-header'), 'layout', size(700, 60));
+
+    expect(await screen.findByRole('button', { name: 'Previous stream' })).toBeDisabled();
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Next stream' }));
+    expect(scrollTo).toHaveBeenLastCalledWith(expect.objectContaining({ offset: 800 }));
+    scrollTo.mockRestore();
+  });
+
+  it('has no buttons in a column too narrow for the layout', async () => {
+    await renderWithApp(<LiveFeed />, { session: null });
+    await fireEvent(await screen.findByLabelText('Loading streams'), 'layout', size(444, 800));
+    await fireEvent(await screen.findByTestId('feed-header'), 'layout', size(444, 60));
+    expect(screen.queryByRole('button', { name: 'Next stream' })).not.toBeOnTheScreen();
+  });
+
+  it('C2 fills the screen, so the feed can scroll all the way to it', async () => {
+    await render(<EndCard height={800} live={[feedRow()]} rows={[]} onFollow={jest.fn()} onJump={jest.fn()} topInset={0} />);
+    expect(screen.getByTestId('end-card')).toHaveStyle({ minHeight: 800 });
   });
 });

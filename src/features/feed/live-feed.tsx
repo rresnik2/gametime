@@ -39,6 +39,7 @@ import { useFeedControls, type FeedStep } from './feed-controls';
 import type { FeedItem, FeedMode } from './feed-list';
 import { toggleFollow } from './follow';
 import { createFirstFrameTimer, summarize } from './first-frame-timer';
+import { stageFits } from './stage-layout';
 import { StreamCard } from './stream-card';
 import { useFeed } from './use-feed';
 import { usePlaybackAllowed } from './use-playback-allowed';
@@ -110,6 +111,9 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
   const { width } = useWindowDimensions();
   const chatDocked = width >= CHAT_DOCK_MIN_WIDTH;
   const wide = width >= sidebarBreakpoint;
+  // The desktop layout (hi-fi X1), when the feed's column has room for it beside chat.
+  const [column, setColumn] = useState(0);
+  const stage = chatDocked && stageFits(column, height) ? { width: column, topInset: insets.top } : undefined;
   const mouseLikely = wide && Platform.OS === 'web';
   const chat = useChat(active?.stream_id ?? '', !!active && playbackAllowed);
   const [chatOpenFor, setChatOpenFor] = useState<string | null>(null);
@@ -358,6 +362,22 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
     [reducedMotion],
   );
 
+  // Live and where you are in the feed: first on a phone, after the toggle on desktop.
+  const pill = (
+    <View style={styles.pill}>
+      {active && !active.ended ? (
+        <View style={styles.pillRow}>
+          {stage ? null : <LivePill viewerCount={active.viewer_count} />}
+          {coldStart ? (
+            <AppText variant="caption" style={styles.counter}>
+              {activeIndex + 1} of {items.length} live
+            </AppText>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+
   return (
     <View style={styles.row}>
       <View style={styles.root} onLayout={onLayout}>
@@ -396,6 +416,7 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
                 item={item}
                 height={height}
                 framed={wide}
+                stage={stage}
                 active={!onEndCard && index === activeIndex}
                 mounted={Math.abs(index - activeIndex) <= 1}
                 playbackAllowed={playbackAllowed}
@@ -459,19 +480,13 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
           />
         )}
 
-        <View pointerEvents="box-none" style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
-          <View style={styles.pill}>
-            {active && !active.ended ? (
-              <View style={styles.pillRow}>
-                <LivePill viewerCount={active.viewer_count} />
-                {coldStart ? (
-                  <AppText variant="caption" style={styles.counter}>
-                    {activeIndex + 1} of {items.length} live
-                  </AppText>
-                ) : null}
-              </View>
-            ) : null}
-          </View>
+        <View
+          testID="feed-header"
+          pointerEvents="box-none"
+          // As wide as the column. Covered by another page, it measures 0.
+          onLayout={(e) => e.nativeEvent.layout.width && setColumn(Math.round(e.nativeEvent.layout.width))}
+          style={[styles.header, { paddingTop: insets.top + spacing.sm }, stage && styles.headerStage]}>
+          {stage ? null : pill}
           {game ? (
             <Pressable
               accessibilityRole="button"
@@ -509,6 +524,18 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
               ))}
             </View>
           )}
+          {stage ? pill : null}
+          {stage && items.length > 0 && feed.status === 'ready' ? (
+            <View style={styles.arrows}>
+              <ArrowButton icon="chevron-up" label="Previous stream" disabled={!onEndCard && activeIndex === 0} onPress={() => step(-1)} />
+              <ArrowButton
+                icon="chevron-down"
+                label="Next stream"
+                disabled={coldStart || gameEnd ? onEndCard : activeIndex === items.length - 1}
+                onPress={() => step(1)}
+              />
+            </View>
+          ) : null}
         </View>
 
         {hint && items.length > 1 && feed.status === 'ready' ? (
@@ -537,6 +564,21 @@ export function LiveFeed({ game }: { game?: FeedGame } = {}) {
         </View>
       ) : null}
     </View>
+  );
+}
+
+/** ▲ ▼ in the desktop header (hi-fi X1). */
+function ArrowButton({ icon, label, disabled, onPress }: { icon: 'chevron-up' | 'chevron-down'; label: string; disabled: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.arrow, disabled && styles.arrowDisabled]}>
+      <Ionicons name={icon} size={20} color={colors.text} />
+    </Pressable>
   );
 }
 
@@ -598,7 +640,18 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
   },
+  headerStage: { justifyContent: 'flex-start', gap: spacing.md, paddingHorizontal: spacing.xxl },
   pill: { minHeight: minTouchTarget, justifyContent: 'center' },
+  arrows: { flexDirection: 'row', gap: spacing.sm, marginLeft: 'auto' },
+  arrow: {
+    width: 52,
+    height: minTouchTarget,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.surfaceRaised,
+  },
+  arrowDisabled: { opacity: 0.4 },
   pillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   counter: { backgroundColor: colors.scrim, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radius.sm },
   toggle: { flexDirection: 'row', backgroundColor: colors.scrim, borderRadius: radius.pill, paddingHorizontal: spacing.xs },

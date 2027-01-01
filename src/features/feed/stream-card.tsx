@@ -1,11 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, type PressableProps, type ViewStyle } from 'react-native';
 
+import { ActionPlacementProvider, useActionStyle } from '@/components/ui/action-style';
 import { AppText } from '@/components/ui/app-text';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { GameChip } from '@/components/ui/game-chip';
+import { LivePill } from '@/components/ui/live-pill';
 import { ChatOverlay } from '@/features/chat/chat-overlay';
 import { ChatPanel, type ChatPanelProps, type ChatState } from '@/features/chat/chat-panel';
 import { StreamPlayer } from '@/features/player/stream-player';
@@ -13,10 +15,11 @@ import type { PlayerPhase } from '@/features/player/player-state';
 import { DoubleTapArea, HeartButton, HeartLayer, type HeartLayerHandle } from '@/features/reactions/hearts';
 import type { Reactions } from '@/features/reactions/use-reactions';
 import { GameActions } from '@/features/viewer-actions/game-actions';
-import { colors, minTouchTarget, spacing } from '@/theme/tokens';
+import { colors, radius, spacing } from '@/theme/tokens';
 
 import { cardTestId } from './feed-controls';
 import { isLandscape, type FeedItem } from './feed-list';
+import { videoBox } from './stage-layout';
 
 export const ENDED_ADVANCE_SECONDS = 5;
 /** A framed portrait card is never narrower than a phone, or the details and the rail don't fit. */
@@ -27,6 +30,8 @@ type Props = {
   height: number;
   /** Wide screens (P2-APP-09): the whole video shows, a portrait stream in a centered 9:16 card. */
   framed?: boolean;
+  /** The desktop layout (hi-fi X1): details and actions in a row under the video. The card's size, or undefined. */
+  stage?: { width: number; topInset: number };
   /** On screen: plays (when playback is allowed). */
   active: boolean;
   /** Mounted with a player: the visible card and its neighbours (preloading). */
@@ -70,6 +75,7 @@ export function StreamCard({
   item,
   height,
   framed = false,
+  stage,
   active,
   mounted,
   playbackAllowed,
@@ -98,6 +104,9 @@ export function StreamCard({
     if (reactions?.react()) hearts.current?.float(from);
   };
 
+  const box = stage && videoBox({ width: stage.width, height }, stage.topInset, landscape);
+  const videoPlace = box ? [styles.video, box] : StyleSheet.absoluteFill;
+
   return (
     <View
       testID={cardTestId(item.stream_id)}
@@ -106,40 +115,49 @@ export function StreamCard({
         styles.card,
         { height, backgroundColor: landscape ? `${item.game_color}26` : colors.surface },
         framed && styles.framed,
-        framed && !landscape && { width: Math.max(Math.round((height * 9) / 16), FRAME_MIN_WIDTH) },
+        framed && !stage && !landscape && { width: Math.max(Math.round((height * 9) / 16), FRAME_MIN_WIDTH) },
       ]}>
       {mounted && item.playback_url && !item.ended ? (
-        <DoubleTapArea onDoubleTap={sendHeart}>
-          <StreamPlayer
-            uri={item.playback_url}
-            active={active && playbackAllowed}
-            muted={muted}
-            onMutedChange={onMutedChange}
-            contentFit={landscape || framed ? 'contain' : 'cover'}
-            onAspectRatio={setAspect}
-            showMuteControl={false}
-            onPhaseChange={(phase: PlayerPhase) => {
-              if (phase === 'ended') onEnded(item.stream_id);
-              if (phase === 'playing' && active) onPlaying?.(item.stream_id);
-            }}
-            style={[StyleSheet.absoluteFill, framed && styles.letterbox]}
-          />
-        </DoubleTapArea>
+        <View style={videoPlace}>
+          <DoubleTapArea onDoubleTap={sendHeart}>
+            <StreamPlayer
+              uri={item.playback_url}
+              active={active && playbackAllowed}
+              muted={muted}
+              onMutedChange={onMutedChange}
+              contentFit={landscape || framed ? 'contain' : 'cover'}
+              onAspectRatio={setAspect}
+              showMuteControl={!!stage}
+              onPhaseChange={(phase: PlayerPhase) => {
+                if (phase === 'ended') onEnded(item.stream_id);
+                if (phase === 'playing' && active) onPlaying?.(item.stream_id);
+              }}
+              style={[StyleSheet.absoluteFill, framed && styles.letterbox]}
+            />
+          </DoubleTapArea>
+          {stage ? (
+            <View pointerEvents="none" style={styles.live}>
+              <LivePill viewerCount={item.viewer_count} />
+            </View>
+          ) : null}
+        </View>
       ) : null}
 
       {/* Bottom scrim so the text reads over any video. */}
-      <View pointerEvents="none" style={[styles.scrim, { height: 220 + bottomInset }]}>
-        <View style={[styles.scrimBand, { opacity: 0.15 }]} />
-        <View style={[styles.scrimBand, { opacity: 0.35 }]} />
-        <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
-      </View>
+      {stage ? null : (
+        <View pointerEvents="none" style={[styles.scrim, { height: 220 + bottomInset }]}>
+          <View style={[styles.scrimBand, { opacity: 0.15 }]} />
+          <View style={[styles.scrimBand, { opacity: 0.35 }]} />
+          <View style={[styles.scrimBand, { opacity: 0.55, flex: 2 + bottomInset / 60 }]} />
+        </View>
+      )}
 
       {/* Under the "Stream ended" overlay these are covered, so screen readers skip them too
           (the overlay has its own Follow button). */}
       <View
         pointerEvents="box-none"
         aria-hidden={!!item.ended}
-        style={[styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
+        style={box ? [styles.under, { top: box.top + box.height + spacing.lg }] : [styles.bottom, { paddingBottom: spacing.lg + bottomInset }]}>
         <View style={styles.meta} pointerEvents="box-none">
           {chat && !chatDocked && !chatOpen ? (
             <ChatOverlay
@@ -164,55 +182,62 @@ export function StreamCard({
           <AppText numberOfLines={2}>{item.title}</AppText>
           <GameChip name={item.game_name} color={item.game_color} />
         </View>
-        <View style={styles.rail}>
-          {gameActions && !item.ended ? (
-            <GameActions streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
-          ) : null}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
-            accessibilityState={{ selected: item.is_followed }}
-            onPress={() => onFollow(item)}
-            style={styles.railButton}>
-            <Ionicons name={item.is_followed ? 'person' : 'person-add-outline'} size={28} color={colors.text} />
-            <AppText variant="caption">{item.is_followed ? 'Following' : 'Follow'}</AppText>
-          </Pressable>
-          {reactions ? <HeartButton reactions={reactions} onSend={() => sendHeart('rail')} /> : null}
-          {chat && !chatDocked ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Chat"
-              accessibilityHint="Shows every message and the message box"
-              onPress={() => onChatOpenChange?.(true)}
-              style={styles.railButton}>
-              <Ionicons name="chatbubble-ellipses-outline" size={28} color={colors.text} />
-              <AppText variant="caption">Chat</AppText>
-            </Pressable>
-          ) : null}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
-            onPress={() => onMutedChange(!muted)}
-            style={styles.railButton}>
-            <Ionicons name={muted ? 'volume-mute' : 'volume-high'} size={28} color={colors.text} />
-            <AppText variant="caption">{muted ? 'Sound off' : 'Sound on'}</AppText>
-          </Pressable>
-          {onMore ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="More"
-              accessibilityHint={`Report or block ${item.streamer_username}`}
-              onPress={() => onMore(item)}
-              style={styles.railButton}>
-              <Ionicons name="ellipsis-horizontal" size={28} color={colors.text} />
-              <AppText variant="caption">More</AppText>
-            </Pressable>
-          ) : null}
-        </View>
+        <ActionPlacementProvider value={stage ? 'row' : 'rail'}>
+          <View style={stage ? styles.actions : styles.rail}>
+            {gameActions && !item.ended ? (
+              <GameActions streamId={item.stream_id} streamerName={item.streamer_username} reducedMotion={reducedMotion} />
+            ) : null}
+            <ActionButton
+              accessibilityLabel={item.is_followed ? `Following ${item.streamer_username}` : `Follow ${item.streamer_username}`}
+              accessibilityState={{ selected: item.is_followed }}
+              onPress={() => onFollow(item)}
+              icon={item.is_followed ? 'person' : 'person-add-outline'}
+              label={item.is_followed ? 'Following' : 'Follow'}
+              style={stage && !item.is_followed ? styles.primary : undefined}
+            />
+            {reactions ? <HeartButton reactions={reactions} onSend={() => sendHeart('rail')} /> : null}
+            {chat && !chatDocked ? (
+              <ActionButton
+                accessibilityLabel="Chat"
+                accessibilityHint="Shows every message and the message box"
+                onPress={() => onChatOpenChange?.(true)}
+                icon="chatbubble-ellipses-outline"
+                label="Chat"
+              />
+            ) : null}
+            {/* On desktop the sound control is on the video (StreamPlayer's own). */}
+            {stage ? null : (
+              <ActionButton
+                accessibilityLabel={muted ? 'Turn sound on' : 'Mute'}
+                onPress={() => onMutedChange(!muted)}
+                icon={muted ? 'volume-mute' : 'volume-high'}
+                label={muted ? 'Sound off' : 'Sound on'}
+              />
+            )}
+            {onMore ? (
+              <ActionButton
+                accessibilityLabel="More"
+                accessibilityHint={`Report or block ${item.streamer_username}`}
+                onPress={() => onMore(item)}
+                icon="ellipsis-horizontal"
+                label="More"
+              />
+            ) : null}
+          </View>
+        </ActionPlacementProvider>
       </View>
 
       {reactions && !item.ended ? (
-        <HeartLayer ref={hearts} onHeart={reactions.onHeart} reducedMotion={reducedMotion} bottomInset={bottomInset} />
+        // Over the video, whose taps it places hearts by.
+        <View pointerEvents="none" style={videoPlace}>
+          <HeartLayer
+            ref={hearts}
+            onHeart={reactions.onHeart}
+            reducedMotion={reducedMotion}
+            bottomInset={bottomInset}
+            railBottom={stage ? spacing.xxxl : undefined}
+          />
+        </View>
       ) : null}
 
       {item.ended ? (
@@ -236,6 +261,19 @@ export function StreamCard({
         />
       ) : null}
     </View>
+  );
+}
+
+type ActionButtonProps = Omit<PressableProps, 'children' | 'style'> & { icon: keyof typeof Ionicons.glyphMap; label: string; style?: ViewStyle };
+
+/** One of the card's own actions, on the rail or in the desktop row. */
+function ActionButton({ icon, label, style, ...props }: ActionButtonProps) {
+  const look = useActionStyle();
+  return (
+    <Pressable accessibilityRole="button" {...props} style={[look.button, style]}>
+      <Ionicons name={icon} size={look.iconSize} color={colors.text} />
+      <AppText variant={look.label}>{label}</AppText>
+    </Pressable>
   );
 }
 
@@ -313,13 +351,11 @@ const styles = StyleSheet.create({
   meta: { flex: 1, gap: spacing.sm },
   rail: { gap: spacing.md, alignItems: 'center' },
   streamer: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  railButton: {
-    minWidth: minTouchTarget,
-    minHeight: minTouchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.xxs,
-  },
+  video: { position: 'absolute', borderRadius: radius.md, overflow: 'hidden' },
+  live: { position: 'absolute', top: spacing.md, left: spacing.md },
+  under: { position: 'absolute', left: spacing.xxl, right: spacing.xxl, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  primary: { backgroundColor: colors.primary },
   ended: {
     position: 'absolute',
     top: 0,

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useActionStyle } from '@/components/ui/action-style';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { colors, minTouchTarget, radius, spacing } from '@/theme/tokens';
@@ -32,14 +33,16 @@ export function useNow(): number {
   return now;
 }
 
-/** The filled button at the top of the rail (hi-fi RD1, OM1). */
+/** The filled button at the top of the rail (hi-fi RD1, OM1), or a pill in the desktop row. */
 export function ActionRailButton({ title, icon, label, hint, onPress }: { title: string; icon: IconName; label: string; hint: string; onPress: () => void }) {
+  const look = useActionStyle();
+  const inRow = look.label === 'bodyStrong';
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={onPress} style={styles.railButton}>
-      <View style={styles.bubble}>
-        <Ionicons name={icon} size={26} color={colors.text} />
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={onPress} style={look.button}>
+      <View style={inRow ? undefined : styles.bubble}>
+        <Ionicons name={icon} size={inRow ? look.iconSize : 26} color={colors.text} />
       </View>
-      <AppText variant="caption">{title}</AppText>
+      <AppText variant={look.label}>{title}</AppText>
     </Pressable>
   );
 }
@@ -165,7 +168,6 @@ export function Countdown({ ms, totalSeconds, label, reducedMotion }: { ms: numb
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
-  railButton: { minWidth: minTouchTarget, minHeight: minTouchTarget, alignItems: 'center', justifyContent: 'center', gap: spacing.xxs },
   bubble: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
   // The game stays in view behind it, so this is lighter than other sheets' (hi-fi RD2).
   backdrop: { flex: 1, minHeight: spacing.xxxl, backgroundColor: 'rgba(0, 0, 0, 0.35)' },

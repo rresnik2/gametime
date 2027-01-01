@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
+import { useActionStyle } from '@/components/ui/action-style';
 import { AppText } from '@/components/ui/app-text';
 import { formatViewerCount } from '@/components/ui/live-pill';
 import { colors, minTouchTarget, spacing } from '@/theme/tokens';
@@ -32,11 +33,14 @@ export function HeartLayer({
   onHeart,
   reducedMotion,
   bottomInset,
+  railBottom = bottomInset + 240,
 }: {
   ref: Ref<HeartLayerHandle>;
   onHeart: Reactions['onHeart'];
   reducedMotion: boolean;
   bottomInset: number;
+  /** Where the rail's hearts start: beside its heart, which has Chat, Sound and More under it. */
+  railBottom?: number;
 }) {
   const [hearts, setHearts] = useState<Floating[]>([]);
   const nextId = useRef(0);
@@ -57,13 +61,13 @@ export function HeartLayer({
   return (
     <View pointerEvents="none" aria-hidden style={StyleSheet.absoluteFill}>
       {hearts.map((h) => (
-        <FloatingHeart key={h.id} heart={h} bottomInset={bottomInset} onDone={remove} />
+        <FloatingHeart key={h.id} heart={h} railBottom={railBottom} onDone={remove} />
       ))}
     </View>
   );
 }
 
-function FloatingHeart({ heart, bottomInset, onDone }: { heart: Floating; bottomInset: number; onDone: (id: number) => void }) {
+function FloatingHeart({ heart, railBottom, onDone }: { heart: Floating; railBottom: number; onDone: (id: number) => void }) {
   const [progress] = useState(() => new Animated.Value(0));
   const { id, from, size, drift } = heart;
 
@@ -82,8 +86,7 @@ function FloatingHeart({ heart, bottomInset, onDone }: { heart: Floating; bottom
 
   const place =
     from === 'rail'
-      ? // Beside the rail's heart, which has Chat, Sound and More under it.
-        { right: spacing.lg + (minTouchTarget - size) / 2, bottom: bottomInset + 240 }
+      ? { right: spacing.lg + (minTouchTarget - size) / 2, bottom: railBottom }
       : { left: from.x - size / 2, top: from.y - size / 2 };
   return (
     <Animated.View
@@ -130,6 +133,7 @@ export function DoubleTapArea({ onDoubleTap, children }: { onDoubleTap: (at: Poi
 /** The rail's heart: a tap sends one, holding it keeps sending. */
 export function HeartButton({ reactions, onSend }: { reactions: Reactions; onSend: () => void }) {
   const { count, sent, signedIn } = reactions;
+  const look = useActionStyle();
   const holding = useRef<ReturnType<typeof setInterval> | null>(null);
   const latest = useRef(onSend);
   useEffect(() => {
@@ -155,9 +159,9 @@ export function HeartButton({ reactions, onSend }: { reactions: Reactions; onSen
       onPress={onSend}
       onLongPress={hold}
       onPressOut={stop}
-      style={styles.button}>
-      <Ionicons name={sent ? 'heart' : 'heart-outline'} size={28} color={sent ? colors.live : colors.text} />
-      <AppText variant="caption">{count === undefined ? 'Heart' : formatViewerCount(count)}</AppText>
+      style={look.button}>
+      <Ionicons name={sent ? 'heart' : 'heart-outline'} size={look.iconSize} color={sent ? colors.live : colors.text} />
+      <AppText variant={look.label}>{count === undefined ? 'Heart' : formatViewerCount(count)}</AppText>
     </Pressable>
   );
 }
@@ -165,11 +169,4 @@ export function HeartButton({ reactions, onSend }: { reactions: Reactions; onSen
 const styles = StyleSheet.create({
   floating: { position: 'absolute' },
   area: { cursor: 'auto' },
-  button: {
-    minWidth: minTouchTarget,
-    minHeight: minTouchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.xxs,
-  },
 });

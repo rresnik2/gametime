@@ -11,6 +11,7 @@ type PlayerProps = {
   active: boolean;
   muted: boolean;
   contentFit?: string;
+  showMuteControl?: boolean;
   onAspectRatio?: (ratio: number) => void;
   onPhaseChange?: (phase: string) => void;
 };
@@ -264,5 +265,37 @@ describe('wide screens (P2-APP-09)', () => {
     await renderCard(portrait).result;
     expect(card()).toHaveStyle({ width: '100%' });
     expect(lastPlayer().contentFit).toBe('cover');
+  });
+});
+
+describe('desktop layout (hi-fi X1)', () => {
+  beforeEach(() => mockPlayer.mockClear());
+  const stage = { width: 700, topInset: 0 };
+
+  it('has the sound control and the live count on the video, not in the row', async () => {
+    await renderCard(feedRow({ viewer_count: 12 }), { framed: true, stage }).result;
+    expect(lastPlayer().showMuteControl).toBe(true);
+    expect(screen.queryByRole('button', { name: 'Turn sound on' })).not.toBeOnTheScreen();
+    expect(screen.getByText('12')).toBeOnTheScreen();
+  });
+
+  it('keeps every other action working', async () => {
+    const item = feedRow();
+    const onMore = jest.fn();
+    const { props, result } = renderCard(item, { framed: true, stage, onMore });
+    await result;
+    const user = userEvent.setup();
+    await user.press(screen.getByRole('button', { name: 'Follow pixelpilot' }));
+    await user.press(screen.getByRole('button', { name: "pixelpilot's profile" }));
+    await user.press(screen.getByRole('button', { name: 'More' }));
+    expect(props.onFollow).toHaveBeenCalledWith(item);
+    expect(props.onOpenProfile).toHaveBeenCalledWith(item);
+    expect(onMore).toHaveBeenCalledWith(item);
+  });
+
+  it('gives the card the whole column, for a portrait stream too', async () => {
+    const item = feedRow({ orientation: 'portrait' });
+    await renderCard(item, { framed: true, stage }).result;
+    expect(screen.getByTestId(`feed-card-${item.stream_id}`)).not.toHaveStyle({ width: 450 });
   });
 });
