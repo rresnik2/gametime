@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `1ba1f1a History: #237 tested on local Supabase (2027-01-01)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `c9e5479 History: web chat fixes in their own PR #238 (2027-01-01)`
 - **Last updated:** 2027-01-01, 19 Claude Code session(s) in this file
 - **Most recently active session:** "Sign-up sheet, OBS reconnect gap, and the web feed (#17)" (last active 2027-01-01)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, tested signed in on a throwaway local Supabase (Jan 1, 2027), the two web chat fixes on their own as #238 (`gametime-wt-chat`; the phone-width chat sheet still shows only 10 messages), stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #238 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, tested signed in on a throwaway local Supabase (Jan 1, 2027), the three web chat fixes on their own as #238 (`gametime-wt-chat`; the chat sheet still needs a try on a real phone), stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #238 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -42,7 +42,7 @@ The full step-by-step record follows, oldest session first.
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 | 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 20 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
-| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 9 |
+| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 10 |
 
 ## Where each session ended
 
@@ -349,7 +349,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> PR 238 is open. The last line was only my check misfiring, so I'll confirm #237's push properly, then update its text and the log.
+> #237 passes too, including reopening collapsed chat. Pushing both, then the PR text and the log.
 
 ---
 
@@ -139137,7 +139137,7 @@ python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Us
 ## Session: Sign-up sheet, OBS reconnect gap, and the web feed (#17)
 
 - Transcript id: `552b0026-2ced-45ba-be4c-9abd2bf5cf3e`
-- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 08:28
+- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 08:58
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2027-01-01 05:59)
@@ -150277,5 +150277,961 @@ for i in $(seq 1 8); do P=0; for n in 238 237; do R=$(gh pr checks $n --repo rre
 ```
 - **description**: `Check CI on both PRs`
 - **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-5-gametime.md | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+warning: in the working copy of 'logs/artifact-5-gametime.md', LF will be replaced by CRLF the next time Git touches it
+1672fe9
+1672fe9
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.76 MB; updated 'Sign-up sheet, OBS reconnect gap, and the web feed (#17)' from 552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+redacted 2
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametim
+… [3,559 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+238:
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+237:
+App (lint, typecheck, test, web build)	pending
+Database (migrations, seed, RLS tests)	pending
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+MERGEABLE 6791de4 ["src/features/chat/__tests__/chat-ui.test.tsx","src/features/chat/chat-panel.tsx"]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:30)
+
+The secret scan flagged an encoded Vercel project ID copied from a Vercel PR comment. It isn't a credential, but I'll redact it. Then the history push and one last CI check.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; python - <<'E'
+import re
+p='HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+s,n=re.subn(r'[vercel metadata][A-Za-z0-9_=+/-]*','[vercel metadata]',s)
+s,m=re.subn(r'\bprj_[A-Za-z0-9]{16,}','[vercel project]',s)
+assert s.count('#196, #228 to #237 and draft #146 are open')>=1
+i=s.index('- **Note:**'); j=s.index('\n',i)
+s=s[:i]+s[i:j].replace('#228 to #237 and draft','#228 to #238 and draft')+s[j:]
+open(p,'w',encoding='utf-8',newline='').write(s); print(n,m)
+E
+git add HISTORY.md 2>/dev/null; git commit -qm "History: web chat fixes in their own PR #238"; git push -q origin sudip/history; git rev-parse --short=7 HEAD; git ls-remote origin refs/heads/sudip/history | cut -c1-7; git show HEAD:HISTORY.md | grep -c "eyJpc01v"
+for w in chat x1; do git -C ../gametime-wt-$w status --short; done
+```
+- **description**: `Redact the Vercel ID, then commit and push the history`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for i in $(seq 1 9); do P=0; for n in 238 237; do R=$(gh pr checks $n --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending && P=1; eval "R$n=\$R"; done; [ $P = 0 ] && break; sleep 10; done; echo "238:"; echo "$R238"; echo "237:"; echo "$R237"
+```
+- **description**: `Check CI on both PRs again`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+22 2
+c9e5479
+c9e5479
+2
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+238:
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+237:
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The two web chat fixes are in their own PR, #238, straight onto main with CI green, ready for Reece. I also found a third chat bug on main: at phone width on the web, chat shows only the first 10 messages and can't scroll. It isn't fixed.
+```
+- **ask**: `How should I handle the phone-width chat bug?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Fix it in #238",
+  "line": "I make the chat sheet scroll and open at the newest message, in the same PR."
+ },
+ {
+  "label": "Fix it separately",
+  "line": "I put the fix in its own PR on top of #238, which stays as it is."
+ },
+ {
+  "label": "Check a phone first",
+  "line": "I find out if the phone app has the bug too; no code changes yet."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:31)
+
+The two chat fixes are now in their own small PR straight onto `main`: [rresnik2/gametime#238](https://github.com/rresnik2/gametime/pull/238). CI is green and it has no conflicts with `main`, so Reece can merge it first.
+
+I compared `main` with the new branch in Chrome:
+
+| | `main` | #238 |
+|---|---|---|
+| **Desktop chat opens at** | about halfway through the messages | the newest message |
+| **Pressing Enter** (desktop and phone width) | sends nothing | sends once |
+
+**I also found a third chat bug, which isn't fixed.** At phone and tablet width on the web, the chat sheet shows only the first 10 messages and can't scroll, so new ones never appear. It's on `main` too. The sheet is a list inside the feed's own list, and React Native doesn't let an inner list like that scroll. The phone app's code has the same rule, so it may have the bug too, but I haven't tried a phone. I left it out because you asked for just the two fixes, and noted it in the PR.
+
+**How it fits with the other PRs:**
+- **[#237](https://github.com/rresnik2/gametime/pull/237):** I merged the new branch into it, so the two won't conflict. Its CI is green too.
+- **[#233](https://github.com/rresnik2/gametime/pull/233) (accessibility):** whichever of #233 and #238 merges second will have two small conflicts in the chat file. How to resolve them is in #238.
+
+Safari, Firefox and a real phone are untested. The log and `HISTORY.md` are updated and pushed. I also redacted a Vercel project ID from `HISTORY.md`. It isn't a password or key, but earlier versions of the file on GitHub may still contain it.
+
+### 🧑 Me (2027-01-01 08:50)
+
+Fix it in #238
+I make the chat sheet scroll and open at the newest message, in the same PR
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll make the phone-width chat sheet scroll on its own and open at the newest message, then test it in Chrome.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Pick how to free the nested list",
+  "status": "in_progress"
+ },
+ {
+  "content": "Fix it with a test",
+  "status": "pending"
+ },
+ {
+  "content": "Check phone, tablet and desktop in Chrome",
+  "status": "pending"
+ },
+ {
+  "content": "Update #238 and #237",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; git status --short; git fetch -q origin main; git log --oneline -1 FETCH_HEAD; gh pr view 238 --repo rresnik2/gametime --json state,headRefOid --jq '.state+" "+.headRefOid[:7]'
+sed -n 1,290p src/features/chat/chat-panel.tsx; echo ------; sed -n 195,245p src/features/feed/stream-card.tsx; sed -n 360,400p src/features/feed/live-feed.tsx
+grep -rn "ContextResetter" node_modules/@react-native/virtualized-lists/index.js node_modules/react-native/Libraries/Modal/Modal.js node_modules/react-native/index.js node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/VirtualizedListContext.js node_modules/react-native-web/dist/exports/Modal/*.js node_modules/react-native-web/dist/index.js; grep -n "virtualized-lists" package.json; cat src/features/chat/__tests__/chat-ui.test.tsx | sed -n 1,75p
+```
+- **description**: `Read the chat panel, where the sheet sits, and what React Native offers for nested lists`
+
+<details><summary>Result</summary>
+
+```
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+OPEN 6791de4
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, useIsFocused } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  BackHandler,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type TextInputKeyPressEvent,
+} from 'react-native';
+
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { colors, fonts, minTouchTarget, radius, spacing } from '@/theme/tokens';
+
+import { CHAT_MAX_CHARS, charCount, countNewer, draftProblem, type ChatMessage } from './chat-list';
+import type { ChatStatus, SendResult } from './use-chat';
+
+/** The character count shows once a draft gets this close to the limit. */
+const COUNT_FROM = CHAT_MAX_CHARS - 50;
+/** Scrolled up more than this from the newest message: new ones don't scroll the list. */
+const AT_END_SLOP = 48;
+
+export type ChatState = {
+  messages: ChatMessage[];
+  status: ChatStatus;
+  signedIn: boolean;
+  /** The signed-in viewer: their own messages have no report or block. */
+  viewerId?: string | null;
+  send: (draft: string) => Promise<SendResult>;
+  retry: () => void;
+};
+
+export type ChatPanelProps = Props;
+
+type Props = {
+  chat: ChatState;
+  streamerId: string;
+  /** The stream ended: the history stays readable, nothing can be sent. */
+  readOnly: boolean;
+  /**
+   * `sheet`: over the lower part of the card on phones, with a close button (W2).
+   * `docked`: a column beside the stream on wide screens, always open (P2-APP-09's column).
+   */
+  variant: 'sheet' | 'docked';
+  onClose?: () => void;
+  /** Long-press (or a screen reader's actions) on someone else's message: report, block (R0, P3-APP-11). */
+  onMessageActions?: (message: ChatMessage) => void;
+};
+
+/**
+ * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
+ * rows it may not have measured yet, without the gaps between them.
+ */
+function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
+  const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
+  if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
+  else list?.scrollToEnd({ animated });
+}
+
+/**
+ * Web: Enter sends and Shift+Enter starts a 
+… [15,670 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; sed -n 290,460p src/features/chat/chat-panel.tsx; echo -----; sed -n 75,330p src/features/chat/__tests__/chat-ui.test.tsx; grep -n "scrollToEnd = \|scrollToEnd(" -A12 node_modules/react-native-web/dist/exports/ScrollView/index.js | head -40; grep -rn "ChatPanel\|scrollToEnd\|scrollToOffset" src --include=*.test.tsx | grep -v chat-ui; grep -n reactCompiler app.json app.config.* 2>/dev/null; echo ---x1; cd ../gametime-wt-x1; grep -n "listRef\|scrollToNewest\|lastY" -r src/features/chat; grep -n "wheel" -r src --include=*.ts --include=*.tsx | grep -v __tests__ | head
+```
+- **description**: `Read the rest of the chat panel and its tests`
+
+<details><summary>Result</summary>
+
+```
+style={StyleSheet.absoluteFill}>
+      <View pointerEvents="box-none" style={styles.sheetSpacer} />
+      {body}
+    </KeyboardAvoidingView>
+  );
+}
+
+function Line({ message, streamer, onActions }: { message: ChatMessage; streamer: boolean; onActions?: () => void }) {
+  const label = `${message.username}${streamer ? ', streamer' : ''}: ${message.text}`;
+  const text = (
+    <AppText style={styles.line} accessibilityLabel={onActions ? undefined : label}>
+      <AppText variant="bodyStrong" style={streamer ? styles.streamerName : styles.name}>
+        {message.username}
+        {streamer ? ' · streamer' : ''}
+      </AppText>
+      {'  '}
+      {message.text}
+    </AppText>
+  );
+  if (!onActions) return text;
+  // Long-press opens R0's menu. Screen readers get Report and Block as actions instead (hi-fi R0:
+  // long-press is never the only way), and the web a ⋯ button that the keyboard reaches; all open
+  // the same menu.
+  if (Platform.OS === 'web') {
+    return (
+      <View style={styles.webLine}>
+        <Pressable onLongPress={onActions} focusable={false} style={styles.flex}>
+          {text}
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Report or block ${message.username}`}
+          onPress={onActions}
+          hitSlop={spacing.sm}
+          style={styles.lineMenu}>
+          <Ionicons name="ellipsis-horizontal" size={16} color={colors.textSecondary} />
+        </Pressable>
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      onLongPress={onActions}
+      accessible
+      accessibilityLabel={label}
+      accessibilityHint="Long-press for report and block"
+      accessibilityActions={[
+        { name: 'longpress', label: 'Report or block' },
+        { name: 'activate', label: 'Report or block' },
+      ]}
+      onAccessibilityAction={onActions}>
+      {text}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  sheetSpacer: { flex: 1 },
+  panel: {
+    backgroundColor: colors.surface,
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
+  sheet: {
+    height: '60%',
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+  docked: {
+    flex: 1,
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  headerText: { flex: 1, gap: spacing.xxs },
+  iconButton: {
+ 
+… [14,421 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; python - <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read().replace('\r\n','\n')
+i=s.index("/**\n * To the newest message. On web, FlatList's"); j=s.index("/**\n * Web: Enter sends"); helper=s[i:j]
+i=s.index("          <FlatList\n"); j=s.index("          />\n",i)+len("          />\n"); lst=s[i:j]
+sub(p,[
+(helper,""),
+("  BackHandler,\n  FlatList,\n","  BackHandler,\n"),
+("  Pressable,\n  StyleSheet,","  Pressable,\n  ScrollView,\n  StyleSheet,"),
+("import { useCallback, useEffect, useRef, useState } from 'react';","import { memo, useCallback, useEffect, useRef, useState } from 'react';"),
+("useRef<FlatList<ChatMessage>>(null)","useRef<ScrollView>(null)"),
+("requestAnimationFrame(() => scrollToNewest(listRef.current, true));","requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));"),
+("    scrollToNewest(listRef.current, true);\n    setSeen(null);\n  }, []);\n\n\n","    listRef.current?.scrollToEnd({ animated: true });\n    setSeen(null);\n  }, []);\n\n"),
+(lst,"""          // Not a FlatList: the sheet sits inside the feed's list, where a list of its own can't scroll
+          // and stops at its first ten rows. There are never more than CHAT_KEEP messages.
+          <ScrollView
+            ref={listRef}
+            onScroll={onScroll}
+            scrollEventThrottle={32}
+            onContentSizeChange={() => {
+              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
+            }}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+            // Android: scroll inside the feed's list.
+            nestedScrollEnabled>
+            {messages.map((m) => (
+              <Line
+                key={m.id}
+                message={m}
+                streamer={m.user_id === streamerId}
+                onMessageActions={m.user_id !== chat.viewerId ? onMessageActions : undefined}
+              />
+            ))}
+          </ScrollView>
+"""),
+("function Line({ message, streamer, onActions }: { message: ChatMessage; streamer: boolean; onActions?: () => void }) {\n","""type LineProps = { message: ChatMessage; streamer: boolean; onMessageActions?: (message: ChatMessage) => void };
+
+/** Memoized: a new message leaves the others as they are. */
+const Line = memo(function Line({ message, streamer, onMessageActions }: LineProps) {
+  const onActions = onMessageActions && (() => onMessageActions(message));
+"""),
+("      {text}\n    </Pressable>\n  );\n}\n\nconst styles","      {text}\n    </Pressable>\n  );\n});\n\nconst styles"),
+])
+sub('src/features/chat/__tests__/chat-ui.test.tsx',[
+("import { BackHandler, Platform } from 'react-native';","import { BackHandler, FlatList, Platform } from 'react-native';"),
+("  const scrollTo = (y: number","""  it("shows every message inside the feed's list, not only the first ten", async () => {
+    const messages = Array.from({ length: 40 }, (_, i) => msg(i + 1));
+    const sheet = <ChatPanel chat={chatState({ messages })} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />;
+    await render(<FlatList data={['card']} renderItem={() => sheet} />);
+    expect(screen.getByLabelText('viewer40: message 40')).toBeOnTheScreen();
+  });
+
+  const scrollTo = (y: number""")])
+E
+git diff --stat; (npx tsc --noEmit; echo tsc $?) & (npx eslint src/features/chat; echo eslint $?) & wait
+git stash push -q src/features/chat/chat-panel.tsx; npx jest src/features/chat/__tests__/chat-ui.test.tsx -t "inside the feed" 2>&1 | grep -E "^Tests:|Unable"; git stash pop -q
+npx jest src/features/chat src/features/safety --maxWorkers=2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›"
+```
+- **description**: `Switch chat to a plain scroll view, and prove the new test fails without it`
+- **timeout**: `300000`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/__tests__/chat-ui.test.tsx |  9 ++++-
+ src/features/chat/chat-panel.tsx             | 55 +++++++++++++++-------------
+ 2 files changed, 38 insertions(+), 26 deletions(-)
+src/features/chat/chat-panel.tsx(204,12): error TS1382: Unexpected token. Did you mean `{'>'}` or `&gt;`?
+src/features/chat/chat-panel.tsx(205,10): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+tsc 2
+
+Error while parsing C:\Users\sncha\gametime-wt-chat\src\features\chat\chat-panel.tsx
+Line 204, column 11: Unexpected token. Did you mean `{'>'}` or `&gt;`?
+`parseForESLint` from parser `@typescript-eslint/parser` is invalid and will just be ignored
+
+C:\Users\sncha\gametime-wt-chat\src\features\chat\__tests__\chat-ui.test.tsx
+  8:43  error  Parse errors in imported module '@/features/chat/chat-panel': Unexpected token. Did you mean `{'>'}` or `&gt;`? (204:11)  import/namespace
+
+C:\Users\sncha\gametime-wt-chat\src\features\chat\chat-panel.tsx
+  204:11  error  Parsing error: Unexpected token. Did you mean `{'>'}` or `&gt;`?
+
+✖ 2 problems (2 errors, 0 warnings)
+
+eslint 1
+    Unable to find an element with accessibility label: viewer40: message 40
+Tests:       1 failed, 13 skipped, 14 total
+FAIL src/features/chat/__tests__/chat-ui.test.tsx (8.467 s)
+  ● chat panel (W2) › lists messages and marks the streamer's
+  ● chat panel (W2) › sends the draft, clears it, and closes with the chevron
+  ● chat panel (W2) › sends with Enter on web, but not Shift+Enter or while an input method is open
+  ● chat panel (W2) › shows every message inside the feed's list, not only the first ten
+  ● chat panel (W2) › keeps following the newest message when the list grows while it scrolls there
+  ● chat panel (W2) › keeps counting new messages for the pill once the list is full
+  ● chat panel (W2) › Android's back closes the sheet only while its screen is in front
+  ● chat panel (W2) › shows why a send was refused (a streamer's filter) and keeps the draft
+  ● chat panel (W2) › counts down near the 300-character limit and refuses a longer draft
+  ● chat panel (W2) › signed out: no message box, a Sign up button instead
+  ● chat panel (W2) › ended stream: read-only
+  ● chat panel (W2) › loading, error with retry, and empty states
+FAIL src/features/safety/__tests__/safety.test.tsx (9.06 s)
+  ● chat message actions (R0) › opens the menu on a long-press of someone else's message, not your own
+  ● chat message actions (R0) › has a button on web, for the keyboard
+Tests:       14 failed, 4
+… [72 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:51)
+
+The test fails without the fix, as it should. The rest is my edit leaving a few lines of the old list behind; removing them.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; python - <<'E'
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+i=s.index("          </ScrollView>\n")+len("          </ScrollView>\n"); j=s.index("        )}\n        {unseen > 0",i)
+print(s[i:j]); s=s[:i]+s[j:]
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+(npx tsc --noEmit; echo tsc $?) & (npx eslint src/features/chat; echo eslint $?) & wait
+npx jest src/features/chat src/features/safety --maxWorkers=2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›"; git diff origin/main -- src/features/chat/chat-panel.tsx | grep "^[+-]"
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1; grep -n "chat_messages" $S/serve.mjs | head
+```
+- **description**: `Remove leftovers, recheck, and build for Chrome`
+- **timeout**: `400000`
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; exec node serve.mjs`
+- **description**: `Serve main and the fix branch for the browser check`
+- **run_in_background**: `true`
+
+<details><summary>Result</summary>
+
+```
+)}
+            onScroll={onScroll}
+            scrollEventThrottle={32}
+            onContentSizeChange={() => {
+              if (atEnd) scrollToNewest(listRef.current, false);
+            }}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+          />
+
+src/features/chat/chat-panel.tsx(89,50): error TS2339: Property 'scrollToEnd' does not exist on type '((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<{ Context: Context<...>; }>'.
+src/features/chat/chat-panel.tsx(103,22): error TS2339: Property 'scrollToEnd' does not exist on type '((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<{ Context: Context<...>; }>'.
+src/features/chat/chat-panel.tsx(177,13): error TS2322: Type 'RefObject<(((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<...>) | null>' is not assignable to type 'Ref<ScrollViewInstance> | undefined'.
+  Type 'RefObject<(((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<...>) | null>' is not assignable to type 'RefObject<ScrollViewInstance | null>'.
+    Type '(((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<{ ...; }>) | null' is not assignable to type 'ScrollViewInstance | null'.
+      Type '((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<{ Context: Context<...>; }>' is not assignable to type 'ScrollViewInstance | null'.
+src/features/chat/chat-panel.tsx(181,43): error TS2339: Property 'scrollToEnd' does not exist on type '((props: Omit<ScrollViewProps, "ref"> & { ref?: Ref<ScrollViewInstance> | undefined; }) => ReactNode) & Readonly<{ Context: Context<...>; }>'.
+eslint 0
+tsc 2
+Tests:       63 passed, 63 total
+--- a/src/features/chat/chat-panel.tsx
++++ b/src/features/chat/chat-panel.tsx
+-import { useCallback, useEffect, useRef, useState } from 'react';
++import { memo, useCallback, useEffect, useRef, useState } from 'react';
+-  FlatList,
++  ScrollView,
++  type TextInputKeyPressEvent,
++/**
++ * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
++ * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
++ */
++function enterSends(e: TextInpu
+… [2,631 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: bilqrfy53. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\bilqrfy53.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:53)
+
+Tests and behaviour are in place; only the ref's type name is off. Fixing that, then checking scrolling in Chrome, including that scrolling the chat doesn't move the feed behind it.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; grep -rn "ScrollViewInstance" src --include=*.tsx | head -3; sed -i 's/useRef<ScrollView>(null)/useRef<ScrollViewInstance>(null)/; s/^  type NativeSyntheticEvent,$/  type NativeSyntheticEvent,\n  type ScrollViewInstance,/' src/features/chat/chat-panel.tsx; (npx tsc --noEmit; echo tsc $?) & (npx eslint src/features/chat; echo eslint $?) & wait
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; cat > sheet2.mjs <<'E'
+import { chromium } from '@playwright/test'; import fs from 'fs'; const b = await chromium.launch({ channel: 'chrome' });
+const src = fs.readFileSync('mainfix.mjs','utf8'); const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const user = { id: 'u-me', aud: 'authenticated', role: 'authenticated', email: 'me@gametime.test', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' }; const exp = Math.floor(Date.now()/1000) + 36000; const session = JSON.stringify({ access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, exp, role: 'authenticated' })}.eA`, refresh_token: 'x', token_type: 'bearer', expires_in: 36000, expires_at: exp, user });
+const run = async ([w, h]) => { const out = []; const c = await b.newContext({ viewport: { width: w, height: h } }); await c.addInitScript(s => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); localStorage.setItem('sb-127-auth-token', s); }, session); const p = await c.newPage(); p.setDefaultTimeout(8000); const errs = []; p.on('pageerror', e => errs.push(e.message));
+ try { await p.goto('http://127.0.0.1:8093/'); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0, null, { timeout: 20000 }); await p.waitForTimeout(600); const sheet = !(await p.getByLabel('Message', { exact: true }).isVisible().catch(() => false)); if (sheet) await p.getByRole('button', { name: 'Chat', exact: true }).first().click(); await p.waitForTimeout(1200);
+ const st = () => p.evaluate(() => { const sc = [...document.querySelectorAll('div')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1 && e.getBoundingClientRect().width); const n = sc.filter(e => /message 40/.test(e.textContent) && !e.querySelector('video') && e.tagName !== 'TEXTAREA').pop(); const f = sc.find(e => e.querySelector('video')); const r = n?.getBoundingClientRect(); return { chat: n ? [Math.round(n.scrollTop), n.scrollHeight - n.clientHeight] : null, feed: f ? Math.round(f.scrollTop) : null, at: r && [r.x + r.width / 2, r.y + r.height / 2], rows: document.querySelectorAll('[aria-label^="Report or block"]').length }; });
+ const s = async l => { const x = await st(); out.push(`${l} chat ${x.chat?.join('/')} feed ${x.feed}`); return x; };
+ const a = await s('open'); out.push(`rows ${a.rows}`); await p.screenshot({ path: `s2-${w}.png` }); await p.mouse.move(...a.at); await p.mouse.wheel(0, -300); await p.waitForTimeout(700); await s('| wheel up'); for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 400); await p.waitForTimeout(120); } await p.waitForTimeout(900); await s('| wheel past end'); for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, -500); await p.waitForTimeout(120); } await p.waitForTimeout(900); await s('| past top');
+ await p.getByLabel('Message', { exact: true }).click(); await p.keyboard.type('hi'); await p.keyboard.press('Enter'); await p.waitForTimeout(1200); await s('| after sending'); } catch (e) { out.push('ERR ' + e.message.slice(0, 200)); } console.log(`${w}x${h}`, out.join(' '), 'errors', errs.length); await c.close(); };
+for (const pair of [[[390, 800], [320, 568]], [[900, 800], [1280, 800]]]) await Promise.all(pair.map(run)); await b.close();
+E
+timeout 90 node sheet2.mjs; timeout 60 node mainfix.mjs | grep fix
+```
+- **description**: `Fix the type and test chat scrolling at four sizes in Chrome`
+- **timeout**: `230000`
+
+<details><summary>Result</summary>
+
+```
+tsc 0
+eslint 0
+390x800 open chat 1000/1000 feed null rows 40 | wheel up chat 700/1000 feed null | wheel past end chat 1000/1000 feed null | past top chat 0/1000 feed null | after sending chat 1000/1000 feed null errors 0
+320x568 open chat 1139/1139 feed null rows 40 | wheel up chat 839/1139 feed null | wheel past end chat 1139/1139 feed null | past top chat 0/1139 feed null | after sending chat 1139/1139 feed null errors 0
+1280x800 open chat 656/656 feed 0 rows 40 | wheel up chat 356/656 feed 0 | wheel past end chat 656/656 feed 0 | past top chat 0/656 feed 0 | after sending chat 656/656 feed 0 errors 0
+900x800 open chat 963/963 feed null rows 40 | wheel up chat 663/963 feed null | wheel past end chat 963/963 feed null | past top chat 0/963 feed null | after sending chat 963/963 feed null errors 0
+1280 fix  chat opens at 656/656 | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+390 fix  chat opens at 1000/1000 | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:54)
+
+Chat now opens at the newest message and scrolls at all four sizes. "feed null" needs explaining, so I'll check that, view the sheet, and bring the change into #237.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **done**:
+
+```
+[
+ 2,
+ 3
+]
+```
+- **start**: `4`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\s2-390.png`
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; grep -n "scrollEnabled" src/features/feed/live-feed.tsx
+git add src/features/chat; git commit -qm "Fix chat sheet stopping at ten messages and not scrolling"; git log --oneline -1; git status --short
+for r in feat/accessibility-pass feat/blocked-undo feat/signed-out-prompts fix/app-bug-sweep; do T=$(git merge-tree --write-tree HEAD origin/$r | head -1); echo "$r: $(git grep -c '^<<<<<<< ' $T -- src | sed 's/^[^:]*://')"; done
+T=$(git merge-tree --write-tree HEAD origin/feat/accessibility-pass | head -1); git show $T:src/features/chat/chat-panel.tsx | sed -n '/^<<<<<<</,/^>>>>>>>/p'
+cd ../gametime-wt-x1; git status --short; git merge --no-edit fix/web-chat 2>&1 | tail -2; git diff | head -90
+```
+- **description**: `Commit, recheck conflicts, and merge into #237's branch`
+
+<details><summary>Result</summary>
+
+```
+417:            scrollEnabled={!chatOpen}
+warning: in the working copy of 'src/features/chat/chat-panel.tsx', LF will be replaced by CRLF the next time Git touches it
+11da50c Fix chat sheet stopping at ten messages and not scrolling
+feat/accessibility-pass: 
+feat/blocked-undo: 
+feat/signed-out-prompts: 
+fix/app-bug-sweep: 
+CONFLICT (content): Merge conflict in src/features/chat/chat-panel.tsx
+Automatic merge failed; fix conflicts and then commit the result.
+diff --cc src/features/chat/chat-panel.tsx
+index d02e7b3,6c133ca..0000000
+--- a/src/features/chat/chat-panel.tsx
++++ b/src/features/chat/chat-panel.tsx
+@@@ -1,6 -1,6 +1,10 @@@
+  import Ionicons from '@expo/vector-icons/Ionicons';
+  import { router, useIsFocused } from 'expo-router';
+++<<<<<<< HEAD
+ +import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ComponentRef, type Ref } from 'react';
+++=======
++ import { memo, useCallback, useEffect, useRef, useState } from 'react';
+++>>>>>>> fix/web-chat
+  import {
+    ActivityIndicator,
+    BackHandler,
+@@@ -85,11 -67,9 +80,15 @@@ function enterSends(e: TextInputKeyPres
+  }
+  
+  /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
+ -export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
+ +export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, ref, onMessageActions }: Props) {
+    const { messages, status, signedIn } = chat;
+++<<<<<<< HEAD
+ +  const listRef = useRef<FlatList<ChatMessage>>(null);
+ +  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+ +  const closeRef = useRef<ComponentRef<typeof View>>(null);
+++=======
++   const listRef = useRef<ScrollViewInstance>(null);
+++>>>>>>> fix/web-chat
+    const focused = useIsFocused();
+    // Scrolled up: the newest message there was at that moment. Null while following the newest.
+    const [seen, setSeen] = useState<ChatMessage | null>(null);
+@@@ -125,15 -105,6 +124,18 @@@
+      setSeen(null);
+    }, []);
+  
+++<<<<<<< HEAD
+ +  useImperativeHandle(ref, () => ({
+ +    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),
+ +    showNewest: () => {
+ +      lastY.current = 0;
+ +      setSeen(null);
+ +      scrollToNewest(listRef.current, false);
+ +    },
+ +  }));
+ +
+++=======
+++>>>>>>> fix/web-chat
+    // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
+    // screen is in front: the sheet stays mounted under
+… [121 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:54)
+
+"feed null" is right: the feed deliberately stops scrolling while the sheet is open. And #233 no longer conflicts at all. Now #237's three small conflicts.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; python - <<'E'
+import re
+p='src/features/chat/chat-panel.tsx'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+ours=lambda m:m.group(1)
+s,n=re.subn(r'<<<<<<< HEAD\n(.*?)=======\n.*?>>>>>>> [^\n]*\n',ours,s,flags=re.S); assert n==3
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r("import { useCallback, useEffect, useImperativeHandle","import { memo, useCallback, useEffect, useImperativeHandle")
+r("useRef<FlatList<ChatMessage>>(null)","useRef<ScrollViewInstance>(null)")
+r("scrollToNewest(listRef.current, false);","listRef.current?.scrollToEnd({ animated: false });")
+assert 'scrollToNewest' not in s and 'FlatList<' not in s
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git add src/features/chat 2>/dev/null; git commit -qm "Merge fix/web-chat: chat sheet scrolls and shows every message"; git log --oneline -1
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web
+(npx tsc --noEmit; echo tsc $?) & (npx eslint src/features/chat src/features/feed; echo eslint $?) & wait
+npx jest src/features/chat src/features/feed src/features/safety --maxWorkers=2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›"
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; timeout 90 node sheet2.mjs; ls keys.mjs chatend.mjs; (timeout 60 node chatend.mjs 2>&1 | tail -12 | cut -c1-300)
+```
+- **description**: `Resolve the merge, test #237's branch, and recheck chat in Chrome`
+- **timeout**: `500000`
+
+<details><summary>Result</summary>
+
+```
+c4e71b8 Merge fix/web-chat: chat sheet scrolls and shows every message
+tsc 0
+eslint 0
+Tests:       153 passed, 153 total
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+320x568 open chat 1139/1139 feed null rows 40 | wheel up chat 839/1139 feed null | wheel past end chat 1139/1139 feed null | past top chat 0/1139 feed null | after sending chat 1139/1139 feed null errors 0
+390x800 open chat 1000/1000 feed null rows 40 | wheel up chat 700/1000 feed null | wheel past end chat 1000/1000 feed null | past top chat 0/1000 feed null | after sending chat 1000/1000 feed null errors 0
+1280x800 open chat 658/658 feed 0 rows 40 | wheel up chat 358/658 feed 0 | wheel past end chat 658/658 feed 0 | past top chat 0/658 feed 0 | after sending chat 658/658 feed 0 errors 0
+900x800 open chat 963/963 feed null rows 40 | wheel up chat 663/963 feed null | wheel past end chat 963/963 feed null | past top chat 0/963 feed null | after sending chat 963/963 feed null errors 0
+chatend.mjs
+keys.mjs
+   pill 0
+8093 640/640 rows 40
+   640/640 rows 40
+   640/640 rows 40
+   640/640 rows 40
+   640/640 rows 40
+   640/640 rows 40
+   640/640 rows 40
+   640/640 rows 40
+   pill 0
+   scrolled to end 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40
+   reopened 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40 , 640/640 rows 40
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:57)
+
+#237 passes too, including reopening collapsed chat. Pushing both, then the PR text and the log.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad; git -C /c/Users/sncha/gametime-wt-chat push -q origin fix/web-chat; git -C /c/Users/sncha/gametime-wt-x1 push -q origin feat/web-feed-x1; git ls-remote https://github.com/rresnik2/gametime refs/heads/fix/web-chat refs/heads/feat/web-feed-x1 | cut -c1-7,41-
+cat > $S/chatpr.md <<'E'
+Three chat bugs on the web build, all on `main` today. I found them while working on #237 and moved them here so they can merge first.
+
+- **Enter didn't send.** It added a new line, because react-native-web ignores `submitBehavior`. Enter now sends and Shift+Enter starts a new line. It does nothing while an input method is open, where Enter picks the word.
+- **The chat beside the feed opened partway through its messages,** because `FlatList` guessed where the end was. Also, the list growing while it scrolls no longer counts as scrolling up.
+- **The chat sheet (phone and tablet width) showed only the first 10 messages and couldn't scroll,** so new ones never appeared. It was a list inside the feed's list, and React Native turns an inner vertical list into a plain box.
+
+The last two have one fix: chat is now a plain `ScrollView`. It never holds more than 200 messages (`CHAT_KEEP`), and a new message doesn't redraw the others.
+
+**This also changes chat in the phone apps.** React Native's native code has the same rule for inner lists, so the sheet was probably broken there too, but I haven't tried it on a phone.
+
+**Checked in Chrome** against a stand-in server with 40 messages:
+
+| | `main` | this branch |
+|---|---|---|
+| Chat beside the feed (1280 px) opens at | 336 of 656 px | the newest message |
+| Chat sheet (320, 390 and 900 px) | 10 messages, doesn't scroll (seen at 390 and 900) | all 40, opens at the newest, scrolls |
+| Enter | nothing sent | sent once |
+
+Scrolling the chat past either end doesn't move the feed. Types and chat lint pass, and so do the 63 chat and safety tests, three of them new.
+
+**Merge order:** any. This branch is already merged into #237, and it has no conflicts with #228, #232, #233 or #234.
+
+**Not checked:** a phone (worth a quick look at the sheet on Android and iOS), Safari, Firefox.
+E
+gh pr edit 238 --repo rresnik2/gametime --title "Fix web chat: Enter sends, every message shows, opens at the newest" --body-file "$(cygpath -w $S/chatpr.md)"
+gh pr view 237 --repo rresnik2/gametime --json body --jq .body | tr -d '\r' > $S/b237.md; python - "$(cygpath -w $S/b237.md)" <<'E'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+a="**The two chat fixes are also in #238**, straight onto `main`, so they can merge first."; assert s.count(a)==1
+s=s.replace(a,"**The two chat fixes are also in #238**, straight onto `main`, so they can merge first. It also fixes the chat sheet at phone and tablet width, which showed only 10 messages and couldn't scroll; chat is a plain `ScrollView` now.")
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+gh pr edit 237 --repo rresnik2/gametime --body-file "$(cygpath -w $S/b237.md)"
+```
+- **description**: `Push both branches and update both PRs' text`
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$o = (Get-NetTCPConnection -State Listen -LocalPort 8091 -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if ($o) { $c = (Get-CimInstance Win32_Process -Filter "ProcessId=$o").CommandLine; if ($c -match 'serve\.mjs\s*$') { Stop-Process -Id $o; "stopped $o" } else { "left alone: $c" } }
+```
+- **description**: `Stop my test server`
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python - <<'E'
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+L="[#238](https://github.com/rresnik2/gametime/pull/238)"; L7="[#237](https://github.com/rresnik2/gametime/pull/237)"
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+r("the two web chat fixes are in review on their own as #238","the three web chat fixes are in review on their own as #238")
+r("\n\n## 4. Features\n",f"""
+- *"Fix it in #238"* (Jan 1, 2027)
+  - **Fixed ({L}, `11da50c`):** at phone and tablet width, the chat sheet now shows every message, opens at the newest one and scrolls. I replaced the list with a plain scroll view, since chat never holds more than 200 messages. It changes the phone apps too, where I haven't tried it.
+  - **Changed:** merged into {L7} (`c4e71b8`). [#233](https://github.com/rresnik2/gametime/pull/233) no longer conflicts with {L}.
+  - **Analysis:** in Chrome at 320, 390, 900 and 1280 px, chat opened at the newest message and scrolled both ways without moving the feed.
+
+## 4. Features
+""")
+r("\n\n## 6. Removed and abandoned\n",f"""
+| At phone and tablet width on the web, chat showed only the first 10 messages and couldn't scroll | The sheet was a list inside the feed's list, which React Native turns into a plain box | Chat is a plain scroll view | Jan 1, 2027, `11da50c` ({L}) |
+
+## 6. Removed and abandoned
+""")
+r("has just the two web chat fixes, straight onto `main`, so it can merge first. Still to fix: the phone-width chat sheet, which shows only the first 10 messages.","has the three web chat fixes, straight onto `main`, so it can merge first. Still to do: try the chat sheet on a real phone.")
+s=s.rstrip('\n')+"\n| 2027-01-01 | Phase 21: the phone-width chat sheet fixed in #238 |\n"
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git add logs/artifact-5-gametime.md 2>/dev/null; git commit -qm "Artifact 5 log: chat sheet fixed in #238"; git push -q origin artifact-logs; git rev-parse --short=7 HEAD; git ls-remote origin refs/heads/artifact-logs | cut -c1-7
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl" --title "Sign-up sheet, OBS reconnect gap, and the web feed (#17)"
+cd ../gametime-wt-history; python - <<'E'
+import re
+p='HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+for pat,rep in [(r'(?i)n'+r'igg'+r'ers?\b','[blocked word]'),(r'[vercel metadata][A-Za-z0-9_=+/-]*','[vercel metadata]'),(r'\bprj_[A-Za-z0-9]{16,}','[vercel project]')]:
+    s,n=re.subn(pat,rep,s); print('redacted',n)
+i=s.index('- **Note:**'); j=s.index('\n',i); note=s[i:j]
+a="the two web chat fixes on their own as #238 (`gametime-wt-chat`; the phone-width chat sheet still shows only 10 messages)"; assert note.count(a)==1
+s=s[:i]+note.replace(a,"the three web chat fixes on their own as #238 (`gametime-wt-chat`; the chat sheet still needs a try on a real phone)")+s[j:]
+open(p,'w',encoding='utf-8',newline='').write(s)
+E
+git diff 2>/dev/null | grep "^+" | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b(ghp|gho|github_pat|sbp|sb_secret)_[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{12,}|[account redacted]|[account redacted]|[project-ref]" | sort | uniq -c
+```
+- **description**: `Push the log, refresh the history, redact and scan it`
+- **timeout**: `110000`
+
+<details><summary>Result</summary>
+
+```
+c4e71b8	refs/heads/feat/web-feed-x1
+11da50c	refs/heads/fix/web-chat
+https://github.com/rresnik2/gametime/pull/238
+https://github.com/rresnik2/gametime/pull/237
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+stopped 21640
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress. App actions available now: create_pr.
+```
+
+</details>
 
 ---
