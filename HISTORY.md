@@ -8,10 +8,10 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/rresnik2/gametime
-- **Branch when this file was last updated:** `sudip/history`, latest commit `9c1ee33 History: X1 shortcuts and collapsible chat (#237) (2026-12-31)`
+- **Branch when this file was last updated:** `sudip/history`, latest commit `1ba1f1a History: #237 tested on local Supabase (2027-01-01)`
 - **Last updated:** 2027-01-01, 19 Claude Code session(s) in this file
 - **Most recently active session:** "Sign-up sheet, OBS reconnect gap, and the web feed (#17)" (last active 2027-01-01)
-- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, tested signed in on a throwaway local Supabase (Jan 1, 2027), stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #237 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
+- **Note:** these sessions were run from my Sudip-Portfolio folder but worked on this repo (local checkout `C:\Users\sncha\gametime`, which was on `feat/game-sessions-realtime` at save time; Dec 12 session: D1 still pending, Reece's #194 and #195 merged; Dec 13: #200 approved and the Windows demo set up in `gametime-wt-demo` (Dec 14: Supabase linked, both clips in `clips/`, demo run with both replays live, #204 Biosphere stream panel in `gametime-wt-131`, #205 Ringward OBS check (closes #30) in `gametime-wt-30`, #206 OBS guide screenshots (closes #68) in `gametime-wt-68`, #207 moderation runbook (closes #56) in `gametime-wt-56`, #208 Biosphere load-order fix in `gametime-wt-sessionload`; conflicts and review changes pushed to #143, #177, #180, #181, #193 in their worktrees (wt-103, wt-79, wt-71, wt-132, wt-40); IVS still pending verification), #201 chat filters in `gametime-wt-54`, #202 report and block in `gametime-wt-49` (stacked on #198), #203 chat filter settings in `gametime-wt-51` (on #202 with #201 merged in), Dec 19: Reece's #200 merged by me, #209 left with a README conflict for him, IVS still pending verification, Dec 20: Docker and local Supabase working from `gametime-wt-demo` (210 DB tests pass; WinNAT restart frees Supabase's ports), end-to-end runs of #143 and #181 pass with main merged in locally (`gametime-wt-103` at `2d73c8d`, `gametime-wt-132` at `7134b7f`, pushed with results comments; nothing mergeable without Reece's approval; #210 follow and unfollow in `gametime-wt-45`, #211 Discover RPCs in `gametime-wt-55`, #212 avatars bucket in `gametime-wt-20`, #213 edit profile in `gametime-wt-15` stacked on #212); Dec 21: Reece's change requests fixed on #213, #198, #202, #145 and #180, conflicts cleared on #199, #201, #203, #210 and #211, all waiting on his review; #214 merged at `9fc58ce`, Reece's daily PR check may push to my branches, so pull first; #215 End stream stops the broadcast in `gametime-wt-endstop`, stacked on #193; #216 fixes #207's two small points in `gametime-wt-modfix`, stacked on #207; #217 end-of-stream summary (#42) in `gametime-wt-42`; Reece merged #143 and #193, so #145, #211, #215 and #217 were brought up to date and wait for his review; Dec 23: Reece merged #218 (nine of my PRs), #145 and #216; #202 (now on `main`), #203 (still on #202) and #211 brought up to date and wait for his review, #215 goes after #211 and has conflicts, #219 Discover tab (#46) in `gametime-wt-46`, stacked on #211, #220 game page and filtered feed (#47) in `gametime-wt-47`, stacked on #219 (it and #202 both change the feed files); #221 makes direct links to `/u/` and `/game/` pages work on the web (`gametime-wt-links`, on `main`), check the live site after the deploy; #222 reactions (#44) in `gametime-wt-44`, stacked on #202; #223 Raid button and sheet (#106) in `gametime-wt-106`, stacked on #222, not yet tried against a real host; #224 the game repeats its round every 10 s, in `gametime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; Dec 31: #234 "Blocked · Undo" message (part of #49) in `gametime-wt-undo`; #228's last review gap fixed (`c5458bd`); #235 stops a broadcast OBS reconnected with before the old one ended, in `gametime-wt-reconnect`, stacked on #231 (merge #231, switch #235's base to `main`, then push four migrations); #236 web and tablet feed (#17) in `gametime-wt-17`, with small conflicts with #233 and #228 noted in the PR; #237 desktop layout (X1), M and C keys and collapsible chat in `gametime-wt-x1`, tested signed in on a throwaway local Supabase (Jan 1, 2027), the two web chat fixes on their own as #238 (`gametime-wt-chat`; the phone-width chat sheet still shows only 10 messages), stacked on #236 and conflicting with #233 and #228, so bring it up to date once #236, #233, #228 and #230 are merged; #196, #228 to #238 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
 
@@ -42,7 +42,7 @@ The full step-by-step record follows, oldest session first.
 | 16 | Unblocked work after PR merge | 2026-12-24 → 2026-12-24 | 10 |
 | 17 | Review Reece's merges; merge #226 and #227 | 2026-12-31 → 2026-12-31 | 20 |
 | 18 | Fix: web feed loses your place on Back (#230) | 2026-12-31 → 2026-12-31 | 2 |
-| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 8 |
+| 19 | Sign-up sheet, OBS reconnect gap, and the web feed (#17) | 2027-01-01 → 2027-01-01 | 9 |
 
 ## Where each session ended
 
@@ -349,7 +349,7 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> The Enter fix is pushed. But the reactions file crashed this time rather than failing, and hearts are exactly what I was testing, so I won't wave that off.
+> PR 238 is open. The last line was only my check misfiring, so I'll confirm #237's push properly, then update its text and the log.
 
 ---
 
@@ -119238,8 +119238,8 @@ The latest updates on your projects. Learn more about [Vercel for GitHub](https:
 
 | Project | Deployment | Actions | Updated |
 | :--- | :----- | :------ | :------ |
-| <a href="https://vercel.com/reeces-projects-2fd1a8e7/gametime"><sup><img src="https://vercel.com/api/www/avatar?projectId=prj_gwurHx2jLHhRFolA7ezatxNeJb3f&teamId=team_2QqCvcc3nqhAPedU4z50eS5P&s=32" width="16" height="16" align="middle" alt="" /></sup></a> [gametime](https://vercel.com/reeces-projects-2fd1a8e7/gametime) | ![Ready](https://vercel.com/static/status/ready.svg) [Ready](https://vercel.com/reeces-projects-2fd1a8e7/gametime/BXwEbvhoC32AzkUkTeE1LU6BDCj5) | [Preview](https://gametime-git-fix-private-can-stream-reeces-projects-2fd1a8e7.vercel.app) | <relative-time datetime="2026-12-31T01:09:38.600Z">Dec 31, 2026 1:09am UTC</relative-time> |
-| <a href="https://vercel.com/reeces-projects-2fd1a8e7/ringward"><sup><img src="https://vercel.com/api/www/avatar?projectId=prj_iVrXIjcjpe5BgnvSgxIT5bYr9qRk&teamId=team_2QqCvcc3nqhAPedU4z50eS5P&s=32" width="16" height="16" align="middle" alt="" /></sup></a> [ringward](https://vercel.com/reeces-projects-2fd1a8e7/ringward) | ![Ready](https://vercel.com/sta
+| <a href="https://vercel.com/reeces-projects-2fd1a8e7/gametime"><sup><img src="https://vercel.com/api/www/avatar?projectId=[vercel project]&teamId=team_2QqCvcc3nqhAPedU4z50eS5P&s=32" width="16" height="16" align="middle" alt="" /></sup></a> [gametime](https://vercel.com/reeces-projects-2fd1a8e7/gametime) | ![Ready](https://vercel.com/static/status/ready.svg) [Ready](https://vercel.com/reeces-projects-2fd1a8e7/gametime/BXwEbvhoC32AzkUkTeE1LU6BDCj5) | [Preview](https://gametime-git-fix-private-can-stream-reeces-projects-2fd1a8e7.vercel.app) | <relative-time datetime="2026-12-31T01:09:38.600Z">Dec 31, 2026 1:09am UTC</relative-time> |
+| <a href="https://vercel.com/reeces-projects-2fd1a8e7/ringward"><sup><img src="https://vercel.com/api/www/avatar?projectId=[vercel project]&teamId=team_2QqCvcc3nqhAPedU4z50eS5P&s=32" width="16" height="16" align="middle" alt="" /></sup></a> [ringward](https://vercel.com/reeces-projects-2fd1a8e7/ringward) | ![Ready](https://vercel.com/sta
 … [17,728 more characters cut]
 ```
 
@@ -126425,7 +126425,7 @@ sleep 25; R=$(gh run list --repo rresnik2/gametime --branch test/web-smoke --jso
 
 ```
 ✓ Pull request rresnik2/gametime#229 is marked as "ready for review"
-vercel[bot]: [vc]: #6DbJBIcQ9GeW1QcvuHNSEKewv9v8igYzBtWZFKelyPY=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+vercel[bot]: [vc]: #6DbJBIcQ9GeW1QcvuHNSEKewv9v8igYzBtWZFKelyPY=:[vercel metadata]
 Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 ```
 
@@ -128246,7 +128246,7 @@ C:/Users/sncha/gametime-wt-history\HISTORY.md: 18 session(s), 5.85 MB; updated '
  ime-wt-round`, on `main`; #225 Omen button and sheet (#127) in `gametime-wt-127`, stacked on #223, shared code in `src/features/viewer-actions/`; `origin/feat/*` refs in the local clone go stale (it only fetches `main`), so fetch a branch by name before comparing; Dec 30: all of the above up to #225 is merged, and so are Reece's #226 and #227; migration `20261230000100` (closes the public 16+ check) is on the hosted project; #52 sign-up sheet is in review as #228 (`gametime-wt-52`); going back to the feed on the web landed on the first stream, fix in review as #230 (`gametime-wt-feedback`); #229 browser test (#72) in `gametime-wt-72`; #231 (three migrations to push after merging) and #232 bug fixes in `gametime-wt-bugs`; AWS sign-in expired, so IVS not rechecked; #196, #228, #230 and draft #146 are open, plus `gametime-wt-*` worktrees). This file lives on its own branch, `sudip/history`.
       4 v@gametime.test
       1 nova.fan@example.com
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
+      1 [vercel metadata]
       1 arn:aws[^
       1 N+rresnik2@users.noreply.github.com
       1 N+SudipKing@users.noreply.github.com
@@ -128265,7 +128265,7 @@ Nothing secret in there. The one encoded string is Vercel's bot comment with a p
 - **command**:
 
 ```
-cd /c/Users/sncha/gametime-wt-history; sed -i -E 's/\[vc\]: #[A-Za-z0-9+\/=]+:eyJ[A-Za-z0-9_+\/=-]+/[vc]: [redacted]/g; s/eyJpc01vbm9yZXBv[A-Za-z0-9_+\/=-]+/[redacted]/g; s/#196, #228, #230 and draft #146 are open/#196, #228 to #232 and draft #146 are open/' HISTORY.md; grep -cE 'eyJpc01' HISTORY.md; git commit -qam "HISTORY.md: browser test #229, bug fixes #231 and #232 (2026-12-30)" 2>/dev/null; git log -1 --format='%h %an'; git status -sb | head -2
+cd /c/Users/sncha/gametime-wt-history; sed -i -E 's/\[vc\]: #[A-Za-z0-9+\/=]+:eyJ[A-Za-z0-9_+\/=-]+/[vc]: [redacted]/g; s/[vercel metadata][A-Za-z0-9_+\/=-]+/[redacted]/g; s/#196, #228, #230 and draft #146 are open/#196, #228 to #232 and draft #146 are open/' HISTORY.md; grep -cE 'eyJpc01' HISTORY.md; git commit -qam "HISTORY.md: browser test #229, bug fixes #231 and #232 (2026-12-30)" 2>/dev/null; git log -1 --format='%h %an'; git status -sb | head -2
 ```
 
 **Tool call — `mcp__ccd_turn__wrap_up`**
@@ -132434,7 +132434,7 @@ warning: in the working copy of 'HISTORY.md', LF will be replaced by CRLF the ne
       4 v@gametime.test
       1 you@example.com
       1 nova.fan@example.com
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
+      1 [vercel metadata]
       1 N+rresnik2@users.noreply.github.com
       1 N+SudipKing@users.noreply.github.com
       1 73497429+SudipKing@users.noreply.github.com
@@ -132451,7 +132451,7 @@ Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
 - **command**:
 
 ```
-cd /c/Users/sncha/gametime-wt-history; sed -i -E 's/eyJpc01vbm9yZXBvIjp0cnVlLCJ0[A-Za-z0-9_=-]*/(removed)/g' HISTORY.md; git diff -U0 | grep '^+' | grep -c "eyJ[A-Za-z0-9_-]\{25,\}\|sudipc@"; git add HISTORY.md; git commit -qm "History: accessibility pass #233 (#74)" 2>/dev/null; git log --format='%h %s%n%b' -1; git status --short; git -C ../gametime-wt-74 status -sb | head -2
+cd /c/Users/sncha/gametime-wt-history; sed -i -E 's/[vercel metadata][A-Za-z0-9_=-]*/(removed)/g' HISTORY.md; git diff -U0 | grep '^+' | grep -c "eyJ[A-Za-z0-9_-]\{25,\}\|sudipc@"; git add HISTORY.md; git commit -qm "History: accessibility pass #233 (#74)" 2>/dev/null; git log --format='%h %s%n%b' -1; git status --short; git -C ../gametime-wt-74 status -sb | head -2
 ```
 
 **Tool call — `mcp__ccd_turn__wrap_up`**
@@ -133645,7 +133645,7 @@ Session on GameTime (repo `rresnik2/gametime`, teammate Reece = `rresnik2`, he/h
 - **Sole authorship:** never add Claude co-author trailers or "Generated with Claude Code" footers to commits/PR bodies, any repo. Commits use the configured GitHub noreply identity. No emails, account IDs, secrets or personal info in public repos/logs/HISTORY.
 - **Close issues via PR** with `Closes #N`, never by hand; #49 stays open for other leftovers, so say "Part of #49". Update repo notes in the same PR (PHASE_3_PLAN.md, AGENTS.md rows/pitfalls; `docs/decisions/NNN` only if a decision is made; 036 is taken by #233).
 - **PR hand-off:** open PR, required CI green (App, Database, Engine, Game, Edge Functions), ignore Vercel; assign SudipKing, request rresnik2's review; Reece merges and deploys. Never enable auto-merge. Don't push to main; no deploys/hosted DB changes unless asked.
-- **After artifact changes** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Phase 21 timeline entry with user quote + Added/Changed/Fixed/Analysis tags after the accessibility-pass bullet; Features and/or Bug fixes tables; section 8 "Update (Dec 30)" — it currently says `Small follow-up: the "Blocked · Undo" message.` and line ~391 says it "is still missing"; Last updated line 14; Update history row at end; first person, plain voice), commit there on branch `artifact-logs`; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227"`, refresh the first `- **Note:**` line (currently contains "#233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open"), scan the diff for emails/tokens (strip `[vc]: #…` strings and `eyJpc01vbm9yZXBvIjp0cnVlLCJ0…` tokens with sed), commit on `sudip/history` in `C:\Users\sncha\gametime-wt-history`. **Don't push logs/HISTORY unless asked** (user hasn't picked "Push the logs").
+- **After artifact changes** update `C:\Users\sncha\Sudip-Portfolio\logs\artifact-5-gametime.md` (Phase 21 timeline entry with user quote + Added/Changed/Fixed/Analysis tags after the accessibility-pass bullet; Features and/or Bug fixes tables; section 8 "Update (Dec 30)" — it currently says `Small follow-up: the "Blocked · Undo" message.` and line ~391 says it "is still missing"; Last updated line 14; Update history row at end; first person, plain voice), commit there on branch `artifact-logs`; then run `python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/gametime-wt-history" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/72c5562c-51cd-44a7-8e09-65ff0e6838ad.jsonl" --title "Review Reece's merges; merge #226 and #227"`, refresh the first `- **Note:**` line (currently contains "#233 accessibility pass (#74, phone screen readers left) in `gametime-wt-74`; #196, #228 to #233 and draft #146 are open"), scan the diff for emails/tokens (strip `[vc]: #…` strings and `[vercel metadata]…` tokens with sed), commit on `sudip/history` in `C:\Users\sncha\gametime-wt-history`. **Don't push logs/HISTORY unless asked** (user hasn't picked "Push the logs").
 - Harness notes repeated: make slow commands finish sooner; still run every test/check as normal; split slow suites into independent parts at once where possible; measuring scripts ~1 minute; don't overload the computer (~1.1 GB free RAM → heavy jobs one at a time, Jest `-i`); don't damage the project; look before deleting anything I didn't create and ask if it holds something unmentioned; still ask authorization when normally needed. Stop only programs I started, by id. Don't claim done what isn't verified.
 - **Heavy-job lock:** `L=C:/Users/sncha/AppData/Local/Temp/claude/s/515037132956/scratchpad/locks/heavy; until mkdir $L 2>/dev/null; do sleep 2; done; trap "rmdir $L" EXIT; <command>` (currently free).
 - `node_modules` in worktrees is a junction to `C:\Users\sncha\gametime-wt-49\node_modules`: never `npm install/ci` in them or delete recursively (remove junction with `cmd //c rmdir` before `git worktree remove`).
@@ -134597,7 +134597,7 @@ assert s.count(a)>=1
 s=s.replace(a,"in `gametime-wt-74`; Dec 31: #234 \"Blocked · Undo\" message (part of #49) in `gametime-wt-undo`; #196, #228 to #234 and draft #146 are open",1)
 open('HISTORY.md','w',encoding='utf-8',newline='').write(s)
 EOF
-git diff -U0 | grep '^+' | sed -E 's/[vc]: #[^ ]*//g; s/eyJpc01vbm9yZXBv[A-Za-z0-9_=.-]*//g' | grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|eyJ[A-Za-z0-9_-]{15,}|gh[pousr]_[A-Za-z0-9]{10,}|sb_(secret|publishable)_[A-Za-z0-9]+|AKIA[A-Z0-9]{12,}|\b[0-9]{12}\b|sk-[A-Za-z0-9-]{12,}" | sed 's/^[0-9]*://' | sort | uniq -c; gh pr checks 234 -R rresnik2/gametime | cut -f1,2
+git diff -U0 | grep '^+' | sed -E 's/[vc]: #[^ ]*//g; s/[vercel metadata][A-Za-z0-9_=.-]*//g' | grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|eyJ[A-Za-z0-9_-]{15,}|gh[pousr]_[A-Za-z0-9]{10,}|sb_(secret|publishable)_[A-Za-z0-9]+|AKIA[A-Z0-9]{12,}|\b[0-9]{12}\b|sk-[A-Za-z0-9-]{12,}" | sed 's/^[0-9]*://' | sort | uniq -c; gh pr checks 234 -R rresnik2/gametime | cut -f1,2
 ```
 
 ---
@@ -139137,7 +139137,7 @@ python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Us
 ## Session: Sign-up sheet, OBS reconnect gap, and the web feed (#17)
 
 - Transcript id: `552b0026-2ced-45ba-be4c-9abd2bf5cf3e`
-- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 08:05
+- Dates (UTC): 2027-01-01 05:59 → 2027-01-01 08:28
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2027-01-01 05:59)
@@ -141517,9 +141517,9 @@ hits:       7 000000000001
      52 839675242388
       6 N+SudipKing@users.noreply.github.com
       5 N+rresnik2@users.noreply.github.com
-      2 eyJpc01vbm9yZXBvIjp0cnVlLCJ0
-      2 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+      2 [vercel metadata]
+      2 [vercel metadata]
+      1 [vercel metadata]
       4 nova.fan@example.com
      20 v@gametime.test
       2 you@example.com
@@ -143704,9 +143704,9 @@ C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.41 MB; updated '
       1 73497429+SudipKing@users.noreply.github.com
       1 N+SudipKing@users.noreply.github.com
       1 N+rresnik2@users.noreply.github.com
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+      1 [vercel metadata]
+      1 [vercel metadata]
+      1 [vercel metadata]
       1 nova.fan@example.com
       1 v@gametime.test
       1 you@example.com
@@ -145755,9 +145755,9 @@ C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.52 MB; updated '
       1 73497429+SudipKing@users.noreply.github.com
       1 N+SudipKing@users.noreply.github.com
       1 N+rresnik2@users.noreply.github.com
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+      1 [vercel metadata]
+      1 [vercel metadata]
+      1 [vercel metadata]
       1 nova.fan@example.com
       1 v@gametime.test
       1 you@example.com
@@ -147340,9 +147340,9 @@ C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.61 MB; updated '
       1 73497429+SudipKing@users.noreply.github.com
       1 N+SudipKing@users.noreply.github.com
       1 N+rresnik2@users.noreply.github.com
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9n
-      1 eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJnYW1ldGltZSIsInByb2plY3RJZCI6InByal9nd3VySHgyakxIaFJGb2xBN2V6YXR4TmVKYjNm
+      1 [vercel metadata]
+      1 [vercel metadata]
+      1 [vercel metadata]
       1 me@gametime.test
       1 nova.fan@example.com
       1 v@gametime.test
@@ -149226,6 +149226,1056 @@ cd ../gametime-wt-history; git diff 2>/dev/null | grep "^+" | grep -oE "[A-Za-z0
 for i in $(seq 1 8); do R=$(gh pr checks 237 --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending || break; sleep 12; done; echo "$R"; gh pr view 237 --repo rresnik2/gametime --json headRefOid --jq .headRefOid | cut -c1-7
 ```
 - **description**: `Check PR 237's CI on the Enter fix`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+8da26b5
+8da26b5
+C:\Users\sncha\gametime-wt-history\HISTORY.md: 19 session(s), 6.70 MB; updated 'Sign-up sheet, OBS reconnect gap, and the web feed (#17)' from 552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+      1 73497429+SudipKing@users.noreply.github.com
+      1 N+SudipKing@users.noreply.github.com
+      1 N+rresnik2@users.noreply.github.com
+      1 [vercel metadata]
+      1 [vercel metadata]
+      1 [vercel metadata]
+      1 me@gametime.test
+      1 nova.fan@example.com
+      1 pixelpilot@gametime.test
+      1 scroller@gametime.test
+      1 v@gametime.test
+      1 you@example.com
+2
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+App (lint, typecheck, test, web build)	pass
+Database (migrations, seed, RLS tests)	pass
+Edge Functions (Deno lint, check)	pass
+Engine (session rules, Biosphere end to end)	pass
+Game (Ringward typecheck, test, build)	pass
+d0fa78b
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-history; python - <<'E'
+import re
+p='HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+s,n=re.subn(r'(?i)n'+r'igg'+r'ers?\b','[blocked word]',s)
+open(p,'w',encoding='utf-8',newline='').write(s); print('redacted',n, 'left', len(re.findall(r'(?i)n'+r'igg'+r'er',s)))
+E
+git add HISTORY.md 2>/dev/null; git commit -qm "History: #237 tested on local Supabase"; git push -q origin sudip/history 2>/dev/null; git rev-parse --short HEAD; git ls-remote origin refs/heads/sudip/history | cut -c1-7; git -C ../gametime-wt-x1 status --short
+```
+- **description**: `Redact the test word, then commit and push the history`
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+Chat, hearts and Raid all work between two signed-in viewers on a local Supabase. Testing found one bug, Enter not sending chat on the web, now fixed in PR #237 with CI green. Omen, the hosted backend, Safari and Firefox are untested.
+```
+- **ask**: `What should I do next?`
+- **actions**:
+
+```
+[
+ {
+  "label": "Check all PRs together",
+  "line": "I merge every open PR in a throwaway copy and test it; nothing gets pushed."
+ },
+ {
+  "label": "Fix chat on main",
+  "line": "I move the two chat fixes into their own small PR so Reece can merge them first."
+ },
+ {
+  "label": "Add a shortcut setting",
+  "line": "I add an on/off switch for the M and C keys to #237; nothing else."
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+redacted 12 left 0
+1ba1f1a
+1ba1f1a
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Shown in the next-step box. Your closing message is your answer to the user: write it now, in full, as the last thing you say this turn. The box asks your question, so do not ask it again.
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:07)
+
+Chat, hearts and Raid all work signed in, but testing turned up one real bug: **on the web, pressing Enter didn't send a chat message**, it only added a new line. `main` has it too. It's fixed on [rresnik2/gametime#237](https://github.com/rresnik2/gametime/pull/237), where Enter now sends and Shift+Enter starts a new line. CI is green.
+
+I used two signed-in test viewers in Chrome, a throwaway local Supabase, the real Raid function, and Ringward's own host code running without a screen.
+
+| Area | What worked |
+|---|---|
+| **Chat** | Messages reach the other viewer live. A blocked word is refused with the right message and the draft is kept. Scrolling up shows "↓ 1 new", and collapsed chat reopens at the newest message. |
+| **Hearts** | They float inside the smaller video for both viewers. The button, a double tap and holding all send them, and the count matched the database. |
+| **Raid** | It waits between rounds, opens when one starts, and shows your place in line in about 0.2 seconds. The cooldown works, and so does the host turning raids off and on. |
+| **Stream ending** | "Stream ended" shows and chat closes. |
+
+- **Raid's first throw can be slow:** one took over 5 seconds while the function started up, and the sheet just said "Sent…". Later throws were quick. The hosted version may behave differently.
+- **App tests:** 357 of 359 pass on your PC; the other two are the known Windows-only ones.
+- **Not tested:** Omen, the hosted backend, Safari, Firefox and a real tablet.
+
+I removed the throwaway database and stopped Docker; your own `gametime` database wasn't touched. The log and `HISTORY.md` are updated and pushed. The word I used to trip the chat filter was a slur, so I redacted it from `HISTORY.md` before committing.
+
+### 🧑 Me (2027-01-01 08:16)
+
+Fix chat on main
+I move the two chat fixes into their own small PR so Reece can merge them first
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll put the two chat fixes on their own branch from main, test them there, and open a small PR.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Move both fixes onto a branch from main",
+  "status": "in_progress"
+ },
+ {
+  "content": "Test them there, in Chrome too",
+  "status": "pending"
+ },
+ {
+  "content": "Check conflicts and open the PR",
+  "status": "pending"
+ },
+ {
+  "content": "Update artifact log and HISTORY.md",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (4 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime; git fetch -q origin; git log --oneline -2 origin/main; git worktree add -q -b fix/web-chat ../gametime-wt-chat origin/main; cd ../gametime-wt-chat; cmd //c "mklink /J node_modules C:\\Users\\sncha\\gametime-wt-49\\node_modules" >/dev/null; git cherry-pick e56f33d d0fa78b 2>&1 | tail -4; git status --short; git log --oneline -3; git diff origin/main --stat; git diff origin/main -- src/features/chat/chat-panel.tsx | grep "^[+-]"
+(npx tsc --noEmit; echo tsc $?) & (npx expo lint 2>&1 | tail -3; echo lint done) & npx jest src/features/chat src/features/safety --maxWorkers=2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›"; wait
+```
+- **description**: `Create the branch from main, bring over both fixes, and check them`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+[… earlier output omitted; full output: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\b7itf083b.output]
+--- a/src/features/chat/chat-panel.tsx
++++ b/src/features/chat/chat-panel.tsx
++  type TextInputKeyPressEvent,
++/**
++ * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
++ * rows it may not have measured yet, without the gaps between them.
++ */
++function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
++  const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
++  if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
++  else list?.scrollToEnd({ animated });
++}
++
++/**
++ * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
++ * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
++ */
++function enterSends(e: TextInputKeyPressEvent): boolean {
++  if (Platform.OS !== 'web') return false;
++  const { key, shiftKey, isComposing } = e.nativeEvent as unknown as KeyboardEvent;
++  return key === 'Enter' && !shiftKey && !isComposing;
++}
++
++  const lastY = useRef(0);
+-    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
++    requestAnimationFrame(() => scrollToNewest(listRef.current, true));
+-    setSeen((current) => (end ? null : (current ?? newest ?? null)));
++    // Only moving up leaves the end: the list also grows below while it scrolls there.
++    const up = contentOffset.y < lastY.current;
++    lastY.current = contentOffset.y;
++    if (end) setSeen(null);
++    else if (up) setSeen((current) => current ?? newest ?? null);
+-    listRef.current?.scrollToEnd({ animated: true });
++    scrollToNewest(listRef.current, true);
++
+-              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
++              if (atEnd) scrollToNewest(listRef.current, false);
++              onKeyPress={(e) => {
++                if (!enterSends(e)) return;
++                e.preventDefault();
++                submit();
++              }}
+tsc 0
+Command did not complete within its 200s timeout and was moved to the background (ID: b7itf083b). Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\b7itf083b.output. You will be notified when it completes. It is running now: do not start a second copy while it runs
+… [194 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:19)
+
+Both fixes came over cleanly and types pass. The tests are still running in the background; a cold cache is likely. Meanwhile, trial merges, which are light.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; git log --oneline -3; git status --short; for r in feat/signed-out-prompts test/web-smoke fix/feed-keeps-place-on-back fix/app-bug-sweep feat/accessibility-pass feat/blocked-undo feat/web-feed-layout feat/web-feed-x1; do T=$(git merge-tree --write-tree HEAD origin/$r | head -1); M=$(git merge-tree --write-tree origin/main origin/$r | head -1); echo "$r: $(git grep -l '^<<<<<<< ' $T -- src AGENTS.md PHASE_3_PLAN.md 2>/dev/null | sed 's/^[^:]*://' | tr '\n' ' ') (already with main: $(git grep -l '^<<<<<<< ' $M -- src AGENTS.md PHASE_3_PLAN.md 2>/dev/null | wc -l))"; done
+T=$(git merge-tree --write-tree HEAD origin/feat/accessibility-pass | head -1); git show $T:src/features/chat/chat-panel.tsx | grep -A14 "^<<<<<<<"; T=$(git merge-tree --write-tree HEAD origin/feat/web-feed-x1 | head -1); git diff --stat origin/feat/web-feed-x1 $T; cat /c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tasks/b7itf083b.output | tail -5
+```
+- **description**: `Trial-merge the fix branch with every open app PR`
+
+<details><summary>Result</summary>
+
+```
+6791de4 Fix Enter not sending chat messages on web
+e51d7d8 Fix web chat opening partway through its messages
+d0bd456 Notes: migrations and viewer functions in production, Dec 28 merges (#226)
+feat/signed-out-prompts:  (already with main: 0)
+test/web-smoke:  (already with main: 0)
+fix/feed-keeps-place-on-back:  (already with main: 0)
+fix/app-bug-sweep:  (already with main: 0)
+feat/accessibility-pass: src/features/chat/chat-panel.tsx  (already with main: 0)
+feat/blocked-undo:  (already with main: 0)
+merge-tree: origin/feat/web-feed-layout - not something we can merge
+merge-tree: origin/feat/web-feed-layout - not something we can merge
+feat/web-feed-layout:  (already with main: 0)
+merge-tree: origin/feat/web-feed-x1 - not something we can merge
+merge-tree: origin/feat/web-feed-x1 - not something we can merge
+feat/web-feed-x1:  (already with main: 0)
+<<<<<<< HEAD
+    requestAnimationFrame(() => scrollToNewest(listRef.current, true));
+  }, [newestId, atEnd]);
+=======
+    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: !reducedMotion }));
+  }, [newestId, atEnd, reducedMotion]);
+>>>>>>> origin/feat/accessibility-pass
+
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - AT_END_SLOP;
+    // Only moving up leaves the end: the list also grows below while it scrolls there.
+    const up = contentOffset.y < lastY.current;
+    lastY.current = contentOffset.y;
+    if (end) setSeen(null);
+--
+<<<<<<< HEAD
+    scrollToNewest(listRef.current, true);
+=======
+    listRef.current?.scrollToEnd({ animated: !reducedMotion });
+>>>>>>> origin/feat/accessibility-pass
+    setSeen(null);
+  }, [reducedMotion]);
+
+
+  // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
+  // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
+  useEffect(() => {
+    if (variant !== 'sheet' || !onClose || !focused) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+merge-tree: origin/feat/web-feed-x1 - not something we can merge
+fatal: ambiguous argument 'origin/feat/web-feed-x1': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
++                if (!enterSends(e)) return;
+
+… [141 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; for r in feat/web-feed-layout feat/web-feed-x1; do T=$(git merge-tree --write-tree HEAD $r | head -1); echo "$r: $(git grep -l '^<<<<<<< ' $T -- src AGENTS.md PHASE_3_PLAN.md | sed 's/^[^:]*://')"; done; echo "x1 files changed by merging the fix first:"; git diff --stat feat/web-feed-x1 $T; tail -3 /c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tasks/b7itf083b.output
+```
+- **description**: `Trial-merge with #236 and #237`
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$o=Get-CimInstance Win32_OperatingSystem; "free MB: $([int]($o.FreePhysicalMemory/1024)) of $([int]($o.TotalVisibleMemorySize/1024))"; Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 8 Name, Id, @{n='MB';e={[int]($_.WorkingSet64/1MB)}}, StartTime | Format-Table -AutoSize; Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Select-Object ProcessId, CreationDate, @{n='cmd';e={$_.CommandLine.Substring(0,[Math]::Min(130,$_.CommandLine.Length))}} | Format-Table -AutoSize -Wrap
+```
+- **description**: `Check free memory and what's running`
+
+<details><summary>Result</summary>
+
+```
+feat/web-feed-layout: 
+feat/web-feed-x1: src/features/chat/chat-panel.tsx
+x1 files changed by merging the fix first:
+ src/features/chat/chat-panel.tsx | 3 +++
+ 1 file changed, 3 insertions(+)
++                submit();
++              }}
+tsc 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+free MB: 1017 of 6092
+
+Name                  Id  MB StartTime            
+----                  --  -- ---------            
+node               21884 421 1/1/2027 12:17:42 AM 
+node                 352 410 1/1/2027 12:17:26 AM 
+claude             10748 314 12/31/2026 9:49:08 PM
+MsMpEng             5916 226                      
+Memory Compression  3824 196                      
+node                2820 160 1/1/2027 12:17:26 AM 
+claude              7568 122 12/31/2026 9:59:26 PM
+TiWorker           12868 121                      
+
+
+
+ProcessId CreationDate          cmd                                                                                    
+--------- ------------          ---                                                                                    
+    15436 12/31/2026 7:40:12 PM "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program     
+                                Files\Adobe\Adobe Creative Cloud Experience\js\                                        
+     5396 12/31/2026 7:40:40 PM "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x
+                                64__3k8sg7r9htsxt\dependencies\node\bin\nod                                            
+     8608 1/1/2027 12:17:01 AM  "C:\Program Files\nodejs\node.exe" "C:\Program                                         
+                                Files\nodejs/node_modules/npm/bin/npx-cli.js" expo lint                                
+    13560 1/1/2027 12:17:01 AM  "C:\Program Files\nodejs\node.exe" "C:\Program                                         
+                                Files\nodejs/node_modules/npm/bin/npx-cli.js" jest src/features/chat src/features/s    
+    19324 1/1/2027 12:17:12 AM  "node"   "C:\Users\sncha\gametime-wt-chat\node_modules\.bin\\..\expo\bin\cli" lint     
+    14692 1/1/2027 12:17:13 AM  "node"   "C:\Users\sncha\gametime-wt-chat\node_modules\.bin\\..\jest\bin\jest.js"      
+                                src/features/chat src/features/safety --maxWorke                                       
+     1168 1/1/2027 12:17:25 AM  "C:\Program Files\nodejs\\node.exe"  "C:\Program                                       
+                                Files\nodejs\\node_modules\npm\bin\npx-cli.js" "eslint" "C:\Users\sncha\gametime-      
+     2820 1/1/2027 12:17:26 AM  "C:\Program Files\nodejs\node.exe" C:\Users\sncha\gametime-wt-49\node_modules\jest-runn
+             
+… [547 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:21)
+
+The PC is short on memory (about 1 GB free of 6, with Windows Update working too), so I'll run things one at a time. The lone conflict with #237 I can remove now by merging this branch into it.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/gametime-wt-x1; git status --short; git merge --no-edit fix/web-chat 2>&1 | tail -2; git diff | head -40`
+- **description**: `Merge the fix branch into #237's branch and show the conflict`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+O=/c/Users/sncha/AppData/Local/Temp/claude/5d09bf1dd898a2bb/552b0026-2ced-45ba-be4c-9abd2bf5cf3e/tasks/b7itf083b.output; for i in $(seq 1 52); do grep -q "^Tests:" $O && grep -q "lint done" $O && break; sleep 2; done; tail -6 $O
+```
+- **description**: `Wait for the tests and lint already running`
+- **timeout**: `115000`
+
+<details><summary>Result</summary>
+
+```
+CONFLICT (content): Merge conflict in src/features/chat/chat-panel.tsx
+Automatic merge failed; fix conflicts and then commit the result.
+diff --cc src/features/chat/chat-panel.tsx
+index d02e7b3,d789112..0000000
+--- a/src/features/chat/chat-panel.tsx
++++ b/src/features/chat/chat-panel.tsx
+@@@ -125,14 -114,6 +125,17 @@@ export function ChatPanel({ chat, strea
+      setSeen(null);
+    }, []);
+  
+++<<<<<<< HEAD
+ +  useImperativeHandle(ref, () => ({
+ +    focus: (where) => ((where === 'box' && inputRef.current) || closeRef.current)?.focus(),
+ +    showNewest: () => {
+ +      lastY.current = 0;
+ +      setSeen(null);
+ +      scrollToNewest(listRef.current, false);
+ +    },
+ +  }));
+++=======
+++>>>>>>> fix/web-chat
+  
+    // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
+    // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+● report flow (R1–R3) › sends the report with the reason and details, blocks when asked, and says thanks
+  ● report flow (R1–R3) › shows the self-harm note
+Tests:       2 failed, 60 passed, 62 total
+lint done
+
+[exited with code 0]
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:21)
+
+The conflict is just a blank line, so #237's file stays exactly as it was. Two report tests failed in that overloaded run; I'll rerun that file alone.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 4 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-x1; git checkout --ours -- src/features/chat/chat-panel.tsx 2>/dev/null; git add src/features/chat/chat-panel.tsx 2>/dev/null; git diff --cached --stat HEAD; git commit -qm "Merge fix/web-chat: the two chat fixes now have their own PR"; git log --oneline -1; git diff HEAD~1 --stat
+cd ../gametime-wt-chat; npx jest src/features/safety src/features/chat --maxWorkers=2 > /tmp/c1 2>&1; grep -E "^(FAIL|Tests:|Time:)|●.*›" /tmp/c1
+```
+- **description**: `Finish the merge and rerun the chat and safety tests alone`
+- **timeout**: `200000`
+
+<details><summary>Result</summary>
+
+```
+da799cd Merge fix/web-chat: the two chat fixes now have their own PR
+Tests:       62 passed, 62 total
+Time:        37.564 s, estimated 248 s
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:23)
+
+62 of 62, and #237's content is unchanged by the merge. Now Chrome: `main` against this branch, at desktop and phone width.
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; exec node serve.mjs`
+- **description**: `Serve main and the fix branch for the browser check`
+- **run_in_background**: `true`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; cat > mainfix.mjs <<'E'
+import { chromium } from '@playwright/test'; const b = await chromium.launch({ channel: 'chrome' }); const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const user = { id: 'u-me', aud: 'authenticated', role: 'authenticated', email: 'me@gametime.test', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' }; const exp = Math.floor(Date.now()/1000) + 36000; const session = JSON.stringify({ access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, exp, role: 'authenticated' })}.eA`, refresh_token: 'x', token_type: 'bearer', expires_in: 36000, expires_at: exp, user });
+for (const w of [1280, 390]) for (const port of [8092, 8093]) { const c = await b.newContext({ viewport: { width: w, height: 800 } }); await c.addInitScript(s => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); localStorage.setItem('sb-127-auth-token', s); }, session); const p = await c.newPage(); p.setDefaultTimeout(8000); const posts = [], errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('request', r => r.method() === 'POST' && /chat_messages/.test(r.url()) && posts.push(JSON.parse(r.postData()).text));
+ try { await p.goto(`http://127.0.0.1:${port}/`); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0, null, { timeout: 20000 }); await p.waitForTimeout(700); if (w === 390) { await p.getByRole('button', { name: 'Chat', exact: true }).first().click(); } await p.waitForTimeout(1500);
+ const pos = () => p.evaluate(() => { const n = [...document.querySelectorAll('div')].find(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.offsetParent && /message \d/.test(e.textContent) && e.scrollHeight > e.clientHeight && !e.querySelector('video')); return n ? `${Math.round(n.scrollTop)}/${n.scrollHeight - n.clientHeight}` : 'none'; });
+ const o = [await pos()]; const box = p.getByLabel('Message', { exact: true }); await box.click(); await p.keyboard.type('a'); await p.keyboard.press('Shift+Enter'); await p.keyboard.type('b'); const afterShift = posts.length; await p.keyboard.press('Enter'); await p.waitForTimeout(700); console.log(w, port === 8092 ? 'main' : 'fix ', 'chat opens at', o[0], '| sent by Shift+Enter', afterShift, '| sent by Enter', JSON.stringify(posts), 'errors', errs.length); } catch (e) { console.log(w, port, 'ERR', e.message.slice(0, 200)); } await c.close(); }
+await b.close();
+E
+timeout 90 node mainfix.mjs
+```
+- **description**: `Build the fix branch and compare it with main in Chrome`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+Command running in background with ID: b1t1bjegu. Output is being written to: C:\Users\sncha\AppData\Local\Temp\claude\5d09bf1dd898a2bb\552b0026-2ced-45ba-be4c-9abd2bf5cf3e\tasks\b1t1bjegu.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains C:\Users\sncha\Sudip-Portfolio; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+1280 main chat opens at 336/656 | sent by Shift+Enter 0 | sent by Enter [] errors 0
+1280 fix  chat opens at 656/656 | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+390 main chat opens at none | sent by Shift+Enter 0 | sent by Enter [] errors 0
+390 fix  chat opens at none | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:24)
+
+Clear result on desktop: `main` opens halfway and can't send with Enter, and the fix does both right. My script found no message list at phone width, so I'll look at that rather than assume.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; sed -e 's/for (const w of \[1280, 390\])/for (const w of [390])/' -e "s/ const o = \[await pos()\];/ await p.screenshot({ path: \`mf-\${port}.png\` }); console.log(await p.evaluate(() => [...document.querySelectorAll('div')].filter(e => \/message 40\/.test(e.textContent) \&\& \/auto|scroll\/.test(getComputedStyle(e).overflowY)).map(e => [Math.round(e.scrollTop), e.scrollHeight - e.clientHeight, !!e.offsetParent, !!e.querySelector('video')].join(' ')))); const o = [await pos()];/" mainfix.mjs > mf2.mjs; timeout 60 node mf2.mjs
+```
+- **description**: `Look at the phone-width chat sheet on both builds`
+
+**Tool call — `Read`**
+
+- **file_path**: `C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\mf-8093.png`
+
+<details><summary>Result</summary>
+
+```
+[]
+390 main chat opens at none | sent by Shift+Enter 0 | sent by Enter [] errors 0
+[]
+390 fix  chat opens at none | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[image]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; grep -n "CHAT_KEEP\b.*=\|HISTORY\|limit(" src/features/chat/*.ts; grep -n "_isNestedWithSameOrientation\|initialNumToRender" node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/index.js | head -40; grep -n "_isNestedWithSameOrientation()" node_modules/@react-native/virtualized-lists/Lists/VirtualizedList.js | head
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; cat > sheet.mjs <<'E'
+import { chromium } from '@playwright/test'; const b = await chromium.launch({ channel: 'chrome' });
+for (const w of [390, 900]) for (const port of [8092, 8093]) { const c = await b.newContext({ viewport: { width: w, height: 800 } }); await c.addInitScript(() => { localStorage.setItem('gametime.swipeHintSeen','1'); localStorage.setItem('gametime.onboarded','1'); }); const p = await c.newPage(); p.setDefaultTimeout(8000); await p.goto(`http://127.0.0.1:${port}/`); await p.waitForFunction(() => document.querySelector('video')?.videoWidth > 0, null, { timeout: 20000 }); await p.waitForTimeout(600); await p.getByRole('button', { name: 'Chat', exact: true }).first().click();
+ const rows = () => p.evaluate(() => { const h = innerHeight; const r = [...document.querySelectorAll('button[aria-label="Report or block viewer"]')].map(e => [e.getBoundingClientRect(), e.parentElement.textContent]); const vis = r.filter(([q]) => q.top > 300 && q.bottom < h - 60); return `${r.length} rendered, last visible "${vis.at(-1)?.[1]?.slice(-10)}"`; });
+ const o = []; for (const ms of [500, 2000, 3000]) { await p.waitForTimeout(ms); o.push(await rows()); } await p.mouse.move(w === 390 ? 190 : 560, 550); await p.mouse.wheel(0, 400); await p.waitForTimeout(700); o.push('after wheel: ' + await rows()); console.log(w, port === 8092 ? 'main' : 'fix ', o.join(' | ')); await c.close(); }
+await b.close();
+E
+timeout 80 node sheet.mjs
+```
+- **description**: `Watch the chat sheet for several seconds on both builds and read how nested lists work`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/api.ts:3:import { CHAT_HISTORY, type ChatMessage } from './chat-list';
+src/features/chat/api.ts:30:/** The stream's newest CHAT_HISTORY messages, oldest first. Chat is public to read. */
+src/features/chat/api.ts:37:    .limit(CHAT_HISTORY);
+src/features/chat/chat-list.ts:15:export const CHAT_HISTORY = 50;
+src/features/chat/chat-list.ts:17:export const CHAT_KEEP = 200;
+46:// initialNumToRenderOrDefault(this.props.initialNumToRender)
+47:function initialNumToRenderOrDefault(initialNumToRender) {
+48:  return initialNumToRender !== null && initialNumToRender !== void 0 ? initialNumToRender : 10;
+295:      if (this._isNestedWithSameOrientation()) {
+361:      if (this._isNestedWithSameOrientation()) {
+420:      if (this._isNestedWithSameOrientation()) {
+496:      if (this._isNestedWithSameOrientation()) {
+796:    var lastCellIndex = Math.min(itemCount, firstCellIndex + initialNumToRenderOrDefault(props.initialNumToRender)) - 1;
+825:    // we will trust the initialNumToRender suggestion
+838:      // we'll wipe out the initialNumToRender rendered elements starting at initialScrollIndex.
+875:    if (this._isNestedWithSameOrientation()) {
+886:    if (this._isNestedWithSameOrientation()) {
+994:  _isNestedWithSameOrientation() {
+356:    if (this._isNestedWithSameOrientation()) {
+699:    if (this._isNestedWithSameOrientation()) {
+708:    if (this._isNestedWithSameOrientation()) {
+879:  _isNestedWithSameOrientation(): boolean {
+1293:    if (this._isNestedWithSameOrientation()) {
+1431:    if (this._isNestedWithSameOrientation()) {
+1741:    if (this._isNestedWithSameOrientation()) {
+390 main 10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | after wheel: 10 rendered, last visible "essage 10"
+390 fix  10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | after wheel: 10 rendered, last visible "essage 10"
+900 main 10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | after wheel: 10 rendered, last visible "essage 10"
+900 fix  10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | 10 rendered, last visible "essage 10" | after wheel: 10 rendered, last visible "essage 10"
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; grep -n "CHAT_MAX_CHARS, charCount" src/features/chat/chat-panel.tsx; python - <<'E'
+def sub(p,prs):
+    s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+sub('src/features/chat/chat-panel.tsx',[
+("import { CHAT_MAX_CHARS, charCount","import { CHAT_KEEP, CHAT_MAX_CHARS, charCount"),
+("            keyExtractor={(m) => String(m.id)}\n","            keyExtractor={(m) => String(m.id)}\n            // Every row: inside the feed's list (the sheet), it never renders more than the first ones.\n            initialNumToRender={CHAT_KEEP}\n")])
+sub('src/features/chat/__tests__/chat-ui.test.tsx',[("  const scrollTo = (y: number","""  it('renders the newest message of a long history, not only the first ten', async () => {
+    const messages = Array.from({ length: 40 }, (_, i) => msg(i + 1));
+    await render(<ChatPanel chat={chatState({ messages })} streamerId="streamer" readOnly={false} variant="sheet" onClose={jest.fn()} />);
+    expect(screen.getByLabelText('viewer40: message 40')).toBeOnTheScreen();
+  });
+
+  const scrollTo = (y: number""")])
+E
+git stash push -q src/features/chat/chat-panel.tsx; npx jest src/features/chat/__tests__/chat-ui.test.tsx -t "renders the newest" 2>&1 | grep -E "^Tests:|Unable"; git stash pop -q; npx jest src/features/chat/__tests__/chat-ui.test.tsx --maxWorkers=2 2>&1 | grep -E "^(FAIL|Tests:)|●.*›"; npx tsc --noEmit; echo tsc $?
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad/web; EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:8091 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_stub CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S)\\new" 2>&1 | tail -1
+cd $S; timeout 80 node sheet.mjs | grep fix; timeout 90 node mainfix.mjs | grep fix
+```
+- **description**: `Render every message, prove the test catches it, rebuild and recheck all sizes`
+- **timeout**: `400000`
+
+<details><summary>Result</summary>
+
+```
+23:import { CHAT_MAX_CHARS, charCount, countNewer, draftProblem, type ChatMessage } from './chat-list';
+    Unable to find an element with accessibility label: viewer40: message 40
+Tests:       1 failed, 13 skipped, 14 total
+Tests:       14 passed, 14 total
+tsc 0
+Exported: C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad\web\new
+390 fix  40 rendered, last visible "essage 15" | 40 rendered, last visible "essage 15" | 40 rendered, last visible "essage 15" | after wheel: 40 rendered, last visible "essage 15"
+900 fix  40 rendered, last visible "essage 14" | 40 rendered, last visible "essage 14" | 40 rendered, last visible "essage 14" | after wheel: 40 rendered, last visible "essage 14"
+1280 fix  chat opens at 656/656 | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+390 fix  chat opens at none | sent by Shift+Enter 0 | sent by Enter ["a\nb"] errors 0
+Shell cwd was reset to C:\Users\sncha\Sudip-Portfolio
+```
+
+</details>
+
+> *(Context was compacted here; the summary Claude carried forward is below.)*
+
+<details><summary>Compaction summary</summary>
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+## 1. Primary Request and Intent
+All about GameTime (`rresnik2/gametime`), run from `C:\Users\sncha\Sudip-Portfolio`. Requests this session, in order:
+1. "finish the sign up sheet then work on the OBS gap": **done** (PR #228, #235).
+2. "Push both": **done**.
+3. "look at the other open issues and start on one": **done** (PR #236, #17 web/tablet feed).
+4. "Finish the X1 design / I add the button row under the video and ▲ ▼, stacked on #236": **done** (PR #237).
+5. "Add the X1 extras / I add the M and C keys and collapsing chat on #237; tablets are left out": **done** (on #237, CI green at `3434836`).
+6. "Test on local Supabase / I check sending chat, hearts and Raid signed in; no new features": **IN PROGRESS**.
+
+A repeated system instruction (after slow commands): make slow commands finish sooner; still run every test/check just as often; split slow commands into independent parts run at the same time in one tool call; measuring scripts should finish in about a minute unless longer is needed for reliability; don't overload the computer, damage the project or make results less reliable; before deleting something I didn't create, look at its contents and ask first if it holds anything the user didn't mention; still ask for authorization as normal; keep working.
+
+Standing user rules (CLAUDE.md/memory), still applying:
+- Update `logs/artifact-5-gametime.md` in Sudip-Portfolio (branch `artifact-logs`) whenever GameTime changes: section 3 Timeline (Phase 21 is current; entries end just before `## 4. Features`), rows in 4 Features / 5 Bug fixes, refresh 8, "Last updated", row in 9. First person, plain, real dates, no invented facts; no emails, account IDs or secrets.
+- At session end update GameTime's `HISTORY.md` on branch `sudip/history` (worktree `C:\Users\sncha\gametime-wt-history`), never on a feature branch or main; refresh the `- **Note:**` line; scan for emails/tokens/IDs/secrets before committing.
+- Sole authorship: commits/PRs under the user's name only, no Claude co-author/"Generated with" lines; git email is the GitHub noreply.
+- Push log/history only if the user asked for pushes in that session: they said "Push both" this session, and log/history have been pushed each time since.
+- GameTime workflow: ignore Vercel checks; required jobs App, Database, Engine, Game, Edge Functions; open PRs, Reece (they/them) merges and deploys; never merge/deploy; close issues only through a PR. Don't post comments/messages on the user's behalf without permission. Never force-push. Only stop programs I started.
+- Never put personal info in public repos or outside requests.
+- App rules: keep the task list with `mcp__ccd_turn__update_plan` (`{"advance":true}` with the next step's call); finish with `mcp__ccd_turn__wrap_up` **before** the closing message; file refs as markdown links; PR links as full URLs / `owner/repo#n`.
+- Never re-offer options the user passed over unless changed (earlier offered and not chosen: "Check all PRs together", "Write the test plan", "Add a shortcut setting").
+
+## 2. Key Technical Concepts
+- Expo/React Native + expo-router + react-native-web (RNW); jest-expo; React Compiler lint rules (declare state before use in handlers/imperative handles); git worktrees `C:\Users\sncha\gametime-wt-*` with `node_modules` junction to `gametime-wt-49\node_modules`.
+- RNW quirks found: `flex: 1` overrides `height`; `FlatList.scrollToEnd` misestimates the end on web; RNW replaces a node's `scrollTo`; RNW TextInput ignores `submitBehavior` (Enter inserts a newline in multiline) and stops key events propagating.
+- Supabase local stack (Docker), private Realtime channels `ringward:<stream_id>`, Edge Function `ringward-launch`, `game_sessions`, `reactions`, `chat_messages`.
+
+## 3. Files and Code Sections
+**Branch `feat/web-feed-x1`, worktree `C:\Users\sncha\gametime-wt-x1`, PR #237 (base `feat/web-feed-layout` = #236). Pushed commits:** `bcd13a8` end card fix, `0e75fee` X1 row/▲▼, `e56f33d` web chat scroll fix, `3434836` M/C keys + collapse.
+
+**UNCOMMITTED now (this turn's fix):**
+- `src/features/chat/chat-panel.tsx`: imports `type TextInputKeyPressEvent`; new helper
+```ts
+function enterSends(e: TextInputKeyPressEvent): boolean {
+  if (Platform.OS !== 'web') return false;
+  const { key, shiftKey, isComposing } = e.nativeEvent as unknown as KeyboardEvent;
+  return key === 'Enter' && !shiftKey && !isComposing;
+}
+```
+and on the TextInput `onKeyPress={(e) => { if (!enterSends(e)) return; e.preventDefault(); submit(); }}`.
+- `src/features/chat/__tests__/chat-ui.test.tsx`: imports `Platform`; new test "sends with Enter on web, but not Shift+Enter or while an input method is open".
+
+**Scratch** (`C:\Users\sncha\AppData\Local\Temp\claude\s\315580806952\scratchpad`):
+- `web/`: `serve.mjs` (running in background now, task `bfiry7krm`: clips on 8091, base build 8092, new build 8093), `new/` (currently built against local Supabase with the Enter fix), `sbtest.mjs` (full signed-in test with two viewers, scroller = A, squadseeker = B, and the headless host), `host.mjs` (real Ringward rules/RaidHost/HostConnection/adapter on autopilot; stdin `start`/`off`/`on`/`quit`; uses `setRaidsEnabled`), `enter.mjs`, earlier scripts (`x1.mjs`, `keys.mjs`, `chatend.mjs`, `pill.mjs`, `probe.mjs`, `edge3.mjs`, `flick.mjs`, `end.mjs`).
+- `sbx1/`: copied `supabase/` with project_id `gametime-x1test`, ports 553xx (API 55321), `[remotes]` section removed; `env.txt` holds local-only keys; `start.log`, `up.sh`.
+
+**How to run the test:**
+```
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad; set -a; . $S/sbx1/env.txt; set +a; export SB_URL=$API_URL SB_KEY=$PUBLISHABLE_KEY SB_SECRET=[redacted]
+# rebuild: from wt-x1: EXPO_PUBLIC_SUPABASE_URL=$SB_URL EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$SB_KEY CI=1 npx expo export --platform web --output-dir "$(cygpath -w $S/web)\\new"
+cd $S/web; timeout 110 node sbtest.mjs
+```
+
+## 4. Errors and fixes
+- Copied config's sed also changed the production project ID → removed the whole `[remotes]` section from the copy.
+- First `sbtest.mjs` run: host connected PASS; everything after chat send failed because Enter didn't send (real app bug, also on `main`) → fixed as above.
+- `enter.mjs` second run ended with a timeout only because the Send button is (rightly) disabled after Enter had already sent: result was `POST 201`, `after Enter: ""`, so the fix works in Chrome against real local Supabase.
+- Earlier this session: first-rendering Jest test timed out under load (moved new tests to the end of `feed-states.test.tsx`); odd flick/▲ readings came from load on my scripts (proved with `flick.mjs`: 15/15 correct with gaps <150 ms).
+
+## 5. Problem Solving / checks so far
+- #237 at `3434836`: 356/358 app tests (two legal-document tests fail only on Windows), tsc 0, lint 0, CI green; browser checks at 8 sizes, keys, collapse, chat scroll all OK with a stand-in server.
+- This turn: tsc, eslint (chat) and `chat-ui.test.tsx` 13/13 pass with the Enter fix. The full suite has NOT been rerun with it. Hearts, Raid, live delivery between viewers, collapse-with-new-messages, pill, chat filter and stream-end checks against local Supabase have NOT yet run.
+- Docker: I started Docker Desktop; containers `supabase_*_gametime-x1test` are mine. The user's existing volumes `supabase_db_gametime` and `supabase_storage_gametime` must stay untouched. I pulled the `supabase/edge-runtime:v1.78.1` image (1.14 GB).
+
+## 6. All user messages
+- "finish the sign up sheet then work on the OBS gap"
+- "Push both"
+- "look at the other open issues and start on one"
+- "Finish the X1 design / I add the button row under the video and ▲ ▼, stacked on #236"
+- "Add the X1 extras / I add the M and C keys and collapsing chat on #237; tablets are left out"
+- "[Request interrupted by user for tool use] continue"
+- "Test on local Supabase / I check sending chat, hearts and Raid signed in; no new features"
+(No extra security constraints stated by the user beyond the CLAUDE.md/memory rules above: no emails, account IDs or secrets in logs/history/public repos; push log/history only if asked; never force-push, merge or deploy.)
+
+## 7. Pending Tasks (current request)
+1. Rerun `sbtest.mjs`; work through FAILs (distinguish test-script faults from app bugs; the heart-finding selector in `grab()` is untested). View screenshots `sb-pill.png`, `sb-heartA/B.png`, `sb-raid1/2.png`, `sb-ended.png`. Fix only real bugs (no new features).
+2. Full Jest suite in 3 shards (`--shard=i/3 --maxWorkers=2`) with tsc and `npx expo lint`; commit (e.g. "Fix Enter not sending chat on web"); push `feat/web-feed-x1`; update #237's body (fix, signed-in checks done, "Not checked" line, test count 357/359 if right) ; check CI.
+3. Update artifact log (timeline entry for this request, Bug fixes row(s), section 9 row, Last updated date: it may now be Jan 1, 2027; check `date`), commit, push; rerun `python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl" --title "Sign-up sheet, OBS reconnect gap, and the web feed (#17)"`, refresh Note, scan, commit, push `sudip/history`.
+4. Clean up: `npx supabase stop --no-backup --workdir <sbx1>` (only project `gametime-x1test`; verify its volumes are gone and the user's two remain), quit Docker Desktop (I started it), stop `serve.mjs` on 8091 (and any leftover `host.mjs`).
+5. `wrap_up`, then the closing message.
+
+## 8. Current Work
+Task list step 3 of 5 ("Test chat, hearts and Raid signed in"; next "Fix anything found and update #237", "Clean up, update log and HISTORY.md"). Just confirmed the Enter fix works in Chrome against the local Supabase (`POST 201`, box emptied). The fix and its test are uncommitted in `C:\Users\sncha\gametime-wt-x1`; the `new` build includes them; local Supabase and `serve.mjs` are running.
+
+## 9. Optional Next Step
+Continue "Test on local Supabase — I check sending chat, hearts and Raid signed in; no new features": rerun `sbtest.mjs` with the fixed build (last result: "POST 201 / after Enter: \"\""), then handle whatever fails and finish steps 2–5 above.
+
+If you need specific details from before compaction, read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 4 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/gametime-wt-chat; git diff --stat; git checkout -- src/features/chat/chat-panel.tsx src/features/chat/__tests__/chat-ui.test.tsx; git status --short; git diff origin/main --stat
+echo "--- nested list, web"; sed -n 285,310p node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/index.js; grep -n -A12 "_defaultRenderScrollComponent = " node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/index.js
+echo "--- nested list, native"; grep -n -A14 "_defaultRenderScrollComponent = " node_modules/@react-native/virtualized-lists/Lists/VirtualizedList.js
+echo "--- where the sheet sits"; grep -rn "<ChatPanel\|variant=\"sheet\"\|<FlatList\|VirtualizedListContext" src --include=*.tsx | grep -v __tests__
+npx eslint src/features/chat; echo "eslint $?"
+gh pr list --repo rresnik2/gametime --state open --json number,title,headRefName,baseRefName --jq '.[]|"\(.number) \(.headRefName) -> \(.baseRefName) | \(.title)"'; gh issue list --repo rresnik2/gametime --state open --search "chat in:title" --json number,title --jq '.[]|"\(.number) \(.title)"'
+```
+- **description**: `Take out my extra edit, find why the phone sheet can't scroll, and list open PRs`
+- **timeout**: `110000`
+
+**Tool call — `PowerShell`**
+
+- **command**:
+
+```
+$o = (Get-NetTCPConnection -State Listen -LocalPort 8091 -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if ($o) { $c = (Get-CimInstance Win32_Process -Filter "ProcessId=$o").CommandLine; if ($c -match 'serve\.mjs\s*$') { Stop-Process -Id $o; "stopped $o" } else { "left alone: $c" } }
+```
+- **description**: `Stop my test server`
+
+<details><summary>Result</summary>
+
+```
+src/features/chat/__tests__/chat-ui.test.tsx | 6 ++++++
+ src/features/chat/chat-panel.tsx             | 4 +++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+ src/features/chat/__tests__/chat-ui.test.tsx | 40 +++++++++++++++++++++++++---
+ src/features/chat/chat-panel.tsx             | 40 +++++++++++++++++++++++++---
+ 2 files changed, 72 insertions(+), 8 deletions(-)
+--- nested list, web
+
+  // REACT-NATIVE-WEB patch to preserve during future RN merges: Support inverted wheel scroller.
+
+  constructor(_props) {
+    var _this$props$updateCel;
+    super(_props);
+    this._getScrollMetrics = () => {
+      return this._scrollMetrics;
+    };
+    this._getOutermostParentListRef = () => {
+      if (this._isNestedWithSameOrientation()) {
+        return this.context.getOutermostParentListRef();
+      } else {
+        return this;
+      }
+    };
+    this._registerAsNestedChild = childList => {
+      this._nestedChildLists.add(childList.ref, childList.cellKey);
+      if (this._hasInteracted) {
+        childList.ref.recordInteraction();
+      }
+    };
+    this._unregisterAsNestedChild = childList => {
+      this._nestedChildLists.remove(childList.ref);
+    };
+    this._onUpdateSeparators = (keys, newProps) => {
+359:    this._defaultRenderScrollComponent = props => {
+360-      var onRefresh = props.onRefresh;
+361-      if (this._isNestedWithSameOrientation()) {
+362-        // $FlowFixMe[prop-missing] - Typing ReactNativeComponent revealed errors
+363-        return /*#__PURE__*/React.createElement(View, props);
+364-      } else if (onRefresh) {
+365-        var _props$refreshing;
+366-        invariant(typeof props.refreshing === 'boolean', '`refreshing` prop must be set as a boolean in order to use `onRefresh`, but got `' + JSON.stringify((_props$refreshing = props.refreshing) !== null && _props$refreshing !== void 0 ? _props$refreshing : 'undefined') + '`');
+367-        return (
+368-          /*#__PURE__*/
+369-          // $FlowFixMe[prop-missing] Invalid prop usage
+370-          // $FlowFixMe[incompatible-use]
+371-          React.createElement(ScrollView, _extends({}, props, {
+--- nested list, native
+1291:  _defaultRenderScrollComponent = props => {
+1292-    const onRefresh = props.onRefresh;
+1293-    if (this._isNestedWithSameOrientation()) {
+1294-      // Prevent VirtualizedList._onContentSizeChange from being triggered by a bubbling onContentSizeChange event.
+1295-      // This could lead to internal inconsistencies within VirtualizedList.
+1296-      const {onContent
+… [2,327 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+stopped 20196
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad; cd /c/Users/sncha/gametime-wt-chat; git status --short; git log --format='%h %an <%ae> %s%n%b' origin/main..HEAD | grep -v '^$'
+git push -q -u origin fix/web-chat 2>&1 | grep -iE "error|reject"
+cat > $S/chatpr.md <<'E'
+Two chat bugs on the web build. Both are on `main` today. I found them while working on #237 and moved them here so they can merge first.
+
+- **Enter didn't send.** It added a new line, because react-native-web ignores `submitBehavior`. Enter now sends and Shift+Enter starts a new line. It does nothing while an input method is open, where Enter picks the word.
+- **The chat beside the feed opened partway through its messages.** On web, `FlatList.scrollToEnd` guesses the end from rows it hasn't measured. It now goes to the real end, and growing while it scrolls no longer counts as scrolling up.
+
+Phones' own apps keep the old behaviour: both fixes are web-only, except that only scrolling up now leaves the newest message.
+
+**Checked in Chrome** against a stand-in server with 40 messages, `main` and then this branch:
+
+| | `main` | this branch |
+|---|---|---|
+| Chat at 1280 px opens at | 336 of 656 px | 656 of 656 px |
+| Enter at 1280 and 390 px | nothing sent | sent once |
+
+Types and chat lint pass, and so do the 62 chat and safety tests, two of them new.
+
+**Merge order:** I've merged this branch into #237, so either order works there. #233 conflicts in two places in `chat-panel.tsx`; keep `scrollToNewest` and pass `!reducedMotion` as its second argument.
+
+**Found, not fixed here:** the chat *sheet* (phone width, also on `main`) shows only the first 10 messages and can't scroll, so new ones never appear. It is a list inside the feed's list, and React Native turns an inner vertical list into a plain box. I saw it in Chrome at 390 and 900 px. The native code has the same rule, but I haven't tried it on a phone.
+
+**Not checked:** Safari, Firefox, a phone.
+E
+git diff origin/main -- src/features/chat/__tests__ | grep -E "^[+-] +it\("
+gh pr create --repo rresnik2/gametime --base main --head fix/web-chat --title "Fix web chat: Enter sends, and it opens at the newest message" --body-file "$(cygpath -w $S/chatpr.md)"
+cd ../gametime-wt-x1; git status --short; git push -q origin feat/web-feed-x1 2>&1 | grep -iE "error|reject"; git fetch -q origin feat/web-feed-x1; git rev-parse --short HEAD FETCH_HEAD
+```
+- **description**: `Push the branch, open the PR, and push #237's merge`
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 128
+6791de4 sudip <73497429+SudipKing@users.noreply.github.com> Fix Enter not sending chat messages on web
+e51d7d8 sudip <73497429+SudipKing@users.noreply.github.com> Fix web chat opening partway through its messages
++  it('sends with Enter on web, but not Shift+Enter or while an input method is open', async () => {
++  it('keeps following the newest message when the list grows while it scrolls there', async () => {
+https://github.com/rresnik2/gametime/pull/238
+fatal: Needed a single revision
+```
+
+</details>
+
+### 🤖 Claude (2027-01-01 08:28)
+
+PR 238 is open. The last line was only my check misfiring, so I'll confirm #237's push properly, then update its text and the log.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 4 is in progress. App actions available now: create_pr.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+S=/c/Users/sncha/AppData/Local/Temp/claude/s/315580806952/scratchpad; cd /c/Users/sncha/gametime-wt-x1; git status --short | head; git rev-parse --short=7 HEAD; git ls-remote origin refs/heads/feat/web-feed-x1 refs/heads/fix/web-chat | cut -c1-7,41-
+gh pr view 237 --repo rresnik2/gametime --json body --jq .body | tr -d '\r' > $S/b237.md; python - "$(cygpath -w $S/b237.md)" <<'E'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+a="\n**For Reece to decide:**"; assert s.count(a)==1
+s=s.replace(a,"\n**The two chat fixes are also in #238**, straight onto `main`, so they can merge first. That branch is already merged into this one.\n"+a)
+open(p,'w',encoding='utf-8',newline='\n').write(s)
+E
+gh pr edit 237 --repo rresnik2/gametime --body-file "$(cygpath -w $S/b237.md)"
+cd /c/Users/sncha/Sudip-Portfolio; git status --short; grep -n "^## \|^\*\*Last updated" logs/artifact-5-gametime.md; sed -n '/^## 8\./,/^## 9\./p' logs/artifact-5-gametime.md | cut -c1-420; tail -2 logs/artifact-5-gametime.md; grep -n "Enter didn't send\|partway\|scrollToEnd" logs/artifact-5-gametime.md | cut -c1-260
+```
+- **description**: `Confirm the pushes, note the new PR on #237, and read the log's current state`
+
+<details><summary>Result</summary>
+
+```
+da799cd
+da799cd	refs/heads/feat/web-feed-x1
+6791de4	refs/heads/fix/web-chat
+https://github.com/rresnik2/gametime/pull/237
+?? .claude/
+14:**Last updated:** 2027-01-01 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236, with the desktop layout on top as #237; IVS not rechecked)
+18:## 1. Origin: what started it and why
+24:## 2. Planning and analysis
+36:## 3. Timeline
+431:## 4. Features
+489:## 5. Bug fixes
+528:## 6. Removed and abandoned
+541:## 7. Decisions
+568:## 8. Where it stands / next
+602:## 9. Update history
+## 8. Where it stands / next
+
+**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on Reece. The OBS reconnect fix is [#235](https://github.com/rresnik2/gametime/pull/235): merge [#231](https://github.com/rresnik2/gametime/pull/231) first, switch #235's base to `main`, merge it, then push all four migrations. The web and tablet feed (#17) is [#236](https://github.co
+
+**Update (Dec 30):** everything I had in review is merged except [#196](https://github.com/rresnik2/gametime/pull/196) (this history, waiting on Reece) and [#146](https://github.com/rresnik2/gametime/pull/146) (online duo, a draft that now conflicts). The 16+ leak is closed: `20261230000100` is on the hosted project. #52, the sign-up sheet, is waiting on Reece as [#228](https://github.com/rresnik2/gametime/pull/228).
+
+**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://gith
+
+**Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
+
+**Review round (Dec 21):** the fixes for R
+… [5,431 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; python - <<'E'
+import re
+p='logs/artifact-5-gametime.md'
+s=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+L="[#238](https://github.com/rresnik2/gametime/pull/238)"; L7="[#237](https://github.com/rresnik2/gametime/pull/237)"
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+r("with the desktop layout on top as #237; IVS","with the desktop layout on top as #237; the two web chat fixes are in review on their own as #238; IVS")
+r("\n\n## 4. Features\n",f"""
+- *"Fix chat on main"* (Jan 1, 2027)
+  - **Changed:** the two web chat fixes now have their own small PR straight onto `main`, {L} (`e51d7d8`, `6791de4`), so Reece can merge them before the feed work. I merged that branch into {L7} (`da799cd`) so the two don't conflict. [#233](https://github.com/rresnik2/gametime/pull/233) will conflict with it in two places in the chat file.
+  - **Analysis:** in Chrome, `main` opens desktop chat at 336 of 656 px and Enter sends nothing; with the fix it opens at the end and Enter sends.
+  - **Analysis:** I found a third chat bug on `main` and didn't fix it: at phone width on the web, the chat sheet shows only the first 10 messages and can't scroll, because it is a list inside the feed's list. The native code has the same rule, but I haven't tried a phone.
+
+## 4. Features
+""")
+for h in ("`e56f33d`","`d0fa78b`"):
+    rows=[l for l in s.split('\n') if l.startswith('| On the web') and h in l]; assert len(rows)==1
+    n=rows[0].replace(f"({L7})",f"({L7}, {L})"); assert n!=rows[0]; r(rows[0],n)
+r("## 8. Where it stands / next\n\n",f"""## 8. Where it stands / next
+
+**Update (Jan 1, 2027):** {L} has just the two web chat fixes, straight onto `main`, so it can merge first. Still to fix: the phone-width chat sheet, which shows only the first 10 messages.
+
+""")
+s=s.rstrip('\n')+"\n| 2027-01-01 | Phase 21: the two web chat fixes moved to their own PR, #238; phone-width chat sheet bug found |\n"
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n','\r\n') if crlf else s)
+E
+git diff --stat; git add logs/artifact-5-gametime.md; git commit -qm "Artifact 5 log: web chat fixes in their own PR #238"; git push -q origin artifact-logs; git rev-parse --short=7 HEAD; git ls-remote origin refs/heads/artifact-logs | cut -c1-7
+python -I "C:\Users\sncha\.claude\tools\history\update_history.py" --repo "C:\Users\sncha\gametime-wt-history" --transcript "C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\552b0026-2ced-45ba-be4c-9abd2bf5cf3e.jsonl" --title "Sign-up sheet, OBS reconnect gap, and the web feed (#17)"
+cd ../gametime-wt-history; python - <<'E'
+import re
+p='HISTORY.md'
+s=open(p,encoding='utf-8',newline='').read()
+s,n=re.subn(r'(?i)n'+r'igg'+r'ers?\b','[blocked word]',s); print('redacted',n)
+i=s.index('- **Note:**'); j=s.index('\n',i); note=s[i:j].rstrip('\r')
+a="tested signed in on a throwaway local Supabase (Jan 1, 2027),"; assert note.count(a)==1,note
+new=note.replace(a,a+" the two web chat fixes on their own as #238 (`gametime-wt-chat`; the phone-width chat sheet still shows only 10 messages),")
+s=s[:i]+new+s[i+len(note):]
+open(p,'w',encoding='utf-8',newline='').write(s); print(new)
+E
+git diff | grep "^+" | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|\b(ghp|gho|github_pat|sbp|sb_secret)_[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{12,}|[account redacted]|[account redacted]|[project-ref]" | sort | uniq -c
+```
+- **description**: `Update and push the log, refresh the history, and scan it for secrets`
+- **timeout**: `110000`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for i in $(seq 1 8); do P=0; for n in 238 237; do R=$(gh pr checks $n --repo rresnik2/gametime 2>&1 | grep -v Vercel | cut -f1,2); echo "$R" | grep -q pending && P=1; eval "R$n=\$R"; done; [ $P = 0 ] && break; sleep 10; done; echo "238:"; echo "$R238"; echo "237:"; echo "$R237"; gh pr view 238 --repo rresnik2/gametime --json mergeable,headRefOid,files --jq '"\(.mergeable) \(.headRefOid[:7]) \([.files[].path])"'
+```
+- **description**: `Check CI on both PRs`
 - **timeout**: `115000`
 
 ---
