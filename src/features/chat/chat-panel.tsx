@@ -1,18 +1,19 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
-  FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   TextInput,
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type ScrollViewInstance,
   type TextInputKeyPressEvent,
 } from 'react-native';
 
@@ -56,16 +57,6 @@ type Props = {
 };
 
 /**
- * To the newest message. On web, FlatList's `scrollToEnd` stops short: it works out the end from
- * rows it may not have measured yet, without the gaps between them.
- */
-function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
-  const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
-  if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
-  else list?.scrollToEnd({ animated });
-}
-
-/**
  * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
  * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
  */
@@ -78,7 +69,7 @@ function enterSends(e: TextInputKeyPressEvent): boolean {
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
 export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMessageActions }: Props) {
   const { messages, status, signedIn } = chat;
-  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const listRef = useRef<ScrollViewInstance>(null);
   const focused = useIsFocused();
   // Scrolled up: the newest message there was at that moment. Null while following the newest.
   const [seen, setSeen] = useState<ChatMessage | null>(null);
@@ -96,7 +87,7 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   // counts them.
   useEffect(() => {
     if (newestId === undefined || !atEnd) return;
-    requestAnimationFrame(() => scrollToNewest(listRef.current, true));
+    requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
   }, [newestId, atEnd]);
 
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -110,10 +101,9 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   }, [newest]);
 
   const jumpToNewest = useCallback(() => {
-    scrollToNewest(listRef.current, true);
+    listRef.current?.scrollToEnd({ animated: true });
     setSeen(null);
   }, []);
-
 
   // Android's back gesture closes the sheet (W2) instead of leaving the feed. Only while this
   // screen is in front: the sheet stays mounted under a profile or sign-up, which back must close.
@@ -182,25 +172,28 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
             </AppText>
           </View>
         ) : (
-          <FlatList
+          // Not a FlatList: the sheet sits inside the feed's list, where a list of its own can't scroll
+          // and stops at its first ten rows. There are never more than CHAT_KEEP messages.
+          <ScrollView
             ref={listRef}
-            data={messages}
-            keyExtractor={(m) => String(m.id)}
-            renderItem={({ item }) => (
-              <Line
-                message={item}
-                streamer={item.user_id === streamerId}
-                onActions={onMessageActions && item.user_id !== chat.viewerId ? () => onMessageActions(item) : undefined}
-              />
-            )}
             onScroll={onScroll}
             scrollEventThrottle={32}
             onContentSizeChange={() => {
-              if (atEnd) scrollToNewest(listRef.current, false);
+              if (atEnd) listRef.current?.scrollToEnd({ animated: false });
             }}
             contentContainerStyle={styles.list}
             keyboardShouldPersistTaps="handled"
-          />
+            // Android: scroll inside the feed's list.
+            nestedScrollEnabled>
+            {messages.map((m) => (
+              <Line
+                key={m.id}
+                message={m}
+                streamer={m.user_id === streamerId}
+                onMessageActions={m.user_id !== chat.viewerId ? onMessageActions : undefined}
+              />
+            ))}
+          </ScrollView>
         )}
         {unseen > 0 ? (
           <Pressable
@@ -294,7 +287,11 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
   );
 }
 
-function Line({ message, streamer, onActions }: { message: ChatMessage; streamer: boolean; onActions?: () => void }) {
+type LineProps = { message: ChatMessage; streamer: boolean; onMessageActions?: (message: ChatMessage) => void };
+
+/** Memoized: a new message leaves the others as they are. */
+const Line = memo(function Line({ message, streamer, onMessageActions }: LineProps) {
+  const onActions = onMessageActions && (() => onMessageActions(message));
   const label = `${message.username}${streamer ? ', streamer' : ''}: ${message.text}`;
   const text = (
     <AppText style={styles.line} accessibilityLabel={onActions ? undefined : label}>
@@ -341,7 +338,7 @@ function Line({ message, streamer, onActions }: { message: ChatMessage; streamer
       {text}
     </Pressable>
   );
-}
+});
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
