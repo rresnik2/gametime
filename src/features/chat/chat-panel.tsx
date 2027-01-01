@@ -13,6 +13,7 @@ import {
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type TextInputKeyPressEvent,
 } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
@@ -62,6 +63,16 @@ function scrollToNewest(list: FlatList<ChatMessage> | null, animated: boolean) {
   const node = Platform.OS === 'web' ? (list?.getScrollableNode() as HTMLElement | null | undefined) : undefined;
   if (node) list?.scrollToOffset({ offset: node.scrollHeight, animated });
   else list?.scrollToEnd({ animated });
+}
+
+/**
+ * Web: Enter sends and Shift+Enter starts a new line, as `submitBehavior` does elsewhere
+ * (react-native-web ignores it). Not while an input method is open, where Enter picks the word.
+ */
+function enterSends(e: TextInputKeyPressEvent): boolean {
+  if (Platform.OS !== 'web') return false;
+  const { key, shiftKey, isComposing } = e.nativeEvent as unknown as KeyboardEvent;
+  return key === 'Enter' && !shiftKey && !isComposing;
 }
 
 /** Chat, expanded (wireframe W2, P3-APP-05): every loaded message and the message box. */
@@ -236,6 +247,11 @@ export function ChatPanel({ chat, streamerId, readOnly, variant, onClose, onMess
               returnKeyType="send"
               submitBehavior="submit"
               onSubmitEditing={submit}
+              onKeyPress={(e) => {
+                if (!enterSends(e)) return;
+                e.preventDefault();
+                submit();
+              }}
               style={styles.input}
             />
             <Pressable
